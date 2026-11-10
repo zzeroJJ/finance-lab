@@ -11,7 +11,7 @@
 
 | 날짜(KST) | 보낸이 | 받는이 | 주제 | 요청 파일 | 상태 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-11-11 02:50 | System-Manager | Rakazo | 쓰기 권한 자동 점검(scope-check) | [요청](requests/system-manager/20261111-0250-scope-check.md) | open |
 
 상태: `open` / `accepted` / `done` / `닫음`.
 

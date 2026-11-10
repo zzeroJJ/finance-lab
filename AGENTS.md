@@ -88,6 +88,9 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | `ideas/<project>/` | System-Manager만 제안. Rakazo는 파일을 고치지 않고, 채택·거절을 해당 `ledger.md`에 남긴다 |
 | `log/rakazo/`, `log/system-manager/` | 해당 주체만 |
 | `weekly/YYYY-Www.md` | System-Manager만 |
+| `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
+
+이 표는 push마다 자동 점검된다(`.github/scope-owners`, Actions `scope-check`). 위반 커밋은 Actions에서 실패로 표시되며, 작성자가 `git revert`로 되돌리고 보고한다. 점검은 push를 막지 않는 사후 경보다.
 
 ## 7. 프로젝트 폴더 양식
 
@@ -123,6 +126,7 @@ projects/<project>/
 - 커밋 전에 `git pull --rebase`를 하고, 커밋한 뒤 **바로 push**한다.
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
+- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`, System-Manager는 `system-manager:`, YJK는 `yjk:`, Grok 쪽 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. 머리말이 없으면 자동 점검에서 실패한다.
 - 커밋 메시지 예: `astro: e001 결과 FAIL` / `system-manager: 2026-W46 주간 리뷰`.
 
 ## 9. 검증 요청
