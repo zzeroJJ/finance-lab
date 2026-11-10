@@ -3,10 +3,11 @@
 > **이 폴더는 양식을 채운 보기일 뿐이다.** 실제 실험 기록이나 검증 요청이 아니며, finance-lab의 `projects/`·`exchange/`·`reviews/`에 올리지 않는다.
 > 숫자는 `zzeroJJ/ai-memory`의 `projects/astro/experiments/e143_ariel_preholiday/`에서만 옮겼다. 당시 없었던 값(특히 새 스키마의 `code_commit`, `data_hashes`, `env`)은 지어내지 않고 `이전 전 기록 없음`으로 적는다.
 > 당시에는 이 저장소의 검증 루프가 없었다. 요청·리뷰 파일은 원 숫자를 넣어 양식만 보인 것이며, 재현을 실행했거나 등급에 동의한 기록이 아니다.
+> 원 기록 저장소 `zzeroJJ/ai-memory`는 2026-11-11에 삭제됐다([D-0002](../../decisions.md)). 아래 원 기록 링크와 커밋 해시는 죽은 참조이고, 숫자는 삭제 전 스냅숏에서 옮긴 값이라 지금은 재검증할 수 없다. 이 예시를 검증 근거로 인용하지 않는다.
 
 ## 원 기록
 
-- 저장소: https://github.com/zzeroJJ/ai-memory
+- 저장소: https://github.com/zzeroJJ/ai-memory (2026-11-11 삭제됨. 링크는 열리지 않는다)
 - 경로: `projects/astro/experiments/e143_ariel_preholiday/` (`PREREG.md`, `results.md`, `result.json`, `run.py`, `selftest.txt`, `exmexa_out.txt`)
 - 사전등록 커밋: `0ea5c6911f177bf0c21b44eefd299b6f3c0a48b6` (2026-10-31 01:06:47 +0900, Asia/Seoul). 메시지: `e143 PREREG: Ariel pre-holiday S&P/POOL/NEW, year-cluster bootstrap`
 - 결과 커밋: `e08e19aebdf0cdde36c0c7d50ea2adf15b55a8c6` (2026-10-31 01:09:23 +0900, Asia/Seoul). 메시지: `e143/e144 results: Ariel pre-holiday PASS (S&P OOS), Kamstra SAD not replicated; ledger/watch/backlog`
