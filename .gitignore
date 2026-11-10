@@ -1,0 +1,20 @@
+# 원자료·대용량 (해시는 data/manifest.yaml에만)
+data/raw/
+data/**/*.csv
+
+# 비밀
+.env
+.env.*
+
+# 캐시·가상환경
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+*.egg-info/
+.venv/
+venv/

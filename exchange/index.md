@@ -1,0 +1,42 @@
+# 교환 목록 (`exchange/index.md`)
+
+> 요약: 검증 요청과 답의 목록이다. System-Manager가 갱신한다.
+> 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
+
+요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
+답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
+시각은 Asia/Seoul (KST).
+
+## 열린 요청
+
+| 날짜(KST) | 보낸이 | 받는이 | 주제 | 요청 파일 | 상태 |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
+
+상태: `open` / `accepted` / `done` / `닫음`.
+
+## 최근 닫힌 요청
+
+| 날짜(KST) | 주제 | 요청 | 답 | 리뷰 |
+|---|---|---|---|---|
+| — | — | — | — | — |
+
+## 요청 파일에 넣을 것
+
+```
+# 요청: <프로젝트> / <실험ID 또는 주제>
+- 시각: YYYY-MM-DD HH:MM Asia/Seoul (KST)
+- 보낸이 / 받는이:
+- 종류: 검증 | 엔진변경 | 질문
+- 상태: open
+
+## 링크
+- prereg / results / result.json:
+- code_commit, seeds, data_hashes, env:
+
+## 자기 등급과 요청 이유
+
+## 완료 기준
+```
+
+답 파일 첫머리 예: `요청: exchange/requests/rakazo/20261111-1430-e001-verify.md`

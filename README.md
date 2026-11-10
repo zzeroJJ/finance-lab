@@ -1,0 +1,43 @@
+# finance-lab — YJK의 금융 연구 실험실
+
+> 요약: `astro`, `coin`, `quant` 연구를 한곳에서 기록하고, 나중에 같은 커밋·시드·자료 해시로 재현하기 위한 저장소입니다.
+> 원자료와 대용량 파일은 넣지 않습니다. 해시는 [`data/manifest.yaml`](data/manifest.yaml)에만 남깁니다.
+> 세션 시작 시 이 파일, [AGENTS.md](AGENTS.md), 담당 프로젝트 `status.md`를 먼저 읽습니다.
+
+과거 기록의 보관 저장소는 [zzeroJJ/ai-memory](https://github.com/zzeroJJ/ai-memory)입니다. 이 저장소의 규칙은 여기 문서만으로 완결되며, 연구를 이어가려면 이전 목록을 확인한 뒤 이 저장소에 다시 적습니다.
+
+## 목적
+
+- 가설을 실행 전에 사전등록하고, 결과·실패한 변형까지 남긴다.
+- 코드 커밋, 시드, 자료 해시, 환경이 `result.json`에 있어 System-Manager가 재현·검증할 수 있다.
+- 프로젝트 분류는 섞지 않는다.
+
+## 프로젝트
+
+| 프로젝트 | 담당 | 상태 |
+|---|---|---|
+| 마이너 트레이딩 전략 (Astro Finance·Gann) | Rakazo | [projects/astro/status.md](projects/astro/status.md) |
+| 코인 전략 | Rakazo | [projects/coin/status.md](projects/coin/status.md) |
+| 퀀트 리서치 | Rakazo | [projects/quant/status.md](projects/quant/status.md) |
+
+## 지도
+
+- [AGENTS.md](AGENTS.md) — 역할, 루프, 기록·재현 규칙, 쓰기 권한, Git
+- [decisions.md](decisions.md) — ADR 결정 기록 (삭제 금지, 대체만)
+- [protocol/](protocol/) — 사전등록·결과·리뷰 양식과 [등급 규칙](protocol/grading.md)
+- [core/](core/README.md) — 공유 엔진 계획 (로더, 백테스트, 통계, 등급). 지금은 문서만
+- `projects/<project>/` — 상태, 원장, 엔진 변경, PASS·WATCH, 실험
+- [data/manifest.yaml](data/manifest.yaml) — 자료 식별자와 해시. 원자료는 `data/raw/`(커밋하지 않음)
+- [data/fetch/](data/fetch/README.md) — 자료를 받는 절차
+- [tests/](tests/README.md), [env/](env/README.md)
+- `exchange/` — 검증 요청과 답. 목록은 [exchange/index.md](exchange/index.md)
+- `reviews/` — System-Manager의 실험 검증
+- `ideas/` — System-Manager의 제안. 채택·거절은 Rakazo가 원장에 기록
+- `log/rakazo/`, `log/system-manager/` — append-only 작업 로그
+- `weekly/YYYY-Www.md` — 주간 리뷰
+
+## 기억 계층
+
+1. **항상 읽기**: README.md, AGENTS.md, 해당 프로젝트 `status.md`(맨 위 3줄 요약)
+2. **실험·검증**: `ledger.md`, `pass-watch.md`, `experiments/<id>/`, `reviews/`, `exchange/`
+3. **재현**: `result.json`의 `code_commit`·`seeds`·`data_hashes`·`env`, `data/manifest.yaml`, `core/`

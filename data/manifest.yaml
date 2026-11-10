@@ -1,0 +1,15 @@
+# 자료 매니페스트. 원자료는 data/raw/에만 두고 커밋하지 않는다.
+# 실험의 result.json data_hashes 는 아래 id 와 sha256 를 그대로 복사한다.
+# 이 파일의 datasets 는 실제 항목이 아니라 스키마 예시이다. 실제 자료가 생기면 예시를 지우고 채운다.
+
+version: 1
+# datasets:
+#   - id: example_series
+#     source: "제공자 / 시리즈 이름"
+#     path: data/raw/example_series.csv
+#     sha256: "sha256:<hex>"
+#     period_start: YYYY-MM-DD
+#     period_end: YYYY-MM-DD
+#     timezone: America/New_York
+#     notes: "조정 여부, 단위 등"
+datasets: []
