@@ -57,4 +57,4 @@ PASS의 구체 조건은 실험마다 다를 수 있다. 다만 PASS는 항상 �
 
 - 등급 문구는 `results.md`, `result.json`, `ledger.md`에 같게 적는다. 숫자가 다르면 `result.json`이 우선이다.
 - 철회·강등은 원장과 `pass-watch.md`에 이유를 남기고, 이전 줄을 지우지 않는다.
-- System-Manager의 이견은 `reviews/`에 적는다. Rakazo의 원 등급을 대신 고쳐 쓰지 않는다.
+- 검증자의 이견은 `reviews/research/`에 적는다. Rakazo의 원 등급을 대신 고쳐 쓰지 않는다.

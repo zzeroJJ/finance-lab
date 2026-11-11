@@ -8,7 +8,7 @@
 
 ```
 # <id> 사전등록 — <한 줄 제목>
-- 작성: YYYY-MM-DD HH:MM Asia/Seoul (KST), Rakazo
+- 작성: YYYY-MM-DD HH:MM Asia/Seoul (KST), <봇 이름>
 - 프로젝트: astro | coin | quant
 - 코드 커밋(이 저장소, 실행에 쓸 해시). 없으면 실행 전 커밋 후 적는다:
 - 자료 항목: data/manifest.yaml 의 id 목록

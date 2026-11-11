@@ -9,17 +9,17 @@
 ## 목적
 
 - 가설을 실행 전에 사전등록하고, 결과·실패한 변형까지 남긴다.
-- 코드 커밋, 시드, 자료 해시, 환경이 `result.json`에 있어 System-Manager가 재현·검증할 수 있다.
+- 코드 커밋, 시드, 자료 해시, 환경이 `result.json`에 있어 grok bot과 Rakazo가 재현·검증할 수 있다.
 - 프로젝트 분류는 섞지 않는다.
 
 ## 프로젝트
 
 | 프로젝트 | 담당 | 상태 |
 |---|---|---|
-| 마이너 트레이딩 전략 (Astro Finance·Gann) | Rakazo | [projects/astro/status.md](projects/astro/status.md) |
-| 코인 전략 | Rakazo | [projects/coin/status.md](projects/coin/status.md) |
-| 퀀트 리서치 | Rakazo | [projects/quant/status.md](projects/quant/status.md) |
-| 경기침체(recession) 연구 | Rakazo | [projects/recession/status.md](projects/recession/status.md) |
+| 마이너 트레이딩 전략 (Astro Finance·Gann) | Astro-season-bot | [projects/astro/status.md](projects/astro/status.md) |
+| 코인 전략 | Coin-bot | [projects/coin/status.md](projects/coin/status.md) |
+| 퀀트 리서치 | Quant-bot | [projects/quant/status.md](projects/quant/status.md) |
+| 경기침체(recession) 연구 | Recession-bot | [projects/recession/status.md](projects/recession/status.md) |
 
 ## 지도
 
@@ -32,7 +32,8 @@
 - [data/fetch/](data/fetch/README.md) — 자료를 받는 절차
 - [tests/](tests/README.md), [env/](env/README.md)
 - `exchange/` — 검증 요청과 답. 목록은 [exchange/index.md](exchange/index.md)
-- `reviews/` — System-Manager의 실험 검증
+- `reviews/research/` — grok bot과 Rakazo의 연구 검증
+- `reviews/compliance/` — System-Manager의 규칙 준수·시스템 상태 점검
 - `ideas/` — System-Manager의 제안. 채택·거절은 Rakazo가 원장에 기록
 - `log/rakazo/`, `log/system-manager/` — append-only 작업 로그
 - `weekly/YYYY-Www.md` — 주간 리뷰

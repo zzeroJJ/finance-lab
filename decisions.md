@@ -45,3 +45,15 @@
   - 컨테이너는 사용자 PC 폴더(저장소 작업 폴더 제외)·호스트 Docker 소켓을 마운트하지 않고, 특권 모드로 돌리지 않는다.
   - D-0001의 "코딩·설치·환경 변경도 YJK 승인이 필요하다"는 이 결정의 범위만큼 완화된다. 이미 올라간 요청 파일에 "WSL OpenCode로만"이라고 적힌 부분도 컨테이너 작업을 허용하는 것으로 읽는다.
 - 결과: AGENTS.md §1, §11을 고쳤다.
+
+## D-0005 역할 분리: 연구 검증은 grok bot·연구 봇, System-Manager는 규칙·시스템만 (2026-11-11)
+- 상태: 채택
+- 맥락: YJK가 2026-11-11 21:55 KST에 `finance-lab` 섹션을 만들어 코딩·연구 주체로 정했다. 연구 검증은 grok bot과 그 섹션의 봇 4개가 맡고, System-Manager는 "이 앱과 봇들이 규칙을 지키는지"와 "도커 시스템이 도는지"만 본다. D-0001·D-0003·D-0004는 연구 검증을 System-Manager 업무로 적고 있었다.
+- 결정:
+  - 연구·코딩 주체는 `finance-lab` 섹션의 봇들이다: Astro-season-bot(astro), Coin-bot(coin), Quant-bot(quant), Recession-bot(recession). 이 문서의 "Rakazo"는 이 연구 주체를 가리킨다.
+  - 연구 검증(통계·방법론·재현)은 grok bot과 Rakazo가 한다. 답은 `reviews/research/<project>/<expid>.md`와 `exchange/replies/`에 남긴다. System-Manager는 연구 검증을 하지 않는다.
+  - System-Manager는 세 가지만 맡는다. (1) 규칙 준수 감사 → `reviews/compliance/YYYY-MM-DD.md`. (2) 이 도커 컴퓨터의 시스템 점검(디스크·메모리·데스크톱·브라우저·원격 접속 포트). (3) `ideas/`·`weekly/`·`decisions.md` 기록.
+  - System-Manager는 연구 코드와 `projects/` 기록을 쓰지 않는다. 감사에서 찾은 위반은 보고만 하고 대신 고치지 않는다.
+  - `reviews/`는 `reviews/research/`와 `reviews/compliance/`로 나눈다. AGENTS.md §1·§2·§3·§6·§11, README, `protocol/` 작성자 표기를 이 결정에 맞춰 고쳤다.
+  - TBD: grok bot이 저장소에 직접 push하는지. 못 하면 Rakazo가 원문 그대로 옮겨 적고 작성자를 밝힌다.
+- 결과: D-0001의 "System-Manager가 재현해 검증한다"와 D-0003·D-0004 중 검증 주체를 System-Manager로 둔 부분은 이 결정으로 대체됐다. 연구 환경(D-0004)과 프로젝트 추가(D-0003) 자체는 그대로 유효하다.

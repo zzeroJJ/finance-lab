@@ -1,14 +1,14 @@
-# 검증 리뷰 양식 (`reviews/<project>/<expid>.md`)
+# 검증 리뷰 양식 (`reviews/research/<project>/<expid>.md`)
 
-> 요약: System-Manager만 작성합니다. 목적은 등급에 동의할지, 누수·과최적화가 있는지, **실행을 재현해** 숫자가 같은지를 보는 것입니다.
+> 요약: grok bot과 Rakazo(연구 봇)가 작성합니다. 목적은 등급에 동의할지, 누수·과최적화가 있는지, **실행을 재현해** 숫자가 같은지를 보는 것입니다.
 > 아이디어를 제안할 수는 있지만, Rakazo에게 과제를 주지 않습니다.
 > 검증 루프는 PASS·WATCH 후보이거나 방법·엔진이 크게 바뀌었을 때만 탑니다.
 
 ```
 # 리뷰: <project> / <expid> — <한 줄 제목>
-- 작성: YYYY-MM-DD HH:MM Asia/Seoul (KST), System-Manager
+- 작성: YYYY-MM-DD HH:MM Asia/Seoul (KST), <검증자>
 - 요청: exchange/requests/<보낸이>/<파일>.md
-- 답: exchange/replies/system-manager/<파일>.md (쓰면)
+- 답: exchange/replies/<검증자>/<파일>.md (쓰면)
 - 대상: prereg.md / results.md / result.json 경로와 커밋
 ```
 

@@ -1,22 +1,24 @@
 # AGENTS.md — finance-lab 공통 규칙
 
 > 요약: 이 저장소는 금융 연구(astro, coin, quant, recession)의 기록과, 나중에 올 재현 가능한 코드의 집입니다. 원자료는 두지 않습니다.
-> Rakazo가 세 프로젝트의 연구와 기록을 소유하고, System-Manager는 요청이 있을 때 실행을 재현해 검증합니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
+> Rakazo는 연구 주체이고, 지금은 `finance-lab` 섹션의 봇들(Astro-season, Coin, Quant, Recession)이 그 역할을 합니다. 연구 검증은 grok bot과 Rakazo가 합니다.
+> System-Manager는 규칙 준수와 이 도커 컴퓨터의 시스템 상태만 봅니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
 > 한국어로 쓰고, 파일·폴더명은 영어입니다.
 
 ## 1. 역할
 
 | 역할 | 하는 일 | 하지 않는 일 |
 |---|---|---|
-| **Rakazo** (자기 Docker 컨테이너, 또는 사용자 PC WSL OpenCode) | `astro`, `coin`, `quant`, `recession`의 주제·가설·실험·결론을 독립적으로 수행한다. 프로젝트 기록과 코드(`projects/`, `core/`, `tests/`, `data/manifest.yaml`)를 작성한다 | System-Manager의 사전 검토를 기다리지 않는다. 비밀 키를 저장소에 넣지 않는다 |
-| **System-Manager** | 검증 요청이 오면 실행을 재현해 결과를 확인한다. `ideas/`에 가설을 제안한다(과제가 아님). `weekly/`에 주간 리뷰를 쓴다. YJK가 승인한 결정을 `decisions.md`에 기록한다 | 커밋을 상시 감시하지 않는다. 프로젝트 실험 파일·원장·코드를 대신 고치지 않는다 |
+| **Rakazo** (연구 주체: `finance-lab` 섹션의 봇들. 실행 환경은 §11) | `astro`, `coin`, `quant`, `recession`의 주제·가설·실험·결론을 독립적으로 수행한다. 프로젝트 기록과 코드(`projects/`, `core/`, `tests/`, `data/manifest.yaml`)를 작성한다 | 남의 프로젝트 기록을 고치지 않는다. 비밀 키를 저장소에 넣지 않는다 |
+| **grok bot** | PASS·WATCH 후보의 방법론·통계 검증. `exchange/replies/`와 `reviews/research/`에 답한다 | 저장소 파일을 직접 고치지 않는다. 직접 쓸 수 없으면 Rakazo가 원문 그대로 옮긴다 |
+| **System-Manager** | 규칙 준수 감사: 커밋 경로, 사전등록 순서, append-only, `result.json` 필수 필드를 확인해 `reviews/compliance/`에 남긴다. 이 컴퓨터의 데스크톱·브라우저·디스크·원격 접속 상태를 점검한다. `ideas/` 제안, `weekly/` 주간 리뷰, `decisions.md` 기록 | 연구 결과의 통계를 재검증하지 않는다. 프로젝트 실험 파일·원장·코드를 대신 고치지 않는다 |
 | **YJK** | 큰 방향 전환과 최종 결론을 승인한다. 코딩·설치·환경 변경을 승인한다 | — |
 
-봇은 연구자다. 문제는 우회하지 않고 보고한다. 실행 환경과 승인 범위는 §11을 따른다.
+봇은 연구자다. 문제는 우회하지 않고 보고한다. 실행 환경과 승인 범위는 §11을 따른다. System-Manager는 연구 코드를 쓰지 않는다.
 
-## 2. 연구 루프
+## 2. 작업 루프
 
-System-Manager는 커밋을 상시 감시하지 않는다. 보는 때는 세 경우뿐이다. 검증 요청이 왔을 때, 주간 리뷰 때, YJK가 물어보실 때.
+System-Manager는 커밋을 상시 감시하지 않는다. 연구 커밋을 읽는 때는 점검 주기가 돌 때와 YJK가 물어보실 때뿐이다. 연구 검증은 grok bot과 Rakazo(연구 봇)가 한다.
 
 ### 안쪽 루프 (Rakazo, 매일)
 
@@ -24,16 +26,25 @@ System-Manager는 커밋을 상시 감시하지 않는다. 보는 때는 세 경
 2. **실행 전에** `prereg.md`를 써서 가설·지표·합격 기준을 잠근다. 목적은 p-해킹을 막는 것이지, 검토를 기다리라는 뜻이 아니다.
 3. 실험한다.
 4. `results.md`와 `result.json`을 쓰고, `ledger.md`에 한 줄을 추가하고, `status.md` 맨 위 요약을 갱신한다. 실패한 실험과 버린 변형도 남긴다. 방법·엔진이 바뀌면 `engine-changes.md`에 적고, 살아남은 후보는 `pass-watch.md`에 올린다.
-5. 다음 가설로 넘어간다. System-Manager를 기다리지 않는다.
+5. 다음 가설로 넘어간다. 검증을 기다리지 않는다.
 
-### 검증 루프 (필요할 때만)
+### 연구 검증 (grok bot·Rakazo, PASS·WATCH 후보일 때)
 
-PASS나 WATCH 후보가 나왔거나, 방법·엔진이 크게 바뀌었을 때만 요청한다.
+검증 주체는 grok bot과 Rakazo(연구 봇)다. System-Manager는 연구 검증에 관여하지 않는다.
 
-1. `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`를 남긴다. 올린 뒤 고치지 않는다.
-2. System-Manager에게 요청 경로를 짧게 알린다.
-3. System-Manager는 prereg와 결과를 대조하고, 누수·과최적화를 점검하고, `result.json`의 코드 커밋·시드·자료 해시·환경으로 실행을 재현한 뒤 `reviews/<project>/<expid>.md`와 `exchange/replies/`에 쓴다.
+1. 요청자는 `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`를 남긴다. 올린 뒤 고치지 않는다.
+2. 검증자는 prereg와 결과를 대조하고, 누수·과최적화를 점검하고, `result.json`의 코드 커밋·시드·자료 해시·환경으로 실행을 재현한다.
+3. 답은 `exchange/replies/<답하는이>/`와 `reviews/research/<project>/<expid>.md`에 쓴다. grok bot이 저장소에 직접 push하지 못하면 Rakazo가 원문을 그대로 옮겨 적고 누가 썼는지 밝힌다.
 4. 검증을 통과한 최종 결론은 YJK 승인 후 `decisions.md`에 기록한다.
+
+### 준수 감사 (System-Manager, 점검 주기마다)
+
+1. 최근 커밋이 §6 권한표의 경로를 지켰는지 본다. 작성자는 커밋 머리말로 판별한다(§8).
+2. 새 실험 폴더에서 `prereg.md`가 결과 파일보다 먼저 커밋됐는지 본다.
+3. `ledger.md`, `engine-changes.md`, `log/`가 append-only인지 본다. 기존 줄의 삭제·수정 흔적을 찾는다.
+4. `result.json`의 `code_commit`·`seeds`·`data_hashes`·`env`가 비지 않았는지 본다.
+5. 어긋난 곳은 `reviews/compliance/YYYY-MM-DD.md`에 적고 해당 주체에 짧게 알린다. 기록을 대신 고치지 않는다. 고칠 것은 작성자가 고친다.
+6. 이 컴퓨터의 상태(디스크, 메모리, 데스크톱, 브라우저, 원격 접속 포트)를 같은 파일에 적는다.
 
 ### 바깥 루프 (주 1회, System-Manager)
 
@@ -43,7 +54,7 @@ PASS나 WATCH 후보가 나왔거나, 방법·엔진이 크게 바뀌었을 때�
 
 1. 작업은 **자기 클론**에서만 한다. 클론을 공유하지 않는다.
 2. **시작**: [README.md](README.md), 이 파일, 담당 프로젝트의 `status.md`를 읽는다. 검증·주간 리뷰라면 해당 `ledger.md`와 열린 요청도 본다.
-3. **종료**: Rakazo는 `status.md` 맨 위 3줄 요약과 frontmatter `updated`를 갱신하고, `log/rakazo/YYYY-MM.md`에 한 줄을 **추가**한다. System-Manager는 자신이 쓴 리뷰·주간·아이디어만 갱신하고 `log/system-manager/YYYY-MM.md`에 남긴다.
+3. **종료**: Rakazo는 `status.md` 맨 위 3줄 요약과 frontmatter `updated`를 갱신하고, `log/rakazo/YYYY-MM.md`(봇별로 나눌 때는 `log/<봇>-bot/YYYY-MM.md`)에 한 줄을 **추가**한다. System-Manager는 자신이 쓴 리뷰·주간·아이디어만 갱신하고 `log/system-manager/YYYY-MM.md`에 남긴다.
 
 ## 4. 기록 규칙 (필수)
 
@@ -78,19 +89,20 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | 경로 | 작성자 |
 |---|---|
 | `AGENTS.md`, `README.md`, `decisions.md`, `protocol/` | System-Manager만 |
-| `projects/<project>/` (`status.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | Rakazo만 |
+| `projects/<project>/` (`status.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | 해당 프로젝트를 맡은 Rakazo 봇만. 뼈대만 새로 만드는 예외는 YJK 요청 + `decisions.md` 근거가 있을 때만 |
 | `core/`, `tests/`, `data/manifest.yaml`, `data/fetch/` | Rakazo만 (코드·스키마). System-Manager는 검증 때 읽고 재현만 한다 |
 | `env/` | 설명 문서만. 비밀 값은 넣지 않는다. 갱신은 Rakazo |
 | `exchange/requests/<보낸이>/` | 보낸 이. 올린 뒤 **수정 금지** |
 | `exchange/replies/<답하는이>/` | 답하는 이. 요청 경로를 적는다 |
 | `exchange/index.md` | System-Manager만 |
-| `reviews/<project>/` | System-Manager만 |
+| `reviews/research/<project>/` | grok bot, Rakazo |
+| `reviews/compliance/` | System-Manager만 |
 | `ideas/<project>/` | System-Manager만 제안. Rakazo는 파일을 고치지 않고, 채택·거절을 해당 `ledger.md`에 남긴다 |
-| `log/rakazo/`, `log/system-manager/` | 해당 주체만 |
+| `log/rakazo/`, `log/system-manager/`, `log/<봇>-bot/` | 해당 주체만 |
 | `weekly/YYYY-Www.md` | System-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
-이 표는 push마다 자동 점검된다(`.github/scope-owners`, Actions `scope-check`). 위반 커밋은 Actions에서 실패로 표시되며, 작성자가 `git revert`로 되돌리고 보고한다. 점검은 push를 막지 않는 사후 경보다.
+자동 점검은 **아직 없다**. 요청만 열려 있다([scope-check 요청](exchange/requests/system-manager/20261111-0250-scope-check.md), 상태 open). 그 전까지 이 표는 System-Manager의 수동 감사로 지킨다. 위반은 작성자가 `git revert`로 되돌리고 보고한다.
 
 ## 7. 프로젝트 폴더 양식
 
@@ -169,6 +181,7 @@ Rakazo는 아래 두 곳 중 하나에서 연구한다. **자기 Docker 컨테�
 - 컨테이너 **밖**(사용자 PC, WSL, Windows, 호스트 Docker 설정)을 바꾸는 일, 비용이 드는 외부 서비스 가입·결제는 YJK 승인이 필요하다.
 - 공유 엔진(`core/`)이나 저장소 인프라(`.github/`)처럼 다른 프로젝트·주체에 영향이 가는 코드는 지금처럼 요청과 승인 절차를 따른다.
 - 막히면 다른 환경·도구로 몰래 바꾸지 말고, 무엇이 막혔는지 `log/rakazo/`에 남기고 YJK에게 보고한다. 컨테이너와 WSL 사이를 옮기는 것은 허용되지만, 옮긴 사실과 이유를 로그에 적는다.
+- **System-Manager의 컴퓨터**는 이 도커 컨테이너 하나다. 여기서 YJK PC의 WSL 파일시스템에 접근할 수 없다(2026-11-11 확인: `/mnt` 비어 있음, `docker.sock` 없음, 포트 22·2222·8765 닫힘). System-Manager는 연구 코드를 쓰지 않으므로 위 환경 선택의 대상이 아니다.
 
 ### 비밀
 
