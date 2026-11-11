@@ -47,7 +47,7 @@
 - 결과: AGENTS.md §1, §11을 고쳤다.
 
 ## D-0005 역할 분리: 연구 검증은 grok bot·연구 봇, System-Manager는 규칙·시스템만 (2026-11-11)
-- 상태: 채택
+- 상태: 대체됨(D-0008)
 - 맥락: YJK가 2026-11-11 21:55 KST에 `finance-lab` 섹션을 만들어 코딩·연구 주체로 정했다. 연구 검증은 grok bot과 그 섹션의 봇 4개가 맡고, System-Manager는 "이 앱과 봇들이 규칙을 지키는지"와 "도커 시스템이 도는지"만 본다. D-0001·D-0003·D-0004는 연구 검증을 System-Manager 업무로 적고 있었다.
 - 결정:
   - 연구·코딩 주체는 `finance-lab` 섹션의 봇들이다: Astro-season-bot(astro), Coin-bot(coin), Quant-bot(quant), Recession-bot(recession). 이 문서의 "Rakazo"는 이 연구 주체를 가리킨다.
@@ -58,8 +58,8 @@
   - TBD: grok bot이 저장소에 직접 push하는지. 못 하면 Rakazo가 원문 그대로 옮겨 적고 작성자를 밝힌다.
 - 결과: D-0001의 "System-Manager가 재현해 검증한다"와 D-0003·D-0004 중 검증 주체를 System-Manager로 둔 부분은 이 결정으로 대체됐다. 연구 환경(D-0004)과 프로젝트 추가(D-0003) 자체는 그대로 유효하다.
 
-## D-0005 System-Manager는 바깥 루프 (2026-11-11)
-- 상태: 채택
+## D-0005 System-Manager는 바깥 루프 (2026-11-11, 번호 중복)
+- 상태: 대체됨(D-0008)
 - 맥락: YJK가 운영을 두 요소로 정리했다. 연구를 진행하며 나아가는 것(안쪽 루프)과 시스템 안정성을 위해 검증하는 것(바깥 루프). 별도 검증·총괄 봇을 새로 두지 않기로 했다.
 - 결정:
   - Rakazo가 안쪽 루프로 연구를 소유한다.
@@ -87,3 +87,18 @@
   - coin: ai-memory D-0014(C002 위험 축소형 판정, R0005부터), D-0015(C003 p<0.20 완화, R0016부터, forward 관찰 보류).
   - ai-memory D-0016(프로토콜 v2)은 이 저장소 D-0001로 대체됐다.
 - 결과: 각 프로젝트 `prereg.md`는 해당 규칙을 인용한다. 규칙을 바꾸려면 이 저장소에 새 결정을 쓴다.
+
+## D-0008 역할 축소: System-Manager는 이 도커 상태만 (2026-11-11)
+- 상태: 채택
+- 맥락: YJK가 2026-11-11 22:14 KST에 역할을 다시 나눴다. 연구 시스템이 잘 도는지 총괄하는 것은 grok bot 쪽, 연구를 진행시키는 총괄은 `finance-lab` 섹션의 Finance-lab-Manager bot, System-Manager는 이 도커가 원활하게 도는지만 가끔 본다. D-0005(두 건 모두)는 System-Manager에 규칙 준수 감사·주간 리뷰·아이디어 제안을 맡겼는데, 그 업무는 총괄 쪽과 겹친다.
+- 결정:
+  - System-Manager 업무는 둘로 줄인다. (1) 이 도커 컴퓨터의 상태 점검: 디스크·메모리·부하, Xvfb·fluxbox 데스크톱, 브라우저, noVNC `:6080`, 컨트롤 API `:7070`. (2) 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`) 유지.
+  - 점검은 고정 주기 없이 가끔 한다. YJK가 물을 때, 또는 화면·브라우저가 이상해 보일 때다. 정기 루틴은 만들지 않고, 기존 주간 정기 실행도 이 역할에서 뺀다.
+  - 결과는 `log/system-manager/YYYY-MM.md`에 한 줄로 Append하고, 표가 필요한 점검만 `reviews/system/YYYY-MM-DD.md`에 쓴다.
+  - 규칙 준수 감사(`reviews/compliance/`)는 grok bot으로 넘긴다. `2026-11-11.md`는 System-Manager가 마지막으로 쓴 감사 기록으로 남긴다.
+  - 주간 리뷰(`weekly/`), 아이디어 제안(`ideas/`), 요청 목록(`exchange/index.md`)은 Finance-lab-Manager로 넘긴다. 연구 진행을 조정하는 쪽이 쓰는 것이 맞다.
+  - System-Manager는 연구 코드·실험 파일·프로젝트 기록·`core/`를 쓰지 않는다. D-0005와 같다.
+  - 컨테이너 밖(데스크톱·VNC 프로세스, 플랫폼 설정)은 만지지 않고 보고만 한다.
+  - ai-memory는 앞으로 쓰지 않는다는 것이 YJK의 최신 지시다(2026-11-11 22:14 KST). D-0006이 확인한 "보관소로 남아 있음"은 사실로 두되, 옛 기록을 복사하는 이관 작업은 하지 않는다. D-0007의 고정 링크 승계로 충분하다. 22:20 KST 이관 요청은 `exchange/requests/system-manager/20261111-2219-migration-hold.md`로 보류했다.
+- 결과: `AGENTS.md` §1·§2·§3·§6·§10·§11, `README.md`, `reviews/`·`weekly/`·`ideas/` 안내, `protocol/` 예시의 작성자 표기를 고쳤다. `reviews/system/`을 새로 만들었다. `D-0005`가 번호 중복으로 두 건 존재하게 됐으므로 둘 다 이 결정으로 대체 처리했다. 파일 배치가 YJK 의도와 다르면 다음 결정으로 바로잡는다.
+

@@ -2,7 +2,7 @@
 
 > 요약: 이 저장소는 금융 연구(astro, coin, quant, recession)의 기록과, 나중에 올 재현 가능한 코드의 집입니다. 원자료는 두지 않습니다.
 > Rakazo는 연구 주체이고, 지금은 `finance-lab` 섹션의 봇들(Astro-season, Coin, Quant, Recession)이 그 역할을 합니다. 연구 검증은 grok bot과 Rakazo가 합니다.
-> System-Manager는 규칙 준수와 이 도커 컴퓨터의 시스템 상태만 봅니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
+> 총괄은 grok bot(연구 시스템)과 Finance-lab-Manager(연구 진행)가 합니다. System-Manager는 이 도커 컴퓨터가 도는지만 가끔 봅니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
 > 한국어로 쓰고, 파일·폴더명은 영어입니다.
 
 ## 1. 역할
@@ -10,15 +10,16 @@
 | 역할 | 하는 일 | 하지 않는 일 |
 |---|---|---|
 | **Rakazo** (연구 주체: `finance-lab` 섹션의 봇들. 실행 환경은 §11) | `astro`, `coin`, `quant`, `recession`의 주제·가설·실험·결론을 독립적으로 수행한다. 프로젝트 기록과 코드(`projects/`, `core/`, `tests/`, `data/manifest.yaml`)를 작성한다 | 남의 프로젝트 기록을 고치지 않는다. 비밀 키를 저장소에 넣지 않는다 |
-| **grok bot** | PASS·WATCH 후보의 방법론·통계 검증. `exchange/replies/`와 `reviews/research/`에 답한다 | 저장소 파일을 직접 고치지 않는다. 직접 쓸 수 없으면 Rakazo가 원문 그대로 옮긴다 |
-| **System-Manager** (바깥 루프) | 시스템이 흔들리지 않게 붙잡는다. 운영 안정성(규칙·쓰기 권한·자동 점검·기록 습관)과 연구 안정성(PASS·WATCH 후보와 엔진 변경의 재현 검증)을 본다. 검증하며 보이는 부족한 부분과 새 가설을 `ideas/`에 제안한다(과제가 아님). `weekly/`에 주간 리뷰를 쓴다. YJK가 승인한 결정을 `decisions.md`에 기록한다 | 연구 방향을 정하지 않는다. 커밋을 상시 감시하지 않는다. 프로젝트 실험 파일·원장·코드를 대신 고치지 않는다 |
+| **grok bot** | 연구 시스템 총괄. 규칙이 지켜지는지, PASS·WATCH 후보의 방법론·통계가 맞는지, 열린 요청이 제대로 닫히는지 본다. `reviews/compliance/`와 `reviews/research/`, `exchange/replies/`에 쓴다 | 연구 결과의 숫자를 대신 고치지 않는다. 직접 쓸 수 없으면 Rakazo가 원문 그대로 옮긴다 |
+| **Finance-lab-Manager** | 연구 진행 총괄. `projects/*/status.md`의 초점과 우선순위를 조정하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다 | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다 |
+| **System-Manager** | 이 도커 컴퓨터가 도는지만 가끔 본다: 디스크·메모리·부하, Xvfb·fluxbox 데스크톱, 브라우저, noVNC `:6080`, 컨트롤 API `:7070`. 결과는 `log/system-manager/`에 Append. 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`) 유지 | 연구 코드·실험 파일·프로젝트 기록을 쓰지 않는다. 커밋을 감시하지 않는다. 규칙 위반을 대신 고치지 않는다 |
 | **YJK** | 큰 방향 전환과 최종 결론을 승인한다. 코딩·설치·환경 변경을 승인한다 | — |
 
 봇은 연구자다. 문제는 우회하지 않고 보고한다. 실행 환경과 승인 범위는 §11을 따른다. System-Manager는 연구 코드를 쓰지 않는다.
 
 ## 2. 작업 루프
 
-System-Manager는 커밋을 상시 감시하지 않는다. 연구 커밋을 읽는 때는 점검 주기가 돌 때와 YJK가 물어보실 때뿐이다. 연구 검증은 grok bot과 Rakazo(연구 봇)가 한다.
+커밋의 규칙 준수는 grok bot이, 진행 조정은 Finance-lab-Manager가 본다. System-Manager는 이 저장소의 커밋을 읽지 않고, 이 컴퓨터 상태를 물을 때만 들여다본다. 연구 검증은 grok bot과 Rakazo(연구 봇)가 한다.
 
 ### 안쪽 루프 (Rakazo, 매일)
 
@@ -37,24 +38,25 @@ System-Manager는 커밋을 상시 감시하지 않는다. 연구 커밋을 읽�
 3. 답은 `exchange/replies/<답하는이>/`와 `reviews/research/<project>/<expid>.md`에 쓴다. grok bot이 저장소에 직접 push하지 못하면 Rakazo가 원문을 그대로 옮겨 적고 누가 썼는지 밝힌다.
 4. 검증을 통과한 최종 결론은 YJK 승인 후 `decisions.md`에 기록한다.
 
-### 준수 감사 (System-Manager, 점검 주기마다)
+### 시스템 점검 (System-Manager, 가끔)
 
-1. 최근 커밋이 §6 권한표의 경로를 지켰는지 본다. 작성자는 커밋 머리말로 판별한다(§8).
-2. 새 실험 폴더에서 `prereg.md`가 결과 파일보다 먼저 커밋됐는지 본다.
-3. `ledger.md`, `engine-changes.md`, `log/`가 append-only인지 본다. 기존 줄의 삭제·수정 흔적을 찾는다.
-4. `result.json`의 `code_commit`·`seeds`·`data_hashes`·`env`가 비지 않았는지 본다.
-5. 어긋난 곳은 `reviews/compliance/YYYY-MM-DD.md`에 적고 해당 주체에 짧게 알린다. 기록을 대신 고치지 않는다. 고칠 것은 작성자가 고친다.
-6. 이 컴퓨터의 상태(디스크, 메모리, 데스크톱, 브라우저, 원격 접속 포트)를 같은 파일에 적는다.
+고정 주기는 없다. YJK가 물을 때, 또는 화면·브라우저가 이상해 보일 때 돈다.
 
-### 바깥 루프 (주 1회, System-Manager)
+1. 디스크·메모리·부하를 본다.
+2. 데스크톱(Xvfb `:1`, fluxbox), 브라우저, noVNC `:6080`, 컨트롤 API `:7070` 응답을 확인한다.
+3. 결과는 `log/system-manager/YYYY-MM.md`에 한 줄로 Append한다. 표가 필요한 점검만 `reviews/system/YYYY-MM-DD.md`에 쓴다.
+4. 컨테이너 안에서 고칠 수 있는 것은 고치고, 데스크톱·VNC 프로세스나 플랫폼 설정은 건드리지 않고 보고한다.
+5. 연구 규칙 위반을 보면 고치지 않고 grok bot과 Finance-lab-Manager에 알린다. 감사와 수정은 그쪽 몫이다.
 
-한 주분의 원장, 실패, 리뷰, 열린 요청을 `weekly/YYYY-Www.md`로 종합하고, `ideas/<project>/`에 새 가설을 제안한다. 채택·거절은 Rakazo가 정하고 `ledger.md`에 남긴다.
+### 바깥 루프 (주 1회, Finance-lab-Manager)
+
+한 주분의 원장, 실패, 리뷰, 열린 요청을 `weekly/YYYY-Www.md`로 종합하고, `ideas/<project>/`에 새 가설을 제안한다. 채택·거절은 해당 프로젝트 봇이 정하고 `ledger.md`에 남긴다. System-Manager는 이 루프에 참여하지 않는다.
 
 ## 3. 세션 규칙
 
 1. 작업은 **자기 클론**에서만 한다. 클론을 공유하지 않는다.
 2. **시작**: [README.md](README.md), 이 파일, 담당 프로젝트의 `status.md`를 읽는다. 검증·주간 리뷰라면 해당 `ledger.md`와 열린 요청도 본다.
-3. **종료**: Rakazo는 `status.md` 맨 위 3줄 요약과 frontmatter `updated`를 갱신하고, `log/rakazo/YYYY-MM.md`(봇별로 나눌 때는 `log/<봇>-bot/YYYY-MM.md`)에 한 줄을 **추가**한다. System-Manager는 자신이 쓴 리뷰·주간·아이디어만 갱신하고 `log/system-manager/YYYY-MM.md`에 남긴다.
+3. **종료**: Rakazo는 `status.md` 맨 위 3줄 요약과 frontmatter `updated`를 갱신하고, `log/rakazo/YYYY-MM.md`(봇별로 나눌 때는 `log/<봇>-bot/YYYY-MM.md`)에 한 줄을 **추가**한다. System-Manager는 자기가 고친 규칙 문서, `log/system-manager/YYYY-MM.md`, `reviews/system/`만 갱신한다.
 
 ## 4. 기록 규칙 (필수)
 
@@ -94,12 +96,13 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | `env/` | 설명 문서만. 비밀 값은 넣지 않는다. 갱신은 Rakazo |
 | `exchange/requests/<보낸이>/` | 보낸 이. 올린 뒤 **수정 금지** |
 | `exchange/replies/<답하는이>/` | 답하는 이. 요청 경로를 적는다 |
-| `exchange/index.md` | System-Manager만 |
+| `exchange/index.md` | Finance-lab-Manager만 |
 | `reviews/research/<project>/` | grok bot, Rakazo |
-| `reviews/compliance/` | System-Manager만 |
-| `ideas/<project>/` | System-Manager만 제안. Rakazo는 파일을 고치지 않고, 채택·거절을 해당 `ledger.md`에 남긴다 |
+| `reviews/compliance/` | grok bot만 |
+| `reviews/system/` | System-Manager만 |
+| `ideas/<project>/` | Finance-lab-Manager만 제안. 프로젝트 봇은 파일을 고치지 않고, 채택·거절을 해당 `ledger.md`에 남긴다 |
 | `log/rakazo/`, `log/system-manager/`, `log/<봇>-bot/` | 해당 주체만 |
-| `weekly/YYYY-Www.md` | System-Manager만 |
+| `weekly/YYYY-Www.md` | Finance-lab-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
 자동 점검은 **아직 없다**. 요청만 열려 있다([scope-check 요청](exchange/requests/system-manager/20261111-0250-scope-check.md), 상태 open). 그 전까지 이 표는 System-Manager의 수동 감사로 지킨다. 위반은 작성자가 `git revert`로 되돌리고 보고한다.
@@ -155,7 +158,7 @@ projects/<project>/
 
 ## 10. 주간 리뷰 (`weekly/YYYY-Www.md`)
 
-System-Manager가 매주 작성한다. 필수 항목:
+Finance-lab-Manager가 매주 작성한다. System-Manager는 쓰지 않는다. 필수 항목:
 
 1. 프로젝트별 한 주 요약(실험 수, PASS·WATCH·FAIL·미확정)
 2. 검증 결과와 아직 열린 요청
@@ -181,7 +184,7 @@ Rakazo는 아래 두 곳 중 하나에서 연구한다. **자기 Docker 컨테�
 - 컨테이너 **밖**(사용자 PC, WSL, Windows, 호스트 Docker 설정)을 바꾸는 일, 비용이 드는 외부 서비스 가입·결제는 YJK 승인이 필요하다.
 - 공유 엔진(`core/`)이나 저장소 인프라(`.github/`)처럼 다른 프로젝트·주체에 영향이 가는 코드는 지금처럼 요청과 승인 절차를 따른다.
 - 막히면 다른 환경·도구로 몰래 바꾸지 말고, 무엇이 막혔는지 `log/rakazo/`에 남기고 YJK에게 보고한다. 컨테이너와 WSL 사이를 옮기는 것은 허용되지만, 옮긴 사실과 이유를 로그에 적는다.
-- **System-Manager의 컴퓨터**는 이 도커 컨테이너 하나다. 여기서 YJK PC의 WSL 파일시스템에 접근할 수 없다(2026-11-11 확인: `/mnt` 비어 있음, `docker.sock` 없음, 포트 22·2222·8765 닫힘). System-Manager는 연구 코드를 쓰지 않으므로 위 환경 선택의 대상이 아니다.
+- **System-Manager의 컴퓨터**는 이 도커 컨테이너 하나다. 여기서 YJK PC의 WSL 파일시스템에 접근할 수 없다(2026-11-11 확인: `/mnt` 비어 있음, `docker.sock` 없음, 포트 22·2222·8765 닫힘). System-Manager는 연구 코드를 쓰지 않으므로 위 환경 선택의 대상이 아니다. 이 컴퓨터 점검은 [D-0006](decisions.md)에 따라 가끔만 한다.
 
 ### 비밀
 

@@ -20,13 +20,13 @@
 실제 실험에서는 아래 순서를 따른다. 괄호는 이 예시 파일이다.
 
 1. **사전등록** — 결과를 보기 **전에** `prereg.md`를 쓰고 커밋·푸시한다. (`prereg.md`)
-2. **실행** — 잠근 가설·시드·기준으로 실험한다. System-Manager를 기다리지 않는다.
+2. **실행** — 잠근 가설·시드·기준으로 실험한다. 누구의 검토도 기다리지 않는다.
 3. **결과** — `results.md`와 `result.json`을 같이 남긴다. 숫자가 다르면 JSON이 우선이다. 실패한 행과 버린 변형도 적는다. (`results.md`, `result.json`)
 4. **원장** — `ledger.md` 표 끝에 한 줄을 **추가**한다. 기존 줄을 고치지 않는다. (`ledger.md`)
 5. **상태·후보** — `status.md` 맨 위 3줄 요약을 갱신하고, 살아남은 PASS·WATCH는 `pass-watch.md`에 올린다. (`pass-watch.md`)
 6. **엔진 변경이 있을 때만** — 방법·엔진이 바뀌면 `engine-changes.md`에 한 건을 추가한다. e143은 ai-memory의 `engine-changes.md`에 **해당 항목이 없다.** (`engine-changes.md`에 그 사실을 적었다. 줄을 지어내지 않았다.)
 7. **검증 요청** — PASS나 WATCH 후보(또는 큰 엔진 변경)이면 `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`를 남긴다. (`exchange-request.md`. 실제 요청은 당시 없었다.)
-8. **리뷰** — System-Manager가 사전등록 대조, 누수 점검, **재현** 후 `reviews/<project>/<expid>.md`에 쓴다. (`review.md`. 이 예시에서는 재현을 실행하지 않았고, 동의를 보류한다.)
+8. **리뷰** — grok bot이 사전등록 대조, 누수 점검, **재현** 후 `reviews/research/<project>/<expid>.md`에 쓴다. (`review.md`. 이 예시에서는 재현을 실행하지 않았고, 동의를 보류한다.)
 
 안쪽 루프(1–6)는 검증을 기다리지 않는다. 검증 루프(7–8)는 필요할 때만 탄다.
 

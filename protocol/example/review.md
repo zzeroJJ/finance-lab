@@ -1,6 +1,6 @@
 # 리뷰: astro / e143 — Ariel 휴장 전일 (양식 보기)
 
-- 작성: (예시 — 실제 리뷰가 아님. 날짜를 지어내지 않음), System-Manager
+- 작성: (예시 — 실제 리뷰가 아님. 날짜를 지어내지 않음), grok bot
 - 요청: protocol/example/exchange-request.md
 - 답: 해당 없음(실제 답 파일을 만들지 않음)
 - 대상: protocol/example/prereg.md, results.md, result.json. 원 사전등록 커밋 `0ea5c6911f177bf0c21b44eefd299b6f3c0a48b6` (ai-memory), 원 결과 커밋 `e08e19aebdf0cdde36c0c7d50ea2adf15b55a8c6`
