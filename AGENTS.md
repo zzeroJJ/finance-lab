@@ -92,7 +92,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 |---|---|
 | `AGENTS.md`, `README.md`, `decisions.md`, `protocol/` | System-Manager만 |
 | `projects/<project>/` (`status.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | 해당 프로젝트를 맡은 Rakazo 봇만. 뼈대만 새로 만드는 예외는 YJK 요청 + `decisions.md` 근거가 있을 때만 |
-| `core/`, `tests/`, `data/manifest.yaml`, `data/fetch/` | Rakazo만 (코드·스키마). System-Manager는 검증 때 읽고 재현만 한다 |
+| `core/`, `tests/`, `data/manifest.yaml`, `data/fetch/` | Rakazo만 (코드·스키마). System-Manager는 쓰지 않는다 |
 | `env/` | 설명 문서만. 비밀 값은 넣지 않는다. 갱신은 Rakazo |
 | `exchange/requests/<보낸이>/` | 보낸 이. 올린 뒤 **수정 금지** |
 | `exchange/replies/<답하는이>/` | 답하는 이. 요청 경로를 적는다 |
@@ -105,7 +105,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | `weekly/YYYY-Www.md` | Finance-lab-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
-자동 점검은 **아직 없다**. 요청만 열려 있다([scope-check 요청](exchange/requests/system-manager/20261111-0250-scope-check.md), 상태 open). 그 전까지 이 표는 System-Manager의 수동 감사로 지킨다. 위반은 작성자가 `git revert`로 되돌리고 보고한다.
+자동 점검은 **아직 없다**. 요청만 열려 있다([scope-check 요청](exchange/requests/system-manager/20261111-0250-scope-check.md), 상태 open). 그 전까지 이 표는 grok bot의 수동 감사로 지킨다. 위반은 작성자가 `git revert`로 되돌리고 보고한다.
 
 ## 7. 프로젝트 폴더 양식
 
