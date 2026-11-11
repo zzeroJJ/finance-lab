@@ -217,7 +217,12 @@ def check_commit(commit: str, rules, failures):
             )
 
         # 규칙 2: 요청 파일은 추가만
-        if path.startswith("exchange/requests/") and status in ("M", "D", "R", "T"):
+        # 예외: YJK가 승인한 정리(`yjk:` 머리말 + `[approved]`)는 이동·수정을 허용한다(D-0015).
+        if (
+            path.startswith("exchange/requests/")
+            and status in ("M", "D", "R", "T")
+            and not (role == "yjk" and APPROVED in message)
+        ):
             failures.append((commit, role, path, "2", "요청 파일 수정·이동·삭제 금지"))
 
         # 규칙 3: append-only

@@ -163,3 +163,4 @@
 - 상태: 채택
 - 맥락: 그 폴더의 요청 5건 중 4건은 grok bot이 이름 분리(D-0009) 전에 `system-manager`로 쓴 것이고, 1건(이관 보류)은 Rakazo 쪽 System-Manager가 썼다. YJK가 2026-11-12 00:50 KST에 폴더 하나로, `grok-bot/`으로 옮기라고 지시했다.
 - 결정: 5건을 내용 변경 없이 `exchange/requests/grok-bot/`으로 옮기고 `system-manager/` 폴더를 없앤다. 다른 파일의 링크는 새 위치로 고친다. append-only인 `log/`의 옛 링크는 고치지 않으며, 옛 경로는 git 이력에 남는다. 이관 보류 파일의 작성자는 파일 안 "보낸이"를 따른다.
+  - 점검 스크립트 규칙 2에 예외 추가: `yjk:` 머리말과 `[approved]`가 함께 있으면 요청 파일 이동·수정 허용. 이 커밋(c2035fd)의 Actions 빨간 X는 예외 추가 전 실행이라 남는다.
