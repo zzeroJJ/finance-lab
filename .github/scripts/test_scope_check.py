@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""scope_check.py 테스트. 임시 git 저장소를 만들어 통과·실패 사례를 확인한다.
+
+    python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.join(HERE, "scope_check.py")
+OWNERS = os.path.join(os.path.dirname(HERE), "scope-owners")
+
+UNKNOWN = "0000000000000000000000000000000000000000"
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
+class TempRepo:
+    """테스트용 저장소. 첫 커밋에 점검 스크립트와 지도를 넣고, 그 뒤 커밋만 점검한다."""
+
+    def __init__(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = self.tmp.name
+        self.run("init", "-q", "-b", "main")
+        self.run("config", "user.name", "test")
+        self.run("config", "user.email", "test@example.com")
+        self.write(".github/scope-owners", _read(OWNERS))
+        self.write(".github/scripts/scope_check.py", _read(SCRIPT))
+        self.write(".github/workflows/scope-check.yml", "name: scope-check\n")
+        self.write("AGENTS.md", "# 규칙\n")
+        self.write("README.md", "# 저장소\n")
+        self.write("decisions.md", "# 결정\n")
+        self.write("protocol/grading.md", "# 등급\n")
+        self.write("projects/coin/ledger.md", "| id | 판정 |\n|---|---|\n")
+        self.write("projects/coin/status.md", "> 요약: 시작\n")
+        self.write("projects/recession/status.md", "> 요약: 시작\n")
+        self.write("projects/quant/ledger.md", "| id | 판정 |\n|---|---|\n")
+        self.write("exchange/index.md", "# 목록\n")
+        self.write("exchange/requests/system-manager/20261111-0250-scope-check.md", "# 요청\n")
+        self.write("reviews/compliance/2026-11-11.md", "# 감사\n")
+        self.write("log/system-manager/2026-11.md", "- 11-11 시작\n")
+        self.write("log/rakazo/2026-11.md", "- 11-11 시작\n")
+        self.commit("yjk: 기준선 [approved]")
+        self.base = self.head()
+
+    def cleanup(self):
+        self.tmp.cleanup()
+
+    def run(self, *args):
+        proc = subprocess.run(
+            ("git",) + args,
+            cwd=self.path,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        if proc.returncode != 0:
+            raise AssertionError("git " + " ".join(args) + ": " + proc.stderr)
+        return proc.stdout
+
+    def write(self, path, text):
+        full = os.path.join(self.path, path)
+        os.makedirs(os.path.dirname(full) or self.path, exist_ok=True)
+        with open(full, "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def append(self, path, text):
+        with open(os.path.join(self.path, path), "a", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def remove(self, path):
+        os.remove(os.path.join(self.path, path))
+
+    def commit(self, message, paths=None):
+        if paths is None:
+            self.run("add", "-A")
+        else:
+            self.run("add", *paths)
+        self.run("commit", "-q", "-m", message)
+        return self.head()
+
+    def head(self):
+        return self.run("rev-parse", "HEAD").strip()
+
+    def check(self, head=None, base=None):
+        head = head or self.head()
+        base = base or self.base
+        proc = subprocess.run(
+            (sys.executable, SCRIPT, "--range", base + ".." + head),
+            cwd=self.path,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        return proc.returncode, proc.stdout
+
+
+class ScopeCheckTest(unittest.TestCase):
+    def setUp(self):
+        self.repo = TempRepo()
+
+    def tearDown(self):
+        self.repo.cleanup()
+
+    def assertPass(self, head=None, base=None):
+        code, out = self.repo.check(head=head, base=base)
+        self.assertEqual(code, 0, "통과해야 하는데 실패했다:\n" + out)
+        return out
+
+    def assertFail(self, head=None, base=None, expect=()):
+        code, out = self.repo.check(head=head, base=base)
+        self.assertEqual(code, 1, "실패해야 하는데 통과했다:\n" + out)
+        for needle in expect:
+            self.assertIn(needle, out)
+        return out
+
+    # 1. 정상 Rakazo 커밋 통과
+    def test_rakazo_project_commit_passes(self):
+        self.repo.write("projects/coin/status.md", "> 요약: 코인 첫 실험\n")
+        self.repo.commit("coin: e001 사전등록")
+        self.assertPass()
+
+    # 2. 정상 System-Manager 커밋 통과
+    def test_system_manager_rule_commit_passes(self):
+        self.repo.write("AGENTS.md", "# 규칙 v2\n")
+        self.repo.commit("system-manager: 문구 정리")
+        self.assertPass()
+
+    # 3. 머리말 없음 실패
+    def test_missing_header_fails(self):
+        self.repo.write("projects/coin/status.md", "> 요약: x\n")
+        self.repo.commit("사전등록 추가")
+        self.assertFail(expect=("규칙 0", "머리말"))
+
+    # 4. 남의 폴더 수정 실패
+    def test_other_owner_path_fails(self):
+        self.repo.write("AGENTS.md", "# 규칙 v3\n")
+        self.repo.commit("coin: 규칙 고침")
+        self.assertFail(expect=("규칙 1", "담당이 아님"))
+
+    # 5. 요청 파일 수정 실패
+    def test_modifying_request_fails(self):
+        self.repo.write("exchange/requests/system-manager/20261111-0250-scope-check.md", "# 요청 수정\n")
+        self.repo.commit("system-manager: 요청 고침")
+        self.assertFail(expect=("규칙 2",))
+
+    # 6. ledger 줄 삭제 실패
+    def test_ledger_rewrite_fails(self):
+        self.repo.write("projects/coin/ledger.md", "| id | 판정 |\n")
+        self.repo.commit("coin: 원장 정리")
+        self.assertFail(expect=("규칙 3",))
+
+    def test_ledger_append_passes(self):
+        self.repo.append("projects/coin/ledger.md", "| e001 | 미확정 |\n")
+        self.repo.commit("coin: e001 원장 추가")
+        self.assertPass()
+
+    def test_log_append_passes(self):
+        self.repo.append("log/rakazo/2026-11.md", "- 11-11 e001 실행\n")
+        self.repo.commit("rakazo: 로그")
+        self.assertPass()
+
+    # 7. prereg 없이 결과 추가 실패
+    def test_results_without_prereg_fails(self):
+        self.repo.write("projects/quant/experiments/e001/results.md", "# 결과\n")
+        self.repo.commit("quant: e001 결과")
+        self.assertFail(expect=("규칙 4", "prereg"))
+
+    def test_results_with_same_commit_prereg_fails(self):
+        self.repo.write("projects/quant/experiments/e002/prereg.md", "# 사전등록\n")
+        self.repo.write("projects/quant/experiments/e002/results.md", "# 결과\n")
+        self.repo.commit("quant: e002 결과")
+        self.assertFail(expect=("규칙 4",))
+
+    def test_prereg_before_results_passes(self):
+        self.repo.write("projects/quant/experiments/e003/prereg.md", "# 사전등록\n")
+        self.repo.commit("quant: e003 사전등록")
+        self.repo.write("projects/quant/experiments/e003/results.md", "# 결과\n")
+        self.repo.commit("quant: e003 결과")
+        self.assertPass()
+
+    # 8. .github/ 수정은 [approved] 필요
+    def test_github_change_without_approval_fails(self):
+        self.repo.write(".github/scope-owners", "AGENTS.md system-manager\n")
+        self.repo.commit("system-manager: 지도 수정")
+        self.assertFail(expect=("규칙 0", "[approved]"))
+
+    def test_github_change_with_approval_passes(self):
+        self.repo.write(".github/scope-owners", "AGENTS.md system-manager\n")
+        self.repo.commit("system-manager: 지도 수정 [approved]")
+        self.assertPass()
+
+    # 9. recession 머리말이 Rakazo로 통과 (20261111-2140 보완 요청)
+    def test_recession_header_passes(self):
+        self.repo.write("projects/recession/status.md", "> 요약: Sahm rule 첫 실험\n")
+        self.repo.commit("recession: 상태 갱신")
+        self.assertPass()
+
+    # 10. 지도에 없는 경로 실패
+    def test_unknown_path_fails(self):
+        self.repo.write("notes/scratch.md", "메모\n")
+        self.repo.commit("coin: 메모")
+        self.assertFail(expect=("규칙 1", "scope-owners에 없는 경로"))
+
+    # 11. 비밀 저장소 인덱스·아이디어·주간은 Finance-lab-Manager
+    def test_finance_lab_manager_paths_pass(self):
+        self.repo.write("weekly/2026-W46.md", "# 주간 리뷰\n")
+        self.repo.write("ideas/coin/c001-cost-sensitivity.md", "# 제안\n")
+        self.repo.commit("finance-lab-manager: 주간 리뷰")
+        self.assertPass()
+
+    def test_finance_lab_manager_paths_fail_for_research_role(self):
+        self.repo.write("weekly/2026-W46.md", "# 주간 리뷰\n")
+        self.repo.commit("coin: 주간 리뷰")
+        self.assertFail(expect=("규칙 1", "담당이 아님"))
+
+    # 12. grok bot은 준수 감사를 쓸 수 있고 연구 폴더는 못 쓴다
+    def test_grok_bot_compliance_passes(self):
+        self.repo.write("reviews/compliance/2026-11-12.md", "# 감사\n")
+        self.repo.commit("grok-bot: 2026-11-12 감사")
+        self.assertPass()
+
+    def test_grok_bot_project_path_fails(self):
+        self.repo.write("projects/coin/status.md", "> 요약: 대신 씀\n")
+        self.repo.commit("grok-bot: 상태 대신 씀")
+        self.assertFail(expect=("규칙 1",))
+
+    # 13. 결과가 있는 실험의 prereg.md 수정은 WATCH 상한
+    def test_prereg_edit_after_results_fails(self):
+        self.repo.write("projects/quant/experiments/e004/prereg.md", "# 사전등록\n")
+        self.repo.commit("quant: e004 사전등록")
+        self.repo.write("projects/quant/experiments/e004/results.md", "# 결과\n")
+        self.repo.commit("quant: e004 결과")
+        self.repo.write("projects/quant/experiments/e004/prereg.md", "# 사전등록 (기준 바꿈)\n")
+        self.repo.commit("quant: e004 기준 변경")
+        self.assertFail(expect=("규칙 5", "WATCH 상한"))
+
+    # 14. yjk는 모든 경로를 쓸 수 있다
+    def test_yjk_can_write_anywhere(self):
+        self.repo.write("AGENTS.md", "# 규칙 v9\n")
+        self.repo.write("projects/coin/status.md", "> 요약: 승인\n")
+        self.repo.commit("yjk: 승인")
+        self.assertPass()
+
+    # 15. 여러 커밋을 한 번에 점검
+    def test_multiple_commits_one_failure(self):
+        self.repo.write("projects/coin/status.md", "> 요약: a\n")
+        self.repo.commit("coin: a")
+        self.repo.write("AGENTS.md", "# 규칙 위반\n")
+        self.repo.commit("coin: b")
+        out = self.assertFail(expect=("위반 1건",))
+        self.assertIn("커밋 2건", out)
+
+    # 16. --single 동작
+    def test_single_commit_mode(self):
+        self.repo.write("projects/coin/status.md", "> 요약: single\n")
+        head = self.repo.commit("coin: single")
+        proc = subprocess.run(
+            (sys.executable, SCRIPT, "--single", head),
+            cwd=self.repo.path,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+
+
+class EmptyRangeTest(unittest.TestCase):
+    def test_empty_range_passes(self):
+        repo = TempRepo()
+        try:
+            head = repo.head()
+            code, out = repo.check(base=head, head=head)
+            self.assertEqual(code, 0, out)
+            self.assertIn("커밋 0건", out)
+        finally:
+            repo.cleanup()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
