@@ -36,6 +36,7 @@
 - `reviews/research/` — grok bot과 Rakazo의 연구 검증
 - `reviews/compliance/` — grok bot의 규칙 준수 감사
 - `reviews/system/` — System-Manager의 이 컴퓨터 상태 점검 (가끔)
+- `knowledge/` — Finance-lab-Manager(연구 총괄)의 지식·요약본: 프로젝트 요약, 횡단 지식, 방법 교훈
 - `ideas/` — Finance-lab-Manager의 제안. 채택·거절은 프로젝트 봇이 원장에 기록
 - `log/rakazo/`, `log/system-manager/` — append-only 작업 로그
 - `weekly/YYYY-Www.md` — Finance-lab-Manager의 주간 리뷰

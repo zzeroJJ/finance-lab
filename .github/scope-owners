@@ -28,6 +28,7 @@ exchange/index.md finance-lab-manager
 ideas/ finance-lab-manager
 weekly/ finance-lab-manager
 log/finance-lab-manager/ finance-lab-manager
+knowledge/ finance-lab-manager
 
 # 연구 시스템 총괄(grok bot, D-0008): 규칙 준수 감사
 reviews/README.md grok-bot system-manager

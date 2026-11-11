@@ -102,3 +102,13 @@
   - ai-memory는 앞으로 쓰지 않는다는 것이 YJK의 최신 지시다(2026-11-11 22:14 KST). D-0006이 확인한 "보관소로 남아 있음"은 사실로 두되, 옛 기록을 복사하는 이관 작업은 하지 않는다. D-0007의 고정 링크 승계로 충분하다. 22:20 KST 이관 요청은 `exchange/requests/system-manager/20261111-2219-migration-hold.md`로 보류했다.
 - 결과: `AGENTS.md` §1·§2·§3·§6·§10·§11, `README.md`, `reviews/`·`weekly/`·`ideas/` 안내, `protocol/` 예시의 작성자 표기를 고쳤다. `reviews/system/`을 새로 만들었다. `D-0005`가 번호 중복으로 두 건 존재하게 됐으므로 둘 다 이 결정으로 대체 처리했다. 파일 배치가 YJK 의도와 다르면 다음 결정으로 바로잡는다.
 
+
+## D-0009 연구 총괄의 지식 층(`knowledge/`)과 세 층 역할 (2026-11-11)
+- 상태: 채택
+- 맥락: YJK가 2026-11-11 22:34 KST에 역할을 정리했다. Rakazo 안에 연구 총괄(Finance-lab-Manager)과 4개 연구 봇을 두고, 연구 봇은 각자 자기 연구를 깊게 하고(아이디어와 실행을 함께), 연구 총괄은 4개 봇이 실제로 하는 일을 모아서 본다. Grok Bot 쪽 System-Manager(이 저장소에서 `grok bot`)는 연구 총괄과 4개 봇의 연구를 검증·평가하고 안정성을 강화한다. 연구 총괄이 연구와 결이 다른 지식과 요약본을 갖도록 별도 폴더를 만들라고 지시했다.
+- 결정:
+  - `knowledge/`를 만든다: `<project>/summary.md`, `cross/`, `methods.md`. 작성자는 Finance-lab-Manager뿐이다.
+  - 지식은 요약과 해석이다. 숫자·등급은 원 기록이 우선이고, 모든 주장에 근거 링크를 단다.
+  - grok bot은 `knowledge/`의 주장이 근거와 맞는지도 검증한다.
+  - 커밋 머리말에 `finance-lab-manager:`, `grok-bot:`을 더한다(요청 `exchange/requests/finance-lab-manager/20261111-2231-commit-header.md` 해결).
+- 결과: AGENTS.md §1·§2·§6·§8, README.md 지도, `.github/scope-owners`에 반영했다. 이 변경은 YJK 직접 지시로 grok bot이 작성했다.

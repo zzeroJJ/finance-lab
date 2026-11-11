@@ -9,9 +9,9 @@
 
 | 역할 | 하는 일 | 하지 않는 일 |
 |---|---|---|
-| **Rakazo** (연구 주체: `finance-lab` 섹션의 봇들. 실행 환경은 §11) | `astro`, `coin`, `quant`, `recession`의 주제·가설·실험·결론을 독립적으로 수행한다. 프로젝트 기록과 코드(`projects/`, `core/`, `tests/`, `data/manifest.yaml`)를 작성한다 | 남의 프로젝트 기록을 고치지 않는다. 비밀 키를 저장소에 넣지 않는다 |
-| **grok bot** | 연구 시스템 총괄. 규칙이 지켜지는지, PASS·WATCH 후보의 방법론·통계가 맞는지, 열린 요청이 제대로 닫히는지 본다. `reviews/compliance/`와 `reviews/research/`, `exchange/replies/`에 쓴다 | 연구 결과의 숫자를 대신 고치지 않는다. 직접 쓸 수 없으면 Rakazo가 원문 그대로 옮긴다 |
-| **Finance-lab-Manager** | 연구 진행 총괄. `projects/*/status.md`의 초점과 우선순위를 조정하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다 | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다 |
+| **프로젝트 연구 봇 4개** (Rakazo `finance-lab` 섹션: Astro-season, Coin, Quant, Recession. 실행 환경은 §11) | 각자 자기 프로젝트(`astro`, `coin`, `quant`, `recession`) 하나만 깊게 연구한다. 아이디어와 실행을 함께 한다: 가설·사전등록·실험·결론·기록. `projects/<자기 프로젝트>/`를 쓴다. 공유 코드(`core/`, `tests/`, `data/`, `env/`)는 Rakazo 공통 경로다 | 남의 프로젝트 기록을 고치지 않는다. `knowledge/`를 쓰지 않는다. 비밀 키를 저장소에 넣지 않는다 |
+| **grok bot** (Grok Bot 쪽 System-Manager) | 연구 시스템 총괄: Finance-lab-Manager와 4개 연구 봇이 하는 연구를 **검증·평가하고 안정성을 강화**한다. 규칙이 지켜지는지, PASS·WATCH 후보의 방법론·통계가 맞는지(재현 포함), `knowledge/` 요약이 원 기록과 맞는지, 열린 요청이 제대로 닫히는지 본다. 검증하며 보이는 부족한 점을 제안한다. `reviews/compliance/`, `reviews/research/`, `exchange/replies/grok-bot/`, `log/grok-bot/`에 쓴다 | 연구 방향을 정하지 않는다. 연구 결과의 숫자나 `knowledge/`를 대신 고치지 않는다 |
+| **Finance-lab-Manager** (Rakazo 연구 총괄) | 4개 연구 봇이 실제로 무엇을 하는지 모아서 본다. 연구와 결이 다른 **지식과 요약본**을 `knowledge/`에 쌓는다(프로젝트 요약, 프로젝트를 가로지르는 지식, 방법 교훈). `projects/*/status.md`의 초점·우선순위를 제안하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다 | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다. 원 기록에 없는 숫자를 `knowledge/`에 만들지 않는다 |
 | **System-Manager** | 이 도커 컴퓨터가 도는지만 가끔 본다: 디스크·메모리·부하, Xvfb·fluxbox 데스크톱, 브라우저, noVNC `:6080`, 컨트롤 API `:7070`. 결과는 `log/system-manager/`에 Append. 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`) 유지 | 연구 코드·실험 파일·프로젝트 기록을 쓰지 않는다. 커밋을 감시하지 않는다. 규칙 위반을 대신 고치지 않는다 |
 | **YJK** | 큰 방향 전환과 최종 결론을 승인한다. 코딩·설치·환경 변경을 승인한다 | — |
 
@@ -47,6 +47,14 @@
 3. 결과는 `log/system-manager/YYYY-MM.md`에 한 줄로 Append한다. 표가 필요한 점검만 `reviews/system/YYYY-MM-DD.md`에 쓴다.
 4. 컨테이너 안에서 고칠 수 있는 것은 고치고, 데스크톱·VNC 프로세스나 플랫폼 설정은 건드리지 않고 보고한다.
 5. 연구 규칙 위반을 보면 고치지 않고 grok bot과 Finance-lab-Manager에 알린다. 감사와 수정은 그쪽 몫이다.
+
+### 지식 루프 (Finance-lab-Manager, 주 1회 이상)
+
+1. 4개 프로젝트의 `status.md`, `ledger.md`, `pass-watch.md`, `engine-changes.md`, 실험 결과와 `reviews/`를 읽는다.
+2. `knowledge/<project>/summary.md`를 갱신한다: 확인된 것, 기각된 것, 열린 질문, 다음 초점. 각 주장에 근거(실험 ID·파일 링크)를 단다.
+3. 여러 프로젝트에 걸친 패턴은 `knowledge/cross/<주제>.md`, 반복되는 방법·통계 교훈은 `knowledge/methods.md`에 쓴다.
+4. 지식은 결론이 아니라 **요약과 해석**이다. 등급·숫자는 원 기록을 따르고, 원 기록과 다르면 원 기록이 우선이다.
+5. grok bot은 검증 때 `knowledge/`의 주장이 근거 파일과 맞는지 대조해 `reviews/compliance/`에 남긴다.
 
 ### 바깥 루프 (주 1회, Finance-lab-Manager)
 
@@ -101,7 +109,8 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | `reviews/compliance/` | grok bot만 |
 | `reviews/system/` | System-Manager만 |
 | `ideas/<project>/` | Finance-lab-Manager만 제안. 프로젝트 봇은 파일을 고치지 않고, 채택·거절을 해당 `ledger.md`에 남긴다 |
-| `log/rakazo/`, `log/system-manager/`, `log/<봇>-bot/` | 해당 주체만 |
+| `knowledge/` (`<project>/summary.md`, `cross/`, `methods.md`) | Finance-lab-Manager만. 연구 봇은 고치지 않고, 틀린 곳은 `exchange/requests/`로 알린다 |
+| `log/rakazo/`, `log/system-manager/`, `log/finance-lab-manager/`, `log/grok-bot/`, `log/<봇>-bot/` | 해당 주체만 |
 | `weekly/YYYY-Www.md` | Finance-lab-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
@@ -141,7 +150,7 @@ projects/<project>/
 - 커밋 전에 `git pull --rebase`를 하고, 커밋한 뒤 **바로 push**한다.
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
-- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, System-Manager는 `system-manager:`, YJK는 `yjk:`, Grok 쪽 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. 머리말이 없으면 자동 점검에서 실패한다.
+- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다. 머리말이 없으면 자동 점검에서 실패한다.
 - 커밋 메시지 예: `astro: e001 결과 FAIL` / `system-manager: 2026-W46 주간 리뷰`.
 
 ## 9. 검증 요청
