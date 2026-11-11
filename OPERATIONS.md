@@ -20,11 +20,12 @@
 |---|---|---|
 | 주중, 시간 제약 없음 | 연구 봇 4개 | 연구. 세션 시각과 횟수는 각 봇이 정한다. push 전 `git pull --rebase`만 지킨다 |
 | **일 22:00** | System-Manager | 도커 점검(AGENTS.md §2 시스템 점검) |
-| **일 20:30** | Finance-lab-Manager | 지식 루프 + `weekly/YYYY-Www.md` + `ideas/` + `exchange/index.md` |
+| **일 22:30** | Finance-lab-Manager | 지식 루프 + `weekly/YYYY-Www.md` + `ideas/` + `exchange/index.md` |
 | **일 23:00** | grok bot | 위 두 결과를 확인한 뒤 검증·후보 점검·규칙 준수 감사(`reviews/compliance/YYYY-Www.md`), 끝나면 바로 YJK에게 한 번 보고 |
 | 보고 받은 뒤 | YJK | "승인 필요" 항목만 답한다 |
 
 - System-Manager가 22:00에 도는 것은 YJK가 2026-11-12 00:31 KST에 직접 지정한 값이다([D-0012](decisions.md)). 20:00은 [D-0011](decisions.md) 값이고 이 지시로 대체됐다.
+- Finance-lab-Manager 22:30은 YJK가 2026-11-12 00:42 KST에 지정한 값이다([D-0014](decisions.md)). 20:30은 [D-0011](decisions.md) 값이고 이 지시로 대체됐다. 22:30이라 22:00 도커 점검 뒤, 23:00 grok bot 검증 앞이다.
 - 앞 단계가 23:00까지 끝나지 않았으면 grok bot은 기다리지 않고 그 사실을 보고에 적는다.
 - 월간·분기 점검은 따로 두지 않는다. 매주 같은 항목을 본다.
 
@@ -43,8 +44,10 @@
 
 | 일정 | 설정하는 곳 |
 |---|---|
-| System-Manager 일 22:00(YJK 직접 지시, 2026-11-12 00:31 KST), Finance-lab-Manager 일 20:30 | Rakazo 앱의 각 봇 루틴 |
+| System-Manager 일 22:00(YJK 직접 지시, 2026-11-12 00:31 KST) | Rakazo 앱의 System-Manager 루틴 `system-check` |
+| Finance-lab-Manager 일 22:30(YJK 직접 지시, 2026-11-12 00:42 KST) | Rakazo 앱의 Finance-lab-Manager 루틴 `finance-lab 주간 지식 루프` |
 | grok bot 일 23:00 | Grok Bot 루틴 "finance-lab 주간 감사" |
 | scope-check | GitHub Actions, push마다 자동 |
 
-- Finance-lab-Manager 루틴은 2026-11-12 00:39 KST 현재 없다(Rakazo 앱 루틴 0개). 표는 목표 시각이고 실제 실행은 루틴을 만들어야 붙는다. 만드는 주체는 YJK다(직접 만들기로 확정, [D-0013](decisions.md)). 봇끼리 대신 만들지 않는다.
+- Finance-lab-Manager 루틴은 2026-11-12 00:43 KST에 YJK 지시로 생성됐다. 이름 `finance-lab 주간 지식 루프`, cron `30 22 * * 0`(Asia/Seoul), 다음 실행 2026-11-15 22:30 KST. [D-0014](decisions.md).
+- 22:30 실행은 23:00 grok bot 검증 앞이라 창이 30분이다. 커밋·push를 먼저 끝내고 보고를 쓴다. 늦으면 늦었다고 `weekly/`에 적는다.

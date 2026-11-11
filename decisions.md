@@ -141,10 +141,20 @@
 - 결과: OPERATIONS.md §2·§5의 시각을 22:00으로 고쳤다. 이 결정은 YJK 직접 지시를 기록한 것이고, 작성은 Finance-lab-Manager다.
 
 ## D-0013 Finance-lab-Manager 일 20:30 루틴은 YJK가 직접 만든다 (2026-11-12)
-- 상태: 채택. D-0011·D-0012의 일정 값을 바꾸지 않는다. 만드는 주체만 정한다.
+- 상태: 대체됨(D-0014) D-0011·D-0012의 일정 값을 바꾸지 않는다. 만드는 주체만 정한다.
 - 맥락: 일요일 20:30 Finance-lab-Manager 점검 루틴이 D-0011 이후 비어 있었다(D-0012에서도 값만 확정). 2026-11-12 00:39 KST에 YJK가 직접 만들기로 했고, System-Manager가 그 사실을 알렸다. 봇 쪽에서 대신 만들 수 없다는 점은 System-Manager가 같은 시각에 확인했다.
 - 결정:
   - Finance-lab-Manager 일요일 20:30(cron 30 20 * * 0, Asia/Seoul) 루틴은 YJK가 Rakazo 앱에서 직접 만든다. 봇끼리 대신 만들지 않는다.
   - 루틴이 생기기 전까지 OPERATIONS.md §2의 20:30 행은 목표 시각이다. 실제 실행은 붙지 않는다.
   - 순서는 그대로다: 20:30 Finance-lab-Manager, 22:00 System-Manager, 23:00 grok bot.
 - 결과: OPERATIONS.md §2·§5의 대기 표기를 "YJK가 직접 만든다(2026-11-12 00:39 KST), 아직 없음"으로 고쳤다. 작성은 Finance-lab-Manager.
+
+## D-0014 Finance-lab-Manager 주간 지식 루프 22:30 (2026-11-12)
+- 상태: 채택. D-0011의 Finance-lab-Manager 시각(일 20:30)과 D-0013의 작성 주체를 대체한다. System-Manager 22:00(D-0012), grok bot 23:00은 그대로다.
+- 맥락: YJK가 2026-11-12 00:42 KST에 Finance-lab-Manager의 역할을 다시 정했다. 4개 연구 봇(Astro-season, Coin, Quant, Recession)에서 지식을 추출·관리하고, YJK와 대화하며 인사이트를 뽑고, GitHub 요청을 관리한다. 그 정기 실행을 일요일 22:30으로 지정하고 루틴 생성을 직접 지시했다. D-0013에서 YJK가 직접 만들기로 했던 건은 이 지시로 YJK 자신이 처리한 셈이다.
+- 결정:
+  - Finance-lab-Manager 주간 루틴은 일요일 22:30 KST다. cron `30 22 * * 0`, Asia/Seoul. 루틴 이름 `finance-lab 주간 지식 루프`, ID `cmwcaft5z04ab07s732rouzxl`, 다음 실행 2026-11-15 22:30 KST.
+  - 순서는 22:00 System-Manager → 22:30 Finance-lab-Manager → 23:00 grok bot이다. 22:30 실행의 창은 30분이고, 커밋·push를 먼저 끝낸 뒤 YJK 보고를 쓴다.
+  - 루틴의 일은 실험이 아니라 정리·분류·질문이다. `knowledge/`, `weekly/`, `ideas/`, `exchange/index.md`, `OPERATIONS.md`, `decisions.md`를 쓴다. `projects/`는 각 봇 몫이므로 대신 쓰지 않는다.
+  - 이관 요청 보류는 유지한다. 657줄 목록은 참고 인용만 한다.
+- 결과: OPERATIONS.md §2의 22:30 행, §5의 설정 위치·생성 기록을 고쳤다. 작성은 Finance-lab-Manager.
