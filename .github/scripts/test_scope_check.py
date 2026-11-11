@@ -137,13 +137,15 @@ class ScopeCheckTest(unittest.TestCase):
 
     # 2-1. YJK 승인 정리는 요청 파일 이동 허용 (D-0015)
     def test_yjk_approved_request_move_passes(self):
-        self.repo.run("mv", "exchange/requests/system-manager/20261111-0250-scope-check.md", "exchange/requests/20261111-0250-scope-check.md")
+        os.makedirs(os.path.join(self.repo.path, "exchange/requests/grok-bot"), exist_ok=True)
+        self.repo.run("mv", "exchange/requests/system-manager/20261111-0250-scope-check.md", "exchange/requests/grok-bot/20261111-0250-scope-check.md")
         self.repo.commit("yjk: 요청 폴더 정리 [approved]")
         self.assertPass()
 
     # 2-2. 승인 없는 요청 파일 이동은 실패
     def test_unapproved_request_move_fails(self):
-        self.repo.run("mv", "exchange/requests/system-manager/20261111-0250-scope-check.md", "exchange/requests/20261111-0250-scope-check.md")
+        os.makedirs(os.path.join(self.repo.path, "exchange/requests/grok-bot"), exist_ok=True)
+        self.repo.run("mv", "exchange/requests/system-manager/20261111-0250-scope-check.md", "exchange/requests/grok-bot/20261111-0250-scope-check.md")
         self.repo.commit("yjk: 요청 폴더 정리")
         self.assertFail(expect=("규칙 2",))
 
