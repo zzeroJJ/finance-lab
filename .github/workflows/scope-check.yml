@@ -1,0 +1,45 @@
+# AGENTS.md §6 쓰기 권한·§8 머리말·§4 기록 규칙 사후 점검. push를 막지 않고 빨간 X로 알린다.
+name: scope-check
+on:
+  push:
+    branches: ["**"]
+permissions:
+  contents: read
+jobs:
+  scope-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 점검 범위 정하기
+        id: range
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BASE=$(git merge-base origin/main "$HEAD_SHA" 2>/dev/null || true)
+            if [ -z "$BASE" ] || [ "$BASE" = "$HEAD_SHA" ]; then
+              echo "새 브랜치: head 커밋 하나만 점검"; echo "mode=single" >> "$GITHUB_OUTPUT"
+            else
+              echo "mode=range" >> "$GITHUB_OUTPUT"; echo "range=$BASE..$HEAD_SHA" >> "$GITHUB_OUTPUT"
+            fi
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "mode=range" >> "$GITHUB_OUTPUT"; echo "range=$BEFORE..$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          else
+            echo "강제 push로 before 커밋이 없음: head 커밋 하나만 점검"; echo "mode=single" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 점검 스크립트 테스트
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: scope-check
+        env:
+          MODE: ${{ steps.range.outputs.mode }}
+          RANGE: ${{ steps.range.outputs.range }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$MODE" = "range" ]; then
+            python3 .github/scripts/scope_check.py --range "$RANGE"
+          else
+            python3 .github/scripts/scope_check.py --single "$HEAD_SHA"
+          fi
