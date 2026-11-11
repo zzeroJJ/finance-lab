@@ -10,14 +10,14 @@ updated: 2026-11-12
 > 비용·차입 민감도 장부와 국면 신호의 실시간성 감사가 둘 다 없다. 실전 책을 떠받치는 두 다리인데 확인 기록이 없다.
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`, `zzeroJJ/0001_quant` 카탈로그 2026-10-19 대조), [ideas/quant](../../ideas/quant/2026-11-11-ideas.md)
-- 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. 2026-11-12에 11건이 `projects/quant/pass-watch.md`로 이관됐지만 전부 `이관(재검증 전)`이라 재현값이 아니다.
+- 근거 등급: 2026-11-12에 스냅숏 `25fcbdf`의 `projects/quant/PASS_WATCH.md` 원문과 **직접 대조했다**(D-0017). 등급은 전부 `이관(재검증 전)`이라 재현값이 아니다.
 
 ## 확인된 것
 
 | 주장 | 근거 |
 |---|---|
-| C0 = R0187 + R0320. PASS(실전) 1개 | 목록 §0 Quant, ai-memory `projects/quant/PASS_WATCH.md` (2026-11-05) |
-| WATCH 계열은 10절. 그중 6절이 C0에 슬리브·국면·바닥신호를 얹은 변형 | 목록 §0, [ideas/quant](../../ideas/quant/2026-11-11-ideas.md) §1 |
+| C0 = R0187 + R0320. PASS(실전) 1개. 현실 CAGR 12.06% / MDD −27.9% / Sharpe ~0.72 | 원문 대조 2026-11-12: `projects/quant/PASS_WATCH.md` (2026-11-05) |
+| WATCH 계열은 10절(R0572·R0430·R0496·R0468·R0362·R0376·S1 R0387·C4 R0329·바닥보조·R0563). 그중 6절이 C0 변형 | 원문 대조 2026-11-12, [ideas/quant](../../ideas/quant/2026-11-11-ideas.md) §1 |
 | R0572(변동성 타깃 C0 절반 + 역변동성·추세 슬리브)는 WATCH 상한 | 목록 §6 |
 | 카탈로그(`0001_quant`, 2026-10-19)는 상태 문구가 더 오래됐다. 두 출처가 다르면 ai-memory가 우선 | 목록 §0 |
 

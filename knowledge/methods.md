@@ -14,3 +14,6 @@
 | 2026-11-11 | 재현이 되어도 그 시점에 그 값을 알 수 없었으면 백테스트다. 실행 가능성은 등급과 별개 축이다 | [cross/real-time-availability](cross/real-time-availability.md) |
 | 2026-11-11 | 같은 계열에 필터를 얹는 변형은 시행 수를 늘리지만 독립 정보를 늘리지 않는다(coin 앙상블 4연속 WATCH, quant C0 변형 6절) | [knowledge/coin](coin/summary.md), [knowledge/quant](quant/summary.md) |
 | 2026-11-11 | 부트스트랩 p는 재표집 방식에 따라 달라진다. `p_main = max(p_boot, p_null)`로 둘 다 보고한다 | [grading §1](../../protocol/grading.md) |
+| 2026-11-12 | 다른 곳에서 옮긴 숫자는 원문을 열어 세어 보기 전까지 "인용"으로 표시한다. 이관 목록만 믿고 쓴 요약 두 곳이 틀렸다(PASS 2건을 한 실험으로 씀, 실험 수 83→69) | [astro/summary](astro/summary.md), [D-0017](../../decisions.md) |
+| 2026-11-12 | 카탈로그 색인 판정과 `result.json` `grade` 필드는 다를 수 있다. e334는 색인 PASS·필드 WATCH(강)이고, 차이는 PREREG 결합 규칙으로 PASS를 내린 데서 온다 | [astro PASS_WATCH](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/PASS_WATCH.md), [e334 results](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e334_cross_asset/results.md) |
+| 2026-11-12 | 한 파일 안에서 총계가 두 곳에 있으면 먼저 서로 맞는지 본다. coin `PASS_WATCH.md`는 표에 PASS-cand 5건, `HOLD PASS-candidate` 절에 2건을 적는다 | [coin PASS_WATCH](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/PASS_WATCH.md) |

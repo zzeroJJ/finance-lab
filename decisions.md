@@ -174,3 +174,21 @@
   - 이 대행은 연구 봇이 자기 클론을 가질 때까지의 임시 조치다. 이후 검증·수정은 해당 프로젝트 봇이 맡는다.
   - `recession/`은 옛 기록이 없으므로 `TBD - 이전 대기`만 지운다. 주제·가설 TBD는 그대로 둔다.
 - 결과: astro 52건(+구엔진 27 참고), coin 42건, quant 11건+철회 1, recession 기록 없음. 답은 `exchange/replies/finance-lab-manager/20261112-0050-migration.md`. 작성은 Finance-lab-Manager.
+
+## D-0017 이관 숫자 원문 대조 — 오류 2건 정정 (2026-11-12)
+- 상태: 채택. D-0016의 이관 결과는 유지하고, 그 숫자를 원문과 대조한 기록을 남긴다.
+- 맥락: D-0016 시점에 `zzeroJJ/ai-memory`가 이 컨테이너 토큰으로 404였다(권한 없음). 그래서 숫자는 System-Manager가 옮긴 이관 목록을 거쳤고, 요약 문서마다 "재검증 전·인용"으로 표시했다. YJK가 2026-11-12 01:20 KST에 토큰에 저장소 접근을 추가했고, "확인해보고 e143은 아직 하지마"라고 지시했다.
+- 대조 방법: 스냅숏 `25fcbdf`의 원문을 API로 직접 읽어 셌다. `projects/astro/PASS_WATCH.md` 색인·`e143`/`e334`/`e144`/`e335` `results.md`, `projects/coin/PASS_WATCH.md`, `projects/quant/PASS_WATCH.md`, 경로 트리 2891개.
+- 결과 — 옮긴 건수는 전부 맞았다:
+  - astro 52 = PASS 2 + WATCH(강) 35 + WATCH 15. 구엔진 27 = 1 + 3 + 23. 무효 4, 제외 8. 실험 폴더 e번호 334개(총 340개), `result.json` 310개.
+  - coin 42 = PASS-cand 5 + 보류 1 + 배치 WATCH 36. 36 = 캠페인50 25 + B45 4 + B46 1 + B35 2 + B36 1 + B37 1 + B38 2. 실전 후보 표 27행·고유 34건. 누적 시행 293.
+  - quant 11 = 실전 C0 1 + WATCH 10절. C0 현실 CAGR 12.06% / MDD −27.9% / Sharpe ~0.72 그대로.
+- 결과 — 지식 요약 쪽 오류 2건을 잡아 고쳤다:
+  - `knowledge/astro/summary.md`가 PASS 2건을 "모두 e143의 표본 밖 행"이라고 썼다. 실제로는 e143(S&P 표본 밖 2행)과 e334(해외 15지수) 두 실험이다. 색인도 내 이관 목록도 e334를 PASS로 적고 있었는데 요약에서 합쳐 버렸다.
+  - `ideas/astro`가 실험 수를 83개로 썼다. 83은 카탈로그 상세 절 수이고 실험 수는 69개다(`result.json` PASS/WATCH 행 203개 기준).
+  - 천문·점성도 15건이 아니라 현재 게이트 52건 중 14건이다. 15에는 구엔진 6개와 무효 1개가 섞여 있었다.
+- 결과 — 원문 자체의 불일치 2건을 기록만 했다. 고치지 않는다:
+  - coin `PASS_WATCH.md`는 실전 후보 표에 PASS-cand 5건, `HOLD PASS-candidate` 절에 2건(R0152·R0131)을 적는다. R0064는 보류다.
+  - e334는 색인 판정 PASS, `result.json` `grade`는 WATCH(강)다. PREREG 결합 규칙으로 PASS를 내린 것이라 필드가 따라오지 않았다.
+- 금지: e143 재현은 착수하지 않는다(YJK 2026-11-12 01:18 KST). 대조와 재현은 다른 일이다.
+- 결과: `knowledge/astro|coin|quant/summary.md`, `ideas/astro/`, `projects/*/pass-watch.md` 머리말, `knowledge/methods.md` 교훈 3줄, `exchange/index.md` 막힘 항목을 고쳤다. 작성은 Finance-lab-Manager.

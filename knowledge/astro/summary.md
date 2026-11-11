@@ -6,21 +6,22 @@ updated: 2026-11-12
 # astro — 지식 요약
 
 > 요약: 마이너 트레이딩(휴장 전일·천문·달력) 계열은 시행 수가 가장 많은데, 생존 후보 52개 중 이관 시점 PASS는 2개다.
-> PASS 2개는 모두 같은 실험 e143(휴장 전일, Ariel)의 표본 밖 행이다. 천문 계열 15종은 WATCH(상한)에 머문다.
+> PASS 2건은 e143(S&P 표본 밖 2행)과 e334(같은 계열을 해외 15지수로 옮긴 실험)다. 둘 다 휴장 전일 하나의 계열이다.
+> 천문·점성 14건은 유효 PASS가 없고 최고 등급이 WATCH(강) 4건이다.
 > 남은 구멍은 "이 계열이 달력 군집과 겹치는 부분을 빼고도 남는가"다. 이걸 직접 잰 실험이 없다.
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/astro](../../ideas/astro/2026-11-11-ideas.md)
-- 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. 2026-11-12에 후보 52건이 `projects/astro/pass-watch.md`로 이관됐지만 전부 `이관(재검증 전)`이라 finance-lab 재현값이 아니다. 재검증 전에는 결론으로 쓰지 않는다.
+- 근거 등급: 2026-11-12에 스냅숏 `25fcbdf`의 `projects/astro/PASS_WATCH.md` 원문과 **직접 대조했다**(D-0017). 다만 등급 자체는 전부 `이관(재검증 전)`이고 finance-lab 재현값이 아니다. 재검증 전에는 결론으로 쓰지 않는다.
 
 ## 확인된 것
 
 | 주장 | 숫자 | 근거 |
 |---|---|---|
 | 생존 후보(색인)는 52개, PASS 2 · WATCH(강) 35 · WATCH 15 | 52 | 목록 §0 Astro, ai-memory `projects/astro/PASS_WATCH.md` 색인 |
-| PASS 2행은 모두 e143의 표본 밖(sp_oos) 행이다 | obs +23.95bp, +24.43bp, p_main 9.999e-05, n 711/575 | 목록 §5, `projects/astro/experiments/e143_ariel_preholiday/result.json` |
+| PASS 2건은 e143과 e334다. e143은 S&P 표본 밖 2행(A_PRE1·A_PRE1_XNY), e334는 같은 계열을 해외 15지수로 옮긴 실험 | obs +23.95bp·+24.43bp, p_main 9.999e-05, n 711/575 | 원문 대조: `e143/results.md`·`e334/results.md`. e334는 `result.json` `grade`가 WATCH(강)이고 PREREG 결합 규칙으로 PASS 판정 |
 | 같은 e143도 전체 표본·POOL에서는 WATCH(강)이고 NEW 쪽은 미확정·FAIL이다 | sp_all +22.85 / pool +10.76 | 같은 result.json, [protocol/example](../../protocol/example/README.md) |
-| 실험 폴더 334개, `result.json` 있는 것 310개. PASS/WATCH 행은 69개 실험 203행 | 334 / 310 / 203 | 목록 §0 |
-| 천문·점성 계열은 종류가 15개(e44~e134)인데 PASS가 없다 | — | 목록 §5, [ideas/astro](../../ideas/astro/2026-11-11-ideas.md) §1 |
+| 실험 폴더 e번호 334개(비실험 폴더 6개 포함 총 340개). `result.json` 310개. PASS/WATCH 행은 69개 실험 203행이고 행 기준 PASS는 6행 | 334 / 310 / 69·203 / 6 | 원문 대조 2026-11-12(경로 트리 집계) |
+| 천문·점성은 현재 게이트 52건 중 14건. 유효 PASS 0, 최고 등급 WATCH(강) 4건(e87·e110·e111·e129) | 14 | `PASS_WATCH.md` 색인 직접 집계(구엔진 e44·e46·e51·e56·e59·e60과 무효 e114는 제외) |
 
 ## 기각된 것
 
