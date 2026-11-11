@@ -1,6 +1,6 @@
 # finance-lab — YJK의 금융 연구 실험실
 
-> 요약: `astro`, `coin`, `quant` 연구를 한곳에서 기록하고, 나중에 같은 커밋·시드·자료 해시로 재현하기 위한 저장소입니다.
+> 요약: `astro`, `coin`, `quant`, `recession` 연구를 한곳에서 기록하고, 나중에 같은 커밋·시드·자료 해시로 재현하기 위한 저장소입니다.
 > 원자료와 대용량 파일은 넣지 않습니다. 해시는 [`data/manifest.yaml`](data/manifest.yaml)에만 남깁니다.
 > 세션 시작 시 이 파일, [AGENTS.md](AGENTS.md), 담당 프로젝트 `status.md`를 먼저 읽습니다.
 
@@ -19,6 +19,7 @@
 | 마이너 트레이딩 전략 (Astro Finance·Gann) | Rakazo | [projects/astro/status.md](projects/astro/status.md) |
 | 코인 전략 | Rakazo | [projects/coin/status.md](projects/coin/status.md) |
 | 퀀트 리서치 | Rakazo | [projects/quant/status.md](projects/quant/status.md) |
+| 경기침체(recession) 연구 | Rakazo | [projects/recession/status.md](projects/recession/status.md) |
 
 ## 지도
 

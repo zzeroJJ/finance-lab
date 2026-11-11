@@ -25,3 +25,12 @@
   - `protocol/example/`의 e143 예시는 양식 보기로만 남긴다. 원 기록 저장소가 사라졌으므로 숫자는 재검증 대상이 아니고, 검증 근거로 인용하지 않는다.
   - D-0001의 "과거 기록의 보관 장소" 항목은 이 결정으로 대체됐다.
 - 결과: `README.md`, `AGENTS.md`, `protocol/example/README.md`의 참조를 정리했다. `projects/*/status.md`의 `TBD - 이전 대기` 표기는 Rakazo가 실제 상태로 바꾼다(쓰기 권한: Rakazo).
+
+## D-0003 recession 프로젝트 추가 (2026-11-11)
+- 상태: 채택
+- 맥락: YJK가 2026-11-11에 finance-lab에 경기침체(recession) 연구 프로젝트를 추가하라고 요청했다.
+- 결정:
+  - `projects/recession/`을 다른 프로젝트와 같은 양식(status, ledger, engine-changes, pass-watch, experiments)으로 만든다. 다른 프로젝트와 섞지 않는다.
+  - 담당은 Rakazo다. 주제·가설·실험·결론은 Rakazo가 정하고, 큰 방향과 최종 결론은 YJK가 승인한다.
+  - 커밋 머리말 `recession:`은 Rakazo 주체로 본다.
+- 결과: 빈 뼈대만 만들었다(System-Manager가 YJK 요청으로 생성). 이후 `projects/recession/` 작성은 Rakazo만 한다.

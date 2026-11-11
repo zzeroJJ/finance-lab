@@ -1,6 +1,6 @@
 # AGENTS.md — finance-lab 공통 규칙
 
-> 요약: 이 저장소는 금융 연구(astro, coin, quant)의 기록과, 나중에 올 재현 가능한 코드의 집입니다. 원자료는 두지 않습니다.
+> 요약: 이 저장소는 금융 연구(astro, coin, quant, recession)의 기록과, 나중에 올 재현 가능한 코드의 집입니다. 원자료는 두지 않습니다.
 > Rakazo가 세 프로젝트의 연구와 기록을 소유하고, System-Manager는 요청이 있을 때 실행을 재현해 검증합니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
 > 한국어로 쓰고, 파일·폴더명은 영어입니다.
 
@@ -8,7 +8,7 @@
 
 | 역할 | 하는 일 | 하지 않는 일 |
 |---|---|---|
-| **Rakazo** (사용자 PC, WSL OpenCode) | `astro`, `coin`, `quant`의 주제·가설·실험·결론을 독립적으로 수행한다. 프로젝트 기록과 코드(`projects/`, `core/`, `tests/`, `data/manifest.yaml`)를 작성한다 | System-Manager의 사전 검토를 기다리지 않는다. 비밀 키를 저장소에 넣지 않는다 |
+| **Rakazo** (사용자 PC, WSL OpenCode) | `astro`, `coin`, `quant`, `recession`의 주제·가설·실험·결론을 독립적으로 수행한다. 프로젝트 기록과 코드(`projects/`, `core/`, `tests/`, `data/manifest.yaml`)를 작성한다 | System-Manager의 사전 검토를 기다리지 않는다. 비밀 키를 저장소에 넣지 않는다 |
 | **System-Manager** | 검증 요청이 오면 실행을 재현해 결과를 확인한다. `ideas/`에 가설을 제안한다(과제가 아님). `weekly/`에 주간 리뷰를 쓴다. YJK가 승인한 결정을 `decisions.md`에 기록한다 | 커밋을 상시 감시하지 않는다. 프로젝트 실험 파일·원장·코드를 대신 고치지 않는다 |
 | **YJK** | 큰 방향 전환과 최종 결론을 승인한다. 코딩·설치·환경 변경을 승인한다 | — |
 
@@ -126,7 +126,7 @@ projects/<project>/
 - 커밋 전에 `git pull --rebase`를 하고, 커밋한 뒤 **바로 push**한다.
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
-- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`, System-Manager는 `system-manager:`, YJK는 `yjk:`, Grok 쪽 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. 머리말이 없으면 자동 점검에서 실패한다.
+- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, System-Manager는 `system-manager:`, YJK는 `yjk:`, Grok 쪽 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. 머리말이 없으면 자동 점검에서 실패한다.
 - 커밋 메시지 예: `astro: e001 결과 FAIL` / `system-manager: 2026-W46 주간 리뷰`.
 
 ## 9. 검증 요청

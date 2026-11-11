@@ -1,6 +1,6 @@
 # 공유 엔진 (`core/`)
 
-> 요약: astro, coin, quant가 같이 쓸 엔진의 계획입니다. 지금은 문서만 있고 코드는 없습니다.
+> 요약: astro, coin, quant, recession이 같이 쓸 엔진의 계획입니다. 지금은 문서만 있고 코드는 없습니다.
 > 코드가 생기면 Rakazo가 이 폴더에 올리고, 실험의 `result.json`은 그 커밋 해시를 `code_commit`에 적습니다.
 
 계획하는 구성:
