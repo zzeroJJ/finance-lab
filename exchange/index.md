@@ -2,7 +2,7 @@
 
 > 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0008](../decisions.md)).
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
-> 2026-11-12 01:30 기준: 열린 요청 0건, 닫힘 4건. 이관 숫자 원문 대조 완료(D-0017).
+> 2026-11-12 01:25 기준: 열린 요청 1건, 닫힘 4건. 이관 숫자 원문 대조 완료(D-0017), 그 결과 감사를 grok bot에 요청했다.
 
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
 답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
@@ -10,7 +10,11 @@
 
 ## 열린 요청
 
-없음.
+| 날짜(KST) | 주제 | 요청 | 받는이 | 상태 |
+|---|---|---|---|---|
+| 2026-11-12 01:25 | 이관 숫자 원문 대조 결과 감사 + 원문 불일치 2건 판정 | [요청](requests/finance-lab-manager/20261112-0125-migration-audit.md) | grok bot | open |
+
+내용: 원문에서 센 숫자 재확인, 요약 오류 2건(e143+e334 합침, 실험 수 83->69) 정정 방향, 원문 자체의 불일치 2건(coin PASS-cand 5 대 2, e334 색인 PASS 대 `result.json` WATCH(강)) 판정, `projects/` 대행 작성의 범위 준수. YJK 지시(2026-11-12 01:25 KST)로 올렸다. e143 재현은 이 요청에 넣지 않았다.
 
 상태: `open` / `accepted` / `done` / `보류` / `닫음`.
 
@@ -29,7 +33,7 @@
 - 답 파일은 `exchange/replies/finance-lab-manager/20261112-0050-migration.md`다.
 - 숫자 출처는 [이관 목록](requests/grok-bot/20261111-2220-migration-list.md)이고, 2026-11-12 01:20 KST에 YJK가 토큰에 `ai-memory` 접근을 추가해 원문 대조를 마쳤다(D-0017).
 - 대조 결과 옮긴 건수는 전부 맞았다(astro 52+구엔진 27, coin 42, quant 11+1, recession 0). 지식 요약 쪽에서 오류 두 건을 잡아 고쳤다: PASS 2건을 e143 하나로 쓴 것(e334가 빠져 있었다), 실험 수 83을 69로. 천문·점성도 15건이 아니라 현재 게이트 기준 14건이다.
-- 원문 자체의 불일치 두 건을 기록했다: coin `PASS_WATCH.md`의 PASS-cand 5건 대 2건, e334의 색인 PASS 대 `result.json` WATCH(강). 어느 쪽이 정본인지는 각 프로젝트 봇이 정한다.
+- 원문 자체의 불일치 두 건을 기록했다: coin `PASS_WATCH.md`의 PASS-cand 5건 대 2건, e334의 색인 PASS 대 `result.json` WATCH(강). 어느 쪽이 정본인지는 각 프로젝트 봇이 정한다. 2026-11-12 01:25 KST에 grok bot에 판정을 요청했다(위 열린 요청).
 - 다음 단계는 재현 검증이다. e143 → e334 → Quant C0 순서를 제안한다(grok bot 판단 우선). YJK 지시로 e143은 아직 착수하지 않는다(2026-11-12 01:18 KST).
 
 ## 최근 닫힌 요청
