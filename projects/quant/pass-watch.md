@@ -2,5 +2,41 @@
 
 살아남은 PASS·WATCH 후보만 적는다. 철회·강등은 줄을 지우지 않고 이유를 남긴다.
 
+이관 기준: ai-memory `25fcbdf`(2026-11-11 스냅숏). 모든 등급은 **옛 등급**이고 `이관(재검증 전)` 상태다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
+
+숫자 출처: System-Manager가 원 파일에서 옮긴 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`). 원 저장소 `zzeroJJ/ai-memory`는 이 컨테이너 토큰으로 열리지 않아(404) 내가 직접 대조하지 못했다. 원문 대조는 접근 권한이 있는 쪽에서 한다.
+
+## 생존 후보 11건
+
+정본 목록은 원 저장소 `projects/quant/PASS_WATCH.md`(2026-11-05)다. 실전 코드는 `zzeroJJ/0001_quant`에 있다.
+
 | id | 등급 | 한 줄 요지 | 결과 |
 |---|---|---|---|
+| C0 = R0187 + R0320 | PASS(실전) · 이관(재검증 전) | 추세 우선 S&P/10Y + EY 레버리지(R0187)에 브레드스 바닥 재진입(R0320)을 붙인 운용 책. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0572 | WATCH 상한 · 이관(재검증 전) | C0 절반 + 주식/미국채/금 역변동성(36개월)·12개월 추세 필터 슬리브 절반, TV 13%, 2× 상한. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0430 | WATCH · 이관(재검증 전) | C0에 금 추세 슬리브를 섞은 혼합. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0496 EQ3T | WATCH(PASS 철회, 약함) · 이관(재검증 전) | 세 슬리브 균등, 변동성 목표 13%, 레버리지 상한 2×. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0468 9D CUT50 | WATCH · 이관(재검증 전) | 9국면 시계에서 나쁜 국면 노출 50% 축소. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0362 LB1 / TSMOM 슬리브 | WATCH · 이관(재검증 전) | 추세 모멘텀 슬리브(EQ3T 구성 요소). | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0376 TREND-ENS | WATCH · 이관(재검증 전) | 추세 앙상블 슬리브. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| S1 R0387 | WATCH 상한 · 이관(재검증 전) | C0에 추세 앙상블을 위성으로 얹음. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| C4 R0329 / R0283-ETF | WATCH(위험조정만, 계열 닫힘) · 이관(재검증 전) | C0 + R0273 ETF 슬리브 조합. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| 바닥·보조 신호 (로그 유지) | 관찰(단독 교체 아님) · 이관(재검증 전) | 바닥·보조 신호 (로그 유지) | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | WATCH · 이관(재검증 전) | R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+
+합계: PASS(실전) C0 1건 + WATCH 계열 10절. 바닥·보조 신호 절에 나열된 ID: R0187, R0208, R0320, R0321, R0411, R0422, R0423, R0311, R0313, R0319, R0323.
+
+## 철회
+
+| id | 등급 | 한 줄 요지 | 결과 |
+|---|---|---|---|
+| R0567 | WATCH 철회 · 이관(재검증 전) | 회사채 추세 혼합. YJK: 회사채 매수 불가 | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+
+후보로 세지 않는다. 기록만 남긴다.
+
+## 판단이 갈린 항목
+
+- **C4/R0329**: 원 저장소는 '계열 종결(D0331)', `0001_quant` catalog(2026-10-19)는 'WATCH 전진 관찰(D0434)'. 날짜가 새로운 원 저장소 쪽(종결)을 따랐다.
+- **R0496**: catalog는 PASS 미감시 쪽 서술이 있으나 원 저장소 PASS_WATCH는 PASS 철회·약함이다. 철회를 따랐다.
+- **R0563**: 원 저장소는 2026-11-05(D0484) WATCH. catalog(2026-10-19)에는 없다.
+- catalog 전체(실전·감시·WATCH 전진 관찰·PASS 미감시·참고)는 옮기지 않았다. 더 오래된 택소노미이고 상태 문구가 원 저장소와 다르다.
