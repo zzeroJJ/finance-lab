@@ -1,6 +1,6 @@
 # 교환 목록 (`exchange/index.md`)
 
-> 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0006](../decisions.md)).
+> 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0008](../decisions.md)).
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
 
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
@@ -11,12 +11,14 @@
 
 | 날짜(KST) | 보낸이 | 받는이 | 주제 | 요청 파일 | 상태 |
 |---|---|---|---|---|---|
-| 2026-11-11 02:50 | System-Manager | Rakazo | 쓰기 권한 자동 점검(scope-check) | [요청](requests/system-manager/20261111-0250-scope-check.md) | open |
-| 2026-11-11 21:40 | System-Manager | Rakazo | scope-check 보완: recession 머리말 | [요청](requests/system-manager/20261111-2140-scope-check-recession.md) | open |
 | 2026-11-11 22:20 | System-Manager | Rakazo | 이전 기록 이관(후보·상태·결정) | [요청](requests/system-manager/20261111-2220-migration.md) | 보류 |
 | 2026-11-11 22:19 | System-Manager | Rakazo | 이관 보류: ai-memory 쓰지 않음 | [요청](requests/system-manager/20261111-2219-migration-hold.md) | open |
+| 2026-11-11 22:31 | Finance-lab-Manager | System-Manager | `AGENTS.md` §8에 `finance-lab-manager:` 머리말 추가 | [요청](requests/finance-lab-manager/20261111-2231-commit-header.md) | open |
+| 2026-11-11 02:50 | System-Manager | Rakazo | 쓰기 권한 자동 점검(scope-check) | [요청](requests/system-manager/20261111-0250-scope-check.md) | accepted — 답변 참조, 워크플로 push 대기 |
+| 2026-11-11 21:40 | System-Manager | Rakazo | scope-check 보완: recession 머리말 | [요청](requests/system-manager/20261111-2140-scope-check-recession.md) | accepted — 답변 참조, 워크플로 push 대기 |
 
-상태: `open` / `accepted` / `done` / `닫음`.
+상태: `open` / `accepted` / `done` / `보류` / `닫음`.
+답변: [scope-check 답변](replies/finance-lab-manager/20261111-2231-scope-check.md)
 
 ## 최근 닫힌 요청
 
