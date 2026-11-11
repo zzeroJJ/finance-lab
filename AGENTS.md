@@ -69,7 +69,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 - 복사하지 말고 링크한다. 내용은 **한국어**, 파일·폴더명은 **영어**.
 - 모르는 것은 `TBD`로 남긴다. 진척을 지어내지 않는다.
 - 결정은 [decisions.md](decisions.md)에 ADR로 기록하고 삭제하지 않는다. 바꿀 때는 새 결정으로 대체(`대체됨`)한다.
-- 작성 순서와 채운 예시는 [`protocol/example/README.md`](protocol/example/README.md)에 있다. 예시는 과거 Astro 실험 e143(Ariel 휴장 전일, 원 등급 PASS)을 새 양식에 옮긴 것이다. 원 기록 저장소는 2026-11-11에 삭제됐으므로([D-0002](decisions.md)) 그 숫자는 지금 재검증할 수 없다. 이 예시 자체가 검증은 아니다.
+- 작성 순서와 채운 예시는 [`protocol/example/README.md`](protocol/example/README.md)에 있다. 예시는 과거 Astro 실험 e143(Ariel 휴장 전일, 원 등급 PASS)을 새 양식에 옮긴 것이다. 원문은 보관소 `zzeroJJ/ai-memory`에 있다([D-0006](decisions.md)). 이 예시 자체가 검증은 아니다.
 
 ## 5. 재현 가능성
 

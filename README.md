@@ -4,7 +4,7 @@
 > 원자료와 대용량 파일은 넣지 않습니다. 해시는 [`data/manifest.yaml`](data/manifest.yaml)에만 남깁니다.
 > 세션 시작 시 이 파일, [AGENTS.md](AGENTS.md), 담당 프로젝트 `status.md`를 먼저 읽습니다.
 
-2026-11-11에 새로 시작했습니다. 이전 기록 보관소였던 `zzeroJJ/ai-memory`와 `zzeroJJ/rakazo-memory`는 같은 날 YJK가 삭제했으므로 참조할 곳이 없습니다([D-0002](decisions.md)). 이 저장소의 규칙은 여기 문서만으로 완결되며, 이어갈 결론·후보·엔진은 이 저장소의 `projects/`에 새로 적습니다.
+2026-11-11에 새로 시작했습니다. 과거 기록은 읽기 전용 보관소 `zzeroJJ/ai-memory`(기준 커밋 `25fcbdf`)에 있습니다([D-0006](decisions.md)). 이 저장소의 규칙은 여기 문서만으로 완결되며, 이어갈 상태·후보·결정만 이 저장소에 다시 적고 원문은 고정 링크로 가리킵니다. 유효한 옛 결정은 [D-0007](decisions.md)에 있습니다.
 
 ## 목적
 

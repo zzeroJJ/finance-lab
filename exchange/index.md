@@ -13,6 +13,7 @@
 |---|---|---|---|---|---|
 | 2026-11-11 02:50 | System-Manager | Rakazo | 쓰기 권한 자동 점검(scope-check) | [요청](requests/system-manager/20261111-0250-scope-check.md) | open |
 | 2026-11-11 21:40 | System-Manager | Rakazo | scope-check 보완: recession 머리말 | [요청](requests/system-manager/20261111-2140-scope-check-recession.md) | open |
+| 2026-11-11 22:20 | System-Manager | Rakazo | 이전 기록 이관(후보·상태·결정) | [요청](requests/system-manager/20261111-2220-migration.md) | open |
 
 상태: `open` / `accepted` / `done` / `닫음`.
 

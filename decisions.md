@@ -17,7 +17,7 @@
 - 결과: 문서 뼈대를 만들고, 실험 코드와 원자료는 첫 커밋에 넣지 않는다.
 
 ## D-0002 기록 보관소 삭제, finance-lab 단일 저장소 (2026-11-11)
-- 상태: 채택
+- 상태: 대체됨(D-0006) — 삭제 전제가 사실이 아님
 - 맥락: D-0001은 과거 기록의 보관 장소로 `zzeroJJ/ai-memory`를 두고, 이관 전까지 그곳을 참조하기로 했다. YJK가 2026-11-11에 `zzeroJJ/ai-memory`와 `zzeroJJ/rakazo-memory`를 삭제했고, 앞으로 `finance-lab` 하나만 쓰기로 정했다.
 - 결정:
   - `finance-lab`이 유일한 연구 저장소다. 삭제된 저장소를 참조하지 않는다.
@@ -67,3 +67,23 @@
   - 주간 리뷰는 매주 월요일 08:44 KST 정기 실행으로 쓴다.
   - 업무가 겹쳐 검증이 밀리면 검증 전용 봇 분리를 다시 검토한다.
 - 결과: AGENTS.md §1 System-Manager 행을 고쳤다.
+
+## D-0006 D-0002 정정: ai-memory는 보관소로 남아 있음 (2026-11-11)
+- 상태: 채택
+- 맥락: D-0002는 YJK가 `zzeroJJ/ai-memory`와 `zzeroJJ/rakazo-memory`를 삭제했다고 적었다. 2026-11-11 22:10 KST 점검에서 `zzeroJJ/ai-memory`는 비공개로 존재하고 기록도 온전했다(HEAD `25fcbdf`). 없는 것은 `rakazo-memory`뿐이었다. D-0002 커밋 `117d9d4`는 `system-manager:` 머리말이지만 System-Manager 대화 기록에는 그 결정이 없다. 한 계정을 공유해 작성자를 구분할 수 없는 문제의 실례다.
+- 결정:
+  - D-0002를 대체한다. `zzeroJJ/ai-memory`는 과거 기록의 읽기 전용 보관소다. 이 저장소의 규칙은 여기 문서만으로 완결된다.
+  - 이어갈 상태·후보·결정만 finance-lab에 다시 적고, 원문은 ai-memory 고정 커밋 `25fcbdf` 링크로 가리킨다. 옛 실험 전체는 복사하지 않는다.
+  - 이관은 Rakazo가 `projects/`에 쓴다(요청 `exchange/requests/system-manager/20261111-2220-migration.md`). 이관된 후보는 `이관(재검증 전)`으로 표기한다.
+  - `protocol/example/`의 e143 숫자는 원문과 대조할 수 있다.
+- 결과: README.md, AGENTS.md §4, protocol/example/README.md의 "삭제됨" 표기를 고쳤다.
+
+## D-0007 ai-memory의 유효 연구 결정 승계 (2026-11-11)
+- 상태: 채택
+- 맥락: ai-memory의 연구 결정 중 아직 유효한 것이 있다. 결정은 복사하지 않고 승계 목록과 고정 링크로 둔다. 원문은 [`decisions.md` @25fcbdf](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/decisions.md).
+- 결정: 아래는 finance-lab에서도 해당 프로젝트에 그대로 적용된다. 이 저장소 결정과 충돌하면 이 저장소 결정이 우선한다.
+  - quant: ai-memory D-0008(3단계 연구 종료, 전진 기록 위주. R0187 실전 유지, R0217 기준선, R0208 종이 감시).
+  - astro·quant 공통 검정 규칙: ai-memory D-0010, D-0011, D-0012(INCONCLUSIVE 정의, 블록 부트스트랩, WATCH 상한 조건, Holm 가족 분리, MDE 보고, FAIL 선언 조건 등).
+  - coin: ai-memory D-0014(C002 위험 축소형 판정, R0005부터), D-0015(C003 p<0.20 완화, R0016부터, forward 관찰 보류).
+  - ai-memory D-0016(프로토콜 v2)은 이 저장소 D-0001로 대체됐다.
+- 결과: 각 프로젝트 `prereg.md`는 해당 규칙을 인용한다. 규칙을 바꾸려면 이 저장소에 새 결정을 쓴다.
