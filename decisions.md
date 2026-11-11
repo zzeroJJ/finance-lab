@@ -139,3 +139,12 @@
   - 순서는 20:30 Finance-lab-Manager → 22:00 System-Manager → 23:00 grok bot 검증·감사다. 22:00이면 23:00 앞이라 순서는 유지된다.
   - 도커 점검 보고 원칙은 D-0011 그대로다. 문제가 있을 때만 YJK에게 알리고 정상이면 `log/system-manager/`에 한 줄만 남긴다.
 - 결과: OPERATIONS.md §2·§5의 시각을 22:00으로 고쳤다. 이 결정은 YJK 직접 지시를 기록한 것이고, 작성은 Finance-lab-Manager다.
+
+## D-0013 Finance-lab-Manager 일 20:30 루틴은 YJK가 직접 만든다 (2026-11-12)
+- 상태: 채택. D-0011·D-0012의 일정 값을 바꾸지 않는다. 만드는 주체만 정한다.
+- 맥락: 일요일 20:30 Finance-lab-Manager 점검 루틴이 D-0011 이후 비어 있었다(D-0012에서도 값만 확정). 2026-11-12 00:39 KST에 YJK가 직접 만들기로 했고, System-Manager가 그 사실을 알렸다. 봇 쪽에서 대신 만들 수 없다는 점은 System-Manager가 같은 시각에 확인했다.
+- 결정:
+  - Finance-lab-Manager 일요일 20:30(cron 30 20 * * 0, Asia/Seoul) 루틴은 YJK가 Rakazo 앱에서 직접 만든다. 봇끼리 대신 만들지 않는다.
+  - 루틴이 생기기 전까지 OPERATIONS.md §2의 20:30 행은 목표 시각이다. 실제 실행은 붙지 않는다.
+  - 순서는 그대로다: 20:30 Finance-lab-Manager, 22:00 System-Manager, 23:00 grok bot.
+- 결과: OPERATIONS.md §2·§5의 대기 표기를 "YJK가 직접 만든다(2026-11-12 00:39 KST), 아직 없음"으로 고쳤다. 작성은 Finance-lab-Manager.
