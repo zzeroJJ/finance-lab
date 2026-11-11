@@ -1,7 +1,7 @@
 ---
 project: coin
 owner: Finance-lab-Manager
-updated: 2026-11-11
+updated: 2026-11-12
 ---
 # coin — 지식 요약
 
@@ -10,7 +10,7 @@ updated: 2026-11-11
 > 비용·숏·구조 사건 축이 비어 있다. 다음 관문은 더 좋은 신호가 아니라 비용을 견디는가일 가능성이 크다.
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/coin](../../ideas/coin/2026-11-11-ideas.md)
-- 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. `projects/coin/`에 실험이 아직 없으므로 finance-lab 재현값이 아니다.
+- 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. 2026-11-12에 42건이 `projects/coin/pass-watch.md`로 이관됐지만 전부 `이관(재검증 전)`이라 재현값이 아니다.
 
 ## 확인된 것
 

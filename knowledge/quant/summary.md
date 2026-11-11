@@ -1,7 +1,7 @@
 ---
 project: quant
 owner: Finance-lab-Manager
-updated: 2026-11-11
+updated: 2026-11-12
 ---
 # quant — 지식 요약
 
@@ -10,7 +10,7 @@ updated: 2026-11-11
 > 비용·차입 민감도 장부와 국면 신호의 실시간성 감사가 둘 다 없다. 실전 책을 떠받치는 두 다리인데 확인 기록이 없다.
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`, `zzeroJJ/0001_quant` 카탈로그 2026-10-19 대조), [ideas/quant](../../ideas/quant/2026-11-11-ideas.md)
-- 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. `projects/quant/`에 실험이 아직 없으므로 재현값이 아니다.
+- 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. 2026-11-12에 11건이 `projects/quant/pass-watch.md`로 이관됐지만 전부 `이관(재검증 전)`이라 재현값이 아니다.
 
 ## 확인된 것
 
