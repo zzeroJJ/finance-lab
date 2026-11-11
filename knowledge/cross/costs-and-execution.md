@@ -5,7 +5,7 @@
 > 실전에 가까운 프로젝트일수록 이 구멍이 비싸다. 순서는 "비용 격자 장부 먼저, 등급은 그다음"이다.
 
 - 관련 프로젝트: coin, quant, astro, recession
-- 근거: [migration-list](../../exchange/requests/system-manager/20261111-2220-migration-list.md) §0·§6, [grading §4](../../protocol/grading.md)(coin 위험 축소형 관문), [ideas/coin](../../ideas/coin/2026-11-11-ideas.md) C1, [ideas/quant](../../ideas/quant/2026-11-11-ideas.md) Q1
+- 근거: [migration-list](../../exchange/requests/grok-bot/20261111-2220-migration-list.md) §0·§6, [grading §4](../../protocol/grading.md)(coin 위험 축소형 관문), [ideas/coin](../../ideas/coin/2026-11-11-ideas.md) C1, [ideas/quant](../../ideas/quant/2026-11-11-ideas.md) Q1
 
 ## 지금 상태
 

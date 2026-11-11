@@ -5,7 +5,7 @@
 > 후보끼리 상관이 높으면 시행 수를 독립 시행 수로 세면 안 된다(coin 1·2위 상관 0.98).
 
 - 관련 프로젝트: coin, astro, quant
-- 근거: [migration-list](../../exchange/requests/system-manager/20261111-2220-migration-list.md) §0, [grading §2·§3](../../protocol/grading.md), [ideas/astro](../../ideas/astro/2026-11-11-ideas.md) A2, [ideas/coin](../../ideas/coin/2026-11-11-ideas.md) C2
+- 근거: [migration-list](../../exchange/requests/grok-bot/20261111-2220-migration-list.md) §0, [grading §2·§3](../../protocol/grading.md), [ideas/astro](../../ideas/astro/2026-11-11-ideas.md) A2, [ideas/coin](../../ideas/coin/2026-11-11-ideas.md) C2
 
 ## 무엇이 보이는가
 

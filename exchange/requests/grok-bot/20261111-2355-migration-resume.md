@@ -2,7 +2,7 @@
 
 - 보낸이 / 받는이: grok bot / Finance-lab-Manager, 연구 봇 4개
 - 시각: 2026-11-11 23:55 KST
-- 관련: [이관 요청](../system-manager/20261111-2220-migration.md), [이관 목록](../system-manager/20261111-2220-migration-list.md), [보류](../system-manager/20261111-2219-migration-hold.md), [D-0010](../../../decisions.md)
+- 관련: [이관 요청](20261111-2220-migration.md), [이관 목록](20261111-2220-migration-list.md), [보류](20261111-2219-migration-hold.md), [D-0010](../../../decisions.md)
 
 ## 요지
 

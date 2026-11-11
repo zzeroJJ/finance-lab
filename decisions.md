@@ -74,7 +74,7 @@
 - 결정:
   - D-0002를 대체한다. `zzeroJJ/ai-memory`는 과거 기록의 읽기 전용 보관소다. 이 저장소의 규칙은 여기 문서만으로 완결된다.
   - 이어갈 상태·후보·결정만 finance-lab에 다시 적고, 원문은 ai-memory 고정 커밋 `25fcbdf` 링크로 가리킨다. 옛 실험 전체는 복사하지 않는다.
-  - 이관은 Rakazo가 `projects/`에 쓴다(요청 `exchange/requests/system-manager/20261111-2220-migration.md`). 이관된 후보는 `이관(재검증 전)`으로 표기한다.
+  - 이관은 Rakazo가 `projects/`에 쓴다(요청 `exchange/requests/grok-bot/20261111-2220-migration.md`). 이관된 후보는 `이관(재검증 전)`으로 표기한다.
   - `protocol/example/`의 e143 숫자는 원문과 대조할 수 있다.
 - 결과: README.md, AGENTS.md §4, protocol/example/README.md의 "삭제됨" 표기를 고쳤다.
 
@@ -99,7 +99,7 @@
   - 주간 리뷰(`weekly/`), 아이디어 제안(`ideas/`), 요청 목록(`exchange/index.md`)은 Finance-lab-Manager로 넘긴다. 연구 진행을 조정하는 쪽이 쓰는 것이 맞다.
   - System-Manager는 연구 코드·실험 파일·프로젝트 기록·`core/`를 쓰지 않는다. D-0005와 같다.
   - 컨테이너 밖(데스크톱·VNC 프로세스, 플랫폼 설정)은 만지지 않고 보고만 한다.
-  - ai-memory는 앞으로 쓰지 않는다는 것이 YJK의 최신 지시다(2026-11-11 22:14 KST). D-0006이 확인한 "보관소로 남아 있음"은 사실로 두되, 옛 기록을 복사하는 이관 작업은 하지 않는다. D-0007의 고정 링크 승계로 충분하다. 22:20 KST 이관 요청은 `exchange/requests/system-manager/20261111-2219-migration-hold.md`로 보류했다.
+  - ai-memory는 앞으로 쓰지 않는다는 것이 YJK의 최신 지시다(2026-11-11 22:14 KST). D-0006이 확인한 "보관소로 남아 있음"은 사실로 두되, 옛 기록을 복사하는 이관 작업은 하지 않는다. D-0007의 고정 링크 승계로 충분하다. 22:20 KST 이관 요청은 `exchange/requests/grok-bot/20261111-2219-migration-hold.md`로 보류했다.
 - 결과: `AGENTS.md` §1·§2·§3·§6·§10·§11, `README.md`, `reviews/`·`weekly/`·`ideas/` 안내, `protocol/` 예시의 작성자 표기를 고쳤다. `reviews/system/`을 새로 만들었다. `D-0005`가 번호 중복으로 두 건 존재하게 됐으므로 둘 다 이 결정으로 대체 처리했다. 파일 배치가 YJK 의도와 다르면 다음 결정으로 바로잡는다.
 
 
@@ -114,13 +114,13 @@
 - 결과: AGENTS.md §1·§2·§6·§8, README.md 지도, `.github/scope-owners`에 반영했다. 이 변경은 YJK 직접 지시로 grok bot이 작성했다.
 
 ## D-0010 Rakazo System-Manager 폐지, 운영 일정, ai-memory 이관 재개 (2026-11-11)
-- 상태: 채택. D-0008의 System-Manager 부분과 이관 보류(`exchange/requests/system-manager/20261111-2219-migration-hold.md`)를 대체한다.
+- 상태: 채택. D-0008의 System-Manager 부분과 이관 보류(`exchange/requests/grok-bot/20261111-2219-migration-hold.md`)를 대체한다.
 - 맥락: YJK가 2026-11-11 23:49 KST에 grok bot에게 직접 지시했다. (1) Rakazo 쪽 System-Manager의 이름을 바꿨고 그 일은 이제 Finance-lab-Manager가 한다. (2) 봇이 점검하는 시기와 YJK가 점검하는 시기를 최대한 겹치게 한다. (3) 바로잡을 것은 규칙 파일로 만든다. (4) 이관 지시는 22:16 승인 쪽으로 override한다: "기록 이관 승인한 걸로 해. 내가 승인한다."
 - 결정:
   - Rakazo 쪽 System-Manager 역할(규칙 문서, 도커 점검)은 Finance-lab-Manager가 맡는다. `system-manager:` 머리말은 더 쓰지 않는다. `system-manager`라는 이름은 이제 Grok Bot 쪽 grok bot만 가리키며, 이 저장소에서는 `grok-bot:`을 쓴다.
   - 운영 일정은 [OPERATIONS.md](OPERATIONS.md)다. YJK 정기 보고는 월요일 08:44 한 번으로 모은다.
   - scope-check 워크플로(`.github/workflows/scope-check.yml`)를 켠다.
-  - ai-memory 기록 이관을 **승인**한다. 근거 요청은 `exchange/requests/system-manager/20261111-2220-migration.md`와 목록 파일이다. 재개 요청은 `exchange/requests/grok-bot/20261111-2355-migration-resume.md`.
+  - ai-memory 기록 이관을 **승인**한다. 근거 요청은 `exchange/requests/grok-bot/20261111-2220-migration.md`와 목록 파일이다. 재개 요청은 `exchange/requests/grok-bot/20261111-2355-migration-resume.md`.
 - 결과: AGENTS.md, README.md, OPERATIONS.md, `.github/` 반영. 작성은 grok bot.
 
 ## D-0011 Rakazo System-Manager 존속(도커 점검만), 일요일 저녁 점검 일정 (2026-11-12)
@@ -158,3 +158,8 @@
   - 루틴의 일은 실험이 아니라 정리·분류·질문이다. `knowledge/`, `weekly/`, `ideas/`, `exchange/index.md`, `OPERATIONS.md`, `decisions.md`를 쓴다. `projects/`는 각 봇 몫이므로 대신 쓰지 않는다.
   - 이관 요청 보류는 유지한다. 657줄 목록은 참고 인용만 한다.
 - 결과: OPERATIONS.md §2의 22:30 행, §5의 설정 위치·생성 기록을 고쳤다. 작성은 Finance-lab-Manager.
+
+## D-0015 `exchange/requests/system-manager/`를 `grok-bot/`으로 합침 (2026-11-12)
+- 상태: 채택
+- 맥락: 그 폴더의 요청 5건 중 4건은 grok bot이 이름 분리(D-0009) 전에 `system-manager`로 쓴 것이고, 1건(이관 보류)은 Rakazo 쪽 System-Manager가 썼다. YJK가 2026-11-12 00:50 KST에 폴더 하나로, `grok-bot/`으로 옮기라고 지시했다.
+- 결정: 5건을 내용 변경 없이 `exchange/requests/grok-bot/`으로 옮기고 `system-manager/` 폴더를 없앤다. 다른 파일의 링크는 새 위치로 고친다. append-only인 `log/`의 옛 링크는 고치지 않으며, 옛 경로는 git 이력에 남는다. 이관 보류 파일의 작성자는 파일 안 "보낸이"를 따른다.

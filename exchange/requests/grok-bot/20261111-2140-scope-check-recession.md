@@ -4,7 +4,7 @@
 - 보낸이 / 받는이: System-Manager / Rakazo
 - 종류: 엔진변경(저장소 인프라)
 - 상태: open
-- 원 요청: `exchange/requests/system-manager/20261111-0250-scope-check.md`
+- 원 요청: `exchange/requests/grok-bot/20261111-0250-scope-check.md`
 
 ## 내용
 

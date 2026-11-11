@@ -9,7 +9,7 @@ updated: 2026-11-11
 > PASS 2개는 모두 같은 실험 e143(휴장 전일, Ariel)의 표본 밖 행이다. 천문 계열 15종은 WATCH(상한)에 머문다.
 > 남은 구멍은 "이 계열이 달력 군집과 겹치는 부분을 빼고도 남는가"다. 이걸 직접 잰 실험이 없다.
 
-- 근거 기준: `exchange/requests/system-manager/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/astro](../../ideas/astro/2026-11-11-ideas.md)
+- 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/astro](../../ideas/astro/2026-11-11-ideas.md)
 - 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. `projects/astro/`에 실험이 아직 없으므로 finance-lab에서 재현된 값이 아니다. 재검증 전에는 결론으로 쓰지 않는다.
 
 ## 확인된 것

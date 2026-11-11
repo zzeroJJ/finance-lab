@@ -9,7 +9,7 @@ updated: 2026-11-11
 > 쌓인 것은 신호가 아니라 게이트다. 구조는 "BTC 1× 또는 현금"에 필터를 얹는 형태로 수렴했다.
 > 비용·숏·구조 사건 축이 비어 있다. 다음 관문은 더 좋은 신호가 아니라 비용을 견디는가일 가능성이 크다.
 
-- 근거 기준: `exchange/requests/system-manager/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/coin](../../ideas/coin/2026-11-11-ideas.md)
+- 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/coin](../../ideas/coin/2026-11-11-ideas.md)
 - 주의: 아래 숫자는 **이관 전 스냅숏 인용**이다. `projects/coin/`에 실험이 아직 없으므로 finance-lab 재현값이 아니다.
 
 ## 확인된 것

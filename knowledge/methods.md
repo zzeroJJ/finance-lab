@@ -7,7 +7,7 @@
 | 날짜 | 교훈 | 근거 |
 |---|---|---|
 | 2026-11-11 | 가족 Holm은 실험 안에서만 센다. 계열 전체의 위양성은 별도 분모가 필요하다 | [grading §2·§3](../../protocol/grading.md), [cross/multiple-testing](cross/multiple-testing.md) |
-| 2026-11-11 | 후보끼리 상관이 높으면 후보 수를 독립 시행 수로 세면 안 된다(coin 1·2위 상관 0.98) | [migration-list](../../exchange/requests/system-manager/20261111-2220-migration-list.md) §6 |
+| 2026-11-11 | 후보끼리 상관이 높으면 후보 수를 독립 시행 수로 세면 안 된다(coin 1·2위 상관 0.98) | [migration-list](../../exchange/requests/grok-bot/20261111-2220-migration-list.md) §6 |
 | 2026-11-11 | 이미 본 홀드아웃·이미 본 개발 구간을 다시 쓰면 독립 확인이 아니다. PASS는 표본 밖 확인이 있어야 한다 | [grading §3](../../protocol/grading.md), [AGENTS §4](../../AGENTS.md) |
 | 2026-11-11 | `MDE > δ*`면 등급을 주지 않는다. 표본이 적은 프로젝트는 δ*를 현실적으로 잡거나 등급을 포기한다 | [grading §1·§2](../../protocol/grading.md), [knowledge/recession](recession/summary.md) |
 | 2026-11-11 | 결과를 본 뒤 정의·구간·합격 기준을 바꾸면 WATCH 상한이다. 바꾼 사실을 원장에 남긴다 | [grading §3](../../protocol/grading.md) |
