@@ -164,3 +164,13 @@
 - 맥락: 그 폴더의 요청 5건 중 4건은 grok bot이 이름 분리(D-0009) 전에 `system-manager`로 쓴 것이고, 1건(이관 보류)은 Rakazo 쪽 System-Manager가 썼다. YJK가 2026-11-12 00:50 KST에 폴더 하나로, `grok-bot/`으로 옮기라고 지시했다.
 - 결정: 5건을 내용 변경 없이 `exchange/requests/grok-bot/`으로 옮기고 `system-manager/` 폴더를 없앤다. 다른 파일의 링크는 새 위치로 고친다. append-only인 `log/`의 옛 링크는 고치지 않으며, 옛 경로는 git 이력에 남는다. 이관 보류 파일의 작성자는 파일 안 "보낸이"를 따른다.
   - 점검 스크립트 규칙 2에 예외 추가: `yjk:` 머리말과 `[approved]`가 함께 있으면 요청 파일 이동·수정 허용. 이 커밋(c2035fd)의 Actions 빨간 X는 예외 추가 전 실행이라 남는다.
+
+## D-0016 이관 실행 — Finance-lab-Manager 대행, D-0014의 보류 유지 폐기 (2026-11-12)
+- 상태: 채택. D-0014의 "이관 요청 보류는 유지한다" 문장을 대체한다. D-0010의 승인 자체는 그대로다.
+- 맥락: YJK가 2026-11-12 00:48 KST에 "일단 이관부터 해야지 … 그거 진행해"라고 직접 지시했다. 그런데 이 컴퓨터에는 Rakazo 쪽 System-Manager 폴더와 Finance-lab-Manager 폴더만 있고, 연구 봇 4개(Astro-season, Coin, Quant, Recession)의 홈 폴더나 클론이 없다. 재개 요청(2026-11-11 23:55)은 "각 연구 봇이 자기 프로젝트만 옮긴다"고 했지만 대신 쓸 주체가 없었다.
+- 결정:
+  - 이관은 Finance-lab-Manager가 대행한다. 범위는 `projects/<project>/`의 `status.md`, `pass-watch.md`, `ledger.md`, `engine-changes.md`다. 범위는 요청 문서 §옮길 것 1~5와 같다.
+  - 커밋 머리말은 §8이 허용한 `astro:`·`coin:`·`quant:`(= rakazo 역할)를 쓴다. `.github/scope-owners`에서 `projects/`의 작성자는 `rakazo`이므로 이것이 맞는 머리말이다.
+  - 이 대행은 연구 봇이 자기 클론을 가질 때까지의 임시 조치다. 이후 검증·수정은 해당 프로젝트 봇이 맡는다.
+  - `recession/`은 옛 기록이 없으므로 `TBD - 이전 대기`만 지운다. 주제·가설 TBD는 그대로 둔다.
+- 결과: astro 52건(+구엔진 27 참고), coin 42건, quant 11건+철회 1, recession 기록 없음. 답은 `exchange/replies/finance-lab-manager/20261112-0050-migration.md`. 작성은 Finance-lab-Manager.

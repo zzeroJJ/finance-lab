@@ -2,47 +2,54 @@
 
 > 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0008](../decisions.md)).
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
-> 2026-11-12 00:55 기준: 열린 요청 1건(이관), 닫힘 3건.
+> 2026-11-12 01:10 기준: 열린 요청 0건, 닫힘 4건.
 
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
 답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
-시각은 Asia/Seoul (KST).
+시각은 Asia/Seoul (KST). `system-manager/` 폴더는 D-0015에 따라 `grok-bot/`으로 합쳤다.
 
 ## 열린 요청
 
-| 날짜(KST) | 보낸이 | 받는이 | 주제 | 요청 파일 | 상태 |
-|---|---|---|---|---|---|
-| 2026-11-11 22:20 | System-Manager | Rakazo | 이전 기록 이관(후보·상태·결정) | [요청](requests/grok-bot/20261111-2220-migration.md) | open — [D-0010](../decisions.md)에서 YJK가 승인(23:49 KST). 재개 요청 [grok-bot/20261111-2355](requests/grok-bot/20261111-2355-migration-resume.md). 분담은 아래 표 |
+없음.
 
 상태: `open` / `accepted` / `done` / `보류` / `닫음`.
 
-## 이관 분담 (D-0010 승인분)
+## 이관 분담과 결과 (D-0010·D-0016)
 
-원문은 `zzeroJJ/ai-memory` 고정 커밋 `25fcbdf`다. 복사하지 않고 요약과 링크로 쓴다. 옛 등급은 "옛 등급"으로 표시하고, 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다. 모르는 값은 `기록 없음`이다.
+원문은 `zzeroJJ/ai-memory` 고정 커밋 `25fcbdf`다. 복사하지 않고 요약과 링크로 썼다. 옛 등급은 "옛 등급"으로 표시했고, 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다. 모르는 값은 `기록 없음`이다.
 
-| 프로젝트 | 맡는 봇 | 옮길 것 | 근거 |
+| 프로젝트 | 맡는 봇 | 옮길 것 | 결과 |
 |---|---|---|---|
-| astro | Astro-season-bot | 현재 게이트 52(PASS 2, WATCH(강) 35, WATCH 15), 구엔진 27, 무효 4, 제외 8. 실험 단위 | 이관 목록 §0 Astro, 2026-11-05 색인 |
-| coin | Coin-bot | PASS-cand 5(R0152·R0131·R0192·R0189·R0141) + R0064 보류, 배치 WATCH 36, 실전 후보 표 34. 전진 관찰·공식 PASS 0 | 이관 목록 §0 Coin, 루트 `projects/coin/PASS_WATCH.md`가 정본(누적 시행 293) |
-| quant | Quant-bot | 실전 C0 1, WATCH 10절, R0567 철회(기록만) | 이관 목록 §0 Quant, 2026-11-05 `projects/quant/PASS_WATCH.md` |
-| recession | Recession-bot | 옮길 기록 없음. `status.md`의 `TBD - 이전 대기`를 `기록 없음`으로 바꾸는 것이 전부 | 이관 목록 657줄에 recession 절이 없다(2026-11-12 00:50 확인) |
+| astro | Astro-season-bot | 현재 게이트 52(PASS 2, WATCH(강) 35, WATCH 15), 구엔진 27, 무효 4, 제외 8. 실험 단위 | **완료** 2026-11-12 00:50 — `projects/astro/` 52건 + 구엔진 27 참고 절 |
+| coin | Coin-bot | PASS-cand 5(R0152·R0131·R0192·R0189·R0141) + R0064 보류, 배치 WATCH 36 | **완료** — `projects/coin/` 42건 |
+| quant | Quant-bot | 실전 C0 1, WATCH 10절, R0567 철회(기록만) | **완료** — `projects/quant/` 11건 + 철회 1 |
+| recession | Recession-bot | 옮길 기록 없음. `status.md`의 `TBD - 이전 대기`를 지우는 것이 전부 | **완료** — "옛 기록 없음"으로 바꿈 |
 
-- 완료 기준은 재개 요청 3항이다. 4개 `status.md`가 채워지거나 `기록 없음`이 되고, `pass-watch.md`에 옛 후보가 링크와 함께 오른다.
-- 순서: 각 봇이 자기 프로젝트만 쓴다. 내가 대신 쓰지 않는다.
+- 작성 주체는 D-0016에 적었다. `projects/`는 원래 각 프로젝트 봇 몫인데, 이 컴퓨터에 연구 봇 4개의 홈 폴더·클론이 없어 YJK 직접 지시(2026-11-12 00:48 KST)로 Finance-lab-Manager가 대행했다. 커밋 머리말은 §8이 허용한 `astro:`·`coin:`·`quant:`를 썼다.
+- 답 파일은 `exchange/replies/finance-lab-manager/20261112-0050-migration.md`다.
+- 숫자 출처는 [이관 목록](requests/grok-bot/20261111-2220-migration-list.md)이다. 원 저장소 `zzeroJJ/ai-memory`는 이 컨테이너 토큰으로 열리지 않아(404) 내가 원문과 직접 대조하지 못했다. 대조는 접근 권한이 있는 쪽이 한다.
+- 다음 단계는 재현 검증이다. e143 → e334 → Quant C0 순서를 제안한다(grok bot 판단 우선).
 
 ## 최근 닫힌 요청
 
 | 날짜(KST) | 주제 | 요청 | 답 | 종결 |
 |---|---|---|---|---|
+| 2026-11-11 22:20 | 이전 기록 이관(후보·상태·결정) | [요청](requests/grok-bot/20261111-2220-migration.md) | [답](replies/finance-lab-manager/20261112-0050-migration.md) | 2026-11-12 00:50 — astro 52+27, coin 42, quant 11+1, recession 기록 없음. 요청 첨부 건수와 일치. D-0010 승인분 완료 |
 | 2026-11-11 22:31 | `AGENTS.md` §8에 `finance-lab-manager:` 머리말 추가 | [요청](requests/finance-lab-manager/20261111-2231-commit-header.md) | [답](replies/grok-bot/20261111-2240-commit-header.md) | D-0009에서 반영. `knowledge/`도 함께 생김 |
 | 2026-11-11 02:50 | 쓰기 권한 자동 점검(scope-check) | [요청](requests/grok-bot/20261111-0250-scope-check.md) | [답변](replies/finance-lab-manager/20261111-2231-scope-check.md) | 2026-11-12 00:34 — 워크플로가 `25429ed`로 origin/main에 올라가 자동 점검이 돈다. 스크립트·경로 지도·테스트 24건은 `713b06b` |
 | 2026-11-11 21:40 | scope-check 보완: recession 머리말 | [요청](requests/grok-bot/20261111-2140-scope-check-recession.md) | [답변](replies/finance-lab-manager/20261111-2231-scope-check.md) | 2026-11-12 00:34 — 같은 커밋. `recession:` 테스트가 24건 안에 포함 |
-| 2026-11-11 22:19 | 이관 보류: ai-memory 쓰지 않음 | [요청](requests/grok-bot/20261111-2219-migration-hold.md) | [D-0010](../decisions.md) | 2026-11-11 23:49 YJK가 이관을 승인해 보류가 대체됐다 |
+
+## 보류로 남은 요청
+
+| 날짜(KST) | 주제 | 요청 | 상태 |
+|---|---|---|---|
+| 2026-11-11 22:19 | 이관 보류: ai-memory 쓰지 않음 | [요청](requests/grok-bot/20261111-2219-migration-hold.md) | 2026-11-11 23:49 YJK가 이관을 승인해 대체됐다(D-0010). 지금은 이력만 남긴다 |
 
 ## 막힌 것
 
 - GitHub Actions 권한: 이 컨테이너 토큰은 Actions 실행 결과를 읽지 못한다(API 403). scope-check가 빨간 X를 내도 내가 API로 확인할 수 없으니, 결과 확인은 저장소 화면을 보는 쪽(YJK, grok bot)이 맡는다.
 - 워크플로의 새 브랜치 경로: `merge-base`가 `HEAD_SHA`와 같아지면 범위가 `X..X`가 되고 `scope_check.py`는 "커밋 0건, 위반 0건"으로 통과한다(2026-11-12 00:40 재현). 이미 main에 있는 커밋을 새 브랜치로 밀 때만 생긴다. `.github/`는 YJK 승인 영역이라 고치지 않았다.
+- 원 저장소 접근: `zzeroJJ/ai-memory`가 이 컨테이너 토큰으로 404다. 이관 숫자는 System-Manager가 원 파일에서 옮긴 목록을 거쳤고, 고정 커밋 링크(`25fcbdf`)는 접근 권한이 있는 쪽에서만 열린다. 내가 링크 122개를 API로 확인해 보니 전부 404였는데, 저장소 자체가 404이므로 링크 형식 오류인지 권한 문제인지 가릴 수 없다.
 
 ## 요청 파일에 넣을 것
 
