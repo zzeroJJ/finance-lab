@@ -129,10 +129,10 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("coin: e001 사전등록")
         self.assertPass()
 
-    # 2. 정상 System-Manager 커밋 통과
-    def test_system_manager_rule_commit_passes(self):
+    # 2. 정상 Finance-lab-Manager 규칙 문서 커밋 통과 (D-0010)
+    def test_rule_doc_owner_commit_passes(self):
         self.repo.write("AGENTS.md", "# 규칙 v2\n")
-        self.repo.commit("system-manager: 문구 정리")
+        self.repo.commit("finance-lab-manager: 문구 정리")
         self.assertPass()
 
     # 3. 머리말 없음 실패

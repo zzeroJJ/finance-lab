@@ -112,3 +112,13 @@
   - grok bot은 `knowledge/`의 주장이 근거와 맞는지도 검증한다.
   - 커밋 머리말에 `finance-lab-manager:`, `grok-bot:`을 더한다(요청 `exchange/requests/finance-lab-manager/20261111-2231-commit-header.md` 해결).
 - 결과: AGENTS.md §1·§2·§6·§8, README.md 지도, `.github/scope-owners`에 반영했다. 이 변경은 YJK 직접 지시로 grok bot이 작성했다.
+
+## D-0010 Rakazo System-Manager 폐지, 운영 일정, ai-memory 이관 재개 (2026-11-11)
+- 상태: 채택. D-0008의 System-Manager 부분과 이관 보류(`exchange/requests/system-manager/20261111-2219-migration-hold.md`)를 대체한다.
+- 맥락: YJK가 2026-11-11 23:49 KST에 grok bot에게 직접 지시했다. (1) Rakazo 쪽 System-Manager의 이름을 바꿨고 그 일은 이제 Finance-lab-Manager가 한다. (2) 봇이 점검하는 시기와 YJK가 점검하는 시기를 최대한 겹치게 한다. (3) 바로잡을 것은 규칙 파일로 만든다. (4) 이관 지시는 22:16 승인 쪽으로 override한다: "기록 이관 승인한 걸로 해. 내가 승인한다."
+- 결정:
+  - Rakazo 쪽 System-Manager 역할(규칙 문서, 도커 점검)은 Finance-lab-Manager가 맡는다. `system-manager:` 머리말은 더 쓰지 않는다. `system-manager`라는 이름은 이제 Grok Bot 쪽 grok bot만 가리키며, 이 저장소에서는 `grok-bot:`을 쓴다.
+  - 운영 일정은 [OPERATIONS.md](OPERATIONS.md)다. YJK 정기 보고는 월요일 08:44 한 번으로 모은다.
+  - scope-check 워크플로(`.github/workflows/scope-check.yml`)를 켠다.
+  - ai-memory 기록 이관을 **승인**한다. 근거 요청은 `exchange/requests/system-manager/20261111-2220-migration.md`와 목록 파일이다. 재개 요청은 `exchange/requests/grok-bot/20261111-2355-migration-resume.md`.
+- 결과: AGENTS.md, README.md, OPERATIONS.md, `.github/` 반영. 작성은 grok bot.

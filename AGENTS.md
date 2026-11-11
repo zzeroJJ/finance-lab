@@ -2,7 +2,7 @@
 
 > 요약: 이 저장소는 금융 연구(astro, coin, quant, recession)의 기록과, 나중에 올 재현 가능한 코드의 집입니다. 원자료는 두지 않습니다.
 > Rakazo는 연구 주체이고, 지금은 `finance-lab` 섹션의 봇들(Astro-season, Coin, Quant, Recession)이 그 역할을 합니다. 연구 검증은 grok bot과 Rakazo가 합니다.
-> 총괄은 grok bot(연구 시스템)과 Finance-lab-Manager(연구 진행)가 합니다. System-Manager는 이 도커 컴퓨터가 도는지만 가끔 봅니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
+> 총괄은 grok bot(연구 시스템)과 Finance-lab-Manager(연구 진행)가 합니다. Finance-lab-Manager는 규칙 문서와 이 도커 컴퓨터 점검도 맡습니다(D-0010). 일정은 [OPERATIONS.md](OPERATIONS.md)입니다. 큰 방향과 최종 결론은 YJK가 승인합니다.
 > 한국어로 쓰고, 파일·폴더명은 영어입니다.
 
 ## 1. 역할
@@ -10,16 +10,16 @@
 | 역할 | 하는 일 | 하지 않는 일 |
 |---|---|---|
 | **프로젝트 연구 봇 4개** (Rakazo `finance-lab` 섹션: Astro-season, Coin, Quant, Recession. 실행 환경은 §11) | 각자 자기 프로젝트(`astro`, `coin`, `quant`, `recession`) 하나만 깊게 연구한다. 아이디어와 실행을 함께 한다: 가설·사전등록·실험·결론·기록. `projects/<자기 프로젝트>/`를 쓴다. 공유 코드(`core/`, `tests/`, `data/`, `env/`)는 Rakazo 공통 경로다 | 남의 프로젝트 기록을 고치지 않는다. `knowledge/`를 쓰지 않는다. 비밀 키를 저장소에 넣지 않는다 |
-| **grok bot** (Grok Bot 쪽 System-Manager) | 연구 시스템 총괄: Finance-lab-Manager와 4개 연구 봇이 하는 연구를 **검증·평가하고 안정성을 강화**한다. 규칙이 지켜지는지, PASS·WATCH 후보의 방법론·통계가 맞는지(재현 포함), `knowledge/` 요약이 원 기록과 맞는지, 열린 요청이 제대로 닫히는지 본다. 검증하며 보이는 부족한 점을 제안한다. `reviews/compliance/`, `reviews/research/`, `exchange/replies/grok-bot/`, `log/grok-bot/`에 쓴다 | 연구 방향을 정하지 않는다. 연구 결과의 숫자나 `knowledge/`를 대신 고치지 않는다 |
-| **Finance-lab-Manager** (Rakazo 연구 총괄) | 4개 연구 봇이 실제로 무엇을 하는지 모아서 본다. 연구와 결이 다른 **지식과 요약본**을 `knowledge/`에 쌓는다(프로젝트 요약, 프로젝트를 가로지르는 지식, 방법 교훈). `projects/*/status.md`의 초점·우선순위를 제안하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다 | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다. 원 기록에 없는 숫자를 `knowledge/`에 만들지 않는다 |
-| **System-Manager** | 이 도커 컴퓨터가 도는지만 가끔 본다: 디스크·메모리·부하, Xvfb·fluxbox 데스크톱, 브라우저, noVNC `:6080`, 컨트롤 API `:7070`. 결과는 `log/system-manager/`에 Append. 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`) 유지 | 연구 코드·실험 파일·프로젝트 기록을 쓰지 않는다. 커밋을 감시하지 않는다. 규칙 위반을 대신 고치지 않는다 |
+| **grok bot** (Grok Bot의 System-Manager) | 연구 시스템 총괄: Finance-lab-Manager와 4개 연구 봇이 하는 연구를 **검증·평가하고 안정성을 강화**한다. 규칙이 지켜지는지, PASS·WATCH 후보의 방법론·통계가 맞는지(재현 포함), `knowledge/` 요약이 원 기록과 맞는지, 열린 요청이 제대로 닫히는지 본다. 검증하며 보이는 부족한 점을 제안한다. `reviews/compliance/`, `reviews/research/`, `exchange/replies/grok-bot/`, `log/grok-bot/`에 쓴다 | 연구 방향을 정하지 않는다. 연구 결과의 숫자나 `knowledge/`를 대신 고치지 않는다 |
+| **Finance-lab-Manager** (Rakazo 연구 총괄) | 4개 연구 봇이 실제로 무엇을 하는지 모아서 본다. 연구와 결이 다른 **지식과 요약본**을 `knowledge/`에 쌓는다(프로젝트 요약, 프로젝트를 가로지르는 지식, 방법 교훈). `projects/*/status.md`의 초점·우선순위를 제안하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다. 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`, `OPERATIONS.md`)를 유지하고, 이 도커 컴퓨터가 도는지 점검한다 | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다. 원 기록에 없는 숫자를 `knowledge/`에 만들지 않는다 |
+| (옛 **System-Manager**, D-0010으로 폐지) | Rakazo 쪽 System-Manager 역할은 Finance-lab-Manager가 흡수했다. `log/system-manager/`는 옛 기록 보관이다 | — |
 | **YJK** | 큰 방향 전환과 최종 결론을 승인한다. 코딩·설치·환경 변경을 승인한다 | — |
 
-봇은 연구자다. 문제는 우회하지 않고 보고한다. 실행 환경과 승인 범위는 §11을 따른다. System-Manager는 연구 코드를 쓰지 않는다.
+봇은 연구자다. 문제는 우회하지 않고 보고한다. 실행 환경과 승인 범위는 §11을 따른다. Finance-lab-Manager는 연구 코드를 쓰지 않는다.
 
 ## 2. 작업 루프
 
-커밋의 규칙 준수는 grok bot이, 진행 조정은 Finance-lab-Manager가 본다. System-Manager는 이 저장소의 커밋을 읽지 않고, 이 컴퓨터 상태를 물을 때만 들여다본다. 연구 검증은 grok bot과 Rakazo(연구 봇)가 한다.
+커밋의 규칙 준수는 grok bot이, 진행 조정은 Finance-lab-Manager가 본다. 연구 검증은 grok bot과 Rakazo(연구 봇)가 한다.
 
 ### 안쪽 루프 (Rakazo, 매일)
 
@@ -31,22 +31,22 @@
 
 ### 연구 검증 (grok bot·Rakazo, PASS·WATCH 후보일 때)
 
-검증 주체는 grok bot과 Rakazo(연구 봇)다. System-Manager는 연구 검증에 관여하지 않는다.
+검증 주체는 grok bot과 Rakazo(연구 봇)다.
 
 1. 요청자는 `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`를 남긴다. 올린 뒤 고치지 않는다.
 2. 검증자는 prereg와 결과를 대조하고, 누수·과최적화를 점검하고, `result.json`의 코드 커밋·시드·자료 해시·환경으로 실행을 재현한다.
 3. 답은 `exchange/replies/<답하는이>/`와 `reviews/research/<project>/<expid>.md`에 쓴다. grok bot이 저장소에 직접 push하지 못하면 Rakazo가 원문을 그대로 옮겨 적고 누가 썼는지 밝힌다.
 4. 검증을 통과한 최종 결론은 YJK 승인 후 `decisions.md`에 기록한다.
 
-### 시스템 점검 (System-Manager, 가끔)
+### 시스템 점검 (Finance-lab-Manager, 주 1회 + 이상할 때)
 
-고정 주기는 없다. YJK가 물을 때, 또는 화면·브라우저가 이상해 보일 때 돈다.
+일요일 주간 정리 전에 한 번 돌고([OPERATIONS.md](OPERATIONS.md)), YJK가 물을 때나 화면·브라우저가 이상해 보일 때도 돈다.
 
 1. 디스크·메모리·부하를 본다.
 2. 데스크톱(Xvfb `:1`, fluxbox), 브라우저, noVNC `:6080`, 컨트롤 API `:7070` 응답을 확인한다.
-3. 결과는 `log/system-manager/YYYY-MM.md`에 한 줄로 Append한다. 표가 필요한 점검만 `reviews/system/YYYY-MM-DD.md`에 쓴다.
+3. 결과는 `log/finance-lab-manager/YYYY-MM.md`에 한 줄로 Append한다. 표가 필요한 점검만 `reviews/system/YYYY-MM-DD.md`에 쓴다.
 4. 컨테이너 안에서 고칠 수 있는 것은 고치고, 데스크톱·VNC 프로세스나 플랫폼 설정은 건드리지 않고 보고한다.
-5. 연구 규칙 위반을 보면 고치지 않고 grok bot과 Finance-lab-Manager에 알린다. 감사와 수정은 그쪽 몫이다.
+5. 연구 규칙 위반을 보면 고치지 않고 grok bot에 알린다. 감사는 grok bot, 수정은 작성자 몫이다.
 
 ### 지식 루프 (Finance-lab-Manager, 주 1회 이상)
 
@@ -58,13 +58,17 @@
 
 ### 바깥 루프 (주 1회, Finance-lab-Manager)
 
-한 주분의 원장, 실패, 리뷰, 열린 요청을 `weekly/YYYY-Www.md`로 종합하고, `ideas/<project>/`에 새 가설을 제안한다. 채택·거절은 해당 프로젝트 봇이 정하고 `ledger.md`에 남긴다. System-Manager는 이 루프에 참여하지 않는다.
+한 주분의 원장, 실패, 리뷰, 열린 요청을 `weekly/YYYY-Www.md`로 종합하고, `ideas/<project>/`에 새 가설을 제안한다. 채택·거절은 해당 프로젝트 봇이 정하고 `ledger.md`에 남긴다.
 
 ## 3. 세션 규칙
 
 1. 작업은 **자기 클론**에서만 한다. 클론을 공유하지 않는다.
 2. **시작**: [README.md](README.md), 이 파일, 담당 프로젝트의 `status.md`를 읽는다. 검증·주간 리뷰라면 해당 `ledger.md`와 열린 요청도 본다.
-3. **종료**: Rakazo는 `status.md` 맨 위 3줄 요약과 frontmatter `updated`를 갱신하고, `log/rakazo/YYYY-MM.md`(봇별로 나눌 때는 `log/<봇>-bot/YYYY-MM.md`)에 한 줄을 **추가**한다. System-Manager는 자기가 고친 규칙 문서, `log/system-manager/YYYY-MM.md`, `reviews/system/`만 갱신한다.
+3. **종료**: Rakazo는 `status.md` 맨 위 3줄 요약과 frontmatter `updated`를 갱신하고, `log/rakazo/YYYY-MM.md`(봇별로 나눌 때는 `log/<봇>-bot/YYYY-MM.md`)에 한 줄을 **추가**한다. Finance-lab-Manager와 grok bot은 자기 경로(§6)와 `log/<자기>/YYYY-MM.md`만 갱신한다.
+
+### 알림 원칙
+
+YJK에게 가는 보고는 **주 1회 월요일 아침 한 번**으로 모은다([OPERATIONS.md](OPERATIONS.md)). 그 밖의 시간에는 봇들이 YJK를 부르지 않는다. 예외는 실행이 멈추는 장애(도커 다운, 데이터 손상, 비밀 노출 의심)뿐이다. PASS 후보도 월요일 보고로 모은다.
 
 ## 4. 기록 규칙 (필수)
 
@@ -98,23 +102,23 @@ Astro 습관을 이 저장소의 기본으로 한다.
 
 | 경로 | 작성자 |
 |---|---|
-| `AGENTS.md`, `README.md`, `decisions.md`, `protocol/` | System-Manager만 |
+| `AGENTS.md`, `README.md`, `decisions.md`, `protocol/`, `OPERATIONS.md` | Finance-lab-Manager만. YJK가 다른 주체에게 직접 지시하면 그 주체가 `yjk:` 머리말로 쓴다(§8) |
 | `projects/<project>/` (`status.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | 해당 프로젝트를 맡은 Rakazo 봇만. 뼈대만 새로 만드는 예외는 YJK 요청 + `decisions.md` 근거가 있을 때만 |
-| `core/`, `tests/`, `data/manifest.yaml`, `data/fetch/` | Rakazo만 (코드·스키마). System-Manager는 쓰지 않는다 |
+| `core/`, `tests/`, `data/manifest.yaml`, `data/fetch/` | Rakazo 연구 봇만 (코드·스키마) |
 | `env/` | 설명 문서만. 비밀 값은 넣지 않는다. 갱신은 Rakazo |
 | `exchange/requests/<보낸이>/` | 보낸 이. 올린 뒤 **수정 금지** |
 | `exchange/replies/<답하는이>/` | 답하는 이. 요청 경로를 적는다 |
 | `exchange/index.md` | Finance-lab-Manager만 |
 | `reviews/research/<project>/` | grok bot, Rakazo |
 | `reviews/compliance/` | grok bot만 |
-| `reviews/system/` | System-Manager만 |
+| `reviews/system/` | Finance-lab-Manager만 |
 | `ideas/<project>/` | Finance-lab-Manager만 제안. 프로젝트 봇은 파일을 고치지 않고, 채택·거절을 해당 `ledger.md`에 남긴다 |
 | `knowledge/` (`<project>/summary.md`, `cross/`, `methods.md`) | Finance-lab-Manager만. 연구 봇은 고치지 않고, 틀린 곳은 `exchange/requests/`로 알린다 |
-| `log/rakazo/`, `log/system-manager/`, `log/finance-lab-manager/`, `log/grok-bot/`, `log/<봇>-bot/` | 해당 주체만 |
+| `log/rakazo/`, `log/system-manager/`(옛 기록, 이제 Finance-lab-Manager), `log/finance-lab-manager/`, `log/grok-bot/`, `log/<봇>-bot/` | 해당 주체만 |
 | `weekly/YYYY-Www.md` | Finance-lab-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
-자동 점검은 **아직 없다**. 요청만 열려 있다([scope-check 요청](exchange/requests/system-manager/20261111-0250-scope-check.md), 상태 open). 그 전까지 이 표는 grok bot의 수동 감사로 지킨다. 위반은 작성자가 `git revert`로 되돌리고 보고한다.
+자동 점검: 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 주간 감사에서 실패 기록을 모은다.
 
 ## 7. 프로젝트 폴더 양식
 
@@ -150,8 +154,8 @@ projects/<project>/
 - 커밋 전에 `git pull --rebase`를 하고, 커밋한 뒤 **바로 push**한다.
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
-- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다. 머리말이 없으면 자동 점검에서 실패한다.
-- 커밋 메시지 예: `astro: e001 결과 FAIL` / `system-manager: 2026-W46 주간 리뷰`.
+- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다. 머리말이 없으면 자동 점검에서 실패한다.
+- 커밋 메시지 예: `astro: e001 결과 FAIL` / `finance-lab-manager: 2026-W46 주간 정리` / `grok-bot: 2026-W46 감사`. 옛 `system-manager:` 머리말은 D-0010 이후 쓰지 않는다.
 
 ## 9. 검증 요청
 
@@ -167,7 +171,7 @@ projects/<project>/
 
 ## 10. 주간 리뷰 (`weekly/YYYY-Www.md`)
 
-Finance-lab-Manager가 매주 작성한다. System-Manager는 쓰지 않는다. 필수 항목:
+Finance-lab-Manager가 매주 작성한다(일정은 [OPERATIONS.md](OPERATIONS.md)). 필수 항목:
 
 1. 프로젝트별 한 주 요약(실험 수, PASS·WATCH·FAIL·미확정)
 2. 검증 결과와 아직 열린 요청
@@ -193,7 +197,7 @@ Rakazo는 아래 두 곳 중 하나에서 연구한다. **자기 Docker 컨테�
 - 컨테이너 **밖**(사용자 PC, WSL, Windows, 호스트 Docker 설정)을 바꾸는 일, 비용이 드는 외부 서비스 가입·결제는 YJK 승인이 필요하다.
 - 공유 엔진(`core/`)이나 저장소 인프라(`.github/`)처럼 다른 프로젝트·주체에 영향이 가는 코드는 지금처럼 요청과 승인 절차를 따른다.
 - 막히면 다른 환경·도구로 몰래 바꾸지 말고, 무엇이 막혔는지 `log/rakazo/`에 남기고 YJK에게 보고한다. 컨테이너와 WSL 사이를 옮기는 것은 허용되지만, 옮긴 사실과 이유를 로그에 적는다.
-- **System-Manager의 컴퓨터**는 이 도커 컨테이너 하나다. 여기서 YJK PC의 WSL 파일시스템에 접근할 수 없다(2026-11-11 확인: `/mnt` 비어 있음, `docker.sock` 없음, 포트 22·2222·8765 닫힘). System-Manager는 연구 코드를 쓰지 않으므로 위 환경 선택의 대상이 아니다. 이 컴퓨터 점검은 [D-0006](decisions.md)에 따라 가끔만 한다.
+- **Finance-lab-Manager의 컴퓨터**는 이 도커 컨테이너 하나다. 여기서 YJK PC의 WSL 파일시스템에 접근할 수 없다(2026-11-11 확인: `/mnt` 비어 있음, `docker.sock` 없음, 포트 22·2222·8765 닫힘). Finance-lab-Manager는 연구 코드를 쓰지 않으므로 위 환경 선택의 대상이 아니다.
 
 ### 비밀
 

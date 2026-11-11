@@ -2,7 +2,7 @@
 
 > 요약: `astro`, `coin`, `quant`, `recession` 연구를 한곳에서 기록하고, 나중에 같은 커밋·시드·자료 해시로 재현하기 위한 저장소입니다.
 > 원자료와 대용량 파일은 넣지 않습니다. 해시는 [`data/manifest.yaml`](data/manifest.yaml)에만 남깁니다.
-> 총괄은 grok bot(연구 시스템)과 Finance-lab-Manager(연구 진행)가 하고, 이 도커 컴퓨터 점검은 System-Manager가 가끔 합니다.
+> 총괄은 grok bot(연구 시스템)과 Finance-lab-Manager(연구 진행)가 하고, 규칙 문서와 이 도커 컴퓨터 점검도 Finance-lab-Manager가 합니다(D-0010). 운영 일정은 [OPERATIONS.md](OPERATIONS.md)입니다.
 > 세션 시작 시 이 파일, [AGENTS.md](AGENTS.md), 담당 프로젝트 `status.md`를 먼저 읽습니다.
 
 2026-11-11에 새로 시작했습니다. 과거 기록은 읽기 전용 보관소 `zzeroJJ/ai-memory`(기준 커밋 `25fcbdf`)에 있습니다([D-0006](decisions.md)). 이 저장소의 규칙은 여기 문서만으로 완결되며, 이어갈 상태·후보·결정만 이 저장소에 다시 적고 원문은 고정 링크로 가리킵니다. 유효한 옛 결정은 [D-0007](decisions.md)에 있습니다.
@@ -35,10 +35,10 @@
 - `exchange/` — 검증 요청과 답. 목록은 [exchange/index.md](exchange/index.md)
 - `reviews/research/` — grok bot과 Rakazo의 연구 검증
 - `reviews/compliance/` — grok bot의 규칙 준수 감사
-- `reviews/system/` — System-Manager의 이 컴퓨터 상태 점검 (가끔)
+- `reviews/system/` — Finance-lab-Manager의 이 컴퓨터 상태 점검
 - `knowledge/` — Finance-lab-Manager(연구 총괄)의 지식·요약본: 프로젝트 요약, 횡단 지식, 방법 교훈
 - `ideas/` — Finance-lab-Manager의 제안. 채택·거절은 프로젝트 봇이 원장에 기록
-- `log/rakazo/`, `log/system-manager/` — append-only 작업 로그
+- `log/<주체>/` — append-only 작업 로그 (`log/system-manager/`는 옛 기록)
 - `weekly/YYYY-Www.md` — Finance-lab-Manager의 주간 리뷰
 
 ## 기억 계층

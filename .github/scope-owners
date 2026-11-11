@@ -7,13 +7,14 @@
 # 특수 경로는 이 파일이 아니라 스크립트가 처리한다: `exchange/requests/<보낸이>/`, `exchange/replies/<답하는이>/`, `log/<주체>/`는 폴더 이름이 주체다. `.github/`는 커밋 메시지에 `[approved]`(YJK 승인)가 있으면 통과한다.
 # 거버넌스 문서 README는 섹션 주체가 고친다. 새 경로는 여기에 먼저 적는다.
 
-# 규칙 문서: System-Manager만
-AGENTS.md system-manager
-README.md system-manager
-decisions.md system-manager
-protocol/ system-manager
-exchange/requests/README.md system-manager
-exchange/replies/README.md system-manager
+# 규칙 문서: Finance-lab-Manager만 (D-0010: 옛 System-Manager 역할 흡수)
+AGENTS.md finance-lab-manager
+README.md finance-lab-manager
+decisions.md finance-lab-manager
+OPERATIONS.md finance-lab-manager
+protocol/ finance-lab-manager
+exchange/requests/README.md finance-lab-manager
+exchange/replies/README.md finance-lab-manager
 
 # 연구 주체(Rakazo) 경로
 projects/ rakazo
@@ -31,7 +32,7 @@ log/finance-lab-manager/ finance-lab-manager
 knowledge/ finance-lab-manager
 
 # 연구 시스템 총괄(grok bot, D-0008): 규칙 준수 감사
-reviews/README.md grok-bot system-manager
+reviews/README.md grok-bot finance-lab-manager
 reviews/compliance/ grok-bot
 reviews/compliance/README.md grok-bot
 log/grok-bot/ grok-bot
@@ -39,6 +40,6 @@ log/grok-bot/ grok-bot
 # 검증 리뷰: grok bot과 Rakazo 둘 다
 reviews/research/ grok-bot rakazo
 
-# 이 도커 시스템 점검: System-Manager
-reviews/system/ system-manager
-log/system-manager/ system-manager
+# 이 도커 시스템 점검: Finance-lab-Manager (D-0010). log/system-manager/는 옛 기록 보관
+reviews/system/ finance-lab-manager
+log/system-manager/ finance-lab-manager
