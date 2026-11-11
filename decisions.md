@@ -130,3 +130,12 @@
   - System-Manager(Rakazo 쪽): 도커 점검만. `reviews/system/`, `log/system-manager/`, 머리말 `system-manager:`. 규칙 문서는 D-0010대로 Finance-lab-Manager.
   - 일정: 연구 봇은 주중 자유. 일요일 20:00 System-Manager, 20:30 Finance-lab-Manager, 23:00 grok bot 검증·감사 후 바로 YJK 보고.
 - 결과: AGENTS.md, README.md, OPERATIONS.md, `.github/scope-owners` 반영. 작성은 grok bot.
+
+## D-0012 System-Manager 주간 도커 점검 22:00 (2026-11-12)
+- 상태: 채택. D-0011의 일정 중 System-Manager 시각(일 20:00)만 대체한다. 나머지 순서(Finance-lab-Manager 20:30, grok bot 23:00)는 그대로다.
+- 맥락: YJK가 2026-11-12 00:31 KST에 System-Manager의 주간 점검을 "한국 시간 일요일 22:00"으로 직접 지정했다. System-Manager가 같은 시각 루틴을 만들었고(루틴 ID cmwca2j4u03jl07s7omkryolj, 생성 기록 `log/system-manager/2026-11.md` 2026-11-12 00:33 KST), OPERATIONS.md 작성자인 Finance-lab-Manager에게 표 반영을 요청했다.
+- 결정:
+  - 일요일 도커 점검은 22:00 KST다. 루틴은 Rakazo 앱의 System-Manager 루틴 `system-check`(cron `0 22 * * 0`, Asia/Seoul).
+  - 순서는 20:30 Finance-lab-Manager → 22:00 System-Manager → 23:00 grok bot 검증·감사다. 22:00이면 23:00 앞이라 순서는 유지된다.
+  - 도커 점검 보고 원칙은 D-0011 그대로다. 문제가 있을 때만 YJK에게 알리고 정상이면 `log/system-manager/`에 한 줄만 남긴다.
+- 결과: OPERATIONS.md §2·§5의 시각을 22:00으로 고쳤다. 이 결정은 YJK 직접 지시를 기록한 것이고, 작성은 Finance-lab-Manager다.
