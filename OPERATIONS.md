@@ -46,3 +46,5 @@
 | System-Manager 일 22:00(YJK 직접 지시, 2026-11-12 00:31 KST), Finance-lab-Manager 일 20:30 | Rakazo 앱의 각 봇 루틴 |
 | grok bot 일 23:00 | Grok Bot 루틴 "finance-lab 주간 감사" |
 | scope-check | GitHub Actions, push마다 자동 |
+
+- Finance-lab-Manager 루틴은 2026-11-12 00:45 KST 현재 없다(Rakazo 앱 루틴 0개). 표는 목표 시각이고 실제 실행은 루틴을 만들어야 붙는다. YJK 결정 대기.
