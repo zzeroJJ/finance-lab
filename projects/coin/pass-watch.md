@@ -4,7 +4,7 @@
 
 이관 기준: ai-memory `25fcbdf`(2026-11-11 스냅숏). 모든 등급은 **옛 등급**이고 `이관(재검증 전)` 상태다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
 
-숫자 출처: System-Manager가 원 파일에서 옮긴 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`). 원 저장소 `zzeroJJ/ai-memory`는 이 컨테이너 토큰으로 열리지 않아(404) 내가 직접 대조하지 못했다. 원문 대조는 접근 권한이 있는 쪽에서 한다.
+숫자 출처: 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`)을 거쳐 옮긴 뒤, 2026-11-12에 원 저장소 `zzeroJJ/ai-memory` `25fcbdf`의 `projects/coin/PASS_WATCH.md`와 직접 대조했다(D-0017). 42건 = 6건 + 배치 WATCH 36건이고, 36건은 캠페인50 25 + B45 4 + B46 1 + B35 2 + B36 1 + B37 1 + B38 2로 원문과 맞는다.
 
 ## PASS-candidate (전진 전까지 WATCH 상한)
 
@@ -20,6 +20,10 @@
 | R0064 | PASS-cand 보류 · 이관(재검증 전) | R0064 / 3.20 / 1.62 / 3.05 / 0.098 / PASS-cand나 노출 희소 → 보류 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/R0064_result.md) |
 
 6건 = PASS-cand 5(R0152·R0131·R0192·R0141·R0189) + 보류 1(R0064, 노출 희소).
+
+### 원문 안에서 어긋난 것
+
+- **PASS-cand 수.** 원문 `실전 후보 (우선순위)` 표는 5건에 `PASS-cand`를 달았는데(R0152·R0131·R0192·R0189·R0141), `## HOLD PASS-candidate` 절은 R0152·R0131 둘만 적고 R0064는 보류로 남긴다. 원문이 두 곳에서 다르다. 이 문서는 표 주석 5건을 따르되 R0192·R0189·R0141은 "표 주석만 PASS-cand"로 표시했다. 어느 쪽이 정본인지는 Coin-bot이 정한다.
 
 ## 배치 WATCH / WATCH-selected 36건
 
