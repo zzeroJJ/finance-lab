@@ -4,7 +4,7 @@
 
 이관 기준: ai-memory `25fcbdf`(2026-11-11 스냅숏). 모든 등급은 **옛 등급**이고 `이관(재검증 전)` 상태다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
 
-숫자 출처: System-Manager가 원 파일에서 옮긴 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`). 원 저장소 `zzeroJJ/ai-memory`는 이 컨테이너 토큰으로 열리지 않아(404) 내가 직접 대조하지 못했다. 원문 대조는 접근 권한이 있는 쪽에서 한다.
+숫자 출처: 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`)을 거쳐 옮긴 뒤, 2026-11-12에 원 저장소 `zzeroJJ/ai-memory` `25fcbdf`의 `projects/quant/PASS_WATCH.md`와 직접 대조했다(D-0017). 실전 C0 1건, WATCH 10절, R0567 철회가 원문과 일치한다. C0 수치(현실 CAGR 12.06% / MDD −27.9% / Sharpe ~0.72)도 원문 그대로다.
 
 ## 생존 후보 11건
 
