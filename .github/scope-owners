@@ -7,7 +7,7 @@
 # 특수 경로는 이 파일이 아니라 스크립트가 처리한다: `exchange/requests/<보낸이>/`, `exchange/replies/<답하는이>/`, `log/<주체>/`는 폴더 이름이 주체다. `.github/`는 커밋 메시지에 `[approved]`(YJK 승인)가 있으면 통과한다.
 # 거버넌스 문서 README는 섹션 주체가 고친다. 새 경로는 여기에 먼저 적는다.
 
-# 규칙 문서: Finance-lab-Manager만 (D-0010: 옛 System-Manager 역할 흡수)
+# 규칙 문서: Finance-lab-Manager만 (D-0010)
 AGENTS.md finance-lab-manager
 README.md finance-lab-manager
 decisions.md finance-lab-manager
@@ -40,6 +40,6 @@ log/grok-bot/ grok-bot
 # 검증 리뷰: grok bot과 Rakazo 둘 다
 reviews/research/ grok-bot rakazo
 
-# 이 도커 시스템 점검: Finance-lab-Manager (D-0010). log/system-manager/는 옛 기록 보관
-reviews/system/ finance-lab-manager
-log/system-manager/ finance-lab-manager
+# 이 도커 시스템 점검: Rakazo 쪽 System-Manager (D-0011)
+reviews/system/ system-manager
+log/system-manager/ system-manager

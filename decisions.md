@@ -122,3 +122,11 @@
   - scope-check 워크플로(`.github/workflows/scope-check.yml`)를 켠다.
   - ai-memory 기록 이관을 **승인**한다. 근거 요청은 `exchange/requests/system-manager/20261111-2220-migration.md`와 목록 파일이다. 재개 요청은 `exchange/requests/grok-bot/20261111-2355-migration-resume.md`.
 - 결과: AGENTS.md, README.md, OPERATIONS.md, `.github/` 반영. 작성은 grok bot.
+
+## D-0011 Rakazo System-Manager 존속(도커 점검만), 일요일 저녁 점검 일정 (2026-11-12)
+- 상태: 채택. D-0010의 "System-Manager 폐지"와 OPERATIONS.md 첫 일정을 대체한다.
+- 맥락: YJK가 2026-11-12 00:12~00:20 KST에 grok bot에게 정했다. Rakazo 쪽 System-Manager는 따로 두고 도커 점검만 한다. 연구 봇은 모델 한도가 넉넉하니 시간을 고정하지 않는다. 점검 루프는 비슷한 시기에, 모두 한 주 안에서 돌고, grok bot은 Finance-lab-Manager 점검이 끝난 뒤 검증·후보 점검을 매주 한다. 월간·분기 점검은 두지 않는다.
+- 결정:
+  - System-Manager(Rakazo 쪽): 도커 점검만. `reviews/system/`, `log/system-manager/`, 머리말 `system-manager:`. 규칙 문서는 D-0010대로 Finance-lab-Manager.
+  - 일정: 연구 봇은 주중 자유. 일요일 20:00 System-Manager, 20:30 Finance-lab-Manager, 23:00 grok bot 검증·감사 후 바로 YJK 보고.
+- 결과: AGENTS.md, README.md, OPERATIONS.md, `.github/scope-owners` 반영. 작성은 grok bot.
