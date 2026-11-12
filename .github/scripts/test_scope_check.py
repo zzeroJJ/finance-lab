@@ -219,6 +219,22 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("recession: 상태 갱신")
         self.assertPass()
 
+    # 9-b. 봇 이름 머리말이 자기 프로젝트·자기 로그·공유 자료를 모두 쓴다 (D-0033)
+    def test_bot_name_header_covers_project_and_log(self):
+        self.repo.append("projects/quant/ledger.md", "| q001 | WATCH |\n")
+        self.repo.commit("quant-bot: q001 원장 추가")
+        self.repo.write("log/quant-bot/2026-11.md", "- 11-13 시작\n")
+        self.repo.commit("quant-bot: q001 착수 로그")
+        self.repo.write("data/manifest.yaml", "version: 1\ndatasets: []\n")
+        self.repo.commit("quant-bot: 자료 등록")
+        self.assertPass()
+
+    # 9-c. 남의 프로젝트는 봇 이름 머리말로도 못 쓴다
+    def test_bot_name_header_cannot_touch_other_project(self):
+        self.repo.write("projects/quant/ledger.md", "| x | y |\n")
+        self.repo.commit("coin-bot: 남의 프로젝트")
+        self.assertFail(expect=("규칙 1", "담당이 아님"))
+
     # 10. 지도에 없는 경로 실패
     def test_unknown_path_fails(self):
         self.repo.write("notes/scratch.md", "메모\n")

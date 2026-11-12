@@ -24,12 +24,15 @@ APPROVED = "[approved]"
 HEADER = re.compile(r"^(?P<role>[A-Za-z0-9][A-Za-z0-9._-]*):")
 
 # 커밋 머리말 → 역할. 표에 없는 이름은 `<봇>-bot` 형태만 그 이름대로 인정한다.
+# D-0033(2026-11-13): 주체 이름은 봇 폴더 이름 하나다(astro-bot, coin-bot, quant-bot,
+# recession-bot). 짧은 이름 astro·coin·quant·recession은 2026-11-12까지의 과거 커밋
+# 호환용으로만 남긴다. 새 커밋은 짧은 이름을 쓰지 않는다.
 ROLE_ALIASES = {
+    "astro": "astro-bot",
+    "coin": "coin-bot",
+    "quant": "quant-bot",
+    "recession": "recession-bot",
     "rakazo": "rakazo",
-    "astro": "rakazo",
-    "coin": "rakazo",
-    "quant": "rakazo",
-    "recession": "rakazo",
     "system-manager": "system-manager",
     "finance-lab-manager": "finance-lab-manager",
     "yjk": "yjk",

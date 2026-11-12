@@ -1,5 +1,7 @@
 # 원자료·대용량 (해시는 data/manifest.yaml에만)
 data/raw/
+data/raw
+data/cache/
 data/**/*.csv
 
 # 비밀

@@ -354,3 +354,15 @@
 - 하지 않은 것: `0001_quant` 쓰기 권한 차단(chmod). `git status`가 인덱스 갱신에 쓰기를 하므로 읽기 전용 마운트는 오히려 오류를 만든다. 역할은 문서와 지시로 고정하고 쓰기 여부는 검사하지 않는다. 저장소 이력·카탈로그 이관도 하지 않는다(별건).
 - 결과: 이 결정, `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`, Quant-bot 지시.
 - D-0032 정정(2026-11-12 23:56 KST): 표준 작업 명령은 `git pull --ff-only origin main`이다. `origin/main` 형태는 pull에서 remote 이름으로 해석돼 실패한다. `~/shared/finance-lab-workspace.md`의 해당 줄을 고치고 네 봇에 정정을 보냈다.
+
+## D-0033 커밋 머리말은 봇 이름 하나, 원자료는 공유 저장소 하나 (2026-11-13)
+- 상태: 채택. YJK 지시(2026-11-13 00:13 KST): "머리말 봇 이름으로 바꿔. 좀 알아서 잘 정리해봐." 그리고 "data도 뭐가 자꾸 없다고 봇들이 말해주는데 왜 그러는거야?"
+- 확인 1(머리말 두 이름): 커밋 132건의 머리말이 여덟 가지로 갈렸다. finance-lab-manager 40, recession 19, yjk 15, system-manager 12, quant 10, recession-bot 9, quant-bot 8, coin 7, astro 5, grok-bot 4, astro-bot 2, coin-bot 1. 같은 봇이 `recession:`과 `recession-bot:`를 둘 다 썼다. 원인은 §8이 "`projects/`는 `quant:`, 자기 `log/`는 `quant-bot:`"으로 경로별 이름을 나눠 요구한 D-0024다. 점검기가 역할과 경로를 대조하니 봇은 두 이름을 골라 써야 했고, 그 결과가 두 이름이다.
+- 결정 1(이름 하나): 주체 이름은 봇 폴더 이름과 같은 것 하나다. 연구 봇은 `astro-bot:`·`coin-bot:`·`quant-bot:`·`recession-bot:`를 모든 경로에 쓴다. `astro-season-bot`이 아니라 `astro-bot`인 이유는 `log/astro-bot/`·`exchange/requests/astro-bot/` 폴더 이름이 이미 그것이고, 점검기가 폴더 이름으로 주체를 판정하기 때문이다.
+- 결정 2(D-0024 폐기): `projects/`와 `log/`에 이름을 나누는 규칙을 폐기했다. 짧은 이름 `astro:`·`coin:`·`quant:`·`recession:`은 2026-11-12까지의 과거 커밋 호환으로만 점검기가 인정한다(`scope_check.py`의 ROLE_ALIASES, `check_pass_watch.py`의 RESEARCH_HEADERS).
+- 결정 3(경로 지도): `projects/rakazo` 한 줄을 프로젝트별 네 줄로 쪼갰다. `projects/quant/`는 `quant-bot`만, `projects/coin/`은 `coin-bot`만 쓴다. 공유 경로(`core/`, `tests/`, `data/`, `env/`)는 네 봇 모두다. `projects/README.md`와 `.gitignore`는 Finance-lab-Manager다. `.gitignore`는 지도에 아예 없어서 지금까지 어떤 커밋이든 이 파일을 건드리면 규칙 1 위반이 났다.
+- 확인 2(원자료가 없다는 보고): `.gitignore`가 `data/raw/`와 `data/**/*.csv`를 무시한다. 그래서 원자료는 각 클론에 따로 있고, 받은 봇만 갖는다. 실제 분포는 Coin 275M(um 2,011파일 포함), Quant 3.7M(7파일), Recession 632K(4파일), Astro 0이었다. 그래서 Recession이 r001에 쓴 `DGS10.csv`·`DTB3.csv`·`F-F_Research_Data_Factors.csv`는 다른 봇 클론에 없고, Quant의 `cpiaucsl_alfred_vintages.csv`·`shiller_ie_data_monthly.csv`도 마찬가지다. Astro는 `data/raw` 자체가 없었다. 봇들이 "자료가 없다"고 보고한 것은 이 구조 때문이고, 각자 다시 받으면 해시가 달라질 수 있다.
+- 결정 4(공유 원자료 저장소): 원자료 정본을 `/home/rakazo/shared/finance-lab-data/raw` 하나로 모으고, 다섯 클론(매니저 포함)의 `data/raw`를 그곳을 가리키는 심볼릭 링크로 바꿨다. 합친 결과 파일 2,030개 287.5MB다. 매니페스트 16개 항목을 `projects/coin/experiments/C004/verify_hashes.py --all`로 대조해 16 OK 0 bad를 확인했다. 중복 2,020파일은 해시가 같아 지웠고, `SHA256SUMS.txt`만 두 클론의 내용이 달라 매니저 쪽을 남겼다(그 파일 자체가 낡아 D-0030에 적힌 대로 정본이 아니다).
+- 결정 5(앞으로): 원자료는 커밋하지 않는다. 새 자료는 공유 저장소에 받고 `data/manifest.yaml`에 해시를 등록한다. 클론마다 받지 않는다. `data/cache/`(파생 패널 등)는 클론별로 두고 gitignore한다.
+- 하지 않은 것: 과거 커밋 메시지 수정(이력 재작성). 과거 커밋은 그대로 두고 별칭으로만 통과시킨다. `astro-season-bot` 표시 이름과 `astro-bot` 폴더 이름의 불일치 정리(폴더 이름을 바꾸면 지도·로그·요청 경로가 모두 움직이므로 별건). `SHA256SUMS.txt` 재생성. 봇 클론의 미커밋 파일 정리(각 봇 몫).
+- 결과: 이 결정, `AGENTS.md` §8, `.github/scope-owners`, `.github/scripts/scope_check.py`, `protocol/check_pass_watch.py`, `.gitignore`, `.github/scripts/test_scope_check.py`(테스트 2건 추가, 32건 통과), `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`.

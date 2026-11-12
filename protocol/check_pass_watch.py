@@ -10,8 +10,9 @@ AGENTS.md §7(프로젝트 폴더 양식)의 실행 점검기다. 문서를 읽�
 
 파일 점검은 구조(머리·목차·절·표 열)와 내용 정합(등급 용어, 합계·요약 숫자, 근거 링크 형식,
 id 중복, 날짜)을 본다. `--diff`는 커밋마다 직전 커밋과 비교해 `projects/*/pass-watch.md`의
-등급·요지 변경과 행 삭제를 보고하고(`REPORT`), 연구 봇 머리말(`rakazo:`·`astro:`·`coin:`·`quant:`·
-`recession:`)이 아닌 커밋에서 나오면 위반(`FAIL`)으로 센다(AGENTS §6, D-0025).
+등급·요지 변경과 행 삭제를 보고하고(`REPORT`), 연구 봇 머리말(`astro-bot:`·`coin-bot:`·
+`quant-bot:`·`recession-bot:`, 과거 `rakazo:`·`astro:`·`coin:`·`quant:`·`recession:`)이
+아닌 커밋에서 나오면 위반(`FAIL`)으로 센다(AGENTS §6, D-0025, D-0033).
 등급 값이 맞는지 원 기록과 대조하는 일은 못 한다. 그건 사람이나 감사가 한다.
 
 종료 코드는 위반이 있으면 1, 없으면 0이다. Python 3 표준 라이브러리만 쓴다.
@@ -61,7 +62,18 @@ CAT_ROW = re.compile(r"^(?:구엔진 )?(PASS|WATCH\(강\)|WATCH)(?:-selected)? �
 PINNED = re.compile(r"^https://github\.com/zzeroJJ/(ai-memory|0001_quant)/(blob|tree)/[0-9a-f]{40}/")
 UNPINNED_OK = ("https://github.com/zzeroJJ/0001_quant",)  # 코드 저장소 루트 링크 하나만 예외
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-RESEARCH_HEADERS = ("rakazo", "astro", "coin", "quant", "recession")
+RESEARCH_HEADERS = (
+    "rakazo",
+    "astro-bot",
+    "coin-bot",
+    "quant-bot",
+    "recession-bot",
+    # 2026-11-12까지의 과거 커밋 호환(D-0033)
+    "astro",
+    "coin",
+    "quant",
+    "recession",
+)
 
 
 def split_sections(lines):
