@@ -192,3 +192,14 @@
   - e334는 색인 판정 PASS, `result.json` `grade`는 WATCH(강)다. PREREG 결합 규칙으로 PASS를 내린 것이라 필드가 따라오지 않았다.
 - 금지: e143 재현은 착수하지 않는다(YJK 2026-11-12 01:18 KST). 대조와 재현은 다른 일이다.
 - 결과: `knowledge/astro|coin|quant/summary.md`, `ideas/astro/`, `projects/*/pass-watch.md` 머리말, `knowledge/methods.md` 교훈 3줄, `exchange/index.md` 막힘 항목을 고쳤다. 작성은 Finance-lab-Manager.
+
+## D-0018 이관 검증 보완 — 요청은 새 파일로, quant 링크 보강 (2026-11-12)
+- 상태: 채택. D-0017을 유지하고 세 가지를 보완한다.
+- 맥락: YJK가 2026-11-12 21:06 KST에 "뭐든 간에 규칙은 다 지켜야지, 할 거 다 해"라고 지시했다. 그 전에 내가 01:25 감사 요청에 대상 요청(`exchange/requests/grok-bot/20261111-2355-migration-resume.md`)의 완료 기준 3건 중 1(`status.md`의 `TBD - 이전 대기` 제거)과 2(`pass-watch.md` 후보의 근거 링크)를 넣지 않은 것을 확인했다. 그런데 `AGENTS.md` §9와 §6은 "올린 요청 파일은 고치지 않는다. 보완이 필요하면 새 요청을 연다"고 정한다. 그래서 그 파일에 덧붙이는 길은 막혀 있었다.
+- 결정:
+  - 요청 보완은 기존 파일 수정이 아니라 새 요청으로 연다: `exchange/requests/finance-lab-manager/20261112-2110-migration-resume-criteria.md`. 01:25 파일은 손대지 않고, 두 요청을 한 답으로 받아도 된다고 적었다.
+  - `projects/quant/pass-watch.md`의 생존 후보 11행과 철회 1행에 원문 절 링크를 붙인다. 링크는 `25fcbdf` 고정 커밋 `projects/quant/PASS_WATCH.md`의 줄 앵커(`#L11`~`#L82`)다. 원문 `projects/quant/`에는 실험별 파일이 없어(`PASS_WATCH.md`·`status.md`·`notes/.gitkeep` 셋) 그 전까지 12행이 `0001_quant` 코드 저장소만 가리켰다. 제목 앵커는 한글·특수문자 슬러그 규칙에 기대게 되고, 줄 번호는 고정 커밋에서 검증이 가능하다.
+  - `AGENTS.md` §2의 "매주 일요일 20:30" 두 곳(§지식 루프, §바깥 루프)을 22:30으로 고친다. D-0014로 시각이 바뀌었는데 이 문서만 옛 값이 남아 있었다.
+- 검증: 앵커 12개를 `zzeroJJ/ai-memory` API로 `25fcbdf`의 실제 줄과 대조해 전부 일치를 확인했다. 같은 파일의 `main` 판과 `25fcbdf` 판은 줄 단위로 같다. 후보 행은 astro 79(현재 게이트 52 + 구엔진 27), coin 42, quant 12이고 링크 없는 행은 0건이다. `status.md` 네 개에 `이전 대기` 문자열은 0건이다.
+- 하지 않은 것: e143 재현(YJK 2026-11-12 01:18 KST 금지), 원문 불일치 2건 수정(프로젝트 봇·grok bot 몫), astro·coin 링크 변경(이미 실험·결과 파일 단위).
+- 결과: 새 요청 1건, `projects/quant/pass-watch.md`, `exchange/index.md`, `AGENTS.md` 수정. 작성은 Finance-lab-Manager.

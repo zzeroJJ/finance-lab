@@ -48,7 +48,7 @@
 4. 컨테이너 안에서 고칠 수 있는 것은 고치고, 데스크톱·VNC 프로세스나 플랫폼 설정은 건드리지 않고 보고한다.
 5. 연구 규칙 위반을 보면 고치지 않고 grok bot에 알린다. 감사는 grok bot, 수정은 작성자 몫이다.
 
-### 지식 루프 (Finance-lab-Manager, 매주 일요일 20:30)
+### 지식 루프 (Finance-lab-Manager, 매주 일요일 22:30)
 
 1. 4개 프로젝트의 `status.md`, `ledger.md`, `pass-watch.md`, `engine-changes.md`, 실험 결과와 `reviews/`를 읽는다.
 2. `knowledge/<project>/summary.md`를 갱신한다: 확인된 것, 기각된 것, 열린 질문, 다음 초점. 각 주장에 근거(실험 ID·파일 링크)를 단다.
@@ -56,7 +56,7 @@
 4. 지식은 결론이 아니라 **요약과 해석**이다. 등급·숫자는 원 기록을 따르고, 원 기록과 다르면 원 기록이 우선이다.
 5. grok bot은 검증 때 `knowledge/`의 주장이 근거 파일과 맞는지 대조해 `reviews/compliance/`에 남긴다.
 
-### 바깥 루프 (Finance-lab-Manager 매주 일요일 20:30, 이어서 grok bot 23:00 검증·감사)
+### 바깥 루프 (Finance-lab-Manager 매주 일요일 22:30, 이어서 grok bot 23:00 검증·감사)
 
 한 주분의 원장, 실패, 리뷰, 열린 요청을 `weekly/YYYY-Www.md`로 종합하고, `ideas/<project>/`에 새 가설을 제안한다. 채택·거절은 해당 프로젝트 봇이 정하고 `ledger.md`에 남긴다.
 
