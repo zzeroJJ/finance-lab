@@ -353,3 +353,4 @@
 - 결정 3(앞선 문서 정정): `~/shared/finance-lab-workspace.md`의 "다른 저장소(예: `0001_quant`)를 쓰는 봇은 프로젝트 이름 그대로 둔다" 항목은 폐기한다. 그 문장이 별도 저장소를 작업장으로 허용하고 있었다.
 - 하지 않은 것: `0001_quant` 쓰기 권한 차단(chmod). `git status`가 인덱스 갱신에 쓰기를 하므로 읽기 전용 마운트는 오히려 오류를 만든다. 역할은 문서와 지시로 고정하고 쓰기 여부는 검사하지 않는다. 저장소 이력·카탈로그 이관도 하지 않는다(별건).
 - 결과: 이 결정, `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`, Quant-bot 지시.
+- D-0032 정정(2026-11-12 23:56 KST): 표준 작업 명령은 `git pull --ff-only origin main`이다. `origin/main` 형태는 pull에서 remote 이름으로 해석돼 실패한다. `~/shared/finance-lab-workspace.md`의 해당 줄을 고치고 네 봇에 정정을 보냈다.
