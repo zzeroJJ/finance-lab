@@ -18,7 +18,7 @@
 |---|---|---|---|
 | A1 | `e31_whaley_windows/data/gspc.csv` | S&P 500 일별 종가 | `e43.load_sp`의 `SHA` |
 | A2 | `e35_fib_foreign/data/` 29개 | 해외 15지수(aex, axjo, bsesn, bvsp, fchi, gsptse, hsi, ibex, ks11, ssmi, sti, twii, ftse, gdaxi, n225)와 nikkei_fred, gspc, 국가 별칭 12개 | 파일별 sha256 |
-| A3 | `e24_santa_cluster/data/` 17개 | F-F 일별 3팩터와 모멘텀, 해외 10시장, 우편번호 2개 | `e75` 등 코드 상수 |
+| A3 | `e24_santa_cluster/data/` 17개 | 2열 종가 13시장(aex axjo bfx bsesn bvsp fchi gsptse ibex jkse mxx ssmi sti twii, 추출 2026-10-23), F-F 일별 3팩터·모멘텀 CSV 2개, 그 두 CSV를 담은 zip 2개 | e24 `HASH_NEW`(10)·`HASH_FR`(2), e75 `FFSHA` |
 | A4 | `e39_w2_foreign/data/` 12개, `e38_w1_foreign/data/` 7개 | F-F 국제 3팩터와 모멘텀, 산업 포트폴리오 | 파일별 sha256 |
 | A5 | `e42_fx_commodity_seasonal/data/` 9개 | FRED 환율 7(DEXUSEU 등), 원유 2(DCOILBRENTEU, DCOILWTICO), 금 `gc_yf.csv` | `e77`의 `SHA12`, `e82`의 `SHA` |
 | A6 | `e40_pre1990_foreign/data/` 7개 | 1990년 이전 해외 지수(aord, cac, dax, fchi, ftas, gdaxi, topix) | 파일별 sha256 |
@@ -65,7 +65,7 @@ A4, A7, A8, A9는 저장소에 있지만 후보 51건 중 쓰는 후보가 없�
 | e75 | WATCH(강) | A3 | 커밋본만 |
 | e76 | WATCH(강) | A1 A2 | 커밋본만 |
 | e77 | WATCH | A5 A3 | 커밋본만 |
-| e78 | WATCH(강) | A3 B1 | yfinance 9시장 재수집 필요 |
+| e78 | WATCH(강) | A3 B1 | e78은 `{k}_yf.csv`를 읽는다. A3의 mxx·jkse·bfx는 이름만 같고 다른 파일이라 대체가 안 된다. B1 9시장 재수집 필요 |
 | e79 | WATCH(강) | A1 A2 | 커밋본만 |
 | e80 | WATCH(강) | A1 A2 | 커밋본만 |
 | e81 | WATCH(강) | A1 A2 | 커밋본만 |
@@ -167,3 +167,53 @@ A1(`e31/data/gspc.csv`)과 A2(`e35/data/` 29개)는 저장소 커밋본이라 �
 1. A1·A2 등록 요청(`exchange/requests/astro-bot/20261113-0020-astro-data-registration.md`)의 전제는 그대로 유효하다. 다만 넣는 자리가 공유 저장소이고, 해시는 `25fcbdf`의 커밋본에서 뜬 값을 쓴다.
 2. B7은 4개(SPY, GLD, TLT, IEF)만 채우면 7/7이 된다. 다만 e334는 B5·B10도 있어 그것만으로 재현되지는 않는다.
 3. B4(DGS10)를 쓰는 후보(e82, e320, e330, e334)는 재실행 시 원본 해시를 만족시킬 수 없다. 착수할 때 "새 빈티지 재실행"으로 표기하고 원 SHA와 새 SHA를 둘 다 남긴다.
+
+## 7. A3 실측과 D-0036 등록 (2026-11-13)
+
+### 7.1 A3 폴더 17개의 실제 구성
+
+`git ls-tree 25fcbdf …/e24_santa_cluster/data/`로 17개를 받아 전부 열었다. §2의 "우편번호 2개"는 틀렸다. `ff3d.zip`, `mom.zip`은 압축 파일이고, 안에 든 CSV가 느슨한 CSV와 **같은 바이트**다(`c2dc30c9…`, `d4b3e98c…`). zip 크기는 178,184·85,269바이트인데 `wc -l`이 이진 파일의 개행 바이트를 세어 501·174로 보였고, 그 숫자를 내가 크기로 읽었다.
+
+- 2열 `Date,Close` 13시장: aex axjo bfx bsesn bvsp fchi gsptse ibex jkse mxx ssmi sti twii. 끝 2026-10-23(twii만 10-22).
+- F-F 일별 2개: 둘 다 머리말이 "202608 CRSP". 행 26,317(1926-07-01~2026-08-31)·26,216(1926-11-03~2026-08-31).
+- zip 2개: 위 두 CSV의 압축본. 바이트가 같으므로 따로 등록하지 않는다(D-0036 결정 1).
+
+e24 `run.py`는 `HASH_NEW` 10시장과 `HASH_FR` 2개만 해시로 단언한다. **bsesn·bvsp·twii는 e24 코드 어디에서도 참조되지 않는다**(grep 0건). 폴더 잔여물이고, A2 트리의 같은 이름(5열)과도 다른 바이트다.
+
+### 7.2 e24가 A3 밖에서 읽는 것
+
+e24는 `SEEN` 5시장(N225, FTSE, GDAXI, HSI, KS11)을 `e20.load_mkt`로 `e20/data/`에서 읽는다. e20 폴더에는 `data/`가 커밋돼 있지 않다. 그래서 e20 `HASH` 상수와 A2 트리 파일을 해시로 맞춰 봤다.
+
+| 파일 | e20 상수 | A2 트리 같은 이름 | 판정 |
+|---|---|---|---|
+| n225.csv | `28ffb6d4…` | `28ffb6d4…` | 일치 |
+| ftse.csv | `74b31813…` | `74b31813…` | 일치 |
+| gdaxi.csv | `57fb8a1f…` | `57fb8a1f…` | 일치 |
+| hsi.csv | `daf1cf30…` | `a866508a…` (5열 OHLC) | 불일치 |
+| ks11.csv | `7df71902…` | `e9d9686f…` (5열 OHLC) | 불일치 |
+
+e20이 요구하는 hsi·ks11의 2열 종가본은 저장소 어디에도 없다. 그래서 **e24는 A3를 다 등록해도 재현되지 않는다**. e24는 후보 51건에 없으므로(제외 대체 8건) 후보 영향은 0이고, §5의 후보별 표는 고치지 않았다.
+
+### 7.3 등록한 것과 남긴 것
+
+D-0036 적용 2가 지목한 두 판본을 넣었다. 조건 (a) 코드 상수 단언과 (b) 기간 차이를 둘 다 만족한다.
+
+| id | 기간·행 | 해시 | 정본 |
+|---|---|---|---|
+| `ff_factors_daily_202608` | 1926-07-01~2026-08-31, 26,317행 | `c2dc30c9…` | `ff_factors_daily`(202609) |
+| `ff_momentum_daily_202608` | 1926-11-03~2026-08-31, 26,216행 | `d4b3e98c…` | `ff_momentum_daily`(202609) |
+
+- 매니페스트 31 → 33항목. `fetch_baseline.py --check` 33건 실패 0 중복 0, `verify_hashes.py --all` 33 ok 0 bad 0 skip.
+- A3 나머지 15개는 미등록이다. 조건 (a)는 만족하지만 후보 51건 중 쓰는 것이 0건이다(e75·e77은 F-F 파일만 읽는다). e24를 다시 돌릴 때 등록한다.
+- `ff_momentum_daily_202608`도 같은 이유로 후보 사용은 0이지만, e24 `HASH_FR`이 한 딕셔너리에서 둘을 함께 단언하고 정본 쪽도 두 판본이 짝을 이루고 있어 함께 넣었다.
+
+### 7.4 S&P 날짜 정정
+
+Finance-lab-Manager가 D-0034에서 "S&P500 1927-12-30~, 14,339행"이라 적었고, D-0036 확인 1에서 스스로 정정했다. 내가 파일에서 직접 센 값은 이렇다.
+
+| 파일 | 줄 | 데이터행 | 첫날 | 끝날 | 열 |
+|---|---|---|---|---|---|
+| `sp500_yahoo_1d.csv` | 14,340 | 14,339 | 1970-01-02 | 2026-11-12 | 7 (OHLC+adjclose+volume) |
+| `sp500_yahoo_1d_20261022.csv` | 24,821 | 24,820 | 1927-12-30 | 2026-10-22 | 5 (OHLC) |
+
+매니페스트의 `period_start`는 두 항목 다 맞다. D-0036 확인 2의 "24,821행"은 줄 수이고 데이터행은 24,820이다. 두 표기가 섞이면 행 수 대조가 어긋나므로 앞으로 데이터행으로 적는다.
