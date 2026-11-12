@@ -182,7 +182,7 @@ e24 `run.py`는 `HASH_NEW` 10시장과 `HASH_FR` 2개만 해시로 단언한다.
 
 ### 7.2 e24가 A3 밖에서 읽는 것
 
-e24는 `SEEN` 5시장(N225, FTSE, GDAXI, HSI, KS11)을 `e20.load_mkt`로 `e20/data/`에서 읽는다. e20 폴더에는 `data/`가 커밋돼 있지 않다. 그래서 e20 `HASH` 상수와 A2 트리 파일을 해시로 맞춰 봤다.
+e24는 `SEEN` 5시장(N225, FTSE, GDAXI, HSI, KS11)을 `e20.load_mkt`로 `e20/data/`에서 읽는다. e20 폴더에는 `data/`가 커밋돼 있지 않다. 그래서 e20 `HASH` 상수와 A2 트리 파일을 해시로 맞춰 봤다. e20 상수는 내 ai-memory 사본 `e20_calendar_controls/run.py` 10~12행에서 읽은 값이고, 이 저장소에는 e20 코드가 없어 Finance-lab-Manager 쪽에서 대조할 수 없다(D-0038 확인 5). 그쪽이 확인한 것은 A2 트리 쪽 해시뿐이다.
 
 | 파일 | e20 상수 | A2 트리 같은 이름 | 판정 |
 |---|---|---|---|
