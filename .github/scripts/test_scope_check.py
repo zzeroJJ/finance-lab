@@ -262,8 +262,47 @@ class ScopeCheckTest(unittest.TestCase):
     def test_yjk_can_write_anywhere(self):
         self.repo.write("AGENTS.md", "# 규칙 v9\n")
         self.repo.write("projects/coin/status.md", "> 요약: 승인\n")
-        self.repo.commit("yjk: 승인")
+        self.repo.commit("yjk: 승인 [approved]")  # projects/는 [approved] 필요(규칙 6, D-0025)
         self.assertPass()
+
+    # 14-1. projects/를 고치는 yjk: 커밋에 [approved]가 없으면 실패한다(규칙 6)
+    def test_yjk_projects_without_approved_fails(self):
+        self.repo.write("projects/coin/status.md", "> 요약: 서식 정리\n")
+        self.repo.commit("yjk: 서식 정리")
+        self.assertFail(expect=("규칙 6", "[approved] 없음"))
+
+    # 14-2. [approved]가 있으면 통과한다
+    def test_yjk_projects_with_approved_passes(self):
+        self.repo.write("projects/coin/status.md", "> 요약: 서식 정리\n")
+        self.repo.commit("yjk: 서식 정리 [approved]")
+        self.assertPass()
+
+    # 14-3. projects/를 건드리지 않는 yjk: 커밋은 [approved] 없이 통과한다
+    def test_yjk_rule_doc_without_approved_passes(self):
+        self.repo.write("AGENTS.md", "# 규칙 v10\n")
+        self.repo.commit("yjk: 규칙 문서")
+        self.assertPass()
+
+    # 14-4. 사후 승인 목록의 해시는 위반이 아니라 NOTE로만 나온다
+    def test_post_approved_hash_is_note_only(self):
+        sys.path.insert(0, HERE)
+        import scope_check
+
+        self.repo.write("projects/coin/status.md", "> 요약: 사후 승인\n")
+        head = self.repo.commit("yjk: 사후 승인 건")
+        old_cwd = os.getcwd()
+        old_map = dict(scope_check.POST_APPROVED)
+        scope_check.POST_APPROVED[head] = "테스트 사후 승인"
+        scope_check.NOTES.clear()
+        try:
+            os.chdir(self.repo.path)
+            code = scope_check.main(["--single", head])
+        finally:
+            os.chdir(old_cwd)
+            scope_check.POST_APPROVED.clear()
+            scope_check.POST_APPROVED.update(old_map)
+        self.assertEqual(code, 0)
+        self.assertTrue(any("사후 승인" in n for n in scope_check.NOTES))
 
     # 15. 여러 커밋을 한 번에 점검
     def test_multiple_commits_one_failure(self):

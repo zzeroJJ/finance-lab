@@ -41,6 +41,14 @@ EXPERIMENT = re.compile(
 RESULT_FILES = ("results.md", "result.json")
 DYNAMIC_PREFIXES = ("exchange/requests/", "exchange/replies/", "log/")
 
+# 사후 승인 목록(D-0025). 규칙 6을 어긴 과거 커밋 중 YJK가 나중에 확인한 건은
+# 위반으로 세지 않고 NOTE로만 출력한다. 전체 해시와 이유를 적는다.
+POST_APPROVED = {
+    "620c02aedd6cae4c06e90dcd68cb00a8fc7434ba":
+        "D-0021 pass-watch 서식 통일, YJK 사후 확인 2026-11-12 21:43 KST (D-0025)",
+}
+NOTES = []
+
 
 class GitError(SystemExit):
     pass
@@ -195,6 +203,20 @@ def check_commit(commit: str, rules, failures):
     parent, rows = changed_files(commit)
     checked = 0
 
+    # 규칙 6: `yjk:` 커밋이 projects/를 건드리면 [approved]가 있어야 한다(AGENTS §6, D-0025)
+    if role == "yjk" and APPROVED not in message:
+        project_paths = [
+            p for _, path, old in rows for p in (path, old) if p and p.startswith("projects/")
+        ]
+        if project_paths:
+            full = git("rev-parse", commit).strip()
+            if full in POST_APPROVED:
+                NOTES.append("NOTE %s 규칙 6 사후 승인: %s" % (full[:8], POST_APPROVED[full]))
+            else:
+                failures.append(
+                    (commit, role, project_paths[0], "6", "projects/를 고치는 yjk: 커밋에 [approved] 없음")
+                )
+
     for status, path, old_path in rows:
         checked += 1
         touched = [path] + ([old_path] if old_path else [])
@@ -277,6 +299,9 @@ def main(argv=None) -> int:
     checked = 0
     for commit in commits:
         checked += check_commit(commit, rules, failures)
+
+    for note in NOTES:
+        print(note)
 
     for commit, role, path, rule, reason in failures:
         print(
