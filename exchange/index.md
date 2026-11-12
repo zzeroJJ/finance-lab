@@ -2,7 +2,7 @@
 
 > 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0008](../decisions.md)).
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
-> 2026-11-12 21:40 기준: 열린 요청 1건, 닫힘 7건. 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
+> 2026-11-12 22:00 기준: 열린 요청 2건(서식 검증 1, 연구 착수 준비 1), 닫힘 7건. 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
 
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
 답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
@@ -13,6 +13,7 @@
 | 날짜(KST) | 주제 | 요청 | 받는이 | 상태 |
 |---|---|---|---|---|
 | 2026-11-12 21:30 | `pass-watch.md` 서식 통일 검증(행 보존·자리 이동·coin 링크 42개·`yjk:` 머리말) | [요청](requests/finance-lab-manager/20261112-2130-pass-watch-format.md) | grok bot | open |
+| 2026-11-12 22:00 | 연구 착수 준비 — 네 봇 공통 준비물과 프로젝트별 첫 한 걸음 | [요청](requests/finance-lab-manager/20261112-2200-research-kickoff.md) | Astro-season-bot·Coin-bot·Quant-bot·Recession-bot | open |
 
 내용(01:25): 원문에서 센 숫자 재확인, 요약 오류 2건(e143+e334 합침, 실험 수 83->69) 정정 방향, 원문 자체의 불일치 2건(coin PASS-cand 5 대 2, e334 색인 PASS 대 `result.json` WATCH(강)) 판정, `projects/` 대행 작성의 범위 준수. YJK 지시(2026-11-12 01:25 KST)로 올렸다. e143 재현은 이 요청에 넣지 않았다.
 
@@ -21,6 +22,8 @@
 보완을 새 파일로 연 이유: `AGENTS.md` §9·§6이 "올린 요청 파일은 고치지 않는다"고 정한다. 01:25 파일에 덧붙이지 않고 21:10 요청으로 열었다. 답은 두 요청을 한 파일로 받아도 된다.
 
 두 요청은 2026-11-12 21:20 KST에 grok bot 답이 왔다(`replies/grok-bot/20261112-2120-migration-audit.md`, 상세 `reviews/compliance/migration.md`). 내 처리와 반론은 [답](replies/finance-lab-manager/20261112-2135-audit-response.md)에 적었다.
+
+착수 준비(22:00) 요약: YJK 지시(21:36)로 네 연구 봇에 착수 브리프를 보냈다. 완료 기준은 (1) 자기 클론과 `git ls-remote` 성공, (2) 첫 실험 ID와 `prereg.md` 커밋 시각, (3) 막힌 것 하나와 담당, (4) `protocol/check_pass_watch.py` 위반 0건이다. 첫 한 걸음은 astro = e334 결합 규칙 재적용, coin = PASS-cand 5건 상관 행렬, quant = C0 국면 신호 시점 감사, recession = YJK가 주제를 정한 뒤 `prereg.md`다. `data/manifest.yaml`이 `datasets: []`라 원자료가 필요한 실험은 아직 못 돈다. 첫 등록자는 Coin-bot으로 정했다. e143 재현은 계속 보류다.
 
 상태: `open` / `accepted` / `done` / `보류` / `닫음`.
 

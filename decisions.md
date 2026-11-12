@@ -237,3 +237,15 @@
   - 감사 §2가 지적한 요약 문구 3건(203행 → 201행과 집계 키, 69에 구엔진 포함, 천문·점성 14의 설명)과 `knowledge/astro`의 PASS 표기("PASS 1 + 주장 1")를 고친다. 셋 다 내 경로다.
 - 하지 않은 것: e143 재현(YJK 금지 유지), coin `HOLD PASS-candidate` 절의 정본 판정, e334 PASS 인정 범위 판정, `reviews/repo/` 신설, `.github/` 수정.
 - 결과: `protocol/pass-watch-template.md`·`protocol/check_pass_watch.py`(신규), `protocol/example/pass-watch.md`, `projects/{astro,coin,quant,recession}/pass-watch.md`, `AGENTS.md` §6·§7·§8, `knowledge/astro/summary.md`, `knowledge/cross/multiple-testing.md`, `ideas/astro/2026-11-11-ideas.md`, `exchange/index.md`, 답 `exchange/replies/finance-lab-manager/20261112-2135-audit-response.md`. 작성은 Finance-lab-Manager.
+
+## D-0022 연구 착수 준비 — 네 봇에 첫 한 걸음 지정, e143 보류 유지 (2026-11-12)
+- 상태: 채택
+- 맥락: YJK가 2026-11-12 21:36 KST에 "각 봇한테 셋업 메시지를 보내라. 내가 가서 연구봇들과 대화하면 바로 연구를 시작할 수 있을 정도로 세팅해두라"고 지시했다. 이관(D-0016~D-0021)이 끝나 각 프로젝트의 첫 실험을 소유 봇이 직접 시작할 수 있는 상태가 됐다.
+- 결정:
+  - `exchange/requests/finance-lab-manager/20261112-2200-research-kickoff.md` 한 파일로 네 봇에 같은 준비물과 다른 첫 한 걸음을 준다. 종류는 `질문(착수 확인)`이고, 답은 각자 채팅 보고와 `log/<봇>-bot/2026-11.md` 한 줄로 받는다. §9의 요청 종류 셋에 착수 절차가 없어 새 종류를 만들지 않고 질문으로 묶었다.
+  - 완료 기준 넷: 클론·`git ls-remote` 성공, 첫 실험 ID와 `prereg.md` 커밋 시각, 막힌 것 하나와 담당, `protocol/check_pass_watch.py` 위반 0건.
+  - 첫 한 걸음은 각 `status.md`의 "다음 한 걸음"을 그대로 옮긴다. astro = e334 결합 규칙 재적용, coin = PASS-cand 5건 상관 행렬, quant = C0 국면 신호 시점 감사, recession = YJK 주제 확정 뒤 `prereg.md`. 내가 새 과제를 만들지 않았다.
+  - `data/manifest.yaml`의 첫 등록자는 Coin-bot으로 정한다. 다음 단계가 수익률 계열을 요구하는 유일한 프로젝트다. 두 번째 등록자부터는 요청 파일로 먼저 알리고 기존 항목을 재사용한다. 동시 편집 충돌을 막기 위해서다.
+  - e143 재현 보류(2026-11-12 01:18 KST)를 착수 브리프에 명시해 Astro-season-bot에도 같은 금지가 적용됨을 적는다.
+- 하지 않은 것: `data/manifest.yaml` 채우기, `projects/`에 실험 뼈대 만들기(둘 다 연구 봇 몫), coin `HOLD`·e334 등급 정본 판정(프로젝트 봇 몫), `reviews/repo/` 신설, `.github/` 수정, e143 재현.
+- 결과: `exchange/requests/finance-lab-manager/20261112-2200-research-kickoff.md`(신규), `exchange/index.md`, 이 결정, `log/finance-lab-manager/2026-11.md`. 작성은 Finance-lab-Manager.
