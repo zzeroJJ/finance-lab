@@ -6,23 +6,25 @@
 
 숫자 출처: 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`)을 거쳐 옮긴 뒤, 2026-11-12에 원 저장소 `zzeroJJ/ai-memory` `25fcbdf`의 `projects/quant/PASS_WATCH.md`와 직접 대조했다(D-0017). 실전 C0 1건, WATCH 10절, R0567 철회가 원문과 일치한다. C0 수치(현실 CAGR 12.06% / MDD −27.9% / Sharpe ~0.72)도 원문 그대로다.
 
+후보 줄의 `원문` 링크는 `25fcbdf` 고정 커밋 `projects/quant/PASS_WATCH.md`의 절 줄 번호(`#L`)로 건다. 2026-11-12에 11절 전부와 철회 1절에 붙였다(D-0018).
+
 ## 생존 후보 11건
 
 정본 목록은 원 저장소 `projects/quant/PASS_WATCH.md`(2026-11-05)다. 실전 코드는 `zzeroJJ/0001_quant`에 있다.
 
 | id | 등급 | 한 줄 요지 | 결과 |
 |---|---|---|---|
-| C0 = R0187 + R0320 | PASS(실전) · 이관(재검증 전) | 추세 우선 S&P/10Y + EY 레버리지(R0187)에 브레드스 바닥 재진입(R0320)을 붙인 운용 책. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0572 | WATCH 상한 · 이관(재검증 전) | C0 절반 + 주식/미국채/금 역변동성(36개월)·12개월 추세 필터 슬리브 절반, TV 13%, 2× 상한. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0430 | WATCH · 이관(재검증 전) | C0에 금 추세 슬리브를 섞은 혼합. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0496 EQ3T | WATCH(PASS 철회, 약함) · 이관(재검증 전) | 세 슬리브 균등, 변동성 목표 13%, 레버리지 상한 2×. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0468 9D CUT50 | WATCH · 이관(재검증 전) | 9국면 시계에서 나쁜 국면 노출 50% 축소. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0362 LB1 / TSMOM 슬리브 | WATCH · 이관(재검증 전) | 추세 모멘텀 슬리브(EQ3T 구성 요소). | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0376 TREND-ENS | WATCH · 이관(재검증 전) | 추세 앙상블 슬리브. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| S1 R0387 | WATCH 상한 · 이관(재검증 전) | C0에 추세 앙상블을 위성으로 얹음. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| C4 R0329 / R0283-ETF | WATCH(위험조정만, 계열 닫힘) · 이관(재검증 전) | C0 + R0273 ETF 슬리브 조합. | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| 바닥·보조 신호 (로그 유지) | 관찰(단독 교체 아님) · 이관(재검증 전) | 바닥·보조 신호 (로그 유지) | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
-| R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | WATCH · 이관(재검증 전) | R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| C0 = R0187 + R0320 | PASS(실전) · 이관(재검증 전) | 추세 우선 S&P/10Y + EY 레버리지(R0187)에 브레드스 바닥 재진입(R0320)을 붙인 운용 책. | [원문 §C0 = R0187](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L11) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0572 | WATCH 상한 · 이관(재검증 전) | C0 절반 + 주식/미국채/금 역변동성(36개월)·12개월 추세 필터 슬리브 절반, TV 13%, 2× 상한. | [원문 §R0572](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L21) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0430 | WATCH · 이관(재검증 전) | C0에 금 추세 슬리브를 섞은 혼합. | [원문 §R0430](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L27) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0496 EQ3T | WATCH(PASS 철회, 약함) · 이관(재검증 전) | 세 슬리브 균등, 변동성 목표 13%, 레버리지 상한 2×. | [원문 §R0496 EQ3T](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L33) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0468 9D CUT50 | WATCH · 이관(재검증 전) | 9국면 시계에서 나쁜 국면 노출 50% 축소. | [원문 §R0468 9D CUT50](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L39) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0362 LB1 / TSMOM 슬리브 | WATCH · 이관(재검증 전) | 추세 모멘텀 슬리브(EQ3T 구성 요소). | [원문 §R0362 LB1](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L45) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0376 TREND-ENS | WATCH · 이관(재검증 전) | 추세 앙상블 슬리브. | [원문 §R0376 TREND-ENS](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L51) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| S1 R0387 | WATCH 상한 · 이관(재검증 전) | C0에 추세 앙상블을 위성으로 얹음. | [원문 §S1 R0387](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L57) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| C4 R0329 / R0283-ETF | WATCH(위험조정만, 계열 닫힘) · 이관(재검증 전) | C0 + R0273 ETF 슬리브 조합. | [원문 §C4 R0329](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L63) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| 바닥·보조 신호 (로그 유지) | 관찰(단독 교체 아님) · 이관(재검증 전) | 바닥·보조 신호 (로그 유지) | [원문 §바닥·보조 신호](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L69) · [코드](https://github.com/zzeroJJ/0001_quant) |
+| R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | WATCH · 이관(재검증 전) | R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | [원문 §R0563 L12N5](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L74) · [코드](https://github.com/zzeroJJ/0001_quant) |
 
 합계: PASS(실전) C0 1건 + WATCH 계열 10절. 바닥·보조 신호 절에 나열된 ID: R0187, R0208, R0320, R0321, R0411, R0422, R0423, R0311, R0313, R0319, R0323.
 
@@ -30,7 +32,7 @@
 
 | id | 등급 | 한 줄 요지 | 결과 |
 |---|---|---|---|
-| R0567 | WATCH 철회 · 이관(재검증 전) | 회사채 추세 혼합. YJK: 회사채 매수 불가 | [코드·카탈로그](https://github.com/zzeroJJ/0001_quant) |
+| R0567 | WATCH 철회 · 이관(재검증 전) | 회사채 추세 혼합. YJK: 회사채 매수 불가 | [원문 §R0567](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L82) · [코드](https://github.com/zzeroJJ/0001_quant) |
 
 후보로 세지 않는다. 기록만 남긴다.
 
