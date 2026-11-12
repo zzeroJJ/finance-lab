@@ -198,7 +198,7 @@ class FileCheckTest(unittest.TestCase):
         self.assertBad(good_text().replace("## 5. 범위 밖\n\n없음.\n", "## 5. 범위 밖\n" + extra), "표 행")
 
     def test_demotion_section_grade_without_mark(self):
-        self.assertBad(good_text().replace("| 무효 · 이관", "| WATCH · 이관"), "철회·강등·무효")
+        self.assertBad(good_text().replace("| 무효 · 이관", "| WATCH · 이관"), "철회·강등·무효·FAIL")
 
     def test_real_project_files_pass(self):
         code, out = run(REPO)

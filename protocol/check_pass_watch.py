@@ -54,7 +54,7 @@ NO_TABLE_SECTIONS = ("## 4. 판단이 갈린 항목", "## 5. 범위 밖")
 GRADE_OK = re.compile(r"^(구엔진 )?(PASS-cand|PASS|WATCH|FAIL|미확정|무효|관찰)(?![A-Za-z])")
 PASS_ROW = re.compile(r"^(구엔진 )?PASS(?!-)(?![A-Za-z])")
 PASS_MARK = ("이관(재검증 전)", "OOS")
-DEMOTED = re.compile(r"철회|강등|무효")
+DEMOTED = re.compile(r"철회|강등|무효|FAIL")
 # 합계·요약의 `PASS 2`·`WATCH(강) 35`·`WATCH 15` 같은 낱말과 행 수를 맞춰 본다.
 CAT_TOKEN = re.compile(r"(?:구엔진 )?(PASS|WATCH\(강\)|WATCH) (\d+)(?![\d건절])")
 CAT_ROW = re.compile(r"^(?:구엔진 )?(PASS|WATCH\(강\)|WATCH)(?:-selected)? · ")  # coin의 WATCH-selected는 WATCH로 센다
@@ -199,7 +199,7 @@ def check_content(path, lines, quotes, sections, problems):
             if PASS_ROW.match(grade) and not any(m in grade + " " + _summary for m in PASS_MARK):
                 problems.append("%s: PASS 행에 '이관(재검증 전)'이나 'OOS' 표기가 없다: %s" % (path, rid))
             if head == "## 2. 철회와 강등" and not DEMOTED.search(grade):
-                problems.append("%s: §2 등급에 철회·강등·무효 표시가 없다: %s = '%s'" % (path, rid, grade))
+                problems.append("%s: §2 등급에 철회·강등·무효·FAIL 표시가 없다: %s = '%s'" % (path, rid, grade))
             check_links(path, base_dir, rid, evidence, problems)
 
     dup = sorted({i for i in all_ids if all_ids.count(i) > 1})
