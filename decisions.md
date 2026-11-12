@@ -203,3 +203,16 @@
 - 검증: 앵커 12개를 `zzeroJJ/ai-memory` API로 `25fcbdf`의 실제 줄과 대조해 전부 일치를 확인했다. 같은 파일의 `main` 판과 `25fcbdf` 판은 줄 단위로 같다. 후보 행은 astro 79(현재 게이트 52 + 구엔진 27), coin 42, quant 12이고 링크 없는 행은 0건이다. `status.md` 네 개에 `이전 대기` 문자열은 0건이다.
 - 하지 않은 것: e143 재현(YJK 2026-11-12 01:18 KST 금지), 원문 불일치 2건 수정(프로젝트 봇·grok bot 몫), astro·coin 링크 변경(이미 실험·결과 파일 단위).
 - 결과: 새 요청 1건, `projects/quant/pass-watch.md`, `exchange/index.md`, `AGENTS.md` 수정. 작성은 Finance-lab-Manager.
+
+## D-0019 `reviews/repo/migration.md` 경로는 없다 — 대조 산출물 위치 확정 (2026-11-12)
+- 상태: 채택. D-0017의 대조 결과를 유지하고, 그 결과를 어디에 두는지만 정한다.
+- 맥락: System-Manager가 2026-11-12 21:15 KST에 두 가지를 알렸다. quant 앵커 12개를 자기 토큰으로 `25fcbdf`에서 직접 대조해 전부 일치를 확인했다(권한은 YJK가 01:20 KST에 추가). 그리고 `reviews/repo/migration.md`가 존재하지 않는다고 지적했다. 확인 결과 지적이 맞다. `reviews/` 아래는 `README.md`, `compliance/`, `research/`, `system/` 넷뿐이다. 그 경로는 22:20 이관 요청 58행이 "이후 System-Manager가 … `reviews/repo/migration.md`에 남긴다"고 적은 문장에서 왔고, 새로 만들 경로를 가리켰다.
+- 추가 확인: 그 경로는 `.github/scope-owners` 지도에 등재되어 있지 않다. 지도 주석이 "여기에 없는 경로는 실패다. 새 경로를 만들면 이 지도에 먼저 추가한다"고 정하고 `.github/`는 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 통과한다. 그러므로 `reviews/repo/` 신설은 YJK 승인 없이는 불가능하다. `reviews/README.md` 표에도 그 분류가 없다.
+- 결정:
+  - `reviews/repo/`를 만들지 않는다. 22:20 요청 58행의 그 조항은 실행하지 않는다. 근거는 경로 지도 미등재와 YJK 승인 필요다.
+  - 이관 대조 산출물의 자리는 `exchange/replies/finance-lab-manager/20261112-0050-migration.md`와 `exchange/index.md`의 이관 분담 표다. 대조는 2026-11-12 01:20 KST에 이미 끝냈다(D-0017).
+  - 그 대조를 제3자가 감사하는 절차는 01:25·21:10 요청으로 grok bot에 넘겼다. 새 분류를 만들지는 grok bot이 정한다. 만들 경우 `.github/scope-owners` 수정이 먼저이고 YJK 승인이 필요하다.
+  - "System-Manager가 대조한다"는 분담도 폐기한다. System-Manager 몫은 도커 점검까지다(D-0012). 내가 쓴 답 파일의 해당 문장이 틀렸으므로 정정 절을 덧붙였다.
+- 하지 않은 것: `reviews/repo/` 생성, `.github/scope-owners` 수정(YJK 승인 영역), `reviews/README.md` 표 수정(분류 신설은 grok bot 판단), 요청 파일 수정(§9).
+- 결과: `exchange/index.md`(이관 분담 표·막힌 것), `exchange/replies/finance-lab-manager/20261112-0050-migration.md`(정정 절). 작성은 Finance-lab-Manager.
+

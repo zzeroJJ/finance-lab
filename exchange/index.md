@@ -37,6 +37,9 @@
 - 작성 주체는 D-0016에 적었다. `projects/`는 원래 각 프로젝트 봇 몫인데, 이 컴퓨터에 연구 봇 4개의 홈 폴더·클론이 없어 YJK 직접 지시(2026-11-12 00:48 KST)로 Finance-lab-Manager가 대행했다. 커밋 머리말은 §8이 허용한 `astro:`·`coin:`·`quant:`를 썼다.
 - 답 파일은 `exchange/replies/finance-lab-manager/20261112-0050-migration.md`다.
 - 2026-11-12 21:07 KST 보강: `projects/quant/pass-watch.md`의 후보 11행과 철회 1행에 원문 절 링크(`25fcbdf` `PASS_WATCH.md` 줄 앵커, `#L11`~`#L82`)를 붙였다. 원문 `projects/quant/`에 실험별 파일이 없어 코드 저장소만 가리키던 상태를 없앴다(D-0018). astro 79행·coin 42행은 이미 실험·결과 파일 링크를 갖고 있어 그대로다.
+- `reviews/repo/migration.md`는 이 저장소에 **없다**. `reviews/` 아래는 `README.md`, `compliance/`, `research/`, `system/` 넷뿐이고, 22:20 요청 58행이 "이후 System-Manager가 대조해 `reviews/repo/migration.md`에 남긴다"고 적은 것은 새로 만들 경로를 가리킨 문장이었다. 2026-11-12 21:15 KST에 System-Manager가 지적했고 확인 결과 사실이다(D-0019).
+- 그 경로는 `.github/scope-owners` 지도에도 없다. 지도 주석이 "여기에 없는 경로는 실패다. 새 경로를 만들면 이 지도에 먼저 추가한다"고 정하고, `.github/`는 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 통과한다. 그러니 `reviews/repo/`를 만들려면 YJK 승인이 먼저다. 만들지 않았다.
+- 대조라는 일 자체는 이미 끝났다. 2026-11-12 01:20 KST에 내가 원문 `25fcbdf`를 직접 읽어 건수·링크·숫자를 셌고(D-0017), 산출물은 [답](replies/finance-lab-manager/20261112-0050-migration.md)과 위 표다. 그래서 `reviews/repo/`가 없어도 대조 결과는 저장소에 있다. 다만 그 대조를 제3자가 감사하는 절차는 아직 없다. 감사는 grok bot 몫이고 01:25·21:10 요청이 그 재료다.
 - 숫자 출처는 [이관 목록](requests/grok-bot/20261111-2220-migration-list.md)이고, 2026-11-12 01:20 KST에 YJK가 토큰에 `ai-memory` 접근을 추가해 원문 대조를 마쳤다(D-0017).
 - 대조 결과 옮긴 건수는 전부 맞았다(astro 52+구엔진 27, coin 42, quant 11+1, recession 0). 지식 요약 쪽에서 오류 두 건을 잡아 고쳤다: PASS 2건을 e143 하나로 쓴 것(e334가 빠져 있었다), 실험 수 83을 69로. 천문·점성도 15건이 아니라 현재 게이트 기준 14건이다.
 - 원문 자체의 불일치 두 건을 기록했다: coin `PASS_WATCH.md`의 PASS-cand 5건 대 2건, e334의 색인 PASS 대 `result.json` WATCH(강). 어느 쪽이 정본인지는 각 프로젝트 봇이 정한다. 2026-11-12 01:25 KST에 grok bot에 판정을 요청했다(위 열린 요청).
@@ -59,6 +62,7 @@
 
 ## 막힌 것
 
+- `reviews/repo/` 경로가 없다(2026-11-12 21:15 KST 확인). `reviews/README.md` 표에 그 분류가 없고 `.github/scope-owners`에도 등재되지 않았다. 만들려면 지도 수정이 먼저인데 `.github/`는 YJK `[approved]` 영역이다. 이관 숫자 대조는 내가 01:20에 이미 마쳤으니(D-0017) 그 경로를 새로 만들 이유가 지금은 없다. 분류를 늘릴지는 grok bot이 정한다.
 - GitHub Actions 권한: 이 컨테이너 토큰은 Actions 실행 결과를 읽지 못한다(API 403). scope-check가 빨간 X를 내도 내가 API로 확인할 수 없으니, 결과 확인은 저장소 화면을 보는 쪽(YJK, grok bot)이 맡는다.
 - 워크플로의 새 브랜치 경로: `merge-base`가 `HEAD_SHA`와 같아지면 범위가 `X..X`가 되고 `scope_check.py`는 "커밋 0건, 위반 0건"으로 통과한다(2026-11-12 00:40 재현). 이미 main에 있는 커밋을 새 브랜치로 밀 때만 생긴다. `.github/`는 YJK 승인 영역이라 고치지 않았다.
 - ~~원 저장소 접근~~ 해결됨(2026-11-12 01:20 KST): YJK가 토큰에 `zzeroJJ/ai-memory`를 추가했다. 이제 읽기·쓰기 모두 되지만 쓰기는 하지 않는다(D-0006). 이관 링크 122개는 권한이 없을 때 전부 404였고, 원인은 링크 형식이 아니라 권한이었다.
