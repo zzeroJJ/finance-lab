@@ -251,5 +251,22 @@ datasets:
     period_end: 2026-09-30
     timezone: America/New_York
     notes: "Fama-French 모멘텀 요인 일별. 원 파일 머리말·꼬리말 그대로. -99.99/-999는 원 라이브러리 결측 표시. 2026-11-12 수집."
-
-완료: 13건
+  - id: sp500_yahoo_1d_20261022
+    source: "Yahoo Finance ^GSPC 일별 (astro e31_whaley_windows/data/gspc.csv, ai-memory 25fcbdf 커밋본)"
+    path: data/raw/sp500_yahoo_1d_20261022.csv
+    sha256: "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"
+    period_start: 1927-12-30
+    period_end: 2026-10-22
+    timezone: America/New_York
+    same_series_as: sp500_yahoo_1d
+    canonical: false
+    notes: "5열 Date,Open,High,Low,Close, 24,820행. 등록본 sp500_yahoo_1d(1970-01-02~2026-11-12)와 같은 계열의 다른 추출이다. 이 파일만 1927-12-30~1969-12-31을 덮는다(Yahoo ^GSPC chart API에 그 구간 봉이 없다, D-0036 확인 2). e31 run.py SHA 상수와 일치하고 e35의 gspc.csv와도 같은 바이트다. 정본은 최신인 sp500_yahoo_1d."
+  - id: global_index_bundle_1d_20261022
+    source: "astro e35_fib_foreign/data 폴더 29개 CSV (ai-memory 25fcbdf 커밋본). 5열 13개는 Yahoo OHLC, 2열 16개는 종가 전용(일별 4 + 월별 11 + brent 1)"
+    path: data/raw/global_index_bundle_1d_20261022/
+    sha256: "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615"
+    sha256_scope: "트리 해시. data/raw/global_index_bundle_1d_20261022 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 개행으로 연결한 문자열의 sha256. 파일 29개. 2026-11-13 Astro-bot 등록."
+    period_start: 1927-12-30
+    period_end: 2026-10-22
+    timezone: UTC
+    notes: "29개 해시가 전부 실행 코드 상수와 일치한다(e31 SHA 1, E34 HASH 5, E35 HASH.update 24). 한 계열이 아니라 세 모양이 섞여 있다. 5열 Yahoo OHLC 13개(aex axjo bsesn bvsp fchi gspc gsptse hsi ibex ks11 ssmi sti twii, 끝 2026-10-22), 2열 일별 4개(ftse gdaxi n225 nikkei_fred), 2열 월별 11개(au ca ch de fr gb it jp kr nl se, 끝 2026-09-01), brent 1개(FRED DCOILBRENTEU 형식, observation_date 헤더). A8(e29 e34의 gspc ftse gdaxi n225 brent)은 바이트가 같아 따로 등록하지 않았다. brent는 e42 DCOILBRENTEU.csv와 같은 바이트이며 등록본이 없어 이 트리에만 있다. 파일별 해시는 projects/astro/notes/2026-11-13-global-index-bundle-sha256.txt."
