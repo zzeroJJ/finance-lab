@@ -303,3 +303,69 @@ datasets:
     period_end: 2026-10-20
     timezone: UTC
     notes: "브렌트유 일별 종가. 헤더 observation_date,DCOILBRENTEU, 데이터행 10,285(1987-05-20~2026-10-20), 빈 값 1,173행(FRED가 휴장일을 빈칸으로 둔 그대로). e77 run.py SHA12가 앞 12자 a1fec56bfa6b를 단언하므로 e77 원유 입력의 한 조각이다. e42 DCOILBRENTEU.csv와 같은 바이트지만 그 폴더는 이 저장소에 없어 트리 안 이 파일이 유일본이다. D-0038 결정 1(쪼개야 하면 파일별 항목)에 따라 별도 id를 만들었고 파일을 복사하지 않았으므로 트리 해시 5dc8b88a는 그대로다. 이 항목은 트리 항목 global_index_bundle_1d_20261022의 부분집합이다."
+  - id: dexuseu_fred_1d
+    source: "FRED DEXUSEU (미 달러/유로 일별 환율, USD per EUR)"
+    path: data/raw/dexuseu_fred_1d.csv
+    sha256: "69896d0b36255eecdfb9a8be80517f1fdeadcdab5e2707f2047d585cb290c439"
+    period_start: 1999-01-04
+    period_end: 2026-10-23
+    timezone: America/New_York
+    notes: "헤더 observation_date,DEXUSEU, 데이터행 7255(1999-01-04~2026-10-23), 빈 값 281행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 69896d0b3625가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: dexjpus_fred_1d
+    source: "FRED DEXJPUS (일본 엔/미 달러 일별 환율, JPY per USD)"
+    path: data/raw/dexjpus_fred_1d.csv
+    sha256: "c359b1700c8175b5ca3f857439d965c022e9cc5c222e08f747760a3aa4b61155"
+    period_start: 1971-01-04
+    period_end: 2026-10-23
+    timezone: America/New_York
+    notes: "헤더 observation_date,DEXJPUS, 데이터행 14560(1971-01-04~2026-10-23), 빈 값 571행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 c359b1700c81가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: dexusuk_fred_1d
+    source: "FRED DEXUSUK (미 달러/영국 파운드 일별 환율, USD per GBP)"
+    path: data/raw/dexusuk_fred_1d.csv
+    sha256: "9bdf3affad22a28d974d7bf184edabed7a912f4170460c2738ca93b07a10dc15"
+    period_start: 1971-01-04
+    period_end: 2026-10-23
+    timezone: America/New_York
+    notes: "헤더 observation_date,DEXUSUK, 데이터행 14560(1971-01-04~2026-10-23), 빈 값 565행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 9bdf3affad22가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: dexszus_fred_1d
+    source: "FRED DEXSZUS (스위스 프랑/미 달러 일별 환율, CHF per USD)"
+    path: data/raw/dexszus_fred_1d.csv
+    sha256: "02b28ca263021a282d401a034c18759682ca14b8d540e482a0fc80d694faa812"
+    period_start: 1971-01-04
+    period_end: 2026-10-23
+    timezone: America/New_York
+    notes: "헤더 observation_date,DEXSZUS, 데이터행 14560(1971-01-04~2026-10-23), 빈 값 565행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 02b28ca26302가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: dexcaus_fred_1d
+    source: "FRED DEXCAUS (캐나다 달러/미 달러 일별 환율, CAD per USD)"
+    path: data/raw/dexcaus_fred_1d.csv
+    sha256: "a1bf82fd07da7fcb44eb52eccb8b847811194ae136f604a0af4f360e469fc936"
+    period_start: 1971-01-04
+    period_end: 2026-10-23
+    timezone: America/New_York
+    notes: "헤더 observation_date,DEXCAUS, 데이터행 14560(1971-01-04~2026-10-23), 빈 값 559행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 a1bf82fd07da가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: dcoilwtico_fred_1d
+    source: "FRED DCOILWTICO (WTI 원유 현물 일별, 달러/배럴)"
+    path: data/raw/dcoilwtico_fred_1d.csv
+    sha256: "44734a4f4507e0e888ee7555893fe3547085d1e8bc4fa68cb177df2fe96d764c"
+    period_start: 1986-01-02
+    period_end: 2026-10-20
+    timezone: America/New_York
+    notes: "헤더 observation_date,DCOILWTICO, 데이터행 10644(1986-01-02~2026-10-20), 빈 값 1117행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 44734a4f4507가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: dhhngsp_fred_1d
+    source: "FRED DHHNGSP (헨리허브 천연가스 현물 일별, 달러/MMBtu)"
+    path: data/raw/dhhngsp_fred_1d.csv
+    sha256: "8a7cfd1990e595c5953d95c1b5865c64d92755caf5623aa99287ae5d5719bb79"
+    period_start: 1997-01-07
+    period_end: 2026-10-20
+    timezone: America/New_York
+    notes: "헤더 observation_date,DHHNGSP, 데이터행 7771(1997-01-07~2026-10-20), 빈 값 2059행(FRED가 휴장일을 빈칸으로 둔 그대로). 관측일 기준이고 주말·휴장일 행은 값이 비어 있다. e77 run.py SHA12 8a7cfd1990e5가 이 파일 해시를 단언하므로 e77 원유·환율 입력의 한 조각이다(astro e42_fx_commodity_seasonal/data 커밋본 사본, 2026-11-13 Astro-bot 등록)."
+  - id: gold_gcf_yahoo_1d_20261027
+    source: "Yahoo Finance GC=F (COMEX 금 선물 연속) 일별 종가, astro e42_fx_commodity_seasonal/data/gc_yf.csv"
+    path: data/raw/gold_gcf_yahoo_1d_20261027.csv
+    sha256: "59948ac6173d3954fe4afce3507d7e737d4b709c9aa0189a81b96b08aae88ee7"
+    period_start: 2000-08-30
+    period_end: 2026-10-26
+    timezone: America/New_York
+    same_series_as: gold_gcf_yahoo_1d
+    canonical: false
+    notes: "헤더 Date,Close, 데이터행 6564(2000-08-30~2026-10-26), 빈 값 0행. e82 run.py SHA가 이 파일 전체 해시를 단언하므로 e82 금 입력의 한 조각이다. 등록본 gold_gcf_yahoo_1d와 같은 계열의 다른 추출이다(그쪽 2016-01-04~2026-11-12, 해시 bb251f76). 이쪽이 2000-08-30부터 길고 끝은 2026-10-26으로 17일 이르다. 어느 쪽을 정본으로 둘지는 D-0036 결정 5(가장 길고 최신)가 두 기준으로 갈려 등록자 판단 밖이라 gold_gcf_yahoo_1d에 canonical 필드가 없는 상태로 두고 Finance-lab-Manager에 물었다. 판본 접미사 20261027은 e42 PREREG.md 작성일(2026-10-27)에서 왔고 수집일 자체는 기록에 없다."
