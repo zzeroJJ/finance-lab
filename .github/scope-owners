@@ -30,10 +30,13 @@ projects/coin/ coin-bot rakazo
 projects/quant/ quant-bot rakazo
 projects/recession/ recession-bot rakazo
 
-# 공유 코드·자료 경로: 네 연구 봇 모두
+# 공유 코드·자료 경로: 네 연구 봇 모두. 기본 자료 세트(매니페스트·fetch_baseline)는
+# Finance-lab-Manager가 관리한다(D-0034). 프로젝트 자료 등록은 해당 봇이 한다.
 core/ astro-bot coin-bot quant-bot recession-bot rakazo
 tests/ astro-bot coin-bot quant-bot recession-bot rakazo
 data/ astro-bot coin-bot quant-bot recession-bot rakazo
+data/manifest.yaml finance-lab-manager astro-bot coin-bot quant-bot recession-bot rakazo
+data/fetch/fetch_baseline.py finance-lab-manager astro-bot coin-bot quant-bot recession-bot rakazo
 env/ astro-bot coin-bot quant-bot recession-bot rakazo
 log/rakazo/ rakazo
 

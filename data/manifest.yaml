@@ -135,3 +135,121 @@ datasets:
     period_end: 2026-10-16
     timezone: America/New_York
     notes: "일별, gzip CSV. 11,408행, 33개 열(펀드 티커). 배당 재투자 조정치라 과거 레벨은 당시 화면과 다르다. 이력 없는 8개 펀드는 원 코드의 FID_NODATA 목록에 이름만 남아 있고 이 파일에 없다(생존 편향의 원천). q002는 이 8개를 분모에 더한 상·하한을 계산한다."
+- id: unrate_fred
+    source: "FRED / UNRATE (fredgraph.csv, API 키 없음)"
+    path: data/raw/unrate_fred.csv
+    sha256: "fb669461abc34e00324b940be6bad1c7f89117652f28587196a7b8bf4a9f56a1"
+    period_start: 1948-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "실업률 (계절조정). 2026-11-12 수집."
+
+  - id: icsa_fred
+    source: "FRED / ICSA (fredgraph.csv, API 키 없음)"
+    path: data/raw/icsa_fred.csv
+    sha256: "91162f4571b64e232bf0de701d8b01325eaa617055324ec7811da99b59124fbb"
+    period_start: 1967-01-07
+    period_end: 2026-11-07
+    timezone: America/New_York
+    notes: "신규 실업수당 청구건수 (계절조정). 2026-11-12 수집."
+
+  - id: t10y2y_fred
+    source: "FRED / T10Y2Y (fredgraph.csv, API 키 없음)"
+    path: data/raw/t10y2y_fred.csv
+    sha256: "db9c65dd090a55bff893b5a7eac679d13a5df896fcdc2a8acfae072b52b1f1fd"
+    period_start: 1976-06-01
+    period_end: 2026-11-10
+    timezone: America/New_York
+    notes: "10년-2년 국채 스프레드. 2026-11-12 수집."
+
+  - id: baa10y_fred
+    source: "FRED / BAA10Y (fredgraph.csv, API 키 없음)"
+    path: data/raw/baa10y_fred.csv
+    sha256: "0b34e9c06d0aa7c5ffa66a8d067f978719eb9fb1558af8b711503403e08c4246"
+    period_start: 1986-01-02
+    period_end: 2026-11-09
+    timezone: America/New_York
+    notes: "무디스 Baa 회사채 - 10년 국채 스프레드. 2026-11-12 수집."
+
+  - id: hy_oas_fred
+    source: "FRED / BAMLH0A0HYM2 (fredgraph.csv, API 키 없음)"
+    path: data/raw/hy_oas_fred.csv
+    sha256: "adc585d6d127ba8110b353e6ff72790d54dfe192190fd57df765ff2bb09c5f1e"
+    period_start: 2023-11-13
+    period_end: 2026-11-11
+    timezone: America/New_York
+    notes: "미국 하이일드 OAS (ICE BofA). FRED 그래프 CSV가 최근 3년만 주므로 period_start가 짧다. 전체 이력은 FRED API 키가 필요하다. 2026-11-12 수집."
+
+  - id: usrec_fred
+    source: "FRED / USREC (fredgraph.csv, API 키 없음)"
+    path: data/raw/usrec_fred.csv
+    sha256: "7d28698513be7460870afa883c2325d3502ddaecd6b1e781ed5f655126341b44"
+    period_start: 1854-12-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "NBER 경기침체 기간 표시 (0/1). 2026-11-12 수집."
+
+  - id: dgs2_fred
+    source: "FRED / DGS2 (fredgraph.csv, API 키 없음)"
+    path: data/raw/dgs2_fred.csv
+    sha256: "4d4ee579aa22639298cb3667a693b402b1c3e6e13869d9de9bbf3f71cf937128"
+    period_start: 1976-06-01
+    period_end: 2026-11-09
+    timezone: America/New_York
+    notes: "2년 국채 금리. 2026-11-12 수집."
+
+  - id: sp500_yahoo_1d
+    source: "Yahoo Finance chart API / ^GSPC (interval=1d, 조정 없음 close + adjclose)"
+    path: data/raw/sp500_yahoo_1d.csv
+    sha256: "f9cb64cdcaa32ff8eff0cf3d538161bf3b6a2088c2c69b2cdd3e2dc98ed9db93"
+    period_start: 1970-01-02
+    period_end: 2026-11-12
+    timezone: America/New_York
+    notes: "S&P 500 지수 일별 OHLC. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+
+  - id: nasdaq_comp_yahoo_1d
+    source: "Yahoo Finance chart API / ^IXIC (interval=1d, 조정 없음 close + adjclose)"
+    path: data/raw/nasdaq_comp_yahoo_1d.csv
+    sha256: "161fdec90282e4b57f173bdb4da3778f926650295eb8a7ddb47ef3214fbca1ba"
+    period_start: 1971-02-05
+    period_end: 2026-11-12
+    timezone: America/New_York
+    notes: "NASDAQ 종합 지수 일별 OHLC. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+
+  - id: vix_yahoo_1d
+    source: "Yahoo Finance chart API / ^VIX (interval=1d, 조정 없음 close + adjclose)"
+    path: data/raw/vix_yahoo_1d.csv
+    sha256: "237c0cc8eb088951c1279a8c25bcb0b1e36e517cc2855304d48e3c4c200a3859"
+    period_start: 1990-01-02
+    period_end: 2026-11-12
+    timezone: America/New_York
+    notes: "CBOE 변동성 지수 일별 종가. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+
+  - id: russell2000_yahoo_1d
+    source: "Yahoo Finance chart API / ^RUT (interval=1d, 조정 없음 close + adjclose)"
+    path: data/raw/russell2000_yahoo_1d.csv
+    sha256: "da39ae404e8c1b7e1c1d2fdbbccc7c5fa415ffa6522bee17c3ad7694a5cc293a"
+    period_start: 1987-09-10
+    period_end: 2026-11-12
+    timezone: America/New_York
+    notes: "Russell 2000 지수 일별 OHLC. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+
+  - id: ff_factors_daily
+    source: "Kenneth R. French Data Library / F-F_Research_Data_Factors_daily.csv"
+    path: data/raw/ff_factors_daily.csv
+    sha256: "3f7910502dd6f188748210e5145d95642de1d8cff56c2cf0fa85985299610ff0"
+    period_start: 1926-07-01
+    period_end: 2026-09-30
+    timezone: America/New_York
+    notes: "Fama-French 3요인 + RF 일별. 원 파일 머리말·꼬리말 그대로. -99.99/-999는 원 라이브러리 결측 표시. 2026-11-12 수집."
+
+  - id: ff_momentum_daily
+    source: "Kenneth R. French Data Library / F-F_Momentum_Factor_daily.csv"
+    path: data/raw/ff_momentum_daily.csv
+    sha256: "00b9291e5c7d5c35d4a94b62782a6fe2c0b25ba7999896016474d6d19757b0b4"
+    period_start: 1926-11-03
+    period_end: 2026-09-30
+    timezone: America/New_York
+    notes: "Fama-French 모멘텀 요인 일별. 원 파일 머리말·꼬리말 그대로. -99.99/-999는 원 라이브러리 결측 표시. 2026-11-12 수집."
+
+완료: 13건

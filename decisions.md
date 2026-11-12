@@ -366,3 +366,14 @@
 - 결정 5(앞으로): 원자료는 커밋하지 않는다. 새 자료는 공유 저장소에 받고 `data/manifest.yaml`에 해시를 등록한다. 클론마다 받지 않는다. `data/cache/`(파생 패널 등)는 클론별로 두고 gitignore한다.
 - 하지 않은 것: 과거 커밋 메시지 수정(이력 재작성). 과거 커밋은 그대로 두고 별칭으로만 통과시킨다. `astro-season-bot` 표시 이름과 `astro-bot` 폴더 이름의 불일치 정리(폴더 이름을 바꾸면 지도·로그·요청 경로가 모두 움직이므로 별건). `SHA256SUMS.txt` 재생성. 봇 클론의 미커밋 파일 정리(각 봇 몫).
 - 결과: 이 결정, `AGENTS.md` §8, `.github/scope-owners`, `.github/scripts/scope_check.py`, `protocol/check_pass_watch.py`, `.gitignore`, `.github/scripts/test_scope_check.py`(테스트 2건 추가, 32건 통과), `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`.
+
+## D-0034 기본 자료 세트를 공유 저장소에 갖춘다 (2026-11-13)
+- 상태: 채택. YJK 지시(2026-11-13 00:35 KST): "그리고 data에는 data가 있어야하는거 아니야? 기본적인 데이터는 필요하지 않나...? S&P500이나 등등 봇들이 필요한 각종 자료들 말이야"
+- 확인(빈 곳): 공유 원자료 16개 항목 중 주가 지수가 없었다. 코인(BTC·ETH 일봉·펀딩), 금 선물, DTB3·DGS10, FF 월별 팩터, 49산업, CPIAUCSL 빈티지, Shiller, Fidelity Select뿐이었다. Astro가 "후보 51건 중 저장소 밖 자료 20건"(`70d3ce4`)이라 적은 것도 이 빈 곳 때문이다. 넓은 시장 지수, 변동성, 고용, 신용 스프레드가 없었다.
+- 결정 1(기본 세트): 키 없이 받을 수 있는 공개 자료를 `data/fetch/fetch_baseline.py` 하나로 받아 공유 저장소에 넣고 `data/manifest.yaml`에 등록했다. 새 13건: `sp500_yahoo_1d`(1927-12-30~, 14,339행), `nasdaq_comp_yahoo_1d`(14,061행), `vix_yahoo_1d`(9,287행), `russell2000_yahoo_1d`(9,869행), `unrate_fred`(1948-01~), `icsa_fred`(1967-01~), `t10y2y_fred`(1976-06~), `baa10y_fred`(1986-01~), `hy_oas_fred`(2023-11~), `usrec_fred`(1854-12~), `dgs2_fred`(1976-06~), `ff_factors_daily`(26,338행), `ff_momentum_daily`(26,237행).
+- 결정 2(중복 방지): FRED DGS10은 이미 `fred_dgs10`(`DGS10.csv`)으로 등록돼 있어 새로 받지 않고 지웠다. D-0030의 DTB3 중복을 되풀이하지 않는다. YJK가 지적한 "우왕좌왕"의 한 원인이 같은 계열을 다른 이름으로 두 번 등록한 것이다.
+- 결정 3(한계 명시): `hy_oas_fred`는 FRED 그래프 CSV가 최근 3년만 준다(2023-11-13~). 전체 이력(1996~)은 FRED API 키가 필요하다. 매니페스트 notes에 이 한계를 적었고, 키가 없으므로 지금은 3년치만 둔다. 키를 받을지는 YJK 결정이다.
+- 결정 4(fetch 스크립트 자체 점검): `--manifest`가 매니페스트에 붙일 YAML을 출력하고, 이미 있는 파일은 다시 받지 않는다(`--force`로 강제). 받은 뒤 `verify_hashes.py --all`로 28개 항목 전부 16 OK 0 bad → 28 OK 0 bad를 확인했다.
+- 결정 5(권한): `data/manifest.yaml`과 `data/fetch/fetch_baseline.py`는 Finance-lab-Manager도 쓴다(기본 세트 관리). 프로젝트 자료 등록은 그대로 해당 프로젝트 봇 몫이다. scope-owners에 그 두 줄만 추가했다.
+- 하지 않은 것: 유료·키 필요 자료(FRED API, CRSP, Compustat), 원자료 커밋(계속 gitignore), 봇별 특수 자료 대량 수집(필요한 봇이 자기 몫으로 등록).
+- 결과: 이 결정, `data/manifest.yaml`(13건 추가), `data/fetch/fetch_baseline.py`, `.github/scope-owners`, `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`.
