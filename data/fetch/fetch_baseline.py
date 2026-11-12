@@ -14,6 +14,7 @@ S&P500이나 등등 봇들이 필요한 각종 자료들 말이야"
     python3 data/fetch/fetch_baseline.py            # 없는 것만 받는다
     python3 data/fetch/fetch_baseline.py --force    # 전부 다시 받는다
     python3 data/fetch/fetch_baseline.py --manifest # 매니페스트에 붙일 YAML만 출력
+    python3 data/fetch/fetch_baseline.py --check    # 매니페스트 전 항목을 YAML로 읽어 해시 대조
 
 주의: 저장 위치는 data/raw/ 이고, 이 경로는 공유 저장소
 /home/rakazo/shared/finance-lab-data/raw 를 가리키는 심볼릭 링크다.
@@ -262,11 +263,66 @@ def emit_manifest(rows: list[dict]) -> None:
         print()
 
 
+def check_manifest() -> int:
+    """매니페스트를 YAML로 읽어 전 항목의 필드와 파일 해시를 대조한다.
+
+    정규식 기반 검증기(projects/coin/experiments/C004/verify_hashes.py)는 YAML이
+    깨져도 항목을 건너뛰고 "ok"로 보고한다. 2026-11-13 D-0034의 unrate_fred
+    들여쓰기 오류가 그 경우였다(29건 중 28건만 보고). 이 함수는 파싱 실패를
+    그 자체로 실패로 만들고, 항목 수와 해시를 한 번에 센다.
+    """
+    import yaml
+
+    path = os.path.join(ROOT, "data", "manifest.yaml")
+    try:
+        doc = yaml.safe_load(open(path, encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        print(f"FAIL 파싱: {exc}", file=sys.stderr)
+        return 2
+
+    items = (doc or {}).get("datasets") or []
+    bad = 0
+    seen: dict[str, int] = {}
+    for it in items:
+        did = it.get("id") or "<id 없음>"
+        seen[did] = seen.get(did, 0) + 1
+        missing = [k for k in ("id", "source", "path", "sha256", "period_start", "period_end")
+                   if not it.get(k)]
+        if missing:
+            print(f"FAIL 필드 {did}: {', '.join(missing)}")
+            bad += 1
+            continue
+        target = os.path.join(ROOT, it["path"])
+        if not os.path.exists(target):
+            print(f"FAIL 없음 {did}: {it['path']}")
+            bad += 1
+            continue
+        if os.path.isdir(target):
+            print(f"SKIP 트리 {did}: {it['path']} (트리 해시는 verify_hashes.py로 대조)")
+            continue
+        h = hashlib.sha256(open(target, "rb").read()).hexdigest()
+        if h != it["sha256"]:
+            print(f"FAIL 해시 {did}: 기대 {it['sha256'][:12]} 실제 {h[:12]}")
+            bad += 1
+
+    dup = [k for k, v in seen.items() if v > 1]
+    for d in dup:
+        print(f"FAIL 중복 id: {d} x{seen[d]}")
+        bad += len(dup)
+
+    print(f"매니페스트 {len(items)}건, 실패 {bad}건, 중복 id {len(dup)}건")
+    return 0 if bad == 0 else 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="finance-lab 기본 자료 세트 수집")
     parser.add_argument("--force", action="store_true", help="이미 있어도 다시 받는다")
     parser.add_argument("--manifest", action="store_true", help="매니페스트 YAML만 출력")
+    parser.add_argument("--check", action="store_true", help="매니페스트 전 항목 점검")
     args = parser.parse_args()
+
+    if args.check:
+        return check_manifest()
 
     if not os.path.isdir(RAW):
         print(f"data/raw 가 없다: {RAW}", file=sys.stderr)

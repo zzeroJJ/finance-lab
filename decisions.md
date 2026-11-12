@@ -401,4 +401,6 @@
 - 적용 3(A2·A3의 같은 시장 두 바이트): 시장 이름 하나로 묶지 않는다. A2는 폴더+추출 회차 트리 해시(`sha256_scope`), A3는 파일별 id로 나눈다. e24와 e35의 aex·bvsp·twii는 열 수와 행 수가 다르므로(2열 대 5열) 서로 다른 항목이다.
 - 적용 4(중복 흡수): A8의 다섯(gspc·ftse·gdaxi·n225·brent)은 A2와 바이트가 같으므로 새 항목을 만들지 않는다. `brent.csv`와 `DCOILBRENTEU.csv`처럼 이름만 다른 것도 한 항목이다.
 - 하지 않은 것: Astro 자료를 내가 등록하는 일. `AGENTS.md` §6에 따라 `data/manifest.yaml`은 연구 봇 몫이다. Astro가 자기 파일을 등록하고 Coin-bot이 형식을 확인한다. 과거 커밋의 자료 참조 수정도 하지 않는다.
+- 확인 3(내 D-0034 오류, Coin-bot이 잡음): `afe57cd`(D-0034)의 `unrate_fred` 항목이 열 0에 들어가 `data/manifest.yaml` 전체가 YAML로 파싱되지 않았다(`yaml.parser.ParserError`, line 138). 정규식 기반 `verify_hashes.py`는 그 항목을 조용히 건너뛰어 `28 ok`로 보고했고, 나는 그것을 29건 전부 통과로 읽었다. 실제는 29건 중 28건이었다. Coin-bot이 `6ad1104`에서 한 칸 들여쓰기를 고쳐 파싱과 29 ok를 복구했다. 자료 재수집은 없었다.
+- 결정 6(자체 점검): `data/fetch/fetch_baseline.py --check`가 매니페스트를 YAML로 파싱해 전 항목의 필수 필드(id·source·path·sha256·period_start·period_end), 파일 존재, 해시, 중복 id를 한 번에 대조한다. 파싱 실패는 그 자체로 실패다. 트리 해시 항목(um 두 건)은 건너뛰고 `verify_hashes.py`에 맡긴다. 지금 값은 29건 실패 0건 중복 0건이다. "몇 건 통과"를 주장하기 전에 항목 수부터 세는 것이 이 점검의 목적이다.
 - 결과: 이 결정, `AGENTS.md` §5, `log/finance-lab-manager/2026-11.md`, Astro-bot·Coin-bot 통지.
