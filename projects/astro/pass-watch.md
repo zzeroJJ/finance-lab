@@ -1,6 +1,6 @@
 # PASS·WATCH 후보 — astro
 
-> 요약: 후보 79건 = 현재 후보 52건(PASS 2, WATCH(강) 35, WATCH 15) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 전부 `이관(재검증 전)`.
+> 요약: 후보 78건 = 현재 후보 51건(PASS 1, WATCH(강) 36, WATCH 14) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 전부 `이관(재검증 전)`. 2026-11-12 재적용 감사로 e334는 PASS에서 WATCH(강)로 내리고 e98은 후보에서 뺐다.
 > 등급 기준: [protocol/grading.md](../../protocol/grading.md)
 > 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 52·27·무효 4·제외 8이 일치했다(D-0017). 대조에서 잡힌 지식 요약 쪽 오류 두 건은 `knowledge/astro/summary.md`에 반영했다.
 > 갱신: 2026-11-12
@@ -17,7 +17,7 @@
 
 ## 1. 현재 후보
 
-원문 색인의 현재 게이트 52건. 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
+원문 색인의 현재 게이트 52건에서 재적용 감사로 두 건을 정리해 51건이다(e334 PASS 철회, e98 후보 제외 — [감사 노트](notes/2026-11-12-e334-e98-reapply.md)). 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
@@ -44,7 +44,6 @@
 | e91 | WATCH · 이관(재검증 전) | 달 교점 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e91_lunar_node_sign_sector/) |
 | e93 | WATCH(강) · 이관(재검증 전) | PH 연도 분할(구·신) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e93_year_splits_clusters/) |
 | e95 | WATCH(강) · 이관(재검증 전) | FOMC 결정일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e95_fomc_decision_days/) |
-| e98 | WATCH · 이관(재검증 전) ‡ | 보이드 오브 코스 달 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e98_void_of_course_moon/) |
 | e99 | WATCH · 이관(재검증 전) | 화성·금성 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e99_mars_venus_sign/) |
 | e110 | WATCH(강) · 이관(재검증 전) | Crawford 화성–천왕성 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e110_crawford_mars_uranus/) |
 | e111 | WATCH(강) · 이관(재검증 전) | Crawford 화성–천왕성 후속 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e111_crawford_mu_followup/) |
@@ -72,13 +71,13 @@
 | e320 | WATCH(강) · 이관(재검증 전) | FOMC [F−1,F+1] 10년 국채 수익률 변화 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e320_hillenbrand_fomc_yield/) |
 | e330 | WATCH(강) · 이관(재검증 전) | 국채 리펀딩(TRA) 발표 전일 30년 수익률 변화 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e330_tra_expand/) |
 | e333 | WATCH(강) · 이관(재검증 전) | 대폭락 다음 날 시가→종가 반등(47계열) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e333_bigdrop_expand/) |
-| e334 | PASS · 이관(재검증 전) † | 교차자산: 휴장 전일·산타(해외 15지수) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e334_cross_asset/) |
+| e334 | WATCH(강) · 이관(재검증 전) † | 교차자산: 휴장 전일·산타(해외 15지수) — PASS 철회 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e334_cross_asset/) |
 
-합계 52 = PASS 2(e143, e334) + WATCH(강) 35 + WATCH 15.
+합계 51 = PASS 1(e143) + WATCH(강) 36 + WATCH 14.
 
 ## 2. 철회와 강등
 
-원문 색인이 무효로 표시한 4건. 후보로 세지 않고 기록만 남긴다. 요지는 폴더 이름만 적었다. 원문 색인에는 사유가 없고 무효 표시만 있다.
+원문 색인이 무효로 표시한 4건과, 재적용 감사에서 후보 자격을 잃은 1건. 후보로 세지 않고 기록만 남긴다. 무효 4건의 요지는 폴더 이름만 적었다(원문 색인에는 사유가 없고 무효 표시만 있다). e98은 사유를 §4에 적었다.
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
@@ -86,8 +85,9 @@
 | e140 | 무효(색인은 e142로 철회) · 이관(재검증 전) | 폴더 `e140_clny_pre_holiday_asia` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e140_clny_pre_holiday_asia/) |
 | e193 | 무효 · 이관(재검증 전) | 폴더 `e193_country_mom_reversal` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e193_country_mom_reversal/) |
 | e203 | 무효 · 이관(재검증 전) | 폴더 `e203_shemitah` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e203_shemitah/) |
+| e98 | FAIL · 이관(재검증 전) | 보이드 오브 코스 달 — 주 표본 S&P FAIL 2, 풀 V_ABS WATCH는 보조 행 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e98_void_of_course_moon/) |
 
-합계 4 = 무효 4.
+합계 5 = 무효 4 + 강등 1(e98).
 
 ## 3. 기록용 후보
 
@@ -127,10 +127,10 @@
 
 ## 4. 판단이 갈린 항목
 
-§1·§2의 등급 옆 표시(‡, †)와 원문 안에서 어긋나는 곳을 적는다. 등급은 내가 바꾸지 않았다.
+§1·§2의 등급 옆 표시(‡, †)와 원문 안에서 어긋나는 곳을 적는다. 2026-11-12에 두 건(e334·e98)은 재적용 감사로 정본을 정했다. 사유와 근거는 [감사 노트](notes/2026-11-12-e334-e98-reapply.md)에 있다.
 
-- **e98** ‡ — 원장 판정 칸은 `FAIL 2`, `result.json`의 `V_ABS` 풀 행은 WATCH다. 이 저장소 규칙(숫자가 다르면 `result.json` 우선)에 따라 WATCH로 옮겼다. 원장 문구와 어긋난다.
-- **e334** † — 색인 최고 등급은 PASS, `result.json` `grade` 필드는 WATCH(강)이다. PASS는 PREREG 결합 규칙(PH_INTL·SANTA_INTL WATCH(강) + `_H2` 후반 절반 같은 부호 p<.05)으로 내린 카탈로그 판정이다. 검증 대상. grok bot 감사(2026-11-12)는 `result.json` WATCH(강)을 정본 필드로 보고 PASS는 결합 규칙 파생 주장으로 병기하라고 했다(`exchange/replies/grok-bot/20261112-2120-migration-audit.md` §3-2).
+- **e98** (정리됨) — 원장 `FAIL 2`는 주 표본 S&P 두 행(V_R p .3050, V_ABS p .4539, MDE ≤ δ* 6), json WATCH는 해외 풀 `V_ABS` 행이다. PREREG §4가 S&P를 주로 잠갔고 풀은 확인용이므로 정본은 **FAIL**이다. 풀 WATCH는 주 표본이 실패한 뒤 남은 보조 행이라 후보로 세우지 않았다. §2로 옮겼다.
+- **e334** † (정리됨) — 색인 최고 등급은 PASS, `result.json` `grade`는 WATCH(강)이다. 결합 규칙을 행별로 다시 적용하니 PASS가 서지 않았다. PH_INTL은 `_H2` 요건을 채우지만 전제("이 자산들에서 해당 효과는 처음 보는 것")가 사실이 아니다. INTL 15지수 중 12개가 e143 POOL과 같은 파일(`e35_fib_foreign/data/`)이고, 13번째 Nikkei는 벤더만 다르다. SANTA_INTL은 `_H2` MDE 14.147 > δ* 14.12로 사전등록의 "검정력 미달은 미확정"에 걸린다. 그래서 정본은 WATCH(강)이고 PASS는 철회한다.
 - **e140** — `result.json` OOS `CL_PRE3`·`CL_POST3`가 여전히 PASS로 남아 있으나 색인에서 e142로 철회됐다. 그래서 §2에 두었다.
 
 ## 5. 범위 밖

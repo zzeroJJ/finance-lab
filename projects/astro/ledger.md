@@ -10,3 +10,4 @@ updated: 2026-11-11
 | id | 주제 | 판정 | 핵심 숫자 | 결과 |
 |---|---|---|---|---|
 | 이관 20261112 | ai-memory 이관 — astro 후보 | 이관(재검증 전) | 후보 52건 = PASS 2 + WATCH(강) 35 + WATCH 15, 기준 25fcbdf | [목록](pass-watch.md) |
+| 20261112 재적용 | e334·e98 정본 판정 | e334 WATCH(강)(PASS 철회), e98 FAIL(후보 제외) | PH_INTL +11.361 p .0001이나 INTL 15지수 중 12개가 e143 POOL과 같은 파일, SANTA_INTL_H2 MDE 14.147 > δ* 14.12, e98 주 표본 S&P FAIL 2 | [감사 노트](notes/2026-11-12-e334-e98-reapply.md) |
