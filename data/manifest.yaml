@@ -295,3 +295,11 @@ datasets:
     same_series_as: ff_momentum_daily
     canonical: false
     notes: "Fama-French 모멘텀 요인 일별, 202608 CRSP 판본. 정본 ff_momentum_daily(202609 CRSP, 2026-09-30까지)와 다른 바이트다. e24 run.py HASH_FR이 이 해시를 단언한다. 행 26,216(1926-11-03~2026-08-31). 원 파일 머리말·꼬리말 그대로, -99.99/-999는 원 라이브러리 결측 표시. 같은 폴더 mom.zip 안 CSV도 이 바이트다. 정본은 최신인 ff_momentum_daily."
+  - id: brent_fred_1d
+    source: "FRED / DCOILBRENTEU (astro e35_fib_foreign/data/brent.csv, ai-memory 25fcbdf 커밋본). 트리 global_index_bundle_1d_20261022 안 파일을 복사 없이 그대로 가리킨다"
+    path: data/raw/global_index_bundle_1d_20261022/brent.csv
+    sha256: "a1fec56bfa6bc77dc5e017fa8976e6eaca2fa2ae43773209ac5923f1269c8b33"
+    period_start: 1987-05-20
+    period_end: 2026-10-20
+    timezone: UTC
+    notes: "브렌트유 일별 종가. 헤더 observation_date,DCOILBRENTEU, 데이터행 10,285(1987-05-20~2026-10-20), 빈 값 1,173행(FRED가 휴장일을 빈칸으로 둔 그대로). e77 run.py SHA12가 앞 12자 a1fec56bfa6b를 단언하므로 e77 원유 입력의 한 조각이다. e42 DCOILBRENTEU.csv와 같은 바이트지만 그 폴더는 이 저장소에 없어 트리 안 이 파일이 유일본이다. D-0038 결정 1(쪼개야 하면 파일별 항목)에 따라 별도 id를 만들었고 파일을 복사하지 않았으므로 트리 해시 5dc8b88a는 그대로다. 이 항목은 트리 항목 global_index_bundle_1d_20261022의 부분집합이다."
