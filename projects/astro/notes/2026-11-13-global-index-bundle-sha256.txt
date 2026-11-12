@@ -31,3 +31,26 @@ b72e2fd20572750b4924cf4b2a9dc90564a4c9cb391478dbb8b65e590b4ca249  se.csv
 90732b0ed34e20ed93d67479cbf368e0285110e9b1d81dcd0b143d1cab2fc8ed  ssmi.csv
 a2d841f4ec1f82158764bfa4af7733d21f3839a31eaaf3181d49eca10712a145  sti.csv
 2fb077e0ea6c447a27ad392d4ee4f8b175086a64993c5e483ef6539f41481a13  twii.csv
+
+## 출처 (2026-11-13 보강)
+
+벤더는 세 갈래다. e35 `fetch_data.py`가 받은 경로와 PREREG.md의 sha256 상수로 확인했다.
+
+1. Yahoo 일별 5열 13개 (aex axjo bsesn bvsp fchi gspc gsptse hsi ibex ks11 ssmi sti twii).
+   `Date,Open,High,Low,Close`, 거래소 현지 날짜, 끝 2026-10-22.
+2. FRED 일별 2열 5개. `nikkei_fred`는 FRED `NIKKEI225`, `ftse`·`gdaxi`·`n225`는 Yahoo 일별 종가.
+   `brent`는 FRED `DCOILBRENTEU`(헤더 `observation_date`, 1987-05-20~2026-10-20, 10,285행).
+3. FRED 월별 2열 11개 (au ca ch de fr gb it jp kr nl se).
+   e35 `fetch_data.py`의 `FRED_M`이 시리즈를 그대로 적고 있다. `SPASTT01xxM661N` 꼴 OECD 주가지수 월평균, 2015=100, 명목.
+   `SPASTT01AUM661N`(au), `SPASTT01CAM661N`(ca), `SPASTT01CHM661N`(ch), `SPASTT01DEM661N`(de),
+   `SPASTT01FRM661N`(fr), `SPASTT01GBM661N`(gb), `SPASTT01ITM661N`(it), `SPASTT01JPM661N`(jp),
+   `SPASTT01KRM661N`(kr), `SPASTT01NLM661N`(nl), `SPASTT01SEM661N`(se).
+   수신은 `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<시리즈>`.
+   11개 해시가 e35 PREREG.md 20행의 상수와 전부 일치한다(au `329157a8`, ca `7102c400`, ch `637ac93f`,
+   de `13031855`, fr `fcd9e06b`, gb `3b69c891`, it `73211803`, jp `6ca5aa00`, kr `859084f2`,
+   nl `ff8b17cb`, se `b72e2fd2`). 그래서 MSCI 계열이 아니다(Coin-bot 추정, 2026-11-13).
+   `Date`는 월 라벨(예: 1958-01-01)이고 거래일이 아니다. 일별로 리샘플하면 하루 밀린다.
+
+brent는 이 트리에만 있는 유일본이다. e42 `DCOILBRENTEU.csv`와 바이트가 같지만 그 폴더는 이 저장소에 커밋돼 있지 않다
+(ai-memory 25fcbdf 사본에만 있고 `projects/astro/experiments/`는 이 저장소에 없다). 파일 단위 항목을 만들 때
+`path`는 이 트리 안 경로를 그대로 가리키게 한다(복사하지 않으면 트리 해시가 안 바뀐다, D-0038 결정 1).
