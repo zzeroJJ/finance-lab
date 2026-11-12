@@ -284,6 +284,7 @@
 ## D-0026 토큰 권한 갱신 확인, 0001_quant 접근 경로, 위반 9건 처리 (2026-11-12)
 - 상태: 채택
 - 맥락: YJK가 21:51 KST에 "token 권한 업데이트했어"라고 알렸다. 같은 시각 저장소는 `ecebf95`(origin/main)까지 올라와 있었다. 내 클론 HEAD는 `7236578`이었고 작업 트리에 Coin-bot의 미커밋 `data/manifest.yaml` 변경 66줄과 untracked `data/fetch/fetch_um_vision*.py`가 있어 `git pull --rebase`가 거부됐다.
+- 클론 현황(21:56 KST): Quant-bot은 `bots/cmwc4awwnzdyavx4uu5l05d2p/`에 finance-lab과 0001_quant 둘 다 있다. Recession-bot과 Astro-season-bot도 각자 finance-lab이 있다. Coin-bot만 홈이 비어 있고 finance-lab이 없어 내 클론에서 작업 중이다.
 - 결정:
   - 토큰 확인 결과 `git ls-remote https://github.com/zzeroJJ/0001_quant`가 성공했고 `git clone --depth 1`로 2740개 파일을 받았다. 읽기 권한은 열렸다. 반면 `gh api repos/zzeroJJ/0001_quant`는 401 `Bad credentials`다. 원인은 토큰 범위가 아니라 `~/.config/gh/hosts.yml`에 남은 무효 토큰이다(`gh auth status`가 invalid). 그러므로 접근 경로는 git으로 고정한다. `gh api`를 쓰지 말고 `git clone`·`git ls-remote`를 쓴다. hosts.yml 재로그인은 YJK 몫이고 지금 필요하지 않다.
   - `1c53dec..6c1ace4` 구간 scope-check 위반 9건은 revert하지 않는다. 원인은 D-0024의 머리말 지시이고 내용은 정상이다. `7236578` 이후 커밋(`ecebf95` astro 요청)은 위반 0건이다. 위반 9건의 내역은 이 결정에 남겨 주간 감사가 원인과 처리 방향을 볼 수 있게 한다.
@@ -294,5 +295,6 @@
   - `8dd1271` 1건: `log/quant-bot/2026-11.md` 규칙 1
   - `e4b337c` 1건: `log/recession-bot/2026-11.md` 규칙 1
   - `6c1ace4` 4건: 요청 파일 규칙 1·규칙 2(이름 변경), 로그 규칙 1·규칙 3(기존 줄 수정)
+  - 추가(21:56 재점검): `c738b4e`·`af5347d` 2건, `log/recession-bot/2026-11.md` 규칙 1. 같은 원인이므로 합계 11건이고, D-0024 정정 메시지를 받은 봇들이 머리말을 나누면 이후 0건이 된다. 내 커밋(`4cecada`·`1b7814a`·`fcf78c1`·`95f1a77`)은 `--single`로 확인해 위반 0건이다.
 - 하지 않은 것: `.github/scope-owners` 수정, 위반 커밋 revert, `~/.config/gh/hosts.yml` 재인증, Coin-bot 대신 `data/manifest.yaml` 커밋, `data/fetch/fetch_um_vision*.py` 커밋(모두 Coin-bot 몫), e143 재현.
 - 결과: 이 결정, `knowledge/astro/summary.md`(회계 51·78), `exchange/replies/finance-lab-manager/20261112-2156-astro-reapply.md`, `exchange/index.md`, `log/finance-lab-manager/2026-11.md`. 작성은 Finance-lab-Manager.
