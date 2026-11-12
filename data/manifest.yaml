@@ -270,3 +270,23 @@ datasets:
     period_end: 2026-10-22
     timezone: UTC
     notes: "29개 해시가 전부 실행 코드 상수와 일치한다(e31 SHA 1, E34 HASH 5, E35 HASH.update 24). 한 계열이 아니라 세 모양이 섞여 있다. 5열 Yahoo OHLC 13개(aex axjo bsesn bvsp fchi gspc gsptse hsi ibex ks11 ssmi sti twii, 끝 2026-10-22), 2열 일별 4개(ftse gdaxi n225 nikkei_fred), 2열 월별 11개(au ca ch de fr gb it jp kr nl se, 끝 2026-09-01), brent 1개(FRED DCOILBRENTEU 형식, observation_date 헤더). A8(e29 e34의 gspc ftse gdaxi n225 brent)은 바이트가 같아 따로 등록하지 않았다. brent는 e42 DCOILBRENTEU.csv와 같은 바이트이며 등록본이 없어 이 트리에만 있다. 파일별 해시는 projects/astro/notes/2026-11-13-global-index-bundle-sha256.txt."
+  - id: ff_factors_daily_202608
+    source: "Kenneth R. French Data Library / F-F_Research_Data_Factors_daily.csv (ai-memory 25fcbdf e24_santa_cluster/data 커밋본, 202608 CRSP)"
+    path: data/raw/ff_factors_daily_202608.csv
+    sha256: "c2dc30c9e89eeea05a689c81fb426f4d76711270733b3731997615cbdff5b247"
+    period_start: 1926-07-01
+    period_end: 2026-08-31
+    timezone: America/New_York
+    same_series_as: ff_factors_daily
+    canonical: false
+    notes: "Fama-French 3요인 + RF 일별, 202608 CRSP 판본. 정본 ff_factors_daily(202609 CRSP, 2026-09-30까지)와 다른 바이트다. e24 run.py HASH_FR과 e75 run.py FFSHA(25fcbdf)가 이 해시를 단언하므로 판본으로 등록한다(D-0036 적용 2). 행 26,317(1926-07-01~2026-08-31). 원 파일 머리말·꼬리말 그대로, -99.99/-999는 원 라이브러리 결측 표시. 같은 폴더 ff3d.zip 안 CSV도 이 바이트다. 정본은 최신인 ff_factors_daily."
+  - id: ff_momentum_daily_202608
+    source: "Kenneth R. French Data Library / F-F_Momentum_Factor_daily.csv (ai-memory 25fcbdf e24_santa_cluster/data 커밋본, 202608 CRSP)"
+    path: data/raw/ff_momentum_daily_202608.csv
+    sha256: "d4b3e98cb5afb1533af0d4568aa816de2aadac5bbff9a590c1c65e3392d7b05b"
+    period_start: 1926-11-03
+    period_end: 2026-08-31
+    timezone: America/New_York
+    same_series_as: ff_momentum_daily
+    canonical: false
+    notes: "Fama-French 모멘텀 요인 일별, 202608 CRSP 판본. 정본 ff_momentum_daily(202609 CRSP, 2026-09-30까지)와 다른 바이트다. e24 run.py HASH_FR이 이 해시를 단언한다. 행 26,216(1926-11-03~2026-08-31). 원 파일 머리말·꼬리말 그대로, -99.99/-999는 원 라이브러리 결측 표시. 같은 폴더 mom.zip 안 CSV도 이 바이트다. 정본은 최신인 ff_momentum_daily."
