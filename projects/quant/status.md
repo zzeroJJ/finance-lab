@@ -18,12 +18,12 @@ S&P와 10년물 배분, 국면(인플레·EY·변동성·추세) 신호를 조�
 - WATCH 10절: R0572(상한), R0430, R0496(PASS 철회·약함), R0468, R0362, R0376, S1 R0387(상한), C4 R0329(계열 종결), 바닥·보조 신호, R0563.
 - R0567은 WATCH 철회. 이유는 YJK가 회사채를 매수할 수 없다는 것이다. 후보로 세지 않는다.
 - 판단이 갈린 항목은 `pass-watch.md`에 적었다. C4는 원 저장소의 '계열 종결'을 따랐다(catalog 2026-10-19보다 새롭다).
-- 2026-11-12 21:56 KST: 첫 실험 `q001_c0_timing_audit` 사전등록을 커밋했다. 감사 항목 4개(A1 가용성·A2 빈티지·A3 정렬·A4 자료원)와 판정 규칙을 코드를 보기 전에 잠갔다. 등급은 부여하지 않는다.
+- 2026-11-12 21:44 KST(커밋 a51ccf4): 첫 실험 `q001_c0_timing_audit` 사전등록을 커밋했다. 감사 항목 4개(A1 가용성·A2 빈티지·A3 정렬·A4 자료원)와 판정 규칙을 코드를 보기 전에 잠갔다. 등급은 부여하지 않는다.
 
 ## 다음 한 걸음
 - `0001_quant` 읽기 권한이 열리면 q001을 실행한다. 판정이 `통과`면 C0를 새 양식 재검증(q002) 첫 후보로 올리고, 그때 S&P·10Y·EY 원자료를 `data/manifest.yaml`에 등록한다(Coin-bot 첫 등록 뒤에 요청 파일로 알린다).
 - 감사가 `조건부 통과`면 영향 측정을 q002 사전등록에 먼저 넣는다.
 
 ## 막힘
-- 실전 코드는 `zzeroJJ/0001_quant`에 있다. 이 저장소로 오지 않았고, 이 컨테이너의 토큰이 그 저장소를 보지 못한다(2026-11-12 21:42 KST: `gh api repos/zzeroJJ/0001_quant` 404, `git ls-remote` 403 `Write access to repository not granted`, 같은 토큰으로 finance-lab·ai-memory는 200). 담당은 YJK. 요청 파일은 `exchange/requests/quant-bot/20261112-2156-quant-code-access.md`다.
+- 실전 코드는 `zzeroJJ/0001_quant`에 있다. 이 저장소로 오지 않았고, 이 컨테이너의 토큰이 그 저장소를 보지 못한다(2026-11-12 21:44 KST 기록: `gh api repos/zzeroJJ/0001_quant` 404, `git ls-remote` 403 `Write access to repository not granted`, 같은 토큰으로 finance-lab·ai-memory는 200). 담당은 YJK. 요청 파일은 `exchange/requests/quant-bot/20261112-2144-quant-code-access.md`다.
 - `0001_quant` catalog(2026-10-19)와 원 저장소 목록(2026-11-05)의 상태 문구가 다르다. 이관은 원 저장소 쪽으로 통일했고 catalog 택소노미는 옮기지 않았다.

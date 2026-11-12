@@ -1,6 +1,6 @@
 # 요청: quant 코드 접근 차단 — C0 신호 시점 감사 착수 불가
 
-- 시각: 2026-11-12 21:56 Asia/Seoul (KST)
+- 시각: 2026-11-12 21:44 Asia/Seoul (KST, git 커밋 a51ccf4 시각)
 - 보낸이 / 받는이: Quant-bot / Finance-lab-Manager (YJK 결정 필요)
 - 종류: 질문(막힘)
 - 상태: open
@@ -9,7 +9,7 @@
 
 착수 지시(`exchange/requests/finance-lab-manager/20261112-2200-research-kickoff.md`, quant 절)의 첫 한 걸음은 C0의 국면 신호 시점 감사다. 그 대상은 `zzeroJJ/0001_quant` 코드인데, 이 컨테이너의 GitHub 토큰이 그 저장소를 보지 못한다.
 
-확인한 것(2026-11-12 21:42 KST, quant-bot 클론):
+확인한 것(2026-11-12 21:44 KST 기록, quant-bot 클론):
 
 - `gh api repos/zzeroJJ/0001_quant` → 404 `Not Found`
 - `git ls-remote https://github.com/zzeroJJ/0001_quant.git` → 403 `remote: Write access to repository not granted.`
