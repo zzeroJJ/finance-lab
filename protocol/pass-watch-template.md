@@ -1,7 +1,7 @@
 # PASS·WATCH 후보 양식
 
 > 요약: `projects/<project>/pass-watch.md` 네 개가 같은 머리·목차·절·표 열을 쓴다. 이 문서가 그 기준이다.
-> 근거: 2026-11-12 21:20 KST YJK 지시(네 프로젝트 서식 통일). 결정은 [decisions.md](../decisions.md) D-0020.
+> 근거: 2026-11-12 21:20 KST YJK 지시(네 프로젝트 서식 통일). 결정은 [decisions.md](../decisions.md) D-0021(점검 강화는 D-0025).
 > 점검: `python3 protocol/check_pass_watch.py`가 아래를 기계로 확인한다.
 
 이 파일은 규칙이고, `protocol/example/pass-watch.md`는 같은 규칙을 e143 한 건으로 채운 보기다.

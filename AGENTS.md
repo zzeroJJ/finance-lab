@@ -119,7 +119,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | `weekly/YYYY-Www.md` | Finance-lab-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
-`projects/` 서식 통일처럼 YJK가 특정 작업을 직접 지시하면, 지시받은 주체가 `yjk:` 머리말로 쓰고 본문에 실제 작성자와 지시 시각을 적는다(D-0021). 내용(등급·숫자)은 바꾸지 않고 서식만 고친다.
+`projects/` 서식·구조 정리처럼 YJK가 특정 작업을 직접 지시하면, 지시받은 주체가 `yjk:` 머리말로 쓸 수 있다. 조건은 넷이다. (1) 머리말 `yjk:`와 커밋 메시지의 `[approved]`가 둘 다 있다. (2) `decisions.md`에 그 건의 결정(지시 시각·범위)을 남긴다. (3) 서식·구조만 고치고 내용(등급·수치·요지)은 바꾸지 않는다. (4) 본문에 실제 작성자와 지시 시각을 적는다. 실험 기록의 내용은 계속 해당 연구 봇만 쓴다. 자동 점검이 (1)을 잡고(`projects/`를 건드리는 `yjk:` 커밋에 `[approved]`가 없으면 실패), `protocol/check_pass_watch.py --diff`가 `pass-watch.md`의 등급·요지 변경과 행 삭제를 연구 봇 머리말이 아닌 커밋에서 잡는다(D-0025). 2026-11-12 D-0021 서식 통일 커밋(`620c02a`)은 YJK가 사후 확인했다(D-0025).
 
 자동 점검: YJK가 승인한 정리 커밋(`yjk:` + `[approved]`)은 요청 파일 이동·수정을 예외로 허용한다(D-0015). 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 일요일 감사에서 실패 기록을 모은다.
 
@@ -147,7 +147,7 @@ projects/<project>/
 > 열린 후보: (PASS·WATCH 또는 없음)
 ```
 
-`pass-watch.md`는 머리·목차·절·표 열이 네 프로젝트에서 같아야 한다. 기준은 [`protocol/pass-watch-template.md`](protocol/pass-watch-template.md)이고, `python3 protocol/check_pass_watch.py`가 점검한다(D-0021).
+`pass-watch.md`는 머리·목차·절·표 열이 네 프로젝트에서 같아야 한다. 기준은 [`protocol/pass-watch-template.md`](protocol/pass-watch-template.md)이고, `python3 protocol/check_pass_watch.py`가 점검한다(D-0021). 등급 용어·합계·요약 숫자·근거 링크 형식까지 확인하고, `--diff <범위>`는 커밋 사이의 등급·요지 변경과 행 삭제를 보고한다(D-0025). push마다 Actions가 돌린다.
 
 실험 ID는 프로젝트 안에서 유일해야 한다. 양식은 [`protocol/`](protocol/)을 따른다. 등급은 [`protocol/grading.md`](protocol/grading.md)가 기본이고, 프로젝트 예외는 해당 `prereg.md`와 `decisions.md`에 명시한다.
 
@@ -161,7 +161,7 @@ projects/<project>/
 - 커밋 전에 `git pull --rebase`를 하고, 커밋한 뒤 **바로 push**한다.
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
-- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, Rakazo 쪽 System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경이나 `projects/` 서식 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다(D-0009, D-0021). 머리말이 없으면 자동 점검에서 실패한다.
+- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, Rakazo 쪽 System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다(D-0009). `projects/` 서식·구조 정리를 직접 지시한 경우에도 `yjk:`를 쓰되 `[approved]`가 반드시 필요하고 §6의 조건을 따른다(D-0025). 머리말이 없으면 자동 점검에서 실패한다.
 - 머리말과 경로는 짝이 있다. `projects/<project>/`·`core/`·`tests/`·`data/`·`env/`·`knowledge/`는 Rakazo(연구 역할) 몫이라 `astro:`·`coin:`·`quant:`·`recession:`로 쓰고, 자기 `log/<봇>-bot/`·`exchange/requests/<봇>-bot/`·`exchange/replies/<봇>-bot/`는 폴더 이름이 주체라 `<봇>-bot:`(예 `quant-bot:`)으로 쓴다. 한 커밋에 두 종류를 섞으면 자동 점검이 규칙 1 위반으로 잡는다. 그래서 커밋을 나눈다(D-0024). 예: `quant: q001 사전등록` 다음 커밋 `quant-bot: q001 착수 로그`.
 - 커밋 메시지 예: `astro: e001 결과 FAIL` / `finance-lab-manager: 2026-W46 주간 정리` / `grok-bot: 2026-W46 감사`.
 

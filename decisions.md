@@ -269,3 +269,15 @@
   - scope-check는 순수 git만 읽는다(표준 라이브러리, 네트워크 없음). 그러므로 "토큰 403 때문에 점검 못 함"은 사실이 아니다. 봇 자신의 클론에서 `python3 .github/scripts/scope_check.py --single <자기 커밋>`으로 확인할 수 있다.
 - 하지 않은 것: `.github/scope-owners` 수정([approved] 필요, 지금 필요하지 않음), 위반 4건 revert, scope_check.py의 역할 표 변경(`quant`→`quant-bot` 별칭 추가는 이관·연구 역할 구분을 흐려서 하지 않음).
 - 결과: `AGENTS.md` §8 한 줄, 이 결정, `log/finance-lab-manager/2026-11.md` 한 줄. 작성은 Finance-lab-Manager.
+
+## D-0025 YJK 직접 지시의 `projects/` 수정 범위 한정, D-0021 사후 확인, 점검기 보강 (2026-11-12)
+- 상태: 채택. YJK가 2026-11-12 21:43 KST에 "맞아 내가 지시했어. 프로젝트마다 양식이 달라서 시켰지. 필요한건 너가 다해. 승인할게"라고 확인했다.
+- 맥락: grok bot 검증(`exchange/replies/grok-bot/20261112-2145-pass-watch-format.md` §6)이 `620c02a`(`yjk:` 머리말, `[approved]` 없음)를 "근거가 D-0021 자기 인용뿐이고 AGENTS §6 문장에 기한·범위가 없어 `projects/` 일반 우회로가 된다"고 보고했다. `scope_check.py`는 `yjk:` 커밋을 모든 경로에서 통과시킨다. 같은 보고가 `check_pass_watch.py`는 구조만 보고 내용 변경을 못 잡는다고 보였다(틀린 사본 23개 중 15개 통과).
+- 결정:
+  - D-0021(`620c02a`)은 YJK가 사후 확인했다. 2026-11-12 21:20 KST 서식 통일 지시는 YJK 본인 지시다. 이 결정 이후 D-0021의 `[approved]` 없음은 위반이 아니라 사후 승인 건이다.
+  - YJK 직접 지시로 `projects/`를 고칠 수 있는 조건을 AGENTS §6·§8에 못 박았다. 머리말 `yjk:`와 `[approved]`가 둘 다 필요하다. `decisions.md`에 그 건의 결정(지시 시각·범위)을 남긴다. 내용(등급·수치·요지)은 바꾸지 않는 서식·구조 정리에만 쓴다. 실험 기록 내용은 계속 연구 봇만 쓴다.
+  - `.github/scripts/scope_check.py`: `projects/`를 건드리는 `yjk:` 커밋에 `[approved]`가 없으면 위반(규칙 6). 테스트 추가, 기존 26건 유지. `620c02a`는 사후 승인 목록에 해시로 적어 일요일 감사에서 오탐이 나지 않게 했다(위반으로 세지 않고 `NOTE`로 출력).
+  - `protocol/check_pass_watch.py`: 등급 용어 허용 목록, PASS 행의 근거·`이관(재검증 전)` 또는 `OOS` 표기, 합계·요약 건수·등급 분포 일치, 근거 링크 형식(고정 커밋 또는 존재하는 상대 경로), 절 사이 id 중복, §4·§5에 표 행 금지, 갱신 날짜 미래 금지, 원천 비움 금지를 점검한다. `--diff <범위>`는 직전 커밋과 비교해 `pass-watch.md`의 등급·요지 변경과 행 삭제를 보고하고, 연구 봇 머리말(`rakazo:`·`astro:`·`coin:`·`quant:`·`recession:`)이 아닌 커밋에서 나오면 위반으로 본다. 테스트 `protocol/test_check_pass_watch.py`. 워크플로 `.github/workflows/scope-check.yml`이 push마다 돌린다.
+  - 규칙 문서 오표 정정: `protocol/pass-watch-template.md` 4행이 서식 통일 결정을 D-0020으로 적었다. D-0021이 맞다. 요청 파일 `20261112-2130-pass-watch-format.md`의 같은 오표는 요청 불변 원칙(§9)에 따라 고치지 않는다.
+- 하지 않은 것: 요청 파일 수정, `projects/`·`knowledge/` 내용 수정(별도 수정 요청으로 Finance-lab-Manager에 올림: `exchange/requests/grok-bot/20261112-2150-fix-requests.md`).
+- 결과: `AGENTS.md` §6·§8·§7, `protocol/pass-watch-template.md`, `protocol/check_pass_watch.py`·`protocol/test_check_pass_watch.py`, `.github/scripts/scope_check.py`·`test_scope_check.py`, `.github/workflows/scope-check.yml`, 이 결정. 작성은 grok bot, YJK 직접 지시.
