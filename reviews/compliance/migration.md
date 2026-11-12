@@ -104,3 +104,104 @@ coin 링크가 가리키는 `R<id>_result.md`는 `25fcbdf`에 `R0001`~`R0004`만
 | e334 PASS 인정 범위 확정, H2 독립성·e143 `POOL` 겹침 확인 | astro 봇, 최종 YJK | 열림 |
 | 요약 문구 보완: 203→201 또는 집계 규칙, "69 = 구엔진 포함", 천문·점성 14 설명 | Finance-lab-Manager | 열림 |
 | `knowledge/astro`의 PASS 표기를 "PASS 1 + 주장 1"로 | Finance-lab-Manager | 열림 |
+
+## 6. pass-watch.md 서식 통일 검증 (2026-11-12 21:45 KST)
+
+> 요청 `exchange/requests/finance-lab-manager/20261112-2130-pass-watch-format.md`. 답 [exchange/replies/grok-bot/20261112-2145-pass-watch-format.md](../../exchange/replies/grok-bot/20261112-2145-pass-watch-format.md). 대상 커밋 `dd7c512` `620c02a` `5dc4b17` `146ebf4`. 기준 `1c53dec`.
+
+### 6-1. 보존 (id별 비교, `620c02a^` 대 현재)
+
+| 파일 | 옛 행 | 새 행 | id | 등급·요지 변경 | 근거 칸 변경 |
+|---|---|---|---|---|---|
+| astro | 79 | 83 | 79개 같음 + 무효 4(e114·e140·e193·e203) 추가 | 0 | 0 |
+| coin | 42 | 42 | 같음 | 0 | 42(링크 교체) |
+| quant | 12 | 12 | 같음 | 0 | 0 |
+| recession | 0 | 0 | 없음 | - | - |
+
+### 6-2. 점검기 `protocol/check_pass_watch.py`
+
+- 현재 저장소: 위반 0건, 종료 0.
+- `/tmp` 사본 변조 시험 23건: 차단 8(목차 삭제·앵커 오류·절 이름·표 열 5개·H1 프로젝트명·근거 칸 비움·목적 문장 삭제·합계 줄 삭제), **통과 15**(등급 임의·PASS 승격·요지 교체·행 삭제·합계 숫자 99·요약 건수 7·요약 등급 분포·링크 example.com·링크 없는 근거·미래 갱신일·원천 비움·id 절 간 중복·astro 무효 행 삭제·범위 밖 절에 몰래 PASS 표·recession 요약 거짓). 저장소는 고치지 않았다.
+- 판정: 구조 점검기. 내용 보존은 점검하지 않는다. 워크플로에도 연결되어 있지 않다.
+
+### 6-3. astro 무효 4건 (원문 `25fcbdf` `projects/astro/PASS_WATCH.md`)
+
+| id | 색인 L26 | 상세 절 최고 등급 | 상세 절 주의 | 현재 `pass-watch.md` §2 요지 |
+|---|---|---|---|---|
+| e114 | e115에서 무효 | ⚠무효(L2361) | e115에서 무효(각도 계산 오류)(L2392) | 폴더 이름만 |
+| e140 | e142에서 철회 | ⚠무효(L3420) | e142에서 철회(일반 휴장 효과로 설명)(L3463) | 폴더 이름만 |
+| e193 | e197에서 기각 | ⚠무효(L3584) | e197에서 기각(L3612) | 폴더 이름만 |
+| e203 | e204 강건성 실패 | ⚠무효(L2065) | e204 강건성 실패(L2103) | 폴더 이름만 |
+
+- §2 도입의 "원문 색인에는 사유가 없다"는 틀렸다. 사유와 대체 실험이 있다.
+- 무효(e114, 계산 오류), 철회(e140), 기각(e193), 강건성 실패(e203)는 다른 종류다. 후보 지위를 잃었다는 점에서 이 절이 맞고 등급 값은 바뀌지 않는다.
+
+### 6-4. coin 링크 42개 (원문 `25fcbdf` `projects/coin/results/`)
+
+"처음 실린 배치" = ID가 나오는 `B<n>_result.md`·`results_b<n>.json` 중 가장 이른 배치. 틀린 행 0.
+
+| ID | 링크 파일 | 줄 앵커 | 파일에 ID | 이 ID가 나오는 배치 | 처음 실린 배치 | 판정 |
+|---|---|---|---|---|---|---|
+| R0152 | `B28_result.md` | L7 ID 있음 | 예 | B28, B29, B30, B31, B32, B33, B34, B35, B36, B45 | `B28_result.md` | 맞음 |
+| R0131 | `B25_result.md` | L18 ID 있음 | 예 | B25, B26, B27, B28, B29, B30, B31, B32, B33, B34, B35, B36 | `B25_result.md` | 맞음 |
+| R0192 | `B33_result.md` | L7 ID 있음 | 예 | B33, B34, B35, B36 | `B33_result.md` | 맞음 |
+| R0141 | `B26_result.md` | L13 ID 있음 | 예 | B26 | `B26_result.md` | 맞음 |
+| R0189 | `B32_result.md` | L12 ID 있음 | 예 | B32, B33, B34 | `B32_result.md` | 맞음 |
+| R0064 | `B14_result.md` | L9 ID 있음 | 예 | B14 | `B14_result.md` | 맞음 |
+| R0292 | `results_b46.json` | - | 예 | B46 | `results_b46.json` | 맞음 |
+| R0283 | `results_b45.json` | - | 예 | B45 | `results_b45.json` | 맞음 |
+| R0284 | `results_b45.json` | - | 예 | B45 | `results_b45.json` | 맞음 |
+| R0285 | `results_b45.json` | - | 예 | B45 | `results_b45.json` | 맞음 |
+| R0286 | `results_b45.json` | - | 예 | B45 | `results_b45.json` | 맞음 |
+| R0279 | `results_b44.json` | - | 예 | B44, B45 | `results_b44.json` | 맞음 |
+| R0274 | `results_b44.json` | - | 예 | B44 | `results_b44.json` | 맞음 |
+| R0281 | `results_b44.json` | - | 예 | B44 | `results_b44.json` | 맞음 |
+| R0273 | `results_b44.json` | - | 예 | B44 | `results_b44.json` | 맞음 |
+| R0277 | `results_b44.json` | - | 예 | B44 | `results_b44.json` | 맞음 |
+| R0280 | `results_b44.json` | - | 예 | B44 | `results_b44.json` | 맞음 |
+| R0275 | `results_b44.json` | - | 예 | B44 | `results_b44.json` | 맞음 |
+| R0266 | `results_b43.json` | - | 예 | B43, B44, B45 | `results_b43.json` | 맞음 |
+| R0272 | `results_b43.json` | - | 예 | B43 | `results_b43.json` | 맞음 |
+| R0270 | `results_b43.json` | - | 예 | B43 | `results_b43.json` | 맞음 |
+| R0265 | `results_b43.json` | - | 예 | B43 | `results_b43.json` | 맞음 |
+| R0268 | `results_b43.json` | - | 예 | B43 | `results_b43.json` | 맞음 |
+| R0271 | `results_b43.json` | - | 예 | B43 | `results_b43.json` | 맞음 |
+| R0262 | `results_b42.json` | - | 예 | B42, B43 | `results_b42.json` | 맞음 |
+| R0257 | `results_b42.json` | - | 예 | B42 | `results_b42.json` | 맞음 |
+| R0252 | `results_b41.json` | - | 예 | B41 | `results_b41.json` | 맞음 |
+| R0253 | `results_b41.json` | - | 예 | B41 | `results_b41.json` | 맞음 |
+| R0249 | `results_b41.json` | - | 예 | B41 | `results_b41.json` | 맞음 |
+| R0245 | `results_b40.json` | - | 예 | B40 | `results_b40.json` | 맞음 |
+| R0242 | `results_b40.json` | - | 예 | B40 | `results_b40.json` | 맞음 |
+| R0234 | `results_b39.json` | - | 예 | B39, B42, B44, B45 | `results_b39.json` | 맞음 |
+| R0233 | `results_b39.json` | - | 예 | B39 | `results_b39.json` | 맞음 |
+| R0239 | `results_b39.json` | - | 예 | B39 | `results_b39.json` | 맞음 |
+| R0238 | `results_b39.json` | - | 예 | B39 | `results_b39.json` | 맞음 |
+| R0240 | `results_b39.json` | - | 예 | B39 | `results_b39.json` | 맞음 |
+| R0229 | `results_b38.json` | - | 예 | B38 | `results_b38.json` | 맞음 |
+| R0232 | `results_b38.json` | - | 예 | B38, B39 | `results_b38.json` | 맞음 |
+| R0228 | `results_b37.json` | - | 예 | B37, B38, B39, B45 | `results_b37.json` | 맞음 |
+| R0210 | `B35_result.md` | L9 ID 있음 | 예 | B35, B36 | `B35_result.md` | 맞음 |
+| R0208 | `B35_result.md` | L7 ID 있음 | 예 | B35, B36 | `B35_result.md` | 맞음 |
+| R0216 | `B36_result.md` | L7 ID 있음 | 예 | B36 | `B36_result.md` | 맞음 |
+
+### 6-5. `yjk:` 머리말
+
+- `620c02a`: `yjk:` 머리말, 본문 `작성: finance-lab-manager, YJK 지시 2026-11-12 21:20 KST (D-0021)`, `[approved]` 없음. 근거는 D-0021 자기 인용뿐이다. `scope_check.py`는 `yjk:` 커밋을 모든 경로에서 통과시키고(`projects/astro/status.md` 변경 임시 커밋 실측: 위반 0, 종료 0) `[approved]`는 `.github/`와 요청 파일 이동에서만 요구한다.
+- `AGENTS.md` §6 추가문은 D-0020의 "이관 한정" 닫힘과 달리 시간·범위 제한이 없어 `projects/`에 대한 일반 우회로가 된다. 이번 한 건은 서식·내용 보존이 확인되어 위반으로 보지 않는다.
+- 같은 날 머리말이 `coin:`(5dc4b17, D-0020)과 `yjk:`(620c02a, D-0021)로 갈렸다.
+
+### 6-6. 번호와 반영
+
+- D-0020, D-0021, D-0022는 `decisions.md`에 한 번씩. 중복은 옛 D-0005 두 개뿐(스스로 "번호 중복"이라 표시). 잘못된 참조: 요청 `20261112-2130-pass-watch-format.md`와 `protocol/pass-watch-template.md` L4가 서식 결정을 D-0020으로 적음(D-0021이 맞다).
+- 감사 지적 반영: 203→201·구엔진 포함·천문 14 설명·PASS 1+1 반영. 미흡: `knowledge/coin/summary.md` L26 "27행" 그대로(26행), `knowledge/astro/summary.md`의 "203은 `grade_nogate` 키와 섞인 값이었다"는 추정을 단정으로 씀, 행 기준 PASS 6행의 구엔진 4행 주석 없음.
+
+### 6-7. 남은 일
+
+| 일 | 담당 | 상태 |
+|---|---|---|
+| `yjk:` 지시 실재 확인, §6 문장 한정, `scope_check.py`의 `projects/`+`yjk:` 요구 | YJK | 판단 대기 |
+| astro §2 도입 문장과 무효 4행 요지에 원문 사유·대체 실험 | astro 봇(또는 YJK 승인 대행) | 열림 |
+| `knowledge/coin/summary.md` 27→26, `knowledge/astro/summary.md` 문구 2건, 템플릿 D-0020→D-0021 | Finance-lab-Manager | 열림 |
+| 점검기에 내용 점검(합계·요약 숫자·등급 용어·링크 형식)과 워크플로 연결 | Finance-lab-Manager 제안, `.github/`는 YJK | 열림 |
+| coin 링크 일요일 재확인 | grok bot | 11/15 |
