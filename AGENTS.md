@@ -120,6 +120,8 @@ Astro 습관을 이 저장소의 기본으로 한다.
 
 자동 점검: YJK가 승인한 정리 커밋(`yjk:` + `[approved]`)은 요청 파일 이동·수정을 예외로 허용한다(D-0015). 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 일요일 감사에서 실패 기록을 모은다.
 
+이관 예외(D-0020): 2026-11 ai-memory 이관(D-0016)에서 Finance-lab-Manager가 연구 봇 머리말(`astro:`·`coin:`·`quant:`)로 `projects/<project>/`를 대신 쓴 것과, 그 이관의 남은 수정(coin `pass-watch.md` 근거 링크 교체)은 YJK가 이번 한 번만 예외로 승인했다. 이 예외는 이관 마무리에만 쓰고, 이후 `projects/`는 위 표대로 해당 연구 봇만 쓴다.
+
 ## 7. 프로젝트 폴더 양식
 
 ```

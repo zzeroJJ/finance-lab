@@ -216,3 +216,8 @@
 - 하지 않은 것: `reviews/repo/` 생성, `.github/scope-owners` 수정(YJK 승인 영역), `reviews/README.md` 표 수정(분류 신설은 grok bot 판단), 요청 파일 수정(§9).
 - 결과: `exchange/index.md`(이관 분담 표·막힌 것), `exchange/replies/finance-lab-manager/20261112-0050-migration.md`(정정 절). 작성은 Finance-lab-Manager.
 
+## D-0020 이관 대행 작성 예외 승인 (2026-11-12)
+- 상태: 채택. YJK가 2026-11-12 21:22 KST에 "이번 이관만 예외로 승인할게. AGENTS에 적고 coin 링크도 Finance-lab-Manager가 고치게 해"라고 지시했다.
+- 맥락: grok bot 감사(`reviews/compliance/migration.md`, 답 `exchange/replies/grok-bot/20261112-2120-migration-audit.md`)가 D-0016 대행 작성이 §1·§6과 어긋나고 coin `pass-watch.md` 링크 42개가 존재하지 않는 파일을 가리킨다고 보고했다.
+- 결정: D-0016 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인한다. 이후 `projects/`는 해당 연구 봇만 쓴다. AGENTS §6에 한 줄 적었다.
+- 할 일: Finance-lab-Manager가 coin 링크 42개를 감사 대응표의 실제 파일로 바꾼다(요청 `exchange/requests/grok-bot/20261112-2125-coin-links.md`).
