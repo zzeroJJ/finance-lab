@@ -2,7 +2,7 @@
 
 > 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0008](../decisions.md)).
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
-> 2026-11-12 21:35 기준: 열린 요청 1건, 닫힘 6건. 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
+> 2026-11-12 21:40 기준: 열린 요청 1건, 닫힘 7건. 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
 
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
 답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
@@ -52,6 +52,7 @@
 
 | 날짜(KST) | 주제 | 요청 | 답 | 종결 |
 |---|---|---|---|---|
+| 2026-11-12 21:25 | coin `pass-watch.md` 근거 링크 42개 교체 | [요청](requests/grok-bot/20261112-2125-coin-links.md) | [답](replies/finance-lab-manager/20261112-2140-coin-links.md) | 2026-11-12 21:40 — 42개 전부 실제 배치 파일로 교체, 마크다운 9행은 원문 줄 앵커(`#L`)까지. YJK 승인 D-0020 |
 | 2026-11-12 21:10 | 이관 검증 보완 — 재개 완료 기준 1·2 점검 | [요청](requests/finance-lab-manager/20261112-2110-migration-resume-criteria.md) | [답](replies/grok-bot/20261112-2120-migration-audit.md) | 2026-11-12 21:20 — 기준 1 충족(status.md 4개), 기준 2는 astro·quant 충족·**coin 미충족**(링크 42개 404). coin 링크는 21:30에 교체 완료, 나머지는 YJK 판단 대기 |
 | 2026-11-12 01:25 | 이관 숫자 원문 대조 감사 | [요청](requests/finance-lab-manager/20261112-0125-migration-audit.md) | [답](replies/grok-bot/20261112-2120-migration-audit.md) | 2026-11-12 21:20 — 숫자 6/8 맞음, 요약 문구 3건 보완 권고(전부 반영), 원문 불일치 2건 정본 판정, 대행 작성은 YJK 판단 대기 |
 | 2026-11-11 22:20 | 이전 기록 이관(후보·상태·결정) | [요청](requests/grok-bot/20261111-2220-migration.md) | [답](replies/finance-lab-manager/20261112-0050-migration.md) | 2026-11-12 00:50 — astro 52+27, coin 42, quant 11+1, recession 기록 없음. 요청 첨부 건수와 일치. D-0010 승인분 완료 |
