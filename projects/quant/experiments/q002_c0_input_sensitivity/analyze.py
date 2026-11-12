@@ -16,7 +16,7 @@ import os
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 RAW = os.path.join(ROOT, "data", "raw")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result.json")
 
@@ -48,17 +48,36 @@ def load_vintages():
     return v[["rt", "obs", "value"]].sort_values(["obs", "rt"])
 
 
+def rebase_vintages(v):
+    """행마다 지수 기준을 최신 기준으로 맞춘다.
+
+    이 ALFRED 추출은 빈티지마다 최근 12개월만 담고, 옛 달은 1994-02-17 빈티지에 한 번 다시 적혔다.
+    그래서 as-of 재구성은 1988년 기준 변경(1967=100 -> 1982-84=100) 앞뒤 값이 섞인다.
+    같은 관측월의 최신 값 대비 배율이 0.75~1.25면 같은 기준(배율 1), 그 밖이면 그 배율을 적용한다.
+    (1985-07 예: 322.8 -> 107.7, 배율 0.3336. 1982-84=100 기준으로 옮기는 값이다.)"""
+    ref = v.sort_values("rt").groupby("obs")["value"].last()
+    ratio = (ref.reindex(v["obs"]).to_numpy() / v["value"].to_numpy())
+    scale = np.where((ratio >= 0.75) & (ratio <= 1.25), 1.0, ratio)
+    out = v.copy()
+    out["value"] = v["value"].to_numpy() * scale
+    out["scale"] = scale
+    return out.sort_values(["obs", "rt"])
+
+
 def asof_panel(v):
     """월말 T마다 그 시점에 알 수 있던 CPIAUCSL 계열(관측월 색인)을 복원한다."""
-    groups = {k: g for k, g in v.groupby("obs")}
+    prep = {}
+    for obs_m, g in v.groupby("obs"):
+        gg = g.sort_values("rt")
+        prep[obs_m] = (gg["rt"].values.astype("datetime64[ns]"), gg["value"].to_numpy(dtype=float))
     panel = {}
     for T in MONTHS:
-        end = T.end_time.normalize()
+        end = np.datetime64(T.end_time.normalize())
         vals = {}
-        for obs_m, g in groups.items():
-            gg = g[g["rt"] <= end]
-            if len(gg):
-                vals[obs_m] = float(gg["value"].iloc[-1])
+        for obs_m, (rts, vv) in prep.items():
+            i = np.searchsorted(rts, end, side="right") - 1
+            if i >= 0:
+                vals[obs_m] = float(vv[i])
         panel[T] = pd.Series(vals).sort_index()
     return panel
 
@@ -77,7 +96,7 @@ def infl_state(series, T, min_base=120):
     y1 = yoy(series, T - 1)
     if not np.isfinite(y1):
         return None, None
-    base = [yoy(series, m) for m in pd.period_range(T - 2, T - 121, freq="M")]
+    base = [yoy(series, m) for m in pd.period_range(T - 121, T - 2, freq="M")]
     base = [x for x in base if np.isfinite(x)]
     if len(base) < min_base:
         return None, len(base)
@@ -234,8 +253,10 @@ def measure_m3(px, french):
     common = [T for T in MONTHS if T in fr_breadth.index and np.isfinite(fid_breadth.get(T, np.nan))]
     rho = None
     if len(common) > 10:
-        rho = float(pd.Series([fid_breadth[T] for T in common]).corr(
-            pd.Series([fr_breadth[T] for T in common]), method="spearman"))
+        a = pd.Series([fid_breadth[T] for T in common])
+        b = pd.Series([fr_breadth[T] for T in common])
+        # 순위 상관(scipy 없이): 양쪽을 순위로 바꿔 피어슨
+        rho = float(a.rank().corr(b.rank()))
     res["aux_french"] = {"n_months": len(common), "spearman": None if rho is None else round(rho, 4)}
     return res
 
@@ -321,9 +342,9 @@ def selftests(v, px):
     out = {}
     # (i)(ii)(iii) as-of 복원
     g = v[v["obs"] == pd.Period("2020-03", freq="M")].sort_values("rt")
-    t1 = pd.Period("2020-04", freq="M").end_time.normalize()
-    t2 = pd.Period("2020-05", freq="M").end_time.normalize()
-    t0 = pd.Period("2020-02", freq="M").end_time.normalize()
+    t1 = pd.Period("2020-04", freq="M")
+    t2 = pd.Period("2020-05", freq="M")
+    t0 = pd.Period("2020-02", freq="M")
     def one(T):
         end = T.end_time.normalize()
         gg = g[g["rt"] <= end]
@@ -332,11 +353,21 @@ def selftests(v, px):
     out["asof_sees_later_vintage"] = one(t2)
     out["asof_before_print_none"] = one(t0) is None
     out["monotone_latest"] = float(g["value"].iloc[-1])
+    # 개정이 실제로 있는지: 2020-04 시점 값과 최신 값의 차이 개월 수
+    end = t1.end_time.normalize()
+    asof_apr = v[v["rt"] <= end].groupby("obs")["value"].last()
+    ref = v.sort_values("rt").groupby("obs")["value"].last()
+    common = asof_apr.index.intersection(ref.index)
+    diff = (asof_apr.reindex(common) - ref.reindex(common)).abs()
+    out["revision_count_to_2020_04"] = int((diff > 1e-9).sum())
+    out["revision_max_abs"] = round(float(diff.max()), 6) if len(diff) else None
     # M3 분모
-    b_up = breadth_daily(px.iloc[:400], extra_up=8)
-    b_lo = breadth_daily(px.iloc[:400], extra_down=8)
+    b_up = breadth_daily(px.iloc[1500:2500], extra_up=8)
+    b_lo = breadth_daily(px.iloc[1500:2500], extra_down=8)
     last = slice(-1, None)
-    out["bound_up_ge_lower"] = bool(b_up.iloc[last].iloc[0] >= b_lo.iloc[last].iloc[0])
+    cmp = pd.DataFrame({"up": b_up, "lo": b_lo}).dropna()
+    out["bound_up_ge_lower_months"] = int((cmp["up"] >= cmp["lo"] - 1e-12).sum())
+    out["bound_compared_months"] = int(len(cmp))
     # M5 일정 금리
     flat = pd.Series(4.0, index=pd.period_range("2000-01", "2001-12", freq="M"))
     r = monthly_returns(flat).dropna()
@@ -346,7 +377,7 @@ def selftests(v, px):
 
 
 def main():
-    v = load_vintages()
+    v = rebase_vintages(load_vintages())
     shiller = pd.read_csv(os.path.join(RAW, "shiller_ie_data_monthly.csv"))
     shiller["month"] = pd.PeriodIndex(shiller["month"], freq="M")
     shiller = shiller.set_index("month")
