@@ -78,3 +78,27 @@ datasets:
     period_end: 2026-10-31
     timezone: UTC
     notes: "헤더 없는 Binance vision 형식. 심볼 971개. xs.panels가 마지막 열을 rate로 읽는다."
+  - id: fred_dgs10
+    source: "FRED / 10-Year Treasury Constant Maturity Rate (DGS10)"
+    path: data/raw/DGS10.csv
+    sha256: "0a19145416475025a3db81f1d24cddde626211cc098ccba2c22c4baf426c5bb4"
+    period_start: 1962-01-02
+    period_end: 2026-11-09
+    timezone: America/New_York
+    notes: "일별, 퍼센트, 결측은 '.'. 시장 금리라 개정 없음. 2026-11-12 FRED 그래프 CSV(API 키 없음)로 받음"
+  - id: dtb3_fred_graphcsv
+    source: "FRED / 3-Month Treasury Bill Secondary Market Rate, Discount Basis (DTB3), 그래프 CSV 추출"
+    path: data/raw/DTB3.csv
+    sha256: "f524d6761c4728f2288fd6d8bc0dedb7b95ca0eb7836b9a73c7d6449c508640d"
+    period_start: 1954-01-04
+    period_end: 2026-11-09
+    timezone: America/New_York
+    notes: "dtb3_fred와 같은 계열의 다른 추출(결측 표기 '.'). 중복 등록이라 정리 필요(요청 20261112-2245). 값이 같아야 한다"
+  - id: ff_factors_monthly
+    source: "Kenneth R. French Data Library / F-F_Research_Data_Factors (CSV, 202609 CRSP)"
+    path: data/raw/F-F_Research_Data_Factors.csv
+    sha256: "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb"
+    period_start: 1926-07
+    period_end: 2026-09
+    timezone: America/New_York
+    notes: "월별, 퍼센트. 열 Mkt-RF, SMB, HML, RF. 1,203행. 2024-06부터 RF가 ICE BofA US 1-Month Treasury Bill Index로 바뀜(파일 머리말)"
