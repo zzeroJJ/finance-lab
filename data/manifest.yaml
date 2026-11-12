@@ -103,3 +103,35 @@ datasets:
     period_end: 2026-09
     timezone: America/New_York
     notes: "월별, 퍼센트. 열 Mkt-RF, SMB, HML, RF. 1,203행. 2024-06부터 RF가 ICE BofA US 1-Month Treasury Bill Index로 바뀜(파일 머리말)"
+  - id: cpiaucsl_alfred_vintages
+    source: "FRED ALFRED CPIAUCSL all-vintage 원장 사본 (zzeroJJ/0001_quant 커밋 7269013 results/runs/_alfred/, 원 수집은 FRED ALFRED API series/observations with realtime_start=1776-07-04)"
+    path: data/raw/cpiaucsl_alfred_vintages.csv
+    sha256: "ece65cdc85bbd5ef6aa87a79bcda02d99df760de7ecd3e92657dc16c697d174f"
+    period_start: 1948-01
+    period_end: 2026-08
+    timezone: America/New_York
+    notes: "열 realtime_start,realtime_end,observation_date,value. 3,091행, 빈티지 669개(1972-07-21~2026-09-11). as-of 규칙: realtime_start <= T <= realtime_end 행만 쓴다. 계절조정(SA) 계열이라 Shiller CPI(NSA 재구성)와 정의가 다르다. q002는 이 차이도 함께 기록한다."
+  - id: shiller_ie_data_monthly
+    source: "Robert Shiller ie_data.xls (shillerdata.com 최신 링크, img1.wsimg.com), Data 시트"
+    path: data/raw/shiller_ie_data_monthly.csv
+    sha256: "8db72a5c792f4fb29bb0b45747862fd0ec247f1035a0ee554dbf6d0700c4017c"
+    period_start: 1871-01
+    period_end: 2026-10
+    timezone: America/New_York
+    notes: "월별. 열 month,sp_price,cpi,gs10,cape. 1,870행. CAPE는 원 파일 13번째 열(실질 10년 평균이익 기준). 1871-01~1871-12는 CAPE 결측(원 파일 NA). 2026-10 CAPE 40.71. CPI 열은 Shiller 재구성 계열이며 ALFRED 빈티지가 아니다."
+  - id: french_49_industry_monthly
+    source: "Kenneth R. French Data Library / 49_Industry_Portfolios (CSV, 202609 CRSP), Average Value Weighted Returns -- Monthly 절"
+    path: data/raw/french_49_industry_monthly.csv
+    sha256: "cfad4bc60f7e0b3ed71bf485dee0cf3eae7c4415a6604b2b732f112ada3513f0"
+    period_start: 1926-07
+    period_end: 2026-09
+    timezone: America/New_York
+    notes: "월별, 퍼센트. 1,203행, 49개 산업. 원 파일의 -99.99/-999(결측 표시)는 빈 칸으로 바꿨다. 2026-11-12 수집."
+  - id: fid_select_adjclose
+    source: "Fidelity Select 33개 펀드 일별 조정종가 사본 (zzeroJJ/0001_quant 커밋 7269013 results/runs/_floor_live/data/fid_select_adjclose.csv.gz, 원 수집은 Yahoo Finance)"
+    path: data/raw/fid_select_adjclose.csv.gz
+    sha256: "c3d3208d5ac83c2cb4b56e6f32ba65ea16cdded5de6a6b23ca6783f3f3cc5b0f"
+    period_start: 1981-07-14
+    period_end: 2026-10-16
+    timezone: America/New_York
+    notes: "일별, gzip CSV. 11,408행, 33개 열(펀드 티커). 배당 재투자 조정치라 과거 레벨은 당시 화면과 다르다. 이력 없는 8개 펀드는 원 코드의 FID_NODATA 목록에 이름만 남아 있고 이 파일에 없다(생존 편향의 원천). q002는 이 8개를 분모에 더한 상·하한을 계산한다."
