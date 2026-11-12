@@ -77,14 +77,14 @@
 
 ## 2. 철회와 강등
 
-원문 색인이 무효로 표시한 4건과, 재적용 감사에서 후보 자격을 잃은 1건. 후보로 세지 않고 기록만 남긴다. 무효 4건의 요지는 폴더 이름만 적었다(원문 색인에는 사유가 없고 무효 표시만 있다). e98은 사유를 §4에 적었다.
+원문 색인이 무효로 표시한 4건과, 재적용 감사에서 후보 자격을 잃은 1건. 후보로 세지 않고 기록만 남긴다. 무효 4건의 사유는 원문 색인(L26)과 각 실험 절 `6) 주의`에서 그대로 옮겼다. 사유를 비워 두지 않는다([양식](../../protocol/pass-watch-template.md) §3). e98은 사유를 §4에 적었다.
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
-| e114 | 무효 · 이관(재검증 전) | 폴더 `e114_mcwhirter_moon_nyse_angles` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e114_mcwhirter_moon_nyse_angles/) |
-| e140 | 무효(색인은 e142로 철회) · 이관(재검증 전) | 폴더 `e140_clny_pre_holiday_asia` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e140_clny_pre_holiday_asia/) |
-| e193 | 무효 · 이관(재검증 전) | 폴더 `e193_country_mom_reversal` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e193_country_mom_reversal/) |
-| e203 | 무효 · 이관(재검증 전) | 폴더 `e203_shemitah` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e203_shemitah/) |
+| e114 | 무효 · 이관(재검증 전) | McWhirter 달과 NYSE 각(MC, Asc, Desc) 통과일 변동성. e115에서 무효, 각도 계산 오류 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e114_mcwhirter_moon_nyse_angles/) |
+| e140 | 무효(색인은 e142로 철회) · 이관(재검증 전) | 음력설 전후 3거래일(아시아 6시장). e142에서 철회, 일반 휴장 효과로 설명됨 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e140_clny_pre_holiday_asia/) |
+| e193 | 무효 · 이관(재검증 전) | 국가 지수 단면 모멘텀과 반전(24시장). e197에서 기각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e193_country_mom_reversal/) |
+| e203 | 무효 · 이관(재검증 전) | 슈미타(안식년) 해와 엘룰 29 창. e204 강건성 실패 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e203_shemitah/) |
 | e98 | FAIL · 이관(재검증 전) | 보이드 오브 코스 달 — 주 표본 S&P FAIL 2, 풀 V_ABS WATCH는 보조 행 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e98_void_of_course_moon/) |
 
 합계 5 = 무효 4 + 강등 1(e98).
