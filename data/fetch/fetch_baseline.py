@@ -29,6 +29,7 @@ import hashlib
 import io
 import json
 import os
+import pathlib
 import sys
 import urllib.parse
 import urllib.request
@@ -263,6 +264,17 @@ def emit_manifest(rows: list[dict]) -> None:
         print()
 
 
+def tree_hash(d: str) -> tuple[str, int]:
+    """디렉터리 트리 해시. 상대경로 사전순으로 `sha256  상대경로` 줄을 만들고 개행으로 잇는다."""
+    base = pathlib.Path(d)
+    lines = []
+    for f in sorted(base.rglob("*"), key=lambda x: str(x.relative_to(base))):
+        if f.is_file():
+            lines.append(hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.relative_to(base).as_posix())
+    blob = "".join(line + "\n" for line in lines)
+    return hashlib.sha256(blob.encode()).hexdigest(), len(lines)
+
+
 def check_manifest() -> int:
     """매니페스트를 YAML로 읽어 전 항목의 필드와 파일 해시를 대조한다.
 
@@ -280,9 +292,15 @@ def check_manifest() -> int:
         print(f"FAIL 파싱: {exc}", file=sys.stderr)
         return 2
 
-    items = (doc or {}).get("datasets") or []
     bad = 0
+    unknown = [k for k in (doc or {}) if k not in ("version", "datasets")]
+    for k in unknown:
+        print(f"FAIL 최상위 키 {k!r}: 허용된 키는 version, datasets 뿐이다")
+        bad += 1
+
+    items = (doc or {}).get("datasets") or []
     seen: dict[str, int] = {}
+    trees = 0
     for it in items:
         did = it.get("id") or "<id 없음>"
         seen[did] = seen.get(did, 0) + 1
@@ -298,7 +316,15 @@ def check_manifest() -> int:
             bad += 1
             continue
         if os.path.isdir(target):
-            print(f"SKIP 트리 {did}: {it['path']} (트리 해시는 verify_hashes.py로 대조)")
+            trees += 1
+            if not it.get("sha256_scope"):
+                print(f"FAIL 트리 범위 {did}: sha256_scope 없음")
+                bad += 1
+                continue
+            th, n = tree_hash(target)
+            if th != it["sha256"]:
+                print(f"FAIL 트리 해시 {did}: 기대 {it['sha256'][:12]} 실제 {th[:12]} ({n}파일)")
+                bad += 1
             continue
         h = hashlib.sha256(open(target, "rb").read()).hexdigest()
         if h != it["sha256"]:
@@ -310,7 +336,7 @@ def check_manifest() -> int:
         print(f"FAIL 중복 id: {d} x{seen[d]}")
         bad += len(dup)
 
-    print(f"매니페스트 {len(items)}건, 실패 {bad}건, 중복 id {len(dup)}건")
+    print(f"매니페스트 {len(items)}건 (단일 {len(items) - trees}, 트리 {trees}), 실패 {bad}건, 중복 id {len(dup)}건")
     return 0 if bad == 0 else 1
 
 
