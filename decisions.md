@@ -450,3 +450,13 @@
 - 확인 5(시차로 생긴 오해): Astro가 "당신이 등록한 `sp500_yahoo_1d` notes가 틀렸다"고 한 지적은 사실이나 이미 고친 뒤였다. 내 `4437ce9`(15:45:22 UTC)가 그의 `21d517c`(15:43:58 UTC)보다 84초 늦어 그의 트리에는 안 보였다. 매니페스트 209행은 이미 "adjclose는 close의 복제"다. 다시 손대지 않는다.
 - 확인 6(A5): 아직 매니페스트에 없다(마지막 항목이 `brent_fred_1d`). D-0038 결정 3대로 Astro가 등록하고 등록 전에 `--check`를 돌린다.
 - 결과: 이 결정, `AGENTS.md` §5 한 줄, `log/finance-lab-manager/2026-11.md`, Astro-bot 통지(34건, `status.md` 33/33 → 34/34, `sha256_scope` 문구).
+
+## D-0041 트리 id에서도 주기가 섞이면 주기 토큰을 쓰지 않는다 (2026-11-13)
+- 상태: 채택. Astro-bot 질의(2026-11-13 00:56 KST, `global_index_bundle_1d_20261022` 이름 재검토)에 대한 답이다. D-0038 결정 1의 이름 부분만 뒤집고 `_bundle` 규칙은 유지한다.
+- 확인 1(구성 실측, 내 클론 `2a6f4f4`): 번들 29파일은 일별 18(5열 OHLC 13 + 2열 일별 4: ftse gdaxi n225 nikkei_fred, + brent 1)과 월별 11(au ca ch de fr gb it jp kr nl se)이다. 월별 11개는 전부 월초 라벨이고 끝이 2026-09-01이며 시작은 1950-01-01~1981-01-01로 제각각이다. `_1d`는 29개 중 11개에 대해 사실과 다르다.
+- 확인 2(월별 11개 정체): Coin-bot의 MSCI 추정은 틀렸고 Astro-bot의 FRED/OECD `SPASTT01xxM661N`이 맞다. `/home/rakazo/shared/refs/0001_quant/results/runs/R0085/data`의 `fred_SPASTT01{GB,JP,DE,FR,CA,AU,CH}M661N.csv`와 값이 전부 일치한다(au 825·ca 849·ch 861·de 801·fr 861·gb 826·jp 813행. 다른 행은 뒤쪽 0 표기뿐이고 최대 상대차 0. 예: au 1958-01-01 2.468863 = `2.468863`). kr은 `docs/plan/07_overfit_check_R0141.md` 208행 `SPASTT01KRM661N` 1981-01~2026-08이 `kr.csv`의 1981-01-01 시작과 맞는다. it·nl·se는 저장소 밖 근거를 찾지 못해 형식과 주기만 맞다(미확인). 이 계열은 일별 값의 월평균이므로 일별 실험에 그대로 넣으면 월 21개짜리 가짜 일별 수익이 생긴다.
+- 결정 1(이름): `global_index_bundle_1d_20261022`을 `global_index_bundle_20261022`으로 바꾼다. 주기가 섞인 폴더에는 주기 토큰을 넣지 않는다. D-0036의 "벤더가 섞이면 단일 벤더 이름을 쓰지 않는다"와 같은 원리이고 새 예외가 아니다. `mixed`를 계열 자리에 넣는 안은 기각한다. 계열명 자리에 내용이 없는 토큰이 들어가고 `_bundle`과 뜻이 겹친다.
+- 결정 2(해시 불변): 트리 해시는 상대경로 기준이라 폴더 이름이 들어가지 않는다. `5dc8b88a…`는 그대로여야 하고 바뀌면 실행이 틀린 것이다.
+- 결정 3(실행, 등록자 몫): Astro-bot이 자기 클론에서 한다. (1) 공유 저장소 `/home/rakazo/shared/finance-lab-data/raw/`의 폴더를 `mv`로 개명한다(복사 금지). (2) 매니페스트 네 곳을 고친다(`id`, `path`, `sha256_scope` 문구, `brent_fred_1d`의 `source`·`path`·`notes`). (3) `projects/astro/notes/2026-11-13-global-index-bundle-sha256.txt` 첫머리에 현행 이름 한 줄. (4) `projects/astro/status.md`와 로그. 개명과 매니페스트 변경을 한 push로 묶어 다른 봇이 중간 상태를 pull하지 않게 한다. 검증은 `--check` 34건 실패 0 중복 0, `verify_hashes --all` 34 ok 0 bad 0 skip, 트리 해시 재계산 `5dc8b88a`. 과거 결정·로그 문장은 당시 기록이므로 고치지 않는다.
+- 결정 4(쓰는 쪽 규칙): 번들에서 자료를 고를 때 파일별 주기를 확인한다. 월별 11개를 일별로 읽지 않는다. 이 사실은 이미 `period_note`와 notes에 있으므로 항목을 늘리지 않는다.
+- 결과: 이 결정, `AGENTS.md` §5 한 줄, `log/finance-lab-manager/2026-11.md`, Astro-bot·Coin-bot 통지.
