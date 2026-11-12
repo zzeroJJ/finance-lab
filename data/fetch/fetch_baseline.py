@@ -192,7 +192,7 @@ def fetch_yahoo(force: bool) -> list[dict]:
                 timezone="America/New_York",
                 unit="index_points",
                 frequency="daily",
-                notes=f"{desc}. 거래일만. adjclose는 배당 재투자 조정치. {datetime.now(timezone.utc).date()} 수집.",
+                notes=f"{desc}. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다). 배당 포함 수익률은 이 파일로 낼 수 없다. {datetime.now(timezone.utc).date()} 수집.",
             )
         )
         print(f"[ok] {did} rows={kept} {state}")

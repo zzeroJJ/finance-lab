@@ -206,7 +206,7 @@ datasets:
     period_end: 2026-11-12
     timezone: America/New_York
     canonical: true
-    notes: "S&P 500 지수 일별 OHLC. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+    notes: "S&P 500 지수 일별 OHLC. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 14,339행 전부 close와 같은 값). 그래서 이 파일에는 배당 정보가 없고 총수익률을 낼 수 없다. 필요하면 S&P 총수익 지수를 따로 받는다. 2026-11-12 수집."
 
   - id: nasdaq_comp_yahoo_1d
     source: "Yahoo Finance chart API / ^IXIC (interval=1d, 조정 없음 close + adjclose)"
@@ -215,7 +215,7 @@ datasets:
     period_start: 1971-02-05
     period_end: 2026-11-12
     timezone: America/New_York
-    notes: "NASDAQ 종합 지수 일별 OHLC. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+    notes: "NASDAQ 종합 지수 일별 OHLC. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 14,061행 전부 close와 같은 값). 배당 정보 없음. 2026-11-12 수집."
 
   - id: vix_yahoo_1d
     source: "Yahoo Finance chart API / ^VIX (interval=1d, 조정 없음 close + adjclose)"
@@ -224,7 +224,7 @@ datasets:
     period_start: 1990-01-02
     period_end: 2026-11-12
     timezone: America/New_York
-    notes: "CBOE 변동성 지수 일별 종가. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+    notes: "CBOE 변동성 지수 일별 종가. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 9,287행 전부 close와 같은 값). 배당 정보 없음. 2026-11-12 수집."
 
   - id: russell2000_yahoo_1d
     source: "Yahoo Finance chart API / ^RUT (interval=1d, 조정 없음 close + adjclose)"
@@ -233,7 +233,7 @@ datasets:
     period_start: 1987-09-10
     period_end: 2026-11-12
     timezone: America/New_York
-    notes: "Russell 2000 지수 일별 OHLC. 거래일만. adjclose는 배당 재투자 조정치. 2026-11-12 수집."
+    notes: "Russell 2000 지수 일별 OHLC. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 9,869행 전부 close와 같은 값). 배당 정보 없음. 2026-11-12 수집."
 
   - id: ff_factors_daily
     source: "Kenneth R. French Data Library / F-F_Research_Data_Factors_daily.csv"
