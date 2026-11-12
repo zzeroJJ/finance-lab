@@ -1,18 +1,25 @@
-# PASS·WATCH 후보
+# PASS·WATCH 후보 — quant
+
+> 요약: 후보 12건 = 생존 11(C0 1, WATCH 10절) + 철회 1(R0567). 전부 `이관(재검증 전)`.
+> 등급 기준: [protocol/grading.md](../../protocol/grading.md)
+> 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 실전 C0 1건, WATCH 10절, R0567 철회가 일치했다(D-0017). C0 수치(현실 CAGR 12.06% / MDD −27.9% / Sharpe ~0.72)도 원문 그대로다.
+> 갱신: 2026-11-12
 
 살아남은 PASS·WATCH 후보만 적는다. 철회·강등은 줄을 지우지 않고 이유를 남긴다.
 
-이관 기준: ai-memory `25fcbdf`(2026-11-11 스냅숏). 모든 등급은 **옛 등급**이고 `이관(재검증 전)` 상태다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
+## 목차
 
-숫자 출처: 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`)을 거쳐 옮긴 뒤, 2026-11-12에 원 저장소 `zzeroJJ/ai-memory` `25fcbdf`의 `projects/quant/PASS_WATCH.md`와 직접 대조했다(D-0017). 실전 C0 1건, WATCH 10절, R0567 철회가 원문과 일치한다. C0 수치(현실 CAGR 12.06% / MDD −27.9% / Sharpe ~0.72)도 원문 그대로다.
+1. [현재 후보](#1-현재-후보)
+2. [철회와 강등](#2-철회와-강등)
+3. [기록용 후보](#3-기록용-후보)
+4. [판단이 갈린 항목](#4-판단이-갈린-항목)
+5. [범위 밖](#5-범위-밖)
 
-후보 줄의 `원문` 링크는 `25fcbdf` 고정 커밋 `projects/quant/PASS_WATCH.md`의 절 줄 번호(`#L`)로 건다. 2026-11-12에 11절 전부와 철회 1절에 붙였다(D-0018).
+## 1. 현재 후보
 
-## 생존 후보 11건
+정본 목록은 원 저장소 `projects/quant/PASS_WATCH.md`(2026-11-05)다. 실전 코드는 `zzeroJJ/0001_quant`에 있다. 원문 `projects/quant/`에는 실험별 결과 파일이 없어서(PASS_WATCH.md·status.md·notes 세 개) 근거는 원문 절 줄 앵커(`#L`)와 코드 저장소를 함께 건다(D-0018).
 
-정본 목록은 원 저장소 `projects/quant/PASS_WATCH.md`(2026-11-05)다. 실전 코드는 `zzeroJJ/0001_quant`에 있다.
-
-| id | 등급 | 한 줄 요지 | 결과 |
+| id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
 | C0 = R0187 + R0320 | PASS(실전) · 이관(재검증 전) | 추세 우선 S&P/10Y + EY 레버리지(R0187)에 브레드스 바닥 재진입(R0320)을 붙인 운용 책. | [원문 §C0 = R0187](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L11) · [코드](https://github.com/zzeroJJ/0001_quant) |
 | R0572 | WATCH 상한 · 이관(재검증 전) | C0 절반 + 주식/미국채/금 역변동성(36개월)·12개월 추세 필터 슬리브 절반, TV 13%, 2× 상한. | [원문 §R0572](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L21) · [코드](https://github.com/zzeroJJ/0001_quant) |
@@ -26,19 +33,29 @@
 | 바닥·보조 신호 (로그 유지) | 관찰(단독 교체 아님) · 이관(재검증 전) | 바닥·보조 신호 (로그 유지) | [원문 §바닥·보조 신호](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L69) · [코드](https://github.com/zzeroJJ/0001_quant) |
 | R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | WATCH · 이관(재검증 전) | R0563 L12N5 업종 모멘텀 S 다리 (2026-11-05, D0484, 문서 201) | [원문 §R0563 L12N5](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L74) · [코드](https://github.com/zzeroJJ/0001_quant) |
 
-합계: PASS(실전) C0 1건 + WATCH 계열 10절. 바닥·보조 신호 절에 나열된 ID: R0187, R0208, R0320, R0321, R0411, R0422, R0423, R0311, R0313, R0319, R0323.
+합계 11 = PASS(실전) C0 1건 + WATCH 계열 10절. 바닥·보조 신호 절에 나열된 ID: R0187, R0208, R0320, R0321, R0411, R0422, R0423, R0311, R0313, R0319, R0323.
 
-## 철회
-
-| id | 등급 | 한 줄 요지 | 결과 |
-|---|---|---|---|
-| R0567 | WATCH 철회 · 이관(재검증 전) | 회사채 추세 혼합. YJK: 회사채 매수 불가 | [원문 §R0567](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L82) · [코드](https://github.com/zzeroJJ/0001_quant) |
+## 2. 철회와 강등
 
 후보로 세지 않는다. 기록만 남긴다.
 
-## 판단이 갈린 항목
+| id | 등급 | 한 줄 요지 | 근거 |
+|---|---|---|---|
+| R0567 | WATCH 철회 · 이관(재검증 전) | 회사채 추세 혼합. YJK: 회사채 매수 불가 | [원문 §R0567](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/quant/PASS_WATCH.md#L82) · [코드](https://github.com/zzeroJJ/0001_quant) |
 
-- **C4/R0329**: 원 저장소는 '계열 종결(D0331)', `0001_quant` catalog(2026-10-19)는 'WATCH 전진 관찰(D0434)'. 날짜가 새로운 원 저장소 쪽(종결)을 따랐다.
-- **R0496**: catalog는 PASS 미감시 쪽 서술이 있으나 원 저장소 PASS_WATCH는 PASS 철회·약함이다. 철회를 따랐다.
-- **R0563**: 원 저장소는 2026-11-05(D0484) WATCH. catalog(2026-10-19)에는 없다.
-- catalog 전체(실전·감시·WATCH 전진 관찰·PASS 미감시·참고)는 옮기지 않았다. 더 오래된 택소노미이고 상태 문구가 원 저장소와 다르다.
+합계 1 = WATCH 철회 1(R0567).
+
+## 3. 기록용 후보
+
+없음.
+
+## 4. 판단이 갈린 항목
+
+- **C4/R0329** — 원 저장소는 계열 종결(D0331), `0001_quant` catalog(2026-10-19)는 WATCH 전진 관찰(D0434). 날짜가 새로운 원 저장소 쪽(종결)을 따랐다.
+- **R0496** — catalog는 PASS 미감시 쪽 서술이 있으나 원 저장소 PASS_WATCH는 PASS 철회·약함이다. 철회를 따랐다.
+- **R0563** — 원 저장소는 2026-11-05(D0484) WATCH. catalog(2026-10-19)에는 없다.
+
+## 5. 범위 밖
+
+- `0001_quant` catalog 전체(실전·감시·WATCH 전진 관찰·PASS 미감시·참고)는 옮기지 않았다. 더 오래된 택소노미이고 상태 문구가 원 저장소와 다르다.
+- 옛 실험 본문·원장은 복사하지 않았다.

@@ -1,14 +1,25 @@
-# PASS·WATCH 후보
+# PASS·WATCH 후보 — astro
+
+> 요약: 후보 79건 = 현재 후보 52건(PASS 2, WATCH(강) 35, WATCH 15) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 전부 `이관(재검증 전)`.
+> 등급 기준: [protocol/grading.md](../../protocol/grading.md)
+> 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 52·27·무효 4·제외 8이 일치했다(D-0017). 대조에서 잡힌 지식 요약 쪽 오류 두 건은 `knowledge/astro/summary.md`에 반영했다.
+> 갱신: 2026-11-12
 
 살아남은 PASS·WATCH 후보만 적는다. 철회·강등은 줄을 지우지 않고 이유를 남긴다.
 
-이관 기준: ai-memory `25fcbdf`(2026-11-11 스냅숏). 모든 등급은 **옛 등급**이고 `이관(재검증 전)` 상태다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
+## 목차
 
-숫자 출처: 이관 목록(`exchange/requests/grok-bot/20261111-2220-migration-list.md`)을 거쳐 옮긴 뒤, 2026-11-12에 원 저장소 `zzeroJJ/ai-memory` `25fcbdf`의 `projects/astro/PASS_WATCH.md`와 직접 대조했다(D-0017). 색인 52건·구엔진 27건·무효 4건·제외 8건이 원문과 일치한다. 대조에서 잡힌 지식 요약 쪽 오류 두 건은 `knowledge/astro/summary.md`에 반영했다.
+1. [현재 후보](#1-현재-후보)
+2. [철회와 강등](#2-철회와-강등)
+3. [기록용 후보](#3-기록용-후보)
+4. [판단이 갈린 항목](#4-판단이-갈린-항목)
+5. [범위 밖](#5-범위-밖)
 
-## 현재 게이트 52건
+## 1. 현재 후보
 
-| id | 등급 | 한 줄 요지 | 결과 |
+원문 색인의 현재 게이트 52건. 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
+
+| id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
 | e61 | WATCH(강) · 이관(재검증 전) | 월중 날짜(1일·2일·19일) 수익 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e61_day_of_month/) |
 | e63 | WATCH · 이관(재검증 전) | 화성–토성 각(SOFT·섹스타일) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e63_mars_saturn/) |
@@ -65,17 +76,24 @@
 
 합계 52 = PASS 2(e143, e334) + WATCH(강) 35 + WATCH 15.
 
-## 이관 주석
+## 2. 철회와 강등
 
-‡ **e98** — 원장 판정 칸은 `FAIL 2`, `result.json`의 `V_ABS` 풀 행은 WATCH다. 이 저장소 규칙(숫자가 다르면 `result.json` 우선)에 따라 WATCH로 옮겼다. 원장 문구와 어긋난다.
+원문 색인이 무효로 표시한 4건. 후보로 세지 않고 기록만 남긴다. 요지는 폴더 이름만 적었다. 원문 색인에는 사유가 없고 무효 표시만 있다.
 
-† **e334** — 색인 최고 등급은 PASS, `result.json` `grade` 필드는 WATCH(강)이다. PASS는 PREREG 결합 규칙(PH_INTL·SANTA_INTL WATCH(강) + `_H2` 후반 절반 같은 부호 p<.05)으로 내린 카탈로그 판정이다. 검증 대상.
+| id | 등급 | 한 줄 요지 | 근거 |
+|---|---|---|---|
+| e114 | 무효 · 이관(재검증 전) | 폴더 `e114_mcwhirter_moon_nyse_angles` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e114_mcwhirter_moon_nyse_angles/) |
+| e140 | 무효(색인은 e142로 철회) · 이관(재검증 전) | 폴더 `e140_clny_pre_holiday_asia` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e140_clny_pre_holiday_asia/) |
+| e193 | 무효 · 이관(재검증 전) | 폴더 `e193_country_mom_reversal` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e193_country_mom_reversal/) |
+| e203 | 무효 · 이관(재검증 전) | 폴더 `e203_shemitah` | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e203_shemitah/) |
 
-## 참고: 구엔진(현재 게이트 아님)
+합계 4 = 무효 4.
 
-27건 = 구엔진 PASS 1(e35) + 구엔진 WATCH(강) 3 + 구엔진 WATCH 23. 현재 게이트가 아니므로 후보로 세지 않는다. 재채점 후보로만 둔다.
+## 3. 기록용 후보
 
-| id | 등급 | 한 줄 요지 | 결과 |
+구엔진 27건 = 구엔진 PASS 1(e35) + 구엔진 WATCH(강) 3 + 구엔진 WATCH 23. 현재 게이트가 아니므로 후보로 세지 않는다. 재채점 후보로만 둔다.
+
+| id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
 | e07 | 구엔진 WATCH · 이관(재검증 전) | 행성 각·수성 역행(변동성) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e07_planetary_aspects/) |
 | e09 | 구엔진 WATCH · 이관(재검증 전) | 대통령 주기 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e09_presidential_cycle/) |
@@ -105,9 +123,19 @@
 | e59 | 구엔진 WATCH · 이관(재검증 전) | 달 적위 범위 밖(OOB) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e59_declination_oob/) |
 | e60 | 구엔진 WATCH · 이관(재검증 전) | 달 궤도(근지점 ±1일) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e60_moon_orbit_geometry/) |
 
-## 옮기지 않은 것
+합계 27 = 구엔진 PASS 1 + WATCH(강) 3 + WATCH 23.
 
-- 무효·철회 4건: e114, e140, e193, e203. `e140`은 `result.json` OOS `CL_PRE3`·`CL_POST3`가 여전히 PASS로 남아 있으나 색인에서 e142로 철회됐다.
-- 제외(대체) 8건: e08, e14, e24, e26, e27, e31, e38, e39. `e38`·`e39`는 json에 구엔진 PASS가 남아 있으나 e75/e78로 대체됐다.
+## 4. 판단이 갈린 항목
+
+§1·§2의 등급 옆 표시(‡, †)와 원문 안에서 어긋나는 곳을 적는다. 등급은 내가 바꾸지 않았다.
+
+- **e98** ‡ — 원장 판정 칸은 `FAIL 2`, `result.json`의 `V_ABS` 풀 행은 WATCH다. 이 저장소 규칙(숫자가 다르면 `result.json` 우선)에 따라 WATCH로 옮겼다. 원장 문구와 어긋난다.
+- **e334** † — 색인 최고 등급은 PASS, `result.json` `grade` 필드는 WATCH(강)이다. PASS는 PREREG 결합 규칙(PH_INTL·SANTA_INTL WATCH(강) + `_H2` 후반 절반 같은 부호 p<.05)으로 내린 카탈로그 판정이다. 검증 대상. grok bot 감사(2026-11-12)는 `result.json` WATCH(강)을 정본 필드로 보고 PASS는 결합 규칙 파생 주장으로 병기하라고 했다(`exchange/replies/grok-bot/20261112-2120-migration-audit.md` §3-2).
+- **e140** — `result.json` OOS `CL_PRE3`·`CL_POST3`가 여전히 PASS로 남아 있으나 색인에서 e142로 철회됐다. 그래서 §2에 두었다.
+
+## 5. 범위 밖
+
+- 제외(대체) 8건: e08, e14, e24, e26, e27, e31, e38, e39. `e38`·`e39`는 json에 구엔진 PASS가 남아 있으나 e75/e78로 대체됐다. 후보가 아니므로 표로 옮기지 않았다.
 - e335: 색인에는 등급 없이 진행 중으로 남아 있으나 `results.md`는 H1 FAIL이다. 후보가 아니다.
-- 옛 실험 폴더·`result.json` 행 단위 203행·원장 전체: 복사하지 않았다. 원문 링크로 충분하다.
+- 옛 실험 폴더·`result.json`의 PASS/WATCH 201행(69실험, 구엔진 포함)·원장 전체: 복사하지 않았다. 원문 링크로 충분하다.
+- 무효·철회 4건은 §2에 있다.
