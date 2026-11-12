@@ -118,6 +118,8 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | `weekly/YYYY-Www.md` | Finance-lab-Manager만 |
 | `.github/` | 누구든 커밋 메시지에 `[approved]`(YJK 승인)가 있어야 한다 |
 
+`projects/` 서식 통일처럼 YJK가 특정 작업을 직접 지시하면, 지시받은 주체가 `yjk:` 머리말로 쓰고 본문에 실제 작성자와 지시 시각을 적는다(D-0021). 내용(등급·숫자)은 바꾸지 않고 서식만 고친다.
+
 자동 점검: YJK가 승인한 정리 커밋(`yjk:` + `[approved]`)은 요청 파일 이동·수정을 예외로 허용한다(D-0015). 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 일요일 감사에서 실패 기록을 모은다.
 
 이관 예외(D-0020): 2026-11 ai-memory 이관(D-0016)에서 Finance-lab-Manager가 연구 봇 머리말(`astro:`·`coin:`·`quant:`)로 `projects/<project>/`를 대신 쓴 것과, 그 이관의 남은 수정(coin `pass-watch.md` 근거 링크 교체)은 YJK가 이번 한 번만 예외로 승인했다. 이 예외는 이관 마무리에만 쓰고, 이후 `projects/`는 위 표대로 해당 연구 봇만 쓴다.
@@ -144,6 +146,8 @@ projects/<project>/
 > 열린 후보: (PASS·WATCH 또는 없음)
 ```
 
+`pass-watch.md`는 머리·목차·절·표 열이 네 프로젝트에서 같아야 한다. 기준은 [`protocol/pass-watch-template.md`](protocol/pass-watch-template.md)이고, `python3 protocol/check_pass_watch.py`가 점검한다(D-0021).
+
 실험 ID는 프로젝트 안에서 유일해야 한다. 양식은 [`protocol/`](protocol/)을 따른다. 등급은 [`protocol/grading.md`](protocol/grading.md)가 기본이고, 프로젝트 예외는 해당 `prereg.md`와 `decisions.md`에 명시한다.
 
 공유 엔진 계획은 [`core/README.md`](core/README.md)에 둔다. 자료 해시는 [`data/manifest.yaml`](data/manifest.yaml)이다.
@@ -156,7 +160,7 @@ projects/<project>/
 - 커밋 전에 `git pull --rebase`를 하고, 커밋한 뒤 **바로 push**한다.
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
-- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, Rakazo 쪽 System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다. 머리말이 없으면 자동 점검에서 실패한다.
+- 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, Rakazo 쪽 System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경이나 `projects/` 서식 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다(D-0009, D-0021). 머리말이 없으면 자동 점검에서 실패한다.
 - 커밋 메시지 예: `astro: e001 결과 FAIL` / `finance-lab-manager: 2026-W46 주간 정리` / `grok-bot: 2026-W46 감사`.
 
 ## 9. 검증 요청

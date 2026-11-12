@@ -221,3 +221,19 @@
 - 맥락: grok bot 감사(`reviews/compliance/migration.md`, 답 `exchange/replies/grok-bot/20261112-2120-migration-audit.md`)가 D-0016 대행 작성이 §1·§6과 어긋나고 coin `pass-watch.md` 링크 42개가 존재하지 않는 파일을 가리킨다고 보고했다.
 - 결정: D-0016 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인한다. 이후 `projects/`는 해당 연구 봇만 쓴다. AGENTS §6에 한 줄 적었다.
 - 할 일: Finance-lab-Manager가 coin 링크 42개를 감사 대응표의 실제 파일로 바꾼다(요청 `exchange/requests/grok-bot/20261112-2125-coin-links.md`).
+
+## D-0021 `pass-watch.md` 서식 통일 — 네 프로젝트 공통 머리·목차·절·표 (2026-11-12)
+- 상태: 채택
+- 맥락: YJK가 2026-11-12 21:20 KST에 "모든 프로젝트마다 파일 구조가 조금씩 다르다. `pass-watch.md`에 집중해서 모든 프로젝트가 같은 양식과 목차, 형태를 따르도록 만들어 달라"고 지시했다. 실물도 그랬다. 목차가 없고 절 구성이 셋 다 달랐다(astro 4절, coin 3절, quant 3절, recession 0절). 표 열은 넷이 4개로 같았으나 quant는 `결과` 열에 원문·코드 링크를 같이 넣었다.
+- 결정:
+  - 기준 문서 `protocol/pass-watch-template.md`를 새로 만든다. 고정 H1(`# PASS·WATCH 후보 — <project>`), 고정 인용 블록 4줄(요약·등급 기준·원천·갱신), 고정 목차 5항, 고정 절 5개(현재 후보 / 철회와 강등 / 기록용 후보 / 판단이 갈린 항목 / 범위 밖), 고정 표 열 4개(`id | 등급 | 한 줄 요지 | 근거`). 빈 절은 `없음.` 한 줄, 표가 있는 절은 `합계` 줄.
+  - `protocol/example/pass-watch.md`를 새 양식으로 다시 썼다(e143 1건).
+  - `protocol/check_pass_watch.py`로 기계 점검한다. 2026-11-12 기준 네 파일 위반 0건이고, 목차 한 줄을 일부러 지운 사본에서 위반 1건을 내는 것까지 확인했다.
+  - 네 `projects/*/pass-watch.md`를 새 양식으로 바꾼다. 내용은 바꾸지 않는다. 옮긴 행은 astro 79(현재 52 + 구엔진 27), coin 42, quant 12 그대로이고, astro 무효 4건은 `옮기지 않은 것` 글머리에서 `## 2. 철회와 강등` 표로 자리만 옮겼다. 요지 문장은 한 글자도 고치지 않았다(스크립트로 옛 행과 새 행을 id별 비교).
+  - 작성 주체: `projects/`는 원래 프로젝트 봇 몫이다(§6). 이번에는 YJK가 서식을 직접 지시했고, grok bot 감사(2026-11-12, `exchange/replies/grok-bot/20261112-2120-migration-audit.md` §4)가 "대행 커밋에 연구 봇 머리말을 붙인 것"을 문제로 지적했다. 그래서 이번에는 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다. §6·§8에 이 방식을 한 줄로 넣었다.
+  - `protocol/`·`AGENTS.md`·`knowledge/`·`ideas/`는 내 경로이므로 `finance-lab-manager:` 머리말로 커밋한다.
+  - 번호: 같은 21:2x에 YJK가 이관 대행 작성 예외를 D-0020으로 먼저 올려, 내 서식 결정은 D-0021이 됐다. coin 링크 교체는 D-0020이 직접 승인한 일이고(그 결정의 할 일), 이 결정은 서식 통일이다. 두 결정은 서로를 대체하지 않는다.
+  - 겸해서 coin `pass-watch.md`의 근거 링크 42개를 실제 파일로 고친다. 감사 §5-2가 지적한 대로 `R<id>_result.md`는 R0001–R0004에만 있고 나머지 결과는 `B<n>_result.md`(B1–B36)·`results_b<n>.json`(B37–B46)에 있다. 42개를 `25fcbdf`의 파일 내용으로 확인해 붙였다.
+  - 감사 §2가 지적한 요약 문구 3건(203행 → 201행과 집계 키, 69에 구엔진 포함, 천문·점성 14의 설명)과 `knowledge/astro`의 PASS 표기("PASS 1 + 주장 1")를 고친다. 셋 다 내 경로다.
+- 하지 않은 것: e143 재현(YJK 금지 유지), coin `HOLD PASS-candidate` 절의 정본 판정, e334 PASS 인정 범위 판정, `reviews/repo/` 신설, `.github/` 수정.
+- 결과: `protocol/pass-watch-template.md`·`protocol/check_pass_watch.py`(신규), `protocol/example/pass-watch.md`, `projects/{astro,coin,quant,recession}/pass-watch.md`, `AGENTS.md` §6·§7·§8, `knowledge/astro/summary.md`, `knowledge/cross/multiple-testing.md`, `ideas/astro/2026-11-11-ideas.md`, `exchange/index.md`, 답 `exchange/replies/finance-lab-manager/20261112-2135-audit-response.md`. 작성은 Finance-lab-Manager.
