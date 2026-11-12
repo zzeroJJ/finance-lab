@@ -64,7 +64,7 @@ datasets:
     source: "Binance UM 무기한 일봉 전체 유니버스 (data.binance.vision monthly klines). USDC·정산 특수 심볼 제외."
     path: data/raw/um/kl/
     sha256: "e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd"
-    sha256_scope: "트리 해시. data/raw/um/kl 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 개행으로 연결한 문자열의 sha256. 파일 1040개. 2026-11-12 C004 정정(D-0030), 재계산 verify_hashes.py."
+    sha256_scope: "트리 해시. data/raw/um/kl 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 1040개. 2026-11-12 C004 정정(D-0030), 재계산 verify_hashes.py."
     period_start: 2019-01-01
     period_end: 2026-11-11
     timezone: UTC
@@ -73,7 +73,7 @@ datasets:
     source: "Binance UM 펀딩 전체 (data.binance.vision monthly fundingRate)"
     path: data/raw/um/fr/
     sha256: "acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2"
-    sha256_scope: "트리 해시. data/raw/um/fr 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 개행으로 연결한 문자열의 sha256. 파일 971개. 2026-11-12 C004 정정(D-0030), 재계산 verify_hashes.py."
+    sha256_scope: "트리 해시. data/raw/um/fr 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 971개. 2026-11-12 C004 정정(D-0030), 재계산 verify_hashes.py."
     period_start: 2019-09-01
     period_end: 2026-10-31
     timezone: UTC
@@ -269,7 +269,7 @@ datasets:
     source: "astro e35_fib_foreign/data 폴더 29개 CSV (ai-memory 25fcbdf 커밋본). 5열 13개는 Yahoo OHLC, 2열 16개는 종가 전용(일별 4 + 월별 11 + brent 1)"
     path: data/raw/global_index_bundle_1d_20261022/
     sha256: "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615"
-    sha256_scope: "트리 해시. data/raw/global_index_bundle_1d_20261022 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 개행으로 연결한 문자열의 sha256. 파일 29개. 2026-11-13 Astro-bot 등록."
+    sha256_scope: "트리 해시. data/raw/global_index_bundle_1d_20261022 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 29개. 2026-11-13 Astro-bot 등록."
     period_start: 1927-12-30
     period_end: 2026-10-22
     timezone: mixed
