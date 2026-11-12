@@ -23,12 +23,12 @@
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
-| R0152 | PASS-cand (상한) · 이관(재검증 전) | **R0152** / **2.97** / **1.63** / **2.16** / **0.09** / R0131×금RS 독립×0.5 (B28). PASS-cand. corr131=0.98 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B28_result.md) |
-| R0131 | PASS-cand (상한) · 이관(재검증 전) | **R0131** / **2.67** / **1.59** / **1.97** / **0.11** / R0052×난이도 (B25). PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B25_result.md) |
-| R0192 | PASS-cand (상한) · 이관(재검증 전) | **R0192** / **2.54** / **1.56** / **1.83** / **0.13** / R0052×autocorr (B33). PASS-cand, DEV 1.75 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B33_result.md) |
-| R0141 | PASS-cand (상한) · 이관(재검증 전) | R0141 / 2.35 / 1.52 / 1.73 / 0.15 / R0034×난이도 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B26_result.md) |
-| R0189 | PASS-cand (상한) · 이관(재검증 전) | **R0189** / **2.44** / **1.53** / **2.16** / **0.13** / 터틀×autocorr<0 (B32). DEV 0.91 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B32_result.md) |
-| R0064 | PASS-cand 보류 · 이관(재검증 전) | R0064 / 3.20 / 1.62 / 3.05 / 0.098 / PASS-cand나 노출 희소 → 보류 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B14_result.md) |
+| R0152 | PASS-cand (상한) · 이관(재검증 전) | **R0152** / **2.97** / **1.63** / **2.16** / **0.09** / R0131×금RS 독립×0.5 (B28). PASS-cand. corr131=0.98 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B28_result.md#L7) |
+| R0131 | PASS-cand (상한) · 이관(재검증 전) | **R0131** / **2.67** / **1.59** / **1.97** / **0.11** / R0052×난이도 (B25). PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B25_result.md#L18) |
+| R0192 | PASS-cand (상한) · 이관(재검증 전) | **R0192** / **2.54** / **1.56** / **1.83** / **0.13** / R0052×autocorr (B33). PASS-cand, DEV 1.75 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B33_result.md#L7) |
+| R0141 | PASS-cand (상한) · 이관(재검증 전) | R0141 / 2.35 / 1.52 / 1.73 / 0.15 / R0034×난이도 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B26_result.md#L13) |
+| R0189 | PASS-cand (상한) · 이관(재검증 전) | **R0189** / **2.44** / **1.53** / **2.16** / **0.13** / 터틀×autocorr<0 (B32). DEV 0.91 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B32_result.md#L12) |
+| R0064 | PASS-cand 보류 · 이관(재검증 전) | R0064 / 3.20 / 1.62 / 3.05 / 0.098 / PASS-cand나 노출 희소 → 보류 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B14_result.md#L9) |
 
 6건 = PASS-cand 5(R0152·R0131·R0192·R0141·R0189) + 보류 1(R0064, 노출 희소).
 
@@ -71,9 +71,9 @@
 | R0229 | WATCH · 이관(재검증 전) | 변동성타깃 R0228(캡 2×). 무레버리지 R0228보다 열위 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/results_b38.json) |
 | R0232 | WATCH · 이관(재검증 전) | 7일 평균 BTC 펀딩≤0일 때만 1× | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/results_b38.json) |
 | R0228 | WATCH · 이관(재검증 전) | 월간 저회전 추세 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/results_b37.json) |
-| R0210 | WATCH · 이관(재검증 전) | DXY 20d>60d/3 ×0.5 터틀 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B35_result.md) |
-| R0208 | WATCH · 이관(재검증 전) | VWAP20 ×0.5 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B35_result.md) |
-| R0216 | WATCH · 이관(재검증 전) | 전일 피벗 ×0.5 터틀 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B36_result.md) |
+| R0210 | WATCH · 이관(재검증 전) | DXY 20d>60d/3 ×0.5 터틀 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B35_result.md#L9) |
+| R0208 | WATCH · 이관(재검증 전) | VWAP20 ×0.5 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B35_result.md#L7) |
+| R0216 | WATCH · 이관(재검증 전) | 전일 피벗 ×0.5 터틀 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B36_result.md#L7) |
 
 합계 42 = PASS-cand 5 + 보류 1 + 배치 WATCH 36(캠페인50 25 + B45 4 + B46 1 + B35 2 + B36 1 + B37 1 + B38 2).
 
