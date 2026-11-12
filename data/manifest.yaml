@@ -27,7 +27,8 @@ datasets:
     period_start: 2016-01-04
     period_end: 2026-11-12
     timezone: America/New_York
-    notes: "종가만 저장. 거래일만 있음. 선물 연속물이라 롤 조정 없음."
+    canonical: true
+    notes: "종가만 저장. 거래일만 있음. 선물 연속물이라 롤 조정 없음. 2016-01-04 이전 구간은 gold_gcf_yahoo_1d_20261027(2000-08-30~2015-12-31, 소수 1자리)을 쓴다(D-0042 결정 2)."
   - id: btcusdt_funding_binance_um
     source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/btcusdt_funding.csv
