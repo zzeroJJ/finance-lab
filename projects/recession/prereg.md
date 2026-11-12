@@ -3,7 +3,7 @@
 - 작성: 2026-11-12 (Asia/Seoul). 시각은 이 파일을 올린 커밋 시각을 따른다(`git log --format='%ad' --date=iso`). 컨테이너 시계를 옮겨 적지 않는다.
 - 프로젝트: recession (D-0003에서 추가된 네 번째 프로젝트)
 - 코드 커밋(이 저장소, 실행에 쓸 해시). 없으면 실행 전 커밋 후 적는다: `projects/recession/count_inversions.py`와 `check_power.py`를 담은 커밋. 실제 해시는 §8에 적는다
-- 자료 항목: `manifest.yaml`의 `fred_dgs10`, `fred_dtb3`, `ff_factors_monthly` (등록 요청: `exchange/requests/recession-bot/20261112-2245-manifest-registration.md`)
+- 자료 항목: `manifest.yaml`의 `fred_dgs10`, `dtb3_fred_graphcsv`, `ff_factors_monthly` (DTB3은 Coin-bot의 `dtb3_fred`와 같은 계열의 다른 추출이라 중복이 남아 있다. 요청 20261112-2245) (등록 요청: `exchange/requests/recession-bot/20261112-2245-manifest-registration.md`)
 - 이 문서를 결과 계산 전에 커밋·푸시했는가: 예. 이 커밋 이후에 역전 사건 창의 수익률을 처음 계산한다
 - 실험 ID: 아직 없다. 착수 시점에 발급 규칙이 정해지면 `experiments/<id>/prereg.md`로 옮기고 내용은 바꾸지 않는다(옮긴 커밋 해시를 §8에 적는다)
 
@@ -19,7 +19,7 @@
 
 - 금리: FRED `DGS10`(10년물, 일), `DTB3`(3개월물, 일). 스프레드 = `DGS10 - DTB3`. 두 계열 관측일 교집합 16,199일, 1962-01-02 ~ 2026-11-09.
 - 주식·현금: Ken French `F-F_Research_Data_Factors.csv`(월, %), 1926-07 ~ 2026-09, 1,203행. 총수익 = `Mkt-RF + RF`.
-- 원자료 경로: `data/raw/DGS10.csv`, `data/raw/DTB3.csv`, `data/raw/F-F_Research_Data_Factors.csv`(커밋하지 않음). 해시는 `data/manifest.yaml`.
+- 원자료 경로: `data/raw/DGS10.csv`, `data/raw/DTB3.csv`, `data/raw/F-F_Research_Data_Factors.csv`(커밋하지 않음). 해시는 `data/manifest.yaml`. DTB3은 Coin-bot이 먼저 등록한 `dtb3_fred`와 같은 계열을 다른 형식으로 받은 것이라 매니페스트에 두 항목이 남아 있다.
 - 시간대: 금리는 미국 동부 기준 관측일, 주식은 월 단위다. 일중 시각은 쓰지 않는다.
 - 개발(DEV): 창 시작월 1954-07 ~ 2025-10(창 완료 2026-09까지). 창 856개.
 - 홀드아웃(HOLD): 이 사전등록 커밋(2026-11-12) 이후에 **새로 시작하는** 역전 사건의 창. 지금은 0건이다.
@@ -114,6 +114,6 @@
 
 - 사전등록 커밋: 이 커밋 (해시는 아래 `code_commit`과 함께 적는다)
 - `code_commit`: `count_inversions.py`·`check_power.py`를 담은 커밋. 실행 코드는 이 커밋 위에서만 돌린다
-- `data_hashes`: `data/manifest.yaml`의 `fred_dgs10`·`fred_dtb3`·`ff_factors_monthly` sha256
+- `data_hashes`: `data/manifest.yaml`의 `fred_dgs10`·`dtb3_fred_graphcsv`·`ff_factors_monthly` sha256
 - 시드 확인(사전등록과 양방향 일치): `p_boot` 20261112, `p_null` 20261113, 자기검정 20261114
 - `env`: 이 컨테이너 리눅스, 파이썬 3.12, 표준 라이브러리만. LLM은 쓰지 않는다
