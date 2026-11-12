@@ -1,15 +1,80 @@
 # 자료 매니페스트. 원자료는 data/raw/에만 두고 커밋하지 않는다.
 # 실험의 result.json data_hashes 는 아래 id 와 sha256 를 그대로 복사한다.
-# 이 파일의 datasets 는 실제 항목이 아니라 스키마 예시이다. 실제 자료가 생기면 예시를 지우고 채운다.
+# datasets 의 각 항목은 2026-11-12 Coin-bot이 C004를 위해 받아 등록한 첫 자료다.
 
 version: 1
-# datasets:
-#   - id: example_series
-#     source: "제공자 / 시리즈 이름"
-#     path: data/raw/example_series.csv
-#     sha256: "sha256:<hex>"
-#     period_start: YYYY-MM-DD
-#     period_end: YYYY-MM-DD
-#     timezone: America/New_York
-#     notes: "조정 여부, 단위 등"
-datasets: []
+datasets:
+  - id: btcusdt_binance_spot_1d
+    source: "Binance 현물 BTCUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
+    path: data/raw/btcusdt_binance_1d.csv
+    sha256: "dc6cdf9da94c3bc77bcef58117d3915aa8bfaf0e71881d99fad3f10cda5975ef"
+    period_start: 2017-08-17
+    period_end: 2026-11-11
+    timezone: UTC
+    notes: "OHLCV, UTC 00:00 마감 봉, 종가는 조정 없음(현물). 2026-11-12 수집."
+  - id: ethusdt_binance_spot_1d
+    source: "Binance 현물 ETHUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
+    path: data/raw/ethusdt_binance_1d.csv
+    sha256: "28e5b6a4ea3a4b7063e6c157c9aa3a5fc33e026e5cf54ea7dab0d981ff25a652"
+    period_start: 2017-08-17
+    period_end: 2026-11-11
+    timezone: UTC
+    notes: "OHLCV, UTC 00:00 마감 봉, 조정 없음."
+  - id: gold_gcf_yahoo_1d
+    source: "Yahoo Finance GC=F (COMEX 금 선물 연속) 일별 종가"
+    path: data/raw/gold_gcf_yahoo_1d.csv
+    sha256: "bb251f7601752b38cd19ab8b1c068b583e6ac3794cfb95ae268f5ea448736a9f"
+    period_start: 2016-01-04
+    period_end: 2026-11-12
+    timezone: America/New_York
+    notes: "종가만 저장. 거래일만 있음. 선물 연속물이라 롤 조정 없음."
+  - id: btcusdt_funding_binance_um
+    source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
+    path: data/raw/btcusdt_funding.csv
+    sha256: "ed54ba5042fdc9d18536bf3a39b6c5378ba017e012efa11704764cac47996b9b"
+    period_start: 2019-09-10
+    period_end: 2026-11-12
+    timezone: UTC
+    notes: "8시간 주기, dt·rate. 실현 펀딩."
+  - id: ethusdt_funding_binance_um
+    source: "Binance UM ETHUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
+    path: data/raw/ethusdt_funding.csv
+    sha256: "3f24e7d3b926df880520559dff87ae918ea78e2488e227b5e6e9d4ef41673405"
+    period_start: 2019-11-27
+    period_end: 2026-11-12
+    timezone: UTC
+    notes: "8시간 주기, dt·rate. 실현 펀딩."
+  - id: dtb3_fred
+    source: "FRED DTB3 (3개월 미국 T-bill 이자율, 연율 %)"
+    path: data/raw/dtb3_fred.csv
+    sha256: "32729b24d6ee9139642fc69fc6386010df27df873092f537acfe62ff7ef4c39d"
+    period_start: 1954-01-04
+    period_end: 2026-11-09
+    timezone: America/New_York
+    notes: "관측일 기준. 결측은 빈 칸. 엔진은 일 단위 ffill 후 /100/365."
+  - id: btc_difficulty_blockchain
+    source: "blockchain.info charts difficulty (api.blockchain.info)"
+    path: data/raw/btc_difficulty.csv
+    sha256: "7cfc9f8948db285333814fe5cf93f249eec3699f43b7abfe5f1412d4d5f16a9d"
+    period_start: 2009-01-03
+    period_end: 2026-11-09
+    timezone: UTC
+    notes: "헤더 없는 date,value (엔진 load_chain이 헤더 없는 형식을 기대한다). 관측 간격이 균일하지 않아 엔진이 일 단위 ffill."
+  - id: um_perp_klines_c004
+    source: "Binance UM 무기한 일봉 전체 유니버스 (data.binance.vision monthly klines). USDC·정산 특수 심볼 제외."
+    path: data/raw/um/kl/
+    sha256: "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
+    sha256_scope: "data/raw/SHA256SUMS.txt 파일 전체의 해시. 개별 파일 해시는 그 파일 안에 있다."
+    period_start: 2019-01-01
+    period_end: 2026-11-11
+    timezone: UTC
+    notes: "헤더 없는 Binance vision 형식 12열. 심볼 1040개."
+  - id: um_funding_c004
+    source: "Binance UM 펀딩 전체 (data.binance.vision monthly fundingRate)"
+    path: data/raw/um/fr/
+    sha256: "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
+    sha256_scope: "data/raw/SHA256SUMS.txt 파일 전체의 해시. 개별 파일 해시는 그 파일 안에 있다."
+    period_start: 2019-09-01
+    period_end: 2026-10-31
+    timezone: UTC
+    notes: "헤더 없는 Binance vision 형식. 심볼 971개. xs.panels가 마지막 열을 rate로 읽는다."
