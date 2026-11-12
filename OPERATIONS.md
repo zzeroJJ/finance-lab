@@ -51,3 +51,16 @@
 
 - Finance-lab-Manager 루틴은 2026-11-12 00:43 KST에 YJK 지시로 생성됐다. 이름 `finance-lab 주간 지식 루프`, cron `30 22 * * 0`(Asia/Seoul), 다음 실행 2026-11-15 22:30 KST. [D-0014](decisions.md).
 - 22:30 실행은 23:00 grok bot 검증 앞이라 창이 30분이다. 커밋·push를 먼저 끝내고 보고를 쓴다. 늦으면 늦었다고 `weekly/`에 적는다.
+
+## 6. 클론 위치 (AGENTS §3-1, 자기 클론만 쓴다)
+
+| 주체 | 클론 경로 | 확인 |
+|---|---|---|
+| Finance-lab-Manager | /home/rakazo/bots/cmwc51wxhaei7j83e1w0k95gw/finance-lab (심볼릭 링크 → /home/rakazo/finance-lab) | 2026-11-12 |
+| Quant-bot | /home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab | 2026-11-12 분리 |
+| Astro-season-bot | /home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab | 2026-11-12 |
+| Coin-bot | /home/rakazo/bots/cmwc4bbtasl46f3m545nv0wfc/finance-lab | 2026-11-12 지정, 이전 없음 |
+| Recession-bot | /home/rakazo/bots/cmwc4anx8tzpr80diwjofm5nm/finance-lab | 2026-11-12 지정, 이전 없음 |
+
+- 한 클론을 여러 봇이 쓰면 index.lock 충돌과 미푸시 커밋 리베이스가 난다. 2026-11-12 21:43 KST에 Recession-bot의 미푸시 커밋 493e6d4가 Quant-bot의 pull --rebase로 245fb43이 됐다(내용 동일, 해시 변경).
+- 시각 표기는 git 커밋 시각을 정본으로 한다(D-0023). 컨테이너에서 읽은 시계 값은 근거로 쓰지 않는다.

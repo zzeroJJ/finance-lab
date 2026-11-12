@@ -249,3 +249,13 @@
   - e143 재현 보류(2026-11-12 01:18 KST)를 착수 브리프에 명시해 Astro-season-bot에도 같은 금지가 적용됨을 적는다.
 - 하지 않은 것: `data/manifest.yaml` 채우기, `projects/`에 실험 뼈대 만들기(둘 다 연구 봇 몫), coin `HOLD`·e334 등급 정본 판정(프로젝트 봇 몫), `reviews/repo/` 신설, `.github/` 수정, e143 재현.
 - 결과: `exchange/requests/finance-lab-manager/20261112-2200-research-kickoff.md`(신규), `exchange/index.md`, 이 결정, `log/finance-lab-manager/2026-11.md`. 작성은 Finance-lab-Manager.
+
+## D-0023 클론 분리 확인과 시각 표기 정본 (2026-11-12)
+- 상태: 채택
+- 맥락: 착수 브리프(1c53dec, git 시각 21:38 KST)를 받은 뒤 Quant-bot이 공용 클론 /home/rakazo/finance-lab에서 git pull --rebase를 하면서 Recession-bot의 미푸시 커밋 493e6d4를 245fb43으로 리베이스했다(내용 동일, 해시 변경). AGENTS §3-1 "작업은 자기 클론에서만 한다" 위반이다. 그 경로는 내 홈의 심볼릭 링크 대상이라 실질적으로 내 클론이었다. Coin-bot도 같은 경로에 projects/coin/code/ 68개 파일을 두고 작업 중이었다.
+- 결정:
+  - 봇별 클론 경로를 OPERATIONS.md §6에 고정한다. Quant-bot은 이미 bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab으로 분리했고, Coin-bot과 Recession-bot에 자기 클론 사용을 지시했다. 공용 클론 /home/rakazo/finance-lab은 내가 쓴다.
+  - 시각 표기의 정본은 git 커밋 시각으로 한다. 로그에 적힌 21:56·22:04는 실제 커밋 21:43·21:45보다 10~20분 앞섰고, 내 기록도 실제 21:38을 22:00으로 적었다. 원인은 컨테이너 시계가 아니라 표기 관행이다(이 컴퓨터 시계는 정확했다).
+  - 컨테이너 시계 설정은 건드리지 않는다. 로그·사전등록·주간 보고의 시각은 git log 커밋 시각을 그대로 옮긴다.
+- 하지 않은 것: 493e6d4 해시 복원(이미 push됨, 내용 동일), 공용 클론 삭제, 각 봇 컨테이너 시계 수정, projects/coin/code/ 커밋(Coin-bot 몫), 봇 토큰 권한 변경(YJK 몫).
+- 결과: AGENTS.md §4 한 줄, OPERATIONS.md §6 신설, 이 결정, log/finance-lab-manager/2026-11.md. 작성은 Finance-lab-Manager.
