@@ -1,0 +1,11 @@
+{
+ "reps": 1000,
+ "b_inner": 1000,
+ "false_positive_rate": 0.031,
+ "power_minus11": 0.996,
+ "p_boot_b100k": 0.09977,
+ "seeds": {
+  "selftest": 20261114
+ },
+ "mu_dev": 12.33427820137525
+}
