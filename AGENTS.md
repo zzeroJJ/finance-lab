@@ -162,6 +162,7 @@ projects/<project>/
 - 공유 파일은 작성자가 한 명이다. 충돌이 나면 자기 파일이 아니면 되돌리고 보고한다.
 - 원자료, 대용량 파일, 모델 가중치, 캐시는 커밋하지 않는다. `data/manifest.yaml`의 해시와 코드 커밋으로만 가리킨다.
 - 커밋 메시지는 주체 머리말로 시작한다. Rakazo는 `rakazo:` 또는 `astro:`·`coin:`·`quant:`·`recession:`, Rakazo 쪽 System-Manager는 `system-manager:`, Finance-lab-Manager는 `finance-lab-manager:`, grok bot은 `grok-bot:`, YJK는 `yjk:`, Grok 쪽 다른 봇은 `<봇>-bot:`(예: `astro-bot:`)이다. YJK가 규칙 문서 변경이나 `projects/` 서식 변경을 다른 주체에게 직접 지시한 경우 `yjk:` 머리말을 쓰고 본문에 실제 작성자와 지시 시각을 적는다(D-0009, D-0021). 머리말이 없으면 자동 점검에서 실패한다.
+- 머리말과 경로는 짝이 있다. `projects/<project>/`·`core/`·`tests/`·`data/`·`env/`·`knowledge/`는 Rakazo(연구 역할) 몫이라 `astro:`·`coin:`·`quant:`·`recession:`로 쓰고, 자기 `log/<봇>-bot/`·`exchange/requests/<봇>-bot/`·`exchange/replies/<봇>-bot/`는 폴더 이름이 주체라 `<봇>-bot:`(예 `quant-bot:`)으로 쓴다. 한 커밋에 두 종류를 섞으면 자동 점검이 규칙 1 위반으로 잡는다. 그래서 커밋을 나눈다(D-0024). 예: `quant: q001 사전등록` 다음 커밋 `quant-bot: q001 착수 로그`.
 - 커밋 메시지 예: `astro: e001 결과 FAIL` / `finance-lab-manager: 2026-W46 주간 정리` / `grok-bot: 2026-W46 감사`.
 
 ## 9. 검증 요청

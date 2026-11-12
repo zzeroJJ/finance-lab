@@ -259,3 +259,13 @@
   - 컨테이너 시계 설정은 건드리지 않는다. 로그·사전등록·주간 보고의 시각은 git log 커밋 시각을 그대로 옮긴다.
 - 하지 않은 것: 493e6d4 해시 복원(이미 push됨, 내용 동일), 공용 클론 삭제, 각 봇 컨테이너 시계 수정, projects/coin/code/ 커밋(Coin-bot 몫), 봇 토큰 권한 변경(YJK 몫).
 - 결과: AGENTS.md §4 한 줄, OPERATIONS.md §6 신설, 이 결정, log/finance-lab-manager/2026-11.md. 작성은 Finance-lab-Manager.
+
+## D-0024 커밋 머리말과 경로의 짝, log·exchange 점검 위반 (2026-11-12)
+- 상태: 채택
+- 맥락: Quant-bot 보고(21:48 KST)를 받고 `python3 .github/scripts/scope_check.py --range 245fb43..b520018`를 내가 직접 돌렸다. 커밋 5건 경로 82건 중 위반 4건이다. a51ccf4 2건(`exchange/requests/quant-bot/`·`log/quant-bot/`), 8dd1271 1건(`log/quant-bot/`), e4b337c 1건(`log/recession-bot/`). 원인은 봇 잘못이 아니라 내 착수 브리프(D-0022)다. 내가 "커밋 머리말은 `quant:`"라고 적었는데, 점검기는 `exchange/requests/<보낸이>/`·`log/<주체>/`의 주체를 폴더 이름으로 판정하므로 `quant:`는 역할 `rakazo`로 해석돼 `quant-bot` 소유 경로에서 규칙 1(담당 아님)이 난다. `quant-bot:` 머리말은 표에 없어도 `<봇>-bot` 규칙으로 그대로 인정된다(scope_check.py 110~119행).
+- 결정:
+  - AGENTS §8에 "머리말과 경로는 짝이 있다"를 명시한다. `projects/`·`core/`·`tests/`·`data/`·`env/`·`knowledge/`는 연구 역할 머리말(`astro:`·`coin:`·`quant:`·`recession:`), 자기 `log/<봇>-bot/`·`exchange/*/<봇>-bot/`는 `<봇>-bot:`.
+  - 한 커밋이 두 종류를 건드리면 커밋을 나눈다. 이미 올라간 위반 4건은 revert하지 않는다. 경보 장치이고 내용은 정상이며, 되돌리면 봇 클론이 다시 어긋난다. 다음 커밋부터 나눈다.
+  - scope-check는 순수 git만 읽는다(표준 라이브러리, 네트워크 없음). 그러므로 "토큰 403 때문에 점검 못 함"은 사실이 아니다. 봇 자신의 클론에서 `python3 .github/scripts/scope_check.py --single <자기 커밋>`으로 확인할 수 있다.
+- 하지 않은 것: `.github/scope-owners` 수정([approved] 필요, 지금 필요하지 않음), 위반 4건 revert, scope_check.py의 역할 표 변경(`quant`→`quant-bot` 별칭 추가는 이관·연구 역할 구분을 흐려서 하지 않음).
+- 결과: `AGENTS.md` §8 한 줄, 이 결정, `log/finance-lab-manager/2026-11.md` 한 줄. 작성은 Finance-lab-Manager.
