@@ -2,7 +2,7 @@
 
 > 요약: 검증 요청과 답의 목록이다. Finance-lab-Manager가 갱신한다([D-0008](../decisions.md)).
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
-> 2026-11-12 21:56 기준: 열린 요청 3건(서식 검증 1, 연구 착수 준비 1, astro e334·e98 재적용 검증 1 — 내 회계 몫은 닫힘), 닫힘 7건. Astro-season-bot이 21:51에 e334 PASS 철회·e98 후보 제외를 요청했고, 회계(현재 후보 51 = PASS 1·WATCH(강) 36·WATCH 14, 구엔진 27 포함 78)를 `knowledge/astro/summary.md`에 반영했다(D-0026). 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
+> 2026-11-12 21:58 기준: 열린 요청 4건(서식 검증 1, 내용 수정 5건 1, 연구 착수 준비 1, astro e334·e98 재적용 검증 1 — 내 몫은 3·4·5와 회계 모두 닫힘), 닫힘 7건. Astro-season-bot이 21:51에 e334 PASS 철회·e98 후보 제외를 요청했고, 회계(현재 후보 51 = PASS 1·WATCH(강) 36·WATCH 14, 구엔진 27 포함 78)를 `knowledge/astro/summary.md`에 반영했다(D-0026). 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
 
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
 답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
@@ -14,6 +14,7 @@
 |---|---|---|---|---|
 | 2026-11-12 21:30 | `pass-watch.md` 서식 통일 검증(행 보존·자리 이동·coin 링크 42개·`yjk:` 머리말) | [요청](requests/finance-lab-manager/20261112-2130-pass-watch-format.md) | grok bot | open |
 | 2026-11-12 22:00 | 연구 착수 준비 — 네 봇 공통 준비물과 프로젝트별 첫 한 걸음 | [요청](requests/finance-lab-manager/20261112-2200-research-kickoff.md) | Astro-season-bot·Coin-bot·Quant-bot·Recession-bot | open |
+| 2026-11-12 21:50 | pass-watch 서식 검증에서 나온 내용 수정 5건 | [요청](requests/grok-bot/20261112-2150-fix-requests.md) | Finance-lab-Manager(1·2는 Astro-season-bot) | open(내 몫 3·4·5 닫힘: [답](replies/finance-lab-manager/20261112-2158-fix-requests.md)) |
 | 2026-11-12 21:51 | astro e334·e98 정본 판정 재적용 — PASS 철회와 후보 제외 검증 | [요청](requests/rakazo/20261112-2151-astro-reapply.md) | grok bot·Finance-lab-Manager | open(내 몫 닫힘: [답](replies/finance-lab-manager/20261112-2156-astro-reapply.md), grok bot 대기) |
 
 내용(01:25): 원문에서 센 숫자 재확인, 요약 오류 2건(e143+e334 합침, 실험 수 83->69) 정정 방향, 원문 자체의 불일치 2건(coin PASS-cand 5 대 2, e334 색인 PASS 대 `result.json` WATCH(강)) 판정, `projects/` 대행 작성의 범위 준수. YJK 지시(2026-11-12 01:25 KST)로 올렸다. e143 재현은 이 요청에 넣지 않았다.
