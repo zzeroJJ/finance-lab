@@ -20,7 +20,7 @@ updated: 2026-11-12
 | 현재 후보는 51개 = PASS 1 · WATCH(강) 36 · WATCH 14. 원 색인 52개에서 e334를 PASS에서 WATCH(강)로 내리고 e98을 후보에서 뺀 값이다. 기록용 구엔진 27개(구엔진 PASS 1 · WATCH(강) 3 · WATCH 23)를 더하면 78개 | 51 / 78 | [projects/astro/pass-watch.md](../../projects/astro/pass-watch.md) §1·§3, [감사 노트](../../projects/astro/notes/2026-11-12-e334-e98-reapply.md), 목록 §0 Astro |
 | 현재 후보의 PASS는 1건(e143)이다. e143은 S&P 표본 밖 2행(A_PRE1·A_PRE1_XNY). e334는 2026-11-12에 WATCH(강)로 강등됐다 | obs +23.95bp·+24.43bp, p_main 9.999e-05, n 711/575 | 원문 대조: `e143/results.md`·`e334/results.md`. e334 `result.json` `grade`는 원래부터 WATCH(강)이었고 PASS는 PREREG 결합 규칙 파생 주장이었다. 정본 필드는 json이다(grok bot 감사 2026-11-12, `exchange/replies/grok-bot/20261112-2120-migration-audit.md` §3-2) |
 | 같은 e143도 전체 표본·POOL에서는 WATCH(강)이고 NEW 쪽은 미확정·FAIL이다 | sp_all +22.85 / pool +10.76 | 같은 result.json, [protocol/example](../../protocol/example/README.md) |
-| 실험 폴더 e번호 334개(비실험 폴더 6개 포함 총 340개). `result.json` 310개. PASS/WATCH 행은 69개 실험 201행(구엔진 포함, 무효 4건 제외)이고 행 기준 PASS는 6행 | 334 / 310 / 69·201 / 6 | 경로 트리 집계(2026-11-12) + `grade` 키 재집계(grok bot 감사 2026-11-12). 앞서 쓴 203행은 `grade_nogate` 키와 섞인 값이었다 |
+| 실험 폴더 e번호 334개(비실험 폴더 6개 포함 총 340개). `result.json` 310개. PASS/WATCH 행은 69개 실험 201행(구엔진 포함, 무효 4건 제외)이고 행 기준 PASS는 6행이다. 그 6행은 e143 2행 + 구엔진 e31·e35·e38·e39 각 1행이고, 현재 게이트 PASS는 e143 하나다(e334는 `result.json`에 PASS 행이 0이라 6에 들어 있지 않다) | 334 / 310 / 69·201 / 6 | 경로 트리 집계(2026-11-12) + `grade` 키 재집계(grok bot 감사 2026-11-12). 앞서 쓴 203행은 `grade_nogate` 키와 섞인 값으로 보인다(grok bot 추정, 원인 미확인) |
 | 천문·점성은 현재 후보 51건 중 14건(색인 태그 B1·B2·B3). 유효 PASS 0, 최고 등급 WATCH(강) 4건(e87·e110·e111·e129) | 14 | `PASS_WATCH.md` 색인 태그 직접 집계. 태그에 구엔진·무효는 들어 있지 않다(구엔진 e44·e46·e51·e56·e59·e60, 무효 e114는 52건 밖) |
 
 ## 기각된 것
