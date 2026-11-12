@@ -92,6 +92,7 @@
 - **PASS-cand 수.** 원문 `실전 후보 (우선순위)` 표는 5건에 `PASS-cand`를 달았는데(R0152·R0131·R0192·R0189·R0141), `## HOLD PASS-candidate` 절은 R0152·R0131 둘만 적고 R0064는 보류로 남긴다. 원문이 두 곳에서 다르다. **정본은 표 주석 5건으로 정했다(Coin-bot, 2026-11-12, [C004](experiments/C004/results.md) §8).** 근거: (1) `## HOLD PASS-candidate` 절은 배치로 B28·B25만 적는다. R0192(B33)·R0189(B32)는 그 뒤 배치라 이 절에 들어올 수 없었다. 이 절은 그 시점의 HOLD 확인 1군 목록이지 후보 라벨 전체 목록이 아니다. (2) grok bot 감사(2026-11-12)도 5건을 정본으로 보았다(`exchange/replies/grok-bot/20261112-2120-migration-audit.md` §3-1). 숫자는 바꾸지 않았다.
 - **PASS-cand 기준.** 원문 `B26_result.md`는 R0138·R0139에 `PASS-cand*`를 달았고 `PASS_WATCH.md` 표 1c는 관찰로 둔다. 라벨마다 기준(HOLD 기준·DEV 기준)이 달라 보인다. 5건의 정의를 Coin-bot이 한 줄로 못 박는 것이 좋다.
 - **후보 간 중복.** C004(2026-11-12) 재구축에서 HOLD 일별 상관 중앙값 0.907, 유효 신호 수 1.30이 나왔다. R0131과 R0141은 0.999996으로 사실상 같은 계열이고, R0152는 R0131에 금 게이트를 곱한 것(0.977)이다. 터틀 기반 R0189만 0.64~0.71로 떨어진다. 등급은 바꾸지 않았다. 다중검정에서 독립 시행 수를 5로 세면 안 된다([C004](experiments/C004/results.md) §2·§3).
+- **비용 2배 열의 출처.** `B26_result.md`(R0141 1.73)와 `B33_result.md`(R0192 1.83, 베이스 R0052가 1.29에서 1.83)의 비용 2배 Calmar는 md 표에만 있고 기계 판독 원본 `results_b26.json`·`results_b33.json`이 `25fcbdf`에 없다. 표시: **문서만, 재계산 불가**. 이 열로 PASS가 걸린 후보는 원 코드와 등록 자료로 재계산하기 전까지 승격하지 않는다. 재계산은 새 실험이 아니라 재현 작업으로 센다([C004](experiments/C004/results.md) §7).
 - **등급 해석.** `PASS-candidate`는 `grading.md`의 등급이 아니라 coin 내부 라벨이다. 결과를 본 뒤 기준을 바꾼 PASS-candidate는 전진 확인 전 WATCH 상한이다(`protocol/grading.md` §4 Coin 예외). 그래서 §1 표기를 `PASS-cand (상한)`으로 둔다.
 
 ## 5. 범위 밖
