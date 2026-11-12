@@ -1,0 +1,36 @@
+#!/bin/sh
+# finance-lab commit-msg 훅 — 자기 클론 가드(D-0044 결정 4).
+#
+# 클론 뿌리의 .bot-name(그 클론의 주인)과 커밋 제목 접두사가 다르면 커밋을 거부한다.
+# 2026-11-12에 Astro-bot이 매니저 클론에서 커밋 여덟 건을 만들었고, 그중 한 번은
+# 미커밋 편집과 40초 겹쳤다(D-0044 확인 1). 사람이 규칙을 기억하는 대신 훅이 막는다.
+msgfile="$1"
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ -f "$root/.bot-name" ] || exit 0
+
+owner=$(tr -d ' \t\r\n' < "$root/.bot-name")
+[ -n "$owner" ] || exit 0
+
+subject=$(head -n 1 "$msgfile" 2>/dev/null)
+prefix=$(printf '%s' "$subject" | LC_ALL=C sed -n 's/^\([^:：]*\):.*$/\1/p' | sed 's/[[:space:]]*$//')
+
+case "$owner" in
+  finance-lab-manager) aliases="finance-lab-manager manager" ;;
+  astro-season-bot)    aliases="astro-bot astro" ;;
+  coin-bot)            aliases="coin-bot coin" ;;
+  quant-bot)           aliases="quant-bot quant" ;;
+  recession-bot)       aliases="recession-bot recession" ;;
+  *)                   aliases="$owner" ;;
+esac
+
+for a in $aliases; do
+  [ "$prefix" = "$a" ] && exit 0
+done
+
+cat >&2 <<EOF
+커밋 거부: 이 클론의 주인은 '$owner'인데 커밋 제목 접두사가 '${prefix:-없음}'이다.
+  클론 뿌리: $root
+  제목: $subject
+자기 클론에서 작업하라(OPERATIONS.md §6). 형식: '$owner: 요약'.
+EOF
+exit 1
