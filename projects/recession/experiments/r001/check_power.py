@@ -20,10 +20,12 @@ import statistics as st
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from count_inversions import repo_root, runs, spread_series  # noqa: E402
+
+ROOT = repo_root(HERE)
 RAW = ROOT / "data" / "raw"
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from count_inversions import runs, spread_series  # noqa: E402
 
 T_975_15 = 2.131
 T_80_15 = 0.866

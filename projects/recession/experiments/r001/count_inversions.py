@@ -23,7 +23,19 @@ import datetime as dt
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+def repo_root(start: Path) -> Path:
+    """`data/manifest.yaml`이 있는 저장소 루트를 위로 거슬러 찾는다.
+
+    실험 코드를 projects/<project>/에서 experiments/<id>/로 옮겨도 자료 경로가 유지된다.
+    못 찾으면 이전 배치(projects/<project>/) 기준으로 되돌린다.
+    """
+    for cand in (start, *start.parents):
+        if (cand / "data" / "manifest.yaml").is_file():
+            return cand
+    return start.parents[2]
+
+
+ROOT = repo_root(Path(__file__).resolve().parent)
 RAW = ROOT / "data" / "raw"
 
 

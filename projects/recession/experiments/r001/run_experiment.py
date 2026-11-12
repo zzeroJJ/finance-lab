@@ -21,9 +21,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_power import T_95_15, T_975_15, T_80_15, clusters, cum, load_ff  # noqa: E402
-from count_inversions import filter_neg_days, merge, runs, spread_series  # noqa: E402
+from count_inversions import filter_neg_days, merge, repo_root, runs, spread_series  # noqa: E402
 
-ROOT = HERE.parents[1]
+ROOT = repo_root(HERE)
 SAMPLE_START = (1954, 7)
 HORIZONS = (3, 6, 12, 18)
 DELTA_STAR_12 = 11.0
