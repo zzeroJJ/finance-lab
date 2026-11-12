@@ -31,7 +31,9 @@ jobs:
             echo "강제 push로 before 커밋이 없음: head 커밋 하나만 점검"; echo "mode=single" >> "$GITHUB_OUTPUT"
           fi
       - name: 점검 스크립트 테스트
-        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+          python3 -m unittest discover -s protocol -p 'test_*.py'
       - name: scope-check
         env:
           MODE: ${{ steps.range.outputs.mode }}
@@ -42,4 +44,21 @@ jobs:
             python3 .github/scripts/scope_check.py --range "$RANGE"
           else
             python3 .github/scripts/scope_check.py --single "$HEAD_SHA"
+          fi
+      - name: pass-watch 서식·내용 점검
+        if: always()
+        run: python3 protocol/check_pass_watch.py
+      - name: pass-watch 변경 점검(등급·요지·행 삭제)
+        if: always()
+        env:
+          MODE: ${{ steps.range.outputs.mode }}
+          RANGE: ${{ steps.range.outputs.range }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$MODE" = "range" ]; then
+            python3 protocol/check_pass_watch.py --diff "$RANGE"
+          elif git rev-parse -q --verify "$HEAD_SHA^" >/dev/null; then
+            python3 protocol/check_pass_watch.py --diff "$HEAD_SHA^..$HEAD_SHA"
+          else
+            echo "부모 커밋이 없어 변경 점검을 건너뜀"
           fi
