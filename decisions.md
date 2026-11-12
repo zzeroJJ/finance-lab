@@ -377,3 +377,12 @@
 - 결정 5(권한): `data/manifest.yaml`과 `data/fetch/fetch_baseline.py`는 Finance-lab-Manager도 쓴다(기본 세트 관리). 프로젝트 자료 등록은 그대로 해당 프로젝트 봇 몫이다. scope-owners에 그 두 줄만 추가했다.
 - 하지 않은 것: 유료·키 필요 자료(FRED API, CRSP, Compustat), 원자료 커밋(계속 gitignore), 봇별 특수 자료 대량 수집(필요한 봇이 자기 몫으로 등록).
 - 결과: 이 결정, `data/manifest.yaml`(13건 추가), `data/fetch/fetch_baseline.py`, `.github/scope-owners`, `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`.
+
+## D-0035 공유 저장소의 낡은 SHA256SUMS.txt를 폐기 표시한다 (2026-11-13)
+- 상태: 채택. Coin-bot 보고(2026-11-13 00:20 KST)를 직접 재현해 확인했다.
+- 확인 1(내 앞선 서술 정정): D-0033에 "171줄, 165줄 불일치"라고 적었는데 그 표현이 틀렸다. 정확한 값은 파일 171줄, `sha256sum -c` 결과 **165 FAILED / 6 OK**다. 6 OK는 `btcusdt_binance_1d.csv`·`btcusdt_funding.csv`·`ethusdt_funding.csv`·`ethusdt_binance_1d.csv`·`gold_gcf_yahoo_1d.csv`·`dtb3_fred.csv`. 실패 165건은 `um/kl` 164건과 `btc_difficulty.csv` 1건이다.
+- 확인 2(어느 쪽이 맞나): `btc_difficulty.csv`는 기록값 `901ef71f...`, 실제 파일 `7cfc9f89...`, 매니페스트 `btc_difficulty_blockchain` 값 `7cfc9f89...`다. 매니페스트와 실제 파일이 같으므로 그 `SHA256SUMS.txt`가 옛 다운로드 라운드의 잔재다. 매니페스트 28개 항목은 `verify_hashes.py --all`로 28 ok 0 bad.
+- 위험: 2,030파일 중 171개만 덮고 그 96%가 현재 파일과 어긋난다. `sha256sum -c SHA256SUMS.txt`를 돌린 봇은 165건 실패를 보고 원자료가 깨졌다고 판단해 다시 받는다. D-0033이 없애려던 재다운로드가 그대로 재현된다.
+- 결정: `/home/rakazo/shared/finance-lab-data/raw/SHA256SUMS.txt`를 `SHA256SUMS.stale.txt`로 이름을 바꾸고 첫 두 줄에 "STALE - NOT CANONICAL, 정본은 data/manifest.yaml"을 넣었다. 지우지 않은 이유는 옛 라운드의 기록 자체는 남길 값이 있기 때문이다. git 밖 경로라 커밋 대상은 아니다.
+- 하지 않은 것: `SHA256SUMS.txt` 재생성(정본을 둘로 만들면 같은 혼동이 반복된다), `um/kl` 164건 재검증(매니페스트 UM 트리 해시 `e5a4065b`가 현재 파일과 일치하므로 불필요).
+- 결과: 이 결정, `log/finance-lab-manager/2026-11.md`, `~/shared/finance-lab-workspace.md`.
