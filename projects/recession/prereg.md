@@ -114,7 +114,7 @@
 ## 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
 - 사전등록 커밋: `8cd3490` (보완 `74fbacd` 자료 id, `7f51e19` 군집 SE 세부)
-- `code_commit`: `2a38bc4` (`run_experiment.py`·`selftest.py`). 사건 정의 코드는 `8cd3490`(`count_inversions.py`)
+- `code_commit`: `b91bae5` (`run_experiment.py`·`selftest.py`). 사건 정의 코드는 `8cd3490`(`count_inversions.py`)
 - `data_hashes`: `fred_dgs10` `sha256:0a191454…c5bb4`, `dtb3_fred_graphcsv` `sha256:f524d676…8640d`, `ff_factors_monthly` `sha256:a3894d74…6b90bb` (전문은 `result.json`의 `data_hashes`)
 - 시드 확인(사전등록과 양방향 일치): `p_boot` 20261112, `p_null` 20261113, 자기검정 20261114
 - `env`: 이 컨테이너 리눅스, 파이썬 3.11.2, numpy 1.24.2(부트스트랩 벡터화에만), 표준 라이브러리. LLM은 쓰지 않는다

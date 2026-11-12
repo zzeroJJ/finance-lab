@@ -1,7 +1,7 @@
 # 결과 — 수익률 곡선 역전 이후 12개월 시장 총수익
 
 - 사전등록: [prereg.md](prereg.md) (커밋 `8cd3490`, 보완 `74fbacd`, `7f51e19`)
-- 코드: [run_experiment.py](run_experiment.py)·[selftest.py](selftest.py), 커밋 `2a38bc4`
+- 코드: [run_experiment.py](run_experiment.py)·[selftest.py](selftest.py), 커밋 `b91bae5`
 - 사건 세는 코드: [count_inversions.py](count_inversions.py), 검정력 확인: [check_power.py](check_power.py)
 - 숫자 원본: [result.json](result.json), 자기검정: [selftest.json](selftest.json)
 - 실행: 2026-11-12, 시각은 커밋 시각을 따른다(`git log --format='%ad' --date=iso`)
