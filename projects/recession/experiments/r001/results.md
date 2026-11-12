@@ -5,7 +5,7 @@
 - 사건 세는 코드: [count_inversions.py](count_inversions.py), 검정력 확인: [check_power.py](check_power.py)
 - 숫자 원본: [result.json](result.json), 자기검정: [selftest.json](selftest.json)
 - 실행: 2026-11-12, 시각은 커밋 시각을 따른다(`git log --format='%ad' --date=iso`)
-- 실험 ID: 미발급(가칭 `r001`). 발급되면 이 폴더를 `experiments/<id>/`로 옮긴다
+- 실험 ID: `r001`. 2026-11-12에 이 실험 파일을 `projects/recession/experiments/r001/`로 옮겼다(경위는 §9)
 
 ## 1. 결론
 
@@ -99,10 +99,10 @@ curl -o data/raw/DGS10.csv "https://fred.stlouisfed.org/graph/fredgraph.csv?id=D
 curl -o data/raw/DTB3.csv "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3"
 curl -o data/raw/ff.zip "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"
 unzip -o data/raw/ff.zip -d data/raw/
-python3 projects/recession/count_inversions.py
-python3 projects/recession/check_power.py
-python3 projects/recession/run_experiment.py
-python3 projects/recession/selftest.py
+python3 projects/recession/experiments/r001/count_inversions.py
+python3 projects/recession/experiments/r001/check_power.py
+python3 projects/recession/experiments/r001/run_experiment.py
+python3 projects/recession/experiments/r001/selftest.py
 ```
 
 - `data_hashes`: `fred_dgs10` `sha256:0a19145416475025a3db81f1d24cddde626211cc098ccba2c22c4baf426c5bb4`, `dtb3_fred_graphcsv` `sha256:f524d6761c4728f2288fd6d8bc0dedb7b95ca0eb7836b9a73c7d6449c508640d`, `ff_factors_monthly` `sha256:a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb`
@@ -110,3 +110,11 @@ python3 projects/recession/selftest.py
 - `env`: 리눅스 컨테이너, 파이썬 3.11.2, numpy 1.24.2
 - MDE 입력: `c=2.487`(단측 5%, t(15)), `n=16` 군집, `sigma=16.667%p`(h=12, 창 856개). 양측 계수 2.802를 쓰면 11.68%p가 된다(`prereg.md` §3-4가 단측을 잠갔다). 이 입력은 `result.json`의 `mde_inputs`에 있다.
 - 검정력 재현(2026-11-12, `check_power.py`, reps 6,000, seed 20261112): δ=8%p 0.583, 10%p 0.734, **11%p 0.798**, 12%p 0.852, 13%p 0.891. D-0029에 적힌 0.82는 재현되지 않았다(4 SE 차이). 게이트는 검정력이 아니라 `MDE` 10.37 ≤ `δ*` 11로 판정하므로 등급은 이 차이에 걸리지 않는다.
+
+## 9. 파일 이동 (2026-11-12)
+
+- 실험 ID `r001`을 붙여 이 기록을 `projects/recession/`에서 `projects/recession/experiments/r001/`로 옮겼다. 등급·수치·사전등록 내용은 바꾸지 않았다.
+- 코드가 저장소 루트를 `__file__` 기준 상대 깊이(`parents[2]`, `parents[1]`)로 잡고 있어 그대로 옮기면 `data/raw/`를 못 찾는다. `count_inversions.py`에 `repo_root()`(위로 거슬러 `data/manifest.yaml`이 있는 폴더를 찾는 함수)를 넣고 세 스크립트가 그것을 쓰게 고쳤다. 계산식·시드·난수 순서는 바뀌지 않았다.
+- 옮긴 자리에서 다시 돌려 확인했다: 사건 68건(다리 0·병합 없음), 3일 이상 36건, 3일 이상+6개월 병합 10건, 다리 21일 22건, 다리 21일+3일 이상 19건. `check_power.py` 경로 해석으로 `ff` 1,203행(1926-07~2026-09), `sigma` 16.667%p, 창 856개. 커밋된 `result.json` 값은 그대로다.
+- 완전히 같은 코드로 재현하려면 `code_commit` `b91bae5`를 체크아웃한다(이동 전 경로). HEAD 코드는 경로 해석 부분만 다르고 계산은 같다.
+- `prereg.md`는 옮기기만 하고 한 글자도 고치지 않았다(§8의 "옮긴 커밋 해시를 적는다"는 요청은 결과가 나온 뒤의 사전등록 수정이 되어 규칙 5에 걸리므로, 이동 해시는 이 절과 `status.md`에 적는다).

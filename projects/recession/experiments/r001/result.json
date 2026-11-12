@@ -1,12 +1,12 @@
 {
- "experiment": "recession reveal 1 (실험 ID 미발급)",
+ "experiment": "r001 (recession reveal 1)",
  "data_hashes": {
   "fred_dgs10": "sha256:0a19145416475025a3db81f1d24cddde626211cc098ccba2c22c4baf426c5bb4",
   "dtb3_fred_graphcsv": "sha256:f524d6761c4728f2288fd6d8bc0dedb7b95ca0eb7836b9a73c7d6449c508640d",
   "ff_factors_monthly": "sha256:a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb"
  },
- "prereg": "projects/recession/prereg.md",
- "code": "projects/recession/run_experiment.py",
+ "prereg": "projects/recession/experiments/r001/prereg.md",
+ "code": "projects/recession/experiments/r001/run_experiment.py",
  "seeds": {
   "boot": 20261112,
   "null": 20261113,
@@ -26,7 +26,7 @@
   "n_clusters": 16,
   "sigma_pct": 16.666732834442968,
   "se_pct": 4.170504298666483,
-  "source": "projects/recession/check_power.py",
+  "source": "projects/recession/experiments/r001/check_power.py",
   "power_mc": {
    "reps": 6000,
    "seed": 20261112,
