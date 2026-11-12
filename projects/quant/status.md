@@ -24,6 +24,8 @@ S&P와 10년물 배분, 국면(인플레·EY·변동성·추세) 신호를 조�
 
 - 2026-11-13(D-0034): 공유 자료 세트 13건 추가분 중 일별 6건을 확인했다. 매니페스트는 실측 31건(단일 파일 28, 트리 3)이고 `fetch_baseline.py --check`가 31건 실패 0건·중복 id 0건을 돌려준다. `data/raw`는 공유 저장소 심볼릭 링크(2,030파일)이고 q002 자료 4건과 `fred_dgs10`이 그 안에 그대로 있다. 일별 계열 `ff_factors_daily`·`ff_momentum_daily`는 2026-09-30에서 끝나고 Yahoo 일별(`sp500_yahoo_1d`·`nasdaq_comp_yahoo_1d`·`vix_yahoo_1d`·`russell2000_yahoo_1d`)은 2026-11-12까지라, 둘을 붙이면 마지막 6주가 빈다.
 - 2026-11-13(D-0033 후속): `cpiaucsl_alfred_vintages.csv` 구조 실측 — 3,091행, 관측월 943개, 관측당 중앙 3행, 빈티지 669종. 개정은 실재한다(657개 관측월이 값 2가지 이상). 자기검정 초기의 `revision_count_to_2020_04` 0과 `revision_max_abs` nan 은 빈티지 부재가 아니라 내 참조 계열 선택 결함이었고, 관측월별 최신 재진술로 고친 뒤 값은 개정 51개월·최대 0.307이다.
+- 2026-11-13(D-0037 후속): 매니페스트 실측 33건(단일 30, 트리 3). 추가 2건은 `ff_factors_daily_202608`와 `ff_momentum_daily_202608`이고 Astro-bot이 bd6922a에서 등록했다. `fetch_baseline.py --check`가 33건 실패 0건·중복 id 0건, `verify_hashes.py --all`이 33 ok·0 bad·0 skip을 돌려준다. 내 앞선 31건 표기는 그 이전 상태다.
+- 2026-11-13 정정: 무결성 검사기는 `data/fetch/verify_hashes.py`가 아니라 `projects/coin/experiments/C004/verify_hashes.py`다. 지시가 가리킨 경로에는 파일이 없다. 매니페스트 검사는 시스템 `python3`(PyYAML 6.0)로 돌린다. `~/venv`에는 PyYAML이 없어 `--check`가 ModuleNotFoundError로 죽는다. pandas·numpy 분석은 `~/venv`로 돌린다.
 
 ## 다음 한 걸음
 - 입력 교체 설계를 먼저 연다. 사전등록 §4 판정문이 `영향 있음`이므로 q003(새 양식 재검증)은 보류다.
