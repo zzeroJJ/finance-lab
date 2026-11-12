@@ -2,7 +2,7 @@
 
 > 요약: 후보 없음. 첫 실험 r001(역전 이후 12개월 시장 총수익)은 FAIL이다.
 > 등급 기준: [protocol/grading.md](../../protocol/grading.md)
-> 원천: [results.md](results.md) (r001, 사전등록 `8cd3490`·코드 `2a38bc4`). 옛 기록은 0건이다(ai-memory `25fcbdf`에 recession 절 없음).
+> 원천: [results.md](experiments/r001/results.md) (r001, 사전등록 `8cd3490`·코드 `b91bae5`). 옛 기록은 0건이다(ai-memory `25fcbdf`에 recession 절 없음).
 > 갱신: 2026-11-12
 
 살아남은 PASS·WATCH 후보만 적는다. 철회·강등은 줄을 지우지 않고 이유를 남긴다.
@@ -28,6 +28,9 @@
 없음.
 
 ## 4. 판단이 갈린 항목
+
+r001 기록: 사건 68건, 주 결과변수 12개월 초과수익, 등급 FAIL, 재계산 가능(코드 `b91bae5`, [result.json](experiments/r001/result.json)·[results.md](experiments/r001/results.md)).
+표 행으로 적지 않는 이유는 이 절(§4)이 표를 두지 않는 자리이기 때문이다(protocol/pass-watch-template.md §4, 점검기가 표 행을 위반으로 잡는다).
 
 r001은 주 정의(68건, 창은 사건 시작월 +1부터)에서 FAIL(`p_main` .127)이지만, 정의를 바꾸면 판정이 뒤집힌다.
 
