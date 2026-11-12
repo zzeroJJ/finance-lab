@@ -19,6 +19,27 @@
  },
  "delta_star": 11.0,
  "mde_one_sided": 10.370375989064076,
+ "mde_inputs": {
+  "formula": "MDE_h = c * sigma_h / sqrt(16)",
+  "coefficient_one_sided_t15": 2.487,
+  "coefficient_two_sided_normal_reference": 2.802,
+  "n_clusters": 16,
+  "sigma_pct": 16.666732834442968,
+  "se_pct": 4.170504298666483,
+  "source": "projects/recession/check_power.py",
+  "power_mc": {
+   "reps": 6000,
+   "seed": 20261112,
+   "test": "one-sided 5% t(15)",
+   "power_by_delta_pct": {
+    "8": 0.583,
+    "10": 0.734,
+    "11": 0.798,
+    "12": 0.852,
+    "13": 0.891
+   }
+  }
+ },
  "main_h12": {
   "h": 12,
   "n_events": 68,

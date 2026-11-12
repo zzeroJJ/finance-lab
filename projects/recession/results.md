@@ -108,3 +108,5 @@ python3 projects/recession/selftest.py
 - `data_hashes`: `fred_dgs10` `sha256:0a19145416475025a3db81f1d24cddde626211cc098ccba2c22c4baf426c5bb4`, `dtb3_fred_graphcsv` `sha256:f524d6761c4728f2288fd6d8bc0dedb7b95ca0eb7836b9a73c7d6449c508640d`, `ff_factors_monthly` `sha256:a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb`
 - 시드: `p_boot` 20261112, `p_null` 20261113, 자기검정 20261114
 - `env`: 리눅스 컨테이너, 파이썬 3.11.2, numpy 1.24.2
+- MDE 입력: `c=2.487`(단측 5%, t(15)), `n=16` 군집, `sigma=16.667%p`(h=12, 창 856개). 양측 계수 2.802를 쓰면 11.68%p가 된다(`prereg.md` §3-4가 단측을 잠갔다). 이 입력은 `result.json`의 `mde_inputs`에 있다.
+- 검정력 재현(2026-11-12, `check_power.py`, reps 6,000, seed 20261112): δ=8%p 0.583, 10%p 0.734, **11%p 0.798**, 12%p 0.852, 13%p 0.891. D-0029에 적힌 0.82는 재현되지 않았다(4 SE 차이). 게이트는 검정력이 아니라 `MDE` 10.37 ≤ `δ*` 11로 판정하므로 등급은 이 차이에 걸리지 않는다.
