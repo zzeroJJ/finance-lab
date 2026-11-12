@@ -35,7 +35,7 @@
 
 ## 3. 등급 판정
 
-[grading.md](../../protocol/grading.md) 기본 표와 `prereg.md` §4를 그대로 적용했다.
+[grading.md](../../../../protocol/grading.md) 기본 표와 `prereg.md` §4를 그대로 적용했다.
 
 - **FAIL**: `p_main` .1272 > .10 이고 `MDE` 10.37 ≤ `δ*` 11. 두 조건 모두 만족한다.
 - WATCH 불가: `p_main` < .05를 못 넘었다.
