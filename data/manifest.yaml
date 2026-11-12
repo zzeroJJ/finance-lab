@@ -135,7 +135,7 @@ datasets:
     period_end: 2026-10-16
     timezone: America/New_York
     notes: "일별, gzip CSV. 11,408행, 33개 열(펀드 티커). 배당 재투자 조정치라 과거 레벨은 당시 화면과 다르다. 이력 없는 8개 펀드는 원 코드의 FID_NODATA 목록에 이름만 남아 있고 이 파일에 없다(생존 편향의 원천). q002는 이 8개를 분모에 더한 상·하한을 계산한다."
-- id: unrate_fred
+  - id: unrate_fred
     source: "FRED / UNRATE (fredgraph.csv, API 키 없음)"
     path: data/raw/unrate_fred.csv
     sha256: "fb669461abc34e00324b940be6bad1c7f89117652f28587196a7b8bf4a9f56a1"
