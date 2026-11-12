@@ -1,0 +1,12 @@
+C004 자기검정 (시드 20261112, n=2000, 주입 목표 상관 0.90, 기준: 의존 계열 중앙값 >= 0.85, 독립 계열 |중앙값| < 0.15)
+
+[1차 실행, 2026-11-12 23:02 KST]
+생성식: x_i = 0.9*common + 0.436*noise_i  (잘못된 계수. 실제 주입 상관 0.81)
+결과: dependent_median 0.807074, independent_median -0.005105, pass False
+처리: 생성식 계수를 sqrt(0.9), sqrt(0.1)로 고쳐 주입 상관을 사전등록 값 0.90에 맞춤. 판정 기준은 바꾸지 않음.
+
+[2차 실행, 최종]
+생성식: x_i = sqrt(0.90)*common + sqrt(0.10)*noise_i
+결과: dependent_median 0.898357, independent_median -0.005105, pass True
+
+원자료: projects/coin/experiments/C004/result.json 의 selftest 항목.

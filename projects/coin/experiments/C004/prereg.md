@@ -66,8 +66,8 @@ PASS를 열지 않는다. 이유: 새 전략이 아니라 기존 후보의 중�
 
 ## 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: (같은 커밋, 아래 코드 커밋과 동일)
-- `code_commit`: 실행 후 기재
-- `data_hashes` (`manifest.yaml`과 일치): 실행 후 기재
+- 사전등록 커밋: `165f809` (2026-11-12 22:07 KST, 실행 전 push). 이 저장소 커밋.
+- `code_commit`: `72ba5c1cec3017e8a6bbb369ccdb1c776415beb6` (자료 등록·러너 커밋)
+- `data_hashes` (`manifest.yaml`과 일치): 9항목. `result.json`의 `data_hashes`에 그대로 복사됨(BTC·ETH 일봉, 펀딩 2, DTB3, 난이도, 금, UM kl/fr 묶음 2).
 - 시드 확인(사전등록과 양방향 일치): 난수 없음, `seeds: []`
-- `env`: Linux 컨테이너, Python 3.11.2, pandas 3.1.1, numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2. 엔진은 ai-memory `25fcbdf` coin 코드 그대로.
+- `env`: Linux 컨테이너, Python 3.11.2, pandas 3.1.1, numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2. 엔진은 ai-memory `25fcbdf` coin 코드 그대로. 실행 2026-11-12 23:0x KST.
