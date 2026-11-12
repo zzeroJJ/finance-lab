@@ -264,12 +264,12 @@ datasets:
     timezone: America/New_York
     same_series_as: sp500_yahoo_1d
     canonical: false
-    notes: "5열 Date,Open,High,Low,Close, 데이터행 24,820(1927-12-30~2026-10-22). 등록본 sp500_yahoo_1d(1970-01-02~2026-11-12, 14,339행)와 같은 계열의 다른 추출이다. Yahoo ^GSPC는 1927-12-30부터 제공하므로(D-0037 확인 2: period1=-2208988800 요청 n=24,835) 이 파일의 1927~1969 구간도 Yahoo 바이트다. 값은 전 구간 같은 규칙으로 반올림된 추출이다. 파일 24,820행 99,280개 값이 전부 소수 4자리 이하이고, 3자리 이상 값을 가진 행 4,560건이 1998-02-19~2026-10-22에 몰려 있다(내 실측). 1998-02-19 이전 행이 2자리까지만 보이는 것은 반올림 자릿수가 달라서가 아니라 Yahoo 원값 자체가 짧기 때문이다(1927-12-30 17.66 = 원값 17.65999984741211). 대조는 두 번이다. D-0037 확인 3이 1970년 이전 41,984개 값을 2자리로 비교해 불일치 0, Coin-bot이 7ce57c1에서 99,280개 값을 4자리로 비교해 불일치 0. 철회된 판단 \"Yahoo에 1970년 이전 봉이 없다\"(D-0036 확인 2)는 period1=0이 1970-01-01이라 생긴 검사 오류였고 D-0037에서 철회됐다. e31 run.py SHA 상수와 일치하고 e35의 gspc.csv와도 같은 바이트다. 정본은 최신인 sp500_yahoo_1d. 같은 API로 1927-12-30~2026-11-12 24,835행을 한 번에 받을 수 있으나 아직 등록하지 않았다. S&P 500 지수 자체는 1957-03-04에 시작했고 그 이전 ^GSPC 값은 전신 지수에서 역산한 back-cast다(D-0039 결정 5, 저장소 밖 사실이라 문서 근거이고 실측이 아니다). 이 파일을 장기 표본으로 쓰는 실험은 사전등록에 이 사실을 적는다."
-  - id: global_index_bundle_1d_20261022
+    notes: "5열 Date,Open,High,Low,Close, 데이터행 24,820(1927-12-30~2026-10-22). 등록본 sp500_yahoo_1d(1970-01-02~2026-11-12, 14,339행)와 같은 계열의 다른 추출이다. Yahoo ^GSPC는 1927-12-30부터 제공하므로(D-0037 확인 2: period1=-2208988800 요청 n=24,835) 이 파일의 1927~1969 구간도 Yahoo 바이트다. 값은 전 구간 같은 규칙으로 반올림된 추출이다. 파일 24,820행 99,280개 값이 전부 소수 4자리 이하이고, 3자리 이상 값을 가진 행 4,560건이 1998-02-19~2026-10-22에 몰려 있다(내 실측). 1998-02-19 이전 행이 2자리까지만 보이는 것은 반올림 자릿수가 달라서가 아니라 Yahoo 원값 자체가 짧기 때문이다(1927-12-30 17.66 = 원값 17.65999984741211). 대조는 두 번이다. D-0037 확인 3이 1970년 이전 41,984개 값을 2자리로 비교해 불일치 0, Coin-bot이 7ce57c1에서 99,280개 값을 4자리로 비교해 불일치 0. 철회된 판단 \"Yahoo에 1970년 이전 봉이 없다\"(D-0036 확인 2)는 period1=0이 1970-01-01이라 생긴 검사 오류였고 D-0037에서 철회됐다. e31 run.py SHA 상수와 일치하고 e35의 gspc.csv와도 같은 바이트다. 정본은 최신인 sp500_yahoo_1d. 같은 API로 1927-12-30~2026-11-12 24,835행을 한 번에 받을 수 있으나 아직 등록하지 않았다(그 요청은 이 파일보다 15행 많다). 즉 2026-10-22 이후 봉은 이 추출에 없다. S&P 500 지수 자체는 1957-03-04에 시작했고 그 이전 ^GSPC 값은 전신 지수에서 역산한 back-cast다(D-0039 결정 5, 저장소 밖 사실이라 문서 근거이고 실측이 아니다). 이 파일을 장기 표본으로 쓰는 실험은 사전등록에 이 사실을 적는다."
+  - id: global_index_bundle_20261022
     source: "astro e35_fib_foreign/data 폴더 29개 CSV (ai-memory 25fcbdf 커밋본). 5열 13개는 Yahoo OHLC, 2열 16개는 종가 전용(일별 4 + 월별 11 + brent 1)"
-    path: data/raw/global_index_bundle_1d_20261022/
+    path: data/raw/global_index_bundle_20261022/
     sha256: "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615"
-    sha256_scope: "트리 해시. data/raw/global_index_bundle_1d_20261022 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 29개. 2026-11-13 Astro-bot 등록."
+    sha256_scope: "트리 해시. data/raw/global_index_bundle_20261022 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 29개. 2026-11-13 Astro-bot 등록. 같은 날 D-0041 결정 1로 폴더를 global_index_bundle_1d_20261022에서 개명했다(주기가 섞여 _1d가 틀렸다). 폴더명은 해시 문자열에 안 들어가므로 트리 해시는 개명 전과 같다."
     period_start: 1927-12-30
     period_end: 2026-10-22
     timezone: mixed
@@ -296,13 +296,13 @@ datasets:
     canonical: false
     notes: "Fama-French 모멘텀 요인 일별, 202608 CRSP 판본. 정본 ff_momentum_daily(202609 CRSP, 2026-09-30까지)와 다른 바이트다. e24 run.py HASH_FR이 이 해시를 단언한다. 행 26,216(1926-11-03~2026-08-31). 원 파일 머리말·꼬리말 그대로, -99.99/-999는 원 라이브러리 결측 표시. 같은 폴더 mom.zip 안 CSV도 이 바이트다. 정본은 최신인 ff_momentum_daily."
   - id: brent_fred_1d
-    source: "FRED / DCOILBRENTEU (astro e35_fib_foreign/data/brent.csv, ai-memory 25fcbdf 커밋본). 트리 global_index_bundle_1d_20261022 안 파일을 복사 없이 그대로 가리킨다"
-    path: data/raw/global_index_bundle_1d_20261022/brent.csv
+    source: "FRED / DCOILBRENTEU (astro e35_fib_foreign/data/brent.csv, ai-memory 25fcbdf 커밋본). 트리 global_index_bundle_20261022 안 파일을 복사 없이 그대로 가리킨다"
+    path: data/raw/global_index_bundle_20261022/brent.csv
     sha256: "a1fec56bfa6bc77dc5e017fa8976e6eaca2fa2ae43773209ac5923f1269c8b33"
     period_start: 1987-05-20
     period_end: 2026-10-20
     timezone: UTC
-    notes: "브렌트유 일별 종가. 헤더 observation_date,DCOILBRENTEU, 데이터행 10,285(1987-05-20~2026-10-20), 빈 값 1,173행(FRED가 휴장일을 빈칸으로 둔 그대로). e77 run.py SHA12가 앞 12자 a1fec56bfa6b를 단언하므로 e77 원유 입력의 한 조각이다. e42 DCOILBRENTEU.csv와 같은 바이트지만 그 폴더는 이 저장소에 없어 트리 안 이 파일이 유일본이다. D-0038 결정 1(쪼개야 하면 파일별 항목)에 따라 별도 id를 만들었고 파일을 복사하지 않았으므로 트리 해시 5dc8b88a는 그대로다. 이 항목은 트리 항목 global_index_bundle_1d_20261022의 부분집합이다."
+    notes: "브렌트유 일별 종가. 헤더 observation_date,DCOILBRENTEU, 데이터행 10,285(1987-05-20~2026-10-20), 빈 값 1,173행(FRED가 휴장일을 빈칸으로 둔 그대로). e77 run.py SHA12가 앞 12자 a1fec56bfa6b를 단언하므로 e77 원유 입력의 한 조각이다. e42 DCOILBRENTEU.csv와 같은 바이트지만 그 폴더는 이 저장소에 없어 트리 안 이 파일이 유일본이다. D-0038 결정 1(쪼개야 하면 파일별 항목)에 따라 별도 id를 만들었고 파일을 복사하지 않았으므로 트리 해시 5dc8b88a는 그대로다. 이 항목은 트리 항목 global_index_bundle_20261022의 부분집합이다(트리는 D-0041 결정 1로 global_index_bundle_1d_20261022에서 개명, 파일 경로만 따라 바뀌고 바이트는 그대로다)."
   - id: dexuseu_fred_1d
     source: "FRED DEXUSEU (미 달러/유로 일별 환율, USD per EUR)"
     path: data/raw/dexuseu_fred_1d.csv

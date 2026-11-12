@@ -1,4 +1,5 @@
 # global_index_bundle_1d_20261022 파일별 해시 (2026-11-13 Astro-bot)
+# 현행 폴더 이름: global_index_bundle_20261022 (2026-11-13 D-0041 결정 1로 개명. 아래 제목의 옛 이름은 그날 기록이다. 폴더명은 해시 문자열에 들어가지 않으므로 파일별 해시와 트리 해시는 개명 전과 같다)
 # 원본: ai-memory 25fcbdf projects/astro/experiments/e35_fib_foreign/data
 # 트리 해시 5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615 (파일 29개)
 
