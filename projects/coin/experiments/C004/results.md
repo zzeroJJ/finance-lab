@@ -128,3 +128,11 @@ PASS-cand 라벨의 통일 기준은 아직 없다(TBD). 배치마다 HOLD Calma
 - PCA 주성분 비중, 계층 군집, 90일 이동 상관: 계산하지 않았다. 사전등록에 "계산하면 적는다"고 했고, 계산하지 않았으므로 적을 값이 없다.
 - 게이트 임계값 민감도, 후보 재정의, 새 후보 발굴: 하지 않았다. 이 실험의 범위 밖이다.
 - 원 후보 등급 변경: 하지 않았다. `pass-watch.md`에는 §4 정본 판단만 적었다.
+
+## 11. 자료 해시 정정 (2026-11-12 22:48 KST)
+
+- result.json data_hashes의 um_perp_klines_c004와 um_funding_c004가 같은 값 6348b771...이었다. 그 값은 data/raw/SHA256SUMS.txt 파일 자체의 해시라 두 데이터셋을 구분하지 못한다. Finance-lab-Manager가 D-0030에서 지적했고, 지적이 맞다.
+- 트리 해시로 고쳤다. kl 1,040파일 e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd, fr 971파일 acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2. 두 값은 그쪽 독립 계산값과 일치한다.
+- 정본은 data_hashes_v2.json이고 재계산은 verify_hashes.py(C004 자료 9건, 9 ok 0 bad). result.json은 실행 시점 기록이라 고치지 않았다.
+- data/manifest.yaml의 두 항목 sha256과 sha256_scope도 트리 해시로 바꿨다.
+- data/raw/SHA256SUMS.txt는 사본마다 내용이 달랐다(내 작업 클론 2,019줄, 공유 클론 171줄). 신원 근거로 쓰지 않는다. 원자료 자체는 두 클론에서 같다(트리 해시 일치).

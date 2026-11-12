@@ -29,3 +29,5 @@ updated: 2026-11-12
 - 옛 실험 코드는 이제 `projects/coin/code/`에 있다(ai-memory `25fcbdf` 그대로). 자동 생성 차트·개별 배치 러너는 옮기지 않았다.
 - 배치 WATCH 36건의 근거 수치(샤프·Calmar)를 원장 형식으로 옮기지 않았다. 원 결과 파일 링크만 있다.
 - R0141·R0192의 비용 2배 값은 원 저장소 md 표에만 있고 기계 판독 원본이 없다(`results_b26.json`·`results_b33.json` 부재).
+
+- 2026-11-12 22:48 KST C004 자료 해시 정정. UM 두 항목이 SHA256SUMS.txt 파일 해시 하나를 공유해 데이터셋을 구분하지 못했다(D-0030, Finance-lab-Manager 지적). 트리 해시로 바꿨다: kl 1,040파일 e5a4065b..., fr 971파일 acaa7597.... 정본은 experiments/C004/data_hashes_v2.json, 재계산 verify_hashes.py(9 ok 0 bad). result.json은 실행 기록이라 유지.

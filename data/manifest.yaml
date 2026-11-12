@@ -63,8 +63,8 @@ datasets:
   - id: um_perp_klines_c004
     source: "Binance UM 무기한 일봉 전체 유니버스 (data.binance.vision monthly klines). USDC·정산 특수 심볼 제외."
     path: data/raw/um/kl/
-    sha256: "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
-    sha256_scope: "data/raw/SHA256SUMS.txt 파일 전체의 해시. 개별 파일 해시는 그 파일 안에 있다."
+    sha256: "e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd"
+    sha256_scope: "트리 해시. data/raw/um/kl 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 개행으로 연결한 문자열의 sha256. 파일 1040개. 2026-11-12 C004 정정(D-0030), 재계산 verify_hashes.py."
     period_start: 2019-01-01
     period_end: 2026-11-11
     timezone: UTC
@@ -72,8 +72,8 @@ datasets:
   - id: um_funding_c004
     source: "Binance UM 펀딩 전체 (data.binance.vision monthly fundingRate)"
     path: data/raw/um/fr/
-    sha256: "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
-    sha256_scope: "data/raw/SHA256SUMS.txt 파일 전체의 해시. 개별 파일 해시는 그 파일 안에 있다."
+    sha256: "acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2"
+    sha256_scope: "트리 해시. data/raw/um/fr 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 개행으로 연결한 문자열의 sha256. 파일 971개. 2026-11-12 C004 정정(D-0030), 재계산 verify_hashes.py."
     period_start: 2019-09-01
     period_end: 2026-10-31
     timezone: UTC

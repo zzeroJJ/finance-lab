@@ -1,0 +1,36 @@
+{
+  "experiment": "C004",
+  "kind": "자료 해시 정정",
+  "reason": "result.json의 data_hashes가 디렉터리 자료 두 건에 같은 값(6348b771...)을 넣었다. 그 값은 data/raw/SHA256SUMS.txt 파일 자체의 해시이고, 두 데이터셋을 구분하지 못한다. 트리 해시로 바꾼다. 원 실행 기록(result.json)은 손대지 않고 이 파일을 정본으로 둔다.",
+  "found_by": "Finance-lab-Manager, D-0030 (2026-11-12, commit 4bda9c0)",
+  "method": {
+    "file": "파일 바이트의 sha256",
+    "tree": "dir 아래 모든 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 끝에 개행을 붙여 연결한 문자열의 sha256",
+    "note": "상대경로는 '/' 구분자. 목록 끝에도 개행 하나. verify_hashes.py로 재계산한다."
+  },
+  "datasets": {
+    "um_perp_klines_c004": {
+      "path": "data/raw/um/kl",
+      "files": 1040,
+      "sha256": "e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd",
+      "superseded_value": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
+    },
+    "um_funding_c004": {
+      "path": "data/raw/um/fr",
+      "files": 971,
+      "sha256": "acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2",
+      "superseded_value": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
+    }
+  },
+  "unchanged": {
+    "btcusdt_binance_spot_1d": "dc6cdf9da94c3bc77bcef58117d3915aa8bfaf0e71881d99fad3f10cda5975ef",
+    "ethusdt_binance_spot_1d": "28e5b6a4ea3a4b7063e6c157c9aa3a5fc33e026e5cf54ea7dab0d981ff25a652",
+    "gold_gcf_yahoo_1d": "bb251f7601752b38cd19ab8b1c068b583e6ac3794cfb95ae268f5ea448736a9f",
+    "btcusdt_funding_binance_um": "ed54ba5042fdc9d18536bf3a39b6c5378ba017e012efa11704764cac47996b9b",
+    "ethusdt_funding_binance_um": "3f24e7d3b926df880520559dff87ae918ea78e2488e227b5e6e9d4ef41673405",
+    "dtb3_fred": "32729b24d6ee9139642fc69fc6386010df27df873092f537acfe62ff7ef4c39d",
+    "btc_difficulty_blockchain": "7cfc9f8948db285333814fe5cf93f249eec3699f43b7abfe5f1412d4d5f16a9d"
+  },
+  "crosscheck": "두 트리 해시는 Finance-lab-Manager가 독립 계산한 값(e5a4065b..., acaa7597...)과 일치한다. 계산 코드는 verify_hashes.py.",
+  "note": "data/raw/SHA256SUMS.txt는 커밋하지 않는다. 사본마다 내용이 달라질 수 있어(공유 클론 사본은 171줄, 내 작업 클론은 2,019줄) 신원 근거로 쓰지 않는다."
+}
