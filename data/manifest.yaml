@@ -424,3 +424,12 @@ datasets:
     timezone: America/New_York
     canonical: true
     notes: "헤더 Date,Open,High,Low,Close 5열, 데이터행 8,764(1992-01-02~2026-10-22), 중복 날짜 0, 빈 값 0, adjclose 열 없음. ^DJI는 가격지수라 배당 조정이 없고, 이 파일의 첫 봉이 1992-01-02다. sha256이 e43_opex_weeks run.py의 SHA_DJI 상수 df37ca2b와 바이트 단위로 같아 e43이 상수를 바꾸지 않고 재현된다. 2026-11-13 수집."
+  - id: fomc_dates_fed
+    source: "Federal Reserve FOMC 회의 일정 표 (e95_fomc_decision_days fetch_data.py, 정기·임시 kind 구분)"
+    path: data/raw/e95_fomc_20261113/fomc_dates.csv
+    sha256: "14f586db7406550e02b4da17638fc1b36bbd012a7b750c116118326d8f83362b"
+    period_start: 1994-02-04
+    period_end: 2026-12-09
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 date,kind 2열, 데이터행 266(정기 264 + 임시 2), 1994-02-04~2026-12-09, 줄바꿈 CRLF. 임시 회의 2건은 2020-03-02와 2020-03-15다. sha256 전체가 e95_fomc_decision_days와 e334_cross_asset이 쓰는 값 14f586db…와 같아, e334의 fomc_off()가 kind=scheduled 264행만 골라 쓰는 경로가 상수 변경 없이 재현된다. 2026-11-13 수집."
