@@ -1,6 +1,6 @@
 # PASS·WATCH 후보 — coin
 
-> 요약: 후보 42건 = PASS-cand 5(R0152·R0131·R0192·R0141·R0189) + 보류 1(R0064) + 배치 WATCH 36. 전부 `이관(재검증 전)`. 공식 PASS 0건.
+> 요약: 후보 42건 = PASS-cand 5(R0152·R0131·R0192·R0141·R0189) + 보류 1(R0064) + 배치 WATCH 36. PASS-cand 5건은 2026-11-14 RV001에서 재검증을 마쳤고(숫자 재현, 등급 없음), 나머지 37건은 `이관(재검증 전)`. 공식 PASS 0건.
 > 등급 기준: [protocol/grading.md](../../protocol/grading.md)
 > 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 42 = 5 + 1 + 36이고 36의 내역(캠페인50 25 + B45 4 + B46 1 + B35 2 + B36 1 + B37 1 + B38 2)이 일치했다(D-0017).
 > 갱신: 2026-11-12
@@ -23,11 +23,11 @@
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
-| R0152 | PASS-cand (상한) · 이관(재검증 전) | **R0152** / **2.97** / **1.63** / **2.16** / **0.09** / R0131×금RS 독립×0.5 (B28). PASS-cand. corr131=0.98 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B28_result.md#L7) |
-| R0131 | PASS-cand (상한) · 이관(재검증 전) | **R0131** / **2.67** / **1.59** / **1.97** / **0.11** / R0052×난이도 (B25). PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B25_result.md#L18) |
-| R0192 | PASS-cand (상한) · 이관(재검증 전) | **R0192** / **2.54** / **1.56** / **1.83** / **0.13** / R0052×autocorr (B33). PASS-cand, DEV 1.75 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B33_result.md#L7) |
-| R0141 | PASS-cand (상한) · 이관(재검증 전) | R0141 / 2.35 / 1.52 / 1.73 / 0.15 / R0034×난이도 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B26_result.md#L13) |
-| R0189 | PASS-cand (상한) · 이관(재검증 전) | **R0189** / **2.44** / **1.53** / **2.16** / **0.13** / 터틀×autocorr<0 (B32). DEV 0.91 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B32_result.md#L12) |
+| R0152 | PASS-cand (상한) · 이관(재검증 완료) | **R0152** / **2.97** / **1.63** / **2.16** / **0.09** / R0131×금RS 독립×0.5 (B28). PASS-cand. corr131=0.98 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B28_result.md#L7) |
+| R0131 | PASS-cand (상한) · 이관(재검증 완료) | **R0131** / **2.67** / **1.59** / **1.97** / **0.11** / R0052×난이도 (B25). PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B25_result.md#L18) |
+| R0192 | PASS-cand (상한) · 이관(재검증 완료) | **R0192** / **2.54** / **1.56** / **1.83** / **0.13** / R0052×autocorr (B33). PASS-cand, DEV 1.75 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B33_result.md#L7) |
+| R0141 | PASS-cand (상한) · 이관(재검증 완료) | R0141 / 2.35 / 1.52 / 1.73 / 0.15 / R0034×난이도 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B26_result.md#L13) |
+| R0189 | PASS-cand (상한) · 이관(재검증 완료) | **R0189** / **2.44** / **1.53** / **2.16** / **0.13** / 터틀×autocorr<0 (B32). DEV 0.91 PASS-cand | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B32_result.md#L12) |
 | R0064 | PASS-cand 보류 · 이관(재검증 전) | R0064 / 3.20 / 1.62 / 3.05 / 0.098 / PASS-cand나 노출 희소 → 보류 | [결과](https://github.com/zzeroJJ/ai-memory/blob/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/coin/results/B14_result.md#L9) |
 
 6건 = PASS-cand 5(R0152·R0131·R0192·R0141·R0189) + 보류 1(R0064, 노출 희소).
@@ -92,8 +92,9 @@
 - **PASS-cand 수.** 원문 `실전 후보 (우선순위)` 표는 5건에 `PASS-cand`를 달았는데(R0152·R0131·R0192·R0189·R0141), `## HOLD PASS-candidate` 절은 R0152·R0131 둘만 적고 R0064는 보류로 남긴다. 원문이 두 곳에서 다르다. **정본은 표 주석 5건으로 정했다(Coin-bot, 2026-11-12, [C004](experiments/C004/results.md) §8).** 근거: (1) `## HOLD PASS-candidate` 절은 배치로 B28·B25만 적는다. R0192(B33)·R0189(B32)는 그 뒤 배치라 이 절에 들어올 수 없었다. 이 절은 그 시점의 HOLD 확인 1군 목록이지 후보 라벨 전체 목록이 아니다. (2) grok bot 감사(2026-11-12)도 5건을 정본으로 보았다(`exchange/replies/grok-bot/20261112-2120-migration-audit.md` §3-1). 숫자는 바꾸지 않았다.
 - **PASS-cand 기준.** 원문 `B26_result.md`는 R0138·R0139에 `PASS-cand*`를 달았고 `PASS_WATCH.md` 표 1c는 관찰로 둔다. 라벨마다 기준(HOLD 기준·DEV 기준)이 달라 보인다. 5건의 정의를 Coin-bot이 한 줄로 못 박는 것이 좋다.
 - **후보 간 중복.** C004(2026-11-12) 재구축에서 HOLD 일별 상관 중앙값 0.907, 유효 신호 수 1.30이 나왔다. R0131과 R0141은 0.999996으로 사실상 같은 계열이고, R0152는 R0131에 금 게이트를 곱한 것(0.977)이다. 터틀 기반 R0189만 0.64~0.71로 떨어진다. 등급은 바꾸지 않았다. 다중검정에서 독립 시행 수를 5로 세면 안 된다([C004](experiments/C004/results.md) §2·§3).
-- **비용 2배 열의 출처.** `B26_result.md`(R0141 1.73)와 `B33_result.md`(R0192 1.83, 베이스 R0052가 1.29에서 1.83)의 비용 2배 Calmar는 md 표에만 있고 기계 판독 원본 `results_b26.json`·`results_b33.json`이 `25fcbdf`에 없다. 표시: **문서만, 재계산 불가**. 이 열로 PASS가 걸린 후보는 원 코드와 등록 자료로 재계산하기 전까지 승격하지 않는다. 재계산은 새 실험이 아니라 재현 작업으로 센다([C004](experiments/C004/results.md) §7).
-- **등급 해석.** `PASS-candidate`는 `grading.md`의 등급이 아니라 coin 내부 라벨이다. 결과를 본 뒤 기준을 바꾼 PASS-candidate는 전진 확인 전 WATCH 상한이다(`protocol/grading.md` §4 Coin 예외). 그래서 §1 표기를 `PASS-cand (상한)`으로 둔다.
+- **비용 2배 열의 출처.** `B26_result.md`(R0141 1.73)와 `B33_result.md`(R0192 1.83, 베이스 R0052가 1.29에서 1.83)의 비용 2배 Calmar는 md 표에만 있고 기계 판독 원본 `results_b26.json`·`results_b33.json`이 `25fcbdf`에 없다. 표시: **문서만, 재계산 불가** → 2026-11-14 RV001에서 재계산해 닫았다(R0141 1.73→1.801, R0192 1.83→1.900, 둘 다 +0.07). 이 열은 판정 관문이 아니라 보고용이다. 이 열로 PASS가 걸린 후보는 원 코드와 등록 자료로 재계산하기 전까지 승격하지 않는다. 재계산은 새 실험이 아니라 재현 작업으로 센다([C004](experiments/C004/results.md) §7).
+- **재검증 결과(2026-11-14, [RV001](experiments/RV001/results.md)).** PASS-cand 5건을 원 엔진과 등록 자료로 다시 돌렸다. HOLD Calmar가 원문과 ±0.10 안(2.97→3.069, 2.67→2.759, 2.54→2.618, 2.35→2.432, 2.44→2.442), 샤프가 ±0.04 안에서 재현됐다. 관문을 나눠 보면 성과 관문(§4 Coin)은 5/5 통과, 통계 관문은 0/5(`p` 0.069~0.138, `MDE` 1.52~1.63), 표본 밖(§3)은 0/5다. 사전등록이 없어 등급은 매기지 않는다. 원문 `PASS-cand` 라벨은 지우지 않고 판정 라벨로만 남긴다.
+- **비용 2배 열의 출처.** - **등급 해석.** `PASS-candidate`는 `grading.md`의 등급이 아니라 coin 내부 라벨이다. 결과를 본 뒤 기준을 바꾼 PASS-candidate는 전진 확인 전 WATCH 상한이다(`protocol/grading.md` §4 Coin 예외). 그래서 §1 표기를 `PASS-cand (상한)`으로 둔다.
 
 ## 5. 범위 밖
 
