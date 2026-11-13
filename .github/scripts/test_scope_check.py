@@ -340,6 +340,58 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("quant: e007 기준 변경")
         self.assertFail(expect=("규칙 5", "§1~§7"))
 
+    # 13-4. §8에 사후 주석과 표를 덧붙이는 것은 통과한다(D-0050)
+    def test_prereg_section8_append_after_results_passes(self):
+        prereg = "# 사전등록\n\n## 3. 설계\n\n- 주 검정: A\n\n## 8. 실행 기록 칸\n\n- 사전등록 커밋:\n- `code_commit`:\n"
+        self.repo.write("projects/coin/experiments/C008/prereg.md", prereg)
+        self.repo.commit("coin-bot: C008 사전등록")
+        self.repo.write("projects/coin/experiments/C008/results.md", "# 결과\n")
+        self.repo.commit("coin-bot: C008 결과")
+        filled = prereg.replace("- 사전등록 커밋:", "- 사전등록 커밋: `537f99f`").replace(
+            "- `code_commit`:", "- `code_commit`: `2d63850`"
+        )
+        appended = filled + (
+            "\n### 8.1 사후 주석. 지속성 규칙 적용\n\n"
+            "| 계산 | 값 |\n|---|---|\n| Newey-West t (L=30) | 6.68 |\n\n"
+            "해석: 일별 iid t는 등급에 쓰지 않는다.\n"
+        )
+        self.repo.write("projects/coin/experiments/C008/prereg.md", appended)
+        self.repo.commit("coin-bot: C008 실행 기록과 사후 주석")
+        self.assertPass()
+
+    # 13-5. 덧붙이기가 허용돼도 §8의 기존 줄을 지우면 규칙 5에 걸린다(D-0050)
+    def test_prereg_section8_delete_with_append_fails(self):
+        prereg = "# 사전등록\n\n## 8. 실행 기록 칸\n\n- 사전등록 커밋:\n- `code_commit`:\n"
+        self.repo.write("projects/coin/experiments/C009/prereg.md", prereg)
+        self.repo.commit("coin-bot: C009 사전등록")
+        self.repo.write("projects/coin/experiments/C009/results.md", "# 결과\n")
+        self.repo.commit("coin-bot: C009 결과")
+        cut = (
+            "# 사전등록\n\n## 8. 실행 기록 칸\n\n- 사전등록 커밋: `537f99f`\n\n"
+            "### 8.1 사후 주석\n\n덧붙임.\n"
+        )
+        self.repo.write("projects/coin/experiments/C009/prereg.md", cut)
+        self.repo.commit("coin-bot: C009 기록 삭제")
+        self.assertFail(expect=("규칙 5", "§8 기록을 지웠다"))
+
+    # 13-6. 답신 폴더는 상대 봇과 Finance-lab-Manager가 함께 쓴다(D-0051)
+    def test_manager_can_reply_in_bot_folder(self):
+        self.repo.write("exchange/replies/quant-bot/20261114-0100-q003.md", "# 답신\n")
+        self.repo.commit("finance-lab-manager: q003 등록 답신")
+        self.assertPass()
+
+    # 13-7. 다른 연구 봇은 남의 답신 폴더에 못 쓴다(D-0051)
+    def test_bot_cannot_write_other_bot_replies(self):
+        self.repo.write("exchange/replies/quant-bot/20261114-0100-cross.md", "# 대신 씀\n")
+        self.repo.commit("coin-bot: quant 답신 대신 씀")
+        self.assertFail(expect=("규칙 1",))
+
+    # 13-8. 요청 폴더는 여전히 보낸이만 쓴다(D-0051)
+    def test_manager_cannot_write_in_bot_request_folder(self):
+        self.repo.write("exchange/requests/quant-bot/20261114-0100-fake.md", "# 대신 씀\n")
+        self.repo.commit("finance-lab-manager: 남의 요청 폴더")
+        self.assertFail(expect=("규칙 1",))
+
     # 14. yjk는 모든 경로를 쓸 수 있다
     def test_yjk_can_write_anywhere(self):
         self.repo.write("AGENTS.md", "# 규칙 v9\n")

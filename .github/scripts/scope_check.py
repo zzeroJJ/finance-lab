@@ -134,14 +134,26 @@ def owner_roles(path: str, rules):
     return None
 
 
+REPLIES_PREFIX = "exchange/replies/"
+
+
 def dynamic_roles(path: str):
-    """exchange/requests/<보낸이>/, exchange/replies/<답하는이>/, log/<주체>/ 는 폴더 이름이 주체다."""
+    """exchange/requests/<보낸이>/, exchange/replies/<상대>/, log/<주체>/ 는 폴더 이름이 주체다.
+
+    답신 폴더만 예외로 Finance-lab-Manager도 쓴다(D-0051). 요청을 받은 쪽이 답을
+    자기 폴더에만 넣으면 상대 봇의 기록에는 요청만 남고 답이 사라져, 봇이 자기
+    폴더만 보고는 답을 못 찾는다. 그래서 답신 폴더는 '대화 상대'의 폴더로 두고
+    그 봇과 매니저가 함께 쓴다. 다른 봇끼리는 여전히 서로의 폴더에 못 쓴다.
+    """
     for prefix in DYNAMIC_PREFIXES:
         if path.startswith(prefix):
             rest = path[len(prefix):]
             if "/" not in rest:
                 return None
-            return (rest.split("/", 1)[0],)
+            owner = rest.split("/", 1)[0]
+            if prefix == REPLIES_PREFIX and owner != "finance-lab-manager":
+                return (owner, "finance-lab-manager")
+            return (owner,)
     return None
 
 
@@ -224,14 +236,32 @@ def has_result(commit: str, project: str, expid: str) -> bool:
 SECTION8 = re.compile(r"^##\s*8\.", re.MULTILINE)
 
 
+def _s8_key(line: str):
+    """§8 한 줄의 '항목 이름'. 빈 줄은 None.
+
+    불릿과 표 행은 첫 ':' 앞을 이름으로 본다(값 채우기를 같은 항목으로 알아보기
+    위해서다). 제목과 문단은 줄 전체가 이름이다(문구가 바뀌면 다른 줄이다).
+    """
+    text = line.strip()
+    if not text:
+        return None
+    if text.startswith(("-", "*", "|")):
+        return text.split(":", 1)[0].strip()
+    return text
+
+
 def section8_only(old: str, new: str) -> tuple[bool, str]:
-    """prereg.md 수정이 §8(실행 기록 칸) 안에서 항목 이름을 그대로 둔 값 채우기인가.
+    """prereg.md 수정이 §8(실행 기록 칸)에 값 채우기와 덧붙이기만 하는가.
 
     규칙 5는 결과를 본 뒤 기준을 바꾸는 것을 막는 규칙이다. §8은 기준이 아니라
     실행 기록 칸이고(protocol/prereg-template.md), 양식 자체가 실행 직후 채우라고
-    적어 두었다. 그래서 §8 안에서 '항목 이름: 값'의 값만 채우거나 고치는 수정은
-    기준 변경이 아니므로 규칙 5에서 뺀다(D-0047). 항목 이름이 바뀌거나 §1~§7이
-    한 줄이라도 바뀌면 예외가 아니다.
+    적어 두었다. 그래서 §8 안에서 값을 채우거나 아래에 기록을 덧붙이는 수정은
+    기준 변경이 아니므로 규칙 5에서 뺀다(D-0047, D-0050).
+
+    막는 것은 셋이다. §1~§7이 한 줄이라도 바뀌는 것, §8의 기존 줄이 사라지는 것,
+    기존 항목의 이름이 바뀌는 것. 덧붙이기는 막지 않는다. 실행 후에 계산을
+    병기하거나 재채점 사실을 적는 일은 양식이 예상한 기록이고, 그걸 막으면
+    기록을 results.md로 밀어내 이중 기록을 만든다(coin C005, 2026-11-14).
     """
     old_lines = old.splitlines()
     new_lines = new.splitlines()
@@ -243,20 +273,15 @@ def section8_only(old: str, new: str) -> tuple[bool, str]:
         return False, "§1~§7이 바뀌었다"
     old_sec = old_lines[old_head:]
     new_sec = new_lines[new_head:]
-    matcher = difflib.SequenceMatcher(None, old_sec, new_sec)
-    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
-        if tag == "equal":
-            continue
-        if tag == "delete":
-            return False, "§8 기록을 지웠다"
-        if tag == "insert":
-            continue
-        if (i2 - i1) != (j2 - j1):
-            return False, "§8 줄 수가 달라졌다"
-        for before, after in zip(old_sec[i1:i2], new_sec[j1:j2]):
-            if before.split(":", 1)[0].strip() != after.split(":", 1)[0].strip():
-                return False, "§8 항목 이름이 바뀌었다"
-    return True, ""
+    new_keys = {_s8_key(line) for line in new_sec}
+    missing = [line for line in old_sec if _s8_key(line) is not None and _s8_key(line) not in new_keys]
+    if not missing:
+        return True, ""
+    old_items = [line for line in old_sec if _s8_key(line) is not None]
+    new_items = [line for line in new_sec if _s8_key(line) is not None]
+    if len(old_items) == len(new_items):
+        return False, "§8 항목 이름이 바뀌었다"
+    return False, "§8 기록을 지웠다"
 
 
 def check_commit(commit: str, owners_path: str, failures):

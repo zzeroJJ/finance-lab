@@ -4,7 +4,9 @@
 > PASS는 표본 밖 확인이 있어야 하며, 각 실험의 `prereg.md`에 구체 조건을 잠근다. FAIL = `p_main > .10` 이고 `MDE ≤ δ*` ([D-0001](../decisions.md)).
 > 여러 규칙이 동시에 걸리면 **가장 낮은 등급**을 쓴다. 결과를 본 뒤 기준을 바꾸면 소급하지 않는다.
 
-이 문서는 System-Manager만 수정한다. 실험별로 기준을 바꾸려면 그 실험의 `prereg.md`에 적고, 저장소 기본값을 바꾸려면 YJK 승인 후 이 파일과 `decisions.md`를 갱신한다.
+이 문서는 Finance-lab-Manager만 수정한다([D-0010](../decisions.md), [D-0049](../decisions.md)). 실험별로 기준을 바꾸려면 그 실험의 `prereg.md`에 적고, 저장소 기본값을 바꾸려면 YJK 승인 후 이 파일과 `decisions.md`를 갱신한다.
+
+2026-11-14 이전 이 자리에는 'System-Manager만 수정한다'고 적혀 있었다. 그 이름은 이 저장소에서 grok bot을 가리키던 옛 표기이고, 지금 System-Manager는 Rakazo 쪽 도커 점검 봇이라 `protocol/`를 쓰지 않는다(`AGENTS.md` §6).
 
 ## 1. 기본 정의
 
