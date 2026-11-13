@@ -621,3 +621,13 @@ datasets:
     canonical: true
     same_series_as: dtb3_fred
     notes: "헤더 observation_date,DTB3 2열, 결측 '.', 801행. 데이터행 19,007(1954-01-04~2026-11-10). 수집 시각에 FRED 공개가 2026-11-10까지라 마지막 행이 2026-11-10이다. 기존 dtb3_fred와 겹치는 19,006행은 문자열 표기가 1,974행 다르지만(1.3 대 1.30) 수치 차이는 0이다(내 실측). 0 이하 값 21건이 그대로 있다. 현금 프록시로 쓰는 계열이라 표기가 아니라 수치로 비교해야 한다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group fred."
+  - id: btcusd_coinbase_1d
+    source: "Coinbase Exchange BTC-USD 일봉 (api.exchange.coinbase.com /products/BTC-USD/candles, granularity=86400). Finance-lab-Manager가 2026-11-14 01:20 KST 수집"
+    path: data/raw/btcusd_coinbase_1d.csv
+    sha256: "0e7729f69a0b71c255f48aa2e5f62362c4ae9210a4c9290cf27a5a04e0f23b69"
+    period_start: 2015-07-20
+    period_end: 2026-11-12
+    timezone: UTC
+    frequency: daily
+    canonical: true
+    notes: "헤더 date,open,high,low,close,volume 6열, 데이터행 4,134(2015-07-20~2026-11-12), LF, 오름차순, 중복 날짜 0, 빈 값 0, 거래량 0인 행 0. UTC 00:00 마감 봉 종가이고 조정 없음(현물). Coinbase Exchange 캔들 API가 300봉 상한이라 200일씩 나눠 받았다. 이 API의 BTC-USD 첫 봉은 2015-07-20이고 그 이전은 벤더가 주지 않는다(2015-01 개장과 무관). 2026-11-13 봉은 수집 시각 01:20 KST가 UTC 2026-11-13 16:20이라 미완성이라 뺐다. C005 교차 거래소 확장용. 재현은 data/fetch/fetch_manager_coinbase.py. 2026-11-14 Finance-lab-Manager 등록."
