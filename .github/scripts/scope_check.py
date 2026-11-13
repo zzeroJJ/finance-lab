@@ -15,6 +15,7 @@ Python 3 표준 라이브러리만 쓴다.
 from __future__ import annotations
 
 import argparse
+import difflib
 import re
 import subprocess
 import sys
@@ -220,6 +221,44 @@ def has_result(commit: str, project: str, expid: str) -> bool:
     return False
 
 
+SECTION8 = re.compile(r"^##\s*8\.", re.MULTILINE)
+
+
+def section8_only(old: str, new: str) -> tuple[bool, str]:
+    """prereg.md 수정이 §8(실행 기록 칸) 안에서 항목 이름을 그대로 둔 값 채우기인가.
+
+    규칙 5는 결과를 본 뒤 기준을 바꾸는 것을 막는 규칙이다. §8은 기준이 아니라
+    실행 기록 칸이고(protocol/prereg-template.md), 양식 자체가 실행 직후 채우라고
+    적어 두었다. 그래서 §8 안에서 '항목 이름: 값'의 값만 채우거나 고치는 수정은
+    기준 변경이 아니므로 규칙 5에서 뺀다(D-0047). 항목 이름이 바뀌거나 §1~§7이
+    한 줄이라도 바뀌면 예외가 아니다.
+    """
+    old_lines = old.splitlines()
+    new_lines = new.splitlines()
+    old_head = next((i for i, line in enumerate(old_lines) if SECTION8.match(line)), None)
+    new_head = next((i for i, line in enumerate(new_lines) if SECTION8.match(line)), None)
+    if old_head is None or new_head is None:
+        return False, "§8 제목이 없다"
+    if old_lines[:old_head] != new_lines[:new_head]:
+        return False, "§1~§7이 바뀌었다"
+    old_sec = old_lines[old_head:]
+    new_sec = new_lines[new_head:]
+    matcher = difflib.SequenceMatcher(None, old_sec, new_sec)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        if tag == "delete":
+            return False, "§8 기록을 지웠다"
+        if tag == "insert":
+            continue
+        if (i2 - i1) != (j2 - j1):
+            return False, "§8 줄 수가 달라졌다"
+        for before, after in zip(old_sec[i1:i2], new_sec[j1:j2]):
+            if before.split(":", 1)[0].strip() != after.split(":", 1)[0].strip():
+                return False, "§8 항목 이름이 바뀌었다"
+    return True, ""
+
+
 def check_commit(commit: str, owners_path: str, failures):
     era_rules = owners_at(commit, owners_path)
     head_rules = owners_at("HEAD", owners_path)
@@ -317,11 +356,18 @@ def check_commit(commit: str, owners_path: str, failures):
                 )
 
         # 규칙 5: 결과가 있는 실험의 prereg.md 수정은 WATCH 상한
+        # 예외: §8 실행 기록 칸의 값만 채우는 수정(D-0047)
         if status == "M" and name == "prereg.md":
             if parent and has_result(parent, project, expid):
-                failures.append(
-                    (commit, role, path, "5", "결과가 이미 있는 실험의 prereg.md 수정 → WATCH 상한 대상")
-                )
+                old_text = blob(parent, path) or ""
+                new_text = blob(commit, path) or ""
+                exempt, why = section8_only(old_text, new_text)
+                if exempt:
+                    NOTES.append("NOTE %s §8 실행 기록 채움(규칙 5 예외, D-0047): %s" % (commit[:8], path))
+                else:
+                    failures.append(
+                        (commit, role, path, "5", "결과가 이미 있는 실험의 prereg.md 수정 → WATCH 상한 대상 (%s)" % why)
+                    )
 
     return checked
 

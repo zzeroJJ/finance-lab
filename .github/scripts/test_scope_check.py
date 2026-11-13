@@ -298,6 +298,48 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("quant: e004 기준 변경")
         self.assertFail(expect=("규칙 5", "WATCH 상한"))
 
+    # 13-1. 결과 뒤 §8 실행 기록 칸의 값만 채우는 수정은 통과한다(D-0047)
+    def test_prereg_section8_fill_after_results_passes(self):
+        prereg = "# 사전등록\n\n## 3. 설계\n\n- 주 검정: A\n\n## 8. 실행 기록 칸\n\n- 사전등록 커밋:\n- `code_commit`:\n"
+        self.repo.write("projects/quant/experiments/e005/prereg.md", prereg)
+        self.repo.commit("quant: e005 사전등록")
+        self.repo.write("projects/quant/experiments/e005/results.md", "# 결과\n")
+        self.repo.commit("quant: e005 결과")
+        filled = prereg.replace("- 사전등록 커밋:", "- 사전등록 커밋: `479a887`").replace(
+            "- `code_commit`:", "- `code_commit`: `d69bf20`"
+        )
+        self.repo.write("projects/quant/experiments/e005/prereg.md", filled)
+        self.repo.commit("quant: e005 실행 기록")
+        self.assertPass()
+
+    # 13-2. §8이라도 항목 이름을 바꾸면 규칙 5에 걸린다
+    def test_prereg_section8_rename_after_results_fails(self):
+        prereg = "# 사전등록\n\n## 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        self.repo.write("projects/quant/experiments/e006/prereg.md", prereg)
+        self.repo.commit("quant: e006 사전등록")
+        self.repo.write("projects/quant/experiments/e006/results.md", "# 결과\n")
+        self.repo.commit("quant: e006 결과")
+        self.repo.write(
+            "projects/quant/experiments/e006/prereg.md",
+            prereg.replace("- 사전등록 커밋:", "- 사전등록 커밋 정정: `479a887`"),
+        )
+        self.repo.commit("quant: e006 항목 이름 변경")
+        self.assertFail(expect=("규칙 5", "§8 항목 이름"))
+
+    # 13-3. §1~§7이 바뀌면 §8을 함께 채워도 규칙 5에 걸린다
+    def test_prereg_body_change_after_results_fails(self):
+        prereg = "# 사전등록\n\n## 3. 설계\n\n- 주 검정: A\n\n## 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        self.repo.write("projects/quant/experiments/e007/prereg.md", prereg)
+        self.repo.commit("quant: e007 사전등록")
+        self.repo.write("projects/quant/experiments/e007/results.md", "# 결과\n")
+        self.repo.commit("quant: e007 결과")
+        changed = prereg.replace("- 주 검정: A", "- 주 검정: B").replace(
+            "- 사전등록 커밋:", "- 사전등록 커밋: `479a887`"
+        )
+        self.repo.write("projects/quant/experiments/e007/prereg.md", changed)
+        self.repo.commit("quant: e007 기준 변경")
+        self.assertFail(expect=("규칙 5", "§1~§7"))
+
     # 14. yjk는 모든 경로를 쓸 수 있다
     def test_yjk_can_write_anywhere(self):
         self.repo.write("AGENTS.md", "# 규칙 v9\n")
