@@ -1,0 +1,356 @@
+{
+  "experiment": "q003",
+  "title": "C0 유니버스 재구성 — 폭 패널 3종(P33·P2·P4)과 B1 오버레이 근사",
+  "unit": "month / % / %p",
+  "window": [
+    "2001-06-18",
+    "2026-10-16"
+  ],
+  "verdict": "유니버스 의존",
+  "verdict_basis": [
+    "M1 자카드 0.294/0.420/0.553 (<0.60)",
+    "M3 CAGR 차이 최대 1.48%p (>1.0%p)"
+  ],
+  "prereg_commit": "479a887",
+  "code_commit": "이 커밋",
+  "data_hashes": {
+    "fid_select_adjclose": "c3d3208d5ac83c2cb4b56e6f32ba65ea16cdded5de6a6b23ca6783f3f3cc5b0f",
+    "sp500_yahoo_1d": "f9cb64cdcaa32ff8eff0cf3d538161bf3b6a2088c2c69b2cdd3e2dc98ed9db93",
+    "russell2000_yahoo_1d": "da39ae404e8c1b7e1c1d2fdbbccc7c5fa415ffa6522bee17c3ad7694a5cc293a",
+    "nasdaq_comp_yahoo_1d": "161fdec90282e4b57f173bdb4da3778f926650295eb8a7ddb47ef3214fbca1ba",
+    "dji_yahoo_1d": "df37ca2bf96fe27a7b62f10a89cd926e4a023ff9e67cf341b2938ba7a8c16a1a",
+    "dtb3_fred": "32729b24d6ee9139642fc69fc6386010df27df873092f537acfe62ff7ef4c39d",
+    "tlt_yahoo_1d": "694a20556bc8a66d0797819acd3decaa7921a966d4a5b4eb95699eea04085a6a",
+    "ief_yahoo_1d": "95ffbfaf91e63c34c5678fbaab1fed18d0bb0d78932ca139e8a3709d730c88f1",
+    "gld_yahoo_1d": "01e0bb018e3957f7924acc7d9b0001ea2ef22945e71da7d7bc041a6297628a18",
+    "slv_yahoo_1d": "bde60c8c93775389dd060aea946df112a79b27f4936ee8f37c4c8b2b15bdeb6e",
+    "si_f_yahoo_1d": "bcde30e3db59d89a1d281ca8084875285985ec50c72d430bb1d1cc0bbd11ad9d",
+    "dcoilwtico_fred_1d": "44734a4f4507e0e888ee7555893fe3547085d1e8bc4fa68cb177df2fe96d764c",
+    "vix_yahoo_1d": "237c0cc8eb088951c1279a8c25bcb0b1e36e517cc2855304d48e3c4c200a3859",
+    "fred_dgs10": "0a19145416475025a3db81f1d24cddde626211cc098ccba2c22c4baf426c5bb4"
+  },
+  "panel_steps": {
+    "P33": {
+      "n_levels": 73,
+      "n_levels_full": 184,
+      "n_days": 9902,
+      "first": "1987-06-26",
+      "last": "2026-10-16"
+    },
+    "P2": {
+      "n_levels": 3,
+      "n_levels_full": 3,
+      "n_days": 9618,
+      "first": "1988-09-07",
+      "last": "2026-11-12"
+    },
+    "P4": {
+      "n_levels": 5,
+      "n_levels_full": 5,
+      "n_days": 8518,
+      "first": "1992-12-29",
+      "last": "2026-10-29"
+    }
+  },
+  "M1": {
+    "P33|P2": {
+      "jaccard": 0.2941,
+      "n_x": 39,
+      "n_y": 27,
+      "n_common_months": 305,
+      "new_in_y": [
+        "2004-09-30",
+        "2005-05-31",
+        "2006-08-31",
+        "2007-09-28",
+        "2008-08-29",
+        "2012-06-29",
+        "2014-10-31",
+        "2016-07-29",
+        "2019-04-30",
+        "2019-06-28",
+        "2020-07-31",
+        "2023-12-29"
+      ],
+      "lost_in_y": [
+        "2001-11-30",
+        "2002-01-31",
+        "2002-08-30",
+        "2002-11-29",
+        "2003-03-31",
+        "2003-05-30",
+        "2008-04-30",
+        "2008-05-30",
+        "2009-03-31",
+        "2009-04-30",
+        "2009-05-29",
+        "2009-06-30",
+        "2011-10-31",
+        "2011-11-30",
+        "2012-02-29",
+        "2015-11-30",
+        "2016-02-29",
+        "2016-04-29",
+        "2019-01-31",
+        "2019-03-29",
+        "2020-04-30",
+        "2022-07-29",
+        "2022-10-31",
+        "2022-11-30"
+      ]
+    },
+    "P33|P4": {
+      "jaccard": 0.42,
+      "n_x": 39,
+      "n_y": 32,
+      "n_common_months": 305,
+      "new_in_y": [
+        "2002-02-28",
+        "2004-10-29",
+        "2005-05-31",
+        "2005-11-30",
+        "2006-08-31",
+        "2006-09-29",
+        "2008-08-29",
+        "2014-10-31",
+        "2016-07-29",
+        "2019-06-28",
+        "2023-03-31"
+      ],
+      "lost_in_y": [
+        "2001-11-30",
+        "2002-01-31",
+        "2002-08-30",
+        "2002-11-29",
+        "2003-03-31",
+        "2008-04-30",
+        "2008-05-30",
+        "2009-03-31",
+        "2009-04-30",
+        "2009-05-29",
+        "2011-11-30",
+        "2012-02-29",
+        "2015-11-30",
+        "2016-02-29",
+        "2016-04-29",
+        "2019-03-29",
+        "2022-07-29",
+        "2022-10-31"
+      ]
+    },
+    "P2|P4": {
+      "jaccard": 0.5526,
+      "n_x": 27,
+      "n_y": 32,
+      "n_common_months": 305,
+      "new_in_y": [
+        "2002-02-28",
+        "2003-05-30",
+        "2004-10-29",
+        "2005-11-30",
+        "2006-09-29",
+        "2009-06-30",
+        "2011-10-31",
+        "2019-01-31",
+        "2020-04-30",
+        "2022-11-30",
+        "2023-03-31"
+      ],
+      "lost_in_y": [
+        "2004-09-30",
+        "2007-09-28",
+        "2012-06-29",
+        "2019-04-30",
+        "2020-07-31",
+        "2023-12-29"
+      ]
+    }
+  },
+  "M1_corr": {
+    "P33|P2": {
+      "corr": 0.9115,
+      "n_days": 6371
+    },
+    "P33|P4": {
+      "corr": 0.9319,
+      "n_days": 6371
+    },
+    "P2|P4": {
+      "corr": 0.9673,
+      "n_days": 6371
+    }
+  },
+  "M2": {
+    "P33": {
+      "n_episodes": 12,
+      "n_with_12m": 7,
+      "median_excess_12m": 0.1261,
+      "pos_share": 0.7143,
+      "first": "2001-11-30",
+      "last": "2025-05-30"
+    },
+    "P2": {
+      "n_episodes": 19,
+      "n_with_12m": 11,
+      "median_excess_12m": 0.1144,
+      "pos_share": 0.9091,
+      "first": "2001-12-31",
+      "last": "2025-05-30"
+    },
+    "P4": {
+      "n_episodes": 18,
+      "n_with_12m": 12,
+      "median_excess_12m": 0.0982,
+      "pos_share": 0.9167,
+      "first": "2001-12-31",
+      "last": "2025-05-30"
+    }
+  },
+  "M2_agree": {
+    "P33|P2": {
+      "n_overlap": 1,
+      "sign_agree": 1.0,
+      "median_diff_pp": 0.0
+    },
+    "P33|P4": {
+      "n_overlap": 3,
+      "sign_agree": 1.0,
+      "median_diff_pp": 0.0
+    },
+    "P2|P4": {
+      "n_overlap": 7,
+      "sign_agree": 1.0,
+      "median_diff_pp": 0.0
+    }
+  },
+  "M3": {
+    "P33": {
+      "cagr": 0.0358,
+      "vol": 0.0463,
+      "mdd": -0.0923,
+      "sharpe": 0.7836,
+      "switches": 34,
+      "turnover_per_year": 1.342,
+      "exposure": 0.0888,
+      "n_months": 304
+    },
+    "P2": {
+      "cagr": 0.021,
+      "vol": 0.0331,
+      "mdd": -0.1334,
+      "sharpe": 0.6441,
+      "switches": 34,
+      "turnover_per_year": 1.342,
+      "exposure": 0.0559,
+      "n_months": 304
+    },
+    "P4": {
+      "cagr": 0.025,
+      "vol": 0.0351,
+      "mdd": -0.0923,
+      "sharpe": 0.7221,
+      "switches": 40,
+      "turnover_per_year": 1.579,
+      "exposure": 0.0724,
+      "n_months": 304
+    }
+  },
+  "M3_alt": {
+    "P33_thr0.00": {
+      "cagr": 0.0339,
+      "vol": 0.0315,
+      "mdd": -0.0056,
+      "sharpe": 1.0743,
+      "switches": 14,
+      "turnover_per_year": 0.553,
+      "exposure": 0.0362,
+      "n_months": 304
+    },
+    "P2_thr0.34": {
+      "cagr": 0.021,
+      "vol": 0.0331,
+      "mdd": -0.1334,
+      "sharpe": 0.6441,
+      "switches": 34,
+      "turnover_per_year": 1.342,
+      "exposure": 0.0559,
+      "n_months": 304
+    },
+    "P4_thr0.34": {
+      "cagr": 0.0276,
+      "vol": 0.0413,
+      "mdd": -0.1094,
+      "sharpe": 0.6807,
+      "switches": 48,
+      "turnover_per_year": 1.895,
+      "exposure": 0.0855,
+      "n_months": 304
+    }
+  },
+  "bench": {
+    "always_cash": {
+      "cagr": 0.0176,
+      "vol": 0.0052,
+      "mdd": 0.0,
+      "sharpe": 3.388
+    },
+    "always_spx": {
+      "cagr": 0.0739,
+      "vol": 0.1491,
+      "mdd": -0.5256,
+      "sharpe": 0.555
+    },
+    "months": 304
+  },
+  "M4": {
+    "a_valid_only": {
+      "n_signal_months": 39,
+      "jaccard_vs_a": 1.0,
+      "new_months": []
+    },
+    "b_den41_below": {
+      "n_signal_months": 46,
+      "jaccard_vs_a": 0.8478,
+      "new_months": [
+        "2014-10-31",
+        "2014-11-28",
+        "2022-03-31",
+        "2023-03-31",
+        "2023-04-28",
+        "2023-11-30",
+        "2023-12-29"
+      ]
+    },
+    "c_den41_half": {
+      "n_signal_months": 34,
+      "jaccard_vs_a": 0.8718,
+      "new_months": []
+    }
+  },
+  "M5": {
+    "nine": {
+      "vol": 0.1327,
+      "mdd": -0.3654,
+      "sharpe": 0.5093,
+      "n": 5148
+    },
+    "eight": {
+      "vol": 0.1261,
+      "mdd": -0.3637,
+      "sharpe": 0.5392,
+      "n": 5148
+    },
+    "corr_gold_silver": 0.7978,
+    "corr_silver_spx": 0.2239
+  },
+  "selfcheck": {
+    "pct252_nan_before_252": true,
+    "pct252_uptrend_is_1": true,
+    "min_valid_19_nan": true,
+    "min_valid_20_value": true,
+    "thr_same_on_3step": true,
+    "vix_holiday_rows_dropped": true,
+    "fid_1987_outside_window": true,
+    "deterministic": true
+  }
+}

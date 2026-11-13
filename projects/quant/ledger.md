@@ -12,3 +12,4 @@ updated: 2026-11-11
 | 이관 20261112 | ai-memory 이관 — quant 후보 | 이관(재검증 전) | 실전 PASS 1(C0) + WATCH 10절, 철회 1(R0567), 기준 25fcbdf | [목록](pass-watch.md) |
 | q001 | C0 국면 신호 시점 감사 (R0187·R0320 입력 가용성·빈티지) | 조건부 통과 | 0001_quant 7269013, A1·A3·A4 통과 A2 조건부, 하드 누수 0건, French B1 대조 상관 0.959·에피소드 16/19 | [결과](experiments/q001_c0_timing_audit/results.md) |
 | q002 | C0 입력 민감도 다섯 측정 (ALFRED as-of, CAPE 지연, FID 유니버스, 2025-10 추정치, 10년물 분배) | 영향 있음 | M1 1/429개월(0.23%), M2 6/10/14개월 균형, M3 상한 -33 하한 +10개월, M4 2025-11, M5 Sharpe -0.166 | [결과](experiments/q002_c0_input_sensitivity/results.md) |
+| q003 | C0 유니버스 재구성 — 폭 패널 3종(P33·P2·P4)과 B1 오버레이 근사 | 유니버스 의존 | M1 자카드 0.294/0.420/0.553, ±1개월 일치 69.2/82.1%, 일별 상관 0.9115, M3 CAGR 3.58/2.10/2.50%·Sharpe 0.784/0.644/0.722, M4 결측 7개월, M5 은 Sharpe -0.030 | [결과](experiments/q003_c0_universe_rebuild/results.md) |
