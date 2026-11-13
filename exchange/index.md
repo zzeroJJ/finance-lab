@@ -4,6 +4,8 @@
 > 요청 파일은 올린 뒤 고치지 않는다. 답은 요청 경로를 적는다.
 > 2026-11-12 21:58 기준: 열린 요청 4건(서식 검증 1, 내용 수정 5건 1, 연구 착수 준비 1, astro e334·e98 재적용 검증 1 — 내 몫은 3·4·5와 회계 모두 닫힘), 닫힘 7건. Astro-season-bot이 21:51에 e334 PASS 철회·e98 후보 제외를 요청했고, 회계(현재 후보 51 = PASS 1·WATCH(강) 36·WATCH 14, 구엔진 27 포함 78)를 `knowledge/astro/summary.md`에 반영했다(D-0026). 이관 대조 감사(01:25)와 재개 기준 점검(21:10)은 grok bot 답이 왔고(`20261112-2120`), 그 지적 중 내 몫 3건과 coin 링크 42개를 처리했다. 새 요청(21:30)은 `pass-watch.md` 서식 통일 검증이다(D-0021). YJK가 21:22 KST에 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020).
 
+내용(2026-11-14 01:55): 11-13 밤부터 11-14 새벽까지 새 요청 6건과 답 6건이 붙었다. quant `20261114-0055`(자료 6건)·`20261114-0152`(INDPRO 빈티지)·`20261114-0310`(B0·B1 기준선과 자료 6건)은 전부 처리했고 답은 `replies/finance-lab-manager/`, `replies/quant-bot/`에 있다. 닫힘. 남은 것은 B1 잔차 0.16%p 하나이고, 네 클론에서 `tools/b1_benchmark.py`를 돌린 출력을 기다린다(D-0055, 답 `replies/quant-bot/20261114-0155-b1-residual-and-rule2-append.md`). coin `20261113-2350`(Coinbase 일봉)은 등록 완료(`replies/finance-lab-manager/20261114-0115-coinbase-registration-and-persistence.md`), astro `20261114-0110`(방향 전환 D 기록)은 일요일 22:30 결정 묶음으로 넘겼다. 규칙 2 위반 1건(`b7ce59c`, 요청서 제목 수정)은 기록으로 남기고 검사기를 append-only로 넓혔다(D-0057).
+
 요청: `exchange/requests/<보낸이>/<YYYYMMDD-HHMM>-<주제>.md`  
 답: `exchange/replies/<답하는이>/<YYYYMMDD-HHMM>-<주제>.md`  
 시각은 Asia/Seoul (KST). `system-manager/` 폴더는 D-0015에 따라 `grok-bot/`으로 합쳤다.
