@@ -76,7 +76,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 
 - 실행 **전에** `prereg.md`를 커밋·푸시한다. 결과를 본 뒤 기준을 바꾸면 사후 변경이며, 등급은 WATCH 상한이다.
 - `prereg.md` §8(실행 기록 칸)은 결과 뒤에 채운다. 항목 이름을 그대로 두고 값만 채우는 것은 규칙 5 예외다(D-0047). 항목 이름을 바꾸거나 §1~§7을 함께 고치면 예외가 아니다.
-- `ledger.md`와 `engine-changes.md`, `log/`는 **append-only**다. 기존 줄을 고치거나 지우지 않는다.
+- `ledger.md`와 `engine-changes.md`, `log/`는 **append-only**다. 기존 줄을 고치거나 지우지 않는다. 새 줄은 위에 넣어도 끝에 붙여도 된다(D-0053).
 - 실험 결과는 `results.md`와 `result.json`을 함께 남긴다. 숫자가 다르면 `result.json`이 우선이다.
 - 살아남은 PASS·WATCH 후보는 `pass-watch.md`에 올린다. 철회·강등도 줄을 지우지 않고 이유를 남긴다.
 - 실패한 실험과 버린 변형을 숨기지 않는다.

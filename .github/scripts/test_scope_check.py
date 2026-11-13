@@ -183,6 +183,24 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("rakazo: 로그")
         self.assertPass()
 
+    def test_log_insert_above_old_lines_passes(self):
+        # D-0052: 기존 줄을 그대로 두고 새 줄을 위에 넣는 것도 허용한다.
+        self.repo.write("log/rakazo/2026-11.md", "- 11-12 새 작업\n- 11-11 시작\n")
+        self.repo.commit("rakazo: 로그 위에 추가")
+        self.assertPass()
+
+    def test_log_edit_line_fails(self):
+        self.repo.write("log/rakazo/2026-11.md", "- 11-11 시작 (고침)\n")
+        self.repo.commit("rakazo: 로그 줄 수정")
+        self.assertFail(expect=("규칙 3",))
+
+    def test_log_reorder_lines_fails(self):
+        self.repo.write("log/rakazo/2026-11.md", "- 11-10 옛 줄\n- 11-11 시작\n")
+        self.repo.commit("rakazo: 로그 작성")
+        self.repo.write("log/rakazo/2026-11.md", "- 11-11 시작\n- 11-10 옛 줄\n")
+        self.repo.commit("rakazo: 로그 순서 바꿈")
+        self.assertFail(expect=("규칙 3",))
+
     # 7. prereg 없이 결과 추가 실패
     def test_results_without_prereg_fails(self):
         self.repo.write("projects/quant/experiments/e001/results.md", "# 결과\n")

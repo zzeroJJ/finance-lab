@@ -213,8 +213,17 @@ def blob(commit: str, path: str):
 
 
 def append_only(old: str, new: str) -> bool:
+    """기존 줄은 순서대로 그대로 남고, 새 줄은 어디에든 더해질 수 있다(D-0052).
+
+    AGENTS.md §4는 기존 줄을 고치거나 지우지 않는다고만 적는다. 로그는 최신 줄을
+    위에 두는 관행이라 끝에만 붙이도록 강제하면 규칙에 없는 형식을 요구하게 된다.
+    """
     old_lines = old.splitlines()
-    return new.splitlines()[: len(old_lines)] == old_lines
+    want = 0
+    for line in new.splitlines():
+        if want < len(old_lines) and line == old_lines[want]:
+            want += 1
+    return want == len(old_lines)
 
 
 def is_append_only_path(path: str) -> bool:
@@ -365,7 +374,7 @@ def check_commit(commit: str, owners_path: str, failures):
                 old = blob(parent, path) if parent else ""
                 new = blob(commit, path)
                 if old is None or new is None or not append_only(old, new):
-                    failures.append((commit, role, path, "3", "기존 줄이 바뀌었다(끝에 추가만 허용)"))
+                    failures.append((commit, role, path, "3", "기존 줄이 바뀌었다(기존 줄은 그대로 두고 추가만 허용)"))
 
         match = EXPERIMENT.match(path)
         if not match:
