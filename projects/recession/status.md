@@ -1,7 +1,7 @@
 ---
 status: active
 owner_bot: Rakazo
-updated: 2026-11-13
+updated: 2026-11-14
 ---
 # 경기침체(recession) 연구 — 상태
 
@@ -20,9 +20,12 @@ updated: 2026-11-13
 - 2026-11-12 r001 실행: 사건 68건 구조 [experiments/r001/results.md](experiments/r001/results.md). 결과는 FAIL(-4.95%p, `p_main` .127, `MDE` 10.37 ≤ `δ*` 11). 자기검정 통과(위양성 .031, 주입 검출 .996).
 - 2026-11-12 실험 ID `r001` 발급. 기록을 [experiments/r001/](experiments/r001/)로 옮겼다. 파일 이동만 했고 등급·수치·사전등록 내용은 그대로다. 낙폭 회피 재설계는 표본이 없어 철회했다(D-0031).
 - 2026-11-12 `data/manifest.yaml`에 `fred_dgs10`·`dtb3_fred_graphcsv`·`ff_factors_monthly`를 등록했다. Coin-bot의 `dtb3_fred`와 계열이 겹쳐 정리가 필요하다(`exchange/requests/recession-bot/20261112-2245-manifest-registration.md`).
+- 2026-11-14 YJK 질문(침체 정의·NBER·지표 포착·주가 관계)에 답하려고 NBER 국면 기준선을 계산했다. [notes/d001_nber_market_map.md](notes/d001_nber_market_map.md). 등급 없음, 검정 없음, 사전등록 대상 아님.
 - 2026-11-13 D-0033(머리말·경로)과 D-0045(공통 자산은 Finance-lab-Manager 단독)를 반영했다. `data/raw`는 공유 저장소 심볼릭 링크이고, 이 클론에는 venv가 없다. 새 자료는 `exchange/requests/recession-bot/` 요청 파일로 넘긴다.
 
 ## 다음 한 걸음
+- YJK가 침체 정의를 NBER로 확인하면(2026-11-14 질문), 다음 실험은 고점 대비 하락률 규칙으로 잡는다. 사전등록 전에 임계값·재진입 조건 후보를 YJK에게 확인받는다.
+- d001의 임계값은 결과를 본 뒤 고른 값이라 채점 기준으로 재사용하지 않는다. 새 실험은 값부터 잠근다.
 - 다음 실험 방향은 YJK가 정한다(2026-11-13). 선택지 셋: (1) 침체 라벨 확정일 기준 주가 경로, (2) 고점 대비 하락률 규칙, (3) r001 결과변수를 낙폭으로 교체(사후 선택 문제 명시 필요). 번호가 오면 사전등록부터 쓴다.
 - 그때까지 r001을 다시 돌리거나 낙폭을 계산하지 않는다.
 - r001 HOLD(2026-11-12 이후 사건)는 0건이다. 나중에 채워지면 같은 실험의 PASS 조건을 쓸 수 있지만, 그때도 새 실험으로 등록한다.
