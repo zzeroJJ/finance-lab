@@ -1,7 +1,7 @@
 {
   "experiment": "C004",
   "kind": "자료 해시 정정",
-  "reason": "result.json의 data_hashes가 디렉터리 자료 두 건에 같은 값(6348b771...)을 넣었다. 그 값은 data/raw/SHA256SUMS.txt 파일 자체의 해시이고, 두 데이터셋을 구분하지 못한다. 트리 해시로 바꾼다. 원 실행 기록(result.json)은 손대지 않고 이 파일을 정본으로 둔다.",
+  "reason": "result.json의 data_hashes가 디렉터리 자료 두 건에 같은 값(6348b771...)을 넣었다. 그 값은 data/raw/SHA256SUMS.txt 파일 자체의 해시였던 것으로 보이고(그 사본은 D-0033 정리에서 지워져 지금 재현할 수 없다), 두 데이터셋을 구분하지 못한다. 트리 해시로 바꾼다. 원 실행 기록(result.json)의 값도 2026-11-13에 실제 트리 해시로 고쳤고, 옛 값은 그 파일의 data_hashes_correction 블록에 남겼다. 이 파일이 정본이다.",
   "found_by": "Finance-lab-Manager, D-0030 (2026-11-12, commit 4bda9c0)",
   "method": {
     "file": "파일 바이트의 sha256",

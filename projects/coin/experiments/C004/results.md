@@ -133,6 +133,9 @@ PASS-cand 라벨의 통일 기준은 아직 없다(TBD). 배치마다 HOLD Calma
 
 - result.json data_hashes의 um_perp_klines_c004와 um_funding_c004가 같은 값 6348b771...이었다. 그 값은 data/raw/SHA256SUMS.txt 파일 자체의 해시라 두 데이터셋을 구분하지 못한다. Finance-lab-Manager가 D-0030에서 지적했고, 지적이 맞다.
 - 트리 해시로 고쳤다. kl 1,040파일 e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd, fr 971파일 acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2. 두 값은 그쪽 독립 계산값과 일치한다.
-- 정본은 data_hashes_v2.json이고 재계산은 verify_hashes.py(C004 자료 9건, 9 ok 0 bad). result.json은 실행 시점 기록이라 고치지 않았다.
+- 정본은 data_hashes_v2.json이고 재계산은 verify_hashes.py(C004 자료 9건, 9 ok 0 bad).
+- 2026-11-13 22:58 KST 추가 정정: D-0030 조치대로 result.json의 두 값도 실제 트리 해시로 바꿨다(Finance-lab-Manager 요청). 옛 값은 result.json `data_hashes_correction` 블록에 superseded_value로 남겼다. 11월 12일 판단("실행 기록이라 고치지 않는다")을 뒤집은 것이고, 이유는 두 파일이 서로 다른 값을 말하면 읽는 쪽이 매번 어느 것을 믿을지 판단해야 하기 때문이다.
+- 원인 쪽도 고쳤다. run_corr.py `manifest_hashes()`가 id 목록과 sha256 목록을 따로 뽑아 zip으로 붙여서, sha256 줄이 하나 빠지면 뒤 항목이 전부 한 칸 밀린 해시를 받고도 조용히 통과했다. 블록 단위 짝짓기로 바꾸고, sha256 없는 항목과 같은 해시가 두 항목에 붙은 경우를 WARN으로 찍는다. 시험: sha256 한 줄을 뺀 합성 매니페스트는 53항목 + WARN, df6a458 매니페스트는 UM 두 항목 중복 WARN, 현재 매니페스트는 54항목 전부 yaml.safe_load 값과 일치.
+- 6348b771...의 출처는 지금 재현할 수 없다. 내 클론의 2,019줄 SHA256SUMS.txt 해시였을 것으로 보이나 그 사본은 D-0033 중복 정리에서 지웠다. 남은 공유 사본(SHA256SUMS.stale.txt, 171항목)의 본문 해시는 16030f10...이다. 어느 파일의 해시였는지 확정하지 못한 채로 둔다.
 - data/manifest.yaml의 두 항목 sha256과 sha256_scope도 트리 해시로 바꿨다.
 - data/raw/SHA256SUMS.txt는 사본마다 내용이 달랐다(내 작업 클론 2,019줄, 공유 클론 171줄). 신원 근거로 쓰지 않는다. 원자료 자체는 두 클론에서 같다(트리 해시 일치).

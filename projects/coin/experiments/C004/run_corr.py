@@ -117,11 +117,33 @@ def selftest():
                 pass_=bool(a > 0.85 and abs(b) < 0.15))
 
 
-def manifest_hashes():
-    txt = open(os.path.join(REPO, "data", "manifest.yaml")).read()
-    ids = re.findall(r"- id: (\S+)", txt)
-    shas = re.findall(r'sha256: "([0-9a-f]{64})"', txt)
-    return dict(zip(ids, shas))
+def manifest_hashes(path=None):
+    """매니페스트의 id -> sha256. 항목 블록 안에서 짝을 찾는다.
+
+    예전 구현은 id 목록과 sha256 목록을 따로 뽑아 zip으로 붙였다. sha256 줄이
+    하나 빠지면 뒤따르는 항목이 전부 한 칸씩 밀린 해시를 받는데도 조용히
+    통과했다(D-0030이 찾은 6348b771 중복이 조용히 넘어간 경로다). 지금은
+    블록 단위로 짝을 찾고, 같은 해시가 두 항목에 붙으면 경고를 찍는다.
+    """
+    if path is None:
+        path = os.path.join(REPO, "data", "manifest.yaml")
+    txt = open(path).read()
+    starts = [m.start() for m in re.finditer(r"^  - id: \S+", txt, re.M)]
+    pairs = []
+    for i, s in enumerate(starts):
+        block = txt[s:(starts[i + 1] if i + 1 < len(starts) else len(txt))]
+        mid = re.match(r"^  - id: (\S+)", block).group(1)
+        msha = re.search(r'^\s+sha256: "([0-9a-f]{64})"', block, re.M)
+        if not msha:
+            print("WARN 매니페스트 항목에 sha256 없음:", mid, file=sys.stderr)
+            continue
+        pairs.append((mid, msha.group(1)))
+    seen = {}
+    for mid, sha in pairs:
+        if sha in seen:
+            print("WARN 같은 sha256이 두 항목에 붙음:", seen[sha], "=", mid, sha[:12], file=sys.stderr)
+        seen.setdefault(sha, mid)
+    return dict(pairs)
 
 
 def git_head():

@@ -11,8 +11,25 @@
   "ethusdt_funding_binance_um": "3f24e7d3b926df880520559dff87ae918ea78e2488e227b5e6e9d4ef41673405",
   "dtb3_fred": "32729b24d6ee9139642fc69fc6386010df27df873092f537acfe62ff7ef4c39d",
   "btc_difficulty_blockchain": "7cfc9f8948db285333814fe5cf93f249eec3699f43b7abfe5f1412d4d5f16a9d",
-  "um_perp_klines_c004": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e",
-  "um_funding_c004": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
+  "um_perp_klines_c004": "e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd",
+  "um_funding_c004": "acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2"
+ },
+ "data_hashes_correction": {
+  "corrected_at": "2026-11-13",
+  "decision": "D-0030 조치. Finance-lab-Manager 요청(2026-11-13)으로 실행 기록의 값도 실제 트리 해시로 고쳤다.",
+  "superseded_value": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e",
+  "replaces": {
+   "um_perp_klines_c004": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e",
+   "um_funding_c004": "6348b7714753301924afe5903618e18fd2665376fca08c8a2cbe09340afa632e"
+  },
+  "method": "트리 해시. 디렉터리 아래 파일을 상대경로 사전순으로 정렬해 'sha256 두 칸 상대경로' 줄을 만들고 각 줄 뒤 개행을 붙여 잇는 문자열의 sha256(마지막 줄 개행 포함). verify_hashes.py 재계산.",
+  "files": {
+   "um_perp_klines_c004": 1040,
+   "um_funding_c004": 971
+  },
+  "reproduced": "Coin-bot 2026-11-13 22:58 KST 재계산, Finance-lab-Manager 독립 계산(e5a4065b, acaa7597)과 일치.",
+  "kind": "손으로 정정한 값이고 실행 시점 자동 기록이 아니다. run_corr.py를 다시 돌리면 data_hashes를 새로 채우고 이 정정 블록은 남지 않는다.",
+  "why_old_value_bad": "6348b771...은 두 데이터셋이 아니라 data/raw/SHA256SUMS.txt 한 파일의 해시라 개별 자료 신원을 구분하지 못한다. 그 사본은 D-0033 중복 정리에서 지워져 지금 재현할 수 없다(공유 사본 SHA256SUMS.stale.txt는 16030f10...)."
  },
  "env": {
   "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",

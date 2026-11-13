@@ -24,3 +24,4 @@ updated: 2026-11-13
 | C004 | PASS-cand 5건 상관 재구축 감사 | 진단 · 사실상 한 신호 (등급 없음) | HOLD 중앙 상관 0.907, 평균 0.831, N_eff 1.30, R0131≈R0141(1.000), R0152 대 R0131 0.977, R0189 0.64~0.71 | [결과](experiments/C004/results.md) |
 
 | C004-정정 | 자료 해시 정정(D-0030) | 기록 정정 | UM 두 항목 sha256을 SHA256SUMS.txt 해시에서 트리 해시로 교체(kl e5a4065b, fr acaa7597) | [결과 §11](experiments/C004/results.md) |
+| C004-정정2 | result.json 해시 정정, 러너 짝짓기 수정(D-0030 마무리) | 기록 정정 | result.json UM 두 값 6348b771에서 e5a4065b 1,040파일·acaa7597 971파일로 교체(옛 값은 파일 안 data_hashes_correction), run_corr.py manifest_hashes를 블록 단위 짝짓기로 바꿔 밀림을 WARN으로 노출 | [결과 §11](experiments/C004/results.md) |
