@@ -370,3 +370,48 @@ datasets:
     same_series_as: gold_gcf_yahoo_1d
     canonical: false
     notes: "헤더 Date,Close, 데이터행 6564(2000-08-30~2026-10-26), 빈 값 0행. e82 run.py SHA가 이 파일 전체 해시를 단언하므로 e82 금 입력의 한 조각이다. 등록본 gold_gcf_yahoo_1d와 같은 계열의 다른 추출이다(그쪽 2016-01-04~2026-11-12, 해시 bb251f76). 이쪽이 2000-08-30부터 길고 끝은 2026-10-26으로 17일 이르다. 정본 지정은 D-0042에서 최신 추출 gold_gcf_yahoo_1d(canonical: true)로 확정됐고, 이 항목은 2016-01-04 이전 구간을 메우는 장기 표본 판본이다(canonical: false). 판본 접미사 20261027은 e42 PREREG.md 작성일(2026-10-27)에서 왔고 수집일 자체는 기록에 없다."
+  - id: spy_yahoo_1d
+    source: "Yahoo Finance SPY 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
+    path: data/raw/spy_yahoo_1d.csv
+    sha256: "9c9427418d0865318cd1f7384e622f7c8806f807763ca99ab39dbffa6178f2ce"
+    period_start: 1993-01-29
+    period_end: 2026-11-12
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 8,506(1993-01-29~2026-11-12), 중복 날짜 0, 빈 값 0. 배당·분할 조정은 adjclose 열에만 있고 close는 미조정이다. Yahoo adjclose는 마지막 종가를 close와 같게 두는 후방조정이라 마지막 분배 이후 40행(2026-09-18~2026-11-12)만 adjclose == close다. SPY는 ETF 가격이라 ^GSPC 지수(sp500_yahoo_1d)와 다른 계열이고 수준도 다르다. 지수는 가격지수이고 SPY 조정본은 배당을 재투자한 값이라 두 파일의 수익률을 같은 계열로 섞으면 안 된다. 2026-11-13 수집. 옛 /tmp 원본과 같은 파일이 아니므로 재현이 아니라 새 빈티지다."
+  - id: gld_yahoo_1d
+    source: "Yahoo Finance GLD 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
+    path: data/raw/gld_yahoo_1d.csv
+    sha256: "01e0bb018e3957f7924acc7d9b0001ea2ef22945e71da7d7bc041a6297628a18"
+    period_start: 2004-11-18
+    period_end: 2026-11-12
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 5,531(2004-11-18~2026-11-12), 중복 날짜 0, 빈 값 0. adjclose가 전 행 close와 같다(5,531행). 조정 계수가 22년 구간 내내 1이라는 뜻이고, 분배가 있었다면 뒤쪽 행에서 adjclose가 close보다 작아졌어야 한다. 그래서 이 파일의 수익률에는 따로 더할 배당이 없다. 2026-11-13 수집. 새 빈티지(옛 /tmp 원본과 다른 파일)."
+  - id: tlt_yahoo_1d
+    source: "Yahoo Finance TLT 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
+    path: data/raw/tlt_yahoo_1d.csv
+    sha256: "694a20556bc8a66d0797819acd3decaa7921a966d4a5b4eb95699eea04085a6a"
+    period_start: 2002-07-30
+    period_end: 2026-11-12
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 6,113(2002-07-30~2026-11-12), 중복 날짜 0, 빈 값 0. 월분배 조정은 adjclose 열에만 있고 close는 미조정이다. 후방조정이라 마지막 분배 이후 9행(2026-11-02~2026-11-12)만 adjclose == close이고 나머지 6,104행은 adjclose가 더 작다. 2026-11-13 수집. 새 빈티지."
+  - id: ief_yahoo_1d
+    source: "Yahoo Finance IEF 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
+    path: data/raw/ief_yahoo_1d.csv
+    sha256: "95ffbfaf91e63c34c5678fbaab1fed18d0bb0d78932ca139e8a3709d730c88f1"
+    period_start: 2002-07-30
+    period_end: 2026-11-12
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 6,113(2002-07-30~2026-11-12), 중복 날짜 0, 빈 값 0. 월분배 조정은 adjclose 열에만 있고 close는 미조정이다. 후방조정이라 마지막 분배 이후 9행(2026-11-02~2026-11-12)만 adjclose == close이고 나머지 6,104행은 adjclose가 더 작다. tlt_yahoo_1d와 기간·행수가 같지만 다른 종목이다(7~10년 만기, TLT는 20년 초과). 2026-11-13 수집. 새 빈티지."
+  - id: dgs30_fred
+    source: "FRED / DGS30 30-Year Treasury Constant Maturity Rate (fredgraph.csv, API 키 없음)"
+    path: data/raw/dgs30_fred.csv
+    sha256: "fdba08e6f666d3d86cd5d7dbe3b465561e7291c8e484916f36ef2053cc443db0"
+    period_start: 1977-02-15
+    period_end: 2026-11-10
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 observation_date,DGS30, 데이터행 12,976(1977-02-15~2026-11-10), 중복 날짜 0, 빈 값 546행. 빈 값 546행은 전부 평일 휴장일이고 주말 행은 한 행도 없다(FRED가 휴장일을 빈칸으로 둔 그대로, '.' 표기는 0행). 값은 연율 퍼센트다. 2026-11-13 수집. dgs2_fred와 같은 방식(FRED 원본 그대로, 재가공 없음)이다."
