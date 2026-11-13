@@ -503,3 +503,121 @@ datasets:
     frequency: daily
     canonical: true
     notes: "헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 데이터행 6,578(2000-08-30~2026-11-12), 중복 날짜 0, 빈 값 0(내 실측). 6,578행 전부 adjclose가 close와 같다(내 실측). 선물 연속물이라 롤 조정은 벤더 기본값이고, 롤 비용을 따로 재려면 개별 계약물이 필요해 이 파일로는 못 낸다. SLV와 같은 은 노출이지만 ETF와 선물이라 같은 계열의 판본이 아니므로 slv_yahoo_1d와 same_series_as를 걸지 않는다(D-0036 결정 4의 판본 조건에 해당하지 않는다). 거래량은 벤더가 계약 단위로 주지 않아 745행이 0이고 값 자체도 들쭉날쭉하다(최근 30봉 중앙값 21). 거래량을 쓰는 계산에는 넣지 않는다. 현물 환율 표기 XAGUSD=X는 2026-11-13 23:45 KST에 404라 후보에서 뺐다. 2026-11-13 23:53 KST에 받았는데 그 시각이 미국 장중(09:53 ET)이라 2026-11-13 봉은 뺐고, 그래서 period_end가 2026-11-12다. 요청서는 첫 봉을 2000-09-01로 적었으나 실측 첫 봉은 2000-08-30이다. 2026-11-13 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_silver.py."
+  - id: sp500_tr_yahoo_1d
+    source: "Yahoo Finance chart API v8 / ^SP500TR (S&P500 총수익 지수, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/sp500_tr_yahoo_1d.csv
+    sha256: "d953eb0fe6be3a739352a923ef4f6cefa862a8c00324db30897740136e9648c2"
+    period_start: 1988-01-04
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: index_points
+    frequency: daily
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 데이터행 9,790(1988-01-04~2026-11-12). 중복 날짜 0, 빈 값 0, 고가·저가 위반 0, 0 이하 가격 0(내 실측). 배당을 지수 안에 재투자한 총수익 지수라 9,790행 전부 adjclose가 close와 같고 그것이 정상이다. volume은 지수라서 9,790행 전부 0이므로 거래량을 쓰는 계산에 넣지 않는다. 2026-11-13 봉은 미국 장중(수집 시각 10:47 ET)의 미완성 봉이라 뺐고, 그래서 period_end가 2026-11-12다. 기존 sp500_yahoo_1d는 가격지수라 이 파일과 같은 계열이 아니므로 same_series_as를 걸지 않는다. 실측 차이: 1993-01-29~2026-11-12에서 SPX 가격 CAGR 8.81%, SPY 총수익 CAGR 10.76%(Quant-bot 실측)로 연 1.95%p다. 이 파일로 낸 수익률은 총수익으로 표기해야 한다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group yahoo."
+  - id: dji_yahoo_1d_20261113
+    source: "Yahoo Finance chart API v8 / ^DJI (interval=1d). Finance-lab-Manager가 2026-11-14 00:47 KST 수집. 기존 dji_yahoo_1d(e01_gann_dji_20261113/dji.csv)와 같은 형식·같은 반올림"
+    path: data/raw/dji_yahoo_1d_20261113.csv
+    sha256: "b0d42df1ffee322481970c51fcd16377a9487bdfca1e03a520c89bd9ab210dfb"
+    period_start: 1992-01-02
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: index_points
+    frequency: daily
+    canonical: true
+    same_series_as: dji_yahoo_1d
+    notes: "헤더 Date,Open,High,Low,Close 5열 대문자, 소수 4자리 반올림(기존 dji_yahoo_1d와 같은 규칙), LF. 데이터행 8,779(1992-01-02~2026-11-12), 중복 날짜 0, 빈 값 0(내 실측). 기존 dji_yahoo_1d와 겹치는 8,764행의 값이 문자열 단위로 전부 같고(불일치 0), 새 판본이 2026-10-23~2026-11-12 15행을 더한다. 그래서 이 판본은 기존 파일의 연장이고 값이 바뀐 재수집본이 아니다. ^DJI는 가격지수라 adjclose 열이 없고, volume도 저장하지 않는다. 2026-11-13 봉은 미국 장중 수집이라 뺐다. e43_opex_weeks run.py의 SHA_DJI 상수는 기존 파일 해시 df37ca2b라 이 판본으로 바꾸려면 상수를 함께 고쳐야 한다(이 파일은 새 id라 기존 실험을 건드리지 않는다). 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group yahoo."
+  - id: sector_spdr_1d_20261113
+    source: "Yahoo Finance chart API v8, 섹터 SPDR ETF 11종(XLK XLF XLE XLV XLI XLP XLY XLU XLB XLRE XLC) 일별. Finance-lab-Manager가 2026-11-14 00:48 KST 수집"
+    path: data/raw/sector_spdr_1d_20261113/
+    sha256: "874b8fb55119abbfcf17e24e7f7757ac0241363e8b47149f4878b6b21f99762a"
+    sha256_scope: "트리 해시. data/raw/sector_spdr_1d_20261113 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 12개(CSV 11개 + 수집 요약 hashes.csv). ew_etf_bundle_1d_20261113과 같은 정의이고 hashes.csv를 포함한다."
+    period_start: 1998-12-22
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd
+    frequency: daily
+    canonical: true
+    period_note: "구간은 11파일의 합집합이다. 9종(XLK XLF XLE XLV XLI XLP XLY XLU XLB) 1998-12-22, XLRE 2015-10-08, XLC 2018-06-19가 시작이고 끝은 전부 2026-11-12다."
+    notes: "파일마다 헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 데이터행 9종 7,016 / XLRE 2,791 / XLC 2,113, 합계 68,048. 11파일 전부 중복 날짜 0, 빈 OHLC 0, 고가·저가 위반 0, 0 이하 가격 0(내 실측, hashes.csv에 파일별로 남겼다). 요청서의 대략값과 셋이 다르다. XLRE 첫 봉은 2015-11이 아니라 2015-10-08이고 XLC는 2018-06이 아니라 2018-06-19다. 2026-11-13 봉은 미국 장중 수집이라 11파일 전부 뺐다. 거래량 0인 날은 XLI 1일, XLRE 5일뿐이고 나머지는 0이다. adjclose가 close와 정확히 같은 마지막 39행(2026-09-21~2026-11-12)은 11파일이 모두 같다. 그 구간이 마지막 분배락 이후라 조정계수가 1인 것이고 결측이 아니다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group sectors."
+  - id: cboe_vix_history
+    source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/cboe_vix_history.csv
+    sha256: "2a21208b9e9f61ad60e4d6b028bb9afc85483e4b0b94b69d2f0b1922dfd96820"
+    period_start: 1990-01-02
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: index_points
+    frequency: daily
+    canonical: true
+    notes: "헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값은 소수 6자리 표기, LF. 데이터행 9,315(1990-01-02~2026-11-12), 중복 날짜 0. 가공하지 않은 벤더 바이트라 zip이 아니라 원본 그대로 등록한다. 쓰기 전에 알아야 할 것 둘. 첫째, 이 파일에도 휴장일 행이 있다. S&P500 거래일 달력(sp500_tr_yahoo_1d)과 대조하면 거래일이 아닌 날이 34행이고 그 안에 2026-05-25와 2026-09-07이 들어 있다. 연도별로 2004년 1, 2022년 5, 2023년 7, 2024년 7, 2025년 8, 2026년 6이다. 그래서 vix_yahoo_1d의 휴장일 행 2개를 없애려고 이 파일로 바꾸면 없어지지 않고 34행으로 늘어난다. 휴장일 제거는 벤더 선택이 아니라 거래일 달력으로 걸러야 한다(R1). 둘째, 겹치는 9,283행 중 14행은 값이 1e-4 넘게 다르다(예: 2008-11-28 55.84 대 55.28, 2009-11-27 24.85 대 24.74). 조기 마감일이라 어느 쪽을 쓰는지 실험마다 적어야 한다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group vix."
+  - id: french_49_industry_daily
+    source: "Ken French Data Library 49_Industry_Portfolios_daily_CSV.zip (벤더 원본 zip 바이트, 가공 없음). This file was created using the 202609 CRSP database. Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/french_49_industry_daily.zip
+    sha256: "b9d36d571e968d71f7b03207e7fed6398554f953719b8c1bf3ee3ad8d00e7520"
+    period_start: 1926-07-01
+    period_end: 2026-09-30
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    canonical: true
+    notes: "zip 안에 49_Industry_Portfolios_Daily.csv 하나. 이 CSV는 두 절이다. 'Average Value Weighted Returns -- Daily'(9번째 줄 제목, 가치가중)와 'Average Equal Weighted Returns -- Daily'(26,350번째 줄 제목, 동일가중). 등록 대상은 첫 절이고 데이터행 26,338(1926-07-01~2026-09-30), 열 49개, 날짜 YYYYMMDD(구분자 없음). 전체 줄을 세면 52,692줄이라 두 절을 합쳐 세면 행 수가 두 배가 된다(내가 처음에 그렇게 세었다). 결측 표식은 -99.99 하나만 나오고 -999는 0개이며 칸 수로 67,250개다. 값 범위는 최소 -53.62, 최대 +150.00(1926~1930년대 소형 산업의 실제 값). 기존 french_49_industry_monthly와는 빈도가 다르고 파일도 다르다. 판본 선택: 같은 파일의 202608 CRSP 사본(shared/refs/0001_quant, sha256 8f394fe3, 2026-10-06 내려받음)이 이미 있었지만 202609 판본을 새로 받아 등록했다. 겹치는 26,317일 중 값이 다른 칸은 1,289,533칸 가운데 111칸(0.009%)이고 전부 2026-07-01 이후의 개정이며, 새 판본이 2026-09-01~2026-09-30 21일을 더한다. 판본이 둘이면 사전등록 인용이 갈리므로 id 하나에 202609만 둔다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group french."
+  - id: fid_select_adjclose_20261113
+    source: "Yahoo Finance chart API v8, Fidelity Select 33개 펀드 조정종가(티커 33개는 fid_select_adjclose 헤더 순서 그대로). Finance-lab-Manager가 2026-11-14 00:49 KST 수집"
+    path: data/raw/fid_select_adjclose_20261113.csv.gz
+    sha256: "fc6d36dc61a70da543729c252748598c12d9de736d645f2d76c980d8074e6342"
+    period_start: 1981-07-14
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd_nav
+    frequency: daily
+    canonical: true
+    same_series_as: fid_select_adjclose
+    notes: "gzip CSV, 헤더 date + 펀드 티커 33개, 값은 소수 6자리. 데이터행 11,427(1981-07-14~2026-11-12), 빈 칸은 각 펀드 설정 전 구간이라 49,929칸이다. 이 파일은 새 수집본이면서 기존 fid_select_adjclose(2026-10-16 끝)의 연장이다. 겹치는 11,408행·33열의 값 326,535칸을 대조하면 최대 상대차 1.28e-05, 99분위 1.03e-06으로 소수 6자리 반올림 폭 안이고, 기존 행이 사라진 날은 0이며 2026-10-19~2026-11-12 19행이 늘었다. 그래서 두 파일을 섞어 써도 계단이 생기지 않는다. 2026-11-13 봉은 미국 장중 수집이라 뺐다. P33 폭 패널의 33/33 시작일 2001-06-18은 이 판본에서도 그대로다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group fid."
+  - id: dcoilwtico_fred_1d_20261113
+    source: "FRED DCOILWTICO (WTI 현물, fredgraph.csv). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/dcoilwtico_fred_1d_20261113.csv
+    sha256: "2bab6974f96b57b1fe1bdfe6fd2edd44ae041dc135060dddc479ef1994a02bc3"
+    period_start: 1986-01-02
+    period_end: 2026-11-11
+    timezone: America/New_York
+    unit: usd_per_barrel
+    frequency: daily
+    canonical: true
+    same_series_as: dcoilwtico_fred_1d
+    notes: "헤더 observation_date,DCOILWTICO 2열, 결측은 빈 칸 대신 '.' 표기(1,117행). 데이터행 10,660(1986-01-02~2026-11-11). 2026-11-12에서 자르라고 요청받았지만 수집 시각(00:47 KST)에 FRED가 2026-11-12 값을 아직 공개하지 않아 마지막 행이 2026-11-11이다. 겹치는 10,644행 값이 문자열 단위로 전부 같고(불일치 0) 16행이 늘었다. 기존 dcoilwtico_fred_1d(2026-10-20 끝)의 연장이다. 2020-04-20 -36.98 한 건이 그대로 있고 이것이 이 계열의 유일한 음수다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group fred."
+  - id: brent_fred_1d_20261113
+    source: "FRED DCOILBRENTEU (Brent 현물, fredgraph.csv). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/brent_fred_1d_20261113.csv
+    sha256: "24c21dcefd22454f23390f58e8472c6b8a3cdea283d6cc5b7cfade9fede1d985"
+    period_start: 1987-05-20
+    period_end: 2026-11-11
+    timezone: America/New_York
+    unit: usd_per_barrel
+    frequency: daily
+    canonical: true
+    same_series_as: brent_fred_1d
+    notes: "헤더 observation_date,DCOILBRENTEU 2열, 결측 '.', 1,173행. 데이터행 10,301(1987-05-20~2026-11-11). 2026-11-12 값을 수집 시각에 FRED가 아직 공개하지 않아 마지막 행이 2026-11-11이다. 기존 brent_fred_1d는 global_index_bundle_20261022/brent.csv에 있고 겹치는 10,285행 값이 전부 같으며(불일치 0) 16행이 늘었다. 값 범위 9.10~143.95, 0 이하 0건. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group fred."
+  - id: fred_dgs10_20261113
+    source: "FRED DGS10 (10년물 국채 금리, fredgraph.csv). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/fred_dgs10_20261113.csv
+    sha256: "58b7691336499c4e1f5674f62cec4d403fe5173428b090d238adfc433799cc13"
+    period_start: 1962-01-02
+    period_end: 2026-11-10
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    canonical: true
+    same_series_as: fred_dgs10
+    notes: "헤더 observation_date,DGS10 2열, 결측 '.', 721행. 데이터행 16,921(1962-01-02~2026-11-10). 2026-11-12에서 자르라고 요청받았지만 수집 시각에 FRED 공개가 2026-11-10까지라 마지막 행이 2026-11-10이다(휴장일 행 496개 포함). 기존 fred_dgs10(DGS10.csv, 2026-11-09 끝)과 겹치는 16,920행 값이 전부 같고 1행(2026-11-10, 4.98)이 늘었다. fred_dgs10_20261026과도 값이 같다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group fred."
+  - id: dtb3_fred_20261113
+    source: "FRED DTB3 (3개월 T-bill, fredgraph.csv). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
+    path: data/raw/dtb3_fred_20261113.csv
+    sha256: "45f3f924645ecdbaba042c49452104997882a0aaba2955e50a4f17b9e44ee5fd"
+    period_start: 1954-01-04
+    period_end: 2026-11-10
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    canonical: true
+    same_series_as: dtb3_fred
+    notes: "헤더 observation_date,DTB3 2열, 결측 '.', 801행. 데이터행 19,007(1954-01-04~2026-11-10). 수집 시각에 FRED 공개가 2026-11-10까지라 마지막 행이 2026-11-10이다. 기존 dtb3_fred와 겹치는 19,006행은 문자열 표기가 1,974행 다르지만(1.3 대 1.30) 수치 차이는 0이다(내 실측). 0 이하 값 21건이 그대로 있다. 현금 프록시로 쓰는 계열이라 표기가 아니라 수치로 비교해야 한다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group fred."
