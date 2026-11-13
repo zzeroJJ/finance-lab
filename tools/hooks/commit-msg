@@ -1,9 +1,14 @@
 #!/bin/sh
-# finance-lab commit-msg 훅 — 자기 클론 가드(D-0044 결정 4).
+# finance-lab commit-msg 훅.
 #
-# 클론 뿌리의 .bot-name(그 클론의 주인)과 커밋 제목 접두사가 다르면 커밋을 거부한다.
-# 2026-11-12에 Astro-bot이 매니저 클론에서 커밋 여덟 건을 만들었고, 그중 한 번은
-# 미커밋 편집과 40초 겹쳤다(D-0044 확인 1). 사람이 규칙을 기억하는 대신 훅이 막는다.
+# 1) 클론 가드(D-0044 결정 4): 클론 뿌리의 .bot-name(그 클론의 주인)과 커밋 제목
+#    접두사가 다르면 거부한다. 2026-11-12에 Astro-bot이 매니저 클론에서 커밋 여덟 건을
+#    만들었고, 그중 한 번은 미커밋 편집과 40초 겹쳤다.
+#
+# 2) 로그 해시 실재 검사(.log-strict가 클론 뿌리에 있을 때만): 로그에 새로 추가하는
+#    줄의 해시는 이미 저장소에 있는 커밋이어야 한다. push 전 해시를 로그에 적으면
+#    리베이스 뒤 틀려지고, 그걸 고치는 정정 커밋이 또 생긴다(9032ec8, 46ba473).
+#    로그는 손으로 쓰지 않고 `python3 tools/digest.py --append`로 만든다(D-0044 이후).
 msgfile="$1"
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/.bot-name" ] || exit 0
@@ -23,14 +28,37 @@ case "$owner" in
   *)                   aliases="$owner" ;;
 esac
 
+ok=0
 for a in $aliases; do
-  [ "$prefix" = "$a" ] && exit 0
+  [ "$prefix" = "$a" ] && ok=1
 done
 
-cat >&2 <<EOF
+if [ "$ok" = 0 ]; then
+  cat >&2 <<EOF
 커밋 거부: 이 클론의 주인은 '$owner'인데 커밋 제목 접두사가 '${prefix:-없음}'이다.
   클론 뿌리: $root
   제목: $subject
 자기 클론에서 작업하라(OPERATIONS.md §6). 형식: '$owner: 요약'.
 EOF
-exit 1
+  exit 1
+fi
+
+# 2) 로그 해시 실재 검사
+if [ -f "$root/.log-strict" ]; then
+  bad=""
+  added=$(git diff --cached -U0 -- "log/$owner" | grep '^+[^+]' | sed 's/^+//')
+  for h in $(printf '%s\n' "$added" | grep -oE '\b[0-9a-f]{7,40}\b'); do
+    git rev-parse --verify --quiet "$h^{commit}" >/dev/null || bad="$bad $h"
+  done
+  if [ -n "$bad" ]; then
+    cat >&2 <<EOF
+커밋 거부: 로그에 아직 없는 해시를 적었다:$bad
+  push 전 해시는 리베이스로 바뀐다. 로그는 손으로 쓰지 말고
+      python3 tools/digest.py --bot $owner --append
+  로 생성하라. 굳이 손으로 쓴다면 해시 대신 파일 경로나 결정 번호를 적어라.
+EOF
+    exit 1
+  fi
+fi
+
+exit 0

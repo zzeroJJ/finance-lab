@@ -24,3 +24,4 @@ venv/
 
 # 클론 주인 표시(로컬, 커밋 안 함) — D-0044
 .bot-name
+.log-strict
