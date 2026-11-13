@@ -89,7 +89,8 @@ def run():
         mix2 = combine([b["C0"] * 0.5, b["RP"] * 0.5], D)
         r_mix2 = A.simulate(ASSETS, mix2, fin_mode="tb")["r"]
         # R0563
-        r_563 = A.simulate(ASSETS, b["R0563"], fin_mode="tb")["r"]
+        s563 = A.simulate(ASSETS, b["R0563"], fin_mode="tb")
+        r_563 = s563["r"]
 
         for nm, sim in (("B0", A.simulate(ASSETS[["SPX"]], b0)),
                         ("B1", A.simulate(ASSETS[["SPX", "B10"]], b1)),
@@ -99,8 +100,15 @@ def run():
         per_k["R0430"][k] = A.leverage_overlay(r_mix)
         per_k["R0572"][k] = A.leverage_overlay(r_mix2)
         per_k["R0563"][k] = A.leverage_overlay(r_563)
-        for nm in ("R0430", "R0572", "R0563"):
-            turns[nm][k] = pd.Series(0.0, index=CAL)
+        def mturn(w: pd.DataFrame) -> pd.Series:
+            d = w.reindex(columns=ASSETS.columns).fillna(0.0).sort_index()
+            ch = d.diff().abs().sum(axis=1).fillna(d.iloc[0].abs().sum())
+            s = pd.Series(0.0, index=CAL)
+            s.loc[d.index] = ch.to_numpy()
+            return s
+        turns["R0430"][k] = mturn(mix)
+        turns["R0572"][k] = mturn(mix2)
+        turns["R0563"][k] = s563["turn"]
         if k == 0:
             detail = {"branches": b["T"]["branch"].value_counts().to_dict(),
                       "c0_last": {"S": float(b["C0"]["SPX"].iloc[-1]), "B": float(b["C0"]["B10"].iloc[-1]),
