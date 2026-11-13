@@ -103,3 +103,5 @@ Newey-West t 6.69는 0과 구분되지만 시차 30일까지만 보정하므로 
 - 3.59도 `δ* 1.5`보다 크므로 게이트는 그대로 막힌다. **등급 `미확정`은 바뀌지 않는다.** 바뀌는 것은 사유의 숫자다: `MDE 6.57`이 아니라 `MDE 3.59`.
 - 같은 오류가 C006 사전등록에 다시 나왔다(`SE = √(1/n)`로 적어 MDE 0.31). C006에서 정정했고, 정정 방향이 등급을 낮추는 쪽이었다.
 
+
+- **`result.json`도 같은 오류를 갖고 있었다.** `run_carry.mde`가 철회한 식을 써서 `result.json`에는 `mde` 6.573, `grade_gate` "MDE 6.57"이 남아 있었다. 산문만 3.59로 고쳐 둔 상태였다. 함수를 SR=0·HAC(`Newey-West L=30`) 기준으로 고치고 `result.json`과 `result_raw.json`을 다시 냈다. 새 값은 `mde` 1.071(iid), `mde_hac` 3.585, `grade_gate` "MDE 3.59"다. 다른 값은 재실행 전후로 같다. 옛 값은 `result.json`의 `corrections`와 git 이력에 남겼다.

@@ -152,7 +152,8 @@ def summary_daily(r, label):
 def summary_monthly(m, label):
     m = pd.Series(m).dropna()
     n = len(m)
-    se_iid0 = sqrt(1 / n)
+    # 연율 샤프의 iid 표준오차는 sqrt(12/n). sqrt(1/n)은 월 샤프의 SE다(2026-11-14 정정).
+    se_iid0 = sqrt(12 / n)
     ratio = iid_t(m) / nw_t(m, 3)
     return dict(label=label, n_months=int(n), sharpe=float(sharpe_m(m)), mean_pct=float(m.mean() * 100),
                 sd_pct=float(m.std(ddof=1) * 100), rho1=float(rho1(m)), nw_t_l3=float(nw_t(m, 3)),
@@ -262,8 +263,10 @@ def main():
                    "p_boot": float(pb), "p_null": float(pn), "p_main": float(max(pb, pn)),
                    "B": B, "block_months": 3,
                    "p_daily_hac_l30_report_only": float(p_two_sided(out["main_daily"]["nw_t_l30"])),
-                   "MDE": out["main_monthly"]["mde"], "delta_star": 1.5,
-                   "MDE_le_delta": bool(out["main_monthly"]["mde"] <= 1.5)}
+                   "MDE": out["main_monthly"]["mde_hac"], "MDE_iid": out["main_monthly"]["mde"],
+                   "MDE_basis": "HAC(Newey-West L=3) SE x 2.8, SR=0 기준",
+                   "delta_star": 1.5,
+                   "MDE_le_delta": bool(out["main_monthly"]["mde_hac"] <= 1.5)}
 
     out["selftest"] = {"false_positive_rate_82m": selftest_fp(SIDS[2]),
                        "power_carry_4bp": selftest_power(SIDS[3]),

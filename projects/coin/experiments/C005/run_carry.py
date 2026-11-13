@@ -98,11 +98,24 @@ def p_null(r, sr_obs, seed, B=B):
     return hits / B
 
 
+def nw_t(x, lag=30):
+    x = np.asarray(x, float); n = len(x); m = x.mean(); e = x - m
+    g0 = (e @ e) / n; s = g0
+    for L in range(1, lag + 1):
+        g = (e[L:] @ e[:-L]) / n
+        s += 2 * (1 - L / (lag + 1)) * g
+    return m / np.sqrt(s / n)
+
+
 def mde(r):
+    # 2026-11-14 정정: SE는 SR=0(귀무)에서 계산한다. 관측 샤프를 넣으면 MDE가 관측값에
+    # 따라 커지는 순환 구조가 된다. HAC 비율은 iid 대비 표준오차 배수다.
     T = len(r) / 365
-    sr = sharpe(r)
-    se = np.sqrt((1 + sr ** 2 / 2) / T)
-    return se, 2.8 * se
+    se = float(np.sqrt(1.0 / T))
+    x = np.asarray(r, float)
+    iid_t = float(x.mean() / (x.std(ddof=1) / np.sqrt(len(x))))
+    ratio = float(abs(iid_t / nw_t(r, 30)))
+    return se, 2.8 * se, 2.8 * se * ratio
 
 
 def mdd(r):
@@ -112,10 +125,10 @@ def mdd(r):
 
 def summary(r, label):
     r = pd.Series(r).dropna()
-    se, md = mde(r)
+    se, md, md_hac = mde(r)
     return dict(label=label, n=int(len(r)), start=str(r.index[0].date()), end=str(r.index[-1].date()),
                 mean_bp=float(r.mean() * 1e4), sd_bp=float(r.std(ddof=1) * 1e4),
-                sharpe=float(sharpe(r)), se_sharpe=float(se), mde=float(md),
+                sharpe=float(sharpe(r)), se_sharpe=float(se), mde=float(md), mde_hac=float(md_hac),
                 cagr=float((1 + r).prod() ** (365 / len(r)) - 1), mdd=float(mdd(r)))
 
 
@@ -128,7 +141,7 @@ def main():
     pn = p_null(r, sr, SIDS[1])
     m = summary(r, "BTC 델타중립 캐리 (주)")
     m.update(p_boot=pb, p_null=pn, p_main=max(pb, pn),
-             grade_gate="미확정 (MDE 6.57 > δ* 1.5)", grade_nogate="WATCH",
+             grade_gate=f"미확정 (MDE {m['mde_hac']:.2f} > δ* 1.5)", grade_nogate="WATCH",
              capital_ratio=1.15,
              cagr_on_capital=float((1 + pd.Series(r)).prod() ** (365 / len(r)) - 1) / 1.15)
     out["main"] = m
@@ -182,13 +195,6 @@ def main():
     # 자기검정이 드러낸 지속성 진단: 월·연 단위 집계와 Newey-West
     mo = (1 + r).resample("ME").prod() - 1
     yr = (1 + r).resample("YE").prod() - 1
-    def nw_t(x, lag=30):
-        x = np.asarray(x, float); n = len(x); m = x.mean(); e = x - m
-        g0 = (e @ e) / n; s = g0
-        for L in range(1, lag + 1):
-            g = (e[L:] @ e[:-L]) / n
-            s += 2 * (1 - L / (lag + 1)) * g
-        return m / np.sqrt(s / n)
     out["persistence"] = dict(
         acf1_daily=float(pd.Series(r).autocorr(1)),
         nw_t_lag30=float(nw_t(r, 30)),
