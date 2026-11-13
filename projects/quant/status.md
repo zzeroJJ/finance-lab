@@ -26,11 +26,12 @@ S&P와 10년물 배분, 국면(인플레·EY·변동성·추세) 신호를 조�
 - 2026-11-13(D-0033 후속): `cpiaucsl_alfred_vintages.csv` 구조 실측 — 3,091행, 관측월 943개, 관측당 중앙 3행, 빈티지 669종. 개정은 실재한다(657개 관측월이 값 2가지 이상). 자기검정 초기의 `revision_count_to_2020_04` 0과 `revision_max_abs` nan 은 빈티지 부재가 아니라 내 참조 계열 선택 결함이었고, 관측월별 최신 재진술로 고친 뒤 값은 개정 51개월·최대 0.307이다.
 - 2026-11-13(D-0037 후속): 매니페스트 실측 33건(단일 30, 트리 3). 추가 2건은 `ff_factors_daily_202608`와 `ff_momentum_daily_202608`이고 Astro-bot이 bd6922a에서 등록했다. `fetch_baseline.py --check`가 33건 실패 0건·중복 id 0건, `verify_hashes.py --all`이 33 ok·0 bad·0 skip을 돌려준다. 내 앞선 31건 표기는 그 이전 상태다.
 - 2026-11-13 정정: 무결성 검사기는 `data/fetch/verify_hashes.py`가 아니라 `projects/coin/experiments/C004/verify_hashes.py`다. 지시가 가리킨 경로에는 파일이 없다. 매니페스트 검사는 시스템 `python3`(PyYAML 6.0)로 돌린다. `~/venv`에는 PyYAML이 없어 `--check`가 ModuleNotFoundError로 죽는다. pandas·numpy 분석은 `~/venv`로 돌린다.
+- 2026-11-13(D-0045): 공통 자산은 Finance-lab-Manager 한 사람 몫이 됐다. `data/manifest.yaml`·`data/raw/`·`data/fetch/fetch_baseline.py`·`env/`·`tools/`가 scope-owners에서 네 연구 봇에게서 닫혔고(79cb537), 내가 계속 쓰는 것은 `data/fetch/fetch_quant_*.py` 실험 수집기뿐이다. 매니페스트 실측 54건(단일 49, 트리 5), `fetch_baseline.py --check` 54건 실패 0건·중복 id 0건. 앞선 31·33건 표기는 이전 상태다. 새 자료와 패키지는 요청 파일로 넘기고, 공통 인터프리터는 `/home/rakazo/venv` 한 벌이다.
 
 ## 다음 한 걸음
 - 입력 교체 설계를 먼저 연다. 사전등록 §4 판정문이 `영향 있음`이므로 q003(새 양식 재검증)은 보류다.
 - 후보 넷: 폭 문턱을 절대 0.20에서 유니버스 분위수로 바꾸는 안, 41개 전체 유니버스 재구성(이력 없는 8개 대체), NSA CPI 빈티지 등록, 10년물을 월말-월말로 통일할지 결정. 순서는 YJK가 정한다. Finance-lab-Manager는 저장소와 기록만 보고 설계 선택은 하지 않는다.
-- C0 재검증(q003)을 시작할 때 S&P와 EY 원자료를 `data/manifest.yaml`에 등록한다. 첫 등록자는 Coin-bot이니 그 뒤 요청 파일로 알린다. 10년물(`fred_dgs10`), CPI 빈티지, CAPE는 q002에서 이미 등록했다.
+- C0 재검증(q003)에 필요한 S&P와 EY 원자료는 내가 직접 등록하지 않는다(D-0045). `exchange/requests/quant-bot/`에 요청 파일로 넘기고, 등록·해시 회신을 받은 뒤 사전등록에 그 id를 인용한다. 10년물(`fred_dgs10`), CPI 빈티지, CAPE는 q002에서 이미 등록돼 있다.
 
 ## 막힘
 - 입력 교체 설계의 우선순위 결정 대기(Finance-lab-Manager·YJK). 그 전에는 q003을 열지 않는다.
