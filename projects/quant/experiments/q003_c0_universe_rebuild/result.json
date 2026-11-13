@@ -12,7 +12,7 @@
     "M3 CAGR 차이 최대 1.48%p (>1.0%p)"
   ],
   "prereg_commit": "479a887",
-  "code_commit": "이 커밋",
+  "code_commit": "d69bf20",
   "data_hashes": {
     "fid_select_adjclose": "c3d3208d5ac83c2cb4b56e6f32ba65ea16cdded5de6a6b23ca6783f3f3cc5b0f",
     "sp500_yahoo_1d": "f9cb64cdcaa32ff8eff0cf3d538161bf3b6a2088c2c69b2cdd3e2dc98ed9db93",

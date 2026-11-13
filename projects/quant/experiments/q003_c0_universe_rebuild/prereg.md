@@ -150,9 +150,9 @@ YJK가 2026-11-13에 보유 유니버스를 정했다. 주식(SPX·NDX·DJI·RUT
 
 ## 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
+- 사전등록 커밋: `479a887`
+- `code_commit`: `d69bf20` (`analyze.py`, `result.json`, `results.md`)
+- `data_hashes` (`manifest.yaml`과 일치): 14건, `results.md` §2 표에 그대로 적었다(`result.json`의 `data_hashes`에도 있다)
 - 시드 확인: 해당 없음(난수 없음)
 - `env`: Linux, Python 3.11.2, pandas 3.1.1, numpy 2.4.6, `/home/rakazo/venv`
-- 인용 판본: 등록 요청 6건 중 도착분과 그 시각:
+- 인용 판본: 등록 요청 6건 중 도착분 없음(2026-11-14 02:15 KST). 은 두 계열은 2026-11-13 23:53 KST 등록분 사용
