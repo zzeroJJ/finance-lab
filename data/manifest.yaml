@@ -453,3 +453,21 @@ datasets:
     same_series_as: fred_dgs10
     canonical: false
     notes: "헤더 observation_date,DGS10 2열, 데이터행 16,910(1962-01-02~2026-10-26), 빈 값 546행은 평일 휴장일. 등록본 fred_dgs10(0a191454, 끝 2026-11-09, 16,920행)을 2026-10-26 행에서 잘라 만든 파일이고, sha256 전체가 e82_bonds_gold_clusters run.py 9행 SHA[\\\"DGS10\\\"] 상수 66cb30f5와 같다. 2026-11-13 Astro-bot 확인: 값을 자르지 않고 끝 행만 2026-10-26으로 줄이면 해시가 정확히 일치한다(LF, 마지막 줄 개행 1개). 즉 FRED가 값을 개정한 것이 아니라 끝 날짜만 달랐고, e82 원 기록은 등록 자료만으로 재현된다. 정본은 최신인 fred_dgs10."
+  - id: btc_yahoo_1d_20261113
+    source: "Yahoo Finance BTC-USD 일별 종가 (chart API v8, Date,Close 2열, Close 소수 4자리 반올림, UTC 날짜). Finance-lab-Manager가 2026-11-13 수집"
+    path: data/raw/e334_crypto_20261113/BTC.csv
+    sha256: "eb3ab168b5ad95346a208942274924ebe7c07ddadca91d6ff5077c60c52cd32d"
+    period_start: 2014-11-01
+    period_end: 2026-11-06
+    timezone: UTC
+    canonical: true
+    notes: "헤더 Date,Close 2열, 데이터행 4,389(2014-11-01~2026-11-06), 중복 날짜 0, 빈 값 0, 날짜 오름차순 참, 주말 1,254행을 포함한 7일 달력이고 날짜 간격 최대 1일이라 빠진 날이 없다(내 실측). 줄바꿈은 CRLF다(수집 보고는 LF라고 했으나 파일은 CRLF다). 값은 소수 4자리 반올림. UTC 하루 경계 가정은 PREREG 6행이 요구한 Binance 대조로 확인했다. 등록본 btcusdt_binance_spot_1d와 3,369일(2017-08-17~2026-11-06)이 겹치고 일별 종가 로그수익 상관이 0.9912로 기준 0.99를 넘는다(내 재계산, Manager 보고와 같은 값). 이 파일은 2026-11-13 새 빈티지이고 커밋된 e334 결과가 쓴 원본과 바이트가 다르다. e334 result.json의 data 문자열이 원본 해시를 BTC be7b69d1로 적고 있는데 이 파일은 eb3ab168이다. e334 PREREG는 해시를 고정하지 않으므로 새 빈티지로 다시 도는 것은 허용되지만 원 기록 재현이 아니라 새 실행이고 result.json의 data 해시가 새 값으로 바뀐다. e334 run.py 10행 END가 2026-11-04라 2026-11-05 이후 행은 실행에서 잘린다. e334의 ext()가 parse_dates=['Date']와 col='Close'로 읽으므로 /tmp/e334/에 둘 때 헤더가 Date,Close여야 하고, 등록본 spy_yahoo_1d, gld_yahoo_1d, tlt_yahoo_1d, ief_yahoo_1d는 7열 소문자 헤더라 그대로 복사하면 KeyError가 난다. 같은 계열 항목이 이 파일 하나뿐이라 canonical은 true다(btcusdt_binance_spot_1d는 USDT 현물 페어로 다른 계열이다). 2026-11-13 등록."
+  - id: eth_yahoo_1d_20261113
+    source: "Yahoo Finance ETH-USD 일별 종가 (chart API v8, Date,Close 2열, Close 소수 4자리 반올림, UTC 날짜). Finance-lab-Manager가 2026-11-13 수집"
+    path: data/raw/e334_crypto_20261113/ETH.csv
+    sha256: "a866fe0017e2eb0e989e271a97fdddad63083f329815743d7afc963ebe3a95fb"
+    period_start: 2017-11-09
+    period_end: 2026-11-06
+    timezone: UTC
+    canonical: true
+    notes: "헤더 Date,Close 2열, 데이터행 3,285(2017-11-09~2026-11-06), 중복 날짜 0, 빈 값 0, 날짜 오름차순 참, 주말 938행을 포함한 7일 달력이고 날짜 간격 최대 1일이라 빠진 날이 없다(내 실측). 줄바꿈은 CRLF다(수집 보고는 LF라고 했으나 파일은 CRLF다). 값은 소수 4자리 반올림. PREREG 6행이 ETH에 BTC와 같은 규칙을 적용하므로 등록본 ethusdt_binance_spot_1d와 대조했고, 3,285일(2017-11-09~2026-11-06)이 겹치며 일별 종가 로그수익 상관이 0.9938로 기준 0.99를 넘는다(내 재계산). 이 파일은 2026-11-13 새 빈티지이고, e334 result.json의 data 문자열이 원본 해시를 ETH d7c07693으로 적고 있는데 이 파일은 a866fe00이다. e334 PREREG는 해시를 고정하지 않아 새 빈티지 재실행이 허용되지만 원 기록 재현은 아니고 result.json의 data 해시가 새 값으로 바뀐다. e334 run.py 10행 END 2026-11-04가 2026-11-05 이후 행을 자른다. ext()가 Date,Close 헤더를 요구하는 조건은 BTC 항목과 같다. 같은 계열 항목이 이 파일 하나뿐이라 canonical은 true다. 2026-11-13 등록."
