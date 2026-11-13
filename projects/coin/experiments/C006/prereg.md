@@ -85,8 +85,12 @@ C005는 같은 거래소 조합(Binance 현물 + Binance UM)이었다. 두 다�
 
 ## 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `bb7f052`
+- `code_commit`: 이 커밋 (`projects/coin/experiments/C006/run_cross.py`), 실행 후 변경 없음
+- `data_hashes` (`manifest.yaml`과 일치): `btcusd_coinbase_1d` 0e7729f6…, `um_perp_klines_c004` e5a4065b…(트리), `um_funding_c004` acaa7597…(트리), `btcusdt_binance_spot_1d` dc6cdf9d…
+- 시드 확인(사전등록과 양방향 일치): `[20261114, 2101, 2102, 2103]` — p_boot 20261114, p_null 2101, 자기검정 2102·2103
+- `env`: Debian bookworm, Python 3.11.2 (`/home/rakazo/venv/bin/python`), pandas, numpy. LLM 미사용
+
+### 8.1 사후 주석. MDE 산식과 효과 주입 크기 정정 (2026-11-14, 기준 변경 아님)
+
+사전등록 §3의 `SE = √(1/n)`(MDE 0.31)은 틀렸다. 월 수익으로 계산한 연율 샤프의 표준오차는 `√(12/n)`이다. `n = 82`에서 `SE = 0.3825`, `MDE = 1.07`(iid), HAC 비율 1.523을 넣으면 `MDE = 1.63`이다. 정정이 등급을 낮추는 방향이라 사후 합리화가 아니다. 사전등록 §7의 "연율 샤프 목표 약 4.0"도 오기다. 4bp/일은 변동성 2.83%에서 샤프 0.27이다.
