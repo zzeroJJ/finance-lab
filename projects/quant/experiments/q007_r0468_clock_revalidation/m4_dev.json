@@ -1,0 +1,136 @@
+{
+  "dev": [
+    "1960-01-01",
+    "1989-12-31"
+  ],
+  "months": 359,
+  "states_none": 149,
+  "with_next_exc": 210,
+  "table": {
+    "00": {
+      "n": 37,
+      "mean_next_exc_pct": 0.421,
+      "bad": false
+    },
+    "01": {
+      "n": 27,
+      "mean_next_exc_pct": 1.282,
+      "bad": false
+    },
+    "02": {
+      "n": 40,
+      "mean_next_exc_pct": 0.065,
+      "bad": false
+    },
+    "10": {
+      "n": 7,
+      "mean_next_exc_pct": 2.781,
+      "bad": false
+    },
+    "11": {
+      "n": 17,
+      "mean_next_exc_pct": 1.07,
+      "bad": false
+    },
+    "12": {
+      "n": 12,
+      "mean_next_exc_pct": 0.059,
+      "bad": false
+    },
+    "20": {
+      "n": 34,
+      "mean_next_exc_pct": 0.429,
+      "bad": false
+    },
+    "21": {
+      "n": 10,
+      "mean_next_exc_pct": 0.848,
+      "bad": false
+    },
+    "22": {
+      "n": 26,
+      "mean_next_exc_pct": -1.408,
+      "bad": true
+    }
+  },
+  "orig_set": [
+    "02",
+    "22"
+  ],
+  "my_set": [
+    "22"
+  ],
+  "same": false,
+  "vintage_first": {
+    "INDPRO": {
+      "first_realtime": "1927-01-26",
+      "vintages": 1224
+    },
+    "CPI": {
+      "first_realtime": "1972-07-21",
+      "vintages": 669
+    }
+  },
+  "note": "CPI 등록본 최초 빈티지가 1994-02-17이라 DEV 구간의 as-of 빈티지가 없다. asof_levels는 그 경우 최초 빈티지를 쓰므로 DEV 상태는 1994년 공개 시점의 개정치로 만들어진다. INDPRO는 1927년부터 빈티지가 있어 DEV에서도 당시 공개치에 가깝다.",
+  "variant_shiller_cpi": {
+    "dev": [
+      "1960-01-01",
+      "1989-12-31"
+    ],
+    "months": 359,
+    "states_none": 0,
+    "with_next_exc": 359,
+    "table": {
+      "00": {
+        "n": 51,
+        "mean_next_exc_pct": 0.688,
+        "bad": false
+      },
+      "01": {
+        "n": 69,
+        "mean_next_exc_pct": 0.916,
+        "bad": false
+      },
+      "02": {
+        "n": 45,
+        "mean_next_exc_pct": 0.056,
+        "bad": false
+      },
+      "10": {
+        "n": 12,
+        "mean_next_exc_pct": 2.431,
+        "bad": false
+      },
+      "11": {
+        "n": 32,
+        "mean_next_exc_pct": 0.286,
+        "bad": false
+      },
+      "12": {
+        "n": 31,
+        "mean_next_exc_pct": 0.57,
+        "bad": false
+      },
+      "20": {
+        "n": 42,
+        "mean_next_exc_pct": 0.518,
+        "bad": false
+      },
+      "21": {
+        "n": 34,
+        "mean_next_exc_pct": 1.101,
+        "bad": false
+      },
+      "22": {
+        "n": 43,
+        "mean_next_exc_pct": -1.654,
+        "bad": true
+      }
+    },
+    "my_set": [
+      "22"
+    ],
+    "note": "CPI만 Shiller 월별 NSA 계열로 바꾼 변형. INDPRO는 빈티지 그대로. 정의가 달라 판정에 쓰지 않는다.",
+    "same_as_orig": false
+  }
+}

@@ -7,8 +7,9 @@ import numpy as np
 import pandas as pd
 import sys
 
-Q6D = Path("/home/rakazo/finance-lab/projects/quant/experiments/q006_candidate_reverification")
-Q7D = Path("/home/rakazo/finance-lab/projects/quant/experiments/q007_r0468_clock_revalidation")
+REPO = Path(__file__).resolve().parents[4]
+Q6D = REPO / "projects/quant/experiments/q006_candidate_reverification"
+Q7D = REPO / "projects/quant/experiments/q007_r0468_clock_revalidation"
 sys.path.insert(0, str(Q6D))
 
 
@@ -124,7 +125,7 @@ out["M6_cut50_latest"] = {"cagr": m6["cagr"], "mdd": m6["mdd"]}
 
 # M7 바이앤홀드 (정본 규칙 b1_benchmark)
 import csv, os
-RAW = "/home/rakazo/finance-lab/data/raw"
+RAW = str(REPO / "data/raw")
 def loadpx(n):
     d = {}
     for r in csv.DictReader(open(os.path.join(RAW, n), encoding="utf-8")):
@@ -141,14 +142,14 @@ w_hold = [d for d in days if HOLD[0] <= d <= HOLD[1]]
 b0d = [d for d in sorted(spx) if HOLD[0] <= d <= HOLD[1]]
 
 
-def bh(dd, bond):
+def bh(dd, bond, w0=0.6):
     me = []
     for i in range(1, len(dd)):
         if dd[i][:7] != dd[i - 1][:7]:
             me.append(i - 1)
     reb = set(i for i in me)
     v = 1.0 - 0.0005
-    ww = 0.6
+    ww = w0
     vals = [v]
     prev = dd[0]
     for t in range(1, len(dd)):
@@ -158,9 +159,9 @@ def bh(dd, bond):
         v = vs + vb
         ww = vs / v
         if t in reb:
-            tr = abs(ww - 0.6) + abs((1 - ww) - 0.4)
+            tr = abs(ww - w0) + abs((1 - ww) - (1 - w0))
             v *= 1 - 0.0005 * tr
-            ww = 0.6
+            ww = w0
         vals.append(v)
         prev = d
     yrs = (len(vals) - 1) / 252.0
@@ -172,7 +173,7 @@ def bh(dd, bond):
     return round(cagr, 2), round(mdd * 100, 2), dd[0], dd[-1]
 
 
-out["M7_B0_hold"] = bh(b0d, {d: 1.0 for d in b0d})[:2] + (b0d[0], b0d[-1])
+out["M7_B0_hold"] = bh(b0d, {d: 1.0 for d in b0d}, w0=1.0)[:2] + (b0d[0], b0d[-1])
 out["M7_B1_ief_window"] = bh(w_hold, ief) if len(w_hold) > 300 else None
 
 q7res = json.loads((Q7D / "result.json").read_text())

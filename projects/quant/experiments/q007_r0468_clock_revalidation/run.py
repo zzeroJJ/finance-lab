@@ -12,12 +12,13 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-Q6 = Path("/home/rakazo/finance-lab/projects/quant/experiments/q006_candidate_reverification")
+REPO = Path(__file__).resolve().parents[4]  # finance-lab 루트. 클론 경로에 의존하지 않는다
+Q6 = REPO / "projects/quant/experiments/q006_candidate_reverification"
 sys.path.insert(0, str(Q6))
 import analyze as A  # noqa: E402
 import run as Q6RUN  # noqa: E402
 
-RAW = Path("/home/rakazo/finance-lab/data/raw")
+RAW = REPO / "data/raw"
 KS = A.KS
 HOLD = ("1990-01-02", "2026-08-31")
 DEV = ("1960-01-01", "1989-12-31")
