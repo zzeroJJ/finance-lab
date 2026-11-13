@@ -631,3 +631,69 @@ datasets:
     frequency: daily
     canonical: true
     notes: "헤더 date,open,high,low,close,volume 6열, 데이터행 4,134(2015-07-20~2026-11-12), LF, 오름차순, 중복 날짜 0, 빈 값 0, 거래량 0인 행 0. UTC 00:00 마감 봉 종가이고 조정 없음(현물). Coinbase Exchange 캔들 API가 300봉 상한이라 200일씩 나눠 받았다. 이 API의 BTC-USD 첫 봉은 2015-07-20이고 그 이전은 벤더가 주지 않는다(2015-01 개장과 무관). 2026-11-13 봉은 수집 시각 01:20 KST가 UTC 2026-11-13 16:20이라 미완성이라 뺐다. C005 교차 거래소 확장용. 재현은 data/fetch/fetch_manager_coinbase.py. 2026-11-14 Finance-lab-Manager 등록."
+  - id: spgsci_yahoo_1d
+    source: "Yahoo Finance chart API v8 / ^SPGSCI (S&P GSCI 지수, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
+    path: data/raw/spgsci_yahoo_1d.csv
+    sha256: "83097e40b1daae893cf6781bc04e7a35732a3ea62e1d7ed91fe759eba18fff22"
+    period_start: 1984-01-03
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: index_points
+    frequency: daily
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 데이터행 10,800(1984-01-03~2026-11-12), 중복 날짜 0, 빈 값 0. 지수라 adjclose가 close와 같고(10,800행 전부) volume도 10,800행 전부 0이므로 거래량 쓰는 계산에 넣지 않는다. 2026-11-13 봉은 미국 장중 수집이라 뺐다. 보관소 0001_quant results/runs/_fam90/data/SPGSCI.csv와 겹치는 10,784행이 값 단위로 전부 같다. _inst88/data/SPGSCI.csv는 마지막 행 2026-10-21만 다른데(내 값 743.1800, 그 파일 742.4371) 그 파일의 마지막 봉이 장중 스냅숏이라 그렇고, 이 파일은 _fam90과 같다. 요청서의 1984~ 시작이 맞다. C4/R0496 TSMOM 5자산 중 하나. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q006.py."
+  - id: dxy_yahoo_1d
+    source: "Yahoo Finance chart API v8 / DX-Y.NYB (미 달러지수, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
+    path: data/raw/dxy_yahoo_1d.csv
+    sha256: "64d4eaae2b4bed35609efa053dff9eb696abd42f10cffd120745709424ce4429"
+    period_start: 1971-01-04
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: index_points
+    frequency: daily
+    canonical: true
+    notes: "헤더 7열 소문자, LF, 오름차순. 데이터행 14,185(1971-01-04~2026-11-12), 중복 날짜 0, 빈 값 0. 지수라 adjclose가 close와 같다(14,185행 전부). volume은 14,183행이 0이고 2행만 값이 있다(2015-01-22 14,290,000 / 2015-01-27 9,000,000). 벤더가 이 두 날만 거래량을 붙인 것이므로 거래량은 쓰지 않는다. 2026-11-13 봉은 뺐다. 보관소 0001_quant results/runs/_inst88/data/DX-Y.NYB.csv와 겹치는 14,169행 중 14,168행이 같고, 다른 1행은 그 파일의 마지막 봉 2026-10-21이다(내 값 101.7800, 그 파일 101.6810). 그 행이 장중 스냅숏이다. results/runs/_r98/inputs/dxy_daily.csv와는 14,171행이 겹치고 다른 1행도 그 파일 마지막 봉 2026-10-23이다. 요청서의 1971~ 시작이 맞다. C4/R0496 TSMOM 5자산 중 하나. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q006.py."
+  - id: dbc_yahoo_1d
+    source: "Yahoo Finance chart API v8 / DBC (Invesco DB Commodity Index Tracking Fund, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
+    path: data/raw/dbc_yahoo_1d.csv
+    sha256: "420bfea37d2659b3272f87ef3f1222961c82dce336dac0d677e84f9c3ee774df"
+    period_start: 2006-02-06
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd_per_share
+    frequency: daily
+    canonical: true
+    notes: "헤더 7열 소문자, LF, 오름차순. 데이터행 5,226(2006-02-06~2026-11-12), 중복 날짜 0, 빈 값 0, 거래량 0인 행 0. 분배금이 있어 adjclose가 close와 다른 행이 5,001이고 같은 행이 225다(마지막 분배 이후). 총수익률을 내려면 adjclose를 써야 한다. 2026-11-13 봉은 뺐다. 보관소 0001_quant results/runs/_etf_tsmom/data/yahoo_DBC.json(2026-10-16까지 5,207행)과 겹치는 5,207행의 close가 전부 같고, adjclose는 최대 상대차 3.4e-07로 반올림 폭이다(새 분배 없음). C4/R0273 슬리브. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q006.py."
+  - id: bwx_yahoo_1d
+    source: "Yahoo Finance chart API v8 / BWX (SPDR Bloomberg International Treasury Bond ETF, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
+    path: data/raw/bwx_yahoo_1d.csv
+    sha256: "23d4b3f076cb4e96b364063979ccd63ae4f641c27249e62384adcfc84e192de6"
+    period_start: 2007-10-11
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd_per_share
+    frequency: daily
+    canonical: true
+    notes: "헤더 7열 소문자, LF, 오름차순. 데이터행 4,803(2007-10-11~2026-11-12), 중복 날짜 0, 빈 값 0, 거래량 0인 행 0. 분배금이 있어 adjclose와 close가 다른 행이 4,794이고 같은 행은 마지막 9행(2026-11-02~2026-11-12)이다. 총수익률에는 adjclose를 쓴다. 2026-11-13 봉은 뺐다. 보관소 0001_quant results/runs/_etf_tsmom/data/yahoo_BWX.json(2026-10-16까지 4,784행)과 겹치는 4,784행의 close는 전부 같지만 adjclose는 전 행이 1.00210~1.00211배다. 2026-10-16 이후 분배가 한 번 있어 과거 조정계수가 다시 매겨진 것이고, 그 분배는 이 파일의 2026-11-02~2026-11-12 9행이 adjclose == close인 것과 맞는다. 옛 JSON의 adjclose로 낸 누적수익률과 이 파일의 것이 겹침 구간 전체에서 0.21% 어긋난다(연율이 아니라 누적). 옛 실행을 재현할 때 어느 쪽을 쓰는지 적어야 한다. C4/R0273 슬리브. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q006.py."
+  - id: uso_yahoo_1d
+    source: "Yahoo Finance chart API v8 / USO (United States Oil Fund, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
+    path: data/raw/uso_yahoo_1d.csv
+    sha256: "9f680c088efafbb4d7ef51ce9015c7e06efef7cb55df852761178989b758bdc9"
+    period_start: 2006-04-10
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd_per_share
+    frequency: daily
+    canonical: true
+    notes: "헤더 7열 소문자, LF, 오름차순. 데이터행 5,182(2006-04-10~2026-11-12), 중복 날짜 0, 빈 값 0, 거래량 0인 행 0. 이 파일은 adjclose가 close와 5,182행 전부 같다. 즉 이 벤더 이력에는 분배가 잡혀 있지 않다. 값은 분할 조정이 들어간 연속 계열이라 첫 봉이 544.16달러인데 이는 2020-04-29 1:8 병합 이전 가격에 8을 곱한 값이므로 액면 그대로 읽으면 안 된다. 2020-04-29 전후에 인위적 점프는 없다(2020-04-28 17.04, 2020-04-29 18.00). 2026-11-13 봉은 뺐다. 보관소 0001_quant results/runs/_etf_tsmom/data/yahoo_USO.json(2026-10-16까지 5,163행)과 겹치는 5,163행의 close·adjclose가 전부 같다. 같은 계열의 다른 티커(USL, DBO)는 등록하지 않았다. C4/R0273 슬리브. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q006.py."
+  - id: french_12_industry_daily
+    source: "Ken French Data Library 12_Industry_Portfolios_daily_CSV.zip (벤더 원본 zip 바이트, 가공 없음). Finance-lab-Manager가 2026-11-14 01:51 KST 수집"
+    path: data/raw/french_12_industry_daily.zip
+    sha256: "d11f87b42f301ea931d1ddc823d3e2125aba4c8310eeeec43f96554e98b1ebb4"
+    period_start: 1926-07-01
+    period_end: 2026-09-30
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    canonical: true
+    notes: "zip 안에 12_Industry_Portfolios_Daily.csv 하나. 202609 CRSP 판본이고(zip 첫 줄 'This file was created using the 202609 CRSP database.'), 마지막 값 날짜가 2026-09-30이다. 워싱턴 대학 배포본이라 요청서의 2026-11-12에서 자를 것이 없다. 이 파일은 두 절이다. 위가 가치가중(VW), 아래가 동일가중(EW)이고 각 절 26,338행(둘 다 1926-07-01~2026-09-30)이다. 전체 52,692줄을 그대로 세면 행이 두 배가 되므로, 쓰는 쪽은 'Average Equal Weighted Returns' 제목 줄 앞까지만 읽어야 한다. R0563 원 정의(10업종 상위 5)는 VW 절을 쓴다. 같은 방식으로 등록한 french_49_industry_daily와 같은 판본·같은 기간이다. 12업종은 NoDur Durbl Manuf Enrgy Chems BusEq Telcm Utils Shops Hlth Money Other. 값은 월중 일별 수익률(%)이고 지수 수준이 아니다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q006.py."

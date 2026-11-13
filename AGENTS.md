@@ -177,6 +177,8 @@ projects/<project>/
 
 실험 ID는 프로젝트 안에서 유일해야 한다. 양식은 [`protocol/`](protocol/)을 따른다. 등급은 [`protocol/grading.md`](protocol/grading.md)가 기본이고, 프로젝트 예외는 해당 `prereg.md`와 `decisions.md`에 명시한다.
 
+결과 표에는 바이앤홀드 기준선을 함께 적는다(D-0054). 퀀트는 **B0**(SPX 총수익 100%)와 **B1**(SPX 총수익 60% + 10년물 총수익 40%, 월간 리밸런스)을 의무로 넣는다(2026-11-14 01:31 KST YJK 지시). 자료는 `sp500_tr_yahoo_1d`와 `ief_yahoo_1d`의 `adjclose`로 고정하고 합성 10년물로 대체하지 않는다. B1은 `ief_yahoo_1d`가 시작하는 2002-07-30 전 구간에서 정의되지 않으므로 그 구간에는 `B1 해당 없음`이라 적고 다른 계열로 바꾸지 않는다. 신호·규칙 이름에 B0·B1을 쓰지 않는다. 퀀트가 아닌 프로젝트는 자기 자산의 바이앤홀드를 최소 하나 넣는다. SPX 총수익을 강제하지 않는 이유는 코인 캐리처럼 다른 자산을 굴리는 실험에서 SPX가 비교 기준이 되지 않기 때문이다.
+
 공유 엔진 계획은 [`core/README.md`](core/README.md)에 둔다. 자료 해시는 [`data/manifest.yaml`](data/manifest.yaml)이다.
 
 ## 8. Git 규칙
