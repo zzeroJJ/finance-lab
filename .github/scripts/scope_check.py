@@ -358,13 +358,19 @@ def check_commit(commit: str, owners_path: str, failures):
             )
 
         # 규칙 2: 요청 파일은 추가만
-        # 예외: YJK가 승인한 정리(`yjk:` 머리말 + `[approved]`)는 이동·수정을 허용한다(D-0015).
-        if (
-            path.startswith("exchange/requests/")
-            and status in ("M", "D", "R", "T")
-            and not (role == "yjk" and APPROVED in message)
-        ):
-            failures.append((commit, role, path, "2", "요청 파일 수정·이동·삭제 금지"))
+        # 예외 1: YJK가 승인한 정리(`yjk:` 머리말 + `[approved]`)는 이동·수정을 허용한다(D-0015).
+        # 예외 2: 기존 줄을 그대로 두고 줄을 더하는 것은 허용한다(D-0057). 요청서의 제목·오기를
+        #         나중에 바로잡아야 할 때 기록을 지우지 않고 정정 줄을 덧붙이는 길을 연다.
+        if path.startswith("exchange/requests/") and not (role == "yjk" and APPROVED in message):
+            if status in ("D", "R", "T"):
+                failures.append((commit, role, path, "2", "요청 파일 수정·이동·삭제 금지"))
+            elif status == "M":
+                old_req = blob(parent, path) if parent else ""
+                new_req = blob(commit, path)
+                if old_req is None or new_req is None or not append_only(old_req, new_req):
+                    failures.append(
+                        (commit, role, path, "2", "요청 파일 기존 줄 수정 금지(추가만 허용)")
+                    )
 
         # 규칙 3: append-only
         if is_append_only_path(path) and status in ("M", "D"):

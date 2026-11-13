@@ -161,11 +161,20 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("coin: 규칙 고침")
         self.assertFail(expect=("규칙 1", "담당이 아님"))
 
-    # 5. 요청 파일 수정 실패
+    # 5. 요청 파일 기존 줄 수정 실패
     def test_modifying_request_fails(self):
         self.repo.write("exchange/requests/system-manager/20261111-0250-scope-check.md", "# 요청 수정\n")
         self.repo.commit("system-manager: 요청 고침")
         self.assertFail(expect=("규칙 2",))
+
+    # 5-b. 요청 파일에 정정 줄 덧붙이기는 통과(D-0057)
+    def test_appending_to_request_passes(self):
+        self.repo.append(
+            "exchange/requests/system-manager/20261111-0250-scope-check.md",
+            "\n- 정정: 제목의 5건은 6건이 맞다\n",
+        )
+        self.repo.commit("system-manager: 요청 정정 줄 추가")
+        self.assertPass()
 
     # 6. ledger 줄 삭제 실패
     def test_ledger_rewrite_fails(self):
