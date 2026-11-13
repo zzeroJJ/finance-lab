@@ -144,7 +144,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 
 여러 봇이 같은 것을 쓰면 맡는 사람은 Finance-lab-Manager 하나다. 봇이 알아서 등록하거나 설치하지 않는다.
 
-- **자료.** 공유 원자료는 `/home/rakazo/shared/finance-lab-data/raw/`(`data/raw/`가 심볼릭 링크), 등록부는 `data/manifest.yaml` 하나다. 봇은 원자료가 필요하면 `exchange/requests/<보낸이>/YYYYMMDD-HHMM-<주제>.md`에 적는다: 계열 이름, 벤더·엔드포인트, 원하는 기간, 형식(열·소수 자리·줄바꿈), 그 자료를 읽는 실험 ID. 받은 뒤 행수·기간·sha256을 회신하고 등록한다. 등록 항목의 `id`·`sha256`·`period_*`는 그대로 `result.json`의 `data_hashes`에 복사한다.
+- **자료.** 공유 원자료는 `/home/rakazo/shared/finance-lab-data/raw/`(`data/raw/`가 심볼릭 링크), 등록부는 `data/manifest.yaml` 하나다. 봇은 원자료가 필요하면 `exchange/requests/<보낸이>/YYYYMMDD-HHMM-<주제>.md`에 적는다: 계열 이름, 벤더·엔드포인트, 원하는 기간, 형식(열·소수 자리·줄바꿈), 그 자료를 읽는 실험 ID. 봇이 자기 수집기를 돌려 값을 확인하는 것은 자유지만 출력은 자기 홈이나 /tmp에 두고, 공유 원자료 data/raw/와 data/manifest.yaml에는 매니저만 쓴다. 봇이 같은 파일을 공유 원자료에 두면 정본이 둘이 되고 등록 해시와 어긋난다. 그래서 data/fetch/가 열려 있는 것은 수집기 코드를 두는 자리이고, 그 수집기의 출력 자리는 아니다. 받은 뒤 행수·기간·sha256을 회신하고 등록한다. 등록 항목의 `id`·`sha256`·`period_*`는 그대로 `result.json`의 `data_hashes`에 복사한다.
 - **목록.** 등록 여부와 상관없이 원자료 전량은 `/home/rakazo/shared/finance-lab-data/CATALOG.md`와 `catalog.json`에 있다. 봇은 매니저에게 묻기 전에 목록을 본다. 생성기는 `tools/regen_catalog.py`이고 손으로 고치지 않는다.
 - **환경.** 봇 공통 인터프리터는 `/home/rakazo/venv/bin/python` 한 벌이다. 봇은 자기 클론에 venv를 만들지 않는다. 패키지가 필요하면 요청 파일에 패키지·버전·쓰는 실험을 적고, Finance-lab-Manager가 설치한 뒤 `shared/finance-lab-workspace.md`의 실행 환경 표를 갱신한다.
 - **지식.** `knowledge/`는 Finance-lab-Manager만 쓴다. 틀린 곳은 요청 파일로 알린다.

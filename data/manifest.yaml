@@ -481,3 +481,25 @@ datasets:
     timezone: mixed
     period_note: "구간은 15파일의 합집합이다. 가장 이른 1980-01-02 gsptse, 가장 늦은 2026-11-13은 14파일이고 gsptse만 2026-11-12에서 끝난다. 파일별 시작은 gsptse 1980-01-02, n225 1980-01-04, ftse 1984-01-03, hsi 1986-12-31, gdaxi 1987-12-30, sti 1987-12-28, fchi 1990-03-01, ssmi 1990-11-09, aex 1992-10-12, axjo 1992-11-22, bvsp 1993-04-27, ibex 1993-07-12, ks11 1996-12-11, bsesn 1997-07-01, twii 1997-07-02다."
     notes: "헤더 Date,Open,High,Low,Close,Volume 6열, 무조정(지수 현물), 소수 4자리, LF. 행수는 ftse 10,830, gdaxi 9,832, fchi 9,324, aex 8,700, ibex 8,451, ssmi 9,044, axjo 8,591, gsptse 11,769, n225 11,523, ks11 7,365, bsesn 7,235, twii 7,196, hsi 9,840, sti 9,717, bvsp 8,311이다. 중복 날짜 0, 빈 값 0, 날짜 오름차순 15파일 전부 참(내 실측). astro e307 run.py 11행 IDX 15개 이름과 파일명이 그대로 맞고, 같은 파일들이 e312 e313 e316 vol.py의 IDXV(그 15개 중 10개)에도 쓰인다. 그래서 ETF 쪽 ew_etf_bundle_1d_20261113과 함께 e307 계열의 입력이 이 트리로 채워진다. 거래량 0인 날의 비중이 파일마다 크게 다르다(0이 아닌 비율): ks11 1.000, gsptse 0.897, twii 0.811, bsesn 0.793, ibex 0.761, gdaxi 0.697, ssmi 0.664, sti 0.658, ftse 0.650, aex 0.650, hsi 0.634, fchi 0.598, bvsp 0.595, n225 0.518, axjo 0.274. axjo는 4분의 3이 0이므로 거래량을 쓰는 실험은 0 처리 규칙을 사전등록에 먼저 적어야 한다. 기존 global_index_bundle_20261022와의 관계: 그쪽은 모양이 섞인 보관용 묶음(5열 13개, 2열 일별 4개, 2열 월별 11개, brent 1개, 끝 2026-10-22)이고 이쪽은 일별 OHLCV 15개로 모양이 하나다. 겹치는 12개(aex axjo bsesn bvsp fchi gsptse hsi ibex ks11 ssmi sti twii)는 같은 Yahoo 계열의 다른 추출이고, 그쪽에서 2열 종가 전용이던 ftse gdaxi n225가 이쪽에는 시가·거래량까지 있다. 그래서 계열의 판본 관계가 아니라 구성이 다른 별개 묶음으로 보고 same_series_as를 걸지 않는다(D-0036 결정 4의 판본 조건에 해당하지 않는다). S&P 500(gspc)은 이 트리에 넣지 않았다. e307은 신호를 e31 경로의 gspc에서 읽고 그것은 sp500_yahoo_1d_20261022로 이미 등록돼 있다. 수집 조건: period1을 음수 epoch로 주면 이 IP에서 429가 나고 315532800(1980-01-01)부터 주면 통과했다. urllib은 429인데 curl은 통과했다(D-0040의 S&P 수집과 같은 현상). 원본 /tmp/e307은 2026-10-31 수집이라 이 파일들은 새 빈티지이고, e307 계열 재실행은 원 기록 재현이 아니라 새 실행이다. 이 트리는 등록 시점에 e307 계열 어느 result.json도 가리키지 않는다. 2026-11-13 등록."
+  - id: slv_yahoo_1d
+    source: "Yahoo Finance chart API / SLV (iShares Silver Trust, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-13 수집"
+    path: data/raw/slv_yahoo_1d.csv
+    sha256: "bde60c8c93775389dd060aea946df112a79b27f4936ee8f37c4c8b2b15bdeb6e"
+    period_start: 2006-04-28
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd
+    frequency: daily
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 데이터행 5,169(2006-04-28~2026-11-12), 중복 날짜 0, 빈 값 0(내 실측). 분배금이 없어 5,169행 전부 adjclose가 close와 같다(내 실측). 그래서 이 파일로 내는 총수익률은 가격수익률과 같고 운용보수는 이미 값 안에 반영돼 있다. 상장이 2006-04-28이라 그 이전 봉은 없다. 2026-11-13 23:53 KST에 받았는데 그 시각이 미국 장중(09:53 ET)이라 2026-11-13 봉은 뺐고, 그래서 period_end가 2026-11-12다. 요청서 exchange/requests/quant-bot/20261113-2348-quant-silver-data.md는 첫 봉을 2006-05-01로 적었으나 실측 첫 봉은 2006-04-28이다(설명 차이일 뿐 값 차이는 없다. 요청서가 본 Yahoo 응답의 첫 봉이 05-01이었다면 period1 조건이 달랐던 것이다). 등록 전에 은 계열 항목은 매니페스트에 없었다. 같은 계열 항목이 이 파일 하나뿐이라 canonical은 true다. 2026-11-13 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_silver.py."
+  - id: si_f_yahoo_1d
+    source: "Yahoo Finance chart API / SI=F (COMEX 은 선물 연속, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-13 수집"
+    path: data/raw/si_f_yahoo_1d.csv
+    sha256: "bcde30e3db59d89a1d281ca8084875285985ec50c72d430bb1d1cc0bbd11ad9d"
+    period_start: 2000-08-30
+    period_end: 2026-11-12
+    timezone: America/New_York
+    unit: usd_per_oz
+    frequency: daily
+    canonical: true
+    notes: "헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 데이터행 6,578(2000-08-30~2026-11-12), 중복 날짜 0, 빈 값 0(내 실측). 6,578행 전부 adjclose가 close와 같다(내 실측). 선물 연속물이라 롤 조정은 벤더 기본값이고, 롤 비용을 따로 재려면 개별 계약물이 필요해 이 파일로는 못 낸다. SLV와 같은 은 노출이지만 ETF와 선물이라 같은 계열의 판본이 아니므로 slv_yahoo_1d와 same_series_as를 걸지 않는다(D-0036 결정 4의 판본 조건에 해당하지 않는다). 거래량은 벤더가 계약 단위로 주지 않아 745행이 0이고 값 자체도 들쭉날쭉하다(최근 30봉 중앙값 21). 거래량을 쓰는 계산에는 넣지 않는다. 현물 환율 표기 XAGUSD=X는 2026-11-13 23:45 KST에 404라 후보에서 뺐다. 2026-11-13 23:53 KST에 받았는데 그 시각이 미국 장중(09:53 ET)이라 2026-11-13 봉은 뺐고, 그래서 period_end가 2026-11-12다. 요청서는 첫 봉을 2000-09-01로 적었으나 실측 첫 봉은 2000-08-30이다. 2026-11-13 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_silver.py."
