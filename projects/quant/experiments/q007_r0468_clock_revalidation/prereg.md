@@ -81,3 +81,8 @@
 ## 8. 실행 기록 (D-0047)
 
 실행 커밋 해시와 코드 해시는 결과 커밋에 적는다. 이 칸은 실행 뒤에 채운다.
+
+- 실행 일시: 2026-11-14 02:50 KST. 결과 커밋: 이 커밋.
+- 코드 해시: run.py sha256 6b45d422…a920, m5_m9.py 344d3d18…b9f0.
+- 입력 판본: indpro_alfred_vintages sha256 b0b91d2e…abcd5(매니페스트 등록 판본), cpiaucsl_alfred_vintages, sp500_tr_yahoo_1d.
+- 결과: results.md, result.json. 판정 재현.
