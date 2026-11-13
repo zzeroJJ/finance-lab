@@ -415,3 +415,12 @@ datasets:
     timezone: America/New_York
     canonical: true
     notes: "헤더 observation_date,DGS30, 데이터행 12,976(1977-02-15~2026-11-10), 중복 날짜 0, 빈 값 546행. 빈 값 546행은 전부 평일 휴장일이고 주말 행은 한 행도 없다(FRED가 휴장일을 빈칸으로 둔 그대로, '.' 표기는 0행). 값은 연율 퍼센트다. 2026-11-13 수집. dgs2_fred와 같은 방식(FRED 원본 그대로, 재가공 없음)이다."
+  - id: dji_yahoo_1d
+    source: "Yahoo Finance ^DJI 일별 OHLC (chart API v8, e01_gann_seasonal fetch() 규칙, Open·High·Low·Close 4자리 반올림)"
+    path: data/raw/e01_gann_dji_20261113/dji.csv
+    sha256: "df37ca2bf96fe27a7b62f10a89cd926e4a023ff9e67cf341b2938ba7a8c16a1a"
+    period_start: 1992-01-02
+    period_end: 2026-10-22
+    timezone: America/New_York
+    canonical: true
+    notes: "헤더 Date,Open,High,Low,Close 5열, 데이터행 8,764(1992-01-02~2026-10-22), 중복 날짜 0, 빈 값 0, adjclose 열 없음. ^DJI는 가격지수라 배당 조정이 없고, 이 파일의 첫 봉이 1992-01-02다. sha256이 e43_opex_weeks run.py의 SHA_DJI 상수 df37ca2b와 바이트 단위로 같아 e43이 상수를 바꾸지 않고 재현된다. 2026-11-13 수집."
