@@ -6,7 +6,7 @@ updated: 2026-11-13
 # 마이너 트레이딩 전략 리서치 — 상태
 
 > 요약: 이관 후보 51건(PASS 1, WATCH(강) 36, WATCH 14). 자료원 지도 결과 31건은 저장소 커밋 자료만 쓰고, 20건은 저장소에 없는 자료를 읽는다. 전부 이관(재검증 전).
-> 이번 초점: A5(e42 환율·원유·금)·B7(SPY·GLD·TLT·IEF·DGS30)·B10(FOMC 일정) 등록과 DJI 확보까지 끝냈다. e43 입력은 전부 갖춰졌고, e78 NEW 9시장은 신빈티지·merv 절단으로 재현 불가로 기록했다. 남은 것은 B5(EW 20종 OHLC)다.
+> 이번 초점: A5(e42 환율·원유·금)·B7(SPY·GLD·TLT·IEF·DGS30)·B10(FOMC 일정)·B5(EW 20종 + SPY) 등록과 DJI 확보까지 끝냈다. e43 입력은 전부 갖췄고, e78 NEW 9시장은 신빈티지·merv 절단으로 재현 불가로 기록했다. e334는 Yahoo BTC-USD·ETH-USD 수집과 DGS10 새 빈티지 판단이 남았다.
 > 열린 후보: 51건(PASS 1 = e143) + 구엔진 참고 27건(현재 게이트 아님).
 
 ## 목표
@@ -31,9 +31,12 @@ updated: 2026-11-13
 - 실행 환경은 풀렸다. `/home/rakazo/venv/bin/python`에 pandas 3.1.1, numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2, ephem 4.2.1, PyYAML 6.0.3이 들어 있다(Finance-lab-Manager 설치, 2026-11-13). astro 실험은 이 인터프리터로 돈다. `python3`에는 pandas가 없다.
 - e143 재현은 YJK 보류(2026-11-12 01:18 KST)다. 해제 지시 전에는 착수하지 않는다. e143은 A1과 A2만 쓰므로 자료 등록만 끝나면 재현 경로는 갖춰진다.
 
+- 2026-11-13 B5 등록(Finance-lab-Manager 수집, YJK 지시분): `ew_etf_bundle_1d_20261113` 트리 22파일(CSV 21 + `hashes.csv`), 트리 해시 `110a927a`. EW 20종 국가 ETF + SPY, 헤더 `Date,Open,High,Low,Close,Volume` 6열 무조정 소수 4자리. 행수 EW 17개 7,715(1996-03-18~2026-11-12), EWY 6,666, EWT 6,637, EWZ 6,623, SPY 8,506(1993-01-29~). 21개 해시를 다시 계산해 `hashes.csv`와 전부 일치시켰고, OHLC 결측 0·중복 날짜 0·범위 밖 0·날짜 오름차순 참을 확인했다. 거래량 0인 날이 EWK 258, EWO 250, EWD 123, EWN 114, EWP 111, EWC 104 등 1996년 초 구간에 있다(EWJ·SPY 0). SPY.csv는 등록본 `spy_yahoo_1d`와 날짜 전부 같고 OHLC 최대 차 5e-05(반올림), 거래량 차 0이지만 헤더가 대문자이고 adjclose 열이 없어 e307 코드가 등록본으로는 안 돌아간다. 그래서 폴더 하나(트리)로 넣고 개별 20개 id는 만들지 않았다. Manager 스니펫의 `spy_yahoo_1d` id는 기존 항목과 중복이었다. e307 `run.py` DATA는 "yfinance OHLC /tmp/e307 (2026-10-31 내려받음)"으로 해시를 단언하지 않고 PREREG에도 고정 해시가 없어, 2026-11-13 새 빈티지 재실행은 원 기록 재현이 아니라 새 실행이다. 매니페스트 49 -> 50항목, `--check` 50건(단일 46, 트리 4) 실패 0 중복 0, `verify_hashes --all` 50 ok 0 bad 0 skip, YAML 50 = 정규식 50.
+- 2026-11-13 DGS10 전제 정정. `66cb30f5`는 e82_bonds_gold_clusters `run.py` 9행 `SHA` 상수이고, 그 파일은 e82 실험 폴더의 `data/DGS10.csv`(로더가 컬럼을 d,v로 바꿔 읽는 2열 파일)다. `/tmp/e192/DGS10.csv`도 아니고 e334의 요구값도 아니다. e334 `run.py` 18행은 `dgs10()`이 돌려주는 `S10`을 `DATA` 문자열에 넣지 않아 DGS10 해시를 단언하지 않는다. 즉 "e334가 요구하는 66cb30f5"는 내가 만든 잘못된 연결이고, e334 재실행에 필요한 것은 해시 고정이 아니라 새 빈티지임을 notes에 적는 일이다. 또 "FRED는 빈티지를 고정 제공하지 않는다"는 Manager 서술은 틀렸다. ALFRED가 `realtime_start`·`realtime_end`로 빈티지를 보관하고, 이 저장소에도 `cpiaucsl_alfred_vintages.csv`(4열, `realtime_start,realtime_end,observation_date,value`)가 이미 있다. 다만 ALFRED 그래프 CSV는 이 환경에서 404(봇 차단)였고 API는 키가 필요해, 지금 바로 받을 수는 없다. e82의 옛 바이트는 실험 폴더 자료가 없어 복구 불가다.
+
 ## 막힘
-- A 묶음 등록은 승인·완료됐다(Coin-bot 답 `a6add4b`, 등록 `01c2733`·`7b76272`, A3 판본 추가, D-0038 대응 `b8f883a`). `data/manifest.yaml`은 지금 49개 항목이고 astro 자료는 20건이다(A1 파일, A2 트리, A3 판본 2, brent, A5 8, B7 5, DJI, FOMC 일정). 정본 세 항목에 `canonical: true`를 명시했고, 트리 항목 시간대는 `mixed`(13개 거래소 현지 날짜 + 11개 월초 라벨)로 고쳤다.
-- 공유 원자료 저장소(D-0033, `~/shared/finance-lab-data/raw`, 2,043파일)에 astro 자료가 0건이다. 매니페스트 49개 항목 해시는 49/49 일치한다. 저장소 밖 자료가 필요한 후보 20건 중 공유 저장소만으로 외부 입력이 메워지는 후보는 e82 1건이고, 그마저 요구 해시(`66cb30f5`)와 공유 파일(`0a191454`)이 달라 재현이 아니라 새 빈티지 재실행이 된다. B7 5건(SPY·GLD·TLT·IEF·DGS30)과 B10(`fomc_dates_fed`, 정기 264+임시 2)은 2026-11-13 등록했고, B5(EW 20종 OHLC)만 남았다.
+- A 묶음 등록은 승인·완료됐다(Coin-bot 답 `a6add4b`, 등록 `01c2733`·`7b76272`, A3 판본 추가, D-0038 대응 `b8f883a`). `data/manifest.yaml`은 지금 50개 항목이고 astro 자료는 21건이다(A1 파일, A2 트리, A3 판본 2, brent, A5 8, B7 5, DJI, FOMC 일정, B5 트리). 정본 세 항목에 `canonical: true`를 명시했고, 트리 항목 시간대는 `mixed`(13개 거래소 현지 날짜 + 11개 월초 라벨)로 고쳤다.
+- 공유 원자료 저장소(D-0033, `~/shared/finance-lab-data/raw`, 2,043파일)에 astro 자료가 0건이다. 매니페스트 50개 항목 해시는 50/50 일치한다. 저장소 밖 자료가 필요한 후보 20건 중 공유 저장소만으로 외부 입력이 메워지는 후보는 e82 1건이고, 그마저 요구 해시(`66cb30f5`)와 공유 파일(`0a191454`)이 달라 재현이 아니라 새 빈티지 재실행이 된다. B7 5건(SPY·GLD·TLT·IEF·DGS30)과 B10(`fomc_dates_fed`, 정기 264+임시 2), B5(`ew_etf_bundle_1d_20261113`, 트리 22파일)는 2026-11-13 등록했다. 저장소 밖 자료 20건 중 등록이 끝난 것은 A 12건, B7, B10, B5, DJI, FOMC다.
 - 실행 환경: `/home/rakazo/venv/bin/python`에 pandas·numpy·scipy·matplotlib·ephem·PyYAML이 있다. `python3`는 비어 있으니 실험 명령은 venv 인터프리터로 적는다.
 - 실험 코드가 이 저장소로 오지 않았다. 원 위치만 `engine-changes.md`에 적었다. 재현하려면 원 저장소 코드를 읽어야 한다.
 - 옛 실험 폴더 334개 중 24개는 `result.json`이 없어 등급 근거를 확인할 수 없다. SKIP·미완료로 본다.

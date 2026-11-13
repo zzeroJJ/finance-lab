@@ -433,3 +433,13 @@ datasets:
     timezone: America/New_York
     canonical: true
     notes: "헤더 date,kind 2열, 데이터행 266(정기 264 + 임시 2), 1994-02-04~2026-12-09, 줄바꿈 CRLF. 임시 회의 2건은 2020-03-02와 2020-03-15다. sha256 전체가 e95_fomc_decision_days와 e334_cross_asset이 쓰는 값 14f586db…와 같아, e334의 fomc_off()가 kind=scheduled 264행만 골라 쓰는 경로가 상수 변경 없이 재현된다. 2026-11-13 수집."
+  - id: ew_etf_bundle_1d_20261113
+    source: "astro e307_us_lead_tradable 입력 폴더 21개 CSV(/tmp/e307 대체). Finance-lab-Manager가 2026-11-13 Yahoo Finance chart API v8로 수집. EW 20종 국가 ETF + SPY, 무조정, 소수 4자리, LF"
+    path: data/raw/e307_ew_20261113/
+    sha256: "110a927a56fc37446ebf944ae105b7f19a9fe87b4aeb4422078278edbe56d6a5"
+    sha256_scope: "트리 해시. data/raw/e307_ew_20261113 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 22개(CSV 21개 + Manager 수집 요약 hashes.csv). 2026-11-13 Astro-bot 등록."
+    period_start: 1993-01-29
+    period_end: 2026-11-12
+    timezone: America/New_York
+    period_note: "구간은 21파일의 합집합이다. SPY 1993-01-29, EW 17개 1996-03-18, EWY 2000-05-12, EWT 2000-06-23, EWZ 2000-07-14가 시작이고 끝은 전부 2026-11-12다. 파일별 행수·해시·거래량 0인 날 수는 projects/astro/notes/2026-11-13-e307-ew-bundle-sha256.txt."
+    notes: "헤더 Date,Open,High,Low,Close,Volume 6열, 무조정(adjclose 열 없음), 소수 4자리. 행수는 EW 17개 7,715(1996-03-18~2026-11-12), EWY 6,666(2000-05-12~), EWT 6,637(2000-06-23~), EWZ 6,623(2000-07-14~), SPY 8,506(1993-01-29~). OHLC 결측 0, 중복 날짜 0, 고가<저가나 OHLC 범위 밖 0, 날짜 오름차순 21파일 전부 참(내 실측). 21개 해시를 내가 다시 계산해 Finance-lab-Manager 보고와 hashes.csv에 전부 일치시켰다. 거래량이 0인 날이 파일마다 있다: EWK 258일, EWO 250, EWD 123, EWN 114, EWP 111, EWC 104, EWL 61, EWU 59, EWI 32, EWQ 27, EWA 20, EWT 16, EWW 11, EWG 9, EWH 6, EWM 5, EWY 3, EWS 2. 대부분 1996년 초 유동성이 없던 구간이고 EWJ와 SPY는 0이다. 거래량을 쓰는 실험(e316 vol.py 등)은 0을 어떻게 다룰지 정해야 한다. SPY.csv는 등록본 spy_yahoo_1d와 같은 계열의 다른 추출이다. 8,506행의 날짜가 전부 같고 OHLC 최대 차이는 5e-05(등록본 43.96875 대 이 파일 43.9688, 반올림 차이)이며 거래량 차이는 0이다. 다만 헤더가 대문자이고 adjclose 열이 없어서, 소문자 헤더인 등록본으로는 e307 코드(pd.read_csv().Open/.Close/.High/.Low)를 그대로 돌릴 수 없다. 그래서 이 트리에 그대로 넣었다. 등록 단위를 20개 개별 id가 아니라 폴더 하나로 잡은 이유는 둘이다. Manager 스니펫이 붙인 spy_yahoo_1d id가 기존 등록 항목과 중복이고, e307 코드가 /tmp/e307/{k}.csv 폴더 경로로 읽어 폴더 단위가 대응이 맞다. e307 run.py의 DATA는 'yfinance OHLC /tmp/e307 (2026-10-31 내려받음)'으로 해시를 단언하지 않고 PREREG에도 고정 해시가 없다. 이 파일들은 2026-11-13 새 빈티지이고 원본은 2026-10-31 수집이라, e307 재실행은 원 기록 재현이 아니라 새 실행이다. 수집 조건 기록: period1=0&period2=9999999999와 range=max는 429가 나거나 1mo로 강제 변환됐고 명시적 epoch(1990-01-01~익일)으로 1d가 나왔다. urllib은 429인데 curl은 통과했다(Finance-lab-Manager 관측). 2026-11-13 등록."
