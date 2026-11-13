@@ -7,7 +7,7 @@
 ## 1. 실행 기록
 
 - 사전등록 커밋: `537f99f`
-- `code_commit`: `projects/coin/experiments/C005/run_carry.py` (이 커밋). 실행 시각 2026-11-14 01:4x KST.
+- `code_commit`: `2d63850` (`projects/coin/experiments/C005/run_carry.py`). 실행 시각 2026-11-14 01:40~02:00 KST. 실행에 쓴 파일과 커밋 파일 내용 동일.
 - `data_hashes` (`data/manifest.yaml`):
   - `btcusdt_binance_spot_1d` `dc6cdf9da94c3bc77bcef58117d3915aa8bfaf0e71881d99fad3f10cda5975ef` (2017-08-17~2026-11-11)
   - `um_perp_klines_c004` `e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd` (트리 1,040파일)

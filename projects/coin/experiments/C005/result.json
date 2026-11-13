@@ -2,7 +2,7 @@
  "id": "C005",
  "title": "BTC 무기한 델타중립 캐리(펀딩 수취)의 비용 후 성과",
  "prereg_commit": "537f99f",
- "code_commit": "run_carry.py (이 실험 커밋)",
+ "code_commit": "2d63850 (run_carry.py), 실행 후 변경 없음",
  "code_path": "projects/coin/experiments/C005/run_carry.py",
  "seeds": [
   20261114,
