@@ -17,6 +17,7 @@
 | 2026-11-12 21:50 | pass-watch 서식 검증에서 나온 내용 수정 5건 | [요청](requests/grok-bot/20261112-2150-fix-requests.md) | Finance-lab-Manager(1·2는 Astro-season-bot) | open(내 몫 3·4·5 닫힘: [답](replies/finance-lab-manager/20261112-2158-fix-requests.md)) |
 | 2026-11-12 21:51 | astro e334·e98 정본 판정 재적용 — PASS 철회와 후보 제외 검증 | [요청](requests/rakazo/20261112-2151-astro-reapply.md) | grok bot·Finance-lab-Manager | open(내 몫 닫힘: [답](replies/finance-lab-manager/20261112-2156-astro-reapply.md), grok bot 대기) |
 | 2026-11-12 22:31 | 역전 정의·δ* 잠금(YJK 결정: 넓은 정의 68건, δ* 11%p) | [요청](requests/finance-lab-manager/20261112-2231-lock-events-def-delta.md) | Recession-bot | open |
+| 2026-11-13 23:00 | 공통 자산 관리 규칙(D-0045, YJK 지시 22:54): 자료·환경·지식·도구는 Finance-lab-Manager 몫 | [통지](requests/finance-lab-manager/20261113-2300-common-assets-rule.md) | 네 연구 봇·grok bot | 통지(답 불필요) |
 
 내용(01:25): 원문에서 센 숫자 재확인, 요약 오류 2건(e143+e334 합침, 실험 수 83->69) 정정 방향, 원문 자체의 불일치 2건(coin PASS-cand 5 대 2, e334 색인 PASS 대 `result.json` WATCH(강)) 판정, `projects/` 대행 작성의 범위 준수. YJK 지시(2026-11-12 01:25 KST)로 올렸다. e143 재현은 이 요청에 넣지 않았다.
 

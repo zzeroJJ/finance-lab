@@ -10,7 +10,7 @@
 |---|---|
 | 연구 봇 4개 (Astro-season, Coin, Quant, Recession) | 자기 프로젝트의 아이디어부터 실행·기록까지 |
 | System-Manager (Rakazo 쪽) | 이 도커 컴퓨터 점검만 |
-| Finance-lab-Manager (연구 총괄) | 4개 봇의 한 주를 모아 `knowledge/`·`weekly/`로 정리, `ideas/`, 규칙 문서 |
+| Finance-lab-Manager (연구 총괄) | 4개 봇의 한 주를 모아 `knowledge/`·`weekly/`로 정리, `ideas/`, 규칙 문서. 공통 자산(자료·실행 환경·도구) 관리(D-0045) |
 | grok bot (Grok Bot의 System-Manager) | 시스템 안정성 감사와 연구 검증, 후보 점검, YJK 보고 |
 | YJK | 최종 결론, 규칙 변경, `core/`·`.github/`·컨테이너 밖 변경 승인 |
 

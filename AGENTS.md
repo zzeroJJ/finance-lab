@@ -9,9 +9,9 @@
 
 | 역할 | 하는 일 | 하지 않는 일 |
 |---|---|---|
-| **프로젝트 연구 봇 4개** (Rakazo `finance-lab` 섹션: Astro-season, Coin, Quant, Recession. 실행 환경은 §11) | 각자 자기 프로젝트(`astro`, `coin`, `quant`, `recession`) 하나만 깊게 연구한다. 아이디어와 실행을 함께 한다: 가설·사전등록·실험·결론·기록. `projects/<자기 프로젝트>/`를 쓴다. 공유 코드(`core/`, `tests/`, `data/`, `env/`)는 Rakazo 공통 경로다 | 남의 프로젝트 기록을 고치지 않는다. `knowledge/`를 쓰지 않는다. 비밀 키를 저장소에 넣지 않는다 |
+| **프로젝트 연구 봇 4개** (Rakazo `finance-lab` 섹션: Astro-season, Coin, Quant, Recession. 실행 환경은 §11) | 각자 자기 프로젝트(`astro`, `coin`, `quant`, `recession`) 하나만 깊게 연구한다. 아이디어와 실행을 함께 한다: 가설·사전등록·실험·결론·기록. `projects/<자기 프로젝트>/`를 쓴다. 공유 코드(`core/`, `tests/`)는 Rakazo 공통 경로이고, 자료(`data/`)와 실행 환경(`env/`, 공통 venv)은 Finance-lab-Manager 몫이다(§6, D-0045) | 남의 프로젝트 기록을 고치지 않는다. `knowledge/`를 쓰지 않는다. 비밀 키를 저장소에 넣지 않는다 |
 | **grok bot** (Grok Bot의 System-Manager) | 연구 시스템 총괄: Finance-lab-Manager와 4개 연구 봇이 하는 연구를 **검증·평가하고 안정성을 강화**한다. 규칙이 지켜지는지, PASS·WATCH 후보의 방법론·통계가 맞는지(재현 포함), `knowledge/` 요약이 원 기록과 맞는지, 열린 요청이 제대로 닫히는지 본다. 검증하며 보이는 부족한 점을 제안한다. `reviews/compliance/`, `reviews/research/`, `exchange/replies/grok-bot/`, `log/grok-bot/`에 쓴다 | 연구 방향을 정하지 않는다. 연구 결과의 숫자나 `knowledge/`를 대신 고치지 않는다 |
-| **Finance-lab-Manager** (Rakazo 연구 총괄) | 4개 연구 봇이 실제로 무엇을 하는지 모아서 본다. 연구와 결이 다른 **지식과 요약본**을 `knowledge/`에 쌓는다(프로젝트 요약, 프로젝트를 가로지르는 지식, 방법 교훈). `projects/*/status.md`의 초점·우선순위를 제안하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다. 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`, `OPERATIONS.md`)를 유지한다 | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다. 원 기록에 없는 숫자를 `knowledge/`에 만들지 않는다 |
+| **Finance-lab-Manager** (Rakazo 연구 총괄) | 4개 연구 봇이 실제로 무엇을 하는지 모아서 본다. 연구와 결이 다른 **지식과 요약본**을 `knowledge/`에 쌓는다(프로젝트 요약, 프로젝트를 가로지르는 지식, 방법 교훈). `projects/*/status.md`의 초점·우선순위를 제안하고, 막힌 봇을 풀고, `weekly/`·`ideas/`·`exchange/index.md`를 관리한다. 규칙 문서(`AGENTS.md`, `README.md`, `decisions.md`, `protocol/`, `OPERATIONS.md`)를 유지한다. **공통 자산**을 혼자 맡는다: 자료(`data/raw/`, `data/manifest.yaml`), 지식(`knowledge/`), 실행 환경(`/home/rakazo/venv`), 도구(`tools/`)(D-0045) | 연구 결과를 대신 쓰지 않는다. 다른 봇의 실험 파일을 대신 고치지 않는다. 원 기록에 없는 숫자를 `knowledge/`에 만들지 않는다 |
 | **System-Manager** (Rakazo 쪽. Grok Bot 쪽은 이 저장소에서 grok bot) | 이 도커 컴퓨터가 도는지만 점검한다: 디스크·메모리·부하, Xvfb·fluxbox 데스크톱, 브라우저, noVNC `:6080`, 컨트롤 API `:7070`. `reviews/system/`, `log/system-manager/`에 쓴다 | 연구 코드·실험 파일·프로젝트 기록·규칙 문서를 쓰지 않는다. 커밋을 감시하지 않는다 |
 | **YJK** | 큰 방향 전환과 최종 결론을 승인한다. 코딩·설치·환경 변경을 승인한다 | — |
 
@@ -118,8 +118,10 @@ Astro 습관을 이 저장소의 기본으로 한다.
 |---|---|
 | `AGENTS.md`, `README.md`, `decisions.md`, `protocol/`, `OPERATIONS.md` | Finance-lab-Manager만. YJK가 다른 주체에게 직접 지시하면 그 주체가 `yjk:` 머리말로 쓴다(§8) |
 | `projects/<project>/` (`status.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | 해당 프로젝트를 맡은 Rakazo 봇만. 뼈대만 새로 만드는 예외는 YJK 요청 + `decisions.md` 근거가 있을 때만 |
-| `core/`, `tests/`, `data/manifest.yaml`, `data/fetch/` | Rakazo 연구 봇만 (코드·스키마) |
-| `env/` | 설명 문서만. 비밀 값은 넣지 않는다. 갱신은 Rakazo |
+| `core/`, `tests/` | Rakazo 연구 봇만 (코드·스키마) |
+| `data/` (매니페스트 `data/manifest.yaml`, `data/raw/`, `data/fetch/`) | Finance-lab-Manager만. 봇은 `exchange/requests/<보낸이>/`로 요청한다(D-0045) |
+| `data/fetch/fetch_<프로젝트>_*.py` | 그 프로젝트 봇. 자기 실험 수집기만. 공용 수집기 `fetch_baseline.py`는 Finance-lab-Manager |
+| `env/`, `/home/rakazo/venv`, `tools/` | Finance-lab-Manager만. `env/`는 설명 문서만 쓰고 비밀 값은 넣지 않는다(D-0045) |
 | `exchange/requests/<보낸이>/` | 보낸 이. 올린 뒤 **수정 금지** |
 | `exchange/replies/<답하는이>/` | 답하는 이. 요청 경로를 적는다 |
 | `exchange/index.md` | Finance-lab-Manager만 |
@@ -137,6 +139,16 @@ Astro 습관을 이 저장소의 기본으로 한다.
 자동 점검: YJK가 승인한 정리 커밋(`yjk:` + `[approved]`)은 요청 파일 이동·수정을 예외로 허용한다(D-0015). 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 일요일 감사에서 실패 기록을 모은다.
 
 이관 예외(D-0020): 2026-11 ai-memory 이관(D-0016)에서 Finance-lab-Manager가 연구 봇 머리말(`astro:`·`coin:`·`quant:`)로 `projects/<project>/`를 대신 쓴 것과, 그 이관의 남은 수정(coin `pass-watch.md` 근거 링크 교체)은 YJK가 이번 한 번만 예외로 승인했다. 이 예외는 이관 마무리에만 쓰고, 이후 `projects/`는 위 표대로 해당 연구 봇만 쓴다.
+
+### 공통 자산: 자료·환경·지식 (D-0045, 2026-11-13 YJK 지시)
+
+여러 봇이 같은 것을 쓰면 맡는 사람은 Finance-lab-Manager 하나다. 봇이 알아서 등록하거나 설치하지 않는다.
+
+- **자료.** 공유 원자료는 `/home/rakazo/shared/finance-lab-data/raw/`(`data/raw/`가 심볼릭 링크), 등록부는 `data/manifest.yaml` 하나다. 봇은 원자료가 필요하면 `exchange/requests/<보낸이>/YYYYMMDD-HHMM-<주제>.md`에 적는다: 계열 이름, 벤더·엔드포인트, 원하는 기간, 형식(열·소수 자리·줄바꿈), 그 자료를 읽는 실험 ID. 받은 뒤 행수·기간·sha256을 회신하고 등록한다. 등록 항목의 `id`·`sha256`·`period_*`는 그대로 `result.json`의 `data_hashes`에 복사한다.
+- **목록.** 등록 여부와 상관없이 원자료 전량은 `/home/rakazo/shared/finance-lab-data/CATALOG.md`와 `catalog.json`에 있다. 봇은 매니저에게 묻기 전에 목록을 본다. 생성기는 `tools/regen_catalog.py`이고 손으로 고치지 않는다.
+- **환경.** 봇 공통 인터프리터는 `/home/rakazo/venv/bin/python` 한 벌이다. 봇은 자기 클론에 venv를 만들지 않는다. 패키지가 필요하면 요청 파일에 패키지·버전·쓰는 실험을 적고, Finance-lab-Manager가 설치한 뒤 `shared/finance-lab-workspace.md`의 실행 환경 표를 갱신한다.
+- **지식.** `knowledge/`는 Finance-lab-Manager만 쓴다. 틀린 곳은 요청 파일로 알린다.
+- 자료·환경 요청은 두 왕복 창(OPERATIONS.md §7)을 기다리지 않는다. 진행을 멈추는 일이면 그 자리에서 처리하고, 아니면 다음 창에 모아 처리한다.
 
 ## 7. 프로젝트 폴더 양식
 

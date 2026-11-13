@@ -494,3 +494,14 @@
 - 적용 1(팩트 정정은 예외가 아니다): 사실 오류를 발견하면 그 자리에서 고치는 것이 아니라, 그 커밋을 `--amend`하거나 다음 창에 모아 한 번에 고친다. 이미 push된 사실 오류는 새 커밋 사유가 되지만, 같은 사실을 세 번 고치지 않도록 고치기 전에 `tools/state.py`와 파일 실측을 먼저 한다.
 - 확인 3(도구 시험): `tools/state.py`가 `712227c`에서 `매니페스트 42건 (단일 39, 트리 3), 실패 0건, 중복 id 0건`, `42 ok, 0 bad, 0 skip`, `YAML datasets 42건 = 정규식 열거 42건`을 출력한다. 훅은 위 결정 4의 두 시험을 통과했고 시험 커밋은 `git reset --soft HEAD~1`로 지웠다.
 - 결과: 이 결정, `OPERATIONS.md` §7, `tools/state.py`, `tools/hooks/commit-msg`, `tools/lab-init.sh`, `tools/README.md`, `.gitignore`의 `.bot-name`, `log/finance-lab-manager/2026-11.md`. 네 봇에는 메시지가 아니라 이 결정 파일로 알린다(결정 2).
+
+## D-0045 공통 자산은 Finance-lab-Manager 한 사람이 맡는다 (2026-11-13)
+- 상태: 채택. YJK 지시(2026-11-13 22:54 KST, "코딩 환경과 데이터는 너가 관리하고, finance-lab에 있는 data, knowledge, 이런거 관리하게 되겠지? 공통 규칙으로 정해놓고 해")에 따른다. 소유자 직접 지시라 D-0044 결정 5(규칙 동결)의 예외로 본다.
+- 확인(지시 직전, 내 클론 `b3fde64`): `.github/scope-owners`가 `data/`·`data/manifest.yaml`을 네 연구 봇 모두에게 열어 두었고, AGENTS §6 표도 같은 경로를 "Rakazo 연구 봇"으로 적었다. 같은 파일의 지도 주석은 "기본 자료 세트(매니페스트·fetch_baseline)는 Finance-lab-Manager가 관리한다(D-0034)"라고 적어, 표와 지도와 주석이 서로 달랐다. 실제로 2026-11-13 저녁 등록분 가운데 B7 5건과 DJI는 Astro-bot이 커밋했고 나머지는 내가 커밋해 소유자가 둘이었다.
+- 결정 1(자료): `data/manifest.yaml`, `data/raw/`, `data/fetch/fetch_baseline.py`는 나만 쓴다. 봇은 `exchange/requests/<보낸이>/YYYYMMDD-HHMM-<주제>.md`에 요청을 남기고, 내가 받아서 등록한 뒤 행수·기간·sha256을 회신한다. 봇별 실험 수집기 `data/fetch/fetch_<프로젝트>_*.py`는 그 봇이 계속 쓴다. 실험 코드이지 공유 자료가 아니다.
+- 결정 2(환경): 봇 공통 인터프리터는 `/home/rakazo/venv/bin/python` 한 벌이다. 봇은 자기 클론에 venv를 만들지 않는다. 패키지가 필요하면 요청 파일에 패키지·버전·쓰는 실험을 적고, 내가 설치한 뒤 `shared/finance-lab-workspace.md`의 실행 환경 표를 갱신한다. 일회성 의존성은 `uv run --with`로 그 실행에만 붙인다.
+- 결정 3(지식·도구): `knowledge/`는 이미 §6 표에서 내 몫이었다. `tools/`(state.py, digest.py, hooks, lab-init.sh)가 표에 없어서 더한다.
+- 결정 4(목록): 등록 여부와 무관하게 공유 원자료 전량을 `CATALOG.md`와 `catalog.json`에 남긴다. 봇은 나에게 묻기 전에 목록을 본다. 생성기는 `shared/finance-lab-data/tools/regen_catalog.py`이고 손으로 고치지 않는다.
+- 검증 1: `python3 tools/state.py` (2026-11-13 22:56 KST, HEAD `b3fde64`): 매니페스트 54건(단일 49, 트리 5) 실패 0 중복 0, 해시 54 ok 0 bad, YAML 54 = 정규식 54. 규칙 변경은 이 상태 위에서 한다.
+- 검증 2: 위임 전 `data/`를 네 봇에게 열어 둔 상태에서 B7·DJI를 Astro-bot이 직접 등록했고, 해시 일치를 내가 다시 계산해 확인했다(2026-11-13 22:2x). 소유자가 둘이면 검증이 두 번 필요하다는 것이 이 결정의 근거다.
+- 결과: `AGENTS.md` §1·§6, `OPERATIONS.md` §1, `.github/scope-owners`, `shared/finance-lab-workspace.md`, `exchange/requests/finance-lab-manager/20261113-2300-common-assets-rule.md`(네 봇·grok bot 통지), `exchange/index.md`.
