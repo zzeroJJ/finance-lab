@@ -103,7 +103,7 @@ datasets:
     period_start: 1926-07
     period_end: 2026-09
     timezone: America/New_York
-    notes: "월별, 퍼센트. 열 Mkt-RF, SMB, HML, RF. 1,203행. 2024-06부터 RF가 ICE BofA US 1-Month Treasury Bill Index로 바뀜(파일 머리말)"
+    notes: "월별, 퍼센트, CRLF. 열 Mkt-RF, SMB, HML, RF. 6자리 YYYYMM 행 1,203개(1926-07~2026-09). 이 파일은 월별 절 뒤에 연간 절(연도 4자리 행)과 Copyright 꼬리말이 이어 붙어 있어 전체 줄을 세면 행이 늘어난다. 시장 총수익은 Mkt-RF + RF로 낸다. 2024-06부터 RF가 ICE BofA US 1-Month Treasury Bill Index로 바뀜(파일 머리말). 일별판 ff_factors_daily(1926-07-01~2026-09-30)와 요인은 같지만 판본이 다르다. 등록 SPX 총수익 계열이 1988-01-04에서 시작하므로 그 이전 구간(q007 M4의 DEV 1960~1989)은 이 월별 계열을 쓴다."
   - id: cpiaucsl_alfred_vintages
     source: "FRED ALFRED CPIAUCSL all-vintage 원장 사본 (zzeroJJ/0001_quant 커밋 7269013 results/runs/_alfred/, 원 수집은 FRED ALFRED API series/observations with realtime_start=1776-07-04)"
     path: data/raw/cpiaucsl_alfred_vintages.csv
