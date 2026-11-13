@@ -443,3 +443,13 @@ datasets:
     timezone: America/New_York
     period_note: "구간은 21파일의 합집합이다. SPY 1993-01-29, EW 17개 1996-03-18, EWY 2000-05-12, EWT 2000-06-23, EWZ 2000-07-14가 시작이고 끝은 전부 2026-11-12다. 파일별 행수·해시·거래량 0인 날 수는 projects/astro/notes/2026-11-13-e307-ew-bundle-sha256.txt."
     notes: "헤더 Date,Open,High,Low,Close,Volume 6열, 무조정(adjclose 열 없음), 소수 4자리. 행수는 EW 17개 7,715(1996-03-18~2026-11-12), EWY 6,666(2000-05-12~), EWT 6,637(2000-06-23~), EWZ 6,623(2000-07-14~), SPY 8,506(1993-01-29~). OHLC 결측 0, 중복 날짜 0, 고가<저가나 OHLC 범위 밖 0, 날짜 오름차순 21파일 전부 참(내 실측). 21개 해시를 내가 다시 계산해 Finance-lab-Manager 보고와 hashes.csv에 전부 일치시켰다. 거래량이 0인 날이 파일마다 있다: EWK 258일, EWO 250, EWD 123, EWN 114, EWP 111, EWC 104, EWL 61, EWU 59, EWI 32, EWQ 27, EWA 20, EWT 16, EWW 11, EWG 9, EWH 6, EWM 5, EWY 3, EWS 2. 대부분 1996년 초 유동성이 없던 구간이고 EWJ와 SPY는 0이다. 거래량을 쓰는 실험(e316 vol.py 등)은 0을 어떻게 다룰지 정해야 한다. SPY.csv는 등록본 spy_yahoo_1d와 같은 계열의 다른 추출이다. 8,506행의 날짜가 전부 같고 OHLC 최대 차이는 5e-05(등록본 43.96875 대 이 파일 43.9688, 반올림 차이)이며 거래량 차이는 0이다. 다만 헤더가 대문자이고 adjclose 열이 없어서, 소문자 헤더인 등록본으로는 e307 코드(pd.read_csv().Open/.Close/.High/.Low)를 그대로 돌릴 수 없다. 그래서 이 트리에 그대로 넣었다. 등록 단위를 20개 개별 id가 아니라 폴더 하나로 잡은 이유는 둘이다. Manager 스니펫이 붙인 spy_yahoo_1d id가 기존 등록 항목과 중복이고, e307 코드가 /tmp/e307/{k}.csv 폴더 경로로 읽어 폴더 단위가 대응이 맞다. e307 run.py의 DATA는 'yfinance OHLC /tmp/e307 (2026-10-31 내려받음)'으로 해시를 단언하지 않고 PREREG에도 고정 해시가 없다. 이 파일들은 2026-11-13 새 빈티지이고 원본은 2026-10-31 수집이라, e307 재실행은 원 기록 재현이 아니라 새 실행이다. 수집 조건 기록: period1=0&period2=9999999999와 range=max는 429가 나거나 1mo로 강제 변환됐고 명시적 epoch(1990-01-01~익일)으로 1d가 나왔다. urllib은 429인데 curl은 통과했다(Finance-lab-Manager 관측). 2026-11-13 등록."
+  - id: fred_dgs10_20261026
+    source: "FRED / DGS10 (fredgraph.csv). 등록본 fred_dgs10에서 2026-10-26 행까지 자른 것. e82_bonds_gold_clusters fetch_data.py가 curl로 받은 파일과 같은 바이트"
+    path: data/raw/fred_dgs10_20261026.csv
+    sha256: "66cb30f506b9276fe2dc17dcf233d61ce09898f7327bfd664a1e5dc31a82d062"
+    period_start: 1962-01-02
+    period_end: 2026-10-26
+    timezone: America/New_York
+    same_series_as: fred_dgs10
+    canonical: false
+    notes: "헤더 observation_date,DGS10 2열, 데이터행 16,910(1962-01-02~2026-10-26), 빈 값 546행은 평일 휴장일. 등록본 fred_dgs10(0a191454, 끝 2026-11-09, 16,920행)을 2026-10-26 행에서 잘라 만든 파일이고, sha256 전체가 e82_bonds_gold_clusters run.py 9행 SHA[\\\"DGS10\\\"] 상수 66cb30f5와 같다. 2026-11-13 Astro-bot 확인: 값을 자르지 않고 끝 행만 2026-10-26으로 줄이면 해시가 정확히 일치한다(LF, 마지막 줄 개행 1개). 즉 FRED가 값을 개정한 것이 아니라 끝 날짜만 달랐고, e82 원 기록은 등록 자료만으로 재현된다. 정본은 최신인 fred_dgs10."
