@@ -25,3 +25,4 @@ updated: 2026-11-13
 
 | C004-정정 | 자료 해시 정정(D-0030) | 기록 정정 | UM 두 항목 sha256을 SHA256SUMS.txt 해시에서 트리 해시로 교체(kl e5a4065b, fr acaa7597) | [결과 §11](experiments/C004/results.md) |
 | C004-정정2 | result.json 해시 정정, 러너 짝짓기 수정(D-0030 마무리) | 기록 정정 | result.json UM 두 값 6348b771에서 e5a4065b 1,040파일·acaa7597 971파일로 교체(옛 값은 파일 안 data_hashes_correction), run_corr.py manifest_hashes를 블록 단위 짝짓기로 바꿔 밀림을 WARN으로 노출 | [결과 §11](experiments/C004/results.md) |
+| C005 | BTC 무기한 델타중립 캐리(펀딩 수취) 비용 후 | 미확정 (게이트 미통과: MDE 6.57 > δ* 1.5) | 연율 샤프 8.56, t 22.4, p<1e-4. 단 자기검정 위양성 61.2%로 p 무효. 월 2.53·연 1.06. 펀딩 연 11.6%(2,192/2,495일 양수), 베이시스 −0.9%, CAGR 12.17%, MDD −2.33%. 누적 시행 294 | [결과](experiments/C005/results.md) |
