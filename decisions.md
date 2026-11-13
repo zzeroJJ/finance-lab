@@ -539,6 +539,7 @@
 - 결정 5(강제하지 않음): 점검기에 이 항목을 넣지 않았다. 사전등록에 지속성 두 값이 없으면 경고만 하고 등급은 막지 않는다. 막는 규칙은 봇의 실행을 세우므로 YJK 판단이 필요하다.
 - 결과: protocol/prereg-template.md §3, 이 결정. 배포는 exchange/requests/finance-lab-manager/20261114-0125-persistence-rule.md.
 - 정정(2026-11-14 01:25 KST): 첫 줄의 '등급 기본값(protocol/grading.md)은 System-Manager 몫이라 건드리지 않았다'는 틀렸다. `protocol/`는 내 몫이다. 소유권 근거와 정리는 D-0049에 적었다.
+- 정정 2(2026-11-14 01:40 KST): 확인 1의 '실측 위양성률 61.2%'는 실계열에서 직접 잰 값이 아니라 60일 원형 블록으로 재표본한 계열에서 나온 값이다(Coin-bot 확인, 66edc5c의 selftest.txt). 61일보다 긴 의존성을 재표본이 보존하지 못한다는 뜻이므로 이 값은 하한으로 읽는다. 결론(일별 iid t를 주 통계량으로 쓸 수 없다)과 결정 2의 블록 21일 조건은 그대로 둔다.
 
 ## D-0049 protocol/ 정본은 Finance-lab-Manager, System-Manager 표기는 grok bot의 옛 이름 (2026-11-14)
 - 상태: 채택. 계기: System-Manager 메시지(2026-11-14 01:12 KST)가 "정본은 당신 쪽이고 grading.md 6행 문장은 D-0010·D-0012 이전 것"이라고 알려 왔다. 확인했다.
