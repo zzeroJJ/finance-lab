@@ -1,0 +1,591 @@
+{
+ "exp": "q004_breadth_panel_selection",
+ "prereg_commit": "693d687",
+ "window_w2": "2003-03~2026-11",
+ "panel_start": {
+  "P33": "1987-06-26",
+  "P49": "1927-05-04",
+  "P11": "1999-12-21",
+  "P9": "1999-12-21",
+  "P2": "1988-09-07",
+  "P4": "1992-12-29"
+ },
+ "s2_valid_from": {
+  "P33": "1990-09-20",
+  "P49": "1930-02-08",
+  "P11": "2003-03-27",
+  "P9": "2003-03-27",
+  "P2": "1991-12-02",
+  "P4": "1996-03-25"
+ },
+ "m1_s1_w1": {
+  "P33|P2": {
+   "jaccard": 0.2941,
+   "n_a": 39,
+   "n_b": 27,
+   "within1": "27/39",
+   "within1_rate": 0.6923
+  },
+  "P33|P4": {
+   "jaccard": 0.42,
+   "n_a": 39,
+   "n_b": 32,
+   "within1": "32/39",
+   "within1_rate": 0.8205
+  },
+  "P2|P4": {
+   "jaccard": 0.5526,
+   "n_a": 27,
+   "n_b": 32,
+   "within1": "22/27",
+   "within1_rate": 0.8148
+  },
+  "n_trigger_months": {
+   "P33": 39,
+   "P49": 5,
+   "P11": 17,
+   "P9": 17,
+   "P2": 27,
+   "P4": 32
+  }
+ },
+ "post_hoc": {
+  "episodes": {
+   "P33|P49": {
+    "n_ep_a": 8,
+    "n_ep_b": 7,
+    "episode_jaccard": 0.5
+   },
+   "P33|P11": {
+    "n_ep_a": 8,
+    "n_ep_b": 10,
+    "episode_jaccard": 0.2857
+   },
+   "P33|P9": {
+    "n_ep_a": 8,
+    "n_ep_b": 10,
+    "episode_jaccard": 0.2857
+   },
+   "P33|P2": {
+    "n_ep_a": 8,
+    "n_ep_b": 18,
+    "episode_jaccard": 0.04
+   },
+   "P33|P4": {
+    "n_ep_a": 8,
+    "n_ep_b": 17,
+    "episode_jaccard": 0.1364
+   },
+   "P49|P11": {
+    "n_ep_a": 7,
+    "n_ep_b": 10,
+    "episode_jaccard": 0.3077
+   },
+   "P49|P9": {
+    "n_ep_a": 7,
+    "n_ep_b": 10,
+    "episode_jaccard": 0.3077
+   },
+   "P49|P2": {
+    "n_ep_a": 7,
+    "n_ep_b": 18,
+    "episode_jaccard": 0.0417
+   },
+   "P49|P4": {
+    "n_ep_a": 7,
+    "n_ep_b": 17,
+    "episode_jaccard": 0.0909
+   },
+   "P11|P9": {
+    "n_ep_a": 10,
+    "n_ep_b": 10,
+    "episode_jaccard": 1.0
+   },
+   "P11|P2": {
+    "n_ep_a": 10,
+    "n_ep_b": 18,
+    "episode_jaccard": 0.2174
+   },
+   "P11|P4": {
+    "n_ep_a": 10,
+    "n_ep_b": 17,
+    "episode_jaccard": 0.2857
+   },
+   "P9|P2": {
+    "n_ep_a": 10,
+    "n_ep_b": 18,
+    "episode_jaccard": 0.2174
+   },
+   "P9|P4": {
+    "n_ep_a": 10,
+    "n_ep_b": 17,
+    "episode_jaccard": 0.2857
+   },
+   "P2|P4": {
+    "n_ep_a": 18,
+    "n_ep_b": 17,
+    "episode_jaccard": 0.4
+   },
+   "chance_jaccard": {
+    "P33|P49": 0.0329,
+    "P33|P11": 0.0373,
+    "P33|P9": 0.0373,
+    "P33|P2": 0.0425,
+    "P33|P4": 0.0453,
+    "P49|P11": 0.0322,
+    "P49|P9": 0.0322,
+    "P49|P2": 0.036,
+    "P49|P4": 0.038,
+    "P11|P9": 0.0364,
+    "P11|P2": 0.0413,
+    "P11|P4": 0.044,
+    "P9|P2": 0.0413,
+    "P9|P4": 0.044,
+    "P2|P4": 0.0514
+   },
+   "N_months": 285
+  },
+  "duration": {
+   "P33": {
+    "episodes": 8,
+    "mean_months": 2.62,
+    "max_months": 4
+   },
+   "P49": {
+    "episodes": 7,
+    "mean_months": 2.29,
+    "max_months": 3
+   },
+   "P11": {
+    "episodes": 10,
+    "mean_months": 2.0,
+    "max_months": 4
+   },
+   "P9": {
+    "episodes": 10,
+    "mean_months": 2.0,
+    "max_months": 4
+   },
+   "P2": {
+    "episodes": 18,
+    "mean_months": 1.44,
+    "max_months": 4
+   },
+   "P4": {
+    "episodes": 17,
+    "mean_months": 1.76,
+    "max_months": 3
+   }
+  }
+ },
+ "m1_s2_w2": {
+  "P33|P49": {
+   "jaccard": 0.48,
+   "n_a": 21,
+   "n_b": 16,
+   "within1": "16/21",
+   "within1_rate": 0.7619
+  },
+  "P33|P11": {
+   "jaccard": 0.3226,
+   "n_a": 21,
+   "n_b": 20,
+   "within1": "14/21",
+   "within1_rate": 0.6667
+  },
+  "P33|P9": {
+   "jaccard": 0.3226,
+   "n_a": 21,
+   "n_b": 20,
+   "within1": "14/21",
+   "within1_rate": 0.6667
+  },
+  "P33|P2": {
+   "jaccard": 0.175,
+   "n_a": 21,
+   "n_b": 26,
+   "within1": "14/21",
+   "within1_rate": 0.6667
+  },
+  "P33|P4": {
+   "jaccard": 0.3077,
+   "n_a": 21,
+   "n_b": 30,
+   "within1": "17/21",
+   "within1_rate": 0.8095
+  },
+  "P49|P11": {
+   "jaccard": 0.3846,
+   "n_a": 16,
+   "n_b": 20,
+   "within1": "12/16",
+   "within1_rate": 0.75
+  },
+  "P49|P9": {
+   "jaccard": 0.3846,
+   "n_a": 16,
+   "n_b": 20,
+   "within1": "12/16",
+   "within1_rate": 0.75
+  },
+  "P49|P2": {
+   "jaccard": 0.1667,
+   "n_a": 16,
+   "n_b": 26,
+   "within1": "12/16",
+   "within1_rate": 0.75
+  },
+  "P49|P4": {
+   "jaccard": 0.2432,
+   "n_a": 16,
+   "n_b": 30,
+   "within1": "13/16",
+   "within1_rate": 0.8125
+  },
+  "P11|P9": {
+   "jaccard": 1.0,
+   "n_a": 20,
+   "n_b": 20,
+   "within1": "20/20",
+   "within1_rate": 1.0
+  },
+  "P11|P2": {
+   "jaccard": 0.2432,
+   "n_a": 20,
+   "n_b": 26,
+   "within1": "12/20",
+   "within1_rate": 0.6
+  },
+  "P11|P4": {
+   "jaccard": 0.3889,
+   "n_a": 20,
+   "n_b": 30,
+   "within1": "16/20",
+   "within1_rate": 0.8
+  },
+  "P9|P2": {
+   "jaccard": 0.2432,
+   "n_a": 20,
+   "n_b": 26,
+   "within1": "12/20",
+   "within1_rate": 0.6
+  },
+  "P9|P4": {
+   "jaccard": 0.3889,
+   "n_a": 20,
+   "n_b": 30,
+   "within1": "16/20",
+   "within1_rate": 0.8
+  },
+  "P2|P4": {
+   "jaccard": 0.5556,
+   "n_a": 26,
+   "n_b": 30,
+   "within1": "21/26",
+   "within1_rate": 0.8077
+  },
+  "n_trigger_months": {
+   "P33": 21,
+   "P49": 16,
+   "P11": 20,
+   "P9": 20,
+   "P2": 26,
+   "P4": 30
+  },
+  "window": "2003-03~2026-11"
+ },
+ "m2": {
+  "P33": {
+   "episodes": 8,
+   "n12": 8,
+   "median": 25.31,
+   "pos_rate": 0.875
+  },
+  "P49": {
+   "episodes": 7,
+   "n12": 7,
+   "median": 24.62,
+   "pos_rate": 0.857
+  },
+  "P11": {
+   "episodes": 10,
+   "n12": 10,
+   "median": 17.34,
+   "pos_rate": 0.9
+  },
+  "P9": {
+   "episodes": 10,
+   "n12": 10,
+   "median": 17.34,
+   "pos_rate": 0.9
+  },
+  "P2": {
+   "episodes": 18,
+   "n12": 18,
+   "median": 14.86,
+   "pos_rate": 0.889
+  },
+  "P4": {
+   "episodes": 17,
+   "n12": 17,
+   "median": 10.35,
+   "pos_rate": 0.941
+  }
+ },
+ "m3": {
+  "P33": {
+   "cagr": 4.317,
+   "vol": 4.418,
+   "mdd": -8.43,
+   "sharpe": 0.9764,
+   "switches": 18,
+   "years": 23.67,
+   "turnover": 0.76,
+   "exposure": 7.37
+  },
+  "P49": {
+   "cagr": 2.979,
+   "vol": 4.374,
+   "mdd": -16.715,
+   "sharpe": 0.6913,
+   "switches": 20,
+   "years": 23.67,
+   "turnover": 0.845,
+   "exposure": 5.96
+  },
+  "P11": {
+   "cagr": 1.831,
+   "vol": 4.028,
+   "mdd": -17.288,
+   "sharpe": 0.4698,
+   "switches": 28,
+   "years": 23.67,
+   "turnover": 1.183,
+   "exposure": 7.02
+  },
+  "P9": {
+   "cagr": 1.831,
+   "vol": 4.028,
+   "mdd": -17.288,
+   "sharpe": 0.4698,
+   "switches": 28,
+   "years": 23.67,
+   "turnover": 1.183,
+   "exposure": 7.02
+  },
+  "P2": {
+   "cagr": 2.185,
+   "vol": 4.2,
+   "mdd": -12.877,
+   "sharpe": 0.5347,
+   "switches": 50,
+   "years": 23.67,
+   "turnover": 2.112,
+   "exposure": 9.12
+  },
+  "P4": {
+   "cagr": 2.695,
+   "vol": 4.433,
+   "mdd": -9.079,
+   "sharpe": 0.621,
+   "switches": 48,
+   "years": 23.67,
+   "turnover": 2.028,
+   "exposure": 10.53
+  }
+ },
+ "m3_buyhold_tr": {
+  "cagr": 11.826,
+  "vol": 14.424,
+  "years": 23.67
+ },
+ "m4": {
+  "1930-07~1945-12": {
+   "years": 15.5,
+   "trigger_episodes": 7,
+   "trigger_per_year": 0.45,
+   "pct252_mean": 0.513,
+   "n12": 7,
+   "median_excess": 15.95,
+   "pos_rate": 0.571,
+   "market": "49산업 동일가중 평균 − 현금 0(자료 없음)"
+  },
+  "1946-01~1969-12": {
+   "years": 24.0,
+   "trigger_episodes": 8,
+   "trigger_per_year": 0.33,
+   "pct252_mean": 0.642,
+   "n12": 8,
+   "median_excess": 18.54,
+   "pos_rate": 0.75,
+   "market": "49산업 동일가중 평균 − 현금 0(자료 없음)"
+  },
+  "1970-01~1999-12": {
+   "years": 30.0,
+   "trigger_episodes": 7,
+   "trigger_per_year": 0.23,
+   "pct252_mean": 0.691,
+   "n12": 7,
+   "median_excess": 20.49,
+   "pos_rate": 1.0,
+   "market": "SP500 가격수익 − DTB3"
+  },
+  "2000-01~2026-09": {
+   "years": 26.8,
+   "trigger_episodes": 9,
+   "trigger_per_year": 0.34,
+   "pct252_mean": 0.687,
+   "n12": 9,
+   "median_excess": 19.7,
+   "pos_rate": 0.778,
+   "market": "SP500 총수익 − DTB3"
+  }
+ },
+ "m5": {
+  "P33|P49": 0.9641,
+  "P33|P11": 0.9255,
+  "P33|P9": 0.9243,
+  "P33|P2": 0.9042,
+  "P33|P4": 0.9306,
+  "P49|P11": 0.9445,
+  "P49|P9": 0.9458,
+  "P49|P2": 0.8941,
+  "P49|P4": 0.9085,
+  "P11|P9": 0.9941,
+  "P11|P2": 0.8517,
+  "P11|P4": 0.8819,
+  "P9|P2": 0.8514,
+  "P9|P4": 0.8805,
+  "P2|P4": 0.9644,
+  "vs_spx_below200": {
+   "P33": {
+    "days": 459,
+    "jaccard": 0.164
+   },
+   "P49": {
+    "days": 381,
+    "jaccard": 0.1623
+   },
+   "P11": {
+    "days": 476,
+    "jaccard": 0.1582
+   },
+   "P9": {
+    "days": 469,
+    "jaccard": 0.1559
+   },
+   "P2": {
+    "days": 541,
+    "jaccard": 0.025
+   },
+   "P4": {
+    "days": 659,
+    "jaccard": 0.0671
+   }
+  }
+ },
+ "median_jaccard": {
+  "P33": 0.3226,
+  "P49": 0.3846,
+  "P11": 0.3846,
+  "P9": 0.3846,
+  "P2": 0.2432,
+  "P4": 0.3889
+ },
+ "panel_pick": "P4",
+ "panel_order": [
+  "P4",
+  "P49",
+  "P11",
+  "P9",
+  "P33",
+  "P2"
+ ],
+ "checks": {
+  "pct252_252일_전_NaN": true,
+  "P49_지수_시작_1.0": true,
+  "결측_-99.99_NaN": true,
+  "P11_상장_전_개수": {
+   "before_xlre": 9,
+   "after_xlc": 11
+  },
+  "P49_토요일_행": 1158,
+  "S2_미래_절단_불변": true,
+  "S1_q003_재현": {
+   "P33": 39,
+   "P49": 5,
+   "P11": 17,
+   "P9": 17,
+   "P2": 27,
+   "P4": 32
+  },
+  "P49_1987-10-19_움직임": {
+   "n_moved": 49,
+   "median": -17.1
+  },
+  "FID_1987-10-19_정지": {
+   "n_same": 18,
+   "n": 26
+  },
+  "결정적_재계산": true,
+  "VIX_CBOE_휴장일행": {
+   "n_cboe": 9315,
+   "not_in_cal": 34,
+   "n_yahoo": 9287,
+   "yahoo_not_in_cal": 2
+  }
+ },
+ "robustness": {
+  "q=0.05": {
+   "min_jaccard": 0.1212,
+   "n": {
+    "P33": 27,
+    "P49": 54,
+    "P11": 14,
+    "P9": 14,
+    "P2": 33,
+    "P4": 36
+   }
+  },
+  "q=0.2": {
+   "min_jaccard": 0.2083,
+   "n": {
+    "P33": 51,
+    "P49": 122,
+    "P11": 24,
+    "P9": 24,
+    "P2": 33,
+    "P4": 37
+   }
+  },
+  "win=756": {
+   "min_jaccard": 0.1622
+  },
+  "win=2520": {
+   "min_jaccard": 0.0811
+  },
+  "P49_EW절": {
+   "jaccard_vs_VW": 0.55
+  },
+  "2008이후_최소자카드": 0.1724,
+  "비용": {
+   "0.0": 3.023,
+   "0.0005": 2.979,
+   "0.001": 2.936
+  }
+ },
+ "env": {
+  "python": "3.11.2",
+  "pandas": "3.1.1",
+  "numpy": "2.4.6"
+ },
+ "data": {
+  "fid": "fid_select_adjclose_20261113",
+  "french": "french_49_industry_daily",
+  "sectors": "sector_spdr_1d_20261113",
+  "tr": "sp500_tr_yahoo_1d",
+  "dji": "dji_yahoo_1d_20261113",
+  "dtb": "dtb3_fred_20261113",
+  "vix": "cboe_vix_history"
+ }
+}
