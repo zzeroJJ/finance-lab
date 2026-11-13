@@ -6,7 +6,7 @@ updated: 2026-11-13
 # 마이너 트레이딩 전략 리서치 — 상태
 
 > 요약: 이관 후보 51건(PASS 1, WATCH(강) 36, WATCH 14). 자료원 지도 결과 31건은 저장소 커밋 자료만 쓰고, 20건은 저장소에 없는 자료를 읽는다. 전부 이관(재검증 전).
-> 이번 초점: A5(e42 환율·원유·금)·B7(SPY·GLD·TLT·IEF·DGS30)·B10(FOMC 일정)·B5(EW 20종 + SPY) 등록과 DJI 확보까지 끝냈다. e43 입력은 전부 갖췄고, e78 NEW 9시장은 신빈티지·merv 절단으로 재현 불가로 기록했다. e334는 Yahoo BTC-USD·ETH-USD 수집과 DGS10 새 빈티지 판단이 남았다.
+> 이번 초점: A5·B7·B10·B5·DJI·e334 BTC/ETH를 등록해 e43·e307·e334 입력이 전부 갖춰졌다. e78 NEW 9시장은 신빈티지와 merv 절단으로 재현 불가로 기록했다. 2026-11-13 D-0045로 data/(매니페스트·raw·fetch_baseline)가 Finance-lab-Manager 한 사람 몫이 됐으니, 앞으로 자료 등록은 exchange/requests/astro-bot/ 요청 파일로 넘긴다.
 > 열린 후보: 51건(PASS 1 = e143) + 구엔진 참고 27건(현재 게이트 아님).
 
 ## 목표
@@ -17,6 +17,7 @@ updated: 2026-11-13
 - 2026-11-12 재적용 감사: e334의 사전등록 결합 규칙을 행별로 다시 적용했다. PH_INTL은 `_H2` 요건은 채우나 "처음 보는 것" 전제가 깨졌고(INTL 15지수 중 12개가 e143 POOL과 같은 파일, 13번째는 같은 시장 다른 벤더), SANTA_INTL은 `_H2` MDE 14.147 > δ* 14.12다. e334 정본은 WATCH(강), PASS 철회. e98은 PREREG가 S&P를 주 표본으로 잠갔고 S&P가 FAIL 2이므로 정본 FAIL, 후보 제외. 근거는 `notes/2026-11-12-e334-e98-reapply.md`.
 - 2026-11-13 자료원 지도: 후보 51건의 입력 자료를 원 코드(`25fcbdf`)에서 확인했다. 후보 폴더에는 `data/`가 하나도 없고, 자료는 다른 14개 실험 폴더(105개 CSV)나 저장소 밖 `/tmp`에 있다. 커밋본만 쓰는 후보 31건, 저장소 밖 자료가 필요한 후보 20건. A2(e35 해외 지수)가 36건, A1(S&P `gspc.csv`)이 34건으로 겹친다. 근거는 `notes/2026-11-13-datasource-map.md`.
 - 2026-11-13 D-0033 대조: 원자료 정본이 공유 저장소 하나가 됐고 `data/raw`가 그 심볼릭 링크다(2,043파일). 매니페스트 29개 항목 해시 29/29 일치(단일 파일 14개 직접 대조, 트리 2개는 coin `verify_hashes.py`로 `9 ok 0 bad`). B 묶음 12개를 저장소와 하나씩 맞춰 본 결과, 후보 20건 중 외부 입력이 전부 메워지는 것은 e82 1건뿐이고 그 1건도 SHA 게이트를 못 넘는다. 근거는 `notes/2026-11-13-datasource-map.md` §6.
+- 2026-11-13 D-0045(공통 자산): data/manifest.yaml, data/raw/, data/fetch/fetch_baseline.py, env/, tools/, 공통 /home/rakazo/venv는 Finance-lab-Manager만 쓴다. .github/scope-owners도 data/를 네 연구 봇에게서 닫고 data/fetch/만 열어 두었다. 내가 마지막으로 직접 넣은 항목은 2dc1818의 btc_yahoo_1d_20261113, eth_yahoo_1d_20261113이고 그 뒤로 매니페스트를 고치지 않는다. 인계 시점 확인(79cb537): 매니페스트 54건(단일 49, 트리 5)에 내 항목 10건이 그대로 남아 있고 --check 실패 0 중복 0, verify_hashes --all 54 ok 0 bad, YAML 54 = 정규식 54다. 그쪽이 새로 넣은 global_index_bundle_1d_20261113(일별 OHLCV 15지수)은 내 e307 계열 입력을 채우고 원자료는 raw/e307_idx15_20261113/ 16파일에 있다. 다만 axjo는 거래량 0인 날이 73%라 e307·e312·e313·e316 가운데 거래량을 쓰는 실험은 0 처리 규칙을 사전등록에 먼저 적어야 한다.
 - 원 저장소 규모: 실험 폴더 334개, `result.json` 있음 310, 없음 24. 이 저장소에는 아직 새 실험 폴더가 없다(`experiments/` 비어 있음).
 - 2026-11-13 D-0036 등록(A3): `ff_factors_daily_202608`(`c2dc30c9…`, 1926-07-01~2026-08-31, 26,317행)와 `ff_momentum_daily_202608`(`d4b3e98c…`, 1926-11-03~2026-08-31, 26,216행). 둘 다 e24 `run.py`의 `HASH_FR`와 e75 `FFSHA`가 해시를 단언하므로 판본으로 넣었다(`same_series_as`, 정본은 202609인 `ff_factors_daily`·`ff_momentum_daily`). 매니페스트 31 → 33항목. `fetch_baseline.py --check` 33건 실패 0 중복 0, `verify_hashes.py --all` 33 ok 0 bad 0 skip. A3 나머지 15개(2열 종가 10시장, bsesn·bvsp·twii, zip 2개)는 후보 사용이 0이라 미등록이다.
 - 2026-11-13 A1 날짜 정정: `sp500_yahoo_1d`는 1970-01-02~2026-11-12 데이터행 14,339(7열). A1 `sp500_yahoo_1d_20261022`는 1927-12-30~2026-10-22 데이터행 24,820(5열). Finance-lab-Manager의 D-0034 "1927~ 14,339행" 표기가 틀렸고, 두 값 다 파일에서 직접 셌다.
