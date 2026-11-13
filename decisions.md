@@ -505,3 +505,13 @@
 - 검증 1: `python3 tools/state.py` (2026-11-13 22:56 KST, HEAD `b3fde64`): 매니페스트 54건(단일 49, 트리 5) 실패 0 중복 0, 해시 54 ok 0 bad, YAML 54 = 정규식 54. 규칙 변경은 이 상태 위에서 한다.
 - 검증 2: 위임 전 `data/`를 네 봇에게 열어 둔 상태에서 B7·DJI를 Astro-bot이 직접 등록했고, 해시 일치를 내가 다시 계산해 확인했다(2026-11-13 22:2x). 소유자가 둘이면 검증이 두 번 필요하다는 것이 이 결정의 근거다.
 - 결과: `AGENTS.md` §1·§6, `OPERATIONS.md` §1, `.github/scope-owners`, `shared/finance-lab-workspace.md`, `exchange/requests/finance-lab-manager/20261113-2300-common-assets-rule.md`(네 봇·grok bot 통지), `exchange/index.md`.
+## D-0046 D-0045의 부작용 정정: 지도는 그 커밋 시점과 현재를 함께 본다 (2026-11-13)
+- 상태: 채택. D-0045의 부작용 정정이라 D-0044 결정 5(규칙 동결)의 예외로 본다. 새 규칙이 아니라 한 시간 전 내 결정이 만든 결함의 수리이고, 진행을 멈춘 사실이다(모든 push의 scope-check 잡이 빨간 X).
+- 확인 1(증상, 2026-11-13 23:05 KST `b325c1b`): `.github/scripts/test_scope_check.py` 34건 중 `test_bot_name_header_covers_project_and_log` 1건 실패. 이 테스트는 D-0033 기준으로 "봇이 `data/manifest.yaml`을 쓴다"를 통과 사례로 굳혀 두었고 D-0045가 그 경로를 닫아 기대와 규칙이 어긋났다. 워크플로 2단계(점검 스크립트 테스트)에서 죽으므로 scope-check 잡 전체가 실패한다.
+- 확인 2(소급): `scope_check.py`는 작업 트리의 지도 한 장을 읽어 범위 안 모든 커밋에 적용했다. 그래서 지도를 닫으면 과거 커밋이 소급해 위반이 됐다. 전체 이력(209커밋, 645경로)을 한 범위로 점검하니 위반 95건, 그중 27건이 지도 변경 전의 정상 `data/manifest.yaml` 커밋이었다.
+- 결정 1(지도): 커밋마다 그 커밋 트리의 지도와 현재 지도를 함께 읽고, 둘 중 하나가 역할을 허용하면 통과로 본다. 지도는 늦게 자라고(새 경로를 나중에 적는다) 이르게 닫히므로 한쪽만 쓰면 어느 방향으로든 과거 정상 커밋이 위반이 된다. 지도가 없던 커밋은 현재 지도를 쓴다.
+- 결정 2(표시): 옛 지도로 판단한 커밋이 있으면 마지막 줄에 `NOTE 옛 지도로 판단한 커밋 N건(D-0046)`으로만 알리고 위반으로 세지 않는다.
+- 결정 3(테스트): 규칙이 바뀌면 테스트가 아니라 기대를 고친다. 9-b는 봇이 쓰는 공유 경로를 `data/fetch/fetch_<프로젝트>_*.py`로 바꾸고, 9-b-2에 `data/manifest.yaml`은 매니저 전용임을, 9-b-3에 소급 판단을 고정했다.
+- 검증 1(2026-11-13 23:14 KST): `.github/scripts` 테스트 34건 OK, `protocol` 테스트 32건 OK, `scope_check.py --range 639d67a..HEAD` 위반 0, `check_pass_watch.py` 파일 4개 위반 0.
+- 검증 2(전체 이력): 위반 95 → 72. 남은 72건은 소급이 아니라 그 시점에도 실제 위반이던 것들이다(astro-bot이 `log/rakazo/`에 쓴 2건, quant-bot이 남의 요청 폴더에 쓴 1건, append-only 위반 3건 등). 지우지 않는다. 이 장치는 push를 막지 않고 사후에 알리는 장치다.
+- 결과: `.github/scripts/scope_check.py`, `.github/scripts/test_scope_check.py`, `.github/scope-owners` 머리 주석, 이 결정, `log/finance-lab-manager/2026-11.md`.

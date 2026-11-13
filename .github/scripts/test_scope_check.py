@@ -225,9 +225,33 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("quant-bot: q001 원장 추가")
         self.repo.write("log/quant-bot/2026-11.md", "- 11-13 시작\n")
         self.repo.commit("quant-bot: q001 착수 로그")
+        self.repo.write("data/fetch/fetch_quant_q001.py", "# q001 수집기\n")
+        self.repo.commit("quant-bot: q001 수집기")
+        self.assertPass()
+
+    # 9-b-2. 공유 자료 등록은 Finance-lab-Manager만 (D-0045)
+    def test_bot_name_header_cannot_touch_manifest(self):
         self.repo.write("data/manifest.yaml", "version: 1\ndatasets: []\n")
         self.repo.commit("quant-bot: 자료 등록")
-        self.assertPass()
+        self.assertFail(expect=("규칙 1", "담당이 아님"))
+
+    # 9-b-3. 지도는 그 커밋 시점 것과 현재 것을 함께 본다 (D-0046)
+    def test_history_judged_by_map_at_that_commit(self):
+        relaxed = _read(OWNERS).replace(
+            "data/manifest.yaml finance-lab-manager",
+            "data/manifest.yaml finance-lab-manager astro-bot",
+        )
+        self.repo.write(".github/scope-owners", relaxed)
+        self.repo.commit("finance-lab-manager: 지도 완화 [approved]")
+        self.repo.write("data/manifest.yaml", "version: 1\ndatasets: []\n")
+        era = self.repo.commit("astro-bot: 옛 지도로 등록")
+        self.assertPass(head=era)
+        self.repo.write(".github/scope-owners", _read(OWNERS))
+        self.repo.commit("finance-lab-manager: 지도 강화 [approved]")
+        self.repo.write("data/manifest.yaml", "version: 2\ndatasets: []\n")
+        self.repo.commit("astro-bot: 닫힌 뒤 등록")
+        out = self.assertFail(expect=("규칙 1", "담당이 아님"))
+        self.assertNotIn("FAIL " + era[:8], out)
 
     # 9-c. 남의 프로젝트는 봇 이름 머리말로도 못 쓴다
     def test_bot_name_header_cannot_touch_other_project(self):

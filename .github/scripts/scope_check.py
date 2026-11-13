@@ -79,20 +79,46 @@ def git_ok(*args: str) -> bool:
     return proc.returncode == 0
 
 
-def load_owners(path: str):
+def parse_owners(lines, label: str):
     rules = []
+    for raw in lines:
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        parts = line.split()
+        if len(parts) < 2:
+            raise SystemExit(label + ": 형식 오류(패턴 뒤에 역할이 없다): " + line)
+        pattern = parts[0]
+        if not pattern.endswith("/") and "/" in pattern:
+            pass  # 파일 경로
+        rules.append((pattern, tuple(parts[1:])))
+    return rules
+
+
+def load_owners(path: str):
     with open(path, encoding="utf-8") as handle:
-        for raw in handle:
-            line = raw.split("#", 1)[0].strip()
-            if not line:
-                continue
-            parts = line.split()
-            if len(parts) < 2:
-                raise SystemExit(path + ": 형식 오류(패턴 뒤에 역할이 없다): " + line)
-            pattern = parts[0]
-            if not pattern.endswith("/") and "/" in pattern:
-                pass  # 파일 경로
-            rules.append((pattern, tuple(parts[1:])))
+        return parse_owners(handle.read().splitlines(), path)
+
+
+# D-0046: 지도는 그 커밋 시점의 것을 쓴다. 지도를 고친 커밋이 과거 커밋을
+# 소급해 위반으로 만들면 경보가 아니라 잡음이 된다(2026-11-13 관측: D-0045 뒤
+# 전체 이력 209건 점검에서 95건 위반, 대부분 지도 변경 전의 정상 커밋).
+_OWNERS_AT = {}
+ERA_COMMITS = []
+
+
+def owners_at(commit: str, path: str):
+    if commit in _OWNERS_AT:
+        return _OWNERS_AT[commit]
+    text = blob(commit, path)
+    if text is None:
+        rules = load_owners(path)
+    else:
+        rules = parse_owners(text.splitlines(), commit[:8] + ":" + path)
+        head_text = blob("HEAD", path)
+        if head_text is not None and text != head_text:
+            ERA_COMMITS.append(commit[:8])
+    _OWNERS_AT[commit] = rules
     return rules
 
 
@@ -194,7 +220,24 @@ def has_result(commit: str, project: str, expid: str) -> bool:
     return False
 
 
-def check_commit(commit: str, rules, failures):
+def check_commit(commit: str, owners_path: str, failures):
+    era_rules = owners_at(commit, owners_path)
+    head_rules = owners_at("HEAD", owners_path)
+
+    def roles_for(path):
+        """그 커밋 시점 지도와 현재 지도의 합집합. 둘 중 하나가 허용하면 통과다.
+
+        지도는 늦게 자라는 쪽(새 경로를 나중에 적는다)과 일찍 닫는 쪽(권한을
+        나중에 회수한다)이 둘 다 있다. 한쪽만 쓰면 어느 쪽이든 과거 정상
+        커밋을 위반으로 만든다(D-0046).
+        """
+        past = owner_roles(path, era_rules)
+        now = owner_roles(path, head_rules)
+        if past is None:
+            return now
+        if now is None:
+            return past
+        return tuple(dict.fromkeys(past + now))
     summary = git("log", "-1", "--format=%s", commit).strip()
     message = git("log", "-1", "--format=%B", commit)
     role = parse_role(summary)
@@ -231,7 +274,7 @@ def check_commit(commit: str, rules, failures):
                 failures.append((commit, role, github_paths[0], "0", ".github/ 수정에 [approved] 없음"))
             continue
 
-        roles = dynamic_roles(path) or owner_roles(path, rules)
+        roles = dynamic_roles(path) or roles_for(path)
 
         # 규칙 1: 범위
         if roles is None:
@@ -301,10 +344,16 @@ def main(argv=None) -> int:
     failures = []
     checked = 0
     for commit in commits:
-        checked += check_commit(commit, rules, failures)
+        checked += check_commit(commit, args.owners, failures)
 
     for note in NOTES:
         print(note)
+
+    if ERA_COMMITS:
+        print(
+            "NOTE 옛 지도로 판단한 커밋 %d건(D-0046): %s"
+            % (len(ERA_COMMITS), " ".join(ERA_COMMITS[:5]) + (" …" if len(ERA_COMMITS) > 5 else ""))
+        )
 
     for commit, role, path, rule, reason in failures:
         print(
