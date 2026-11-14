@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -74,6 +76,6 @@ handles = [Line2D([], [], ls="", marker=style[g]["marker"], markersize=9,
 ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=11.5)
 
 fig.tight_layout()
-out = "projects/coin/charts/20261114_cagr_mdd_top10.png"
+out = Path(__file__).resolve().parent / "20261114_cagr_mdd_top10.png"  # 차트는 스크립트 옆에 쓴다(D-0062)
 fig.savefig(out, bbox_inches="tight")
 print("wrote", out)
