@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""C0 최신 실행기. 자료 수집 -> 계산 -> 차트를 한 번에 한다.
+
+사용:
+    python3 projects/quant/c0_latest.py              # 최신 자료 받고 계산하고 차트
+    python3 projects/quant/c0_latest.py --no-fetch    # 캐시만 써서 계산
+    python3 projects/quant/c0_latest.py --fast        # 펀드 33종 생략(대략값)
+    python3 projects/quant/c0_latest.py --out ~/c0.png --json ~/c0.json
+
+받는 곳은 전부 키가 필요 없다.
+  Yahoo Finance chart v8 : ^SP500TR, ^GSPC, GC=F, TLT, IEF, 펀드 33종 조정종가
+  FRED 그래프 CSV        : DGS10, DTB3
+  shillerdata.com        : ie_data.xls (Data 시트 -> 월별 CPI·CAPE·GS10)
+
+계산은 q006 analyze.py를 그대로 불러 쓴다. RAW 경로와 END 상수만 실행 시점 값으로
+바꿔 넣으므로 규칙은 커밋본과 같고 자료만 최신으로 갈린다.
+
+주의
+  - Shiller xls는 xlrd가 필요하다. 없으면 받지 않고 캐시를 그대로 쓴다.
+  - Yahoo와 FRED는 비공식·무키 엔드포인트라 429나 HTTP/2 오류가 난다. 세 번 재시도하고,
+    그래도 실패하면 그 계열은 캐시를 그대로 쓴다. 캐시도 없을 때만 멈춘다.
+  - CPI가 두 달쯤 늦게 오므로 최근 두 달 인플레 분기는 잠정이다.
+  - B1 연율화만 D-0055의 252거래일 기준을 따로 적는다(차트 발밑 각주).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import io
+import json
+import os
+import sys
+import time
+import types
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+Q6 = ROOT / "projects/quant/experiments/q006_candidate_reverification"
+CACHE = Path(os.environ.get("C0_CACHE", Path.home() / ".cache/finance-lab/c0-live"))
+UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
+COLS7 = ["date", "open", "high", "low", "close", "adjclose", "volume"]
+SHILLER_URL = (
+    "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/"
+    "downloads/ie_data.xls"
+)
+
+# C0의 폭(B1 재진입) 신호에 쓰는 펀드 목록. fid_select_adjclose_20261113.csv.gz 헤더와 같다.
+FID_TICKERS = [
+    "FBIOX", "FBMPX", "FBSOX", "FDCPX", "FDFAX", "FDLSX", "FIDSX", "FNARX", "FPHAX", "FSAGX",
+    "FSAVX", "FSCHX", "FSCPX", "FSCSX", "FSDAX", "FSDPX", "FSELX", "FSENX", "FSHCX", "FSHOX",
+    "FSLBX", "FSLEX", "FSMEX", "FSPCX", "FSPHX", "FSPTX", "FSRBX", "FSRFX", "FSRPX", "FSTCX",
+    "FSUTX", "FSVLX", "FWRLX",
+]
+
+
+def get(url: str, timeout: int = 40, tries: int = 3) -> bytes:
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(2 + 3 * i)
+    raise last
+
+
+def yahoo_rows(ticker: str, start: int = 315532800) -> list[list]:
+    url = (
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+        f"{urllib.parse.quote(ticker)}?period1={start}&period2=9999999999&interval=1d"
+        "&events=div%2Csplit"
+    )
+    result = json.loads(get(url))["chart"]["result"][0]
+    quote = result["indicators"]["quote"][0]
+    adj = (result["indicators"].get("adjclose") or [{}])[0].get("adjclose") or []
+    rows = []
+    for i, stamp in enumerate(result["timestamp"]):
+        close = quote["close"][i]
+        if close is None:
+            continue
+        rows.append([
+            datetime.fromtimestamp(stamp, timezone.utc).strftime("%Y-%m-%d"),
+            quote["open"][i], quote["high"][i], quote["low"][i], close,
+            adj[i] if i < len(adj) else "", quote["volume"][i],
+        ])
+    return rows
+
+
+def write_csv(path: Path, header: list[str], rows: list[list]) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(header)
+    w.writerows(rows)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(buf.getvalue(), encoding="utf-8")
+    tmp.replace(path)
+    return path
+
+
+def fetch_yahoo(name: str, ticker: str, raw: Path) -> str:
+    rows = yahoo_rows(ticker)
+    write_csv(raw / f"{name}.csv", COLS7, rows)
+    return f"{name}.csv {rows[0][0]}~{rows[-1][0]} {len(rows)}행"
+
+
+def fetch_fred(name: str, series: str, raw: Path) -> str:
+    text = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}",
+               timeout=20, tries=2).decode("utf-8")
+    rows = []
+    for ln in text.splitlines()[1:]:
+        parts = ln.split(",")
+        if len(parts) >= 2 and parts[0].strip():
+            rows.append([parts[0], parts[1]])
+    if len(rows) < 100:
+        raise ValueError(f"{series} 응답이 짧다 {len(rows)}행")
+    write_csv(raw / f"{name}.csv", ["observation_date", series.lower()], rows)
+    return f"{name}.csv {rows[0][0]}~{rows[-1][0]} {len(rows)}행"
+
+
+def fetch_fid(raw: Path) -> str:
+    series, alldates = {}, set()
+    for ticker in FID_TICKERS:
+        rows = yahoo_rows(ticker)
+        series[ticker] = {r[0]: r[5] for r in rows if r[5] not in ("", None)}
+        alldates |= set(series[ticker])
+        print(f"    {ticker} {len(series[ticker])}", flush=True)
+    dates = sorted(alldates)
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["date"] + FID_TICKERS)
+    for d in dates:
+        w.writerow([d] + [f"{float(series[t][d]):.6f}" if d in series[t] else "" for t in FID_TICKERS])
+    (raw / "fid_select_adjclose_20261113.csv.gz").write_bytes(
+        gzip.compress(buf.getvalue().encode("utf-8"), mtime=0))
+    return (f"fid_select_adjclose_20261113.csv.gz {dates[0]}~{dates[-1]} "
+            f"{len(dates)}행 {len(FID_TICKERS)}종")
+
+
+def fetch_shiller(raw: Path, refresh: bool) -> str:
+    dst = raw / "shiller_ie_data_monthly.csv"
+    if not refresh and dst.exists():
+        return "shiller 캐시 유지"
+    try:
+        blob = get(SHILLER_URL)
+    except Exception as exc:  # noqa: BLE001
+        return f"shiller 받기 실패({exc}) — 캐시 사용"
+    xls = raw / "ie_data.xls"
+    xls.write_bytes(blob)
+    try:
+        df = pd.read_excel(xls, sheet_name="Data", header=None)
+    except ImportError:
+        return "shiller: xlrd 없음 — 캐시 사용(pip install xlrd)"
+    rows = []
+    for _, r in df.iterrows():
+        v = r[0]
+        if not isinstance(v, float) or v != v or v < 1871:
+            continue
+        s = f"{v:.2f}"
+        year, month = s.split(".")
+        if not (1 <= int(month) <= 12):
+            continue
+        rows.append({
+            "month": f"{year}-{int(month):02d}",
+            "sp_price": pd.to_numeric(r[1], errors="coerce"),
+            "cpi": pd.to_numeric(r[4], errors="coerce"),
+            "gs10": pd.to_numeric(r[6], errors="coerce"),
+            "cape": pd.to_numeric(r[12], errors="coerce"),
+        })
+    out = pd.DataFrame(rows).drop_duplicates("month").sort_values("month")
+    out.to_csv(dst, index=False, float_format="%.10g")
+    return (f"shiller_ie_data_monthly.csv {out['month'].iloc[0]}~"
+            f"{out['month'].iloc[-1]} {len(out)}행")
+
+
+def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False) -> list[str]:
+    """analyze.py 가 기대하는 파일 이름으로 최신 자료를 캐시에 만든다.
+
+    계열 하나가 실패하면 그 파일은 건드리지 않는다(캐시 유지). 캐시도 없으면 멈춘다.
+    """
+    raw.mkdir(parents=True, exist_ok=True)
+    log = []
+    jobs = [
+        ("sp500_tr_yahoo_1d", "^SP500TR"),
+        ("sp500_yahoo_1d", "^GSPC"),
+        ("gold_gcf_yahoo_1d", "GC=F"),
+        ("tlt_yahoo_1d", "TLT"),
+        ("ief_yahoo_1d", "IEF"),
+        ("gold_gcf_yahoo_1d_20261027", "GC=F"),
+    ]
+    for name, ticker in jobs:
+        print(f"  yahoo {ticker}", flush=True)
+        try:
+            log.append(fetch_yahoo(name, ticker, raw))
+        except Exception as exc:  # noqa: BLE001
+            if not (raw / f"{name}.csv").exists():
+                raise SystemExit(f"{name} 를 받지 못했고 캐시도 없다: {exc}")
+            log.append(f"{name}.csv 받기 실패({exc}) — 캐시 사용")
+    for name, series, prox in (("fred_dgs10_20261113", "DGS10", "^TNX"),
+                               ("dtb3_fred_20261113", "DTB3", "^IRX")):
+        print(f"  fred {series}", flush=True)
+        try:
+            log.append(fetch_fred(name, series, raw))
+        except Exception as exc:  # noqa: BLE001
+            if proxy and series != "DTB3":
+                rows = yahoo_rows("^TNX")
+                write_csv(raw / f"{name}.csv", ["observation_date", "dgs10"],
+                          [[r[0], r[4]] for r in rows])
+                log.append(f"{name}.csv FRED 실패({exc}) — 야후 ^TNX 대체(프록시)")
+                continue
+            if proxy and series == "DTB3":
+                rows = yahoo_rows("^IRX")
+                write_csv(raw / f"{name}.csv", ["observation_date", "dtb3"],
+                          [[r[0], r[4]] for r in rows])
+                log.append(f"{name}.csv FRED 실패({exc}) — 야후 ^IRX 대체(프록시)")
+                continue
+            if not (raw / f"{name}.csv").exists():
+                raise SystemExit(
+                    f"{name} 를 받지 못했고 캐시도 없다: {exc}" + chr(10)
+                    + "  FRED 가 막히면 --yield-proxy 로 야후 ^TNX·^IRX 를 쓸 수 있다(대략값).")
+            log.append(f"{name}.csv 받기 실패({exc}) — 캐시 사용")
+    if fast:
+        stub = raw / "fid_select_adjclose_20261113.csv.gz"
+        if not stub.exists():
+            stub.write_bytes(gzip.compress(b"date\n", mtime=0))
+        log.append("fid 생략(--fast)")
+    else:
+        print("  fid 33종", flush=True)
+        try:
+            log.append(fetch_fid(raw))
+        except Exception as exc:  # noqa: BLE001
+            if not (raw / "fid_select_adjclose_20261113.csv.gz").exists():
+                raise SystemExit(f"fid 를 받지 못했고 캐시도 없다: {exc}")
+            log.append(f"fid 받기 실패({exc}) — 캐시 사용")
+    log.append(fetch_shiller(raw, refresh))
+    need = ["shiller_ie_data_monthly.csv", "sp500_tr_yahoo_1d.csv", "sp500_yahoo_1d.csv",
+            "fred_dgs10_20261113.csv", "dtb3_fred_20261113.csv", "ief_yahoo_1d.csv"]
+    missing = [n for n in need if not (raw / n).exists()]
+    if missing:
+        raise SystemExit(
+            "자료가 없다: " + ", ".join(missing)
+            + "  Shiller 는 xlrd 가 필요하다: install xlrd")
+    return log
+
+
+def load_analyze(raw: Path, end: str):
+    """q006 analyze.py 를 RAW·END 만 바꿔 실행해 모듈로 돌려준다."""
+    src = (Q6 / "analyze.py").read_text(encoding="utf-8")
+    old_raw = 'RAW = Path("/home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab/data/raw")'
+    if old_raw not in src:
+        raise SystemExit("analyze.py 의 RAW 줄을 찾지 못했다. 스크립트를 고쳐야 한다.")
+    src = src.replace(old_raw, f"RAW = Path({str(raw)!r})")
+    src = src.replace('END = "2026-11-12"', f'END = "{end}"')
+    mod = types.ModuleType("analyze_live")
+    mod.__file__ = str(Q6 / "analyze.py")
+    sys.modules["analyze_live"] = mod
+    exec(compile(src, str(Q6 / "analyze.py"), "exec"), mod.__dict__)
+    return mod
+
+
+def b1_canonical(spx: pd.Series, ief: pd.Series, cost: float = 0.0005) -> pd.Series:
+    """D-0055 정본. 두 adjclose, 그 달 첫 공통 거래일 리밸런스, 회전분 5bp."""
+    df = pd.DataFrame({"spx": spx, "ief": ief}).dropna()
+    r = df.pct_change().fillna(0.0).to_numpy(float)
+    first = df.groupby([df.index.year, df.index.month]).head(1).index
+    reb = set(df.index.get_indexer(first))
+    w = np.array([0.6, 0.4])
+    h = np.zeros(2)
+    out = np.zeros(len(df))
+    for i in range(len(df)):
+        fin = 1.0 - h.sum()
+        val = h * (1.0 + r[i])
+        tot = val.sum() + fin
+        h = val / tot
+        rr = tot - 1.0
+        if i in reb:
+            tr = float(np.abs(w - h).sum())
+            rr = (1.0 + rr) * (1.0 - cost * tr) - 1.0
+            h = w.copy()
+        out[i] = rr
+    return pd.Series(out, index=df.index)
+
+
+def metrics252(r: pd.Series, start: str, end: str) -> dict:
+    """D-0055 B1 규칙: 연율화 252거래일, MDD는 일별 경로."""
+    x = r[(r.index >= start) & (r.index <= end)].fillna(0.0)
+    eq = (1.0 + x).cumprod()
+    yrs = (len(x) - 1) / 252.0
+    return {"cagr": round(float(eq.iloc[-1] ** (1 / yrs) - 1) * 100, 2),
+            "mdd": round(float((eq / eq.cummax() - 1.0).min()) * 100, 2)}
+
+
+def run(args) -> dict:
+    raw = Path(args.raw).expanduser() if args.raw else (CACHE / "raw")
+    fetched = []
+    if not args.no_fetch:
+        print(f"자료 받기 -> {raw}")
+        fetched = prepare(raw, args.fast, args.refresh, args.yield_proxy)
+        for line in fetched:
+            print("  [ok]", line)
+
+    end = args.end
+    if end is None:
+        d = pd.read_csv(raw / "sp500_tr_yahoo_1d.csv")
+        end = str(pd.to_datetime(d["date"]).max().date())
+    print(f"계산 구간 끝 {end}")
+
+    A = load_analyze(raw, end)
+    assets = pd.DataFrame({"SPX": A.R_SPX, "B10": A.R_B10})
+
+    per = {"C0": {}, "B0": {}}
+    last = None
+    for k in A.KS:
+        m, _ = A.monthly_view(k)
+        T = A.c0_targets(m)
+        # 진행 중인 달은 결정일이 월말이 아니므로 뺀다(집행일도 아직 없다).
+        if str(T.index[-1])[:7] == end[:7]:
+            T = T.iloc[:-1]
+        w = pd.DataFrame({"SPX": T["S"].to_numpy(), "B10": T["B"].to_numpy()},
+                         index=pd.DatetimeIndex(T["D"]))
+        w = w[~w.index.duplicated(keep="last")]
+        per["C0"][k] = A.simulate(assets, w)["r"]
+        per["B0"][k] = A.simulate(assets[["SPX"]],
+                                  pd.DataFrame({"SPX": 1.0}, index=w.index))["r"]
+        if k == 0:
+            last = {"month": str(T.index[-1]), "date": str(T["D"].iloc[-1].date()),
+                    "S": float(T["S"].iloc[-1]), "B": float(T["B"].iloc[-1]),
+                    "branch": str(T["branch"].iloc[-1])}
+
+    series = {nm: pd.concat(d.values(), axis=1).mean(axis=1) for nm, d in per.items()}
+    series["B1"] = b1_canonical(A._col("sp500_tr_yahoo_1d.csv"),
+                                A._col("ief_yahoo_1d.csv", "adjclose"))
+
+    books = {nm: A.metrics(s) for nm, s in series.items()}
+    books["B1"]["cagr_252"] = metrics252(series["B1"], A.MAIN_START, end)["cagr"]
+    sh = pd.read_csv(raw / "shiller_ie_data_monthly.csv")
+    out = {"end": end, "start": A.MAIN_START, "fetched": fetched, "books": books,
+           "last_c0": last, "raw": str(raw),
+           "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "shiller_last": str(sh["month"].iloc[-1]),
+           "fid_last": None}
+    try:
+        fid = pd.read_csv(raw / "fid_select_adjclose_20261113.csv.gz")
+        out["fid_last"] = str(fid["date"].iloc[-1])
+    except Exception:  # noqa: BLE001
+        pass
+    return {"out": out, "series": series, "A": A}
+
+
+def chart(series: dict, out: dict, dst: Path) -> Path:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams["font.family"] = ["Noto Sans CJK KR", "Noto Serif CJK KR", "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
+
+    start, end = out["start"], out["end"]
+    cols = {"C0": "#111111", "B1": "#1f77b4", "B0": "#8c8c8c"}
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(11.5, 8.2), sharex=True,
+                                  gridspec_kw={"height_ratios": [3, 1]}, dpi=160)
+    for nm in ("C0", "B1", "B0"):
+        r = series[nm]
+        x = r[(r.index >= start) & (r.index <= end)].fillna(0.0)
+        eq = (1.0 + x).cumprod()
+        b = out["books"][nm]
+        lab = f"{nm}  CAGR {b['cagr']:.2f}%  MDD {b['mdd']:.2f}%  Sharpe {b['sharpe']:.2f}"
+        ax.plot(eq.index, eq.to_numpy(), color=cols[nm],
+                lw=1.9 if nm == "C0" else 1.4, label=lab, zorder=3 if nm == "C0" else 2)
+        ax2.plot(eq.index, (eq / eq.cummax() - 1.0).to_numpy() * 100.0,
+                 color=cols[nm], lw=1.3 if nm == "C0" else 1.0)
+
+    ax.set_yscale("log")
+    ax.set_ylabel("자산곡선 (2004-01-02 = 1, 로그)")
+    ax2.set_ylabel("고점 대비 %")
+    ax.grid(alpha=0.25, lw=0.6)
+    ax2.grid(alpha=0.25, lw=0.6)
+    ax.legend(loc="upper left", frameon=False, fontsize=9)
+    ax.set_title(
+        f"C0 대 바이앤홀드, 최신 자료 {end} 까지\n"
+        f"{start}~{end}, 11 오프셋 평균, 비용 5bp, 월 1회 결정",
+        fontsize=11, loc="left")
+    lc = out["last_c0"]
+    ax2.annotate(
+        f"최근 결정일 {lc['date']}  분기 {lc['branch']}  "
+        f"C0 배분 주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}",
+        xy=(0.0, -0.45), xycoords="axes fraction", fontsize=8.5, color="#333333")
+    fig.text(0.01, 0.005,
+             f"계산 {out['built']}  Shiller CPI {out['shiller_last']} 까지  "
+             f"B1 정본 연율화(252일) {out['books']['B1']['cagr_252']:.2f}%  "
+             f"q006 analyze.py 규칙 그대로",
+             fontsize=7.3, color="#666666")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(dst)
+    plt.close(fig)
+    return dst
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", default=None, help="자료 캐시 폴더(기본 ~/.cache/finance-lab/c0-live/raw)")
+    ap.add_argument("--out", default=None, help="차트 PNG 경로")
+    ap.add_argument("--json", default=None, help="결과 JSON 경로")
+    ap.add_argument("--end", default=None, help="계산 구간 끝(기본: 받은 자료의 마지막 날)")
+    ap.add_argument("--no-fetch", action="store_true", help="이미 받은 자료만 쓴다")
+    ap.add_argument("--refresh", action="store_true", help="Shiller 캐시도 새로 받는다")
+    ap.add_argument("--fast", action="store_true", help="펀드 33종 생략(폭 신호 대략값)")
+    ap.add_argument("--yield-proxy", action="store_true", dest="yield_proxy",
+                    help="FRED 금리가 막힐 때 야후 ^TNX·^IRX 로 대체(대략값)")
+    ap.add_argument("--no-chart", action="store_true")
+    args = ap.parse_args()
+
+    res = run(args)
+    out = res["out"]
+    for nm in ("C0", "B1", "B0"):
+        b = out["books"][nm]
+        print(f"{nm:3s} CAGR {b['cagr']:6.2f}%  MDD {b['mdd']:7.2f}%  Sharpe {b['sharpe']:.3f}")
+    lc = out["last_c0"]
+    print(f"최근 결정일 {lc['date']} ({lc['month']}) 분기 {lc['branch']} "
+          f"주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}")
+    print(f"자료: Shiller CPI {out['shiller_last']} 까지, fid {out['fid_last']} 까지")
+    if args.json:
+        p = Path(args.json).expanduser()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("json", p)
+    if not args.no_chart:
+        dst = Path(args.out).expanduser() if args.out else (
+            ROOT / "projects/quant/charts" / f"c0_latest_{out['end'].replace('-', '')}.png")
+        print("chart", chart(res["series"], out, dst))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
