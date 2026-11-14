@@ -2,10 +2,10 @@
 """C0 최신 실행기. 자료 수집 -> 계산 -> 차트를 한 번에 한다.
 
 사용:
-    python3 projects/quant/c0_latest.py              # 최신 자료 받고 계산하고 차트
-    python3 projects/quant/c0_latest.py --no-fetch    # 캐시만 써서 계산
-    python3 projects/quant/c0_latest.py --fast        # 펀드 33종 생략(대략값)
-    python3 projects/quant/c0_latest.py --out ~/c0.png --json ~/c0.json
+    python3 projects/quant/code/c0_latest.py              # 최신 자료 받고 계산하고 차트
+    python3 projects/quant/code/c0_latest.py --no-fetch    # 캐시만 써서 계산
+    python3 projects/quant/code/c0_latest.py --fast        # 펀드 33종 생략(대략값)
+    python3 projects/quant/code/c0_latest.py --out ~/c0.png --json ~/c0.json
 
 받는 곳은 전부 키가 필요 없다.
   Yahoo Finance chart v8 : ^SP500TR, ^GSPC, GC=F, TLT, IEF, 펀드 33종 조정종가
@@ -42,7 +42,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 LIB = ROOT / "projects/quant/code/c0_lib.py"
 CACHE = Path(os.environ.get("C0_CACHE", Path.home() / ".cache/finance-lab/c0-live"))
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
