@@ -1,6 +1,6 @@
 # e336 결과 — 달력·천문 마스크 공간 전수 감사(닫힘 검정)
 
-- 사전등록: [prereg.md](prereg.md) (`5ee5df1`, 결과 계산 전 커밋·푸시)
+- 사전등록: [prereg.md](../../prereg.md#e336_calendar_astro_space_audit) (`5ee5df1`, 결과 계산 전 커밋·푸시. D-0061 통합 후 경로 정정)
 - 코드: [run.py](run.py) sha256 `3c104c2a3925…`, numpy 2.4.6 / pandas 3.1.1 / ephem 4.2.1, python 3.11
 - 자료: `sp500_yahoo_1d_20261022` (`f682bf06…`, 1927-12-30~2026-10-22, 수익일 24,819)
 - 실행: `/home/rakazo/venv/bin/python run.py` (본 실행 1분 8초), 셀프테스트 3분 55초
