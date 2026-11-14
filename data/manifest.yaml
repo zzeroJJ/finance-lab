@@ -53,6 +53,14 @@ datasets:
     period_end: 2026-11-09
     timezone: America/New_York
     notes: "관측일 기준. 결측은 빈 칸. 엔진은 일 단위 ffill 후 /100/365."
+  - id: dfii10_fred
+    source: "FRED DFII10 (10년물 실질금리, TIPS, 연율 %)"
+    path: data/raw/dfii10_fred.csv
+    sha256: "44f006d8af5e9f3484a3cfeccffbe27261eef9d4a6eb7976218b4d563ed43d70"
+    period_start: 2003-01-02
+    period_end: 2026-11-12
+    timezone: America/New_York
+    notes: "관측일 기준, 결측은 빈 칸. R0266/R0279의 실질금리 21일선 조건에 쓰인다. 2026-11-14 fredgraph.csv로 수집."
   - id: btc_difficulty_blockchain
     source: "blockchain.info charts difficulty (api.blockchain.info)"
     path: data/raw/btc_difficulty.csv
