@@ -641,3 +641,18 @@
 - 확인 2(내 관행): 이전 `.github/` 커밋 `6e95d95`·`9077027`·`f0d60c3`·`8cd844f`·`a394564`·`79cb537`·`afe57cd`에 내가 `[approved]`를 직접 붙였다. 규칙 원문(AGENTS.md 140행)은 그 태그를 "YJK가 승인한 정리 커밋"으로 정의한다. 나는 총괄 위임(D-0008)과 "검사기를 규칙에 맞춘다"는 판단을 근거로 붙였지만, YJK가 그때마다 승인한 것은 아니다. 즉 규칙 문장과 내 관행이 어긋나 있었고 검사기는 그 차이를 못 잡았다.
 - 결정(잠정): `1a75a91`은 되돌리지 않는다. 내용은 옳고 이미 push되어 다른 봇이 pull했을 수 있으며, 머리말 한 줄 때문에 이력을 다시 쓰는 것이 규칙 0의 목적과 맞지 않는다. log에 자기 신고한다. `[approved]`를 내가 붙이는 관행은 YJK 답이 올 때까지 멈춘다. 그동안 `.github/` 변경이 필요하면 요청서로 올린다.
 - 남은 것: YJK가 (a) 매니저의 검사기 수리·워크플로 수리에 상시 승인을 주고 태그를 내가 붙여도 된다고 하면 그 문장을 AGENTS.md §4에 적는다, (b) 아니면 `.github/` 변경은 `yjk:` + `[approved]` 커밋으로만 하고 나는 요청서를 쓴다.
+
+## D-0060 `ff_factors_monthly` 꼬리 연간 절 주의 문구를 매니페스트에 넣는다 (2026-11-14)
+- 상태: 채택. 계기: Quant-bot이 q007 M4(DEV 1960~1989 나쁜 국면 재계산)용으로 Fama-French 월별 요인 등록을 요청했는데, 해당 계열은 2026-11-12부터 `ff_factors_monthly`로 이미 등록돼 있었다(커밋 `0f7571f`).
+- 확인: `data/raw/F-F_Research_Data_Factors.csv`(sha `a3894d74…`)는 6자리 `YYYYMM` 월별 절 1,203행(1926-07~2026-09) 뒤에 연간 절(`Annual Factors: January-December`)과 Copyright 줄이 붙어 있어, 전체 줄을 그대로 세면 행수가 부풀려진다.
+- 결정: `data/manifest.yaml`의 `ff_factors_monthly` `notes`에 6자리 `YYYYMM` 행만 읽어야 한다는 주의와 q007 M4 용도를 적는다.
+- 결과: `data/manifest.yaml`(커밋 `0f7571f`).
+
+## D-0061 사전등록을 `projects/<project>/prereg.md` 단일 파일로 합치고 `scope_check.py` 규칙 4·5를 절 단위로 바꾼다 (2026-11-14)
+- 상태: 채택. 계기: YJK 2026-11-14 21:50 KST 직접 지시("규칙 하나만 바꾸자. prereg.md를 매 등록마다 쓰고 있는데 이거를 각 project 아래에 목차 형태로 하나씩 쓰는걸로 ... 본문까지 합쳐. scope_check.py도함께 고치고").
+- 확인 1(기존 구조): 네 프로젝트 실험 폴더에 `projects/<project>/experiments/<id>/prereg.md` 14개(`astro` 2, `coin` 4, `quant` 7, `recession` 1)가 흩어져 있어 프로젝트별 사전등록 이력을 한눈에 볼 수 없었다.
+- 확인 2(통합 범위): 기존 14개 `experiments/<id>/prereg.md`의 본문을 한 줄도 줄이지 않고 프로젝트 루트의 `projects/<project>/prereg.md` 4개 파일(`astro` 2절 126줄, `coin` 4절 333줄, `quant` 7절 876줄, `recession` 1절 132줄)로 합치고, 개별 `experiments/<id>/prereg.md` 14개는 제거한다. 각 파일 맨 위에는 실험 ID, 제목, 사전등록 커밋(KST), 상태, 결과 링크를 담은 `## 목차` 표를 두고 아래에 `## <id> — <제목>` 절과 `### 1.`~`### 8.` 하위 절을 둔다.
+- 결정 1(규칙 4): `projects/<project>/experiments/<id>/results.md`나 `result.json`이 추가될 때 부모 커밋의 `projects/<project>/prereg.md` 안에 `## <id>` 절(폴더명 전체 또는 접두어 ID, 예: `q007`과 `q007_r0468_clock_revalidation`)이 먼저 있는지 점검한다. 과거 커밋 호환을 위해 `projects/<project>/prereg.md`가 없던 시점의 커밋은 기존 `experiments/<id>/prereg.md` 존재 여부도 함께 인정한다. 통합 `projects/<project>/prereg.md`가 존재하는 상태에서 새 `experiments/<id>/prereg.md`를 만들면 규칙 4 위반으로 막는다.
+- 결정 2(규칙 5): `projects/<project>/prereg.md`가 수정될 때 `## <id>` 절 단위로 쪼개어 점검한다. 기존 실험 절 삭제와 중복 ID는 실패로 잡는다. 새 실험 절 추가와 `## 목차` 갱신은 허용한다. 이미 결과(`results.md` 또는 `result.json`)가 있는 실험 절이 바뀐 경우에는 `section8_only`(§1~§7 불변, §8 항목 값 채우기·덧붙이기만 허용)를 만족할 때만 통과시키고, §1~§7이 바뀌거나 §8 기존 기록이 지워지면 규칙 5 위반으로 잡는다.
+- 검증: `.github/scripts` 단위 테스트 55건(신규 9건 포함) OK, `protocol` 단위 테스트 32건 OK, `check_pass_watch.py` 4파일 위반 0건.
+- 결과: `AGENTS.md` §2·§4·§6·§7, `protocol/prereg-template.md`, `.github/scripts/scope_check.py`, `.github/scripts/test_scope_check.py`, `projects/{astro,coin,quant,recession}/prereg.md` 신설 및 개별 `experiments/*/prereg.md` 14개 통합 제거, 이 결정, `log/finance-lab-manager/2026-11.md`.

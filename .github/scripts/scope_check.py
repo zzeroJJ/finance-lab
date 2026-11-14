@@ -42,6 +42,10 @@ ROLE_ALIASES = {
 EXPERIMENT = re.compile(
     r"^projects/([^/]+)/experiments/([^/]+)/(prereg\.md|results\.md|result\.json)$"
 )
+PROJECT_PREREG = re.compile(r"^projects/([^/]+)/prereg\.md$")
+EXP_SECTION = re.compile(
+    r"^##\s+`?(?P<id>[A-Za-z]+[0-9]{2,}[A-Za-z0-9_-]*)`?(?:\s|$|—|--|:)"
+)
 RESULT_FILES = ("results.md", "result.json")
 DYNAMIC_PREFIXES = ("exchange/requests/", "exchange/replies/", "log/")
 
@@ -242,7 +246,73 @@ def has_result(commit: str, project: str, expid: str) -> bool:
     return False
 
 
-SECTION8 = re.compile(r"^##\s*8\.", re.MULTILINE)
+SECTION8 = re.compile(r"^#{2,3}\s*8\.(?!\d)", re.MULTILINE)
+
+
+def _trim_section(lines: list[str]) -> list[str]:
+    out = list(lines)
+    while out and (not out[-1].strip() or out[-1].strip() == "---"):
+        out.pop()
+    return out
+
+
+def parse_project_prereg(text: str):
+    """projects/<project>/prereg.md를 (머리말·목차 줄, {expid: 절 줄 목록}, 중복 id 목록)으로 나눈다(D-0061)."""
+    preamble = []
+    sections = {}
+    duplicates = []
+    cur_id = None
+    cur_lines = []
+    for line in text.splitlines():
+        m = EXP_SECTION.match(line)
+        if m:
+            if cur_id is not None:
+                sections[cur_id] = _trim_section(cur_lines)
+            cur_id = m.group("id")
+            if cur_id in sections:
+                duplicates.append(cur_id)
+            cur_lines = [line]
+        else:
+            if cur_id is None:
+                preamble.append(line)
+            else:
+                cur_lines.append(line)
+    if cur_id is not None:
+        sections[cur_id] = _trim_section(cur_lines)
+    return _trim_section(preamble), sections, duplicates
+
+
+def expid_matches(sec_id: str, expid: str) -> bool:
+    """절 제목의 실험 ID(예: q007 또는 q007_r0468_clock_revalidation)와 실험 폴더명을 대조한다."""
+    if sec_id == expid:
+        return True
+    return expid.startswith(sec_id + "_") or sec_id.startswith(expid + "_")
+
+
+def find_prereg_section(sections: dict, expid: str):
+    if expid in sections:
+        return expid
+    for sec_id in sections:
+        if expid_matches(sec_id, expid):
+            return sec_id
+    return None
+
+
+def has_result_for_section(commit: str, project: str, sec_id: str) -> bool:
+    if has_result(commit, project, sec_id):
+        return True
+    proc = subprocess.run(
+        ("git", "ls-tree", "--name-only", commit + ":projects/%s/experiments" % project),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return False
+    for folder_name in proc.stdout.splitlines():
+        if expid_matches(sec_id, folder_name) and has_result(commit, project, folder_name):
+            return True
+    return False
 
 
 def _s8_key(line: str):
@@ -349,10 +419,14 @@ def check_commit(commit: str, owners_path: str, failures):
 
         roles = dynamic_roles(path) or roles_for(path)
 
-        # 규칙 1: 범위
+        # 규칙 1: 범위 (YJK 승인 [approved]가 있는 finance-lab-manager 구조 정리 커밋은 예외, D-0061)
         if roles is None:
             failures.append((commit, role, path, "1", "scope-owners에 없는 경로"))
-        elif role != "yjk" and role not in roles:
+        elif (
+            role != "yjk"
+            and role not in roles
+            and not (role == "finance-lab-manager" and APPROVED in message)
+        ):
             failures.append(
                 (commit, role, path, "1", "담당이 아님(담당: " + ", ".join(roles) + ")")
             )
@@ -382,20 +456,103 @@ def check_commit(commit: str, owners_path: str, failures):
                 if old is None or new is None or not append_only(old, new):
                     failures.append((commit, role, path, "3", "기존 줄이 바뀌었다(기존 줄은 그대로 두고 추가만 허용)"))
 
+        # D-0061: 프로젝트 루트 projects/<project>/prereg.md 절 단위 규칙 5 점검
+        if status == "R" and old_path and PROJECT_PREREG.match(old_path):
+            failures.append((commit, role, old_path, "5", "프로젝트 prereg.md 삭제·이동 금지"))
+            continue
+        proj_match = PROJECT_PREREG.match(path)
+        if proj_match:
+            project = proj_match.group(1)
+            if status in ("D", "T"):
+                failures.append((commit, role, path, "5", "프로젝트 prereg.md 삭제·이동 금지"))
+            elif status == "M" and parent:
+                old_text = blob(parent, path) or ""
+                new_text = blob(commit, path) or ""
+                _, old_secs, _ = parse_project_prereg(old_text)
+                _, new_secs, dups = parse_project_prereg(new_text)
+                for dup in dups:
+                    failures.append(
+                        (commit, role, path, "5", "prereg.md에 중복된 실험 절이 있다 (## %s)" % dup)
+                    )
+                for sec_id, old_sec_lines in old_secs.items():
+                    match_id = find_prereg_section(new_secs, sec_id)
+                    if match_id is None:
+                        failures.append(
+                            (commit, role, path, "5", "기존 사전등록 절 삭제 금지 (## %s)" % sec_id)
+                        )
+                        continue
+                    new_sec_lines = new_secs[match_id]
+                    if old_sec_lines == new_sec_lines:
+                        continue
+                    if has_result_for_section(parent, project, sec_id) or has_result_for_section(
+                        commit, project, sec_id
+                    ):
+                        exempt, why = section8_only(
+                            "\n".join(old_sec_lines), "\n".join(new_sec_lines)
+                        )
+                        if exempt:
+                            NOTES.append(
+                                "NOTE %s %s §8 실행 기록 채움(규칙 5 예외, D-0047): %s"
+                                % (commit[:8], sec_id, path)
+                            )
+                        else:
+                            failures.append(
+                                (
+                                    commit,
+                                    role,
+                                    path,
+                                    "5",
+                                    "결과가 이미 있는 실험(%s)의 prereg.md 수정 → WATCH 상한 대상 (%s)"
+                                    % (sec_id, why),
+                                )
+                            )
+            continue
+
         match = EXPERIMENT.match(path)
         if not match:
             continue
         project, expid, name = match.group(1), match.group(2), match.group(3)
         folder = "projects/%s/experiments/%s/" % (project, expid)
+        proj_prereg = "projects/%s/prereg.md" % project
+
+        # D-0061: 프로젝트 통합 prereg.md가 있으면 개별 experiments/<id>/prereg.md 생성 금지
+        if status == "A" and name == "prereg.md":
+            if parent and git_ok("cat-file", "-e", parent + ":" + proj_prereg):
+                failures.append(
+                    (
+                        commit,
+                        role,
+                        path,
+                        "4",
+                        "개별 experiments/<id>/prereg.md 생성 금지 — %s에 목차와 ## %s 절로 작성하라(D-0061)"
+                        % (proj_prereg, expid),
+                    )
+                )
 
         # 규칙 4: 사전등록이 결과보다 먼저
         if status == "A" and name in RESULT_FILES:
-            if parent is None or not git_ok("cat-file", "-e", parent + ":" + folder + "prereg.md"):
+            has_pre = False
+            if parent is not None:
+                parent_proj_prereg = blob(parent, proj_prereg)
+                if parent_proj_prereg is not None:
+                    _, parent_secs, _ = parse_project_prereg(parent_proj_prereg)
+                    if find_prereg_section(parent_secs, expid) is not None:
+                        has_pre = True
+                if not has_pre and git_ok("cat-file", "-e", parent + ":" + folder + "prereg.md"):
+                    has_pre = True
+            if not has_pre:
                 failures.append(
-                    (commit, role, path, "4", "부모 커밋에 prereg.md가 없다(사전등록이 먼저여야 한다)")
+                    (
+                        commit,
+                        role,
+                        path,
+                        "4",
+                        "부모 커밋에 prereg.md 사전등록(%s의 ## %s 절)이 없다(사전등록이 먼저여야 한다)"
+                        % (proj_prereg, expid),
+                    )
                 )
 
-        # 규칙 5: 결과가 있는 실험의 prereg.md 수정은 WATCH 상한
+        # 규칙 5(과거 개별 파일 호환): 결과가 있는 실험의 prereg.md 수정은 WATCH 상한
         # 예외: §8 실행 기록 칸의 값만 채우는 수정(D-0047)
         if status == "M" and name == "prereg.md":
             if parent and has_result(parent, project, expid):

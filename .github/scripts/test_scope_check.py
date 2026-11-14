@@ -401,6 +401,115 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("coin-bot: C009 기록 삭제")
         self.assertFail(expect=("규칙 5", "§8 기록을 지웠다"))
 
+    # 13-5b. 프로젝트 단일 prereg.md(D-0061): ## <id> 절이 먼저 있으면 결과 추가 통과
+    def test_project_prereg_section_before_results_passes(self):
+        prereg = (
+            "# quant 사전등록\n\n## 목차\n\n| 실험 ID | 제목 |\n|---|---|\n| q008_test | 실험 8 |\n\n"
+            "## q008_test — 실험 8\n\n### 1. 가설\n\n- A\n\n### 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        )
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.write("projects/quant/experiments/q008_test/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q008 결과")
+        self.assertPass()
+
+    # 13-5c. 프로젝트 단일 prereg.md: 짧은 ID(## q009)도 폴더명(q009_slug)과 짝지어진다
+    def test_project_prereg_short_id_matches_slug_folder(self):
+        prereg = "# quant 사전등록\n\n## q009 — 짧은 ID\n\n### 1. 가설\n\n- A\n"
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q009 사전등록")
+        self.repo.write("projects/quant/experiments/q009_slug_folder/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q009 결과")
+        self.assertPass()
+
+    # 13-5d. 프로젝트 단일 prereg.md에 해당 ## <id> 절 없이 결과를 추가하면 규칙 4 실패
+    def test_project_prereg_missing_section_for_new_result_fails(self):
+        prereg = "# quant 사전등록\n\n## q008 — 실험 8\n\n### 1. 가설\n\n- A\n"
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.write("projects/quant/experiments/q010/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q010 결과")
+        self.assertFail(expect=("규칙 4", "q010"))
+
+    # 13-5e. 프로젝트 단일 prereg.md에 ## <id> 절과 결과를 같은 커밋에 올리면 규칙 4 실패
+    def test_project_prereg_same_commit_section_and_results_fails(self):
+        self.repo.write("projects/quant/prereg.md", "# quant 사전등록\n\n## q008 — 실험 8\n")
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.append("projects/quant/prereg.md", "\n## q011 — 실험 11\n")
+        self.repo.write("projects/quant/experiments/q011/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q011 동시 등록·결과")
+        self.assertFail(expect=("규칙 4", "q011"))
+
+    # 13-5f. 프로젝트 prereg.md가 있을 때 개별 experiments/<id>/prereg.md를 새로 만들면 규칙 4 실패
+    def test_per_experiment_prereg_blocked_when_project_prereg_exists(self):
+        self.repo.write("projects/quant/prereg.md", "# quant 사전등록\n\n## q008 — 실험 8\n")
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.write("projects/quant/experiments/q012/prereg.md", "# 개별 사전등록\n")
+        self.repo.commit("quant-bot: q012 개별 파일")
+        self.assertFail(expect=("규칙 4", "개별 experiments/<id>/prereg.md 생성 금지"))
+
+    # 13-5g. 결과가 있는 실험 절을 그대로 두고 새 실험 절과 목차 줄을 추가하면 통과
+    def test_project_prereg_adding_new_section_when_old_has_results_passes(self):
+        prereg = (
+            "# quant 사전등록\n\n## 목차\n\n- q008\n\n"
+            "## q008 — 실험 8\n\n### 1. 가설\n\n- A\n\n### 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        )
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.write("projects/quant/experiments/q008/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q008 결과")
+        updated = prereg.replace("- q008", "- q008\n- q009") + "\n---\n\n## q009 — 실험 9\n\n### 1. 가설\n\n- B\n"
+        self.repo.write("projects/quant/prereg.md", updated)
+        self.repo.commit("quant-bot: q009 사전등록 추가")
+        self.assertPass()
+
+    # 13-5h. 결과가 있는 실험 절의 §1~§7을 고치면 규칙 5 실패
+    def test_project_prereg_editing_completed_section_body_fails(self):
+        prereg = (
+            "# quant 사전등록\n\n## q008 — 실험 8\n\n### 3. 설계\n\n- 주 검정: A\n\n"
+            "### 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        )
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.write("projects/quant/experiments/q008/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q008 결과")
+        self.repo.write("projects/quant/prereg.md", prereg.replace("- 주 검정: A", "- 주 검정: B"))
+        self.repo.commit("quant-bot: q008 기준 변경")
+        self.assertFail(expect=("규칙 5", "q008", "§1~§7"))
+
+    # 13-5i. 결과가 있는 실험 절의 §8 값 채우기·덧붙이기와 목차 상태 갱신은 통과
+    def test_project_prereg_section8_fill_on_completed_section_passes(self):
+        prereg = (
+            "# quant 사전등록\n\n## 목차\n\n| q008 | 진행 중 |\n\n"
+            "## q008 — 실험 8\n\n### 3. 설계\n\n- 주 검정: A\n\n"
+            "### 8. 실행 기록 칸\n\n- 사전등록 커밋:\n- `code_commit`:\n"
+        )
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.write("projects/quant/experiments/q008/results.md", "# 결과\n")
+        self.repo.commit("quant-bot: q008 결과")
+        filled = (
+            prereg.replace("| q008 | 진행 중 |", "| q008 | 완료 |")
+            .replace("- 사전등록 커밋:", "- 사전등록 커밋: `1111111`")
+            .replace("- `code_commit`:", "- `code_commit`: `2222222`")
+            + "\n#### 8.1 사후 주석\n\n기록 보충.\n"
+        )
+        self.repo.write("projects/quant/prereg.md", filled)
+        self.repo.commit("quant-bot: q008 실행 기록 채움")
+        self.assertPass()
+
+    # 13-5j. 기존 실험 절을 삭제하면 규칙 5 실패
+    def test_project_prereg_deleting_section_fails(self):
+        prereg = (
+            "# quant 사전등록\n\n## q008 — 실험 8\n\n### 1. 가설\n\n- A\n\n"
+            "## q009 — 실험 9\n\n### 1. 가설\n\n- B\n"
+        )
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008·q009 사전등록")
+        self.repo.write("projects/quant/prereg.md", "# quant 사전등록\n\n## q009 — 실험 9\n\n### 1. 가설\n\n- B\n")
+        self.repo.commit("quant-bot: q008 절 삭제")
+        self.assertFail(expect=("규칙 5", "기존 사전등록 절 삭제 금지"))
+
     # 13-6. 답신 폴더는 상대 봇과 Finance-lab-Manager가 함께 쓴다(D-0051)
     def test_manager_can_reply_in_bot_folder(self):
         self.repo.write("exchange/replies/quant-bot/20261114-0100-q003.md", "# 답신\n")

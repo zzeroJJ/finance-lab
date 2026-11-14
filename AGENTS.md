@@ -24,7 +24,7 @@
 ### 안쪽 루프 (Rakazo, 매일)
 
 1. 가설을 고른다.
-2. **실행 전에** `prereg.md`를 써서 가설·지표·합격 기준을 잠근다. 목적은 p-해킹을 막는 것이지, 검토를 기다리라는 뜻이 아니다.
+2. **실행 전에** `projects/<project>/prereg.md`의 목차와 `## <id>` 절을 써서 가설·지표·합격 기준을 잠근다. 목적은 p-해킹을 막는 것이지, 검토를 기다리라는 뜻이 아니다.
 3. 실험한다.
 4. `results.md`와 `result.json`을 쓰고, `ledger.md`에 한 줄을 추가하고, `status.md` 맨 위 요약을 갱신한다. 실패한 실험과 버린 변형도 남긴다. 방법·엔진이 바뀌면 `engine-changes.md`에 적고, 살아남은 후보는 `pass-watch.md`에 올린다.
 5. 다음 가설로 넘어간다. 검증을 기다리지 않는다.
@@ -74,8 +74,8 @@ YJK에게 가는 보고는 **주 1회, 일요일 grok bot 감사가 끝난 직�
 
 Astro 습관을 이 저장소의 기본으로 한다.
 
-- 실행 **전에** `prereg.md`를 커밋·푸시한다. 결과를 본 뒤 기준을 바꾸면 사후 변경이며, 등급은 WATCH 상한이다.
-- `prereg.md` §8(실행 기록 칸)은 결과 뒤에 채운다. 항목 이름을 그대로 두고 값만 채우는 것은 규칙 5 예외다(D-0047). 항목 이름을 바꾸거나 §1~§7을 함께 고치면 예외가 아니다.
+- 실행 **전에** `projects/<project>/prereg.md`에 목차 행과 `## <id>` 절을 추가해 커밋·푸시한다(D-0061). 실험 폴더마다 개별 `prereg.md`를 만들지 않는다. 결과를 본 뒤 기준을 바꾸면 사후 변경이며, 등급은 WATCH 상한이다.
+- `projects/<project>/prereg.md` 각 실험 절의 §8(실행 기록 칸)은 결과 뒤에 채운다. 항목 이름을 그대로 두고 값만 채우는 것은 규칙 5 예외다(D-0047). 항목 이름을 바꾸거나 §1~§7을 함께 고치면 예외가 아니다.
 - `ledger.md`와 `engine-changes.md`, `log/`는 **append-only**다. 기존 줄을 고치거나 지우지 않는다. 새 줄은 위에 넣어도 끝에 붙여도 된다(D-0053).
 - 실험 결과는 `results.md`와 `result.json`을 함께 남긴다. 숫자가 다르면 `result.json`이 우선이다.
 - 살아남은 PASS·WATCH 후보는 `pass-watch.md`에 올린다. 철회·강등도 줄을 지우지 않고 이유를 남긴다.
@@ -118,7 +118,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 | 경로 | 작성자 |
 |---|---|
 | `AGENTS.md`, `README.md`, `decisions.md`, `protocol/`, `OPERATIONS.md` | Finance-lab-Manager만. YJK가 다른 주체에게 직접 지시하면 그 주체가 `yjk:` 머리말로 쓴다(§8) |
-| `projects/<project>/` (`status.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | 해당 프로젝트를 맡은 Rakazo 봇만. 뼈대만 새로 만드는 예외는 YJK 요청 + `decisions.md` 근거가 있을 때만 |
+| `projects/<project>/` (`status.md`, `prereg.md`, `ledger.md`, `engine-changes.md`, `pass-watch.md`, `experiments/` 등) | 해당 프로젝트를 맡은 Rakazo 봇만. 뼈대만 새로 만드는 예외는 YJK 요청 + `decisions.md` 근거가 있을 때만 |
 | `core/`, `tests/` | Rakazo 연구 봇만 (코드·스키마) |
 | `data/` (매니페스트 `data/manifest.yaml`, `data/raw/`, `data/fetch/`) | Finance-lab-Manager만. 봇은 `exchange/requests/<보낸이>/`로 요청한다(D-0045) |
 | `data/fetch/fetch_<프로젝트>_*.py` | 그 프로젝트 봇. 자기 실험 수집기만. 공용 수집기 `fetch_baseline.py`는 Finance-lab-Manager |
@@ -156,11 +156,11 @@ Astro 습관을 이 저장소의 기본으로 한다.
 ```
 projects/<project>/
   status.md              # 맨 위 3줄 요약. 실험 전체 이력은 여기 붙이지 않는다
+  prereg.md              # 프로젝트 전체 사전등록(맨 위 목차 + 실험별 ## <id> 절, D-0061)
   ledger.md              # 실험당 한 줄, append-only
   engine-changes.md      # 방법·엔진이 바뀌면 한 건씩
   pass-watch.md          # 살아남은 PASS·WATCH 후보
   experiments/<id>/
-    prereg.md
     results.md
     result.json
 ```
