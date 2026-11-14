@@ -61,8 +61,9 @@ def load_ff_daily():
         if len(p) < 5 or not p[0].isdigit():
             continue
         dates.append(p[0])
-        mkt.append(float(p[1]) / 100.0)
-        rf.append(float(p[4]) / 100.0)
+        rf_v = float(p[4]) / 100.0
+        mkt.append((float(p[1]) + float(p[4])) / 100.0)  # 사전등록: 시장 총수익 = Mkt-RF + RF
+        rf.append(rf_v)
     return dates, np.asarray(mkt), np.asarray(rf)
 
 
@@ -199,7 +200,7 @@ def null_totals(mask, s_in, s_out, n_null=B_NULL, seed=SEED_NULL, years=None):
     n = len(mask)
     base = float(s_out.sum())
     dv = s_in - s_out
-    offs = rng.choice(np.arange(1, n), size=n_null, replace=False)
+    offs = rng.integers(1, n, size=n_null)
     out = np.empty(n_null)
     cl = math.log1p(-COST)
     step = 1000
@@ -218,8 +219,8 @@ def run_variant(name, dd, months, days, s_in, s_out, years, x=0.10, reentry=0.05
                 reentry_mode='fixed', timeout=12, start=None, end=None, n_null=B_NULL,
                 seed=SEED_NULL):
     mask = build_mask(dd, months, x=x, reentry=reentry, reentry_mode=reentry_mode, timeout=timeout)
-    start = start or months[0]
-    end = end or months[-1]
+    start = start or EVAL_START
+    end = end or EVAL_END
     sel = [i for i, m in enumerate(months) if start <= m <= end]
     s_in2 = s_in[sel]
     s_out2 = s_out[sel]
@@ -230,7 +231,8 @@ def run_variant(name, dd, months, days, s_in, s_out, years, x=0.10, reentry=0.05
     a_obs = tot_obs / yr * 100.0
     a_bh = tot_bh / yr * 100.0
     delta = a_obs - a_bh
-    nulls = null_totals(m2, s_in2, s_out2, n_null=n_null, seed=seed, years=yr)
+    nulls_lvl = null_totals(m2, s_in2, s_out2, n_null=n_null, seed=seed, years=yr)
+    nulls = nulls_lvl - a_bh
     p_a1 = float(np.mean(nulls >= delta))
     sd = float(np.std(nulls, ddof=1))
     p_path = days.daily_path(months, mask, start, end)
@@ -240,7 +242,7 @@ def run_variant(name, dd, months, days, s_in, s_out, years, x=0.10, reentry=0.05
         start=ym_str(start), end=ym_str(end), months=len(sel), years=round(yr, 3),
         out_months=int(np.sum(m2 == 0)), out_share=round(float(np.mean(m2 == 0)), 4),
         switches=switches(m2), ann_log=round(a_obs, 4), ann_log_bh=round(a_bh, 4),
-        delta=round(delta, 4), null_mean=round(float(np.mean(nulls)), 4),
+        delta=round(delta, 4), null_mean=round(float(np.mean(nulls_lvl)) - a_bh, 4),
         null_sd=round(sd, 4), mde=round(2.8 * sd, 4), p_a1=round(p_a1, 5),
         p_null_ge0=round(float(np.mean(nulls >= 0)), 5),
         mdd=round(mdd(p_path), 4), mdd_bh=round(mdd(bh_path), 4),
@@ -373,7 +375,13 @@ def main():
         'sp500_yahoo_1d_20261022': 'sp500_yahoo_1d_20261022.csv',
         'ff_factors_daily': 'ff_factors_daily.csv',
         'usrec_fred': 'usrec_fred.csv'}.items()}
+    mkt_monthly = {}
+    for j, m in enumerate(days.month):
+        mkt_monthly[int(m)] = mkt_monthly.get(int(m), 0.0) + float(days.log_in[j])
     res['meta'] = dict(seed_null=SEED_NULL, b_null=B_NULL, cost_one_way=COST,
+                       bh_daily_ann_log=round(float(np.sum([days.log_in[j] for j, m in enumerate(days.month)
+                                                            if EVAL_START <= m <= EVAL_END]))
+                                              / ((EVAL_END - EVAL_START + 1) / 12) * 100, 4),
                        eval_months=len(months), years=round(float(years), 3),
                        numpy=np.__version__)
 
