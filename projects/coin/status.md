@@ -45,6 +45,7 @@ updated: 2026-11-14
 
 ## 막힘
 - 옛 실험 코드는 이제 `projects/coin/code/`에 있다(ai-memory `25fcbdf` 그대로). 자동 생성 차트·개별 배치 러너는 옮기지 않았다.
+- 정정(2026-11-14 23:20 KST): 위 문장 중 "자동 생성 차트는 옮기지 않았다"는 이제 사실과 다르다. D-0062(`d1c847d`)로 `projects/coin/charts/`가 `projects/coin/code/charts/`로 갔고(`make_cagr_mdd.py`와 PNG `20261114_cagr_mdd_top10.png`), 일일 운용 도구 `daily.py`도 `tools/coin/`에서 `projects/coin/code/daily.py`로 옮겼다. 개별 배치 러너는 그대로 옮기지 않았다.
 - 배치 WATCH 36건의 근거 수치(샤프·Calmar)를 원장 형식으로 옮기지 않았다. 원 결과 파일 링크만 있다.
 - R0141·R0192의 비용 2배 값은 원 저장소 md 표에만 있고 기계 판독 원본이 없다(`results_b26.json`·`results_b33.json` 부재).
 - Coinbase 파생(무기한) 일봉이 `data/`에 없다. 교차 거래소 북의 신용위험이 한쪽에만 실리는 원인이다.

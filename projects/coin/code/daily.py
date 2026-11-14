@@ -3,10 +3,10 @@
 
 One command: recent target weights, equity, drawdown, and a PNG chart.
 
-  python tools/coin/daily.py                          # R0152, last 30 rows
-  python tools/coin/daily.py -n 60 -o /tmp/x.png      # 60 rows, custom chart
-  python tools/coin/daily.py -s R0131                 # fallback strategy
-  python tools/coin/daily.py -s R0152 R0131 R0192 R0285   # one comparison chart
+  python projects/coin/code/daily.py                          # R0152, last 30 rows
+  python projects/coin/code/daily.py -n 60 -o /tmp/x.png      # 60 rows, custom chart
+  python projects/coin/code/daily.py -s R0131                 # fallback strategy
+  python projects/coin/code/daily.py -s R0152 R0131 R0192 R0285   # one comparison chart
 
 Singles: R0152 (BTC core, difficulty + gold gates, 20% cross-section sleeve),
 R0131 (difficulty gate only), R0192 (base weight x 10-day autocorrelation gate,
@@ -36,7 +36,7 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 WORK = ROOT / ".cache" / "daily"
 RAW = ROOT / "data" / "raw"
 CODE = ROOT / "projects" / "coin" / "code"
