@@ -1,0 +1,23 @@
+{
+ "seed": 20261115,
+ "n_paths": 200,
+ "b_fp": 200,
+ "observed_out_months": 339,
+ "observed_out_share": 0.289,
+ "oracle_nber": {
+  "delta": 2.2648,
+  "p_a1": 0.0094,
+  "out_share": 0.1731
+ },
+ "oracle_worst": {
+  "delta": 18.4443,
+  "p_a1": 0.0,
+  "out_share": 0.289
+ },
+ "false_positive": {
+  "rate": 0.04,
+  "n_reject": 8,
+  "delta_mean": -3.3369,
+  "pass_range": "0.02~0.09"
+ }
+}

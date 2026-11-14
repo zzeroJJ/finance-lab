@@ -10,5 +10,6 @@ updated: 2026-11-11
 | id | 주제 | 판정 | 핵심 숫자 | 결과 |
 |---|---|---|---|---|
 | r001(가칭) | 역전 이후 12개월 시장 총수익 (68건, 군집 16) | FAIL | -4.95%p, p_main .127, MDE 10.37 ≤ δ* 11 | [results.md](results.md) |
+| r002 | 고점 대비 하락률 청산 규칙(-10% 청산/-5% 재진입) | 미확정 | Δ -0.74%p, p_a1 .1055, MDE 3.13 > δ* 1.5, MDD -39.0% vs 벤치마크 -84.1% | [experiments/r002/results.md](experiments/r002/results.md) |
 
 r001 기록은 2026-11-12에 실험 ID를 받아 `experiments/r001/`로 옮겼다. 위 표의 [results.md](results.md)는 이동 전 경로이고 새 경로는 [experiments/r001/results.md](experiments/r001/results.md)다. 판정·수치는 그대로다.
