@@ -304,7 +304,7 @@ def simulate(assets: pd.DataFrame, tgt: pd.DataFrame, fin_mode: str = "tb") -> d
 
 def leverage_overlay(r_mix: pd.Series, tv: float = TV, cap: float = MAX_GROSS) -> pd.Series:
     """월간 스케일 = min(cap, tv / 36개월 실현변동성). 스케일 변화에 5bp."""
-    rm = r_mix.resample("ME").apply(lambda x: np.prod(1.0 + x) - 1.0)
+    rm = r_mix.resample(pd.offsets.MonthEnd()).apply(lambda x: np.prod(1.0 + x) - 1.0)
     vol = rm.rolling(36, min_periods=24).std() * np.sqrt(12)
     sc = (tv / vol).clip(upper=cap)
     sc = sc.reindex(CAL, method="ffill").shift(1).fillna(1.0)
@@ -319,8 +319,8 @@ def metrics(r: pd.Series, start: str = MAIN_START) -> dict:
     yrs = (x.index[-1] - x.index[0]).days / 365.25
     cagr = float(eq.iloc[-1] ** (1.0 / yrs) - 1.0)
     mdd = float((eq / eq.cummax() - 1.0).min())
-    mr = (1.0 + x).resample("ME").prod() - 1.0
-    tbm = R_TB[(R_TB.index >= start) & (R_TB.index <= END)].resample("ME").sum()
+    mr = (1.0 + x).resample(pd.offsets.MonthEnd()).prod() - 1.0
+    tbm = R_TB[(R_TB.index >= start) & (R_TB.index <= END)].resample(pd.offsets.MonthEnd()).sum()
     ex = (mr - tbm.reindex(mr.index).fillna(0.0)).dropna()
     sharpe = float(ex.mean() / ex.std() * np.sqrt(12))
     return {"cagr": round(cagr * 100, 2), "mdd": round(mdd * 100, 2), "sharpe": round(sharpe, 3),

@@ -361,7 +361,7 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams["font.family"] = ["Noto Sans CJK KR", "Noto Serif CJK KR", "DejaVu Sans"]
+    plt.rcParams["font.family"] = ["Noto Sans CJK KR", "Noto Serif CJK KR", "Malgun Gothic", "AppleGothic", "Apple SD Gothic Neo", "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
     start, end = out["start"], out["end"]
