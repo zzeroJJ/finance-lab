@@ -39,18 +39,55 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
+try:
+    import numpy as np
+    import pandas as pd
+except ImportError as exc:  # noqa: BLE001
+    _py = Path(sys.executable)
+    raise SystemExit(
+        str(exc) + chr(10)
+        + "이 파이썬(" + sys.version.split()[0] + ")에 필요한 패키지가 없다." + chr(10)
+        + "  " + str(_py) + " -m pip install -r "
+        + str(Path(__file__).resolve().with_name("requirements-c0.txt"))
+    )
 
-ROOT = Path(__file__).resolve().parents[3]
+
+def _find_root(here: Path) -> Path:
+    """저장소 루트를 찾는다. 폴더 깊이가 달라도 c0_lib.py 자리를 먼저 본다."""
+    for cand in list(here.parents):
+        if (cand / "projects/quant/code/c0_lib.py").exists():
+            return cand
+    return here.parents[3] if len(here.parents) > 3 else here.parent
+
+
+_HERE = Path(__file__).resolve()
+ROOT = _find_root(_HERE)
 LIB = ROOT / "projects/quant/code/c0_lib.py"
+if not LIB.exists():
+    LIB = _HERE.with_name("c0_lib.py")
 CACHE = Path(os.environ.get("C0_CACHE", Path.home() / ".cache/finance-lab/c0-live"))
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
 COLS7 = ["date", "open", "high", "low", "close", "adjclose", "volume"]
+# shillerdata.com 은 파일마다 UUID 경로를 붙인다. UUID 없는 짧은 주소는 옛 사본(2024-09)을
+# 돌려주므로 페이지에서 현재 링크를 먼저 찾고, 실패할 때만 아래 링크를 쓴다.
+SHILLER_PAGE = "https://shillerdata.com/"
 SHILLER_URL = (
     "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/"
-    "downloads/ie_data.xls"
+    "downloads/1449043e-a1ed-4e2e-8e9c-7b9a2a064493/ie_data.xls?ver=1791297298731"
 )
+
+
+def shiller_url() -> str:
+    """shillerdata.com 페이지에서 현재 ie_data.xls 링크를 찾는다."""
+    try:
+        html = get(SHILLER_PAGE, timeout=25, tries=1).decode("utf-8", "replace")
+        hits = re.findall(r"(?:https:)?(//img1\.wsimg\.com)?(/blobby/go/[^\s\"'<>]*?/ie_data\.xls[^\s\"'<>]*)", html)
+        if hits:
+            host, path = hits[0]
+            return ("https:" + host + path) if host else ("https://img1.wsimg.com" + path)
+    except Exception:  # noqa: BLE001
+        pass
+    return SHILLER_URL
 
 # C0의 폭(B1 재진입) 신호에 쓰는 펀드 목록. fid_select_adjclose_20261113.csv.gz 헤더와 같다.
 FID_TICKERS = [
@@ -152,7 +189,7 @@ def fetch_shiller(raw: Path, refresh: bool) -> str:
     if not refresh and dst.exists():
         return "shiller 캐시 유지"
     try:
-        blob = get(SHILLER_URL)
+        blob = get(shiller_url())
     except Exception as exc:  # noqa: BLE001
         return f"shiller 받기 실패({exc}) — 캐시 사용"
     xls = raw / "ie_data.xls"
@@ -179,8 +216,12 @@ def fetch_shiller(raw: Path, refresh: bool) -> str:
         })
     out = pd.DataFrame(rows).drop_duplicates("month").sort_values("month")
     out.to_csv(dst, index=False, float_format="%.10g")
+    last = str(out["month"].iloc[-1])
+    now = datetime.now(timezone.utc)
+    lag = (now.year - int(last[:4])) * 12 + (now.month - int(last[5:]))
+    warn = "" if lag <= 3 else f" — 주의: 마지막 달이 {lag}개월 전, 원본이 낡았을 수 있다"
     return (f"shiller_ie_data_monthly.csv {out['month'].iloc[0]}~"
-            f"{out['month'].iloc[-1]} {len(out)}행")
+            f"{last} {len(out)}행{warn}")
 
 
 def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False) -> list[str]:
@@ -407,6 +448,50 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
     return dst
 
 
+def _default_chart_dir() -> Path:
+    d = ROOT / "projects/quant/charts"
+    return d if (ROOT / "projects/quant").is_dir() else Path.cwd() / "charts"
+
+
+def doctor(args) -> int:
+    """환경 자체 점검. 계산은 하지 않는다."""
+    import platform
+
+    raw = Path(args.raw).expanduser() if args.raw else (CACHE / "raw")
+    print("python      " + platform.python_version() + "  " +
+          platform.system() + " " + platform.machine())
+    print("실행 파일   " + sys.executable)
+    for name in ("pandas", "numpy", "matplotlib", "xlrd"):
+        try:
+            mod = __import__(name)
+            print("%-11s %s" % (name, getattr(mod, "__version__", "?")))
+        except Exception as exc:  # noqa: BLE001
+            print("%-11s 없음  %s" % (name, type(exc).__name__))
+    print("스크립트    " + str(_HERE))
+    print("저장소 루트 " + str(ROOT))
+    print("c0_lib.py   " + ("있음  " if LIB.exists() else "없음  ") + str(LIB))
+    print("캐시        " + str(raw) + ("  있음" if raw.exists() else "  없음"))
+    if raw.exists():
+        files = [q for q in raw.glob("*") if q.is_file()]
+        mb = sum(q.stat().st_size for q in files) / 1e6
+        print("            파일 %d개 %.1fMB" % (len(files), mb))
+    print("차트 자리   " + str(_default_chart_dir()))
+    for label, url in (
+        ("yahoo", "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d"),
+        ("fred", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3"),
+        ("shiller", shiller_url()),
+    ):
+        t0 = time.time()
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                resp.read(1)
+            print("%-11s 연결됨 %.1fs" % (label, time.time() - t0))
+        except Exception as exc:  # noqa: BLE001
+            print("%-11s 실패 %s: %s" % (label, type(exc).__name__, str(exc)[:70]))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=None, help="자료 캐시 폴더(기본 ~/.cache/finance-lab/c0-live/raw)")
@@ -419,7 +504,11 @@ def main() -> int:
     ap.add_argument("--yield-proxy", action="store_true", dest="yield_proxy",
                     help="FRED 금리가 막힐 때 야후 ^TNX·^IRX 로 대체(대략값)")
     ap.add_argument("--no-chart", action="store_true")
+    ap.add_argument("--doctor", action="store_true",
+                    help="계산 없이 환경만 점검한다(파이썬·패키지·경로·네트워크)")
     args = ap.parse_args()
+    if args.doctor:
+        return doctor(args)
 
     res = run(args)
     out = res["out"]
@@ -437,7 +526,7 @@ def main() -> int:
         print("json", p)
     if not args.no_chart:
         dst = Path(args.out).expanduser() if args.out else (
-            ROOT / "projects/quant/charts" / f"c0_latest_{out['end'].replace('-', '')}.png")
+            _default_chart_dir() / f"c0_latest_{out['end'].replace('-', '')}.png")
         print("chart", chart(res["series"], out, dst))
     return 0
 
