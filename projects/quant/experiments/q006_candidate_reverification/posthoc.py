@@ -8,7 +8,11 @@ import json
 import numpy as np
 import pandas as pd
 
-import analyze as A
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "projects/quant/code"))
+import c0_lib as A  # noqa: E402  공용 자료·규칙(D-0062)
 import run as R
 
 gold_d = A.gold_d

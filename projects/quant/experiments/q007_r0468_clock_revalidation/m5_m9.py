@@ -8,9 +8,11 @@ import pandas as pd
 import sys
 
 REPO = Path(__file__).resolve().parents[4]
-Q6D = REPO / "projects/quant/experiments/q006_candidate_reverification"
+CODE = REPO / "projects/quant/code"
 Q7D = REPO / "projects/quant/experiments/q007_r0468_clock_revalidation"
-sys.path.insert(0, str(Q6D))
+sys.path.insert(0, str(CODE))
+
+import c0_books as Q6RUN  # noqa: E402  공용 책 조립(D-0062)
 
 
 def load(name, path):
@@ -22,8 +24,7 @@ def load(name, path):
 
 
 q7 = load("q7run2", Q7D / "run.py")
-A = sys.modules["analyze"]
-Q6RUN = load("q6run2", Q6D / "run.py")
+A = sys.modules["c0_lib"]
 KS = A.KS
 HOLD = q7.HOLD
 bad_orig = {(0, 2), (2, 2)}

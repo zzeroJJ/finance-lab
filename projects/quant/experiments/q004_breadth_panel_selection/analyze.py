@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RAW = Path("/home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab/data/raw")
+RAW = Path(__file__).resolve().parents[4] / "data/raw"  # 클론 경로에 의존하지 않는다(D-0062)
 OUT = Path(__file__).resolve().parent
 
 # ---------------------------------------------------------------- 자료

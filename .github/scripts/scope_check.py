@@ -363,6 +363,11 @@ def section8_only(old: str, new: str) -> tuple[bool, str]:
     return False, "§8 기록을 지웠다"
 
 
+def path_exists_at(commit: str, path: str) -> bool:
+    """그 커밋 트리에 경로가 있는가."""
+    return bool(git("ls-tree", "-r", "--name-only", commit, "--", path).strip())
+
+
 def check_commit(commit: str, owners_path: str, failures):
     era_rules = owners_at(commit, owners_path)
     head_rules = owners_at("HEAD", owners_path)
@@ -430,6 +435,25 @@ def check_commit(commit: str, owners_path: str, failures):
             failures.append(
                 (commit, role, path, "1", "담당이 아님(담당: " + ", ".join(roles) + ")")
             )
+
+        # 규칙 7: 프로젝트 코드는 code/(공용) 또는 experiments/<id>/(그 실험 것) 하나에만 둔다(D-0062).
+        # notes/ 아래 스크립트는 같은 이름의 노트 .md 가 있을 때만 허용한다.
+        if path.startswith("projects/") and path.endswith(".py"):
+            parts = path.split("/")
+            where = parts[2] if len(parts) > 2 else ""
+            if where in ("code", "experiments"):
+                pass
+            elif where == "notes" and len(parts) == 4:
+                stem = parts[3][:-3]
+                note = "projects/%s/notes/%s.md" % (parts[1], stem)
+                if not path_exists_at(commit, note):
+                    failures.append(
+                        (commit, role, path, "7", "노트 스크립트는 같은 이름의 .md 가 있어야 한다: " + note)
+                    )
+            else:
+                failures.append(
+                    (commit, role, path, "7", "프로젝트 코드는 code/ 또는 experiments/<id>/ 아래에만 둔다")
+                )
 
         # 규칙 2: 요청 파일은 추가만
         # 예외 1: YJK가 승인한 정리(`yjk:` 머리말 + `[approved]`)는 이동·수정을 허용한다(D-0015).

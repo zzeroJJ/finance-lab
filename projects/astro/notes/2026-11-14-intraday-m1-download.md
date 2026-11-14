@@ -61,3 +61,7 @@ python3 /home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/t
 
 - **공통 자산 등록 여부.** 이 M1이 계속 쓰일 자료면 `data/` 등록은 Finance-lab-Manager 몫이다(D-0045). 지금은 내 작업 폴더에만 둔다.
 - **더 빠른 대안.** HistData.com은 SPX/USD M1을 월 단위 ZIP으로 제공한다(2010년대부터). 166개월치면 받는 시간이 30분 안쪽일 수 있다. 다만 자료원이 바뀌면 e335의 PREREG 데이터 정의와 달라지므로 새 사전등록이 필요하다. 지금 도는 것은 Dukascopy로 고정한다.
+
+## 7. 경로 정정
+
+- 2026-11-14 폴더 구조 통일(D-0062)로 `projects/astro/tools/`가 `projects/astro/code/`로 바뀌었다. 본문 17·37·53행의 경로는 그대로 두고 여기서 밝힌다. 스크립트 내용은 옮기기 전과 같다(`dukascopy_hours.py` sha256 `781e8820…`).

@@ -1,7 +1,8 @@
 # RV001 부속: 4건 창별 비교(등급 아님). cwd /tmp/rv, 원 엔진 import만.
 import sys, json, warnings
 warnings.filterwarnings("ignore")
-sys.path.insert(0, "/home/rakazo/bots/cmwc4bbtasl46f3m545nv0wfc/finance-lab/projects/coin/code")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "projects/coin/code"))
 import numpy as np, pandas as pd
 import b26, b28, b33, b1
 from b6 import D_

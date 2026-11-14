@@ -13,10 +13,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 REPO = Path(__file__).resolve().parents[4]  # finance-lab 루트. 클론 경로에 의존하지 않는다
-Q6 = REPO / "projects/quant/experiments/q006_candidate_reverification"
-sys.path.insert(0, str(Q6))
-import analyze as A  # noqa: E402
-import run as Q6RUN  # noqa: E402
+CODE = REPO / "projects/quant/code"
+sys.path.insert(0, str(CODE))
+import c0_books as Q6RUN  # noqa: E402  공용 책 조립(D-0062)
+import c0_lib as A  # noqa: E402  공용 자료·시뮬레이터(D-0062)
 
 RAW = REPO / "data/raw"
 KS = A.KS

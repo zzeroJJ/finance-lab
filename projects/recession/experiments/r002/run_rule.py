@@ -10,10 +10,12 @@ import csv
 import hashlib
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 
-RAW = '/home/rakazo/shared/finance-lab-data/raw'
+REPO = Path(__file__).resolve().parents[4]  # finance-lab 루트
+RAW = str(REPO / 'data/raw')                  # 클론 경로에 의존하지 않는다(D-0062)
 B_NULL = 10000
 SEED_NULL = 20261114
 EVAL_START = 1929 * 12  # 1929-01
@@ -390,7 +392,7 @@ def main():
     print('== 국면별 ==')
     for r in rows:
         print(r)
-    with open('projects/recession/experiments/r002/result.json', 'w') as f:
+    with open(REPO / 'projects/recession/experiments/r002/result.json', 'w') as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     return res
 

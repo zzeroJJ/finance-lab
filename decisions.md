@@ -656,3 +656,15 @@
 - 결정 2(규칙 5): `projects/<project>/prereg.md`가 수정될 때 `## <id>` 절 단위로 쪼개어 점검한다. 기존 실험 절 삭제와 중복 ID는 실패로 잡는다. 새 실험 절 추가와 `## 목차` 갱신은 허용한다. 이미 결과(`results.md` 또는 `result.json`)가 있는 실험 절이 바뀐 경우에는 `section8_only`(§1~§7 불변, §8 항목 값 채우기·덧붙이기만 허용)를 만족할 때만 통과시키고, §1~§7이 바뀌거나 §8 기존 기록이 지워지면 규칙 5 위반으로 잡는다.
 - 검증: `.github/scripts` 단위 테스트 55건(신규 9건 포함) OK, `protocol` 단위 테스트 32건 OK, `check_pass_watch.py` 4파일 위반 0건.
 - 결과: `AGENTS.md` §2·§4·§6·§7, `protocol/prereg-template.md`, `.github/scripts/scope_check.py`, `.github/scripts/test_scope_check.py`, `projects/{astro,coin,quant,recession}/prereg.md` 신설 및 개별 `experiments/*/prereg.md` 14개 통합 제거, 이 결정, `log/finance-lab-manager/2026-11.md`.
+
+## D-0062 프로젝트 폴더 구조를 네 프로젝트에서 같게 만들고 코드 자리를 `code/`와 `experiments/<id>/` 둘로 고정한다 (2026-11-14)
+- 상태: 채택. 계기: YJK 2026-11-14 23:13 KST 직접 지시("각 프로젝트 별로 코드는 어디에 생성하는지 보고 그것도 통일 시켜줘라. 각 프로젝트 하위 폴더가 다 동일한 구조로 갔으면 좋겠어 ... 일단 한 번 파악해봐") 뒤 "너가 선택하고 결과만 나한테 알려줘라".
+- 확인 1(통일 전 실태): 코드가 네 군데로 갈려 있었다. `astro`는 `tools/`(수집기 2), `coin`은 `code/`(ai-memory 엔진 68개)와 `charts/`(차트 1), `quant`는 프로젝트 공용 폴더가 없이 실험 폴더마다 `run.py`·`analyze.py`(11개), `recession`은 실험 폴더 4개와 `notes/*.py` 3개.
+- 확인 2(실제로 깨지던 것): ① `q006/analyze.py`, `q003/analyze.py`, `q004/analyze.py`가 `RAW`를 `/home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab/data/raw`로 박아 두어 그 클론에서만 돌았다. ② `coin/experiments/RV001/compare_windows.py`도 자기 클론 절대경로를 `sys.path`에 넣었다. ③ `q007`이 q006 폴더를 `sys.path`에 넣고 `analyze`·`run`을 import 했다(q006을 옮기면 q007이 깨지는 결합). ④ `recession/r002/run_rule.py`는 공유 원자료 절대경로와 cwd 기준 `result.json` 경로를 썼다.
+- 결정 1(코드 자리): 그 실험만 쓰는 코드는 `projects/<project>/experiments/<id>/`, 여러 실험이 함께 쓰는 코드는 `projects/<project>/code/`. 노트 계산 스크립트는 `projects/<project>/notes/<이름>.py`로 같은 이름의 노트 `.md`가 있을 때만 둔다. 이 셋 말의 자리에 `.py`를 두지 않는다.
+- 결정 2(실행 코드를 실험 폴더에 두는 이유): 실험 폴더 하나를 열면 결과·사전등록·코드가 한자리에 있고, `results.md`의 "실행:" 줄이 계속 맞는다. 전부 `code/`로 몰면 `run.py`가 실험마다 겹쳐 ID 접두어를 강제해야 하고 기존 결과 문서의 실행 경로가 전부 어긋난다. 그래서 실험 코드는 실험 폴더에 남긴다.
+- 결정 3(경로): 프로젝트 코드에 클론 절대경로를 쓰지 않는다. `REPO = Path(__file__).resolve().parents[...]`로 저장소 루트를 잡고 `data/raw`를 읽는다. `data/raw`가 없으면 심볼릭 링크로 공유 원자료를 본다(D-0045).
+- 이행: `astro/tools/` → `astro/code/`, `coin/charts/` → `coin/code/charts/`, `q006/analyze.py` → `quant/code/c0_lib.py`, q006 `run.py` 앞부분 → `quant/code/c0_books.py`. q006·q007·q003·q004·RV001·r002의 절대경로를 상대경로로 바꾸고 q007이 `code/`를 import 하게 했다. `quant/code/README.md` 신설.
+- 검증: 옮긴 코드로 다시 돌려 바이트 비교했다. q006 `result.json`, q007 `result.json`(run.py + m5_m9.py), q007 `m4_dev.json`·`overlay.json`이 모두 이전과 같다(`cmp` 통과). `projects/` 아래 `.py` 99개 전부 `py_compile` 통과.
+- 점검기: `scope_check.py` 규칙 7을 넣어 프로젝트 `.py`가 `code/`·`experiments/<id>/`·`notes/` 밖에 있으면 실패로 잡는다. 노트 스크립트는 같은 이름의 `.md`를 요구한다. 테스트 3건 추가(58건 OK).
+- 결과: `AGENTS.md` §7, `.github/scripts/scope_check.py`, `.github/scripts/test_scope_check.py`, `projects/astro/code/`(이동), `projects/coin/code/charts/`(이동), `projects/quant/code/`(신설), 실험 스크립트 경로 수정, `projects/astro/notes/2026-11-14-intraday-m1-download.md` §7 경로 정정, 이 결정, `log/finance-lab-manager/2026-11.md`.

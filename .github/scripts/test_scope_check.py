@@ -129,6 +129,27 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("coin: e001 사전등록")
         self.assertPass()
 
+    # 1-1. 프로젝트 코드는 code/ 또는 experiments/<id>/ 에 두면 통과 (D-0062)
+    def test_project_code_location_passes(self):
+        self.repo.write("projects/quant/code/c0_lib.py", "X = 1\n")
+        self.repo.write("projects/quant/experiments/q001/run.py", "Y = 1\n")
+        self.repo.write("projects/quant/notes/d001.md", "# 노트\n")
+        self.repo.write("projects/quant/notes/d001.py", "Z = 1\n")
+        self.repo.commit("quant-bot: 구조 통일")
+        self.assertPass()
+
+    # 1-2. 프로젝트 루트나 임의 폴더의 .py 는 실패
+    def test_project_code_wrong_folder_fails(self):
+        self.repo.write("projects/quant/tools/helper.py", "X = 1\n")
+        self.repo.commit("quant-bot: 도구")
+        self.assertFail(expect=("규칙 7",))
+
+    # 1-3. 노트 .md 가 없는 노트 스크립트는 실패
+    def test_note_script_without_note_fails(self):
+        self.repo.write("projects/quant/notes/d002.py", "X = 1\n")
+        self.repo.commit("quant-bot: 노트 스크립트")
+        self.assertFail(expect=("규칙 7",))
+
     # 2. 정상 Finance-lab-Manager 규칙 문서 커밋 통과 (D-0010)
     def test_rule_doc_owner_commit_passes(self):
         self.repo.write("AGENTS.md", "# 규칙 v2\n")

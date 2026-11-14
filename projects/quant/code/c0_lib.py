@@ -1,7 +1,8 @@
-"""q006 실행 — 후보 재검증(C0·R0430·R0572·R0563 대체판) + 바이앤홀드 기준선 B0·B1.
+"""C0 공용 라이브러리 — 자료·규칙·시뮬레이터. q006과 q007이 함께 쓴다.
 
-사전등록: prereg.md (커밋 ec8f5ee). 규칙 R1~R13은 q003/q004 자료 규칙을 따른다.
-11 오프셋(k=-5..+5) 현실 평균을 낸다. 실행: /home/rakazo/venv/bin/python analyze.py
+원래 `experiments/q006_candidate_reverification/analyze.py`였다. 2026-11-14 폴더 구조 통일
+(D-0062)로 `projects/quant/code/`로 옮겼고 계산식은 그대로다. import 전용이며 직접 실행하지
+않는다. 사전등록은 `projects/quant/prereg.md`의 ## q006 절. 규칙 R1~R13은 q003/q004 자료 규칙.
 """
 from __future__ import annotations
 
@@ -12,8 +13,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RAW = Path("/home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab/data/raw")
-OUT = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[3]  # finance-lab 루트
+RAW = REPO / "data/raw"                     # 등록 원자료. 클론 경로에 의존하지 않는다
+
 COST_BPS = 5.0
 KS = tuple(range(-5, 6))
 MAIN_START = "2004-01-02"
