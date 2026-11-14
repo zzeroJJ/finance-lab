@@ -30,6 +30,7 @@ import gzip
 import io
 import json
 import os
+import re
 import sys
 import time
 import types
@@ -42,7 +43,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-Q6 = ROOT / "projects/quant/experiments/q006_candidate_reverification"
+LIB = ROOT / "projects/quant/code/c0_lib.py"
 CACHE = Path(os.environ.get("C0_CACHE", Path.home() / ".cache/finance-lab/c0-live"))
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
 COLS7 = ["date", "open", "high", "low", "close", "adjclose", "volume"]
@@ -253,17 +254,16 @@ def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False) -> list[s
 
 
 def load_analyze(raw: Path, end: str):
-    """q006 analyze.py 를 RAW·END 만 바꿔 실행해 모듈로 돌려준다."""
-    src = (Q6 / "analyze.py").read_text(encoding="utf-8")
-    old_raw = 'RAW = Path("/home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab/data/raw")'
-    if old_raw not in src:
-        raise SystemExit("analyze.py 의 RAW 줄을 찾지 못했다. 스크립트를 고쳐야 한다.")
-    src = src.replace(old_raw, f"RAW = Path({str(raw)!r})")
-    src = src.replace('END = "2026-11-12"', f'END = "{end}"')
-    mod = types.ModuleType("analyze_live")
-    mod.__file__ = str(Q6 / "analyze.py")
-    sys.modules["analyze_live"] = mod
-    exec(compile(src, str(Q6 / "analyze.py"), "exec"), mod.__dict__)
+    """projects/quant/code/c0_lib.py 를 RAW·END 만 바꿔 실행해 모듈로 돌려준다."""
+    src = LIB.read_text(encoding="utf-8")
+    patched = re.sub(r"^RAW = .*$", "RAW = Path(" + repr(str(raw)) + ")", src, count=1, flags=re.M)
+    patched = re.sub(r'^END = ".*"$', 'END = "' + end + '"', patched, count=1, flags=re.M)
+    if patched == src or ('END = "' + end + '"') not in patched:
+        raise SystemExit(str(LIB) + " 의 RAW·END 줄을 찾지 못했다. 스크립트를 고쳐야 한다.")
+    mod = types.ModuleType("c0_lib_live")
+    mod.__file__ = str(LIB)
+    sys.modules["c0_lib_live"] = mod
+    exec(compile(patched, str(LIB), "exec"), mod.__dict__)
     return mod
 
 
@@ -390,16 +390,17 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
         f"{start}~{end}, 11 오프셋 평균, 비용 5bp, 월 1회 결정",
         fontsize=11, loc="left")
     lc = out["last_c0"]
-    ax2.annotate(
-        f"최근 결정일 {lc['date']}  분기 {lc['branch']}  "
-        f"C0 배분 주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}",
-        xy=(0.0, -0.45), xycoords="axes fraction", fontsize=8.5, color="#333333")
+    fig.text(0.01, 0.052,
+             f"최근 결정일 {lc['date']} ({lc['month']})  분기 {lc['branch']}  "
+             f"C0 배분 주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}",
+             fontsize=9, color="#333333")
     fig.text(0.01, 0.005,
              f"계산 {out['built']}  Shiller CPI {out['shiller_last']} 까지  "
              f"B1 정본 연율화(252일) {out['books']['B1']['cagr_252']:.2f}%  "
              f"q006 analyze.py 규칙 그대로",
              fontsize=7.3, color="#666666")
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    ax2.set_xlabel("연도")
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     dst.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(dst)
     plt.close(fig)
