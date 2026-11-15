@@ -180,3 +180,12 @@ D-0064가 ALFRED 최신 빈티지를 날짜 붙은 정본으로 등록했다. `d
 로더 하나를 고쳤다. ALFRED는 열린 빈티지의 `realtime_end`에 9999-12-31을 넣는다. pandas 2.0.3은 이 값을 nanosecond Timestamp로 바꾸려다 `OutOfBoundsDatetime`으로 죽인다. `run.py load_vintages`와 `states_update.py load_vintages`가 같은 줄을 갖고 있어서 둘 다 고쳤다. `format="%Y-%m-%d", errors="coerce"`로 NaT로 만든 뒤 `pd.Timestamp.max`로 채운다. 9999-12-31이 비교에서 하는 일은 "결정일보다 나중에 끝난다"뿐이라 `Timestamp.max`와 같은 동작이고, 그 밖의 날짜가 읽히지 않으면 그 자리에서 멈추게 했다. 수리 뒤에 위 재현 명령의 cmp가 diff 0으로 나왔고, 이것이 로더 수리가 상태를 하나도 바꾸지 않는다는 증거다.
 
 그 외 변경은 출력 관련 셋이다. `c0_latest.py`와 `states_update.py`를 import 직전에서 stdout·stderr의 errors를 replace로 바꾼다. 한국어 윈도우 콘솔(cp949)은 em dash를 못 써서 `UnicodeEncodeError`로 죽는다. 인코딩은 그대로 두고 cp949가 못 쓰는 글자만 ?로 바꿔 죽지 않게 했다. 소스 안의 em dash는 hyphen으로 갈아 출력에 ?가 뜨는 자리 자체를 없앴다. `c0_latest.py`에 단독 폴더 모드를 넣었다(YJK이 `D:\finance-lab`에서 저장소 없이 돌린다). 이 파일 옆에 `c0_lib.py`와 `states_asof.csv`를 두면 `cache\raw\`와 `charts\`를 그 폴더에 쓴다.
+
+## 18. as-of 접합 결함 수리 (2026-11-15, q008)
+
+§2 세 번째 as-of 문장("1972–94처럼 이력이 짧은 초기 빈티지는 전체 이력에서 이어붙인다")을 `asof_levels`가 구현하지 않았다. `realtime_start <= D <= realtime_end` 필터를 썼고, ALFRED가 1994-02-17 이전 CPIAUCSL 빈티지에 최근 15~16개월만 보관하기 때문에 그 이전 결정일의 관측이 16~19개로 잘렸다. 1990-02~05 빈 상태 33개가 그 결과다.
+
+전진 채움(`realtime_end` 필터 제거)으로 고치면 1990-02-21 관측이 16개에서 230개가 된다. 빈티지 스냅숏(file_type=2)으로 다시 받아도 230개이므로 원장 자체가 아니라 슬라이스 조립이 문제였다. 수리 뒤 바뀐 결정일은 33개로 전부 1990-02-21~05-07이고, 1994-01-01 이후는 한 행도 안 바뀐다.
+
+수치는 거의 그대로다. HOLD CUT50 13.10/−23.48/0.891 → 13.11/−23.48/0.891(ΔCAGR +0.59 → +0.60), 1990년대 Δ −0.64 → −0.63%p, 11/11 오프셋 승 유지. 조정 원장은 `experiments/q008_asof_splice_repair/states_asof_q008.csv`(5,108행, 발동 873). 이 실험의 본문 §1~§7은 고치지 않는다. 상세 `q008_asof_splice_repair/results.md`.
+

@@ -129,12 +129,19 @@ def load_vintages(fn: Path) -> pd.DataFrame:
 
 # ---------------- q007 과 같은 as-of 상태 ----------------
 def asof_levels(d: pd.DataFrame, day: pd.Timestamp) -> pd.Series:
+    """결정일 D 의 레벨 = realtime_start <= D 인 행 가운데 관측별 마지막 값.
+
+    realtime_end 로 자르지 않는다(q008). ALFRED 는 1994-02-17 이전 CPIAUCSL 빈티지에
+    최근 15~16개월만 보관하므로 realtime_end 필터를 쓰면 그 이전 결정일에서 관측이
+    16~19개로 잘려 전년비를 못 만든다(1990-02-21: 230개 중 16개). 개정이 아직 원장에
+    들어오지 않은 관측은 마지막으로 알려진 값을 쓴다. 모두 D 이전에 발표된 값이다.
+    """
     first = d["realtime_start"].min()
     if day < first:
         sub = d[d["realtime_start"] == first]
         sub = sub[sub["observation_date"] <= day - pd.DateOffset(months=2)]
     else:
-        sub = d[(d["realtime_start"] <= day) & (d["realtime_end"] >= day)]
+        sub = d[d["realtime_start"] <= day]
     if sub.empty:
         return pd.Series(dtype=float)
     sub = sub.sort_values("realtime_start").drop_duplicates("observation_date", keep="last")
