@@ -5,7 +5,10 @@
     python3 projects/quant/code/c0_latest.py              # 최신 자료 받고 계산하고 차트
     python3 projects/quant/code/c0_latest.py --no-fetch    # 캐시만 써서 계산
     python3 projects/quant/code/c0_latest.py --fast        # 펀드 33종 생략(대략값)
-    python3 projects/quant/code/c0_latest.py --out ~/c0.png --json ~/c0.json
+    python3 projects/quant/code/c0_latest.py --out /tmp/c0.png --json /tmp/c0.json
+
+차트는 --out을 안 주면 projects/quant/code/charts/c0_latest_YYYYMMDD.png 로 간다(D-0063).
+손으로 만드는 미리보기 그림은 --out /tmp/... 으로 저장소 밖에 둔다.
 
 받는 곳은 전부 키가 필요 없다.
   Yahoo Finance chart v8 : ^SP500TR, ^GSPC, GC=F, TLT, IEF, 펀드 33종 조정종가
@@ -508,7 +511,8 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
 
 
 def _default_chart_dir() -> Path:
-    d = ROOT / "projects/quant/charts"
+    """공용 코드가 만드는 그림 자리(D-0063). experiments/<id>/ 소속 그림은 --out으로 준다."""
+    d = ROOT / "projects/quant/code/charts"
     return d if (ROOT / "projects/quant").is_dir() else Path.cwd() / "charts"
 
 
