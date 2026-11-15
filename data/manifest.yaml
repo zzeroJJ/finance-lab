@@ -120,6 +120,24 @@ datasets:
     period_end: 2026-08
     timezone: America/New_York
     notes: "열 realtime_start,realtime_end,observation_date,value. 3,091행, 빈티지 669개(1972-07-21~2026-09-11). as-of 규칙: realtime_start <= T <= realtime_end 행만 쓴다. 계절조정(SA) 계열이라 Shiller CPI(NSA 재구성)와 정의가 다르다. q002는 이 차이도 함께 기록한다."
+  - id: cpiaucsl_alfred_vintages_20261115
+    source: "FRED ALFRED CPIAUCSL 공개 downloaddata(series/downloaddata POST, API 키 없음). Quant-bot이 2026-11-15 17:19 KST 수집, Finance-lab-Manager가 정본 등록"
+    path: data/raw/cpiaucsl_alfred_vintages_20261115.csv
+    sha256: "2530115e2428c95ddb31740d6ab114de9edf2068f7bf7b2a4c7672c0b84c3757"
+    period_start: 1947-01
+    period_end: 2026-10
+    timezone: America/New_York
+    notes: "열 realtime_start,realtime_end,observation_date,value. 3,364행(값 없음 '.' 259행 포함), 빈티지 671개(1972-07-21~2026-11-10). 2025-10-01 관측은 2025-12-18 빈티지에서 값이 '.'이다(BLS가 그 달을 발표하지 않았다). q007 states_asof.csv(커밋 4ceb9ed)를 이 원장으로 재발행했고, 이 파일에서만 그 CSV가 바이트까지 재현된다. 이전 cpiaucsl_alfred_vintages는 덮지 않는다."
+    extends: cpiaucsl_alfred_vintages
+  - id: indpro_alfred_vintages_20261115
+    source: "FRED ALFRED INDPRO 공개 downloaddata(series/downloaddata POST, API 키 없음). Quant-bot이 2026-11-15 17:19 KST 수집, Finance-lab-Manager가 정본 등록"
+    path: data/raw/indpro_alfred_vintages_20261115.csv
+    sha256: "0619950590670cbd6a4636bd3688769e479903bc5433e41e4e00eaa5938f2f3a"
+    period_start: 1919-01
+    period_end: 2026-09
+    timezone: America/New_York
+    notes: "열 realtime_start,realtime_end,observation_date,value. 39,368행(값 없음 '.' 600행 포함), 빈티지 1,224개(1927-01-26~2026-10-16). q007 states_asof.csv 재발행에 쓴 원장이다. 이전 indpro_alfred_vintages는 덮지 않는다."
+    extends: indpro_alfred_vintages
   - id: shiller_ie_data_monthly
     source: "Robert Shiller ie_data.xls (shillerdata.com 최신 링크, img1.wsimg.com), Data 시트"
     path: data/raw/shiller_ie_data_monthly.csv
