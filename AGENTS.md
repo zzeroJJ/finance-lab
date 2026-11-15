@@ -162,6 +162,7 @@ projects/<project>/
   pass-watch.md          # 살아남은 PASS·WATCH 후보
   code/                  # 여러 실험이 함께 쓰는 코드. 공용 코드가 없으면 만들지 않는다
     README.md            # 무엇을 담았는지 한 장
+    charts/              # 이 프로젝트 공용 코드가 만드는 그림
   experiments/<id>/
     run.py               # 그 실험만의 코드. 이름은 자유(run.py, analyze.py, m4_dev.py ...)
     results.md
@@ -169,7 +170,7 @@ projects/<project>/
   notes/                 # 탐색 노트. 노트 .md와 같은 이름의 .py만 둔다
 ```
 
-코드 자리는 둘 중 하나다(D-0062). 그 실험만 쓰면 `experiments/<id>/`, 여러 실험이 같이 쓰면 `code/`다. 실험 폴더가 다른 실험 폴더를 `import`하지 않는다. 공용으로 쓰려면 `code/`로 올리고 양쪽이 그걸 import한다. `notes/<이름>.py`는 `notes/<이름>.md`가 있을 때만 둔다. 코드에 클론 절대경로(`/home/rakazo/bots/...`)를 적지 않고 `Path(__file__).resolve()`에서 저장소 루트를 잡아 `data/raw`를 읽는다. `scope_check.py` 규칙 7이 코드 위치를 점검한다.
+코드 자리는 둘 중 하나다(D-0062). 그 실험만 쓰면 `experiments/<id>/`, 여러 실험이 같이 쓰면 `code/`다. 실험 폴더가 다른 실험 폴더를 `import`하지 않는다. 공용으로 쓰려면 `code/`로 올리고 양쪽이 그걸 import한다. `notes/<이름>.py`는 `notes/<이름>.md`가 있을 때만 둔다. 코드에 클론 절대경로(`/home/rakazo/bots/...`)를 적지 않고 `Path(__file__).resolve()`에서 저장소 루트를 잡아 `data/raw`를 읽는다. `scope_check.py` 규칙 7이 코드 위치를 점검한다. 생성 그림은 공용 코드가 만드는 것이면 `code/charts/`, 그 실험만의 것이면 `experiments/<id>/`에 둔다(D-0063). 스크립트는 cwd가 아니라 `Path(__file__)` 기준으로 저장하고, 저장소 밖에서 실행해도 저장소 안에 쓰지 않는다.
 
 `status.md` 맨 위는 아래 세 줄이다. 본문의 "현재"에는 최근 항목만 남기고, 상세는 `ledger.md`와 실험 폴더로 보낸다.
 

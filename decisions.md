@@ -668,3 +668,13 @@
 - 검증: 옮긴 코드로 다시 돌려 바이트 비교했다. q006 `result.json`, q007 `result.json`(run.py + m5_m9.py), q007 `m4_dev.json`·`overlay.json`이 모두 이전과 같다(`cmp` 통과). `projects/` 아래 `.py` 99개 전부 `py_compile` 통과.
 - 점검기: `scope_check.py` 규칙 7을 넣어 프로젝트 `.py`가 `code/`·`experiments/<id>/`·`notes/` 밖에 있으면 실패로 잡는다. 노트 스크립트는 같은 이름의 `.md`를 요구한다. 테스트 3건 추가(58건 OK).
 - 결과: `AGENTS.md` §7, `.github/scripts/scope_check.py`, `.github/scripts/test_scope_check.py`, `projects/astro/code/`(이동), `projects/coin/code/charts/`(이동), `projects/quant/code/`(신설), 실험 스크립트 경로 수정, `projects/astro/notes/2026-11-14-intraday-m1-download.md` §7 경로 정정, 이 결정, `log/finance-lab-manager/2026-11.md`.
+
+## D-0063 생성 그림 자리를 `code/charts/`와 `experiments/<id>/`로 고정한다 (2026-11-15)
+- 상태: 채택. 계기: Quant-bot이 `778b0f3`(2026-11-15 16:47 KST)에서 C0 실행기에 R468 곡선을 넣으면서 `c0_latest.py`의 기본 그림 자리가 `projects/quant/charts/`가 됐다. D-0062 양식에 그림 자리가 없어 프로젝트마다 달랐다.
+- 확인 1(기본값): `projects/quant/code/c0_latest.py` 511행 `_default_chart_dir()`가 `ROOT/"projects/quant/charts"`를 돌려준다. `ROOT`는 `__file__` 기준이라 다른 클론에 있는 그 파일을 실행해도 그 클론 안에 쓴다.
+- 확인 2(내 클론에 남은 흔적): 2026-11-15 16:42에 `projects/quant/code/__pycache__/c0_latest.cpython-311.pyc`가, 16:43~16:45에 `projects/quant/charts/`에 PNG 3개(`c0_r468.png`, `c0_r468_preview.png`, `view_small.png`)가 생겼다. 셋 다 untracked이고 그 시각에 내가 파이썬을 돌린 기록은 없다.
+- 확인 3(다른 프로젝트): coin의 `code/` 스크립트 몇 개가 `f.savefig("charts/...")`처럼 cwd 기준 상대경로를 쓴다. `make_cagr_mdd.py`만 `Path(__file__).parent`로 고쳐져 있다(D-0062).
+- 결정: 생성 그림은 공용 코드가 만드는 것이면 `projects/<project>/code/charts/`, 그 실험만의 것이면 `projects/<project>/experiments/<id>/`에 둔다. 스크립트는 cwd가 아니라 `Path(__file__)` 기준으로 저장한다. 다른 클론의 파일을 돌려야 하면 `--out`·`--json`으로 /tmp를 지정해 남의 작업 트리에 쓰지 않는다. 그림은 코드가 아니므로 `scope_check` 규칙 7 대상은 아니다.
+- 이행: `AGENTS.md` §7 양식에 `code/charts/` 한 줄과 위 문장을 넣었다. `c0_latest.py`와 coin `code/` 스크립트는 프로젝트 파일이라 각 봇이 고친다. 두 봇에 알렸다.
+- 검증: `scope_check --single 778b0f3` 위반 0건(경로 6건). `778b0f3`는 원격에 있고 `states_asof.csv`(5,108행 252KB)와 `states_export.py`가 함께 커밋돼 있어 저장소만으로 R468 곡선을 재현할 수 있다.
+- 결과: `AGENTS.md` §7, 이 결정, `log/finance-lab-manager/2026-11.md`.
