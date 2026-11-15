@@ -48,6 +48,34 @@ VS Code 실행 구성. 저장소 루트에 `.vscode/launch.json`을 만들고 �
 
 경로는 `__file__` 기준으로 찾는다. `c0_lib.py`는 스크립트 옆을 먼저 보고, 없으면 위로 올라가며 저장소 안 `projects/quant/code/`를 찾는다. 그래서 D 드라이브 어디에 풀어도 되고 실행 디렉터리도 상관없다.
 
+## 단독 폴더 실행 (저장소 없이)
+
+`D:\finance-lab` 같은 폴더 하나에 아래 네 개만 두면 저장소 없이 돈다.
+
+```
+finance-lab\
+  c0_lib.py
+  c0_latest.py
+  states_asof.csv     <- R468 신호 원장. 없으면 R468 이 C0 와 같은 숫자가 된다
+  cache\raw\          <- 받은 자료가 쌓인다(자동 생성)
+  charts\             <- 차트 PNG(자동 생성)
+```
+
+`c0_latest.py`는 `__file__`에서 위로 올라가며 `projects/quant/code/c0_lib.py`를 찾는다. 찾으면 저장소 모드, 못 찾으면 단독 폴더 모드다. 단독 폴더 모드에서는 캐시가 스크립트 옆 `cache\raw`, 차트가 `charts\`, 원장이 `states_asof.csv`가 된다.
+
+자료는 전부 키 없이 새로 받는다. Yahoo `^SP500TR`·`^GSPC`·`IEF`와 펀드 33종, FRED `DGS10`·`DTB3`, shillerdata.com `ie_data.xls`. 금(`GC=F`)과 `TLT`는 계산에 안 들어가므로 단독 모드에서는 받지 않는다.
+
+```
+python c0_latest.py --doctor     환경 점검(파이썬·패키지·경로·원장·네트워크)
+python c0_latest.py              받고 계산하고 차트
+python c0_latest.py --no-fetch   받은 자료만으로 계산
+python c0_latest.py --fast       펀드 33종 생략. C0 가 0.9%p 정도 낮게 나온다(폭 신호 꺼짐)
+```
+
+FRED는 브라우저류 User-Agent를 붙이면 응답 없이 매달린다(2026-11-15 확인). `fredgraph.csv`는 urllib 기본 UA로 부른다. Yahoo는 반대로 UA가 필요하고, 33건을 연달아 부르면 429가 나므로 종목 사이 0.2초 쉰다.
+
+윈도우 콘솔이 cp949면 특수문자 출력에서 죽을 수 있어 시작할 때 표준출력을 utf-8로 바꾼다.
+
 ## R468 오버레이
 
 R468(9D CUT50)은 C0 위에 얹는 노출 조절이다. C0 규칙은 그대로 두고, 직전 결정일의 9D 시계

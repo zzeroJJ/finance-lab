@@ -55,22 +55,27 @@ except ImportError as exc:  # noqa: BLE001
     )
 
 
-def _find_root(here: Path) -> Path:
-    """저장소 루트를 찾는다. 폴더 깊이가 달라도 c0_lib.py 자리를 먼저 본다."""
+def _find_root(here: Path):
+    """저장소 루트를 찾는다. 폴더 깊이가 달라도 c0_lib.py 자리를 먼저 본다. 없으면 None."""
     for cand in list(here.parents):
         if (cand / "projects/quant/code/c0_lib.py").exists():
             return cand
-    return here.parents[3] if len(here.parents) > 3 else here.parent
+    return None
 
 
 _HERE = Path(__file__).resolve()
-ROOT = _find_root(_HERE)
-LIB = ROOT / "projects/quant/code/c0_lib.py"
+_BASE = _HERE.parent
+ROOT = _find_root(_HERE)          # 저장소 안이면 루트, 단독 폴더면 None
+FLAT = ROOT is None               # 단독 폴더 모드: 스크립트 옆 cache/·charts/·states_asof.csv
+CODE = _BASE if FLAT else ROOT / "projects/quant/code"
+LIB = CODE / "c0_lib.py"
 if not LIB.exists():
     LIB = _HERE.with_name("c0_lib.py")
-CACHE = Path(os.environ.get("C0_CACHE", Path.home() / ".cache/finance-lab/c0-live"))
+CACHE = Path(os.environ.get("C0_CACHE",
+                            (CODE / "cache") if FLAT else (Path.home() / ".cache/finance-lab/c0-live")))
 # q007이 낸 R0468 as-of 결정일 상태 원장. R468 곡선의 신호 원천은 이 파일 하나다.
-STATES = ROOT / "projects/quant/experiments/q007_r0468_clock_revalidation/states_asof.csv"
+STATES = Path(os.environ.get("C0_STATES", (CODE / "states_asof.csv") if FLAT else (
+    ROOT / "projects/quant/experiments/q007_r0468_clock_revalidation/states_asof.csv")))
 BAD = {(0, 2), (2, 2)}   # 원 정의: 생산 둔화·물가 상승(0,2) 과 가속·상승(2,2)
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
 COLS7 = ["date", "open", "high", "low", "close", "adjclose", "volume"]
@@ -104,11 +109,16 @@ FID_TICKERS = [
 ]
 
 
-def get(url: str, timeout: int = 40, tries: int = 3) -> bytes:
+def get(url: str, timeout: int = 40, tries: int = 3, headers=UA) -> bytes:
+    """headers=None 이면 urllib 기본 User-Agent 로 보낸다.
+
+    FRED 는 브라우저류 User-Agent 를 붙이면 응답을 주지 않고 매달린다(2026-11-15 확인,
+    기본 UA 로는 0.2초). 그래서 fredgraph 는 headers=None 으로 부른다.
+    """
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers=UA)
+            req = urllib.request.Request(url, headers=headers or {})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except Exception as exc:  # noqa: BLE001
@@ -159,7 +169,7 @@ def fetch_yahoo(name: str, ticker: str, raw: Path) -> str:
 
 def fetch_fred(name: str, series: str, raw: Path) -> str:
     text = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}",
-               timeout=20, tries=2).decode("utf-8")
+               timeout=20, tries=2, headers=None).decode("utf-8")
     rows = []
     for ln in text.splitlines()[1:]:
         parts = ln.split(",")
@@ -178,6 +188,7 @@ def fetch_fid(raw: Path) -> str:
         series[ticker] = {r[0]: r[5] for r in rows if r[5] not in ("", None)}
         alldates |= set(series[ticker])
         print(f"    {ticker} {len(series[ticker])}", flush=True)
+        time.sleep(0.2)   # 33건 연속 요청은 Yahoo 가 429 로 막는다
     dates = sorted(alldates)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -230,7 +241,8 @@ def fetch_shiller(raw: Path, refresh: bool) -> str:
             f"{last} {len(out)}행{warn}")
 
 
-def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False) -> list[str]:
+def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False,
+            lean: bool = False) -> list[str]:
     """analyze.py 가 기대하는 파일 이름으로 최신 자료를 캐시에 만든다.
 
     계열 하나가 실패하면 그 파일은 건드리지 않는다(캐시 유지). 캐시도 없으면 멈춘다.
@@ -245,6 +257,8 @@ def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False) -> list[s
         ("ief_yahoo_1d", "IEF"),
         ("gold_gcf_yahoo_1d_20261027", "GC=F"),
     ]
+    if lean:   # 계산에 안 들어가는 금·TLT 는 받지 않는다(요청 2건 절약)
+        jobs = [j for j in jobs if j[0] in ("sp500_tr_yahoo_1d", "sp500_yahoo_1d", "ief_yahoo_1d")]
     for name, ticker in jobs:
         print(f"  yahoo {ticker}", flush=True)
         try:
@@ -389,7 +403,7 @@ def run(args) -> dict:
     fetched = []
     if not args.no_fetch:
         print(f"자료 받기 -> {raw}")
-        fetched = prepare(raw, args.fast, args.refresh, args.yield_proxy)
+        fetched = prepare(raw, args.fast, args.refresh, args.yield_proxy, lean=FLAT)
         for line in fetched:
             print("  [ok]", line)
 
@@ -403,7 +417,11 @@ def run(args) -> dict:
     assets = pd.DataFrame({"SPX": A.R_SPX, "B10": A.R_B10})
 
     per = {"C0": {}, "R468": {}, "B0": {}}
-    states = load_states(STATES)
+    states_path = Path(args.states).expanduser() if getattr(args, "states", None) else STATES
+    print("R468 원장   " + str(states_path) + ("" if states_path.exists() else "  없음"))
+    if not states_path.exists():
+        print("  원장이 없으면 R468 곡선이 C0 와 같은 숫자가 된다. states_asof.csv 를 이 폴더에 둔다.")
+    states = load_states(states_path)
     miss_all: list = []
     last = None
     for k in A.KS:
@@ -442,8 +460,9 @@ def run(args) -> dict:
            "last_c0": last, "raw": str(raw),
            "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "shiller_last": str(sh["month"].iloc[-1]),
+           "missing_assets": list(getattr(A, "MISSING", [])),
            "fid_last": None,
-           "r468": {"states_file": str(STATES.relative_to(ROOT)) if STATES.exists() else None,
+           "r468": {"states_file": _rel(states_path) if states_path.exists() else None,
                     "n_states": len(states), "bad": sorted(BAD),
                     "missing_dates": sorted(set(miss_all))}}
     try:
@@ -510,8 +529,18 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
     return dst
 
 
+def _rel(p: Path) -> str:
+    """결과 JSON 에 넣을 경로. 저장소 안이면 상대, 단독 폴더면 절대."""
+    try:
+        return str(p.resolve().relative_to(ROOT)) if ROOT is not None else str(p)
+    except Exception:  # noqa: BLE001
+        return str(p)
+
+
 def _default_chart_dir() -> Path:
     """공용 코드가 만드는 그림 자리(D-0063). experiments/<id>/ 소속 그림은 --out으로 준다."""
+    if FLAT:
+        return _HERE.parent / "charts"          # 단독 폴더: D:/finance-lab/charts
     d = ROOT / "projects/quant/code/charts"
     return d if (ROOT / "projects/quant").is_dir() else Path.cwd() / "charts"
 
@@ -530,8 +559,12 @@ def doctor(args) -> int:
             print("%-11s %s" % (name, getattr(mod, "__version__", "?")))
         except Exception as exc:  # noqa: BLE001
             print("%-11s 없음  %s" % (name, type(exc).__name__))
+    print("모드        " + ("단독 폴더(저장소 밖)" if FLAT else "저장소"))
     print("스크립트    " + str(_HERE))
-    print("저장소 루트 " + str(ROOT))
+    print("기준 폴더   " + str(CODE))
+    if not FLAT:
+        print("저장소 루트 " + str(ROOT))
+    print("R468 원장   " + ("있음  " if STATES.exists() else "없음  ") + str(STATES))
     print("c0_lib.py   " + ("있음  " if LIB.exists() else "없음  ") + str(LIB))
     print("캐시        " + str(raw) + ("  있음" if raw.exists() else "  없음"))
     if raw.exists():
@@ -567,9 +600,16 @@ def main() -> int:
     ap.add_argument("--yield-proxy", action="store_true", dest="yield_proxy",
                     help="FRED 금리가 막힐 때 야후 ^TNX·^IRX 로 대체(대략값)")
     ap.add_argument("--no-chart", action="store_true")
+    ap.add_argument("--states", default=None, help="R468 상태 원장 CSV 경로(기본: 스크립트 옆)")
     ap.add_argument("--doctor", action="store_true",
                     help="계산 없이 환경만 점검한다(파이썬·패키지·경로·네트워크)")
     args = ap.parse_args()
+    # 윈도우 콘솔(cp949)에서 특수문자에 UnicodeEncodeError 로 죽지 않게 한다.
+    try:
+        if (sys.stdout.encoding or "").lower().replace("-", "") not in ("utf8", "utf8sig", "cp65001"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+    except Exception:  # noqa: BLE001
+        pass
     if args.doctor:
         return doctor(args)
 
@@ -590,6 +630,8 @@ def main() -> int:
         print("R468 원장에 없는 결정일 %d개(그 달은 배율 1.0로 계산): %s"
               % (len(out["r468"]["missing_dates"]), ", ".join(out["r468"]["missing_dates"][-6:])))
     print(f"자료: Shiller CPI {out['shiller_last']} 까지, fid {out['fid_last']} 까지")
+    if out.get("missing_assets"):
+        print("읽지 않은 자료(계산에 안 들어감): " + ", ".join(out["missing_assets"]))
     if args.json:
         p = Path(args.json).expanduser()
         p.parent.mkdir(parents=True, exist_ok=True)

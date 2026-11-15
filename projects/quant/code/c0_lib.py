@@ -13,8 +13,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[3]  # finance-lab 루트
-RAW = REPO / "data/raw"                     # 등록 원자료. 클론 경로에 의존하지 않는다
+_BASE = Path(__file__).resolve().parent
+# 저장소(projects/quant/code) 안이면 finance-lab 루트, 단독 폴더(D:\finance-lab)면 그 폴더.
+REPO = _BASE.parents[2] if len(_BASE.parents) > 2 and (_BASE.parents[2] / "projects").is_dir() else _BASE
+RAW = REPO / "data/raw" if REPO != _BASE else _BASE / "cache" / "raw"
+MISSING = []   # 없는 자료 파일 이름. 실행기가 화면에 찍는다
 
 COST_BPS = 5.0
 KS = tuple(range(-5, 6))
@@ -36,7 +39,11 @@ def sha(path: Path) -> str:
 
 
 def _col(fn: str, col: str = "close") -> pd.Series:
-    d = pd.read_csv(RAW / fn)
+    p = RAW / fn
+    if not p.exists():   # 단독 폴더 실행에서 안 쓰는 계열(금·TLT)은 없어도 된다
+        MISSING.append(fn)
+        return pd.Series(dtype=float)
+    d = pd.read_csv(p)
     d.columns = [c.strip().lower() for c in d.columns]
     dc = "date" if "date" in d.columns else "observation_date"
     d[dc] = pd.to_datetime(d[dc])
@@ -60,8 +67,16 @@ dgs10 = _col("fred_dgs10_20261113.csv", "dgs10")
 dtb3 = _col("dtb3_fred_20261113.csv", "dtb3")
 dtb3 = dtb3.where(dtb3 > 0)  # R4: 0 이하 결측
 
-fid = pd.read_csv(RAW / "fid_select_adjclose_20261113.csv.gz", parse_dates=["date"]).set_index("date").sort_index()
-sh = pd.read_csv(RAW / "shiller_ie_data_monthly.csv", parse_dates=["month"]).set_index("month").sort_index()
+_FID = RAW / "fid_select_adjclose_20261113.csv.gz"
+if _FID.exists():
+    fid = pd.read_csv(_FID, parse_dates=["date"]).set_index("date").sort_index()
+else:   # 폭 신호 자료가 없으면 b1 은 전부 비발동이 된다(경고는 실행기가 찍는다)
+    MISSING.append(_FID.name)
+    fid = pd.DataFrame({"date": pd.to_datetime([])}).set_index("date")
+_SH = RAW / "shiller_ie_data_monthly.csv"
+if not _SH.exists():
+    raise FileNotFoundError("Shiller CPI 월별 파일이 없다: " + str(_SH))
+sh = pd.read_csv(_SH, parse_dates=["month"]).set_index("month").sort_index()
 
 sectors = {}
 for f in sorted((RAW / "sector_spdr_1d_20261113").glob("XL*.csv")):
