@@ -10,6 +10,9 @@ from b26 import r52g
 from b32 import tw,gm,al,run as run32
 from strat_lib import turtle
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 def ac_mult(c):
     lr=np.log(c).diff(); ac=lr.rolling(10).corr(lr.shift(1)).shift(1)
@@ -111,4 +114,4 @@ if __name__=="__main__":
     ax[1].plot((1+tt.loc[HOLD[0]:]).cumprod(),'k--',lw=2,label="turtle")
     for a in ax:a.set_yscale("log");a.legend(fontsize=7)
     ax[0].set_title("B33 R0192 (R0052×autocorr) vs bases HOLD");ax[1].set_title("B33 R0193–R0199 HOLD")
-    plt.tight_layout();plt.savefig("charts/b33_overview.png",dpi=110);print("TR0 len",len(TR))
+    plt.tight_layout();plt.savefig(CH / "b33_overview.png",dpi=110);print("TR0 len",len(TR))

@@ -9,6 +9,9 @@ from b25 import turtle_w,r0052,attrib
 from b26 import r52g
 from strat_lib import turtle
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 def al(s,idx):
     return s.reindex(idx.union(s.index)).ffill().reindex(idx)
@@ -169,5 +172,5 @@ if __name__=="__main__":
         a.plot((1+b52h).cumprod(),'k:',lw=1.2,label="R0052")
         a.set_yscale("log");a.legend(fontsize=7)
     ax[0].set_title("B30 R0168–R0171 HOLD"); ax[1].set_title("B30 R0172–R0175 HOLD")
-    plt.tight_layout();plt.savefig("charts/b30_overview.png",dpi=110)
+    plt.tight_layout();plt.savefig(CH / "b30_overview.png",dpi=110)
     print("TR0 len",len(TR),"chart ok")

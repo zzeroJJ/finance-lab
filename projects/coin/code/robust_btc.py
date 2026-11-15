@@ -2,6 +2,9 @@ import json,numpy as np,pandas as pd,matplotlib;matplotlib.use("Agg");import mat
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 from r0001 import *
 import sys;TAG=sys.argv[1];LO=TAG=="r0002";d=load();base=(7,30,90,180)
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 def seg(res,s,e,dd=d):
     x=res.loc[s:e];x=x.loc[x.index[(x.wh!=0)][0]:] if s==DEV[0] else x
     m=met(x.ret);b=met(bh(dd).loc[x.index[0]:x.index[-1]],0.001);return m,b
@@ -30,10 +33,10 @@ print(json.dumps(json.load(open(f"results_{TAG}_robust.json")),indent=1))
 res=run(d,long_only=LO);bhr=bh(d);s0=res.index[res.wh!=0][0]
 eq=(1+res.ret.loc[s0:]).cumprod();eb=0.999*(1+bhr.loc[s0:]).cumprod()
 f,a=plt.subplots(figsize=(12,5));a.plot(eq,label=f"{TAG.upper()} 추세 앙상블");a.plot(eb,label="BTC 바이앤홀드",alpha=.8);a.axvline(pd.Timestamp("2023-01-01"),c="k",ls="--");a.text(pd.Timestamp("2023-02-01"),eq.max()*0.6,"HOLD →")
-a.set_yscale("log");a.legend();a.grid(alpha=.3);a.set_title(f"{TAG.upper()} 자산곡선 vs 바이앤홀드 (로그, 테이커 0.05% + 실제 펀딩비)");f.savefig(f"charts/{TAG}_equity_vs_bh.png",dpi=120,bbox_inches="tight")
-f,a=plt.subplots(figsize=(12,4));a.fill_between(eb.index,(eb/eb.cummax()-1)*100,0,alpha=.35,color="gray",label="바이앤홀드");a.plot((eq/eq.cummax()-1)*100,c="r",label=TAG.upper());a.axvline(pd.Timestamp("2023-01-01"),c="k",ls="--");a.legend();a.set_title("낙폭 비교 (%)");a.grid(alpha=.3);f.savefig(f"charts/{TAG}_drawdown_compare.png",dpi=120,bbox_inches="tight")
+a.set_yscale("log");a.legend();a.grid(alpha=.3);a.set_title(f"{TAG.upper()} 자산곡선 vs 바이앤홀드 (로그, 테이커 0.05% + 실제 펀딩비)");f.savefig(CH / f"{TAG}_equity_vs_bh.png",dpi=120,bbox_inches="tight")
+f,a=plt.subplots(figsize=(12,4));a.fill_between(eb.index,(eb/eb.cummax()-1)*100,0,alpha=.35,color="gray",label="바이앤홀드");a.plot((eq/eq.cummax()-1)*100,c="r",label=TAG.upper());a.axvline(pd.Timestamp("2023-01-01"),c="k",ls="--");a.legend();a.set_title("낙폭 비교 (%)");a.grid(alpha=.3);f.savefig(CH / f"{TAG}_drawdown_compare.png",dpi=120,bbox_inches="tight")
 f,(a1,a2)=plt.subplots(2,1,figsize=(12,6),sharex=True);a1.plot(res.w.loc[s0:],lw=.7);a1.axhline(0,c="k",lw=.5);a1.set_title(f"{TAG.upper()} 포지션/레버리지 (w, +롱 −숏)");a1.grid(alpha=.3)
-a2.semilogy(d.close.loc[s0:],c="orange");a2.set_title("BTCUSDT 가격 (로그)");f.savefig(f"charts/{TAG}_position.png",dpi=120,bbox_inches="tight")
+a2.semilogy(d.close.loc[s0:],c="orange");a2.set_title("BTCUSDT 가격 (로그)");f.savefig(CH / f"{TAG}_position.png",dpi=120,bbox_inches="tight")
 f,axs=plt.subplots(1,4,figsize=(20,4.5),gridspec_kw=dict(wspace=0.35))
 for ax,(per,cap) in zip(axs,[("DEV",2.0),("DEV",3.0),("HOLD",2.0),("HOLD",3.0)]):
     p=g[(g.per==per)&(g.cap==cap)].pivot(index="scale",columns="vt",values="sharpe");bs=g[(g.per==per)&(g.scale==1.0)].bh_sharpe.iloc[0]
@@ -41,4 +44,4 @@ for ax,(per,cap) in zip(axs,[("DEV",2.0),("DEV",3.0),("HOLD",2.0),("HOLD",3.0)])
     for i in range(3):
         for j in range(3):ax.text(j,i,f"{p.values[i,j]:.2f}",ha="center",va="center")
     ax.set_title(f"{per} 캡 {cap:.0f}x Sharpe (B&H ×1.0 기준 {bs:.2f})");ax.set_xlabel("변동성 목표");ax.set_ylabel("lookback 배율")
-f.colorbar(im,ax=axs,shrink=.8);f.savefig(f"charts/{TAG}_robustness_heatmap.png",dpi=120,bbox_inches="tight")
+f.colorbar(im,ax=axs,shrink=.8);f.savefig(CH / f"{TAG}_robustness_heatmap.png",dpi=120,bbox_inches="tight")

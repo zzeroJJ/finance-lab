@@ -10,6 +10,9 @@ from b32 import tw,gm,al,atr20,run as run32
 from b33 import px
 from strat_lib import turtle
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 def acm(c,N=10,off=0.5):
     lr=np.log(c).diff(); ac=lr.rolling(N).corr(lr.shift(1)).shift(1)
@@ -112,4 +115,4 @@ if __name__=="__main__":
     for nm in P: ax[2].plot((1+run(nm).loc[HOLD[0]:]).cumprod(),label=nm,lw=1)
     ax[2].plot((1+r192.loc[HOLD[0]:]).cumprod(),'r',lw=2,label="R0192");ax[2].plot((1+tt.loc[HOLD[0]:]).cumprod(),'k--',lw=2,label="turtle")
     ax[2].set_yscale("log");ax[2].legend(fontsize=7);ax[2].set_title("B34 R0200–R0207 HOLD")
-    plt.tight_layout();plt.savefig("charts/b34_overview.png",dpi=110);print("TR0 len",len(TR))
+    plt.tight_layout();plt.savefig(CH / "b34_overview.png",dpi=110);print("TR0 len",len(TR))

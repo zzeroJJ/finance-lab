@@ -1,4 +1,7 @@
 import pandas as pd,numpy as np,json,matplotlib;matplotlib.use("Agg");import matplotlib.pyplot as plt
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 out={}
 b=pd.read_csv("data/btcusdt_binance_1d.csv",parse_dates=["date"],index_col="date").astype(float)
@@ -61,17 +64,17 @@ json.dump(out,open("leverage_results.json","w"),indent=1,default=float);print(js
 # charts
 f,a=plt.subplots(figsize=(11,5))
 for L in[1,2,3,5]:a.plot(eqs[L].clip(lower=1e-3),label=f"{L}x 롱")
-a.set_yscale("log");a.legend();a.grid(alpha=.3);a.set_title("BTCUSDT 레버리지 바이앤홀드 (일일 리밸런싱, 펀딩 10%/년, 5bp, 장중 청산 반영)");f.savefig("charts/lev_bh_equity_log.png",dpi=120,bbox_inches="tight")
+a.set_yscale("log");a.legend();a.grid(alpha=.3);a.set_title("BTCUSDT 레버리지 바이앤홀드 (일일 리밸런싱, 펀딩 10%/년, 5bp, 장중 청산 반영)");f.savefig(CH / "lev_bh_equity_log.png",dpi=120,bbox_inches="tight")
 f,a=plt.subplots(figsize=(11,5));x=np.arange(len(Ls))
 for k,(H,lab) in enumerate([(7,"7일"),(30,"30일"),(90,"90일"),(365,"1년")]):
     a.bar(x+k*0.2-0.3,[liq[L][f"long_hold{H}d_liq_pct"] for L in Ls],0.2,label=f"롱 보유 {lab}")
-a.set_xticks(x,[f"{L}x" for L in Ls]);a.set_ylabel("청산 발생 비율 (%)");a.legend();a.set_title("보유기간별 롱 청산 확률 (매일 시가 진입 기준, 2017-08~)");a.grid(alpha=.3,axis="y");f.savefig("charts/liq_prob_long.png",dpi=120,bbox_inches="tight")
+a.set_xticks(x,[f"{L}x" for L in Ls]);a.set_ylabel("청산 발생 비율 (%)");a.legend();a.set_title("보유기간별 롱 청산 확률 (매일 시가 진입 기준, 2017-08~)");a.grid(alpha=.3,axis="y");f.savefig(CH / "liq_prob_long.png",dpi=120,bbox_inches="tight")
 f,a=plt.subplots(figsize=(11,5))
 for k,(H,lab) in enumerate([(7,"7일"),(30,"30일"),(90,"90일"),(365,"1년")]):
     a.bar(x+k*0.2-0.3,[liq[L][f"short_hold{H}d_liq_pct"] for L in Ls],0.2,label=f"숏 보유 {lab}")
-a.set_xticks(x,[f"{L}x" for L in Ls]);a.set_ylabel("청산 발생 비율 (%)");a.legend();a.set_title("보유기간별 숏 청산 확률 (매일 시가 진입 기준, 2017-08~)");a.grid(alpha=.3,axis="y");f.savefig("charts/liq_prob_short.png",dpi=120,bbox_inches="tight")
+a.set_xticks(x,[f"{L}x" for L in Ls]);a.set_ylabel("청산 발생 비율 (%)");a.legend();a.set_title("보유기간별 숏 청산 확률 (매일 시가 진입 기준, 2017-08~)");a.grid(alpha=.3,axis="y");f.savefig(CH / "liq_prob_short.png",dpi=120,bbox_inches="tight")
 f,a=plt.subplots(figsize=(11,5));a.hist(d.dn_pc.dropna()*100,bins=120,color="r",alpha=.6,label="저가/전일종가")
 a.hist(d.up_pc.dropna()*100,bins=120,color="g",alpha=.6,label="고가/전일종가")
 for L in[2,3,5]:a.axvline(-(100/L-.5),ls="--",c="k");a.axvline(100/L-.5,ls="--",c="k");a.text(-(100/L-.5),5,f"{L}x",rotation=90)
-a.set_yscale("log");a.legend();a.set_title("일중 최대 역행폭 분포 vs 청산선 (BTCUSDT 일봉)");f.savefig("charts/intraday_moves_hist.png",dpi=120,bbox_inches="tight")
-f,a=plt.subplots(figsize=(11,4));a.plot(j.diff_pct);a.set_title("Binance BTCUSDT vs Coinbase BTC-USD 일종가 차이 (%)");a.grid(alpha=.3);f.savefig("charts/xcheck_binance_coinbase.png",dpi=120,bbox_inches="tight")
+a.set_yscale("log");a.legend();a.set_title("일중 최대 역행폭 분포 vs 청산선 (BTCUSDT 일봉)");f.savefig(CH / "intraday_moves_hist.png",dpi=120,bbox_inches="tight")
+f,a=plt.subplots(figsize=(11,4));a.plot(j.diff_pct);a.set_title("Binance BTCUSDT vs Coinbase BTC-USD 일종가 차이 (%)");a.grid(alpha=.3);f.savefig(CH / "xcheck_binance_coinbase.png",dpi=120,bbox_inches="tight")

@@ -1,6 +1,9 @@
 import sys,json,numpy as np,pandas as pd,matplotlib;matplotlib.use("Agg");import matplotlib.pyplot as plt
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 from xs import *
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 TAG=sys.argv[1];OPEN_HOLD="--hold" in sys.argv
 if TAG=="r0003":SC=mom_score;LBS=[21,28,35];BASE=dict(lookback=28);NAME="알트 횡단면 모멘텀"
 else:
@@ -32,9 +35,9 @@ res=backtest(P,SC,**BASE);end="2100" if OPEN_HOLD else "2022-12-31";res=res.loc[
 eq=(1+res.ret).cumprod();eb=0.999*(1+bt.loc[res.index[0]:res.index[-1]]).cumprod()
 f,a=plt.subplots(figsize=(12,5));a.plot(eq,label=TAG.upper()+" "+NAME);a.plot(eb,label="BTC 바이앤홀드",alpha=.8)
 if OPEN_HOLD:a.axvline(pd.Timestamp("2023-01-01"),c="k",ls="--")
-a.set_yscale("log");a.legend();a.grid(alpha=.3);a.set_title(f"{TAG.upper()} 자산곡선 vs BTC 바이앤홀드 (로그, 테이커 0.05% + 실제 펀딩비)");f.savefig(f"charts/{TAG}_equity_vs_bh.png",dpi=120,bbox_inches="tight")
-f,a=plt.subplots(figsize=(12,4));a.fill_between(eb.index,(eb/eb.cummax()-1)*100,0,alpha=.35,color="gray",label="BTC 바이앤홀드");a.plot((eq/eq.cummax()-1)*100,c="r",label=TAG.upper());a.legend();a.grid(alpha=.3);a.set_title("낙폭 비교 (%)");f.savefig(f"charts/{TAG}_drawdown_compare.png",dpi=120,bbox_inches="tight")
-f,a=plt.subplots(figsize=(12,4));a.plot(res.gross,label="총 노출(gross)");a.plot(res.net,label="순 노출(net)");a.axhline(0,c="k",lw=.5);a.legend();a.grid(alpha=.3);a.set_title(f"{TAG.upper()} 레버리지/노출 추이");f.savefig(f"charts/{TAG}_position.png",dpi=120,bbox_inches="tight")
+a.set_yscale("log");a.legend();a.grid(alpha=.3);a.set_title(f"{TAG.upper()} 자산곡선 vs BTC 바이앤홀드 (로그, 테이커 0.05% + 실제 펀딩비)");f.savefig(CH / f"{TAG}_equity_vs_bh.png",dpi=120,bbox_inches="tight")
+f,a=plt.subplots(figsize=(12,4));a.fill_between(eb.index,(eb/eb.cummax()-1)*100,0,alpha=.35,color="gray",label="BTC 바이앤홀드");a.plot((eq/eq.cummax()-1)*100,c="r",label=TAG.upper());a.legend();a.grid(alpha=.3);a.set_title("낙폭 비교 (%)");f.savefig(CH / f"{TAG}_drawdown_compare.png",dpi=120,bbox_inches="tight")
+f,a=plt.subplots(figsize=(12,4));a.plot(res.gross,label="총 노출(gross)");a.plot(res.net,label="순 노출(net)");a.axhline(0,c="k",lw=.5);a.legend();a.grid(alpha=.3);a.set_title(f"{TAG.upper()} 레버리지/노출 추이");f.savefig(CH / f"{TAG}_position.png",dpi=120,bbox_inches="tight")
 pers=[p for p in["DEV","HOLD"] if p in g.per.unique()];f,axs=plt.subplots(1,len(pers)*1,figsize=(7*len(pers),5),squeeze=False)
 for ax,per in zip(axs[0],pers):
     x=g[(g.per==per)&(g.name=="grid")&(g.topliq=="50")].pivot(index="lookback",columns="N",values="sharpe");x.index=x.index.astype(int);x=x.sort_index();x=x[sorted(x.columns,key=int)]
@@ -43,4 +46,4 @@ for ax,per in zip(axs[0],pers):
     for i in range(x.shape[0]):
         for j in range(x.shape[1]):ax.text(j,i,f"{x.values[i,j]:.2f}",ha="center",va="center")
     ax.set_title(f"{per} Sharpe (유동성 상위 50, BTC B&H {summ[per]['bh_sharpe']:.2f})")
-f.colorbar(im,ax=axs.ravel().tolist(),shrink=.8);f.savefig(f"charts/{TAG}_robustness_heatmap.png",dpi=120,bbox_inches="tight")
+f.colorbar(im,ax=axs.ravel().tolist(),shrink=.8);f.savefig(CH / f"{TAG}_robustness_heatmap.png",dpi=120,bbox_inches="tight")

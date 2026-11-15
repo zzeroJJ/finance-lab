@@ -1,6 +1,9 @@
 import json,pandas as pd,numpy as np,matplotlib;matplotlib.use("Agg");import matplotlib.pyplot as plt
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 from b7 import *
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 rows=[]
 def rec(nm,tag,r,b):
     m,mb=met(r),met(b,0.001);rows.append(dict(strat=nm,var=tag,cagr=m["cagr"],mdd=m["mdd"],calmar=m["calmar"],bh_cagr=mb["cagr"],bh_calmar=mb["calmar"],mdd_ratio=m["mdd"]/mb["mdd"],struct_ok=bool(m["calmar"]>mb["calmar"] and abs(m["mdd"])<=0.7*abs(mb["mdd"]) and m["cagr"]>=(0.6*mb["cagr"] if mb["cagr"]>0 else mb["cagr"]))))
@@ -25,4 +28,4 @@ for nm in["R0029","R0031","R0032"]:z=run(nm).loc[DEV31[0]:];axs[1].plot((1+z).cu
 axs[1].plot((1+c.pct_change().fillna(0).loc[DEV31[0]:]).cumprod(),c="k",alpha=.6,label="BTC B&H");axs[1].axvline(pd.Timestamp("2023-01-01"),c="r",ls="--");axs[1].set_yscale("log");axs[1].legend();axs[1].grid(alpha=.3);axs[1].set_title("R0031(DVOL 오버레이)·R0032(상한 2.0) vs R0029, 2021-04~")
 (yr*100).plot.bar(ax=axs[2]);axs[2].set_title("연도별 수익률 (%) — 레짐 진단");axs[2].grid(alpha=.3)
 (tab(reg)[["R0029 연율","B&H 연율"]]*100).plot.bar(ax=axs[3]);axs[3].set_title("90일 추세 레짐별 연율 수익 (%)");axs[3].grid(alpha=.3);axs[3].tick_params(axis="x",rotation=0)
-f.tight_layout();f.savefig("charts/b7_overview.png",dpi=120)
+f.tight_layout();f.savefig(CH / "b7_overview.png",dpi=120)

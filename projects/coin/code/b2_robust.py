@@ -1,6 +1,9 @@
 import json,pandas as pd,matplotlib;matplotlib.use("Agg");import matplotlib.pyplot as plt
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 from b2 import *
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 D=load_all();bt=D["BTC"].close.pct_change().fillna(0);rows=[]
 def add(nm,tag,D_=D,fm=1.0,**kw):
     per=DEV8 if nm=="R0008" else DEV;r,_=run(nm,D_,per,fee_mult=fm,**kw);b=D_["BTC"].close.pct_change().fillna(0).loc[r.index[0]:r.index[-1]];m,mb=met(r),met(b,0.001)
@@ -30,8 +33,8 @@ for nm in NAMES:
 b=bt.loc[DEV[0]:];eb=(1+b).cumprod();axs[0].plot(eb,c="k",alpha=.6,label="BTC 바이앤홀드");axs[0].set_yscale("log");axs[0].axvline(pd.Timestamp("2023-01-01"),c="r",ls="--");axs[0].text(pd.Timestamp("2023-02-01"),axs[0].get_ylim()[0]*1.5,"HOLD 시작",color="r")
 axs[0].legend(fontsize=8);axs[0].grid(alpha=.3);axs[0].set_title("배치 B2 자산곡선 (2019~, 로그) — HOLD는 R0008·R0010만 정식 개방, 나머지는 참고")
 axs[1].fill_between(eb.index,(eb/eb.cummax()-1)*100,0,color="gray",alpha=.3,label="BTC B&H");axs[1].legend(fontsize=8);axs[1].grid(alpha=.3);axs[1].set_title("낙폭 (%)")
-f.savefig("charts/b2_equity_drawdown.png",dpi=120,bbox_inches="tight")
+f.savefig(CH / "b2_equity_drawdown.png",dpi=120,bbox_inches="tight")
 f,a=plt.subplots(figsize=(12,6))
 for nm in NAMES:x=g[g.strat==nm];a.scatter(x.mdd*100,x.calmar,label=nm,alpha=.7)
 mb=g[g.strat=="R0009"].iloc[0];a.scatter([mb.bh_mdd*100],[mb.bh_calmar],c="k",marker="*",s=200,label="BTC B&H (2019~22)");a.axvline(mb.bh_mdd*70,ls="--",c="r");a.text(mb.bh_mdd*70+1,0.05,"C002 MDD 한계",color="r")
-a.set_xlabel("MDD (%)");a.set_ylabel("Calmar");a.legend();a.grid(alpha=.3);a.set_title("B2 강건성: 변형별 MDD vs Calmar (DEV, 같은 창)");f.savefig("charts/b2_robustness_scatter.png",dpi=120,bbox_inches="tight")
+a.set_xlabel("MDD (%)");a.set_ylabel("Calmar");a.legend();a.grid(alpha=.3);a.set_title("B2 강건성: 변형별 MDD vs Calmar (DEV, 같은 창)");f.savefig(CH / "b2_robustness_scatter.png",dpi=120,bbox_inches="tight")

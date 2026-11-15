@@ -1,6 +1,9 @@
 import json,pandas as pd,matplotlib;matplotlib.use("Agg");import matplotlib.pyplot as plt
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 from b3 import *
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 D=load_all();c=D["BTC"].close;px=bstamp();rows=[]
 def add(nm,tag,r,W,cl,per):
     rr,b=ev(r,W,cl,per);m,mb=met(rr),met(b,0.001)
@@ -23,5 +26,5 @@ for nm,fn in[("R0010",lambda:r_r0014(D,cw=0.0)),("R0013",lambda:r_r0013(D)),("R0
 axs[0].plot((1+c.pct_change().fillna(0).loc[DEV[0]:]).cumprod(),c="k",alpha=.6,label="BTC B&H");axs[0].axvline(pd.Timestamp("2023-01-01"),c="r",ls="--");axs[0].set_yscale("log");axs[0].legend();axs[0].grid(alpha=.3);axs[0].set_title("B3: R0010 변형 자산곡선 (2019~, 로그, 빨간선=HOLD 시작)")
 r,_,w=r_r0015(px);r=r.loc[OOS[0]:OOS[1]];b=px.close.pct_change().fillna(0).loc[r.index[0]:r.index[-1]]
 axs[1].plot((1+r).cumprod(),label="R0015 (R0010 고정 규칙)");axs[1].plot((1+b).cumprod(),c="k",alpha=.6,label="BTC B&H (Bitstamp)");axs[1].set_yscale("log");axs[1].legend();axs[1].grid(alpha=.3);axs[1].set_title("R0015 OOS 2013-01~2017-08 (Bitstamp) — OOS 반증")
-f.tight_layout();f.savefig("charts/b3_equity.png",dpi=120)
-f,a=plt.subplots(figsize=(11,5));e=(1+r).cumprod();eb=(1+b).cumprod();a.plot((e/e.cummax()-1)*100,label="R0015");a.fill_between(eb.index,(eb/eb.cummax()-1)*100,0,color="gray",alpha=.3,label="B&H");a.legend();a.grid(alpha=.3);a.set_title("R0015 OOS 낙폭 (%)");f.savefig("charts/b3_oos_drawdown.png",dpi=120,bbox_inches="tight")
+f.tight_layout();f.savefig(CH / "b3_equity.png",dpi=120)
+f,a=plt.subplots(figsize=(11,5));e=(1+r).cumprod();eb=(1+b).cumprod();a.plot((e/e.cummax()-1)*100,label="R0015");a.fill_between(eb.index,(eb/eb.cummax()-1)*100,0,color="gray",alpha=.3,label="B&H");a.legend();a.grid(alpha=.3);a.set_title("R0015 OOS 낙폭 (%)");f.savefig(CH / "b3_oos_drawdown.png",dpi=120,bbox_inches="tight")

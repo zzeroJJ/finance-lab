@@ -10,6 +10,9 @@ from b32 import tw,gm,al,fund_d
 from b33 import px
 from strat_lib import turtle
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 ALTS=["ethusd_coinbase","solusdt_binance","avaxusdt_binance","linkusd_coinbase","dotusdt_binance","adausd_coinbase",
       "xrpusd_coinbase","ltcusd_coinbase","dogeusd_coinbase","bchusd_coinbase","xlmusd_coinbase","etcusd_coinbase"]
 
@@ -90,4 +93,4 @@ if __name__=="__main__":
     ax[0].set_xticks(range(8));ax[0].set_xticklabels(ids,rotation=30);ax[0].axhline(1.79,c='k',ls=':',label="turtle HOLD 1.79");ax[0].axhline(2.97,c='r',ls=':',label="R0152 2.97");ax[0].legend();ax[0].set_title("B35 Calmar")
     for nm in P: ax[1].plot((1+run(nm).loc[HOLD[0]:]).cumprod(),label=nm,lw=1)
     ax[1].plot((1+tt.loc[HOLD[0]:]).cumprod(),'k--',lw=2,label="turtle");ax[1].set_yscale("log");ax[1].legend(fontsize=7);ax[1].set_title("B35 HOLD equity")
-    plt.tight_layout();plt.savefig("charts/b35_overview.png",dpi=110);print("TR0 len",len(TR))
+    plt.tight_layout();plt.savefig(CH / "b35_overview.png",dpi=110);print("TR0 len",len(TR))

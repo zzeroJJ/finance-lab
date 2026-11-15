@@ -14,6 +14,9 @@ from b4 import judge as judge_c003
 from b_common import D_, HOLD as HOLD_OLD, DEV33, DEV34
 from xs import panels
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 HOLD = ("2023-01-01", "2026-10-31")
 FEE_UM, FEE_SPOT = 0.0005, 0.001
@@ -364,7 +367,7 @@ if __name__ == "__main__":
     ax[1, 1].set_title("HOLD net CAGR 1x vs 2x (exploratory)")
     ax[1, 1].grid(alpha=0.3, axis="y")
     fig.tight_layout()
-    fig.savefig("charts/b37_overview.png", dpi=110)
+    fig.savefig(CH / "b37_overview.png", dpi=110)
     print("wrote charts/b37_overview.png")
 
     for nm in STRATS:

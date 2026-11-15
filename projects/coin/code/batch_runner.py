@@ -6,6 +6,9 @@ from b_common import *
 from tr_hist import TR0
 from b6 import D_,hyb,w29
 import strat_lib as S
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 BATCHES={
 "B13":{
@@ -187,7 +190,7 @@ def run_one(batch):
   ax.plot((1+hyb(c,D["fBTC"],w29(c)).loc[s0:HOLD[1]]).cumprod(),ls=":",label="R0029")
   ax.plot((1+c.pct_change().fillna(0).loc[s0:HOLD[1]]).cumprod(),c="k",alpha=.5,label="B&H")
   ax.axvline(pd.Timestamp("2023-01-01"),c="r",ls="--"); ax.set_yscale("log"); ax.legend(fontsize=7); ax.grid(alpha=.3)
-  ax.set_title(f"{batch} 누적 수익 (로그)"); f.tight_layout(); f.savefig(f"charts/{batch.lower()}_overview.png",dpi=110)
+  ax.set_title(f"{batch} 누적 수익 (로그)"); f.tight_layout(); f.savefig(CH / f"{batch.lower()}_overview.png",dpi=110)
   # print
   for n,v in o.items():
     for p,x in v.items():

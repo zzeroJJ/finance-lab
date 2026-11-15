@@ -10,6 +10,9 @@ from b25 import turtle_w,r0052,attrib
 from b26 import r52g
 from strat_lib import turtle
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 def al(s,idx):return s.reindex(idx.union(s.index)).ffill().reindex(idx)
 def stable(idx):
@@ -87,4 +90,4 @@ if __name__=="__main__":
         a=ax[1] if nm=="R0145" else ax[0];a.plot((1+run(nm).loc[HOLD[0]:]).cumprod(),label=nm,lw=1)
     ax[0].plot((1+tt.loc[HOLD[0]:]).cumprod(),'k--',lw=2,label="turtle");ax[1].plot((1+b52h).cumprod(),'k--',label="R0052");ax[1].plot((1+bases["R0131"].loc[HOLD[0]:]).cumprod(),'k',lw=2,label="R0131")
     for a,t in zip(ax,["turtle overlays HOLD","R0052 overlays HOLD"]):a.set_yscale("log");a.legend(fontsize=7);a.set_title(t)
-    plt.tight_layout();plt.savefig("charts/b27_overview.png",dpi=110)
+    plt.tight_layout();plt.savefig(CH / "b27_overview.png",dpi=110)

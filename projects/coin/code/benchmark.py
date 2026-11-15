@@ -1,5 +1,8 @@
 """BTC buy-and-hold benchmark. usage: python benchmark.py CSV LABEL [fee=0.001]"""
 import sys,json,numpy as np,pandas as pd,matplotlib
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 matplotlib.use("Agg");import matplotlib.pyplot as plt
 plt.rcParams["font.family"]=["Gothic A1","DejaVu Sans"];plt.rcParams["axes.unicode_minus"]=False
 A=365  # crypto trades 365d/yr
@@ -18,7 +21,7 @@ def metrics(px,fee=0.001):
       longest_underwater_days=int(runs.max()),calmar=cagr/abs(dd.min()),
       yearly={str(k.year):round(v,4) for k,v in yearly.items()})
     return m,eq,dd,r,yearly
-def charts(lbl,eq,dd,r,yearly,out="charts"):
+def charts(lbl,eq,dd,r,yearly,out=CH):
     f,a=plt.subplots(figsize=(11,5));a.plot(eq);a.set_yscale("log");a.set_title(f"{lbl} 바이앤홀드 자산곡선 (로그, 수수료 0.1%)");a.grid(alpha=.3);f.savefig(f"{out}/{lbl}_equity_log.png",dpi=120,bbox_inches="tight")
     f,a=plt.subplots(figsize=(11,4));a.fill_between(dd.index,dd*100,0,color="r",alpha=.5);a.set_title(f"{lbl} 낙폭 (%)");a.grid(alpha=.3);f.savefig(f"{out}/{lbl}_drawdown.png",dpi=120,bbox_inches="tight")
     f,a=plt.subplots(figsize=(10,5));y=yearly*100;a.bar(y.index.year.astype(str),y,color=["g" if v>0 else "r" for v in y]);a.set_title(f"{lbl} 연도별 수익률 (%) (첫/마지막 해는 부분연도)")

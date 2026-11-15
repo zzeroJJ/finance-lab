@@ -9,6 +9,9 @@ from b_common import get_btc,HOLD,DEV33,DEV34,tb,mix34
 from b25 import chain,gate_rising,turtle_w,apply_gate_to_w,r0052,attrib
 from strat_lib import turtle
 from tr_hist import TR0
+from pathlib import Path as _Path
+CH = _Path(__file__).resolve().parent / "charts"
+CH.mkdir(parents=True, exist_ok=True)
 
 def r52g(N=7,L=1,off=0.5,cash=True,fm=1.0):
     D=D_();c,f=D["BTC"].close,D["fBTC"]
@@ -99,4 +102,4 @@ if __name__=="__main__":
     od=pd.DataFrame(og);ax[1,0].plot(od.off,od.calmar,'o-',label="Calmar");ax[1,0].plot(od.off,od.sharpe,'s-',label="Sharpe");ax[1,0].legend();ax[1,0].set_title("off multiplier (N=7 L=1)")
     for nm in["R0142","R0143"]:ax[1,1].plot((1+run(nm).loc[HOLD[0]:]).cumprod(),label=nm)
     ax[1,1].plot((1+turtle(c).loc[HOLD[0]:]).cumprod(),'k--',label="turtle");ax[1,1].set_yscale("log");ax[1,1].legend();ax[1,1].set_title("Track B HOLD")
-    plt.tight_layout();plt.savefig("charts/b26_overview.png",dpi=110)
+    plt.tight_layout();plt.savefig(CH / "b26_overview.png",dpi=110)
