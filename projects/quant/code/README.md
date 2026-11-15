@@ -86,15 +86,39 @@ R468(9D CUT50)은 C0 위에 얹는 노출 조절이다. C0 규칙은 그대로 �
 `experiments/q007_r0468_clock_revalidation/states_asof.csv`를 읽는다. as-of 상태를 그대로 쓰므로
 `overlay.json`과 같은 정의이고, 최신 개정값 근사가 아니다.
 
-원장을 새로 만들 때는 다음 한 줄이다. 등록 원자료 `data/raw/indpro_alfred_vintages.csv`,
-`data/raw/cpiaucsl_alfred_vintages.csv`가 있어야 한다.
+원장을 새로 만들 때는 두 갈래다.
+
+저장소 안에서 등록 원자료(`data/raw/indpro_alfred_vintages.csv`, `data/raw/cpiaucsl_alfred_vintages.csv`)를 쓰려면 다음 한 줄이다.
 
 ```
 python projects/quant/experiments/q007_r0468_clock_revalidation/states_export.py
 ```
 
+원자료 없이 ALFRED에서 바로 받으려면 `states_update.py`를 쓴다. API 키가 필요 없다.
+ALFRED 공개 다운로드(`alfred.stlouisfed.org/series/downloaddata`)에 폼 POST 한 번이면
+그 계열의 리얼타임 구간 원장 전문이 zip CSV로 온다(INDPRO 빈티지 1,224개, CPIAUCSL 671개,
+합쳐 요청 2회). 2026-11-15에 받은 원장은 등록 사본과 값이 겹치는 행에서 정확히 일치했다.
+
+```
+python projects/quant/code/states_update.py            # 원장 받아 states_asof.csv 새로 씀
+python projects/quant/code/states_update.py --reuse    # 받아 둔 원장 재사용
+```
+
+결정일 목록은 `cache/raw`의 가격 자료에서 내므로 `c0_latest.py`를 한 번 돌린 뒤에 쓴다.
+받은 원장은 `cache/vintages/`에 남는다.
+
+2026-11-15 확인: 등록 사본 `cpiaucsl_alfred_vintages.csv`는 빈티지가 2026-09-11에서 멈춰 있었다.
+ALFRED에는 2026-10-14(2026-09 CPI)와 2026-11-10(2026-10 CPI)이 더 있다. 그 두 개를 넣으면
+2026-10-30 결정일 상태가 (2,2)에서 (2,1)로 바뀐다. CPI 모멘텀이 0.92%p에서 0.43%p로
+내려가 중립 구간(±0.5%p)에 들어가기 때문이다. 즉 2026-11 주식 배율은 0.5가 아니라 1.0이다.
+바뀌는 행은 2026-10-23 이후 16개뿐이고 1988~2026-08 구간과 백테스트 수치는 그대로다.
+
 원장에 없는 결정일은 배율 1.0으로 두고 실행 로그에 날짜를 찍는다. 조용히 넘어가지 않는다.
-지금 비는 구간은 둘이다. 1990-02~05(CPI 빈티지 원장이 1994-02에서 시작해 그 이전 as-of 값이 없다)와 2026-05~06(2025-10 CPI 미발표로 12개월 전 기준이 빈다). q007 overlay.py도 같은 달을 비발동으로 셌다.
+지금 비는 구간은 셋이다. 1990-02~05(CPI 빈티지 원장이 1994-02에서 시작해 그 이전 as-of 값이 없다),
+2026-05~06과 2026-11-10~13(2025-10 CPI 미발표). 2026-05는 6개월 전 기준이, 2026-11은 12개월 전
+기준이 2025-10에 걸려 빈다. 그 결정일들은 as-of 시점에 2025-10 CPI가 없으므로 지금도 빈 채로 남는다.
+2026-11 CPI가 나오는 12월 이후 결정일부터는 12개월 전(2025-11)이 채워져 다시 계산된다.
+q007 overlay.py도 같은 달을 비발동으로 셌다.
 
 차트는 네 줄이다. C0(검정), R468(빨강), B1(파랑), B0(회색). 발밑에 최근 결정일 배분과
 R468 상태·다음 달 주식 배율을 적는다.
