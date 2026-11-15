@@ -5,7 +5,7 @@
 | 파일 | 내용 | 쓰는 곳 |
 |---|---|---|
 | `c0_lib.py` | 자료 로딩, 11 오프셋 월별 뷰, C0 목표, `simulate`, `metrics`, `leverage_overlay` | q006, q007 |
-| `c0_latest.py` | 최신 자료 수집(Yahoo·FRED·Shiller) + C0·B1·B0 계산 + 자산곡선·낙폭 차트를 한 명령으로 | 운용(q006 규칙), q007 |
+| `c0_latest.py` | 최신 자료 수집(Yahoo·FRED·Shiller) + C0·B1·B0·R468 계산 + 자산곡선·낙폭 차트를 한 명령으로 | 운용(q006 규칙), q007 |
 | `c0_books.py` | 자산 패널(`ASSETS`)과 책 조립(`monthly_books`, `combine`) | q006, q007 |
 | `requirements-c0.txt` | C0 계산에 필요한 패키지 4개 고정(3.8·3.11 공용) | 운용 |
 
@@ -47,6 +47,29 @@ VS Code 실행 구성. 저장소 루트에 `.vscode/launch.json`을 만들고 �
 파이참은 `Run > Edit Configurations`에서 Script path에 `projects/quant/code/c0_latest.py`, Working directory에 저장소 루트를 넣는다. `Edit configuration templates > Python`에서 `Run with Python Console`을 꺼 두면 새 파일도 Run 탭에서 돈다. 켜져 있으면 아래 Python Console에서 돌아 출력 모양이 달라진다.
 
 경로는 `__file__` 기준으로 찾는다. `c0_lib.py`는 스크립트 옆을 먼저 보고, 없으면 위로 올라가며 저장소 안 `projects/quant/code/`를 찾는다. 그래서 D 드라이브 어디에 풀어도 되고 실행 디렉터리도 상관없다.
+
+## R468 오버레이
+
+R468(9D CUT50)은 C0 위에 얹는 노출 조절이다. C0 규칙은 그대로 두고, 직전 결정일의 9D 시계
+상태가 `(0,2)`(생산 둔화·물가 상승)나 `(2,2)`(가속·상승)이면 다음 달 주식 노출을 절반으로 줄이고
+그만큼 10년물로 옮긴다. 등급이 아니라 옵션이고 pass를 열지 않는다(q007 `overlay.md`).
+
+신호는 `c0_latest.py`가 직접 계산하지 않는다. q007이 등록 원자료(ALFRED 빈티지 원장)로 낸
+`experiments/q007_r0468_clock_revalidation/states_asof.csv`를 읽는다. as-of 상태를 그대로 쓰므로
+`overlay.json`과 같은 정의이고, 최신 개정값 근사가 아니다.
+
+원장을 새로 만들 때는 다음 한 줄이다. 등록 원자료 `data/raw/indpro_alfred_vintages.csv`,
+`data/raw/cpiaucsl_alfred_vintages.csv`가 있어야 한다.
+
+```
+python projects/quant/experiments/q007_r0468_clock_revalidation/states_export.py
+```
+
+원장에 없는 결정일은 배율 1.0으로 두고 실행 로그에 날짜를 찍는다. 조용히 넘어가지 않는다.
+지금 비는 구간은 둘이다. 1990-02~05(CPI 빈티지 원장이 1994-02에서 시작해 그 이전 as-of 값이 없다)와 2026-05~06(2025-10 CPI 미발표로 12개월 전 기준이 빈다). q007 overlay.py도 같은 달을 비발동으로 셌다.
+
+차트는 네 줄이다. C0(검정), R468(빨강), B1(파랑), B0(회색). 발밑에 최근 결정일 배분과
+R468 상태·다음 달 주식 배율을 적는다.
 
 ## 자료 출처
 

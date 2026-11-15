@@ -66,6 +66,9 @@ LIB = ROOT / "projects/quant/code/c0_lib.py"
 if not LIB.exists():
     LIB = _HERE.with_name("c0_lib.py")
 CACHE = Path(os.environ.get("C0_CACHE", Path.home() / ".cache/finance-lab/c0-live"))
+# q007이 낸 R0468 as-of 결정일 상태 원장. R468 곡선의 신호 원천은 이 파일 하나다.
+STATES = ROOT / "projects/quant/experiments/q007_r0468_clock_revalidation/states_asof.csv"
+BAD = {(0, 2), (2, 2)}   # 원 정의: 생산 둔화·물가 상승(0,2) 과 가속·상승(2,2)
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
 COLS7 = ["date", "open", "high", "low", "close", "adjclose", "volume"]
 # shillerdata.com 은 파일마다 UUID 경로를 붙인다. UUID 없는 짧은 주소는 옛 사본(2024-09)을
@@ -308,6 +311,44 @@ def load_analyze(raw: Path, end: str):
     return mod
 
 
+def load_states(path: Path) -> dict:
+    """결정일 문자열 -> (생산, 물가) 상태. 원장이 없으면 빈 사전."""
+    out: dict = {}
+    if not path.exists():
+        return out
+    with path.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            s = (row.get("state") or "").strip()
+            if not s:
+                continue
+            g, p = s.split(",")
+            out[row["decision_date"]] = (int(g), int(p))
+    return out
+
+
+def cut_book(w: pd.DataFrame, states: dict) -> tuple[pd.DataFrame, list]:
+    """R0468 9D CUT50. 발동 결정일이면 그 결정의 주식 절반을 10년물로 옮긴다.
+
+    simulate 는 결정일 다음 거래일에 집행하므로, 상태를 본 달의 지시가 다음 달 몫이 된다.
+    원장에 없는 결정일은 손대지 않고 목록으로 돌려준다(조용히 넘어가지 않는다).
+    """
+    w = w.copy()
+    missing = []
+    col = w.columns.get_loc("SPX")
+    bcol = w.columns.get_loc("B10")
+    for i, d in enumerate(w.index):
+        key = str(pd.Timestamp(d).date())
+        st = states.get(key)
+        if st is None:
+            missing.append(key)
+            continue
+        if st in BAD:
+            s = float(w.iloc[i, col])
+            w.iloc[i, col] = s * 0.5
+            w.iloc[i, bcol] = float(w.iloc[i, bcol]) + s * 0.5
+    return w, missing
+
+
 def b1_canonical(spx: pd.Series, ief: pd.Series, cost: float = 0.0005) -> pd.Series:
     """D-0055 정본. 두 adjclose, 그 달 첫 공통 거래일 리밸런스, 회전분 5bp."""
     df = pd.DataFrame({"spx": spx, "ief": ief}).dropna()
@@ -358,7 +399,9 @@ def run(args) -> dict:
     A = load_analyze(raw, end)
     assets = pd.DataFrame({"SPX": A.R_SPX, "B10": A.R_B10})
 
-    per = {"C0": {}, "B0": {}}
+    per = {"C0": {}, "R468": {}, "B0": {}}
+    states = load_states(STATES)
+    miss_all: list = []
     last = None
     for k in A.KS:
         m, _ = A.monthly_view(k)
@@ -370,12 +413,20 @@ def run(args) -> dict:
                          index=pd.DatetimeIndex(T["D"]))
         w = w[~w.index.duplicated(keep="last")]
         per["C0"][k] = A.simulate(assets, w)["r"]
+        wq, miss = cut_book(w, states)
+        miss_all.extend(miss)
+        per["R468"][k] = A.simulate(assets, wq)["r"]
         per["B0"][k] = A.simulate(assets[["SPX"]],
                                   pd.DataFrame({"SPX": 1.0}, index=w.index))["r"]
         if k == 0:
             last = {"month": str(T.index[-1]), "date": str(T["D"].iloc[-1].date()),
                     "S": float(T["S"].iloc[-1]), "B": float(T["B"].iloc[-1]),
                     "branch": str(T["branch"].iloc[-1])}
+
+    if last is not None:
+        st = states.get(last["date"])
+        last["state"] = list(st) if st else None
+        last["multiplier"] = 0.5 if st in BAD else 1.0
 
     series = {nm: pd.concat(d.values(), axis=1).mean(axis=1) for nm, d in per.items()}
     series["B1"] = b1_canonical(A._col("sp500_tr_yahoo_1d.csv"),
@@ -388,7 +439,10 @@ def run(args) -> dict:
            "last_c0": last, "raw": str(raw),
            "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "shiller_last": str(sh["month"].iloc[-1]),
-           "fid_last": None}
+           "fid_last": None,
+           "r468": {"states_file": str(STATES.relative_to(ROOT)) if STATES.exists() else None,
+                    "n_states": len(states), "bad": sorted(BAD),
+                    "missing_dates": sorted(set(miss_all))}}
     try:
         fid = pd.read_csv(raw / "fid_select_adjclose_20261113.csv.gz")
         out["fid_last"] = str(fid["date"].iloc[-1])
@@ -406,17 +460,18 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
     plt.rcParams["axes.unicode_minus"] = False
 
     start, end = out["start"], out["end"]
-    cols = {"C0": "#111111", "B1": "#1f77b4", "B0": "#8c8c8c"}
+    cols = {"C0": "#111111", "R468": "#d62728", "B1": "#1f77b4", "B0": "#8c8c8c"}
     fig, (ax, ax2) = plt.subplots(2, 1, figsize=(11.5, 8.2), sharex=True,
                                   gridspec_kw={"height_ratios": [3, 1]}, dpi=160)
-    for nm in ("C0", "B1", "B0"):
+    for nm in ("C0", "R468", "B1", "B0"):
         r = series[nm]
         x = r[(r.index >= start) & (r.index <= end)].fillna(0.0)
         eq = (1.0 + x).cumprod()
         b = out["books"][nm]
         lab = f"{nm}  CAGR {b['cagr']:.2f}%  MDD {b['mdd']:.2f}%  Sharpe {b['sharpe']:.2f}"
-        ax.plot(eq.index, eq.to_numpy(), color=cols[nm],
-                lw=1.9 if nm == "C0" else 1.4, label=lab, zorder=3 if nm == "C0" else 2)
+        lw = 1.9 if nm == "C0" else (1.6 if nm == "R468" else 1.4)
+        z = 3 if nm == "C0" else (2.5 if nm == "R468" else 2)
+        ax.plot(eq.index, eq.to_numpy(), color=cols[nm], lw=lw, label=lab, zorder=z)
         ax2.plot(eq.index, (eq / eq.cummax() - 1.0).to_numpy() * 100.0,
                  color=cols[nm], lw=1.3 if nm == "C0" else 1.0)
 
@@ -427,18 +482,22 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
     ax2.grid(alpha=0.25, lw=0.6)
     ax.legend(loc="upper left", frameon=False, fontsize=9)
     ax.set_title(
-        f"C0 대 바이앤홀드, 최신 자료 {end} 까지\n"
+        f"C0 + R468 대 바이앤홀드, 최신 자료 {end} 까지\n"
         f"{start}~{end}, 11 오프셋 평균, 비용 5bp, 월 1회 결정",
         fontsize=11, loc="left")
     lc = out["last_c0"]
+    st_txt = ""
+    if lc.get("state"):
+        st_txt = (f"  |  R468 상태 {lc['state'][0]},{lc['state'][1]}"
+                  f" 주식 배율 {lc['multiplier']:.2f}")
     fig.text(0.01, 0.052,
              f"최근 결정일 {lc['date']} ({lc['month']})  분기 {lc['branch']}  "
-             f"C0 배분 주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}",
+             f"C0 배분 주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}" + st_txt,
              fontsize=9, color="#333333")
     fig.text(0.01, 0.005,
              f"계산 {out['built']}  Shiller CPI {out['shiller_last']} 까지  "
              f"B1 정본 연율화(252일) {out['books']['B1']['cagr_252']:.2f}%  "
-             f"q006 analyze.py 규칙 그대로",
+             f"R468 상태 q007 states_asof.csv",
              fontsize=7.3, color="#666666")
     ax2.set_xlabel("연도")
     fig.tight_layout(rect=(0, 0.07, 1, 1))
@@ -512,12 +571,20 @@ def main() -> int:
 
     res = run(args)
     out = res["out"]
-    for nm in ("C0", "B1", "B0"):
+    for nm in ("C0", "R468", "B1", "B0"):
         b = out["books"][nm]
-        print(f"{nm:3s} CAGR {b['cagr']:6.2f}%  MDD {b['mdd']:7.2f}%  Sharpe {b['sharpe']:.3f}")
+        print(f"{nm:4s} CAGR {b['cagr']:6.2f}%  MDD {b['mdd']:7.2f}%  Sharpe {b['sharpe']:.3f}")
     lc = out["last_c0"]
     print(f"최근 결정일 {lc['date']} ({lc['month']}) 분기 {lc['branch']} "
           f"주식 {lc['S']:.2f} / 채권 {lc['B']:.2f}")
+    if lc.get("state"):
+        print(f"R468 상태 {lc['state'][0]},{lc['state'][1]} "
+              f"→ 다음 달 주식 배율 {lc['multiplier']:.2f}")
+    else:
+        print("R468 상태 없음 — 상태 원장에 이 결정일이 없다")
+    if out["r468"]["missing_dates"]:
+        print("R468 원장에 없는 결정일 %d개(그 달은 배율 1.0로 계산): %s"
+              % (len(out["r468"]["missing_dates"]), ", ".join(out["r468"]["missing_dates"][-6:])))
     print(f"자료: Shiller CPI {out['shiller_last']} 까지, fid {out['fid_last']} 까지")
     if args.json:
         p = Path(args.json).expanduser()
