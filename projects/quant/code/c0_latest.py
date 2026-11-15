@@ -89,9 +89,15 @@ if not LIB.exists():
     LIB = _HERE.with_name("c0_lib.py")
 CACHE = Path(os.environ.get("C0_CACHE",
                             (CODE / "cache") if FLAT else (Path.home() / ".cache/finance-lab/c0-live")))
-# q007이 낸 R0468 as-of 결정일 상태 원장. R468 곡선의 신호 원천은 이 파일 하나다.
-STATES = Path(os.environ.get("C0_STATES", (CODE / "states_asof.csv") if FLAT else (
-    ROOT / "projects/quant/experiments/q007_r0468_clock_revalidation/states_asof.csv")))
+# R0468 as-of 결정일 상태 원장. R468 곡선의 신호 원천은 이 파일 하나다.
+# D-0066: 운영 기본은 q008이 수리한 접합 원장(5,108행, 발동 873). q007 원장은 §16 재현 원천이라 안 덮는다.
+_Q008 = (ROOT / "projects/quant/experiments/q008_asof_splice_repair/states_asof_q008.csv"
+         if ROOT is not None else None)
+_Q007 = (ROOT / "projects/quant/experiments/q007_r0468_clock_revalidation/states_asof.csv"
+         if ROOT is not None else None)
+_DEF_STATES = (CODE / "states_asof.csv") if FLAT else (
+    _Q008 if (_Q008 is not None and _Q008.exists()) else _Q007)
+STATES = Path(os.environ.get("C0_STATES", _DEF_STATES))
 BAD = {(0, 2), (2, 2)}   # 원 정의: 생산 둔화·물가 상승(0,2) 과 가속·상승(2,2)
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab c0-latest)"}
 COLS7 = ["date", "open", "high", "low", "close", "adjclose", "volume"]
@@ -438,6 +444,10 @@ def run(args) -> dict:
     if not states_path.exists():
         print("  원장이 없으면 R468 곡선이 C0 와 같은 숫자가 된다. states_asof.csv 를 이 폴더에 둔다.")
     states = load_states(states_path)
+    _nb = sum(1 for v in states.values() if v in BAD)
+    if states:
+        print("  원장 %s: 결정일 %d개, 발동 %d개(%.1f%%)"
+              % (states_path.name, len(states), _nb, 100.0 * _nb / len(states)))
     miss_all: list = []
     last = None
     for k in A.KS:
@@ -535,7 +545,7 @@ def chart(series: dict, out: dict, dst: Path) -> Path:
     fig.text(0.01, 0.005,
              f"계산 {out['built']}  Shiller CPI {out['shiller_last']} 까지  "
              f"B1 정본 연율화(252일) {out['books']['B1']['cagr_252']:.2f}%  "
-             f"R468 상태 q007 states_asof.csv",
+             f"R468 상태 원장 {Path(out['r468']['states_file'] or '-').name}",
              fontsize=7.3, color="#666666")
     ax2.set_xlabel("연도")
     fig.tight_layout(rect=(0, 0.07, 1, 1))
