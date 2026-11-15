@@ -15,8 +15,16 @@
 
 실행
   python states_export.py                    # data/raw 의 등록 원장(기본)
+                                             # -> 옛 사본(2026-09-11 끝)을 읽어 재발행 전 값이 나온다
   python states_export.py --vintages ~/vintages
                                              # 다른 폴더의 빈티지 원장으로 다시 낸다
+
+이 커밋의 states_asof.csv 를 그대로 재현하려면 D-0064 정본을 그 이름으로 바꿔 넣는다.
+  mkdir -p /tmp/v1115
+  cp data/raw/cpiaucsl_alfred_vintages_20261115.csv /tmp/v1115/cpiaucsl_alfred_vintages.csv
+  cp data/raw/indpro_alfred_vintages_20261115.csv  /tmp/v1115/indpro_alfred_vintages.csv
+  python states_export.py --vintages /tmp/v1115
+자세한 것은 results.md §17.
 
 `--vintages` 는 int 이외의 것을 바꾸지 않는다. run.py 소스에서 RAW 한 줄만 그 폴더로
 바꿔 실행하므로 상태 계산 함수(state_at, mom_at)는 사본 없이 그대로 쓰인다.

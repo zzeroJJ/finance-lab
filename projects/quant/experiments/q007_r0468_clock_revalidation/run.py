@@ -29,8 +29,18 @@ def load_vintages(fn: str) -> pd.DataFrame:
     d.columns = [c.strip().lower() for c in d.columns]
     d = d[d["value"].str.strip() != "."].copy()
     d["value"] = d["value"].astype(float)
+    # ALFRED 가 열린 빈티지에 쓰는 9999-12-31 은 nanosecond Timestamp 범위를 넘는다.
+    # coerce 로 NaT 로 만든 뒤 Timestamp.max 로 채운다. 비교에서 그 값의 뜻은
+    # "결정일보다 나중에 끝난다"뿐이라 결과에 영향이 없다. 다른 날짜가 걸리면 멈춘다.
+    raw_end = d["realtime_end"].astype(str).str.strip()
     for c in ("realtime_start", "realtime_end", "observation_date"):
-        d[c] = pd.to_datetime(d[c])
+        d[c] = pd.to_datetime(d[c], format="%Y-%m-%d", errors="coerce")
+    open_rows = d["realtime_end"].isna()
+    if not (raw_end[open_rows] == "9999-12-31").all():
+        raise SystemExit("realtime_end 에 9999-12-31 외에 읽히지 않는 날짜가 있다")
+    d["realtime_end"] = d["realtime_end"].fillna(pd.Timestamp.max)
+    if d["realtime_start"].isna().any() or d["observation_date"].isna().any():
+        raise SystemExit("realtime_start·observation_date 에 읽히지 않는 날짜가 있다")
     return d.sort_values("realtime_start")
 
 

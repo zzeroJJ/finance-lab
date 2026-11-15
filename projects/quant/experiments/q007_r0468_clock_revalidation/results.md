@@ -162,3 +162,21 @@ R0468을 C0 위에 얹는 옵션으로 두기로 하고 운영 규칙·현재 �
 빈 상태가 다음 달에도 이어진다. 2025-10 CPI가 원장에 아예 없어서 최근 관측이 2026-10인 동안은 전년비를 못 만든다. 2026-11 CPI가 12월 중순에 나오면 최근 관측이 2026-11로 넘어가고 그때 기준 달 2025-11이 있으므로 계산이 살아난다. 그래서 2026-11-30 결정일도 빈 상태이고 2026-12 배율도 1.0이 된다. 물가가 눌려서가 아니라 기준 달이 없어서다. 빈 상태를 1.0로 두는 규칙은 자료가 끊긴 달에 위험 축소를 자동으로 끄는 셈이라, 최근 관측을 한 달 앞으로 물리는 대안을 매니저에게 물었다.
 
 남은 일. 등록 사본 `data/raw/cpiaucsl_alfred_vintages.csv`는 아직 2026-09-11에서 끝난다. 이 사본을 인용한 q002·q007의 재현 조건이 바뀌므로 갱신은 매니저 판단으로 남긴다.
+
+## 17. 재현 원장을 확정하고 로더를 고쳤다 (2026-11-15)
+
+D-0064가 ALFRED 최신 빈티지를 날짜 붙은 정본으로 등록했다. `data/raw/cpiaucsl_alfred_vintages_20261115.csv`(3,364행, 빈티지 끝 2026-11-10)와 `data/raw/indpro_alfred_vintages_20261115.csv`(39,368행, 2026-10-16)다. 이 커밋의 `states_asof.csv`는 두 파일에서만 재현된다.
+
+`states_export.py`를 아무 옵션 없이 돌리면 `run.py`가 `data/raw/cpiaucsl_alfred_vintages.csv`(2026-09-11에서 끝나는 옛 사본)를 읽어서 재발행 전 값(상태 있음 5,064, 발동 877)을 낸다. 값이 이상해서가 아니라 원장이 달라서다. 재현은 이렇게 한다.
+
+    mkdir -p /tmp/v1115
+    cp data/raw/cpiaucsl_alfred_vintages_20261115.csv /tmp/v1115/cpiaucsl_alfred_vintages.csv
+    cp data/raw/indpro_alfred_vintages_20261115.csv  /tmp/v1115/indpro_alfred_vintages.csv
+    python projects/quant/experiments/q007_r0468_clock_revalidation/states_export.py --vintages /tmp/v1115 --out /tmp/se.csv
+    cmp /tmp/se.csv projects/quant/experiments/q007_r0468_clock_revalidation/states_asof.csv
+
+`--vintages` 폴더는 파일명이 `indpro_alfred_vintages.csv`, `cpiaucsl_alfred_vintages.csv`여야 한다. `run.py`가 그 이름을 쓰기 때문이고, 그래서 위 `cp` 두 줄이 필요하다. 확인 결과 5,108행이 바이트까지 같았다(cmp diff 0, 상태 있음 5,061, 발동 862). `states_update.py`가 ALFRED에서 새로 받은 원장도 같은 두 파일과 내용 같다.
+
+로더 하나를 고쳤다. ALFRED는 열린 빈티지의 `realtime_end`에 9999-12-31을 넣는다. pandas 2.0.3은 이 값을 nanosecond Timestamp로 바꾸려다 `OutOfBoundsDatetime`으로 죽인다. `run.py load_vintages`와 `states_update.py load_vintages`가 같은 줄을 갖고 있어서 둘 다 고쳤다. `format="%Y-%m-%d", errors="coerce"`로 NaT로 만든 뒤 `pd.Timestamp.max`로 채운다. 9999-12-31이 비교에서 하는 일은 "결정일보다 나중에 끝난다"뿐이라 `Timestamp.max`와 같은 동작이고, 그 밖의 날짜가 읽히지 않으면 그 자리에서 멈추게 했다. 수리 뒤에 위 재현 명령의 cmp가 diff 0으로 나왔고, 이것이 로더 수리가 상태를 하나도 바꾸지 않는다는 증거다.
+
+그 외 변경은 출력 관련 셋이다. `c0_latest.py`와 `states_update.py`를 import 직전에서 stdout·stderr의 errors를 replace로 바꾼다. 한국어 윈도우 콘솔(cp949)은 em dash를 못 써서 `UnicodeEncodeError`로 죽는다. 인코딩은 그대로 두고 cp949가 못 쓰는 글자만 ?로 바꿔 죽지 않게 했다. 소스 안의 em dash는 hyphen으로 갈아 출력에 ?가 뜨는 자리 자체를 없앴다. `c0_latest.py`에 단독 폴더 모드를 넣었다(YJK이 `D:\finance-lab`에서 저장소 없이 돌린다). 이 파일 옆에 `c0_lib.py`와 `states_asof.csv`를 두면 `cache\raw\`와 `charts\`를 그 폴더에 쓴다.

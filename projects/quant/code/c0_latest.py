@@ -6,9 +6,17 @@
     python3 projects/quant/code/c0_latest.py --no-fetch    # 캐시만 써서 계산
     python3 projects/quant/code/c0_latest.py --fast        # 펀드 33종 생략(대략값)
     python3 projects/quant/code/c0_latest.py --out /tmp/c0.png --json /tmp/c0.json
+    python3 c0_latest.py --doctor                   # 환경 점검(모드·원장·접속)
 
 차트는 --out을 안 주면 projects/quant/code/charts/c0_latest_YYYYMMDD.png 로 간다(D-0063).
 손으로 만드는 미리보기 그림은 --out /tmp/... 으로 저장소 밖에 둔다.
+
+저장소 없이 한 폴더에서 돌린다. 이 파일 옆에 c0_lib.py와 states_asof.csv를 두면
+자동으로 단독 폴더 모드가 된다(ROOT가 None). 그 모드에서는
+    cache\raw\   받은 자료를 쌓고(없으면 만든다), charts\에 그림을 내고,
+    states_asof.csv를 이 파일 옆에서 읽는다.
+경로는 전부 이 파일 위치에서 잡으므로 어디서 실행해도 된다. 저장소 안 실행은 위 경로 그대로다.
+states_asof.csv가 없으면 에러가 아니라 R468이 C0와 같은 숫자로 나오고 로그에 남는다.
 
 받는 곳은 전부 키가 필요 없다.
   Yahoo Finance chart v8 : ^SP500TR, ^GSPC, GC=F, TLT, IEF, 펀드 33종 조정종가
@@ -41,6 +49,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+# 한국어 윈도우 콘솔(cp949)에서 특수문자로 죽지 않게 한다. 인코딩은 그대로 두고
+# cp949 가 못 쓰는 글자만 ? 로 바꾼다. 파일 마지막에 닿는 출력도 안전하다.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
 
 try:
     import numpy as np
@@ -208,13 +224,13 @@ def fetch_shiller(raw: Path, refresh: bool) -> str:
     try:
         blob = get(shiller_url())
     except Exception as exc:  # noqa: BLE001
-        return f"shiller 받기 실패({exc}) — 캐시 사용"
+        return f"shiller 받기 실패({exc}) - 캐시 사용"
     xls = raw / "ie_data.xls"
     xls.write_bytes(blob)
     try:
         df = pd.read_excel(xls, sheet_name="Data", header=None)
     except ImportError:
-        return "shiller: xlrd 없음 — 캐시 사용(pip install xlrd)"
+        return "shiller: xlrd 없음 - 캐시 사용(pip install xlrd)"
     rows = []
     for _, r in df.iterrows():
         v = r[0]
@@ -236,7 +252,7 @@ def fetch_shiller(raw: Path, refresh: bool) -> str:
     last = str(out["month"].iloc[-1])
     now = datetime.now(timezone.utc)
     lag = (now.year - int(last[:4])) * 12 + (now.month - int(last[5:]))
-    warn = "" if lag <= 3 else f" — 주의: 마지막 달이 {lag}개월 전, 원본이 낡았을 수 있다"
+    warn = "" if lag <= 3 else f" - 주의: 마지막 달이 {lag}개월 전, 원본이 낡았을 수 있다"
     return (f"shiller_ie_data_monthly.csv {out['month'].iloc[0]}~"
             f"{last} {len(out)}행{warn}")
 
@@ -266,7 +282,7 @@ def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False,
         except Exception as exc:  # noqa: BLE001
             if not (raw / f"{name}.csv").exists():
                 raise SystemExit(f"{name} 를 받지 못했고 캐시도 없다: {exc}")
-            log.append(f"{name}.csv 받기 실패({exc}) — 캐시 사용")
+            log.append(f"{name}.csv 받기 실패({exc}) - 캐시 사용")
     for name, series, prox in (("fred_dgs10_20261113", "DGS10", "^TNX"),
                                ("dtb3_fred_20261113", "DTB3", "^IRX")):
         print(f"  fred {series}", flush=True)
@@ -277,19 +293,19 @@ def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False,
                 rows = yahoo_rows("^TNX")
                 write_csv(raw / f"{name}.csv", ["observation_date", "dgs10"],
                           [[r[0], r[4]] for r in rows])
-                log.append(f"{name}.csv FRED 실패({exc}) — 야후 ^TNX 대체(프록시)")
+                log.append(f"{name}.csv FRED 실패({exc}) - 야후 ^TNX 대체(프록시)")
                 continue
             if proxy and series == "DTB3":
                 rows = yahoo_rows("^IRX")
                 write_csv(raw / f"{name}.csv", ["observation_date", "dtb3"],
                           [[r[0], r[4]] for r in rows])
-                log.append(f"{name}.csv FRED 실패({exc}) — 야후 ^IRX 대체(프록시)")
+                log.append(f"{name}.csv FRED 실패({exc}) - 야후 ^IRX 대체(프록시)")
                 continue
             if not (raw / f"{name}.csv").exists():
                 raise SystemExit(
                     f"{name} 를 받지 못했고 캐시도 없다: {exc}" + chr(10)
                     + "  FRED 가 막히면 --yield-proxy 로 야후 ^TNX·^IRX 를 쓸 수 있다(대략값).")
-            log.append(f"{name}.csv 받기 실패({exc}) — 캐시 사용")
+            log.append(f"{name}.csv 받기 실패({exc}) - 캐시 사용")
     if fast:
         stub = raw / "fid_select_adjclose_20261113.csv.gz"
         if not stub.exists():
@@ -302,7 +318,7 @@ def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False,
         except Exception as exc:  # noqa: BLE001
             if not (raw / "fid_select_adjclose_20261113.csv.gz").exists():
                 raise SystemExit(f"fid 를 받지 못했고 캐시도 없다: {exc}")
-            log.append(f"fid 받기 실패({exc}) — 캐시 사용")
+            log.append(f"fid 받기 실패({exc}) - 캐시 사용")
     log.append(fetch_shiller(raw, refresh))
     need = ["shiller_ie_data_monthly.csv", "sp500_tr_yahoo_1d.csv", "sp500_yahoo_1d.csv",
             "fred_dgs10_20261113.csv", "dtb3_fred_20261113.csv", "ief_yahoo_1d.csv"]
@@ -604,12 +620,6 @@ def main() -> int:
     ap.add_argument("--doctor", action="store_true",
                     help="계산 없이 환경만 점검한다(파이썬·패키지·경로·네트워크)")
     args = ap.parse_args()
-    # 윈도우 콘솔(cp949)에서 특수문자에 UnicodeEncodeError 로 죽지 않게 한다.
-    try:
-        if (sys.stdout.encoding or "").lower().replace("-", "") not in ("utf8", "utf8sig", "cp65001"):
-            sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
-    except Exception:  # noqa: BLE001
-        pass
     if args.doctor:
         return doctor(args)
 
@@ -625,7 +635,7 @@ def main() -> int:
         print(f"R468 상태 {lc['state'][0]},{lc['state'][1]} "
               f"→ 다음 달 주식 배율 {lc['multiplier']:.2f}")
     else:
-        print("R468 상태 없음 — 상태 원장에 이 결정일이 없다")
+        print("R468 상태 없음 - 상태 원장에 이 결정일이 없다")
     if out["r468"]["missing_dates"]:
         print("R468 원장에 없는 결정일 %d개(그 달은 배율 1.0로 계산): %s"
               % (len(out["r468"]["missing_dates"]), ", ".join(out["r468"]["missing_dates"][-6:])))
