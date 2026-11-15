@@ -637,8 +637,10 @@ def main() -> int:
     else:
         print("R468 상태 없음 - 상태 원장에 이 결정일이 없다")
     if out["r468"]["missing_dates"]:
-        print("R468 원장에 없는 결정일 %d개(그 달은 배율 1.0로 계산): %s"
+        print("R468 신호 없는 결정일 %d개(원장에 없거나 상태가 빈 달, 배율 1.0로 계산): %s"
               % (len(out["r468"]["missing_dates"]), ", ".join(out["r468"]["missing_dates"][-6:])))
+        if out["r468"]["states_file"] is None:
+            print("  원장 파일이 아예 없다. states_asof.csv 를 이 파일 옆에 두면 R468 곡선이 C0 와 달라진다.")
     print(f"자료: Shiller CPI {out['shiller_last']} 까지, fid {out['fid_last']} 까지")
     if out.get("missing_assets"):
         print("읽지 않은 자료(계산에 안 들어감): " + ", ".join(out["missing_assets"]))
