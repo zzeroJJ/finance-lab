@@ -205,7 +205,7 @@ datasets:
     period_start: 2023-11-13
     period_end: 2026-11-11
     timezone: America/New_York
-    notes: "미국 하이일드 OAS (ICE BofA). FRED 그래프 CSV가 최근 3년만 주므로 period_start가 짧다. 전체 이력은 FRED API 키가 필요하다. 2026-11-12 수집."
+    notes: "미국 하이일드 OAS (ICE BofA). FRED가 2026-04부터 이 계열 관측을 최근 3년으로 제한한다. ALFRED 빈티지도 2023-11-14 이후만 남아 있어 관측 시작을 그 앞으로 지정하면 폼이 거부된다(2026-11-16 확인). 그래서 API 키를 받아도 전 기간은 못 받는다. 2023-11-14 이전 신용 축은 baa10y_fred(1986-01-02~) 또는 nfcicredit_fred_w(1971-01-08~)를 쓴다. 2026-11-12 수집."
 
   - id: usrec_fred
     source: "FRED / USREC (fredgraph.csv, API 키 없음)"
@@ -795,3 +795,23 @@ datasets:
     unit: index_annualized_vol
     frequency: daily
     notes: "CBOE 3개월 변동성지수(VIX3M) 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 4,316(2009-09-18~2026-11-13), 날짜 중복 0, 빈 값 0, S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-11-13 하나뿐이다(휴장일 행 없음). 요청서에 없던 계열이지만 vxvcls_fred_1d와 같은 지수임을 확인하고 함께 등록한다. 겹치는 4,315일에서 두 파일 종가 차이가 최대 0.0(평균 0.0, 1e-2 넘는 날 0)이다. VXVCLS(FRED, 2007-12-04~, 휴장일 177행)보다 이 파일이 2년 길고 깨끗하므로 3개월 축은 이쪽을 정본으로 쓴다. VIX9D·VIX·VIX3M 세 점이 모두 있는 날은 3,989일(2011-01-04~2026-11-12)이고, 그 표본에서 9일>30일이 1,046일(26.2%), 30일>3개월이 301일(7.5%), 9일>30일>3개월 완전 역전이 272일(6.8%)이다. 평균 수준은 VIX9D 17.47, VIX 18.14, VIX3M 20.05다. VIX_History.csv의 휴장일 34행은 이 계열에 없고 교집합에서도 빠진다. 재현은 data/fetch/fetch_manager_recession_r008.py."
+  - id: unrate_alfred_vintages_20261116
+    source: "FRED ALFRED UNRATE 공개 downloaddata (https://alfred.stlouisfed.org/series/downloaddata?seid=UNRATE POST, API 키 없음). Finance-lab-Manager가 2026-11-16 22:56 KST 수집"
+    path: data/raw/unrate_alfred_vintages_20261116.csv
+    sha256: "16a31186400a1b335de626ca2427e7a58ec99564aaca43278d0225095fc9e61c"
+    period_start: 1948-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    unit: percent_unemployment_rate_sa
+    frequency: monthly
+    notes: "실업률 전 빈티지 원장(계절조정). zip 안 CSV를 벤더 바이트 그대로 꺼냈다(UTF-8 BOM 있음). 넓은 표다: 첫 열 observation_date, 나머지 801열이 UNRATE_YYYYMMDD 빈티지. 칸이 비면 그 빈티지에 그 달이 아직 실리지 않은 것이고 값 없는 표시 '.'는 0개다. 관측 946행(1948-01-01~2026-10-01), 빈티지 801개(1960-03-15~2026-11-06), 값 있는 칸 437,312. 최신 빈티지(2026-11-06)는 945행을 채우고 2025-10-01만 비어 있다. 그 달은 801개 빈티지 어디에도 값이 없어 영구 결측이다(BLS 미발표, cpiaucsl 2025-10 결측과 같은 건). 첫 빈티지(1960-03-15)는 146행뿐이므로 초기 빈티지로 장기 표본을 만들지 말 것. 확인값: 2020-04 최초 발표 14.7(2020-05-08 빈티지), 최종 개정 14.8, 2009-10 최초 10.2, 2026-10 최신 4.1. 계열 이름이 2019-09-06에 Civilian Unemployment Rate에서 Unemployment Rate로 바뀐다. 요청: exchange/requests/recession-bot/20261116-2158-data-request-macro-credit.md 2번. 재현은 data/fetch/fetch_manager_recession_r009.py."
+  - id: nfcicredit_fred_w
+    source: "FRED / NFCICREDIT (fredgraph.csv, API 키 없음). Finance-lab-Manager가 2026-11-16 22:56 KST 수집"
+    path: data/raw/nfcicredit_fred_w.csv
+    sha256: "25572bd0e66d74de628ff3dc1b334bff24cbe96e524198fac55b8db37a0a0557"
+    period_start: 1971-01-08
+    period_end: 2026-11-06
+    timezone: America/Chicago
+    unit: index_std
+    frequency: weekly
+    notes: "시카고 연준 NFCI의 신용 하위지수(주간). 2,914행, 값이 '.'인 행 0, 날짜 중복 0, 관측일이 전부 금요일. 표준화 지수라 0이 표본 평균, 양수가 긴축이다. 1971-01-08부터 있어 하이일드 OAS가 안 주는 2023-11 이전 구간의 신용 축으로 쓸 수 있다. NFCI 본계열(nfci_fred_w)과 같은 수집일(2026-11-16) 값이다. 계열이 매주 개정되므로 인용할 때 수집일을 함께 적는다. 요청서에 없던 계열이지만 요청 1번(하이일드 OAS 전 기간)이 FRED 제한으로 불가능해진 대체 축으로 함께 등록한다."
