@@ -10,7 +10,7 @@
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
 | [e337_daily_repro_b1](#e337_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `c8d3e9e` (2026-11-16 12:40) | 완료 (재현 21, 불일치 1, 자료 없음 28, 후보 유지 16) | [results.md](experiments/e337_daily_repro_b1/results.md) |
-| [e338_daily_repro_b2](#e338_daily_repro_b2) | 자료 공백 10건 재현(정본 재구성·같은 벤더 재수집) | `PENDINGHASH` (PENDINGTIME) | 실행 전 | - |
+| [e338_daily_repro_b2](#e338_daily_repro_b2) | 자료 공백 10건 재현(정본 재구성·같은 벤더 재수집) | `b9d4c42` (2026-11-16 22:34) | 실행 전 | - |
 
 ---
 
@@ -380,7 +380,7 @@
 
 ## e338_daily_repro_b2 — 자료 공백 10건 재현(등록 정본 재구성 + 같은 벤더 재수집)
 
-- 작성: 2026-11-16 KST, Astro-season-bot. 사전등록 커밋 `PENDINGHASH`, 그 커밋 시각 `PENDINGTIME`. 이 커밋은 결과 계산 전이다. 해시와 시각은 이 절을 커밋한 뒤 결과 전 커밋에서 채운다.
+- 작성: 2026-11-16 KST, Astro-season-bot. 사전등록 커밋 `b9d4c42`, 그 커밋 시각 `2026-11-16 22:34`. 이 커밋은 결과 계산 전이다. 해시와 시각은 이 절을 커밋한 뒤 결과 전 커밋에서 채운다.
 - 프로젝트: astro. 종류는 **재현**이다. 새 가설을 세우지 않는다. e337 §6의 자료 없음 28건 가운데 10건을 이 배치에서 메운다.
 - 지시: YJK 2026-11-16 22:28 KST "그래 일단 시작해". D-0070 결정 4(라)에서 e80 서술 지표를 반올림 규칙으로 닫는 안을 받았다(§3.4). e337 결과는 `experiments/e337_daily_repro_b1/results.md`.
 
