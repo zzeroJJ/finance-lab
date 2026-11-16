@@ -10,7 +10,7 @@
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
 | [e337_daily_repro_b1](#e337_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `c8d3e9e` (2026-11-16 12:40) | 완료 (재현 21, 불일치 1, 자료 없음 28, 후보 유지 16) | [results.md](experiments/e337_daily_repro_b1/results.md) |
-| [e338_daily_repro_b2](#e338_daily_repro_b2) | 자료 공백 10건 재현(정본 재구성·같은 벤더 재수집) | `b9d4c42` (2026-11-16 22:34) | 실행 전 | - |
+| [e338_daily_repro_b2](#e338_daily_repro_b2) | 자료 공백 10건 재현(정본 재구성·같은 벤더 재수집) | `b9d4c42` (2026-11-16 22:34) | 완료 (재현 0, 새 실행 9, 자료 없음 1) | [results.md](experiments/e338_daily_repro_b2/results.md) |
 
 ---
 
@@ -488,3 +488,12 @@ e80은 이번 10건이 아니다. 다음 배치에서 다시 돌릴 때 쓸 규�
 ### 8. 실행 기록
 
 - 결과 뒤에 채운다.
+- 코드: `projects/astro/experiments/e338_daily_repro_b2/`의 `build_inputs.py`(입력 재구성), `manifest.json`(후보 10건·run.py sha256·result.json sha256), `run_batch2.py`(드라이버). 원 후보 `run.py`는 `25fcbdf` 커밋본 그대로이고 수정은 0이다. 커밋 `3a5d2ea`(22:37).
+- 입력: `build_inputs.py`가 정본 34파일과 Yahoo 재수집 27파일을 `/tmp/e178`·`/tmp/e179`·`/tmp/e264`·`/tmp/e307`·`/tmp/e330`·`/tmp/e332`에 놓았다. 파일별 행 수·첫 봉·끝 봉·sha256은 `build_log.json`.
+- 실행 시각: 2026-11-16 22:37:38–22:38:24 KST 1차, e305·e311만 22:40:30–22:41:31 재실행. 10건 합계 약 120초.
+- 환경: `/home/rakazo/venv/bin/python` 3.11.2, numpy 2.4.6, pandas 3.1.1, scipy 1.17.1. `report.json`의 `env`에 적었다(`grading.md` §5).
+- 드라이버 점검(§7): 대상 밖 후보 e63으로 시험해 `f = 0.0`, 재현, 34.1초. `data` 제외 분류가 동작했다.
+- 결과: **재현 0건.** 9건은 새 실행(`f` 1.70e-02 ~ 1.20), 1건(e267)은 자료 없음. 원 등급 대체 0, 재적용 0. 자세한 수치는 `experiments/e338_daily_repro_b2/results.md`.
+- 원인: 재구성 입력이 2026-11-12~16까지 있어 원 입력(2026-10-22 끝)보다 표본이 길다. GSPC를 2026-10-22에서 자른 진단 재실행에서 e248이 원본과 6e-16 차이로 재현됐다(판정에 쓰지 않음, §4.7).
+- 사전등록과 어긋난 것 3건을 results.md §6에 적었다. (1) e267은 GSPC만 필요하다고 적었는데 `e95`의 `fomc_dates.csv`도 읽는다(명세 오류, e267은 자료 없음). (2) BFX를 `/tmp/e264`에만 넣어 e305·e311 1차가 `FileNotFoundError`로 끝났고 숫자를 보지 못한 상태에서 경로만 채워 1회 다시 돌렸다. (3) 드라이버가 `grade_nogate` 값 차이를 `val`로 분류해 e264·e311에 구조 차이 2건씩으로 잡혔다(등급 문자열 차이).
+- 다음: e339에서 재구성 입력을 2026-10-22에서 자르는 규칙을 먼저 사전등록하고 같은 10건을 다시 본다. e264·e333은 커버리지 차이 때문에 자르기로 안 맞을 가능성이 크다. e267은 FOMC 날짜표 수집 뒤로 미룬다.

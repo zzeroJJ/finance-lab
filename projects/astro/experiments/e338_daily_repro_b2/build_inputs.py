@@ -47,6 +47,9 @@ for k, f in [("gdaxi", "gdaxi"), ("fchi", "fchi"), ("aex", "aex"), ("ibex", "ibe
              ("sti", "sti")]:
     CANON.append(dict(src=RAW / "e307_idx15_20261113" / (f + ".csv"),
                       dst=Path("/tmp/e307") / (k + ".csv"), rename={}, who="e311 e333"))
+# BFX 는 e264 는 /tmp/e264/BFX.csv 를, e305 e311 의 POOL 은 ext("/tmp/e179/BFX.csv") 를 읽는다.
+# 1차 실행에서 이 복사를 빼먹어 e305 e311 이 FileNotFoundError 로 끝났다(자료 없음).
+CANON.append(dict(src=Path("/tmp/e264/BFX.csv"), dst=Path("/tmp/e179/BFX.csv"), rename={}, who="e305 e311"))
 # e179 4시장 (e264 e305 e311)
 for k, f in [("BSESN", "bsesn"), ("BVSP", "bvsp"), ("STI", "sti"), ("TWII", "twii")]:
     CANON.append(dict(src=RAW / "e307_idx15_20261113" / (f + ".csv"),
