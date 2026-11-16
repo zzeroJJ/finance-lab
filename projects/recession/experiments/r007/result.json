@@ -1,7 +1,7 @@
 {
   "experiment": "r007",
   "title": "실현변동성 타깃: 기계적 몫과 타이밍 몫의 분리",
-  "prereg_commit": "8bf68dc",
+  "prereg_commit": "30c89e8",
   "prereg_time_kst": "2026-11-16 22:29",
   "sample": {
     "start": "1928-01",
