@@ -44,6 +44,11 @@ CODE = Path(__file__).resolve().parent
 SINGLE = ("R0152", "R0131", "R0192")
 ENSEMBLE = ("R0283", "R0284", "R0285", "R0286")
 SUPPORTED = SINGLE + ENSEMBLE
+DEFAULT = ["R0152", "R0131", "R0192", "R0285"]
+# ensembles the tables cover: name -> table tag. Others need the UM panel.
+TAB_ENSEMBLE = {"R0285": "a050"}
+SLEEVE_DIRS = ([Path(os.environ["COIN_SLEEVE"]).expanduser()] if os.environ.get("COIN_SLEEVE") else [])
+SLEEVE_DIRS += [ROOT / "data" / "sleeve", CODE / "sleeve"]
 SKIP = {"panels.pkl"}
 COLOR = {"R0152": "#1f77b4", "R0131": "#2ca02c", "R0192": "#9467bd",
          "R0283": "#d62728", "R0284": "#8c564b", "R0285": "#e377c2", "R0286": "#ff7f0e"}
@@ -55,6 +60,70 @@ def _link(dst, src):
     if dst.is_symlink() or dst.exists():
         dst.unlink()
     dst.symlink_to(src)
+
+
+NEED_CSV = ("btcusdt_binance_1d", "ethusdt_binance_1d", "btcusdt_funding",
+            "ethusdt_funding", "gold_gcf_yahoo_1d", "btc_difficulty",
+            "dtb3_fred", "dfii10_fred")
+
+
+def doctor():
+    """Environment check. Prints eight lines and computes nothing."""
+    import platform
+
+    print(f"python     {sys.version.split()[0]}  {sys.executable}")
+    for mod in ("numpy", "pandas", "matplotlib", "scipy"):
+        try:
+            m = __import__(mod)
+            print(f"{mod:10} {getattr(m, '__version__', '?')}")
+        except Exception as e:  # noqa: BLE001 - report, do not raise
+            print(f"{mod:10} MISSING ({e.__class__.__name__})")
+    print(f"platform   {platform.system()} {platform.machine()}  cwd {Path.cwd()}")
+    print(f"root       {ROOT}")
+    have = [c for c in NEED_CSV if (RAW / f"{c}.csv").exists()]
+    miss = [c for c in NEED_CSV if c not in have]
+    print(f"raw csv    {len(have)}/{len(NEED_CSV)} in {RAW}"
+          + ("  missing " + ",".join(miss) if miss else ""))
+    um = RAW / "um" / "kl"
+    n_um = len(list(um.glob("*.csv"))) if um.is_dir() else 0
+    print(f"um panel   {n_um} symbols" + ("" if n_um else "  (absent)"))
+    tabs = load_sleeve_tables()
+    print("sleeve tab " + (f"{tabs['dir']}  to {tabs['end'].date()}" if tabs else "absent"))
+    mode = ("panel" if n_um else ("table" if tabs else "off"))
+    print(f"sleeve     auto -> {mode}")
+    print("grade      PASS 0; R0152/R0131/R0192/R0285 are WATCH")
+
+
+def load_sleeve_tables():
+    """Read the precomputed sleeve tables (sleeve_snapshot.py).
+
+    Returns None when none is found. The tables replace the UM panel for the
+    cross-section sleeve, so R0152/R0131/R0192/R0285 run without data/um.
+    """
+    d = next((x for x in SLEEVE_DIRS if (x / "r3_ret.csv").exists()), None)
+    if d is None:
+        return None
+    import pandas as pd
+
+    r3 = pd.read_csv(d / "r3_ret.csv", parse_dates=["date"]).set_index("date").sort_index()
+    tabs = dict(dir=d, r3=r3, r3_ret=r3["ret"].astype(float), end=r3.index[-1],
+                ens={}, wf=None)
+    if (d / "wf.csv").exists():
+        tabs["wf"] = (pd.read_csv(d / "wf.csv", parse_dates=["date"])
+                      .set_index("date").sort_index())
+    for tag in sorted(set(TAB_ENSEMBLE.values())):
+        p = d / f"ens_{tag}.csv"
+        if p.exists():
+            tabs["ens"][tag] = (pd.read_csv(p, parse_dates=["date"])
+                                .set_index("date").sort_index())
+    return tabs
+
+
+def install_r3(tabs, fm=1.0):
+    """Point the engine's sleeve cache at the table (b5.r3 checks _R3 first)."""
+    import b5
+
+    b5._R3[fm] = tabs["r3"]["ret"].astype(float)
 
 
 def build_shim():
@@ -261,7 +330,7 @@ def combine(K, alphas, members, idx):
     return wb, we, wg
 
 
-def portfolio_ret(K, wb, we, wg, Wxs, fm=1.0, xs_alpha=None):
+def portfolio_ret(K, wb, we, wg, Wxs, fm=1.0, xs_alpha=None, xs_tab=None, capture=None):
     np, pd = K["np"], K["pd"]
     D = K["D_"]()
     c, h, l, f = K["btc_frame"]()
@@ -274,8 +343,12 @@ def portfolio_ret(K, wb, we, wg, Wxs, fm=1.0, xs_alpha=None):
     rb = c.pct_change().fillna(0)
     re_ = e.pct_change().fillna(0)
     rg = g.pct_change().fillna(0)
-    P = K["panels"]()
-    if Wxs is not None and len(Wxs.columns):
+    if xs_tab is not None:
+        raw_xs = xs_tab["raw_xs"].reindex(idx).fillna(0)
+        turn_xs = xs_tab["turn_xs"].reindex(idx).fillna(0)
+        fund_xs = xs_tab["fund_xs"].reindex(idx).fillna(0)
+    elif Wxs is not None and len(Wxs.columns):
+        P = K["panels"]()
         if xs_alpha is None:
             xs_alpha = pd.Series(1.0, index=idx)
         if not isinstance(xs_alpha, pd.Series):
@@ -303,6 +376,8 @@ def portfolio_ret(K, wb, we, wg, Wxs, fm=1.0, xs_alpha=None):
         raw_xs = pd.Series(0.0, index=idx)
         turn_xs = pd.Series(0.0, index=idx)
         fund_xs = pd.Series(0.0, index=idx)
+    if capture is not None:
+        capture.update(raw_xs=raw_xs, turn_xs=turn_xs, fund_xs=fund_xs)
     whb, whe, whg = wb.shift().fillna(0), we.shift().fillna(0), wg.shift().fillna(0)
     turn_s = wb.diff().abs().fillna(0) + we.diff().abs().fillna(0) + wg.diff().abs().fillna(0)
     raw = whb * rb + whe * re_ + whg * rg
@@ -334,13 +409,29 @@ def invvol_alphas(K, rets, idx, lb=60):
     return [a.iloc[:, i].fillna(1.0 / df.shape[1]) for i in range(a.shape[1])]
 
 
-def build_ensemble(nm, K=None):
+def build_ensemble(nm, K=None, tab=None, wf=None):
     K = K or _ens_kit()
     D = K["D_"]()
     idx = D["BTC"].close.index
-    Wf = r3_target_weights(K)
+    if tab is None:
+        Wf = r3_target_weights(K)
+        live = Wf.index[Wf.abs().sum(1) > 0]
+        Wxs = None
+    else:
+        if wf is None:
+            sys.exit(f"{nm}: sleeve table found but wf.csv is missing")
+        lv = wf["live"] if "live" in wf.columns else None
+        Wf = wf.drop(columns=[c for c in ("live",) if c in wf.columns])
+        Wf = Wf.rename(columns={"w_btcx": "BTCUSDT", "w_ethx": "ETHUSDT"})
+        Wf = Wf.reindex(idx.union(Wf.index)).ffill().reindex(idx).fillna(0.0)
+        if lv is None:
+            live = Wf.index[Wf.abs().sum(1) > 0]
+        else:
+            # never extend past the table: the sleeve has no weights after its end
+            live = lv.index[(lv.fillna(0).astype(bool)) & lv.index.isin(idx)]
+        Wxs = None
     p152 = r0152_positions(K, Wf)
-    Wxs = p152[3]
+    Wxs = p152[3] if tab is None else None
     p266 = r0266_positions(K)
     p279 = r0279_positions(K)
     if nm == "R0285":
@@ -369,41 +460,66 @@ def build_ensemble(nm, K=None):
     else:
         raise KeyError(nm)
     wb, we, wg = combine(K, alphas, mems, idx)
-    r = portfolio_ret(K, wb, we, wg, Wxs, 1.0, xs_alpha=xs_alpha)
+    r = portfolio_ret(K, wb, we, wg, Wxs, 1.0, xs_alpha=xs_alpha, xs_tab=tab)
     target = (wb + we + wg).reindex(idx)
-    sleeve = Wxs.reindex(idx).fillna(0).mul(
-        xs_alpha if hasattr(xs_alpha, "reindex") else float(xs_alpha), axis=0).abs().sum(axis=1)
-    live = Wf.index[Wf.abs().sum(1) > 0]
+    if tab is not None:
+        sleeve = tab["gross"].reindex(idx).fillna(0.0)
+    else:
+        sleeve = Wxs.reindex(idx).fillna(0).mul(
+            xs_alpha if hasattr(xs_alpha, "reindex") else float(xs_alpha), axis=0).abs().sum(axis=1)
     w_end = min(D["BTC"].close.index[-1], live[-1]) if len(live) else D["BTC"].close.index[-1]
     return dict(kind="ensemble", name=nm, c=D["BTC"].close, r=r, target=target,
                 base=target, gate=None, gA=None, gB=None, sleeve=sleeve, w_end=w_end)
 
 
-def build(nm, sleeve=True):
+def build(nm, sleeve=True, tab=None, wf=None):
     if nm in ENSEMBLE:
-        return build_ensemble(nm)
+        return build_ensemble(nm, tab=tab, wf=wf)
     return build_single(nm, sleeve=sleeve)
 
 
 def main():
     ap = argparse.ArgumentParser(description="coin strategy: recent weights + equity/MDD chart")
-    ap.add_argument("-s", "--strategy", nargs="+", default=["R0152"], choices=SUPPORTED)
+    ap.add_argument("-s", "--strategy", nargs="+", default=DEFAULT, choices=SUPPORTED)
     ap.add_argument("-n", "--days", type=int, default=30, help="recent rows to print (default 30)")
     ap.add_argument("--since", default="2020-04-13", help="equity window start (default DEV34 start)")
     ap.add_argument("-o", "--out", default=None, help="chart PNG path")
     ap.add_argument("--csv", default=None, help="weights CSV path")
     ap.add_argument("--core-only", action="store_true",
                     help="drop the 20%% cross-section sleeve from R0152 (not R0152 as graded)")
+    ap.add_argument("--doctor", action="store_true",
+                    help="print eight lines about the environment and exit")
+    ap.add_argument("--sleeve", default="auto", choices=("auto", "panel", "table", "off"),
+                    help="cross-section sleeve source: auto=UM panel if present else table, "
+                         "panel=data/um, table=precomputed CSVs, off=no sleeve")
     ap.add_argument("--quiet", action="store_true", help="skip the console table")
     a = ap.parse_args()
 
+    if a.doctor:
+        doctor()
+        return
     names = list(dict.fromkeys(a.strategy))
-    need_sleeve = not a.core_only and any(
-        n in ("R0152", "R0192") or n in ENSEMBLE for n in names)
-    if need_sleeve and not (RAW / "um" / "kl").is_dir():
+    panel_ok = (RAW / "um" / "kl").is_dir()
+    off = a.core_only or a.sleeve == "off"
+    tabs = load_sleeve_tables() if (not off and a.sleeve in ("auto", "table")) else None
+    use_tab = a.sleeve == "table" or (a.sleeve == "auto" and tabs is not None and not panel_ok)
+    if use_tab and tabs is None:
+        sys.exit("no precomputed sleeve tables; looked in "
+                 + ", ".join(str(d) for d in SLEEVE_DIRS)
+                 + "\nRun sleeve_snapshot.py once with the UM panel, or pass --sleeve panel.")
+    if a.sleeve == "panel" and not panel_ok:
+        sys.exit(f"cross-section sleeve data missing under {RAW / 'um'}.\n"
+                 "Run fetch_um.py, or pass --sleeve table / --core-only.")
+    need_sleeve = not off and any(n in ("R0152", "R0192") or n in ENSEMBLE for n in names)
+    if need_sleeve and not panel_ok and not use_tab:
         sys.exit(f"cross-section sleeve data missing under {RAW / 'um'}.\n"
                  "Run fetch_um.py, or pass --core-only to drop the sleeve "
                  "(not R0152 as graded).")
+    if use_tab:
+        bad = [n for n in names if n in ENSEMBLE and n not in TAB_ENSEMBLE]
+        if bad:
+            sys.exit(f"sleeve tables cover {', '.join(TAB_ENSEMBLE)}; "
+                     f"{', '.join(bad)} needs the UM panel (--sleeve panel).")
     # resolve user paths before the cwd moves to the scratch dir
     if a.out:
         a.out = str(Path(a.out).expanduser().resolve())
@@ -419,7 +535,12 @@ def main():
     from r0001 import met
 
     K = _ens_kit() if any(n in ENSEMBLE for n in names) else None
-    built = [build(n, sleeve=not a.core_only) for n in names]
+    tab = wf = None
+    if use_tab:
+        install_r3(tabs)
+        tab = tabs["ens"].get(TAB_ENSEMBLE["R0285"])
+        wf = tabs["wf"]
+    built = [build(n, sleeve=not off, tab=tab, wf=wf) for n in names]
     for x in built:
         x["held"] = x["target"].shift(1)
 
@@ -445,7 +566,14 @@ def main():
     stale = (pd.Timestamp.now().normalize() - last_c).days
 
     w_dates = "  ".join(f"{x['name']} {x['w_end'].date()}" for x in built)
+    if use_tab:
+        src = f"precomputed sleeve table {tabs['end'].date()}"
+    elif off:
+        src = "sleeve off"
+    else:
+        src = "UM panel"
     print(f"{' '.join(names)}  close {last_c.date()} ({stale}d old)  equity to {end.date()}{tag_common}")
+    print(f"sleeve: {src}")
     print(f"weights to: {w_dates}")
     if not a.quiet:
         print()
