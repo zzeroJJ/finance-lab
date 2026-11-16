@@ -1,7 +1,7 @@
 # q013_long_sample_trend — 표본 확대: 12개월 SMA 추세 코어를 1926-07~1989-12에서 다시 잰다
 
 - 실험 ID: `q013_long_sample_trend`
-- 사전등록: [prereg.md §q013_long_sample_trend](../../prereg.md#q013_long_sample_trend) (`0ba6424`, 2026-11-16 22:40 KST)
+- 사전등록: [prereg.md §q013_long_sample_trend](../../prereg.md#q013_long_sample_trend) (`6677dae`, 2026-11-16 22:40 KST)
 - 실행: 2026-11-16 22:47~23:05 KST, `run.py`(+`build_data.py`, `diag.py`)
 - 판정: **미입증**. 네 조건 중 셋을 넘고 부트스트랩 유의성에서 떨어졌다.
 - 창 끝: 주 판정 1989-12-31, 부호 확인 2026-08-31.
