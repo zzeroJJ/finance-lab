@@ -1,0 +1,36 @@
+{
+  "window_recount": {
+    "months_window": 440,
+    "bad_months_window": 52,
+    "bad_share_pct": 11.82,
+    "months_all": 465,
+    "bad_months_all": 53
+  },
+  "sharpe_monthly_excess": {
+    "c0": 0.799,
+    "cut": 0.891
+  },
+  "trials_ann_sr": [
+    0.841,
+    0.91,
+    0.821,
+    0.863,
+    0.872,
+    0.92,
+    0.882,
+    0.876,
+    0.842,
+    0.848,
+    0.801
+  ],
+  "trial_sd": 0.0358,
+  "months": 440,
+  "skew": -0.043,
+  "kurt": 5.125,
+  "dsr_by_N": {
+    "N1": 1.0,
+    "N11": 1.0,
+    "N25": 1.0,
+    "N100": 1.0
+  }
+}

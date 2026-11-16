@@ -1,0 +1,64 @@
+{
+  "CPIFABSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CPISERVSL": {
+    "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "CPIMEDSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CPITRNSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CPIRECSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CPIEDUSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CPIAPPSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CPIHOSSL": {
+    "n_vintages": 226,
+    "first": "2009-02-26",
+    "last": "2026-11-10",
+    "covers_1990": false,
+    "note": "ok"
+  },
+  "CUSR0000SA0L1E": {
+    "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "CPIAUCSL": {
+    "n_vintages": 671,
+    "first": "1972-07-21",
+    "last": "2026-11-10",
+    "covers_1990": true,
+    "note": "ok"
+  }
+}

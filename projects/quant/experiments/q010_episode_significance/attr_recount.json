@@ -1,0 +1,67 @@
+{
+  "months": 440,
+  "cut_months": 56,
+  "cut_share_pct": 12.73,
+  "cut_avg_c0_pct": 0.352,
+  "cut_avg_cut_pct": 0.464,
+  "nocut_avg_c0_pct": 1.152,
+  "nocut_avg_cut_pct": 1.177,
+  "sum_log_diff_pct": 19.47,
+  "bond_beats_stock_cut_pct": 39.3,
+  "bond_beats_stock_nocut_pct": 35.9,
+  "exc_cut_pct_per_month": -0.54,
+  "exc_nocut_pct_per_month": -0.76,
+  "episodes": 25,
+  "top": [
+    {
+      "from": "2010-01",
+      "to": "2010-05",
+      "months": 5,
+      "log_pct": 8.13
+    },
+    {
+      "from": "2020-02",
+      "to": "2020-02",
+      "months": 1,
+      "log_pct": 6.88
+    },
+    {
+      "from": "2000-01",
+      "to": "2000-02",
+      "months": 2,
+      "log_pct": 3.57
+    },
+    {
+      "from": "2004-07",
+      "to": "2004-10",
+      "months": 4,
+      "log_pct": 3.03
+    },
+    {
+      "from": "2011-06",
+      "to": "2011-07",
+      "months": 2,
+      "log_pct": 2.15
+    },
+    {
+      "from": "2022-04",
+      "to": "2022-04",
+      "months": 1,
+      "log_pct": 1.28
+    },
+    {
+      "from": "2005-01",
+      "to": "2005-01",
+      "months": 1,
+      "log_pct": 1.14
+    },
+    {
+      "from": "2000-04",
+      "to": "2000-04",
+      "months": 1,
+      "log_pct": 1.06
+    }
+  ],
+  "top8_sum": 27.24,
+  "top8_share_of_total_pct": 139.9
+}

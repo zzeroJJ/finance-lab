@@ -1,0 +1,85 @@
+{
+  "months": 440,
+  "total_log_pct": 19.47,
+  "top10": [
+    {
+      "month": "2010-05",
+      "log_pct": 8.03,
+      "f": 0.5
+    },
+    {
+      "month": "2020-02",
+      "log_pct": 6.88,
+      "f": 0.5
+    },
+    {
+      "month": "2020-03",
+      "log_pct": 6.38,
+      "f": 0.5
+    },
+    {
+      "month": "2011-08",
+      "log_pct": 5.56,
+      "f": 0.5
+    },
+    {
+      "month": "2010-01",
+      "log_pct": 5.04,
+      "f": 0.5
+    },
+    {
+      "month": "2010-06",
+      "log_pct": 3.32,
+      "f": 0.5
+    },
+    {
+      "month": "2011-07",
+      "log_pct": 2.72,
+      "f": 0.5
+    },
+    {
+      "month": "2007-07",
+      "log_pct": 2.37,
+      "f": 0.227
+    },
+    {
+      "month": "2000-02",
+      "log_pct": 2.37,
+      "f": 0.25
+    },
+    {
+      "month": "2022-01",
+      "log_pct": 1.82,
+      "f": 0.5
+    }
+  ],
+  "top3_sum": 21.29,
+  "top3_share_pct": 109.3,
+  "top10_share_pct": 228.4,
+  "share_of_months_f_gt0": 21.6,
+  "splits": {
+    "f>=0.45": {
+      "months": 55,
+      "sum_log_pct": 31.65,
+      "share_pct": 162.6
+    },
+    "0.02<f<0.45": {
+      "months": 40,
+      "sum_log_pct": -10.85,
+      "share_pct": -55.7
+    },
+    "f<=0.02": {
+      "months": 345,
+      "sum_log_pct": -1.33,
+      "share_pct": -6.8
+    }
+  },
+  "strict": {
+    "months": 55,
+    "share_pct": 12.5,
+    "c0_avg_pct": -0.458,
+    "cut_avg_pct": 0.067,
+    "c0_avg_nocut_pct": 1.265,
+    "cut_avg_nocut_pct": 1.232
+  }
+}
