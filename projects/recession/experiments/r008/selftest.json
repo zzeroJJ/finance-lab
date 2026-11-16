@@ -1,0 +1,52 @@
+{
+  "experiment": "r008",
+  "check_fast_path": {
+    "T": 226,
+    "fast": 0.02211513,
+    "ols": 0.02211513,
+    "gap": 0.0
+  },
+  "n": 226,
+  "size": [
+    {
+      "rho": 0.8,
+      "reps": 200,
+      "false_rate": 0.04,
+      "p_median": 0.5288
+    },
+    {
+      "rho": 0.9,
+      "reps": 200,
+      "false_rate": 0.04,
+      "p_median": 0.5044
+    },
+    {
+      "rho": 0.95,
+      "reps": 200,
+      "false_rate": 0.03,
+      "p_median": 0.5553
+    }
+  ],
+  "power": [
+    {
+      "target": 0.02,
+      "reps": 200,
+      "power": 0.755
+    },
+    {
+      "target": 0.04,
+      "reps": 200,
+      "power": 0.935
+    },
+    {
+      "target": 0.06,
+      "reps": 200,
+      "power": 0.995
+    },
+    {
+      "target": 0.1,
+      "reps": 200,
+      "power": 1.0
+    }
+  ]
+}

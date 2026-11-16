@@ -18,6 +18,7 @@ updated: 2026-11-11
 | r005 | 신호 f 연속값 vs 이후 12개월 수익·변동성·낙폭 (3×7) | 정보 없음 | 최대 R² .162(baa_lvl 낙폭), Holm 최소 .1469, 검출력 .555 | [experiments/r005/results.md](experiments/r005/results.md) |
 | r006 | [사후 설계] 7개 신호 평균 표준화 β 결합 S | 정보 없음 | S vol +1.08(p .1196), 낙폭 -0.99(p .1018), 수익 +0.09, Holm .3053, 검출력 .945 | [experiments/r006/results.md](experiments/r006/results.md) |
 | r007 | 실현변동성 타깃: 기계적 몫과 타이밍 몫 분리 (W=12) | 정보 있음 (서술, 1930년대 의존) | ΔSR +0.203 중 기계적 +0.082, 타이밍 +0.122(p .012), ΔMDD +40.6%p, ΔCAGR +1.41%p. 1950년 이후 타이밍 +0.021(p .343). 원형 이동 귀무 위양성 .783로 폐기, 모형 귀무로 교체 | [experiments/r007/results.md](experiments/r007/results.md) |
+| r008 | VIX 기간구조 역전의 증분 정보 (VIX/VIX3M) | 미확정 | F1 변동성 증분 R² .0221(b +1.458, Holm p .0177)로 사전 문턱 .05 미달, F2 최저점 증분 R² .0601(b -0.199, Holm p .0177)은 다섯 조건 통과. 자기검정 위양성 .03~.04, MDE80 약 .025, 표본 226개월(2007-12~2026-09). 3점 기울기는 증분 .004로 아무것도 더하지 않음 | [experiments/r008/results.md](experiments/r008/results.md) |
 
 
 r001 기록은 2026-11-12에 실험 ID를 받아 `experiments/r001/`로 옮겼다. 위 표의 [results.md](results.md)는 이동 전 경로이고 새 경로는 [experiments/r001/results.md](experiments/r001/results.md)다. 판정·수치는 그대로다.
