@@ -17,7 +17,7 @@
 
 ## 1. 현재 후보
 
-원문 색인의 현재 게이트 52건에서 재적용 감사로 두 건을 정리해 51건이다(e334 PASS 철회, e98 후보 제외 — [감사 노트](notes/2026-11-12-e334-e98-reapply.md)). 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
+원문 색인의 현재 게이트 52건에서 e334 PASS 철회·e98 후보 제외로 50건, 2026-11-16 e337 배치가 강등 5건과 목록 오기 3건을 §2로 옮겨 44건이다(e334·e98은 [감사 노트](notes/2026-11-12-e334-e98-reapply.md)). 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
 
 2026-11-16 [e337 배치](experiments/e337_daily_repro_b1/results.md)가 이 가운데 50건(e143 제외)을 원 코드·원 시드로 다시 돌렸다. 결과는 16건 통과, 5건 전부 강등(§2로 이동), 28건 자료 없음 보류, e80 1건 재현 불일치다. 등급 옆 표시가 그 상태다.
 
@@ -81,15 +81,14 @@
 | e193 | 무효 · 이관(재검증 전) | 국가 지수 단면 모멘텀과 반전(24시장). e197에서 기각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e193_country_mom_reversal/) |
 | e203 | 무효 · 이관(재검증 전) | 슈미타(안식년) 해와 엘룰 29 창. e204 강건성 실패 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e203_shemitah/) |
 | e98 | FAIL · 이관(재검증 전) | 보이드 오브 코스 달 — 주 표본 S&P FAIL 2, 풀 V_ABS WATCH는 보조 행 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e98_void_of_course_moon/) |
-| e61 | 강등 · 재적용(2026-11-16) | 월중 날짜(1일·2일·19일) 수익 | 재적용 강등(2026-11-16) — e337 재현에서 행 5개가 전부 `MDE > δ*`. D01 WATCH(강) 11.08 > 10, D02 10.90 > 10, D19 10.65 > 10, POOL D01 15.19 > 10, POOL D02 15.29 > 10 |
-| e66 | 강등 · 재적용(2026-11-16) | 9월 약세 / 핼러윈(11–4월) 강세 | 재적용 강등(2026-11-16) — e337 재현에서 SEP·HAL 세 행이 모두 `MDE > δ*`. SEP 6.88 > 6.0(obs −9.58), POOL SEP 11.28 > 6.0, HAL 8.91 > 3.0 |
-| e68 | 강등 · 재적용(2026-11-16) | 행성 별자리 진입일 | 재적용 강등(2026-11-16) — e337 재현에서 POOL Mercury 8.30 > 8.0, POOL Mars 12.17 > 8.0 |
-| e69 | 강등 · 재적용(2026-11-16) | 일식 창 | 재적용 강등(2026-11-16) — e337 재현에서 Sol_EVT MDE 16.91 > 15.0 |
-| e255 | 강등 · 재적용(2026-11-16) | 요일별 최대 거래량 | 재적용 강등(2026-11-16) — 원 result.json·results.md 가 이미 FAIL(DOW_MAXVOL_OOS p_main .8821, MDE 4.15 ≤ δ* 5)인데 목록이 WATCH(강)으로 옮겨 적었다. e337 재현에서 숫자 완전 일치로 FAIL 확인 |
-| e248 | 강등 · 재적용(2026-11-16) | 월요일 거래량 | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(MON_VOL_OOS p_main .1490, MDE 179.98 ≤ δ* 500). 자료가 없어 재실행은 못 했고 원 기록으로 정정 |
-| e265 | 강등 · 재적용(2026-11-16) | 월·금 거래량(일본·영국) | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(TUE_VOL_OOS p_main .8329, MONFRY p_main .9267). 자료가 없어 재실행은 못 했고 원 기록으로 정정 |
-
-합계 12 = 무효 4 + 강등 8(e98, 그리고 2026-11-16 e337 재적용·목록 정정분 e61·e66·e68·e69·e255·e248·e265).
+| e61 | 미확정 · 강등(2026-11-16, MDE>δ*) | 월중 날짜(1일·2일·19일) 수익 | 재적용 강등(2026-11-16) — e337 재현에서 행 5개가 전부 `MDE > δ*`. D01 WATCH(강) 11.08 > 10, D02 10.90 > 10, D19 10.65 > 10, POOL D01 15.19 > 10, POOL D02 15.29 > 10, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e61_day_of_month/) |
+| e66 | 미확정 · 강등(2026-11-16, MDE>δ*) | 9월 약세 / 핼러윈(11–4월) 강세 | 재적용 강등(2026-11-16) — e337 재현에서 SEP·HAL 세 행이 모두 `MDE > δ*`. SEP 6.88 > 6.0(obs −9.58), POOL SEP 11.28 > 6.0, HAL 8.91 > 3.0, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e66_month_of_year/) |
+| e68 | 미확정 · 강등(2026-11-16, MDE>δ*) | 행성 별자리 진입일 | 재적용 강등(2026-11-16) — e337 재현에서 POOL Mercury 8.30 > 8.0, POOL Mars 12.17 > 8.0, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e68_planet_ingress/) |
+| e69 | 미확정 · 강등(2026-11-16, MDE>δ*) | 일식 창 | 재적용 강등(2026-11-16) — e337 재현에서 Sol_EVT MDE 16.91 > 15.0, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e69_eclipse_windows/) |
+| e255 | FAIL · 목록 정정(2026-11-16) | 요일별 최대 거래량 | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 이미 FAIL(DOW_MAXVOL_OOS p_main .8821, MDE 4.15 ≤ δ* 5)인데 목록이 WATCH(강)으로 옮겨 적었다. e337 재현에서 숫자 완전 일치로 FAIL 확인, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e255_dow_vol_intl/) |
+| e248 | FAIL · 목록 정정(2026-11-16) | 월요일 거래량 | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(MON_VOL_OOS p_main .1490, MDE 179.98 ≤ δ* 500). 자료가 없어 재실행은 못 했고 원 기록으로 정정, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e248_monday_volume/) |
+| e265 | FAIL · 목록 정정(2026-11-16) | 월·금 거래량(일본·영국) | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(TUE_VOL_OOS p_main .8329, MONFRY p_main .9267). 자료가 없어 재실행은 못 했고 원 기록으로 정정, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e265_tue_volume_intl/) |
+합계 12 = 무효 4 + FAIL 4(e98 목록 FAIL 확인, e248·e255·e265 목록 오기 정정) + 미확정 4(e61·e66·e68·e69, MDE>δ* 강등).
 
 ## 3. 기록용 후보
 
