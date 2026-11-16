@@ -15,7 +15,7 @@
 | [q007_r0468_clock_revalidation](#q007_r0468_clock_revalidation) | R0468 9D CUT50 재검증: 3x3 성장·물가 시계가 C0를 개선하는가 | `2337922` (2026-11-14 01:49) | 완료 (재현) | [results.md](experiments/q007_r0468_clock_revalidation/results.md) |
 | [q008_asof_splice_repair](#q008_asof_splice_repair) | as-of 접합 규칙 이행: CPI 빈티지 절단 수리와 R0468 수치 재계산 | `a3dad95` (2026-11-15 22:40) | 완료 (수리 성공) | [results.md](experiments/q008_asof_splice_repair/results.md) |
 | [q011_corr_regime_conditioning](#q011_corr_regime_conditioning) | 주식·채권 상관 국면 조건화: 회전에 상관 스위치를 다는 판 (창 격자 12~60개월 + 확장 규칙) | `d9b33a4` (2026-11-16 12:35) | 완료 (미입증, R0468 계열 종료) | [results.md](experiments/q011_corr_regime_conditioning/results.md) |
-| [q012_vol_scaling](#q012_vol_scaling) | C0 변동성 스케일링: 국면 시계 없이 낙폭을 줄이는가 (창 20·60·120거래일 × 타깃 2) | 이 커밋 (2026-11-16 21:50) | 진행 중 | TBD |
+| [q012_vol_scaling](#q012_vol_scaling) | C0 변동성 스케일링: 국면 시계 없이 낙폭을 줄이는가 (창 20·60·120거래일 × 타깃 2) | `e937c2a` (2026-11-16 21:39) | 완료 (미입증) | [results.md](experiments/q012_vol_scaling/results.md) |
 
 ---
 
@@ -1075,7 +1075,7 @@ FAIL이면 R0468 계열(상관 조건화 포함)을 종료하고 다음 축으�
 
 ## q012_vol_scaling — C0 변동성 스케일링: 국면 시계 없이 낙폭을 줄이는가
 
-- 작성: 2026-11-16 21:50 Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-11-16 21:39 Asia/Seoul (KST), Quant-bot.
 - 프로젝트: quant
 - 코드 커밋: 이 사전등록 커밋(실행 커밋은 §8에).
 - 자료 항목: q008 등록 정본 `cpiaucsl_alfred_vintages_20261115`, `indpro_alfred_vintages_20261115`, `sp500_tr_yahoo_1d`, `fred_dgs10_20261113`, `dtb3_fred_20261113`. 새 자료를 받지 않는다.
@@ -1149,4 +1149,8 @@ DSR은 쓰지 않는다. q011에서 창별 Sharpe가 1.018~1.050으로 붙어 �
 
 ### 8. 실행 기록 (D-0047)
 
-실행 뒤에 채운다.
+- 실행 일시: 2026-11-16 21:40~21:45 KST. 코드 `experiments/q012_vol_scaling/run.py`.
+- 입력: q008 등록 정본과 같은 원자료. 새 자료 없음.
+- 결과: `results.md`, `result.json`, `run.log`. 판정 `미입증`.
+- 여섯 칸 요약: ΔCAGR −1.62~−2.88%p, ΔMDD −1.12~+3.63%p, p(ΔCalmar≤0) 0.535~0.898. 네 조건을 모두 넘긴 칸 없음.
+- 사전등록과 다르게 처리한 것: ① §4의 ΔMDD 부호 문장이 관례와 반대다. §1~§7은 고치지 않고 `results.md` §4에 두 해석을 다 적었다. 판정은 양쪽 다 미입증으로 같다. ② C0가 EY 달에 gross 1.5를 쓰므로 m=1.5를 곱하면 2.25가 되어 상한 2.0을 넘는다. 그 행만 비례 축소했다(5,110행 중 최대 17행, 0.33%).
