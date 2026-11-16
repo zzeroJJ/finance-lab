@@ -1,0 +1,285 @@
+{
+ "driver_sha256": null,
+ "manifest_sha256": "5ec0048fd35cdf8b8267e0d6d5c05403ff46a8aa397227068de49d4b661fa021",
+ "env": {
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scipy": "1.17.1"
+ },
+ "source": "/home/rakazo/ai-memory-readonly/projects/astro/experiments",
+ "work": "/home/rakazo/repro_e339/experiments",
+ "python": "/home/rakazo/venv/bin/python",
+ "tolerance": 1e-09,
+ "started": "2026-11-16 23:04:38",
+ "results": [
+  {
+   "id": "e248",
+   "folder": "e248_monday_volume",
+   "status": "reproduced",
+   "seconds": 1.6,
+   "exit": 0,
+   "n_diffs": 1,
+   "n_grade_diffs": 0,
+   "f": 0.0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 1,
+   "data_changed": true,
+   "kept_rows": [],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:04:39"
+  },
+  {
+   "id": "e249",
+   "folder": "e249_preholiday_volume",
+   "status": "reproduced",
+   "seconds": 0.9,
+   "exit": 0,
+   "n_diffs": 1,
+   "n_grade_diffs": 0,
+   "f": 0.0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 1,
+   "data_changed": true,
+   "kept_rows": [
+    {
+     "path": "/rows[0]",
+     "name": "PREHOL_VOL_OOS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:04:40"
+  },
+  {
+   "id": "e253",
+   "folder": "e253_prehol_vol_nohalf",
+   "status": "reproduced",
+   "seconds": 1.9,
+   "exit": 0,
+   "n_diffs": 1,
+   "n_grade_diffs": 0,
+   "f": 0.0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 1,
+   "data_changed": true,
+   "kept_rows": [
+    {
+     "path": "/rows[0]",
+     "name": "PREHOL_VOL_NOHALF_OOS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/rows[1]",
+     "name": "CRS_HOLIDAY_NOHALF_OOS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/rows[2]",
+     "name": "POSTHOL_VOL_NOHALF_OOS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:04:42"
+  },
+  {
+   "id": "e264",
+   "folder": "e264_prehol_vol_intl",
+   "status": "new_run",
+   "seconds": 40.7,
+   "exit": 0,
+   "n_diffs": 32,
+   "n_grade_diffs": 2,
+   "f": 0.9998206921283844,
+   "max_rel": 0.9998206921283844,
+   "struct_diffs": [
+    {
+     "path": "/rows[0]/grade_nogate",
+     "kind": "val",
+     "old": "WATCH(강)",
+     "new": "FAIL"
+    },
+    {
+     "path": "/rows[1]/grade_nogate",
+     "kind": "val",
+     "old": "WATCH(강)",
+     "new": "FAIL"
+    }
+   ],
+   "n_struct": 2,
+   "n_provenance": 1,
+   "data_changed": true,
+   "kept_rows": [],
+   "grade_changes": [
+    {
+     "path": "/rows[0]",
+     "name": "PREHOL_VOL_INTL_OOS",
+     "old_grade": "WATCH(강)",
+     "new_grade": "FAIL",
+     "reason": "엔진 변경 (grade_nogate FAIL)"
+    },
+    {
+     "path": "/rows[1]",
+     "name": "CRS_HOLIDAY_INTL_OOS",
+     "old_grade": "WATCH(강)",
+     "new_grade": "FAIL",
+     "reason": "엔진 변경 (grade_nogate FAIL)"
+    }
+   ],
+   "finished": "2026-11-16 23:05:23"
+  },
+  {
+   "id": "e265",
+   "folder": "e265_tue_volume_intl",
+   "status": "new_run",
+   "seconds": 5.7,
+   "exit": 0,
+   "n_diffs": 18,
+   "n_grade_diffs": 0,
+   "f": 0.1175640363664929,
+   "max_rel": 0.1175640363664929,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 1,
+   "data_changed": true,
+   "kept_rows": [],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:05:29"
+  },
+  {
+   "id": "e267",
+   "folder": "e267_fomc_day_volume",
+   "status": "no_result",
+   "seconds": 0.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 23:05:29"
+  },
+  {
+   "id": "e305",
+   "folder": "e305_cox_peterson_bigdrop",
+   "status": "new_run",
+   "seconds": 9.5,
+   "exit": 0,
+   "n_diffs": 8,
+   "n_grade_diffs": 0,
+   "f": 0.14285714285714288,
+   "max_rel": 0.14285714285714288,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 0,
+   "data_changed": false,
+   "kept_rows": [
+    {
+     "path": "/rows[0]",
+     "name": "BIGDROP_POOL_OOS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:05:39"
+  },
+  {
+   "id": "e311",
+   "folder": "e311_tradable_retests",
+   "status": "new_run",
+   "seconds": 60.6,
+   "exit": 0,
+   "n_diffs": 64,
+   "n_grade_diffs": 1,
+   "f": 0.9166764894951138,
+   "max_rel": 0.9166764894951138,
+   "struct_diffs": [
+    {
+     "path": "/rows[2]/grade_nogate",
+     "kind": "val",
+     "old": "미확정",
+     "new": "WATCH"
+    },
+    {
+     "path": "/rows[6]/grade_nogate",
+     "kind": "val",
+     "old": "WATCH",
+     "new": "미확정"
+    }
+   ],
+   "n_struct": 2,
+   "n_provenance": 0,
+   "data_changed": false,
+   "kept_rows": [],
+   "grade_changes": [
+    {
+     "path": "/rows[6]",
+     "name": "R4_MON_RESID_POOL_CC",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "엔진 변경 (grade_nogate 미확정)"
+    }
+   ],
+   "finished": "2026-11-16 23:06:39"
+  },
+  {
+   "id": "e330",
+   "folder": "e330_tra_expand",
+   "status": "new_run",
+   "seconds": 1.9,
+   "exit": 0,
+   "n_diffs": 43,
+   "n_grade_diffs": 0,
+   "f": 0.9361317170255111,
+   "max_rel": 0.9361317170255111,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 1,
+   "data_changed": true,
+   "kept_rows": [
+    {
+     "path": "/rows[1]",
+     "name": "TRA_DY30_FULL",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:06:41"
+  },
+  {
+   "id": "e333",
+   "folder": "e333_bigdrop_expand",
+   "status": "new_run",
+   "seconds": 20.4,
+   "exit": 0,
+   "n_diffs": 22,
+   "n_grade_diffs": 0,
+   "f": 1.2044734138835542,
+   "max_rel": 1.2044734138835542,
+   "struct_diffs": [],
+   "n_struct": 0,
+   "n_provenance": 0,
+   "data_changed": false,
+   "kept_rows": [
+    {
+     "path": "/rows[0]",
+     "name": "R2_ALL_OC",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 23:07:01"
+  }
+ ],
+ "finished": "2026-11-16 23:07:01"
+}

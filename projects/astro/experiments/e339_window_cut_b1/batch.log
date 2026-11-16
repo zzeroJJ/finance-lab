@@ -1,0 +1,21 @@
+[1/10] 23:04:38 e248_monday_volume
+      -> reproduced 1.6s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[2/10] 23:04:39 e249_preholiday_volume
+      -> reproduced 0.9s kept=1 changed=0 max_rel=0.0e+00 struct=0
+[3/10] 23:04:40 e253_prehol_vol_nohalf
+      -> reproduced 1.9s kept=3 changed=0 max_rel=0.0e+00 struct=0
+[4/10] 23:04:42 e264_prehol_vol_intl
+      -> new_run 40.7s kept=0 changed=2 max_rel=1.0e+00 struct=2
+[5/10] 23:05:23 e265_tue_volume_intl
+      -> new_run 5.7s kept=0 changed=0 max_rel=1.2e-01 struct=0
+[6/10] 23:05:29 e267_fomc_day_volume
+      -> no_result 0.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[7/10] 23:05:29 e305_cox_peterson_bigdrop
+      -> new_run 9.5s kept=1 changed=0 max_rel=1.4e-01 struct=0
+[8/10] 23:05:39 e311_tradable_retests
+      -> new_run 60.6s kept=0 changed=1 max_rel=9.2e-01 struct=2
+[9/10] 23:06:39 e330_tra_expand
+      -> new_run 1.9s kept=1 changed=0 max_rel=9.4e-01 struct=0
+[10/10] 23:06:41 e333_bigdrop_expand
+      -> new_run 20.4s kept=1 changed=0 max_rel=1.2e+00 struct=0
+done. ok=0 / 10

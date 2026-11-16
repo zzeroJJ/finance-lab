@@ -1,0 +1,7 @@
+주 R1_SECOND_IDX_OC n 9375/17635 obs     -7.44 boot 0.0125 null 0.0001 pmain 0.0125 pM 0.0145 holm 0.0826 mde 8.3 δ* 5.0 → 미확정 [WATCH]
+주 R1_SECOND_ETF_OC n 15333/30755 obs     -6.36 boot 0.0857 null 0.0001 pmain 0.0857 pM 0.0145 holm 0.2571 mde 10.4 δ* 5.0 → 미확정 [미확정]
+주 R2_BIGDROP_IDX_OC n 1511/80266 obs    +17.09 boot 0.0419 null 0.0001 pmain 0.0419 pM 0.0290 holm 0.2095 mde 23.9 δ* 20.0 → 미확정 [WATCH]
+주 R2_BIGDROP_ETF_OC n 2194/141552 obs    +24.05 boot 0.0118 null 0.0001 pmain 0.0118 pM 0.0435 holm 0.0826 mde 24.8 δ* 20.0 → 미확정 [WATCH]
+주 R3_MONFRIDN_IDX_OC n 7056/15425 obs     -2.88 boot 0.3626 null 0.1117 pmain 0.3626 pM 0.1014 holm 0.7251 mde 8.9 δ* 10.0 → FAIL [FAIL]
+주 R3_MONFRIDN_ETF_OC n 11861/26564 obs     -0.35 boot 0.9149 null 0.7547 pmain 0.9149 pM 0.4348 holm 0.9149 mde 8.6 δ* 10.0 → FAIL [FAIL]
+주 R4_MON_RESID_POOL_CC n 29611/157432 obs     -5.32 boot 0.0508 null 0.0001 pmain 0.0508 pM 0.0290 holm 0.2095 mde 7.6 δ* 10.0 → 미확정 [미확정]

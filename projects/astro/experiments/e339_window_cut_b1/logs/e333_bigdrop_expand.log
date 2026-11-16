@@ -1,0 +1,3 @@
+주 R2_ALL_OC        n 5901/349258 obs    +23.34 boot 0.0008 null 0.0001 pmain 0.0008 pM 0.0145 holm 0.0008 mde 17.4 δ* 20.0 → WATCH(강) [WATCH(강)]
+보조 R2_NEWETF_OC     n 1442/91754 obs    +41.70 boot 0.0009 null 0.0001 pmain 0.0009 pM 0.0145 holm 0.0009 mde 27.5 δ* 20.0 → 미확정 [WATCH(강)]
+보조 R2_OLD_PRE2000   n 759/35833 obs     -1.61 boot 0.8721 null 0.6442 pmain 0.8721 pM 0.4203 holm 0.8721 mde 27.8 δ* 20.0 → 미확정 [미확정]

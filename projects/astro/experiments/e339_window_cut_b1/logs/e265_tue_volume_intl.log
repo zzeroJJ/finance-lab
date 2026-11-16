@@ -1,0 +1,2 @@
+주 TUE_VOL_OOS      n 4831/23770 obs     +8.22 boot 0.8133 null 0.3308 pmain 0.8133 pM 0.4348 holm 0.8133 mde 98.1 δ* 500.0 → FAIL [FAIL]
+보조 MONFRI_VOL_JPUK_OOS n 4586/11825 obs   -403.96 boot 0.0001 null 0.9336 pmain 0.9336 pM 0.6522 holm 0.9336 mde 158.7 δ* 500.0 → FAIL [FAIL]

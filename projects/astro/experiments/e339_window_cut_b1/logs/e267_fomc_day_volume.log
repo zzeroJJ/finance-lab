@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/rakazo/repro_e339/experiments/e267_fomc_day_volume/run.py", line 9, in <module>
+    ROWS = [("FOMC_DAY_VOL_OOS", "주", 1, 500.0, [("gspc", d, v, fomc_off())], "on", 0, 0, None)]
+                                                                ^^^^^^^^^^
+  File "/home/rakazo/repro_e339/experiments/e233_dax_expiry/cal10.py", line 37, in fomc_off
+    return np.array(sorted(int(np.datetime64(r["date"], "D").astype(int)) for r in _csv.DictReader(open(f)) if r["kind"] == "scheduled" and r["date"] >= lo))
+                                                                                                   ^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rakazo/repro_e339/experiments/e95_fomc_decision_days/data/fomc_dates.csv'

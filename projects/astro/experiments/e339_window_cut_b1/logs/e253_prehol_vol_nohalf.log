@@ -1,0 +1,3 @@
+주 PREHOL_VOL_NOHALF_OOS n 225/6935 obs  -1367.46 boot 0.0001 null 0.0002 pmain 0.0002 pM 0.0145 holm 0.0002 mde 313.6 δ* 500.0 → WATCH(강) [WATCH(강)]
+주 CRS_HOLIDAY_NOHALF_OOS n 455/6935 obs  -1122.91 boot 0.0001 null 0.0001 pmain 0.0001 pM 0.0145 holm 0.0002 mde 285.0 δ* 500.0 → WATCH(강) [WATCH(강)]
+보조 POSTHOL_VOL_NOHALF_OOS n 230/6935 obs   -808.14 boot 0.0001 null 0.0328 pmain 0.0328 pM 0.0725 holm 0.0328 mde 333.0 δ* 500.0 → WATCH(강) [WATCH(강)]
