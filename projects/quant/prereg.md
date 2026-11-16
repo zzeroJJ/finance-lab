@@ -18,7 +18,7 @@
 | [q012_vol_scaling](#q012_vol_scaling) | C0 변동성 스케일링: 국면 시계 없이 낙폭을 줄이는가 (창 20·60·120거래일 × 타깃 2) | `e937c2a` (2026-11-16 21:39) | 완료 (미입증) | [results.md](experiments/q012_vol_scaling/results.md) |
 | [q013_long_sample_trend](#q013_long_sample_trend) | 표본 확대: 12개월 SMA 추세 코어를 1926-07~1989-12에서 다시 잰다 (SMA 6·12·24 + C0 축약, N=4) | `6677dae` (2026-11-16 22:40) | 완료 (미입증: 낙폭은 개선, CAGR 유의성 미달) | [results.md](experiments/q013_long_sample_trend/results.md) |
 | [q014_price_reversal](#q014_price_reversal) | 가격 되돌림 코어: 지수 수준 1·3·6·12개월 반전이 추세 코어를 대체하는가 (k 격자 1·3·6·12, N=4) | `29ddf67` (2026-11-16 22:36) | 완료 (미입증: 네 칸 전부 C0L보다 유의하게 나쁨) | [results.md](experiments/q014_price_reversal/results.md) |
-| [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 진행 중 | TBD |
+| [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 완료 (미입증: 네 칸 전부 C0L보다 나쁘고 낙폭도 더 깊음) | [results.md](experiments/q015_valuation_regression/results.md) |
 
 ---
 
@@ -1438,7 +1438,6 @@ N = 4(z 창 2 × λ 2). 나머지 세 칸은 방향으로만 보고하고 판정
 
 ### 8. 실행 기록 (D-0047)
 
-- 실행 일시: (실행 뒤에 채운다)
-- 코드: `experiments/q015_valuation_regression/run.py`, `build_ext.py`.
+- 실행 일시: 2026-11-16 23:08~23:25 KST. 코드 `experiments/q015_valuation_regression/run.py`(+`build_ext.py`, `diag.py`).
 - 입력: q013 캐시 재사용(`data_monthly.csv`, 원자료는 저장소에 넣지 않는다). 확장 구간은 Shiller `ie_data.xls` 캐시.
-- 결과: (실행 뒤에 채운다)
+- 결과: **미입증**. 주 판정 V_EX_035 10.23/−80.23 대 C0L 13.74/−58.11(창 끝 2026-08-31). ΔCAGR −3.51%p, ΔMDD −22.12%p, MBB p(ΔCalmar≤0) 0.943, 반쪽 ΔCAGR −2.87/−4.15%p. 네 칸 −3.35~−4.41%p, ΔMDD −14.71~−22.12%p. 평균 노출을 맞춰도 ΔCAGR −2.47%p. 5년 앞 예측은 강하고(t −13.68, R² 0.14) 1개월은 약하다(t −2.00, R² 0.003).

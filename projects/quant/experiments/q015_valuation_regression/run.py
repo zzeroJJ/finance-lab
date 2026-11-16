@@ -100,8 +100,8 @@ def simulate(d: pd.DataFrame, wdf: pd.DataFrame | dict, lo: str = LO, hi: str = 
     prev = w.shift(1).fillna(0.0)
     turn = (w - prev).abs().sum(axis=1).fillna(0.0)
     r = w["stock"] * d["r_stock"] + w["bond"] * d["r_bond"]
-    r = r + w["cash"].clip(lower=0.0) * d["r_cash"]
-    r = r - (-w["cash"]).clip(lower=0.0) * (d["rf"] / 100.0 + borrow_spread / 12.0)
+    r = r + w["cash"].clip(lower=0.0) * d["r_cash"].fillna(0.0)
+    r = r - (-w["cash"]).clip(lower=0.0) * (d["rf"].fillna(0.0) / 100.0 + borrow_spread / 12.0)
     r = r - turn * cost_bps / 1e4
     return r.loc[lo:hi]
 

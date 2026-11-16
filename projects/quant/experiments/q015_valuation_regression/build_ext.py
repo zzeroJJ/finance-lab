@@ -66,6 +66,7 @@ def build() -> pd.DataFrame:
     tr = (d["P"] + d["D"] / 12.0) / d["P"].shift(1) - 1.0
     d["r_stock"] = tr.where(d["P"].notna() & d["P"].shift(1).notna())
     d["r_cash"] = d["gs10"] / 1200.0   # 1926년 이전 단기금리 대용(보수적: 10년물)
+    d["rf"] = d["rf"].fillna(d["gs10"] / 12.0)  # 1926-06 이전 조달 기준금리도 10년물
     return d
 
 
