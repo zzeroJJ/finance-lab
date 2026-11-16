@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | [e334_cross_asset_rev1](#e334_cross_asset_rev1) | 원본 PREREG를 그대로 쓴다 (e334 신빈티지 재실행) | `6ab1071` (2026-11-14 01:08) | 완료 (WATCH(강) 2) | [results.md](experiments/e334_cross_asset_rev1/results.md) |
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
-| [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `(이 커밋)` (2026-11-16 13:25) | 진행 중 | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
+| [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
 
 ---
 
@@ -130,7 +130,7 @@
 
 ## e143_ariel_preholiday_rev1 — Ariel(1990) 휴장 전일 효과 재현(같은 바이트, 같은 규칙)
 
-- 작성: 2026-11-16 13:25 Asia/Seoul (KST), Astro-season-bot
+- 작성: 2026-11-16 12:27 Asia/Seoul (KST), Astro-season-bot (커밋 `8c87b97` 시각. 처음에 13:25로 적었는데 커밋 시각과 달라 정정했다)
 - 프로젝트: astro. 종류는 **재현 실행**이다. 새 가설을 세우지 않는다.
 - 원 실험: `ai-memory` `25fcbdf` `projects/astro/experiments/e143_ariel_preholiday/`. `PREREG.md` sha256 `ccb1a151ebaded7dee4890b7a05dc423ee17ea4ec68ed7b819ce37c413ab5fe8`, `run.py` sha256 `e7009c48c7117ebe76c2ebf9f26e1ec08764f2f4d0b5fe7a787298507a1ca9cd`, `ycb.py` sha256 `818d3df284f4e116244de3381525bf06d648054567a788d7fb57d4ea5b0a4b2e`.
 - 보류 해제: YJK가 2026-11-16에 e143 재현 보류를 풀라고 직접 지시했다. 보류 자체는 2026-11-12 01:18 KST 지시분이다(D-0018·D-0022).
@@ -214,6 +214,10 @@
 
 ### 8. 실행 기록
 
-- 실행 시각: (결과 뒤에 채운다)
-- 코드 sha256: (같음)
-- 결과 파일: (같음)
+- 실행 시각: 2026-11-16 12:28 KST (코드 커밋 `14865ad` 직후). 본 실행 4.5초, 셀프테스트 1.1초
+- 코드 sha256: `b9b6c445549fc64cc85c7f4f81a2008e9f8a6ec840719e7ef86fb17d91a81cc7` (run.py, 커밋 `14865ad`)
+- 결과 파일: [results.md](experiments/e143_ariel_preholiday_rev1/results.md), [result.json](experiments/e143_ariel_preholiday_rev1/result.json), [run_out.txt](experiments/e143_ariel_preholiday_rev1/run_out.txt), [selftest.txt](experiments/e143_ariel_preholiday_rev1/selftest.txt)
+- 재현 판정: **성공**. §6 첫째 항목의 여섯 행이 `n`·`obs`·`p_main`·`p_M`·`Holm`·`MDE`·`DEV`·`HOLD`·등급 전부 원본과 같다. 유일한 차이는 `POOL A_PRE1`의 `alt_mean` 마지막 비트(1e-16 상대)다.
+- 자기검정: §5 네 항목이 원본 `selftest.txt`와 같은 값이다(9.48, 18,788, 2/40, +31.56/.0033/.032, +17.65/.323).
+- NEW: §6.4대로 재현 대상이 아니다. merv 절단으로 8시장만 계산했고 등급·게이트에 쓰지 않았다(n 3,005→2,648, +6.213→+4.710, 등급은 원본과 같다).
+- 등급: `SP_OOS` **PASS(재현)**, `SP_ALL`·`POOL` WATCH(강). 재현이며 새 독립 확인이 아니다. `pass-watch.md`의 e143 행을 `PASS · 재현 확인(OOS 2026-11-16)`으로 바꿨다.

@@ -1,0 +1,223 @@
+{
+ "B": 10000,
+ "seeds": {
+  "selftest": 143101,
+  "sp_oos": 143102,
+  "sp_all": 143103,
+  "pool": 143104,
+  "new": 143105
+ },
+ "unit": "bp/일(휴장 전 거래일 − 나머지, 시장 평균 제거 적층), p = 연도 군집 부트스트랩 양측",
+ "IS": [
+  1963,
+  1986
+ ],
+ "data_hashes": {
+  "sp500_yahoo_1d_20261022": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "global_index_bundle_20261022": {
+   "tree_sha256": "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615",
+   "files": 29
+  },
+  "e78_new9_20261113": {
+   "registered": false,
+   "note": "매니페스트 미등록(CATALOG에 해시만). merv_yf.csv 결측으로 8시장만 사용",
+   "files": {
+    "atx_yf.csv": "10734a8c9488e2daa9865dba559f617d0c2cf2817096a02b3d33eee4defed56a",
+    "bfx_yf.csv": "27140f5e52c18a1cb26d9654c3fcea47d4a40ab90ff9c4208ed5f52bd96687dc",
+    "ftsemib_yf.csv": "4eeb912f7338a197c42d8e6cfe0ac7765f84a79fd260540b908d7b51f787cfaa",
+    "jkse_yf.csv": "6b64cdac2571c7be943379017ba63c05915ff0620cbe5e27b8d52533f651ff99",
+    "klse_yf.csv": "f7741058da47fa44f017d4f7d7d9e4e15c74839709f1171e67dbfee99164ad02",
+    "merv_yf.csv": "e27573d9e1149f87a3ab452aed338693d2a0fa43acd4f959faaf33b96d908d35",
+    "mxx_yf.csv": "1dc8cd2c56e37160f7c1655624cceaf2a13e8b148d4eebfd601919b791c5036a",
+    "nz50_yf.csv": "b7071986154dadbe472ee33936cb503cf77ecb5b6c12f9d7cdb9a2cff161b84d",
+    "ta125_yf.csv": "5cf8b4b4474b4345c5b8fb7e9324bd00d315b3bed89fc533fb5adb00f73b0073"
+   }
+  }
+ },
+ "env": {
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "interpreter": "/home/rakazo/venv/bin/python"
+ },
+ "code_commit": "14865ad3c48e8971a90fe8d58cfbac23a6c00f99",
+ "code_sha256": "b9b6c445549fc64cc85c7f4f81a2008e9f8a6ec840719e7ef86fb17d91a81cc7",
+ "baseline": {
+  "all": {
+   "n": 24819,
+   "years": 98.48809523809524,
+   "ann_log": 0.06166138922100703,
+   "ann_simple": 0.06360213659828554
+  },
+  "dev": {
+   "n": 9805,
+   "years": 38.90873015873016,
+   "ann_log": 0.0732636644636541,
+   "ann_simple": 0.07601420622487032
+  },
+  "hold": {
+   "n": 9270,
+   "years": 36.785714285714285,
+   "ann_log": 0.08363611986723929,
+   "ann_simple": 0.08723319925961129
+  },
+  "unit": "연율화는 거래일 252일 기준. 지수 종가만이라 배당 없음"
+ },
+ "sp_oos": [
+  {
+   "name": "A_PRE1",
+   "fam": "ARL",
+   "n": 711,
+   "obs": 23.95244205621658,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 9.999000099990002e-05,
+   "p_M": 0.03225806451612903,
+   "mde": 14.427340609353111,
+   "alt_mean": -1.4091551037952577,
+   "alt_ge": 0,
+   "dev": 36.83531407685001,
+   "hold": 5.399501252205787,
+   "holm": 0.00019998000199980003,
+   "grade_nogate": "WATCH(강)",
+   "grade": "PASS"
+  },
+  {
+   "name": "A_PRE1_XNY",
+   "fam": "ARL",
+   "n": 575,
+   "obs": 24.432802913057877,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 9.999000099990002e-05,
+   "p_M": 0.03225806451612903,
+   "mde": 14.61080112691517,
+   "alt_mean": -1.9571379115162701,
+   "alt_ge": 0,
+   "dev": 40.8236012417894,
+   "hold": 7.769143169834811,
+   "holm": 0.00019998000199980003,
+   "grade_nogate": "WATCH(강)",
+   "grade": "PASS"
+  }
+ ],
+ "n_sp_oos": 18788,
+ "sp_all": [
+  {
+   "name": "A_PRE1",
+   "fam": "ARL",
+   "n": 941,
+   "obs": 22.8540351215789,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 9.999000099990002e-05,
+   "p_M": 0.03225806451612903,
+   "mde": 11.667299934809563,
+   "alt_mean": -1.0362118422823487,
+   "alt_ge": 0,
+   "dev": 25.899688602307723,
+   "hold": 5.39950125220579,
+   "holm": 0.00019998000199980003,
+   "grade_nogate": "WATCH(강)",
+   "grade": "WATCH(강)"
+  },
+  {
+   "name": "A_PRE1_XNY",
+   "fam": "ARL",
+   "n": 759,
+   "obs": 22.63945158231669,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 9.999000099990002e-05,
+   "p_M": 0.03225806451612903,
+   "mde": 11.697044677572638,
+   "alt_mean": -1.605301853194122,
+   "alt_ge": 0,
+   "dev": 25.762169503180807,
+   "hold": 7.769143169834816,
+   "holm": 0.00019998000199980003,
+   "grade_nogate": "WATCH(강)",
+   "grade": "WATCH(강)"
+  }
+ ],
+ "n_sp_all": 24819,
+ "pool": [
+  {
+   "name": "A_PRE1",
+   "fam": "ARL",
+   "n": 4189,
+   "obs": 10.757224290803443,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 9.999000099990002e-05,
+   "p_M": 0.03225806451612903,
+   "mde": 5.660267262736795,
+   "alt_mean": -0.5882554455593773,
+   "alt_ge": 0,
+   "dev": 15.467114990419491,
+   "hold": 10.166016029529255,
+   "holm": 0.00019998000199980003,
+   "grade_nogate": "WATCH(강)",
+   "grade": "WATCH(강)"
+  },
+  {
+   "name": "A_PRE1_XNY",
+   "fam": "ARL",
+   "n": 3337,
+   "obs": 9.138857053576189,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 9.999000099990002e-05,
+   "p_M": 0.03225806451612903,
+   "mde": 6.125292005912456,
+   "alt_mean": -1.123998486159948,
+   "alt_ge": 0,
+   "dev": 16.35605482575427,
+   "hold": 8.237005643613301,
+   "holm": 0.00019998000199980003,
+   "grade_nogate": "WATCH(강)",
+   "grade": "WATCH(강)"
+  }
+ ],
+ "n_pool": 124692,
+ "new": [
+  {
+   "name": "A_PRE1",
+   "fam": "ARL",
+   "n": 2648,
+   "obs": 4.709760632228926,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 0.0408959104089591,
+   "p_M": 0.1935483870967742,
+   "mde": 6.379931358718258,
+   "alt_mean": 0.8954186146705396,
+   "alt_ge": 5,
+   "dev": null,
+   "hold": 4.709760632228926,
+   "holm": 0.0817918208179182,
+   "grade_nogate": "미확정",
+   "grade": "미확정"
+  },
+  {
+   "name": "A_PRE1_XNY",
+   "fam": "ARL",
+   "n": 2196,
+   "obs": 2.3152292530538547,
+   "claim": 1,
+   "dstar": 15.0,
+   "p_main": 0.39576042395760425,
+   "p_M": 0.2903225806451613,
+   "mde": 7.601220698365089,
+   "alt_mean": 0.128209936159487,
+   "alt_ge": 8,
+   "dev": null,
+   "hold": 2.3152292530538547,
+   "holm": 0.39576042395760425,
+   "grade_nogate": "FAIL",
+   "grade": "FAIL"
+  }
+ ],
+ "n_new": 64402
+}

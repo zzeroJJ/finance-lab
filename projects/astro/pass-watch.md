@@ -1,9 +1,9 @@
 # PASS·WATCH 후보 — astro
 
-> 요약: 후보 78건 = 현재 후보 51건(PASS 1, WATCH(강) 36, WATCH 14) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 전부 `이관(재검증 전)`. 2026-11-12 재적용 감사로 e334는 PASS에서 WATCH(강)로 내리고 e98은 후보에서 뺐다.
+> 요약: 후보 78건 = 현재 후보 51건(PASS 1, WATCH(강) 36, WATCH 14) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 51건 가운데 50건은 `이관(재검증 전)`이고 e143만 2026-11-16 재현을 확인했다(등급 불변, 새 독립 확인 아님). 2026-11-12 재적용 감사로 e334는 PASS에서 WATCH(강)로 내리고 e98은 후보에서 뺐다.
 > 등급 기준: [protocol/grading.md](../../protocol/grading.md)
 > 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 52·27·무효 4·제외 8이 일치했다(D-0017). 대조에서 잡힌 지식 요약 쪽 오류 두 건은 `knowledge/astro/summary.md`에 반영했다.
-> 갱신: 2026-11-12
+> 갱신: 2026-11-16
 
 살아남은 PASS·WATCH 후보만 적는다. 철회·강등은 줄을 지우지 않고 이유를 남긴다.
 
@@ -51,7 +51,7 @@
 | e129 | WATCH(강) · 이관(재검증 전) | Mull 태양–달 각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e129_mull_sun_moon_aspects/) |
 | e134 | WATCH · 이관(재검증 전) | Bayer 9번 규칙 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e134_nyse_mc_bayer_9_20_34/) |
 | e142 | WATCH(강) · 이관(재검증 전) | 연휴·음력설 직전 3일(아시아) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e142_lny_vs_generic_holiday/) |
-| e143 | PASS · 이관(재검증 전) | 휴장 전일(Ariel) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e143_ariel_preholiday/) |
+| e143 | PASS · 재현 확인(OOS 2026-11-16) | 휴장 전일(Ariel) — 같은 바이트 재현, 새 독립 확인 아님 | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
 | e144 | WATCH · 이관(재검증 전) | 계절성 우울(SAD) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e144_kamstra_sad/) |
 | e147 | WATCH(강) · 이관(재검증 전) | 항공 참사 다음 날 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e147_kaplanski_aviation/) |
 | e158 | WATCH(강) · 이관(재검증 전) | 월요일 효과(French) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e158_french_monday/) |

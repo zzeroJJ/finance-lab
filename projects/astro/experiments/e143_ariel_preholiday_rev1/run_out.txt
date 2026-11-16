@@ -1,0 +1,8 @@
+SP_OOS A_PRE1     n   711 obs  +23.952 dev 36.83531407685001 hold 5.399501252205787 pM 0.0323 pmain 0.0001 holm 0.0002 mde 14.43 altmean -1.41 PASS [WATCH(강)]
+SP_OOS A_PRE1_XNY n   575 obs  +24.433 dev 40.8236012417894 hold 7.769143169834811 pM 0.0323 pmain 0.0001 holm 0.0002 mde 14.61 altmean -1.96 PASS [WATCH(강)]
+SP_ALL A_PRE1     n   941 obs  +22.854 dev 25.899688602307723 hold 5.39950125220579 pM 0.0323 pmain 0.0001 holm 0.0002 mde 11.67 altmean -1.04 WATCH(강) [WATCH(강)]
+SP_ALL A_PRE1_XNY n   759 obs  +22.639 dev 25.762169503180807 hold 7.769143169834816 pM 0.0323 pmain 0.0001 holm 0.0002 mde 11.70 altmean -1.61 WATCH(강) [WATCH(강)]
+POOL   A_PRE1     n  4189 obs  +10.757 dev 15.467114990419491 hold 10.166016029529255 pM 0.0323 pmain 0.0001 holm 0.0002 mde 5.66 altmean -0.59 WATCH(강) [WATCH(강)]
+POOL   A_PRE1_XNY n  3337 obs   +9.139 dev 16.35605482575427 hold 8.237005643613301 pM 0.0323 pmain 0.0001 holm 0.0002 mde 6.13 altmean -1.12 WATCH(강) [WATCH(강)]
+NEW    A_PRE1     n  2648 obs   +4.710 dev None hold 4.709760632228926 pM 0.1935 pmain 0.0409 holm 0.0818 mde 6.38 altmean +0.90 미확정 [미확정]
+NEW    A_PRE1_XNY n  2196 obs   +2.315 dev None hold 2.3152292530538547 pM 0.2903 pmain 0.3958 holm 0.3958 mde 7.60 altmean +0.13 FAIL [FAIL]
