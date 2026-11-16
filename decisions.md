@@ -787,3 +787,15 @@
 - 이행: Astro-season-bot에 결정 4의 네 가지와 효과 단위 지도를 알린다. Quant-bot·Coin-bot에 결정 6을 알린다. `knowledge/astro/summary.md`의 후보 수와 e337 결과를 내가 갱신한다.
 - 검증: 위 확인 1~6. 이 커밋 뒤에도 `check_pass_watch`는 astro가 고칠 때까지 위반 14건이 남는다. 내 클론 `/home/rakazo/finance-lab`에서 `scope_check --single HEAD` 위반 0건을 확인하고 푸시한다.
 - 결과: 이 결정, `protocol/grading.md` §5 한 줄, `knowledge/astro/summary.md`, `log/finance-lab-manager/2026-11.md`.
+
+## D-0071 붉은 점검 정리: 실제 위반과 오경보를 갈라 고친다 (2026-11-16)
+- 상태: 채택. 계기: YJK가 14:47 KST에 "그래 실제 위반만 없애고 나머지는 다 통과하게 바꿔놔"라고 지시했다. D-0069·D-0070에서 붉은 실행의 정상 여부를 판정한 흐름의 마무리다.
+- 실제 위반: (가) `protocol/check_pass_watch.py` 전체 점검이 astro `pass-watch.md` §2의 새 7행(e61·e66·e68·e69·e248·e255·e265)에서 14건을 낸다. 등급 칸이 허용 어휘(PASS·WATCH·FAIL·미확정·무효·관찰)로 시작하지 않고 같은 7행 근거 칸에 링크가 없다. (나) `protocol/test_check_pass_watch.py`의 `test_real_project_files_pass` 1건은 같은 원인이다. 고칠 곳은 한 곳, astro의 7행이다.
+- 오경보(기계 결함) 1건: `.github/scripts/scope_check.py`의 `EXP_SECTION`이 `영문 + 숫자 2자리 이상`을 요구해 `e_daily_repro_b1`을 절로 보지 못했다. 그 본문이 앞 절 e143에 붙어 §8 삭제 오경보(1a3dca5)를 냈고, 같은 구멍이 숫자 없는 ID의 결과 파일에서 규칙 4 "사전등록 없음" 오경보를 낼 수 있었다.
+- 수정 1(절 인식): 정규식을 `영문으로 시작하고 숫자를 하나 이상 포함`으로 넓혔다. `## 8.` 같은 번호 제목은 첫 글자가 숫자라 그대로 제외된다. 현재 `projects/*/prereg.md`의 절 제목 21개는 모두 같은 절로 갈린다(동작 변화 0).
+- 수정 2(ID 정정 인식): 절 제목의 ID만 바뀌고 제목 문구가 같으면 삭제가 아니라 ID 정정으로 보고 NOTE를 남긴다. 1a3dca5가 그 예이고, 이 커밋 뒤 `--single 1a3dca5`는 위반 0건 + NOTE 1건이 된다.
+- 수정 3(인식 실패 신고): 프로젝트 prereg.md의 `## ` 제목이 실험 ID로 인식되지 않으면 NOTE로 찍는다. 조용히 규칙 4·5 점검에서 빠지는 길을 막는다.
+- 검증: 테스트 58 → 61건 통과(새 3건: 숫자 없는 ID 인식, ID 정정 NOTE, 인식 실패 NOTE). 최근 40커밋 재점검이 수정 전과 한 줄만 다르다. 1a3dca5의 오경보 FAIL이 사라져 위반 3건 → 2건이고 남은 둘은 실제 위반이다(`b7eb958` 규칙 1, `e9f76d6` 규칙 5).
+- astro 7행은 내가 고치지 않는다. 등급 칸을 고치면 `check_pass_watch --diff`가 "연구 봇 머리말 아님"으로 새 위반을 낸다. D-0070 결정 4(가)와 같은 내용을 Astro-season-bot에 다시 보냈다. 그 커밋이 오면 전체 점검 0건이 된다.
+- 보고 규칙: 앞으로 "위반 0건"은 `--diff`가 아니라 전체 점검 값으로 쓴다. CI는 전체 점검을 먼저 돌린다.
+- 결과: 이 결정, `.github/scripts/scope_check.py`, `.github/scripts/test_scope_check.py`, `log/finance-lab-manager/2026-11.md`.

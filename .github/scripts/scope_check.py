@@ -43,8 +43,13 @@ EXPERIMENT = re.compile(
     r"^projects/([^/]+)/experiments/([^/]+)/(prereg\.md|results\.md|result\.json)$"
 )
 PROJECT_PREREG = re.compile(r"^projects/([^/]+)/prereg\.md$")
+# 절 제목의 실험 ID. 2026-11-16까지는 영문 + 숫자 2자리 이상을 요구해서
+# e_daily_repro_b1 같은 ID가 절로 인식되지 않았고, 그 본문이 앞 절에 붙어
+# '§8 기록을 지웠다' 오경보와 '사전등록이 없다' 오경보를 냈다(D-0069, D-0071).
+# 지금은 영문으로 시작하고 숫자를 하나 이상 포함하면 ID로 본다. '## 8.' 같은
+# 번호 제목은 첫 글자가 숫자라 여전히 제외된다.
 EXP_SECTION = re.compile(
-    r"^##\s+`?(?P<id>[A-Za-z]+[0-9]{2,}[A-Za-z0-9_-]*)`?(?:\s|$|—|--|:)"
+    r"^##\s+`?(?P<id>[A-Za-z](?=[A-Za-z0-9_.-]*\d)[A-Za-z0-9_.-]*[A-Za-z0-9])`?(?:\s|$|—|--|:)"
 )
 RESULT_FILES = ("results.md", "result.json")
 DYNAMIC_PREFIXES = ("exchange/requests/", "exchange/replies/", "log/")
@@ -298,6 +303,33 @@ def find_prereg_section(sections: dict, expid: str):
     return None
 
 
+def section_title(line: str) -> str:
+    """절 제목 줄에서 ID 뒤의 제목 문구. 구분자가 없으면 빈 문자열."""
+    text = line.lstrip("#").strip()
+    if text.startswith("`"):
+        text = text[1:].lstrip("`")
+    for sep in ("—", "--"):
+        if sep in text:
+            return text.split(sep, 1)[1].strip()
+    return ""
+
+
+def find_renamed_section(old_lines, new_secs):
+    """절 제목의 ID만 바뀌고 제목 문구가 같은 절을 찾는다(D-0071).
+
+    `e_daily_repro_b1`을 절로 인식하지 못하던 시절에 ID를 `e337_daily_repro_b1`로
+    고친 커밋(1a3dca5)이 그 예. 본문이 함께 바뀌었어도 같은 실험의 ID 정정이므로
+    삭제로 세지 않고 NOTE로 남긴다. 제목 문구가 비어 있으면 짝짓지 않는다.
+    """
+    title = section_title(old_lines[0])
+    if not title:
+        return None
+    for sec_id, new_lines in new_secs.items():
+        if section_title(new_lines[0]) == title:
+            return sec_id
+    return None
+
+
 def has_result_for_section(commit: str, project: str, sec_id: str) -> bool:
     if has_result(commit, project, sec_id):
         return True
@@ -494,6 +526,16 @@ def check_commit(commit: str, owners_path: str, failures):
                 new_text = blob(commit, path) or ""
                 _, old_secs, _ = parse_project_prereg(old_text)
                 _, new_secs, dups = parse_project_prereg(new_text)
+                for heading in new_text.splitlines():
+                    head = heading.strip()
+                    if not head.startswith("## ") or head == "## 목차":
+                        continue
+                    if EXP_SECTION.match(head):
+                        continue
+                    NOTES.append(
+                        "NOTE %s %s 실험 절로 인식하지 못한 '## ' 제목(규칙 4·5 점검에서 빠진다): %s"
+                        % (commit[:8], path, head)
+                    )
                 for dup in dups:
                     failures.append(
                         (commit, role, path, "5", "prereg.md에 중복된 실험 절이 있다 (## %s)" % dup)
@@ -501,10 +543,16 @@ def check_commit(commit: str, owners_path: str, failures):
                 for sec_id, old_sec_lines in old_secs.items():
                     match_id = find_prereg_section(new_secs, sec_id)
                     if match_id is None:
-                        failures.append(
-                            (commit, role, path, "5", "기존 사전등록 절 삭제 금지 (## %s)" % sec_id)
+                        match_id = find_renamed_section(old_sec_lines, new_secs)
+                        if match_id is None:
+                            failures.append(
+                                (commit, role, path, "5", "기존 사전등록 절 삭제 금지 (## %s)" % sec_id)
+                            )
+                            continue
+                        NOTES.append(
+                            "NOTE %s %s 사전등록 절 ID 정정(## %s → ## %s, 제목 문구 같음): %s"
+                            % (commit[:8], sec_id, sec_id, match_id, path)
                         )
-                        continue
                     new_sec_lines = new_secs[match_id]
                     if old_sec_lines == new_sec_lines:
                         continue

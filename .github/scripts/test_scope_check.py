@@ -618,6 +618,44 @@ class ScopeCheckTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
 
 
+    # 13-5j. 숫자가 ID 중간에만 있는 절 제목(e_daily_repro_b1)도 절로 인식한다(D-0071)
+    def test_project_prereg_id_without_digit_run_is_recognized(self):
+        prereg = (
+            "# astro 사전등록\n\n## 목차\n\n- e_daily_repro_b1\n\n"
+            "## e_daily_repro_b1 — 일 단위 후보 50건 재현 배치\n\n### 1. 가설\n\n- A\n\n"
+            "### 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        )
+        self.repo.write("projects/astro/prereg.md", prereg)
+        self.repo.commit("astro-bot: e_daily_repro_b1 사전등록")
+        self.repo.write("projects/astro/experiments/e_daily_repro_b1/results.md", "# 결과\n")
+        self.repo.commit("astro-bot: e_daily_repro_b1 결과")
+        self.assertPass()
+
+    # 13-5k. 사전등록 절 ID만 고친 커밋은 삭제가 아니라 ID 정정 NOTE로 통과한다(D-0071)
+    def test_project_prereg_section_id_rename_passes_with_note(self):
+        prereg = (
+            "# astro 사전등록\n\n## e_daily_repro_b1 — 일 단위 배치\n\n### 1. 가설\n\n- A\n\n"
+            "### 8. 실행 기록 칸\n\n- 사전등록 커밋:\n"
+        )
+        self.repo.write("projects/astro/prereg.md", prereg)
+        self.repo.commit("astro-bot: 배치 사전등록")
+        self.repo.write(
+            "projects/astro/prereg.md", prereg.replace("e_daily_repro_b1", "e337_daily_repro_b1")
+        )
+        self.repo.commit("astro-bot: ID 정정")
+        out = self.assertPass()
+        self.assertIn("ID 정정", out)
+
+    # 13-5l. 실험 ID로 인식하지 못한 '## ' 제목은 NOTE로 남긴다(D-0071)
+    def test_project_prereg_unrecognized_heading_gets_note(self):
+        prereg = "# quant 사전등록\n\n## 목차\n\n- q008\n\n## q008 — 실험 8\n\n### 1. 가설\n\n- A\n"
+        self.repo.write("projects/quant/prereg.md", prereg)
+        self.repo.commit("quant-bot: q008 사전등록")
+        self.repo.append("projects/quant/prereg.md", "\n## 배치 계획\n\n- 나중에\n")
+        self.repo.commit("quant-bot: 배치 계획 추가")
+        out = self.assertPass()
+        self.assertIn("인식하지 못한", out)
+
 class EmptyRangeTest(unittest.TestCase):
     def test_empty_range_passes(self):
         repo = TempRepo()
