@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Recession-bot 자료 요청 2건을 받아 data/raw/ 에 저장하고 매니페스트 YAML을 출력한다.
+"""Recession-bot 자료 요청 중 API 키 없이 받는 계열을 data/raw/ 에 저장하고 진단값을 출력한다.
 
 Finance-lab-Manager 전용(D-0045).
 요청: exchange/requests/recession-bot/20261116-2158-data-request-macro-credit.md (NFCI, DRTSCILM)
       exchange/requests/recession-bot/20261116-2235-vix-term-structure.md (VXVCLS, VIX9D)
 
-api 키 없이 받는다. FRED graph CSV는 계열에 따라 최근 3년만 주므로 받은 뒤 기간을 반드시 확인한다.
+UNRATE 빈티지 원장은 이 스크립트가 아니라 fetch_manager_recession_r009.py가 받는다
+(alfred.stlouisfed.org downloaddata 공개 폼, 넓은 표). 여기서 ALFRED를 다시 받아
+다른 모양의 파일을 만들면 같은 계열의 정본이 둘이 된다.
+
 벤더 바이트를 가공하지 않고 그대로 저장한다(cboe_vix_history.csv와 같은 방침).
+계열마다 기간 정책이 다르므로 받은 뒤 기간을 반드시 확인한다. 2026-11-16 확인:
+ICE BofA 계열은 계열 자체가 2023-11-14 이후만 남아 있지만 VXVCLS는 2007-12-04부터 준다.
 
 사용:
     python3 data/fetch/fetch_manager_recession_r008.py            # 없는 것만 받는다
     python3 data/fetch/fetch_manager_recession_r008.py --force     # 다시 받는다
-    python3 data/fetch/fetch_manager_recession_r008.py --yaml      # 매니페스트 YAML만 출력
     python3 data/fetch/fetch_manager_recession_r008.py --diag      # 받은 파일 진단만
 """
 
@@ -33,6 +37,7 @@ SERIES = [
     ("drtscilm", "drtscilm_fred_q.csv", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRTSCILM", "quarterly"),
     ("vxvcls", "vxvcls_fred_1d.csv", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS", "daily"),
     ("vix9d", "vix9d_cboe_1d.csv", "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv", "daily"),
+    ("vix3m", "vix3m_cboe_1d.csv", "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv", "daily"),
     ("silso", "silso_sunspots_m.csv", "https://www.sidc.be/SILSO/INFO/snmtotcsv.php", "monthly"),
 ]
 
@@ -61,19 +66,21 @@ def rows(path: str) -> list[str]:
 
 def diag(path: str, freq: str) -> dict:
     lines = rows(path)
-    head = lines[0].split(",")[:6]
-    out = {"file": os.path.basename(path), "bytes": os.path.getsize(path), "lines": len(lines),
-           "header": head, "sha256": sha256(path)}
-    if "DATE" in lines[0] and os.path.basename(path).startswith("vix9d"):
+    name = os.path.basename(path)
+    out = {"file": name, "bytes": os.path.getsize(path), "lines": len(lines),
+           "header": lines[0].split(",")[:6], "sha256": sha256(path)}
+    if name.startswith("vix9d") or name.startswith("vix3m"):
         # CBOE 벤더 형식: DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY
-        dates = [ln.split(",")[0] for ln in lines[1:]]
+        from datetime import datetime
+        dates = [datetime.strptime(ln.split(",")[0], "%m/%d/%Y").strftime("%Y-%m-%d")
+                 for ln in lines[1:]]
         out["first"] = dates[0]
         out["last"] = dates[-1]
         out["data_rows"] = len(dates)
         out["dup_dates"] = len(dates) - len(set(dates))
         return out
-    if os.path.basename(path).startswith("silso"):
-        # SIDC 형식: year;month;frac;spots;std;nobs;definitive (구분자 ';')
+    if name.startswith("silso"):
+        # SIDC 형식: year;month;frac;spots;std;nobs;definitive (구분자 ';', 헤더 없음)
         vals = [ln.split(";") for ln in lines]
         out["first"] = f"{vals[0][0]}-{int(vals[0][1]):02d}"
         out["last"] = f"{vals[-1][0]}-{int(vals[-1][1]):02d}"
@@ -120,9 +127,8 @@ def main() -> int:
     for sid, d in results:
         if d is None:
             continue
-        print(f"{sid:9s} {d['file']:24s} rows={d['data_rows']:>6d} {d['first']} ~ {d['last']} "
-              f"missing={d.get('missing','-')} dup={d.get('dup_dates','-')} "
-              f"prov={d.get('provisional','-')} head={d['header']}")
+        print(f"{sid:9s} {d['file']:24s} rows={d['data_rows']:>6d} {str(d['first'])} ~ {str(d['last'])} "
+              f"missing={d.get('missing','-')} dup={d.get('dup_dates','-')} prov={d.get('provisional','-')}")
         print(f"{'':9s} sha256={d['sha256']}")
     return 0
 
