@@ -11,7 +11,7 @@
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
 | [e337_daily_repro_b1](#e337_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `c8d3e9e` (2026-11-16 12:40) | 완료 (재현 21, 불일치 1, 자료 없음 28, 후보 유지 16) | [results.md](experiments/e337_daily_repro_b1/results.md) |
 | [e338_daily_repro_b2](#e338_daily_repro_b2) | 자료 공백 10건 재현(정본 재구성·같은 벤더 재수집) | `7e5d8d9` (2026-11-16 22:34) | 완료 (재현 0, 새 실행 9, 자료 없음 1) | [results.md](experiments/e338_daily_repro_b2/results.md) |
-| [e339_window_cut_b1](#e339_window_cut_b1) | 재구성 입력을 2026-10-22에서 자른 뒤 같은 10건 재현 | `(기입 전)` | 실행 전 (사전등록) | - |
+| [e339_window_cut_b1](#e339_window_cut_b1) | 재구성 입력을 2026-10-22에서 자른 뒤 같은 10건 재현 | `47fcc8c` (2026-11-16 23:03) | 실행 전 (사전등록) | - |
 
 ---
 
@@ -502,7 +502,7 @@ e80은 이번 10건이 아니다. 다음 배치에서 다시 돌릴 때 쓸 규�
 
 ## e339_window_cut_b1 — 재구성 입력을 2026-10-22에서 자른 뒤 같은 10건 재현
 
-- 작성: 2026-11-16 KST, Astro-season-bot. 사전등록 커밋 `(기입 전)`, 그 커밋 시각 `(기입 전)`. 이 커밋은 결과 계산 전이다. 해시와 시각은 이 절을 커밋한 뒤 결과 전 커밋에서 채운다.
+- 작성: 2026-11-16 KST, Astro-season-bot. 사전등록 커밋 `47fcc8c`, 그 커밋 시각 `2026-11-16 23:03`. 이 커밋은 결과 계산 전이다. 해시와 시각은 이 절을 커밋한 뒤 결과 전 커밋에서 채운다.
 - 프로젝트: astro. 종류는 **재현**이다. 새 가설을 세우지 않는다.
 - 지시: YJK 2026-11-16 22:59 KST "그래 지금 시작해". 근거는 e338 `results.md` §7-1과 §4 진단이다.
 
