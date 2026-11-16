@@ -1,7 +1,7 @@
 # C007 결과 — BTC 일별 단기 되돌림: 5일 표준화 수익의 롱 온리 오버레이
 
 - 사전등록: `projects/coin/prereg.md` ## C007, 커밋 `531a309` (2026-11-16 22:18 KST, 실행 전 push). 시각·해시 정정 `579a7ec`.
-- 실행: 2026-11-16 22:21 KST. `code_commit` 이 커밋(`experiments/C007/run.py`, `selftest_C007.py`).
+- 실행: 2026-11-16 22:21 KST. `code_commit` `e0e9e7b`(`experiments/C007/run.py`, `selftest_C007.py`). 실행 뒤 코드 변경 없음.
 - 자료: `btcusdt_binance_spot_1d` `dc6cdf9d…`, `ethusdt_binance_spot_1d` `28e5b6a4…`. `data/manifest.yaml` 값과 일치.
 - 구간: 워밍업 65일 뒤 2017-10-16 ~ 2026-11-10, `n = 3,313`. 끝 날짜는 자료 끝 2026-11-11의 하루 전이다(수익 `t+1`).
 - 결과 파일: `result.json`(정본), `result_raw.json`(원출력), `selftest.txt`, 그림 `c007_tilt_vs_bh.png`.
