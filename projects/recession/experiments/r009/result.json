@@ -1,6 +1,6 @@
 {
  "experiment": "r009",
- "prereg_commit": "14bc518",
+ "prereg_commit": "0b8bdb2",
  "code_commit_note": "run_rt.py 3판(부호 있는 b 귀무)",
  "horizon": 12,
  "hac_lag": 12,
@@ -370,5 +370,6 @@
   "p_v1": "증분 R²(부호 없음) 분포로 p를 계산해 음 방향 시험이 뒤집혔다",
   "p_v3": "부호 있는 b 귀무로 사전 방향 단측 p. 판정 불변",
   "selftest": "mdd12 주입 부호가 사전 방향과 반대여서 1차 검출력 0.000"
- }
+ },
+ "prereg_commit_note": "rebase 전 해시 14bc518, rebase 후 0b8bdb2 (내용 동일)"
 }
