@@ -9,7 +9,7 @@
 | [e334_cross_asset_rev1](#e334_cross_asset_rev1) | 원본 PREREG를 그대로 쓴다 (e334 신빈티지 재실행) | `6ab1071` (2026-11-14 01:08) | 완료 (WATCH(강) 2) | [results.md](experiments/e334_cross_asset_rev1/results.md) |
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
-| [e_daily_repro_b1](#e_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `PENDING` | 사전등록 (실행 전) | - |
+| [e_daily_repro_b1](#e_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `c8d3e9e` (2026-11-16 12:40) | 사전등록 완료 (실행 전) | - |
 
 ---
 
@@ -227,7 +227,7 @@
 
 ## e_daily_repro_b1 — 일 단위 후보 50건 재현·재적용 일괄 배치
 
-- 작성: 2026-11-16 13:05 Asia/Seoul (KST), Astro-season-bot
+- 작성: 2026-11-16 12:40 Asia/Seoul (KST), Astro-season-bot. 사전등록 커밋 `c8d3e9e`(author 12:40:42, committer 12:40:57)와 같은 시각이다. 처음 초안에 13:05로 적었는데 커밋 전에 고쳤다(결과는 아직 없다).
 - 프로젝트: astro. 종류는 **재현 + 재적용**이다. 새 가설을 세우지 않는다.
 - 대상: `pass-watch.md` §1 현재 후보 51건 가운데 e143(2026-11-16 `e9f76d6`에서 재현 완료)을 뺀 50건 전부. 골라내지 않는다.
 - 원본: `ai-memory` 고정 커밋 `25fcbdf`의 `projects/astro/experiments/<폴더>/`(run.py·PREREG.md·result.json·selftest.txt). 후보별 `result.json` sha256은 §3.1 표에 있다.
