@@ -61,6 +61,42 @@ POST_APPROVED = {
         "D-0021 pass-watch 서식 통일, YJK 사후 확인 2026-11-12 21:43 KST (D-0025)",
 }
 NOTES = []
+# 규칙 시행 시점(D-0072). 점검기는 그 커밋 시점의 자기 판본이 알고 있던 규칙만
+# 적용한다. 규칙을 나중에 만든 커밋을 소급해 위반으로 만들면 경보가 아니라 잡음이
+# 된다(D-0046의 지도 시대 구분과 같은 원리). 2026-11-16 관측: 376커밋 전체를 현행
+# 규칙으로 점검하면 36커밋 131건이 붉었고, 그중 16커밋은 규칙이 생기기 전 커밋이었다.
+_SCRIPT_SRC = {}
+_RULES_AT = {}
+
+# 규칙 번호는 그대로인데 점검 항목이 나중에 늘어난 경우가 있다. D-0061(2026-11-14)이
+# 프로젝트 prereg.md를 절 단위로 점검하는 항목을 규칙 5에 붙였다. 그 전 커밋에는
+# 항목 자체가 없었으므로, 그 커밋의 점검기에 코드 표식이 있을 때만 적용한다.
+SUBRULE_MARKERS = (
+    ("5", "프로젝트 prereg.md", "PROJECT_PREREG"),
+    ("5", "사전등록 절", "PROJECT_PREREG"),
+    ("5", "prereg.md에 중복", "PROJECT_PREREG"),
+)
+
+
+def subrule_marker(rule: str, reason: str):
+    for rule_no, phrase, marker in SUBRULE_MARKERS:
+        if rule == rule_no and phrase in reason:
+            return marker
+    return None
+
+
+def script_at(commit: str) -> str:
+    """그 커밋 시점의 점검기 본문. 없으면 빈 문자열."""
+    if commit not in _SCRIPT_SRC:
+        _SCRIPT_SRC[commit] = blob(commit, ".github/scripts/scope_check.py") or ""
+    return _SCRIPT_SRC[commit]
+
+
+def rules_at(commit: str) -> set:
+    """그 커밋의 점검기 판본이 알고 있던 규칙 번호 집합."""
+    if commit not in _RULES_AT:
+        _RULES_AT[commit] = set(re.findall(r"규칙 (\d)", script_at(commit)))
+    return _RULES_AT[commit]
 
 
 class GitError(SystemExit):
@@ -660,6 +696,42 @@ def main(argv=None) -> int:
     checked = 0
     for commit in commits:
         checked += check_commit(commit, args.owners, failures)
+
+    # 규칙 시행 전 커밋은 위반으로 세지 않고 NOTE로 한 줄만 남긴다(D-0072).
+    # 하위 규칙도 그 커밋의 점검기 판본에 있을 때만 적용한다. 규칙 번호는 그대로인데
+    # 점검 항목이 나중에 늘어난 경우(예: D-0061의 프로젝트 prereg.md 절 점검이
+    # 규칙 5에 붙은 것)를 규칙 도입 시점만으로는 가릴 수 없다.
+    in_force = []
+    skipped = {}
+    moved = []
+    for item in failures:
+        commit, _role, path, rule, reason = item
+        if rule not in rules_at(commit):
+            skipped[(commit, rule)] = skipped.get((commit, rule), 0) + 1
+            continue
+        marker = subrule_marker(rule, reason)
+        if marker and marker not in script_at(commit):
+            skipped[(commit, rule)] = skipped.get((commit, rule), 0) + 1
+            continue
+        # 자리 위반(규칙 1·7)은 경로가 HEAD에 없으면 정정된 것으로 본다. 파일이 옮겨졌거나
+        # 지워졌으니 지금 트리에는 위반이 없다. 옮긴 커밋을 함께 적어 기록으로 남긴다.
+        if rule in ("1", "7") and path and not path_exists_at("HEAD", path):
+            moved.append((commit, path))
+            continue
+        in_force.append(item)
+
+    for (commit, rule), count in sorted(skipped.items()):
+        NOTES.append(
+            "NOTE %s 규칙 %s 시행 전 커밋이라 위반으로 세지 않음(경로 %d건, D-0072)"
+            % (commit[:8], rule, count)
+        )
+    for commit, path in sorted(moved):
+        fix = git("log", "--format=%h", "--diff-filter=RD", "-1", commit + "..HEAD", "--", path).strip()
+        NOTES.append(
+            "NOTE %s %s 자리 위반은 HEAD에 경로가 없어 정정 완료(%s, D-0072)"
+            % (commit[:8], path, (fix + "에서 이동·삭제") if fix else "이동·삭제 커밋 미상")
+        )
+    failures = in_force
 
     for note in NOTES:
         print(note)

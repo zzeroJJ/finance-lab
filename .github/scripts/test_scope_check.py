@@ -656,6 +656,46 @@ class ScopeCheckTest(unittest.TestCase):
         out = self.assertPass()
         self.assertIn("인식하지 못한", out)
 
+    # 17. 규칙 시행 전 커밋은 위반으로 세지 않는다(D-0072)
+    def test_rule_not_yet_in_checker_is_note_only(self):
+        script = _read(SCRIPT)
+        old = script.replace("규칙 7", "규칙 일곱")
+        self.assertNotEqual(old, script)
+        self.repo.write(".github/scripts/scope_check.py", old)
+        self.repo.commit("finance-lab-manager: 규칙 7 이전 점검기 [approved]")
+        self.repo.write("projects/quant/tools/helper.py", "X = 1\n")
+        self.repo.commit("quant-bot: 규칙 7 이전에 만든 도구")
+        code, out = self.repo.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn("규칙 7 시행 전", out)
+
+    # 17-1. 규칙이 점검기에 다시 들어온 뒤의 같은 위반은 그대로 실패한다
+    def test_rule_back_in_checker_fails_again(self):
+        script = _read(SCRIPT)
+        self.repo.write(".github/scripts/scope_check.py", script.replace("규칙 7", "규칙 일곱"))
+        self.repo.commit("finance-lab-manager: 규칙 7 이전 점검기 [approved]")
+        self.repo.write(".github/scripts/scope_check.py", script)
+        self.repo.commit("finance-lab-manager: 규칙 7 복구 [approved]")
+        self.repo.write("projects/quant/tools/helper.py", "X = 1\n")
+        self.repo.commit("quant-bot: 규칙 7 복구 뒤 도구")
+        self.assertFail(expect=("규칙 7",))
+
+    # 18. 자리 위반은 경로가 HEAD에 없으면 정정 완료 NOTE로 통과한다(D-0072)
+    def test_move_resolved_placement_violation_passes(self):
+        self.repo.write("log/rakazo/2026-11-16-note.md", "# 남의 폴더에 쓴 글\n")
+        self.repo.commit("quant-bot: 남의 로그 폴더에 씀")
+        self.repo.remove("log/rakazo/2026-11-16-note.md")
+        self.repo.write("log/quant-bot/2026-11-16-note.md", "# 남의 폴더에 쓴 글\n")
+        self.repo.commit("quant-bot: 제 폴더로 옮김")
+        out = self.assertPass()
+        self.assertIn("정정 완료", out)
+
+    # 18-1. 옮기지 않았으면 같은 자리 위반은 실패한다
+    def test_unmoved_placement_violation_fails(self):
+        self.repo.write("log/rakazo/2026-11-16-note.md", "# 남의 폴더에 쓴 글\n")
+        self.repo.commit("quant-bot: 남의 로그 폴더에 씀")
+        self.assertFail(expect=("규칙 1",))
+
 class EmptyRangeTest(unittest.TestCase):
     def test_empty_range_passes(self):
         repo = TempRepo()
