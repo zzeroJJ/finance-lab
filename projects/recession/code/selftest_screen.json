@@ -1,0 +1,22 @@
+{
+  "seed": 20261116,
+  "paths": 200,
+  "shifts": 199,
+  "common_window": [
+    "1993-01",
+    "2025-09"
+  ],
+  "false_positive_r005": {
+    "return": 0.025,
+    "vol": 0.06,
+    "drawdown": 0.065
+  },
+  "false_positive_r006": {
+    "return": 0.01,
+    "vol": 0.02,
+    "drawdown": 0.005
+  },
+  "power": {
+    "vol_r2_5pct_rate": 0.555
+  }
+}

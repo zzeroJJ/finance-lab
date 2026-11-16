@@ -1,0 +1,30 @@
+{
+  "experiment": "r004",
+  "seed": 20261116,
+  "draws": 1000,
+  "shifts": 199,
+  "false_positive": {
+    "t3m": {
+      "n": 777,
+      "blocks": 18,
+      "rate_p05": 0.034,
+      "mean_p": 0.5137
+    },
+    "sahm": {
+      "n": 934,
+      "blocks": 14,
+      "rate_p05": 0.042,
+      "mean_p": 0.5015
+    }
+  },
+  "oracle": {
+    "first": "1929-01",
+    "months": 1173,
+    "peaks": 15,
+    "cash_share": 0.1535,
+    "delta_pct": -0.1924,
+    "null_mean_pct": -0.9758,
+    "p_a1": 0.160273,
+    "pass": false
+  }
+}

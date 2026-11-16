@@ -1,0 +1,82 @@
+{
+  "experiment": "r006",
+  "prereg_commit": "bb94042",
+  "common_window": [
+    "1993-01",
+    "2026-09"
+  ],
+  "horizon": 12,
+  "null": "common circular shift of dependent variable across all 7 signals, exhaustive, one-sided",
+  "rows": [
+    {
+      "family": "return",
+      "n": 393,
+      "S": 0.0884,
+      "S_null_sd": 0.6035,
+      "mde": 1.501,
+      "p_a1": 0.613232,
+      "S_h1": -1.4619,
+      "S_h2": 1.2847,
+      "beta_std": {
+        "t3m": 0.413,
+        "t2y": 0.335,
+        "baa_lvl": -1.251,
+        "baa_chg": -0.824,
+        "icsa": 0.503,
+        "sahm": 0.981,
+        "vix": 0.461
+      },
+      "sign_ok": false,
+      "half_ok": false,
+      "p_holm": 0.613232,
+      "passes": false
+    },
+    {
+      "family": "vol",
+      "n": 393,
+      "S": 1.0789,
+      "S_null_sd": 0.8211,
+      "mde": 2.0422,
+      "p_a1": 0.119593,
+      "S_h1": 2.5075,
+      "S_h2": 0.3692,
+      "beta_std": {
+        "t3m": 0.626,
+        "t2y": 0.606,
+        "baa_lvl": 2.0,
+        "baa_chg": 1.469,
+        "icsa": 0.672,
+        "sahm": 0.645,
+        "vix": 1.535
+      },
+      "sign_ok": true,
+      "half_ok": true,
+      "p_holm": 0.305343,
+      "passes": false
+    },
+    {
+      "family": "drawdown",
+      "n": 393,
+      "S": -0.9851,
+      "S_null_sd": 0.7133,
+      "mde": 1.7739,
+      "p_a1": 0.101781,
+      "S_h1": -2.9878,
+      "S_h2": 0.1855,
+      "beta_std": {
+        "t3m": -0.093,
+        "t2y": -0.065,
+        "baa_lvl": -2.437,
+        "baa_chg": -1.788,
+        "icsa": -0.89,
+        "sahm": -0.257,
+        "vix": -1.366
+      },
+      "sign_ok": true,
+      "half_ok": false,
+      "p_holm": 0.305343,
+      "passes": false
+    }
+  ],
+  "verdict": "정보 없음"
+}

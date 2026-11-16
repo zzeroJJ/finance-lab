@@ -1,0 +1,563 @@
+{
+  "experiment": "r004",
+  "variants": {
+    "base": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "2026-09",
+        "months": 777,
+        "cash_share": 0.185,
+        "delta_pct": -0.348,
+        "p_a1": 0.1969
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "2026-09",
+        "months": 604,
+        "cash_share": 0.179,
+        "delta_pct": -0.15,
+        "p_a1": 0.0927
+      },
+      "baa_lvl": {
+        "first": "1989-01",
+        "last": "2026-09",
+        "months": 453,
+        "cash_share": 0.238,
+        "delta_pct": -3.459,
+        "p_a1": 0.9205
+      },
+      "baa_chg": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.299,
+        "delta_pct": -3.109,
+        "p_a1": 0.6939
+      },
+      "icsa": {
+        "first": "1971-01",
+        "last": "2026-09",
+        "months": 669,
+        "cash_share": 0.251,
+        "delta_pct": 0.122,
+        "p_a1": 0.0209
+      },
+      "sahm": {
+        "first": "1948-12",
+        "last": "2025-09",
+        "months": 922,
+        "cash_share": 0.156,
+        "delta_pct": -0.819,
+        "p_a1": 0.2918
+      },
+      "vix": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.267,
+        "delta_pct": -2.301,
+        "p_a1": 0.4815
+      }
+    },
+    "common_1993": {
+      "t3m": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.148,
+        "delta_pct": -0.472,
+        "p_a1": 0.2173
+      },
+      "t2y": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.148,
+        "delta_pct": 0.002,
+        "p_a1": 0.1383
+      },
+      "baa_lvl": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.207,
+        "delta_pct": -2.744,
+        "p_a1": 0.8099
+      },
+      "baa_chg": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.296,
+        "delta_pct": -3.24,
+        "p_a1": 0.6815
+      },
+      "icsa": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.296,
+        "delta_pct": -0.285,
+        "p_a1": 0.0765
+      },
+      "sahm": {
+        "first": "1993-01",
+        "last": "2025-09",
+        "months": 393,
+        "cash_share": 0.092,
+        "delta_pct": 1.267,
+        "p_a1": 0.0305
+      },
+      "vix": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.267,
+        "delta_pct": -2.301,
+        "p_a1": 0.4815
+      }
+    },
+    "cash_6": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "2026-09",
+        "months": 777,
+        "cash_share": 0.116,
+        "delta_pct": -0.406,
+        "p_a1": 0.3179
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "2026-09",
+        "months": 604,
+        "cash_share": 0.109,
+        "delta_pct": 0.125,
+        "p_a1": 0.0795
+      },
+      "baa_lvl": {
+        "first": "1989-01",
+        "last": "2026-09",
+        "months": 453,
+        "cash_share": 0.159,
+        "delta_pct": -1.324,
+        "p_a1": 0.4768
+      },
+      "baa_chg": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.177,
+        "delta_pct": -1.819,
+        "p_a1": 0.6417
+      },
+      "icsa": {
+        "first": "1971-01",
+        "last": "2026-09",
+        "months": 669,
+        "cash_share": 0.143,
+        "delta_pct": -1.412,
+        "p_a1": 0.6981
+      },
+      "sahm": {
+        "first": "1948-12",
+        "last": "2025-09",
+        "months": 922,
+        "cash_share": 0.085,
+        "delta_pct": 0.066,
+        "p_a1": 0.0998
+      },
+      "vix": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.207,
+        "delta_pct": -2.638,
+        "p_a1": 0.7654
+      }
+    },
+    "cash_18": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "2026-09",
+        "months": 777,
+        "cash_share": 0.254,
+        "delta_pct": 0.841,
+        "p_a1": 0.0026
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "2026-09",
+        "months": 604,
+        "cash_share": 0.238,
+        "delta_pct": -0.867,
+        "p_a1": 0.1805
+      },
+      "baa_lvl": {
+        "first": "1989-01",
+        "last": "2026-09",
+        "months": 453,
+        "cash_share": 0.358,
+        "delta_pct": -3.075,
+        "p_a1": 0.5629
+      },
+      "baa_chg": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.365,
+        "delta_pct": -1.35,
+        "p_a1": 0.1406
+      },
+      "icsa": {
+        "first": "1971-01",
+        "last": "2026-09",
+        "months": 669,
+        "cash_share": 0.323,
+        "delta_pct": -2.231,
+        "p_a1": 0.5321
+      },
+      "sahm": {
+        "first": "1948-12",
+        "last": "2025-09",
+        "months": 922,
+        "cash_share": 0.234,
+        "delta_pct": -2.089,
+        "p_a1": 0.6486
+      },
+      "vix": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.353,
+        "delta_pct": -2.88,
+        "p_a1": 0.5037
+      }
+    },
+    "cost_0": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "2026-09",
+        "months": 777,
+        "cash_share": 0.185,
+        "delta_pct": -0.311,
+        "p_a1": 0.1969
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "2026-09",
+        "months": 604,
+        "cash_share": 0.179,
+        "delta_pct": -0.114,
+        "p_a1": 0.0927
+      },
+      "baa_lvl": {
+        "first": "1989-01",
+        "last": "2026-09",
+        "months": 453,
+        "cash_share": 0.238,
+        "delta_pct": -3.412,
+        "p_a1": 0.9205
+      },
+      "baa_chg": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.299,
+        "delta_pct": -3.049,
+        "p_a1": 0.6939
+      },
+      "icsa": {
+        "first": "1971-01",
+        "last": "2026-09",
+        "months": 669,
+        "cash_share": 0.251,
+        "delta_pct": 0.171,
+        "p_a1": 0.0209
+      },
+      "sahm": {
+        "first": "1948-12",
+        "last": "2025-09",
+        "months": 922,
+        "cash_share": 0.156,
+        "delta_pct": -0.788,
+        "p_a1": 0.2918
+      },
+      "vix": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.267,
+        "delta_pct": -2.248,
+        "p_a1": 0.4815
+      }
+    },
+    "sub_1962_1989": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "1989-12",
+        "months": 336,
+        "cash_share": 0.235,
+        "delta_pct": -0.25,
+        "p_a1": 0.3601
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "1989-12",
+        "months": 163,
+        "cash_share": 0.288,
+        "delta_pct": -1.148,
+        "p_a1": 0.3742
+      },
+      "baa_lvl": null,
+      "baa_chg": null,
+      "icsa": {
+        "first": "1971-01",
+        "last": "1989-12",
+        "months": 228,
+        "cash_share": 0.145,
+        "delta_pct": 1.478,
+        "p_a1": 0.0789
+      },
+      "sahm": {
+        "first": "1962-01",
+        "last": "1989-12",
+        "months": 336,
+        "cash_share": 0.143,
+        "delta_pct": -0.275,
+        "p_a1": 0.3929
+      },
+      "vix": null
+    },
+    "sub_1990_2026": {
+      "t3m": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.136,
+        "delta_pct": -0.433,
+        "p_a1": 0.2472
+      },
+      "t2y": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.136,
+        "delta_pct": 0.002,
+        "p_a1": 0.1497
+      },
+      "baa_lvl": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.245,
+        "delta_pct": -3.553,
+        "p_a1": 0.9274
+      },
+      "baa_chg": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.299,
+        "delta_pct": -3.109,
+        "p_a1": 0.6939
+      },
+      "icsa": {
+        "first": "1990-01",
+        "last": "2026-09",
+        "months": 441,
+        "cash_share": 0.299,
+        "delta_pct": -0.718,
+        "p_a1": 0.0907
+      },
+      "sahm": {
+        "first": "1990-01",
+        "last": "2025-09",
+        "months": 429,
+        "cash_share": 0.112,
+        "delta_pct": 0.4,
+        "p_a1": 0.0932
+      },
+      "vix": {
+        "first": "1993-01",
+        "last": "2026-09",
+        "months": 405,
+        "cash_share": 0.267,
+        "delta_pct": -2.301,
+        "p_a1": 0.4815
+      }
+    },
+    "drop_2020": {
+      "t3m": {
+        "months": 765,
+        "delta_pct": -0.293,
+        "p_a1": 0.1752
+      },
+      "t2y": {
+        "months": 592,
+        "delta_pct": -0.153,
+        "p_a1": 0.0861
+      },
+      "baa_lvl": {
+        "months": 441,
+        "delta_pct": -2.281,
+        "p_a1": 0.746
+      },
+      "baa_chg": {
+        "months": 429,
+        "delta_pct": -1.888,
+        "p_a1": 0.4359
+      },
+      "icsa": {
+        "months": 657,
+        "delta_pct": 0.667,
+        "p_a1": 0.0122
+      },
+      "sahm": {
+        "months": 910,
+        "delta_pct": -0.381,
+        "p_a1": 0.1791
+      },
+      "vix": {
+        "months": 393,
+        "delta_pct": -0.943,
+        "p_a1": 0.2494
+      }
+    },
+    "z_24": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "2026-09",
+        "months": 777,
+        "cash_share": 0.185,
+        "delta_pct": -0.348,
+        "p_a1": 0.1969
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "2026-09",
+        "months": 604,
+        "cash_share": 0.179,
+        "delta_pct": -0.15,
+        "p_a1": 0.0927
+      },
+      "baa_lvl": {
+        "first": "1988-01",
+        "last": "2026-09",
+        "months": 465,
+        "cash_share": 0.258,
+        "delta_pct": -2.901,
+        "p_a1": 0.7677
+      },
+      "baa_chg": {
+        "first": "1989-01",
+        "last": "2026-09",
+        "months": 453,
+        "cash_share": 0.397,
+        "delta_pct": -3.234,
+        "p_a1": 0.5188
+      },
+      "icsa": {
+        "first": "1970-01",
+        "last": "2026-09",
+        "months": 681,
+        "cash_share": 0.388,
+        "delta_pct": -1.393,
+        "p_a1": 0.1542
+      },
+      "sahm": {
+        "first": "1948-12",
+        "last": "2025-09",
+        "months": 922,
+        "cash_share": 0.156,
+        "delta_pct": -0.819,
+        "p_a1": 0.2918
+      },
+      "vix": {
+        "first": "1992-01",
+        "last": "2026-09",
+        "months": 417,
+        "cash_share": 0.432,
+        "delta_pct": -3.839,
+        "p_a1": 0.5635
+      }
+    },
+    "z_60": {
+      "t3m": {
+        "first": "1962-01",
+        "last": "2026-09",
+        "months": 777,
+        "cash_share": 0.185,
+        "delta_pct": -0.348,
+        "p_a1": 0.1969
+      },
+      "t2y": {
+        "first": "1976-06",
+        "last": "2026-09",
+        "months": 604,
+        "cash_share": 0.179,
+        "delta_pct": -0.15,
+        "p_a1": 0.0927
+      },
+      "baa_lvl": {
+        "first": "1991-01",
+        "last": "2026-09",
+        "months": 429,
+        "cash_share": 0.168,
+        "delta_pct": -0.8,
+        "p_a1": 0.3054
+      },
+      "baa_chg": {
+        "first": "1992-01",
+        "last": "2026-09",
+        "months": 417,
+        "cash_share": 0.201,
+        "delta_pct": -1.418,
+        "p_a1": 0.3981
+      },
+      "icsa": {
+        "first": "1973-01",
+        "last": "2026-09",
+        "months": 645,
+        "cash_share": 0.205,
+        "delta_pct": -1.218,
+        "p_a1": 0.4465
+      },
+      "sahm": {
+        "first": "1948-12",
+        "last": "2025-09",
+        "months": 922,
+        "cash_share": 0.156,
+        "delta_pct": -0.819,
+        "p_a1": 0.2918
+      },
+      "vix": {
+        "first": "1995-01",
+        "last": "2026-09",
+        "months": 381,
+        "cash_share": 0.22,
+        "delta_pct": -1.371,
+        "p_a1": 0.3228
+      }
+    }
+  },
+  "oracle": {
+    "peak_plus_12": {
+      "peaks": 15,
+      "cash_share": 0.1535,
+      "delta_pct": -0.192,
+      "p_a1": 0.160273
+    },
+    "peak_plus_6": {
+      "peaks": 15,
+      "cash_share": 0.0767,
+      "delta_pct": 0.425,
+      "p_a1": 0.052003
+    },
+    "peak_to_trough": {
+      "peaks": 15,
+      "cash_share": 0.1475,
+      "delta_pct": 1.329,
+      "p_a1": 0.012788
+    }
+  }
+}
