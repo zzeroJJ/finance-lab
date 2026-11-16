@@ -1,0 +1,21 @@
+{
+  "experiment": "r003",
+  "prereg_commit": "dc63d29",
+  "seed": 20261116,
+  "false_positive": {
+    "paths": 200,
+    "x": 10,
+    "rate": 0.08,
+    "pass_band": [
+      0.02,
+      0.09
+    ],
+    "passed": true
+  },
+  "detection": {
+    "oracle_blocks": 42,
+    "p_a1": 0.000853,
+    "threshold": 0.001,
+    "passed": true
+  }
+}

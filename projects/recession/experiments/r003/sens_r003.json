@@ -1,0 +1,42 @@
+{
+  "experiment": "r003",
+  "prereg_commit": "dc63d29",
+  "x": 10,
+  "rows": [
+    {
+      "variant": "기준(12개월 블록, 월별 FF)",
+      "delta_pct": -3.2512,
+      "p_a1": 0.682
+    },
+    {
+      "variant": "6개월 블록",
+      "delta_pct": -1.0706,
+      "p_a1": 0.1407
+    },
+    {
+      "variant": "일별 ff_factors_daily",
+      "delta_pct": -4.4202,
+      "p_a1": 0.6837
+    },
+    {
+      "variant": "총수익 지수 낙폭 신호",
+      "delta_pct": -2.3721,
+      "p_a1": 0.4689
+    },
+    {
+      "variant": "1950-01 이후",
+      "delta_pct": -4.24,
+      "p_a1": 0.9305
+    },
+    {
+      "variant": "1929-01~1957-02",
+      "delta_pct": -0.7506,
+      "p_a1": 0.1775
+    },
+    {
+      "variant": "현금 RF=0",
+      "delta_pct": -4.4949,
+      "p_a1": 0.6292
+    }
+  ]
+}

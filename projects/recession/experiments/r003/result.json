@@ -1,0 +1,69 @@
+{
+  "experiment": "r003",
+  "prereg_commit": "dc63d29",
+  "sample": {
+    "months": 1173,
+    "first": "1929-01",
+    "last": "2026-09"
+  },
+  "x": [
+    10,
+    15,
+    20
+  ],
+  "primary_x": 10,
+  "cash_months": 12,
+  "cost_one_way_bp": 10,
+  "null": "circular shift of exit mask, exhaustive 1..n-1, no seed, plus-one p",
+  "rows": [
+    {
+      "x": 10,
+      "cash_share": 0.4297,
+      "n_blocks": 42,
+      "delta_pct": -3.2512,
+      "null_mean_pct": -2.7301,
+      "null_sd_pct": 1.1895,
+      "mde_onesided_pct": 2.9583,
+      "p_a1": 0.682012,
+      "delta_per_cash_year_pct": -7.5667,
+      "block_minus_unconditional_pct": 0.9067,
+      "cash_months_in_nber": 159,
+      "nber_share_of_cash": 0.3155,
+      "switches": 84,
+      "p_holm": 1.0
+    },
+    {
+      "x": 15,
+      "cash_share": 0.2967,
+      "n_blocks": 29,
+      "delta_pct": -2.4935,
+      "null_mean_pct": -1.8848,
+      "null_sd_pct": 1.0816,
+      "mde_onesided_pct": 2.6899,
+      "p_a1": 0.716113,
+      "delta_per_cash_year_pct": -8.4049,
+      "block_minus_unconditional_pct": 1.5039,
+      "cash_months_in_nber": 120,
+      "nber_share_of_cash": 0.3448,
+      "switches": 58,
+      "p_holm": 1.0
+    },
+    {
+      "x": 20,
+      "cash_share": 0.1841,
+      "n_blocks": 18,
+      "delta_pct": -1.8546,
+      "null_mean_pct": -1.1696,
+      "null_sd_pct": 0.8703,
+      "mde_onesided_pct": 2.1644,
+      "p_a1": 0.804774,
+      "delta_per_cash_year_pct": -10.0715,
+      "block_minus_unconditional_pct": 2.4292,
+      "cash_months_in_nber": 80,
+      "nber_share_of_cash": 0.3704,
+      "switches": 36,
+      "p_holm": 1.0
+    }
+  ],
+  "verdict": "정보 없음"
+}
