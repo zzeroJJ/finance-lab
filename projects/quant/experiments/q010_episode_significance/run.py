@@ -144,7 +144,7 @@ def main() -> int:
         den = sqrt(max(1e-12, 1 - g3 * sr_d + (g4 - 1) / 4 * sr_d ** 2))
         stat = (sr_d - sr0) * sqrt(T - 1) / den
         dsr[f"N{N}"] = round(Phi(stat), 3)
-    out["dsr"] = {
+    out["dsr_level_sensitivity"] = {
         "sr_daily": round(sr_d, 5),
         "sr_ann": round(sr_d * sqrt(252), 3),
         "skew": round(g3, 3),
