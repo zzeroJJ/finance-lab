@@ -72,7 +72,9 @@ def walk(a, b, path, out, tol):
         return
     if a != b:
         # 등급 문자열은 재적용 결과다. 재현 판정과 섞지 않는다(사전등록 §4.1).
-        kind = "grade" if path.endswith("/grade") else "val"
+        # grade, pool_grade, *_grade 처럼 등급을 담는 키를 모두 등급 차이로 센다.
+        seg = path.rsplit("/", 1)[-1]
+        kind = "grade" if (seg == "grade" or seg.endswith("_grade")) else "val"
         out.append(dict(path=path, kind=kind, old=a, new=b))
 
 
