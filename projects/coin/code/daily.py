@@ -36,10 +36,11 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(os.environ.get("COIN_ROOT") or
+            Path(__file__).resolve().parents[3]).expanduser().resolve()
 WORK = ROOT / ".cache" / "daily"
 RAW = ROOT / "data" / "raw"
-CODE = ROOT / "projects" / "coin" / "code"
+CODE = Path(__file__).resolve().parent
 SINGLE = ("R0152", "R0131", "R0192")
 ENSEMBLE = ("R0283", "R0284", "R0285", "R0286")
 SUPPORTED = SINGLE + ENSEMBLE
@@ -397,6 +398,12 @@ def main():
     a = ap.parse_args()
 
     names = list(dict.fromkeys(a.strategy))
+    need_sleeve = not a.core_only and any(
+        n in ("R0152", "R0192") or n in ENSEMBLE for n in names)
+    if need_sleeve and not (RAW / "um" / "kl").is_dir():
+        sys.exit(f"cross-section sleeve data missing under {RAW / 'um'}.\n"
+                 "Run fetch_um.py, or pass --core-only to drop the sleeve "
+                 "(not R0152 as graded).")
     # resolve user paths before the cwd moves to the scratch dir
     if a.out:
         a.out = str(Path(a.out).expanduser().resolve())
