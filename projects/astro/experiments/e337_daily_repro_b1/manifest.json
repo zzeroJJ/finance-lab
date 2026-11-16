@@ -1,0 +1,406 @@
+{
+ "source": "github.com/zzeroJJ/ai-memory commit 25fcbdf, projects/astro/experiments",
+ "note": "후보 50건. run.py 는 원본을 그대로 쓰고 고치지 않는다. sha256 은 25fcbdf 커밋본 기준이다.",
+ "candidates": [
+  {
+   "id": "e61",
+   "folder": "e61_day_of_month",
+   "run_py": "07c70c5faf122b6f334245835a4f61d17b4f9ef9ce42b9fb0358e8137c441835",
+   "result_json": "750cd50f9528c3f6b0be5ca131e3ea7521ef7e6184866af960dfad460fa623e1",
+   "prereg": "39acaf7a0d92bea18aed3ef7d140865304eea8371a18ba6537ee65ebf0d4536e",
+   "selftest": "b3fd8fd98b35c5748b507d89fb8bf1f1ff2e90cf35c2b53656ffc807f5a6365f"
+  },
+  {
+   "id": "e63",
+   "folder": "e63_mars_saturn",
+   "run_py": "ea2d78396fde3586277a7d64575f1a6e5ea66140c6d2e8fa1ac307e9c3a2cebf",
+   "result_json": "eb1c1b09eff5a9cd2144c45c57e1f8f1685e1b6330ea46867b6d4f725f1bd75a",
+   "prereg": "a1c2b6c29ebd380bcc8ba432a6945485e3645c8da4ab551d67b19534816dd235",
+   "selftest": "3ff9b32f490c5a7fd1a76731bdd429d08949ec3c790881f85a248e224dc4ddb4"
+  },
+  {
+   "id": "e65",
+   "folder": "e65_retro_shadow",
+   "run_py": "1b52bf1a6146ba53e1903ef52ff4f3d4cdc4951eb1404b141b16db69005c34c7",
+   "result_json": "bb70c2345556bb275efc27d00cd486bdecb807fad47fe588b6597a85f3595942",
+   "prereg": "bad00a6da96489d64287749e6e977d97f5550d7a1b6d945fd388f53904c70690",
+   "selftest": "4a466380b93971bb49b543dde9d49c4bdef4097f45e83200d8890a61f5cde459"
+  },
+  {
+   "id": "e66",
+   "folder": "e66_month_of_year",
+   "run_py": "44b0a8f935b41200d5e48af57fa673df77e16a146494fbdf74080e8047ee5149",
+   "result_json": "e0da193c4f26124e7b7f6e8dad5cae4a3e787384ab2c258c291f74cfcc80ee2c",
+   "prereg": "c3250b0fef38dcd13421eda3dc3901d146b36816dd7df9c997e327b435ac2c2b",
+   "selftest": "064c9693da636985d14d3f31ec1670e93509f2cf68a50a57b186611b7a4a1143"
+  },
+  {
+   "id": "e67",
+   "folder": "e67_sun_decans",
+   "run_py": "0d3ebda8c8c115e7f97846f9c3dd1e49eb734e5b19611e636c0f7e6594b67a4c",
+   "result_json": "f414608bb63bfc9abe078e9c63f2b30dcf6cac7a597d968debcd321ea1a6cf4d",
+   "prereg": "0eace3cf00b4c1355943b47303a84127cce218aafb2086ca7e6a76d0507bc419",
+   "selftest": "8809bce3d08aaddfea5bdcb35131d35e1e76dedb312459fe8b61541ee7560727"
+  },
+  {
+   "id": "e68",
+   "folder": "e68_planet_ingress",
+   "run_py": "4d97f0ea6b8f0c2ecd89bef04b3a52781b70ca1685bcebd4aa381d9ced412de2",
+   "result_json": "b1e3a7887432459f67a2044f9abd38c8d484a26bdfb743232090e563521c3928",
+   "prereg": "5bcb591b2f826e2b291ffbc4e396d6138ee5cb6ad11a019bcb3bd63f868dd411",
+   "selftest": "d762827450c0e7ef418bf8808afaa1e657d16b52f20dbcc4d6d8661e70c12cd5"
+  },
+  {
+   "id": "e69",
+   "folder": "e69_eclipse_windows",
+   "run_py": "f99498de82dbbf79f026ebb215b562534dff54c56a9da19cc86c6893ae065112",
+   "result_json": "74394fa739864d87e135fb2f1c99d70e1cd5889f294d40074989e43474d98aba",
+   "prereg": "9cc22eaddec73c4b35dc487bc92e196e4a634b4f84669b293c18a2f80345cd32",
+   "selftest": "8ccad5b6030836284850efa6035b57ac620662e44a872bae2bd577b812401c47"
+  },
+  {
+   "id": "e72",
+   "folder": "e72_sunspots",
+   "run_py": "67b01a47b8f3b6545d241c327cf0a1a7c7ac3e7d5e3d609ce7799a6a4c617231",
+   "result_json": "38e632fb0d37a9dc4532f429d4fb4e5b013bdc954520374e6552783a17f2b750",
+   "prereg": "3835b9174a625f79abd99810032b97c96391845165ec832f751097e048c177dc",
+   "selftest": "56e14505540e9eabc0a853c72ff7221afb55f3f9ccb53b3f0283e64ad8abf6c8"
+  },
+  {
+   "id": "e74",
+   "folder": "e74_dow_lunar_weekofmonth",
+   "run_py": "9a6368b87c6c877f7708b878481c86d1b20334781fd4be78ec39cb333152ef70",
+   "result_json": "60f858e9d00805153784410cd442425beda8dd4f21c29290d3a691d590f17f02",
+   "prereg": "89ae62a62f4302b9a0866421ccce2cde9d1f9db3f1ffcb168ce521e15124d642",
+   "selftest": "435668e27f342b31675ceaf639146b79a4e2f9f6522e5c1dfa1c99528af6d4ac"
+  },
+  {
+   "id": "e75",
+   "folder": "e75_total_return_clusters",
+   "run_py": "61deba3bdc4fd89215a6021bbb5e24c8feea3a0f4b6955cc96194a3250b500a3",
+   "result_json": "66e67d5f0aa1ad2af5aaa95d111822e7420780a6e37a7d06438a65881cf5d4f2",
+   "prereg": "fdb76bfc0f5b8643509d00b9d530f40bc5b1ccb44f8376b630b2dbb8ad439632",
+   "selftest": "3ea68f0ed0d4d7777fd7d73f4dea6404b5c5ea5226f4bea78b27e6c889bb43bb"
+  },
+  {
+   "id": "e76",
+   "folder": "e76_calendar_scan_baseline",
+   "run_py": "994636784df3365538f119c72cdbfca506039ed692cc4f6bf23d32239e8b5c6c",
+   "result_json": "f05e76cd27be7a98d0fa82b0014780df9a42aeef437917882467c99711153745",
+   "prereg": "b7384875e2bdffdb120468ab31b501ad936bc0147567d06705cec123702c1ac6",
+   "selftest": "361ea6a9d858685fb7d41a7e45a2d5c48e88d14028c9e61054bcbbcd8acce32c"
+  },
+  {
+   "id": "e77",
+   "folder": "e77_clusters_fx_commodity",
+   "run_py": "3178c1658212cf1bbcf6fde94ba2dacbdc132147a6d5154fbad3a2d70c0ed17a",
+   "result_json": "e8a4e1cd0e5477429cfc1cdbf1c3e3924ec8dc72492dfe9f468df7badaa290f5",
+   "prereg": "e5a386c1ee1a500242b2130a389259c82785e4c3bd56ba92fa5b236c8dfdb3bd",
+   "selftest": "c133cd53335b20387662d7de1cf5b3709ec953d275086425e7a1237344407282"
+  },
+  {
+   "id": "e78",
+   "folder": "e78_clusters_unseen_markets",
+   "run_py": "a0604a3b7cf6324cdf6f78bcd01a3d35959935fa84f531d2a0d89de58effdd70",
+   "result_json": "37274f30c2796954b3564a10011f7d1586ab9198fdf8a918333d98960290219a",
+   "prereg": "1a56fe2e7ad75cb399cb1dfb513b7e9cba5a311ff68e1ec3a1a2cc225c6cc744",
+   "selftest": "827042d0ec6f5fa5b6666a1283f12f1d2286e57ec87330ecf10528fb827e164c"
+  },
+  {
+   "id": "e79",
+   "folder": "e79_joint_clusters_regression",
+   "run_py": "266b3d9ef969dcae6346a31e52d8da137c6edd893241b1ea116f920078616649",
+   "result_json": "f09d5d93570a42fef633ee9c7b0632665a9f5573988062cf71dd6609a8be9cc2",
+   "prereg": "5722984fa0818d1068e2ade06f9fe7be1d5bc618a2908d3115fdc33d9f5c9c99",
+   "selftest": "cfba6ad83a22a02180af6900614b6345ac310df0ee8867bcb4a0fa83bec4ec23"
+  },
+  {
+   "id": "e80",
+   "folder": "e80_calendar_variance_explained",
+   "run_py": "962d5af93e1a6cd90f38eda7214e2cb09942a83a922d6052a17eb9a6b763f80c",
+   "result_json": "e8c71bbc3c5702c1a987328ae1ac8d5c1b8f22f3941a91d6a950c8413cd56947",
+   "prereg": "42dc0c734ce79d56d1663bff9d911dfa3d97291e99f316dfed598a18d0e4f138",
+   "selftest": "224e88bfc828fd1389913634c3f6120c6ec2c58e688c62743fec19c634756c0f"
+  },
+  {
+   "id": "e81",
+   "folder": "e81_leave_decade_out",
+   "run_py": "0719e43262f9c03d0a146f7cd4b74fa1c37bac065b2dcb5928239de44721701e",
+   "result_json": "f50db16fa2208ffe9bedeb98183b4aad135b33c2aaffc2ca5b5ca546af4792ce",
+   "prereg": "d2374b6a7211d2b4f8a3f23369f6311c0464f62f1cc54f7a0c7b1cdc6871b925",
+   "selftest": "bff33441227cb33a0adb35d6e1169fe26b32b00ca3ff7964a3a36def1f2daa65"
+  },
+  {
+   "id": "e82",
+   "folder": "e82_bonds_gold_clusters",
+   "run_py": "6263f74f48e3b01c9572ae4c823eaa5eff105fb15fbd7efae4ee6dfd9654d3b0",
+   "result_json": "2a157891cfa3a7943141e6ca43bc9132356a00104f37eb8aaf6562c4872ffa2b",
+   "prereg": "054e39a0a565df2a4621f3128e7eed8ce8020daf76fc2905d31ebf129904fe37",
+   "selftest": "8723e83b24d359f22bbc0015598891958dbd913ef2fe00c949847073ae0e3ee1"
+  },
+  {
+   "id": "e83",
+   "folder": "e83_d01_jul5_decomposition",
+   "run_py": "d5ad0406c71ea1ae545603a3ca120aa93fb12aeee02d5e6630e7cef35bfbe589",
+   "result_json": "9129f6bc9765213eecbd2f60932d41aac85751d3255b33dc9df93205536ffc61",
+   "prereg": "f6eda6fe0131af35678f921c4a6c5cab06936a7ba8a7e18a3e5fe89226325508",
+   "selftest": "cac1d514d1989822eac72011b4cd3bcb0a0fcfbaf3e8725de7e478c5506a9fcb"
+  },
+  {
+   "id": "e87",
+   "folder": "e87_jupiter_saturn_sign_return",
+   "run_py": "fb23a5571a3367ea477354a48a79c8e86bb405e8ef582f60615f33a5fbbd8a5d",
+   "result_json": "70fa23cf28e59358dcbbbc789f54f7901d1cdf302e51da1fd998a7035d0eb61c",
+   "prereg": "dd0145f3ba397033671aedab9a15c580a9428a7d1ebcb34a6bd9de33e14bc094",
+   "selftest": "d671563c6ceec26c1b6e51625efa520e733998b92bdb872ee74b736a6b45b53f"
+  },
+  {
+   "id": "e88",
+   "folder": "e88_presidential_subwindows",
+   "run_py": "5e27136d6e41a3e0b7626df06818add5693430e7490303070e2a9bdf99b1c748",
+   "result_json": "063b00cafb443f943c6eecbc646b6c1dd4b02a0ac0f37e999ffc9020275cc6dd",
+   "prereg": "95d791c8fff9ad897ee2c9e47567deb060ba0405b70173e4ff5fec685bc51691",
+   "selftest": "73069f8c27acea39997170767a05563e059066c0219d332181279a7db9b9d79a"
+  },
+  {
+   "id": "e91",
+   "folder": "e91_lunar_node_sign_sector",
+   "run_py": "3bb636c10fd93c53fa330e46da4900cbf7d8ef9104c891b87da3f9df677ce991",
+   "result_json": "e1679fff91e32f1596001889233294027e7aedcc35973b64003d97af27611a96",
+   "prereg": "d7e78fd3e3a98256236cefefd533b3d13610e7062433478ca1b956b515ab7fb0",
+   "selftest": "5d7e68af1f02fa5c2b8df4b8c4caa7c62f600c89fe113a79fb5efc2a220678f4"
+  },
+  {
+   "id": "e93",
+   "folder": "e93_year_splits_clusters",
+   "run_py": "97a1f44f121bbe1878ed6daebb90c62f9df8c2e1356e132dbd506263126c7e27",
+   "result_json": "4924a13e8c5d401292fa07cef1ce1549301c612d37fb4204b4cccf49d901e9f7",
+   "prereg": "71ecb097a66f8643fb04dcb1a6872b08f345a779060afad30d4aa9c6acdbbdd0",
+   "selftest": "bd2c4c22548f4842effea435f8c29cf84819fc1598c56efe69bf6f164128305c"
+  },
+  {
+   "id": "e95",
+   "folder": "e95_fomc_decision_days",
+   "run_py": "5660c6d0a3268205ca3a2d584228818d89631f6c76001ee37819886a8d3c984a",
+   "result_json": "672e35e31dd2f808c90421dc02ba190883f3e330b9a4593a2cb760c9b1b9c254",
+   "prereg": "9a58f339ca43b3c398df75b234530f2cbc66fda1c936631b2a99fc523ca5ae03",
+   "selftest": "c671bf90839fc77164d86197a8a3d89bd525f74a13a9f1c26727a21994e2477d"
+  },
+  {
+   "id": "e99",
+   "folder": "e99_mars_venus_sign",
+   "run_py": "ec07e85db084481a77068ad27f965bf02930e77215048bca0114c9387dbd16e4",
+   "result_json": "53b43375c9f7e4debebd16018d774341f4e79d6ca05bd7be2b3e3d3226d0a643",
+   "prereg": "13d5c322b58cbc4cbc545e5031f69ccbdb9625ccc17fd45bc6603636a1f86896",
+   "selftest": "f37b51e16cdd2e8df412635b5a1bc6d1550906ff9b9d0fe8a044119ea16105c0"
+  },
+  {
+   "id": "e110",
+   "folder": "e110_crawford_mars_uranus",
+   "run_py": "8fd98f96abf2a43536760ea964a47942a84c407cc1a79bcba21296fc5a43226d",
+   "result_json": "e48ae3b67983a84c5d2cdee8731b127341a408fe834d885ab2f7bd3be5a2bee0",
+   "prereg": "a2522d66899f170ab644d68176bb9ca7eee210ab4b323806823574e21d89b3d6",
+   "selftest": "0615c80c671ade29ba1c9822ebfc04ce7af7201e935a6d1ef437298c0acf5d68"
+  },
+  {
+   "id": "e111",
+   "folder": "e111_crawford_mu_followup",
+   "run_py": "51ab79210822c61b599428e5f290c73e9dd1b570c81d4ade9eea41b3c402d5ae",
+   "result_json": "5f4245c531aabe41e7530424a3139f922ac938fc802a3cebbcf1a8c2c6bdea67",
+   "prereg": "d88d732fa92e0a27f5623a160998a98a59084a3a13c3033fd478473b9ba1d0c6",
+   "selftest": "23e3c67af40b5f8960614c128400ce396810c8d711815e997c772f0dac3a4a29"
+  },
+  {
+   "id": "e123",
+   "folder": "e123_kamstra_dst_weekend",
+   "run_py": "baef7fb39bb08b61df045ba73336a1d618ac618fa4fe0deb7817a4eb2b725ff2",
+   "result_json": "e230e77f52455b5030f48ffdddaf04bf2847182680c47aef924cfb14aa54ab4b",
+   "prereg": "3401885687da3a29e14fd3741431b2c2c4b9c3a1e161d07cd2254b9696b7dd5f",
+   "selftest": "060640c038c1e9f7e024012afe80e6958576ea94e1d7d530f63d169de268b3a1"
+  },
+  {
+   "id": "e129",
+   "folder": "e129_mull_sun_moon_aspects",
+   "run_py": "636e4267af85620b0a07980d63ff6c913d2adcf3f41bca4966a28d9e9e90aeb3",
+   "result_json": "85d76b5586576c1a9ba3dac3acc0a9a4f45f7788f0cb0ca363050d7598992a08",
+   "prereg": "d6fd5ad020104914c63c329939ab36f8eaa4c622fbcee1efc0024690e744250d",
+   "selftest": "642043c601676dc374db67e2db8d340d81faa55127eec59e6de0d2b0a678d5ae"
+  },
+  {
+   "id": "e134",
+   "folder": "e134_nyse_mc_bayer_9_20_34",
+   "run_py": "51207fd96a995ab9f4a1c598e5850f7f4d5e03bea975fbde49d8d179eafd717f",
+   "result_json": "3a989f0e6faf3d36b908aae9a92fe850a95f61b9a77fe9bd719facb099c9574f",
+   "prereg": "c097b9ced489535371637975d51e9b278c13cfbd02d0d3c67c515e2e6d4815cb",
+   "selftest": "592825cbc4f08552869a06222b38d0b0d44bba72252389ed9f4f1636d512d813"
+  },
+  {
+   "id": "e142",
+   "folder": "e142_lny_vs_generic_holiday",
+   "run_py": "f0de0d31eb69469fe27bfe495c44c1efc3a27dc295c7fe00edb27dd01782afd8",
+   "result_json": "0c67d31e9625b949e4dbef943b26604037817ec33b077593c861a1c10b5dd1c8",
+   "prereg": "cd5e1ad738d219d7db5796e073cdd9c2310f276b660c54081bb5c56dba9180f0",
+   "selftest": "e6318c6c502a9bceb73911cb16056c0be4e9ad870204943d1560992259d13259"
+  },
+  {
+   "id": "e144",
+   "folder": "e144_kamstra_sad",
+   "run_py": "3cc64bc6940431d5b25417b48f164082875f336d3d3321049ff59dd5de3ce6e5",
+   "result_json": "3395e7324cfb823dcf7eb8c519dfe23df3764998c757cff977044e6797f02267",
+   "prereg": "27e8dd6b552c677598f03b0ee5fa58fbfbd58b9eebe05b656da1c9185ff521e2",
+   "selftest": "2e35e82fd244d55150a11ecee14cffb63e40c7ba43ae9ca3393d60b5105d705b"
+  },
+  {
+   "id": "e147",
+   "folder": "e147_kaplanski_aviation",
+   "run_py": "f28a68c385d457e80d631f6889deff74eb3bae15b3efeb288fffda4e3b2c1ae2",
+   "result_json": "66b7727fa5d6d50cf34a3371b24874e192de36941091c8b169ec09a6188794dd",
+   "prereg": "588b2d08331d0ffffcbd86c80686b15104cbd7ff435fbb4cbf07dfd36df520e4",
+   "selftest": "846372e6f65aa5edbe333f27eacce845c91ce14d9ee6a7869cdb5b25c2a727eb"
+  },
+  {
+   "id": "e158",
+   "folder": "e158_french_monday",
+   "run_py": "fe8bdc02eabb26827fb8f3478a201c51087a012e388e412711b026c87e082718",
+   "result_json": "6b56c917d9e18f70efd230256dc5e915555f6b35d50cdd5a2def9788eaa518cf",
+   "prereg": "d28dff1c8c8ba0fcacaf0769284420cbebd91e8e045ce943b406f2532a0dcbbc",
+   "selftest": "2dd56489698243f7d0dbea3e9e1ab10a8ae17c7e2bfa7aa0c53c124546b89947"
+  },
+  {
+   "id": "e166",
+   "folder": "e166_tuesday_asia",
+   "run_py": "8a2f9315b90c8a34dc999160f267f4e7187c9962a58a8d3f53ab8ea1b0268d91",
+   "result_json": "5c60682a11f1f0c3f59181df7d44933ca5e7f32438edd561997121345fddbff4",
+   "prereg": "96a673c12d11ccf3dce165aa7e7a8c5ef6161fa358b3c9fa0d5d43d063ad7c1a",
+   "selftest": "2e58666e41b7e0a21668ff255e3448ac64285451337c40b581140507fbc36ae5"
+  },
+  {
+   "id": "e169",
+   "folder": "e169_penman_quarter_half",
+   "run_py": "4c018ea109d7724b322f531ea6d6c559fd04f3cd787d7ab8a5c397440d23427b",
+   "result_json": "1b7a0916acb4aea3ca7a0920b6709cbe5d3eef4ea98ac6dac95afe896bacea8b",
+   "prereg": "1b54651d550bdfd7bb2b302d68f671a632d83d4e421873bafa06a6090cef5137",
+   "selftest": "24b6cf78364c6597ebf4a9d403048b0c3c312cd4084d92e28e18dc7f68cd2982"
+  },
+  {
+   "id": "e180",
+   "folder": "e180_dash_for_cash",
+   "run_py": "76be66c2bd1f9f25b1c54eadad3b54063a66f279e0b15f5ac8f64f67bcda2a65",
+   "result_json": "b518c7bf45e5e78c7f0a46de881390b330971726349b0f4804e3fc4bc1020551",
+   "prereg": "e523c3e8fcd7a860304f3441d602ceefec61d5d9ede115aa44b8d2c782fa154e",
+   "selftest": "23994810100eb3de12dcb306100210d94f469dcc367c41b49490d061facc8e6b"
+  },
+  {
+   "id": "e182",
+   "folder": "e182_nontrading_autocorr",
+   "run_py": "8f26cea30fbcc9d25753fd87bf5bc35d6adfc16832207aafd97474cc3f7a100b",
+   "result_json": "74867c70c1d7bf39e47ac40d18eab07668eccdad3108dd0c5c57d4ea8b842bf1",
+   "prereg": "8e41f6ae49c406ddda486891aa3210166ad9dd221faa4566daa07c4e841385db",
+   "selftest": "af8c090618d70b61d5ce75fe36f01ca9c7517bf2aa76a1f09309ca79aed94b70"
+  },
+  {
+   "id": "e248",
+   "folder": "e248_monday_volume",
+   "run_py": "cdb31f885ecdcc314db5d58f366bf6ab66f05960645804dbc16db9d2b1cc45ef",
+   "result_json": "36016e4e5b2bfaa706cfca4de55e300c1ddd67995d5f8d692c5f7d0c5e809e81",
+   "prereg": "9e66e764e0dacdb8de1e227a08c4ea72b87708f01095dd2a4069fa8b43021636",
+   "selftest": "439b24b9974df2f9cd18292874e3d1813df7ee835d8f6ae5dc5a2ef01995f56c"
+  },
+  {
+   "id": "e249",
+   "folder": "e249_preholiday_volume",
+   "run_py": "0a95cfc3a1771788ac36169d58f894efb517380049e5c6ddd94351339005dd8b",
+   "result_json": "c5b82ff8998ec6e09bbd1aab1f98ad423de0bdfde1a31e9efd13847687f8fcea",
+   "prereg": "9b7e340efc07403e05876755950347aff5ca744103d17b3ec7d90ba457f3dd71",
+   "selftest": "9b9e56b5ad5945a662e69d065e1f916528b032f72c83b6840b8ef69418c3117b"
+  },
+  {
+   "id": "e253",
+   "folder": "e253_prehol_vol_nohalf",
+   "run_py": "aff49dda076fee43acd599a302a76809f57f0043f38dfac907abe777caca0158",
+   "result_json": "6bb48f0600b8b1255e0dbc87d3010bec9ccf1ed25bffeb9d0b510007d0cbc6f4",
+   "prereg": "9287256cd6874e71caa4d26461c78f35d3eb378713a57b5bf29f512d2692f278",
+   "selftest": "42eebab8eaecf837faa4ffd4e1d2644b9a4ed10a2bb196a6d0e0637fe9783303"
+  },
+  {
+   "id": "e255",
+   "folder": "e255_dow_vol_intl",
+   "run_py": "75f5984968ab7831250939228dfb700672916632936b2da8293fdcd8d043c41d",
+   "result_json": "9580387983cef6c9cb118507f57c7ec86617039684d26ccb57f579fda542ba18",
+   "prereg": "88f06a3848ad635959358fa4a135a595f307b2e4c9509c4e1650e018f0eb35d1",
+   "selftest": "fb45c4396182c5f8a5b5e89aa8563bca1973d49a62c88394f1c370257ac02593"
+  },
+  {
+   "id": "e264",
+   "folder": "e264_prehol_vol_intl",
+   "run_py": "cd601efff9f11b51e39416926d5982f15508dbdc7c2081052e3bf806665fce74",
+   "result_json": "cdc7ee387936c85403d6ed2d5170dc880a1553edfc6dde66e178686fb22c9641",
+   "prereg": "a49199a8eb3ae3bd982c965f9b636f8e3c061d07d00e58dd753a77021758fbea",
+   "selftest": "e24f3761664904556801be7c648e92395ba95452a253a28d96822d9baa616d17"
+  },
+  {
+   "id": "e265",
+   "folder": "e265_tue_volume_intl",
+   "run_py": "c1657f023e8276c819a05d0daa25f17de6cdf5a2d5546aa56555bbf2aed44c86",
+   "result_json": "8d4635a894f8a4a2e2e5a8e83c5ac3060d401d02f77f740315e8269067b9b210",
+   "prereg": "1aa99d339cf05f6e8b497dd762bab516b47118e381b751ccbd6ca54209161883",
+   "selftest": "cd92c869ef9c3ba7dc8a4a07a219e164b40c4bb92030d35edd98e0031d4e2a41"
+  },
+  {
+   "id": "e267",
+   "folder": "e267_fomc_day_volume",
+   "run_py": "2ddd2a1f94733c45eef6e1aba6ffd219204ee441d8772335eabd92858ee4eeb3",
+   "result_json": "d5e0e5d739c3e5ce5622df4207d921131c5b791b6c9f4a1b2f932bba90d1da43",
+   "prereg": "b7fa560d7cd72eb920340f38a3902d90482e3200b8a1fe898ac0a6afedf52594",
+   "selftest": "7e1614349e0e6b5570fd5b6c263de82546ac5a2166cacd2af0ea725e250d34ee"
+  },
+  {
+   "id": "e305",
+   "folder": "e305_cox_peterson_bigdrop",
+   "run_py": "e4f178e1b28d37e81ba0d25401737b86adbd8d3cd9034b8330870f6bf5cd4b82",
+   "result_json": "a6ad49798df99e9161adb8e66ff84a57eae8b02a4db5beff198033631a029cf9",
+   "prereg": "3ba93428b87da012930a2f8d51e4130b4f49d47b8fc3e6176f5986d03fcc893d",
+   "selftest": "408a2b42373bd2db6dbead11737ce2eeef3e655a979535960bf0ee4ff81837c9"
+  },
+  {
+   "id": "e311",
+   "folder": "e311_tradable_retests",
+   "run_py": "4ab374ad884763ac5ee2d7b21c3055afbb1de2ff2faa380bba6f57a7eb36917a",
+   "result_json": "d1bb906f5e10e9acde6eab5da23659b66111477fbf864290f7c3de24beb96770",
+   "prereg": "c8e43073c62bc31e29fd15ff3454ba15c9def17f8616059db78a9ec90b4348ef",
+   "selftest": "6a81df3963d68ed1e9b22e8d528b4aa3c1f2fa32d0900ff56fba0d3785ed6796"
+  },
+  {
+   "id": "e320",
+   "folder": "e320_hillenbrand_fomc_yield",
+   "run_py": "9cccf980a9437504468a7954722f49e7e15a1ad99b9ff07d1928635695bdbe5c",
+   "result_json": "381fb142d91f30aefc8fab0c018ccf72fcb65dfe6783e747a5f385a2c743b9b8",
+   "prereg": "13fa5cdd74c948b7003e253857f6b06314b22cef6533fd58130c6306fe0c5ca0",
+   "selftest": "2cd25c25009db96c831f499f37edd4208e188d71bb03a31938052376fafbee31"
+  },
+  {
+   "id": "e330",
+   "folder": "e330_tra_expand",
+   "run_py": "817fdf189abb781cb690ca67521fe29732b2f82eda97dc208594008ef2baab81",
+   "result_json": "c0819694abfe537f317141c7a82f08d81e5fe03f204509aa9fd3d72cef105849",
+   "prereg": "e25402eab961a76233135024c5d0da1b3273f048ed7bb6ed24efabc4234fc091",
+   "selftest": "f64c0f151637b5674b7bbc9f39c0a2a15154c6f55c71344b8a3d86ec670bcb32"
+  },
+  {
+   "id": "e333",
+   "folder": "e333_bigdrop_expand",
+   "run_py": "3f5f8eaf1c343c52533c8a08b572408d1842e4fb30c8f70d883b5edb119804f7",
+   "result_json": "3c5b798175ab35b4bd0b628de5a3c06214d4103f77bd886de28ab43a92afb0f7",
+   "prereg": "bd9987c953955eaf2a1486fb0915aeb5606aca5541fad4d725d0a44ad19a3991",
+   "selftest": "001cf7733098f5d97d33a806e36407a7018dc85f75cc8e5da0598896da1f448c"
+  },
+  {
+   "id": "e334",
+   "folder": "e334_cross_asset",
+   "run_py": "f6c7ba7cc6e4eae6ce5a2e07037e14fccc5394a0db89bc3ef1c846262cfb8594",
+   "result_json": "4e3c12ef44b86a498dc5dfaa886074593991c56fa4d28accbfaf3efad4a57e2c",
+   "prereg": "e61998980b152d727850805f27363d570d91f0eee8c627e99aaf8160a73a90cd",
+   "selftest": "bb8e8bc5daae70cbe0aaf3cf3682b0fba601ead2bdcca1af6d51c9a519819065"
+  }
+ ]
+}
