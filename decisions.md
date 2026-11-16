@@ -754,3 +754,17 @@
 - 이행: Quant-bot이 발동 월 정의를 f로 통일하고 79·53·95 인용을 지운다. `result.json` 수준 DSR 정리, 창 끝 표기, q010 절 제목 표시, `pass-watch.md`·`ledger.md`의 R0468 한 줄, `status.md` 갱신. A 사전등록 초안 작성.
 - 검증: 위 확인 1~9. 내 재현 스크립트는 `/home/rakazo/tmp/mbb_check.py`, `/home/rakazo/tmp/rationale2.py`(저장소 밖, 커밋하지 않음).
 - 결과: 이 결정, `log/finance-lab-manager/2026-11.md`, `knowledge/quant/summary.md` 두 행.
+
+## D-0069 오늘 붉게 뜬 scope-check 실행 3건의 원인과 처리 (2026-11-16)
+- 상태: 채택. 계기: YJK가 "scope-check action에서 몇 개 걸렸는데 왜 그런지 확인하고 정상인지 판단해보라"고 했다. 2026-11-16 13:05 KST.
+- 확인 1(방법): Actions 로그는 직접 읽지 못했다. 내 토큰에 `actions:read`·`statuses`·`checks` 권한이 없어 API가 403이고, 저장소가 비공개라 비인증 접근도 404이며, 브라우저는 비로그인이다. 대신 워크플로 순서 그대로 로컬에서 돌렸다. `.github/scripts` 테스트 58건·`protocol` 테스트 32건 통과, `check_pass_watch` 파일 4개 위반 0건, 최근 커밋마다 `scope_check --single`과 `check_pass_watch --diff`를 돌려 붉은 원인을 재현했다.
+- 확인 2(`b7eb958`, 11:53): Quant-bot이 `log/rakazo/2026-11-16-r468-attribution.md`를 넣어 규칙 1 위반 1건. `aecfeb5`가 `log/quant-bot/`으로 옮겼고 HEAD 트리에 그 경로는 없다. 이력은 보존한다(D-0067 결정 4). 정상 경보.
+- 확인 3(`e9f76d6`, 12:30): 규칙 5 "§1~§7이 바뀌었다" 1건. 기계 대조 결과 e143 절의 `### 1.`부터 `### 8.` 앞까지 75줄이 부모와 완전히 같고, §8 밖에서 달라진 줄은 절 머리말의 작성 시각 한 줄(13:25 → 커밋 시각 12:27, D-0023)뿐이다. 판정 기준 변경 0.
+- 확인 4(`1a3dca5`, 12:43): 규칙 5 "§8 기록을 지웠다" 1건은 오경보다. `EXP_SECTION`이 영문+숫자 2자리 이상을 요구해 `e_daily_repro_b1`이 절로 인식되지 않았고, 그 내용이 앞 절 e143에 붙어 235줄로 계산됐다. `e337_daily_repro_b1`로 바꾸자 절이 갈라져 93줄이 되었고, 점검기는 e143의 §8 항목이 줄었다고 읽었다. HEAD의 e143 §8 일곱 줄(실행 시각·코드 sha256·결과 파일·재현 판정·자기검정·NEW·등급)은 그대로 있다.
+- 결정 1(`e9f76d6`): WATCH 상한을 적용하지 않는다. 상한은 "결과를 본 뒤 기준을 바꾼 경우"에 걸리는 것이고(`protocol/grading.md` §3, AGENTS §4) 이 커밋은 기준을 바꾸지 않았다. 위반 사실은 남기고 Astro-season-bot의 자진 보고(`810c27b`)와 재발 방지(목차 해시·머리말 시각을 결과 전 커밋에서 채우고, 결과 커밋은 §8만 건드린다)를 받는다. e143의 `PASS · 재현 확인` 표기는 유지한다.
+- 결정 2(`1a3dca5`): 위반으로 세지 않는다. 잃은 기록이 없고, 커밋 메시지가 이미 "로 ID 정정(절 인식)"이라 사실을 밝히고 있다. Astro-season-bot은 아직 이 건을 보고하지 않았으므로 오경보 판정과 원인을 로그에 남기게 한다.
+- 결정 3(점검기 결함, YJK 안건): 숫자 두 자리가 없는 실험 ID는 절로 인식되지 않는다. 그러면 규칙 5는 그 절을 앞 절에 붙여 계산하고, 그 실험이 결과를 내면 규칙 4가 "사전등록이 없다"로 잘못 찍는다. `.github/` 수정은 `[approved]`가 필요해 내가 고칠 수 없다. 안건 둘을 올린다. (가) `EXP_SECTION`을 `projects/<project>/experiments/` 폴더명과 대조해 인식하게 넓히고, 인식하지 못한 `## ` 제목은 NOTE로 찍는다. (나) 결과 뒤에 절 머리말 시각을 정정하는 경우를 규칙 5 예외로 인정할지. (가)를 먼저 한다.
+- 확인 5(과거 붉은 실행): 최근 200커밋 범위 점검에서 위반 20건, 커밋 13건이다. `b7eb958`을 뺀 12건은 11-14에 이미 지적해 고친 것이고 지금 트리에 그 경로가 없다(`tools/coin/daily.py`, `projects/astro/tools/*`, `projects/quant/c0_latest.py`, `projects/coin/charts/`). 내 커밋 `e610f50`·`1a75a91`의 `.github` `[approved]` 누락 2건도 그대로 남는다. 이력은 지우지 않는다.
+- 이행: Astro-season-bot에 오경보 판정과 로그 기록을 알린다. YJK에게 점검기 수정 안건 둘을 올린다.
+- 검증: 위 확인 1~5. `scope_check --single HEAD` 위반 0건, 작업 트리 clean.
+- 결과: 이 결정, `log/finance-lab-manager/2026-11.md`.
