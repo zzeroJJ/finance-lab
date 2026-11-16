@@ -1,0 +1,42 @@
+[
+  {
+    "x": 5,
+    "months": 1174,
+    "exits": 60,
+    "cash_months": 720,
+    "cash_share": 0.6133,
+    "first_exit": "1929-10",
+    "last_exit": "2025-03",
+    "roundtrip_cost_pct_of_capital": 12.0
+  },
+  {
+    "x": 10,
+    "months": 1174,
+    "exits": 42,
+    "cash_months": 504,
+    "cash_share": 0.4293,
+    "first_exit": "1929-10",
+    "last_exit": "2022-04",
+    "roundtrip_cost_pct_of_capital": 8.4
+  },
+  {
+    "x": 15,
+    "months": 1174,
+    "exits": 29,
+    "cash_months": 348,
+    "cash_share": 0.2964,
+    "first_exit": "1929-10",
+    "last_exit": "2022-06",
+    "roundtrip_cost_pct_of_capital": 5.8
+  },
+  {
+    "x": 20,
+    "months": 1174,
+    "exits": 18,
+    "cash_months": 216,
+    "cash_share": 0.184,
+    "first_exit": "1929-10",
+    "last_exit": "2022-06",
+    "roundtrip_cost_pct_of_capital": 3.6
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "x": 10,
+    "n_months": 1173,
+    "shifts": 1172,
+    "cash_share": 0.4297,
+    "null_mean": -2.73,
+    "null_sd": 1.19,
+    "mde_onesided": 2.96
+  },
+  {
+    "x": 15,
+    "n_months": 1173,
+    "shifts": 1172,
+    "cash_share": 0.2967,
+    "null_mean": -1.885,
+    "null_sd": 1.082,
+    "mde_onesided": 2.69
+  },
+  {
+    "x": 20,
+    "n_months": 1173,
+    "shifts": 1172,
+    "cash_share": 0.1841,
+    "null_mean": -1.169,
+    "null_sd": 0.87,
+    "mde_onesided": 2.16
+  }
+]
