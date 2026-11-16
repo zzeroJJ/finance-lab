@@ -97,10 +97,12 @@ def delta_matrix(mask_matrix, r_mkt, r_rf):
 
 
 def shifted_masks(mask):
+    """행 0은 관측 마스크, 행 1..n-1은 1..n-1개월 원형 이동."""
     n = len(mask)
-    mat = np.empty((n - 1, n), dtype=np.int8)
+    mat = np.empty((n, n), dtype=np.int8)
+    mat[0] = mask
     for s in range(1, n):
-        mat[s - 1] = np.roll(mask, s)
+        mat[s] = np.roll(mask, s)
     return mat
 
 
@@ -132,7 +134,7 @@ def main():
         mats = shifted_masks(mask)
         deltas = delta_matrix(mats, r_mkt, r_rf)
         d_obs = float(deltas[0])
-        null = deltas[1:]
+        null = deltas[1:]  # 1,172개, 원형 이동 전수
         p = (1 + int((null >= d_obs).sum())) / (1 + len(null))
         obs_masks[str(x)] = mask.tolist()
         # 블록별 회피: 청산 12개월 블록의 시장 로그수익 평균
@@ -152,7 +154,7 @@ def main():
                 "mde_onesided_pct": round(2.487 * float(null.std(ddof=1)), 4),
                 "p_a1": round(p, 6),
                 "delta_per_cash_year_pct": round(d_obs / max(1e-9, 1 - mask.mean()), 4),
-                "avoid_12m_pct": round(
+                "block_minus_unconditional_pct": round(
                     float(np.mean(block_rets) - np.mean(all12)) * 100, 4
                 )
                 if block_rets
