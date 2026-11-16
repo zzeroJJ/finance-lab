@@ -1,0 +1,15 @@
+{"COMM": {"first": "1986-01-03", "last": "2026-10-20", "n": 10268, "series": {"DCOILWTICO": {"n": 9524, "sd_log": 0.02822499219473623}, "DCOILBRENTEU": {"n": 9111, "sd_log": 0.027006885571549403}, "DHHNGSP": {"n": 5711, "sd_log": 0.07295301833118766}}}, "USD": {"first": "1971-01-05", "last": "2026-10-23", "n": 14000, "series": {"DEXJPUS": {"n": 13988, "sd_log": 0.006355588611278765}, "DEXSZUS": {"n": 13994, "sd_log": 0.006917066818336273}, "DEXCAUS": {"n": 14000, "sd_log": 0.004085351792695935}, "DEXUSUK": {"n": 13994, "sd_log": 0.005900391185568353}, "DEXUSEU": {"n": 6973, "sd_log": 0.005737701473844042}}}}
+C W1     n   201 obs   -4.055 dev -3.02 hold -4.17 pM 0.216 pS 0.2568 pB 0.2408 pmain 0.2568 holm 1.0000 mde 14.92 미확정
+C W2     n   122 obs  +15.178 dev 35.32 hold 12.98 pM 0.077 pS 0.0225 pB 0.0256 pmain 0.0256 holm 0.1536 mde 19.08 WATCH
+C TOM    n  2940 obs   +0.804 dev -1.71 hold 1.08 pM 0.353 pS 0.3351 pB 0.3283 pmain 0.3351 holm 1.0000 mde 4.83 FAIL
+C PH     n   346 obs   -0.179 dev -12.88 hold 1.89 pM 0.765 pS 0.5132 pB 0.5191 pmain 0.5191 holm 1.0000 mde 11.02 FAIL
+C SEP    n   855 obs   +1.338 dev -8.85 hold 2.42 pM 0.667 pS 0.6530 pB 0.6741 pmain 0.6741 holm 1.0000 mde 7.56 FAIL
+C HAL    n  5032 obs   -0.837 dev 1.99 hold -1.14 pM 0.545 pS 0.7156 pB 0.6880 pmain 0.7156 holm 1.0000 mde 4.36 미확정
+C SANTA  n   282 obs  +11.756 dev 34.68 hold 9.24 pM 0.077 pS 0.0091 pB 0.0111 pmain 0.0111 holm 0.0777 mde 12.63 미확정
+U W1     n   280 obs   -0.002 dev -11.06 hold 5.68 pM 0.973 pS 0.9923 pB 0.9901 pmain 0.9923 holm 1.0000 mde 10.92 FAIL
+U W2     n   167 obs   -0.408 dev 1.66 hold -1.48 pM 1.000 pS 0.9463 pB 0.9256 pmain 0.9463 holm 1.0000 mde 14.06 FAIL
+U TOM    n  4020 obs   -0.602 dev 4.5 hold -3.23 pM 0.765 pS 0.6376 pB 0.6637 pmain 0.6637 holm 1.0000 mde 3.39 FAIL
+U PH     n   553 obs   -2.913 dev -4.2 hold -2.23 pM 0.647 pS 0.3480 pB 0.3384 pmain 0.3480 holm 1.0000 mde 7.75 FAIL
+U SEP    n  1144 obs   -0.658 dev -0.87 hold -0.55 pM 0.750 pS 0.7896 pB 0.7894 pmain 0.7896 holm 1.0000 mde 5.71 FAIL
+U HAL    n  6872 obs   -0.206 dev -2.01 hold 0.73 pM 1.000 pS 0.8782 pB 0.8606 pmain 0.8782 holm 1.0000 mde 3.19 미확정
+U SANTA  n   387 obs   -6.888 dev -9.58 hold -5.47 pM 0.077 pS 0.0625 pB 0.0583 pmain 0.0625 holm 0.4375 mde 9.22 미확정

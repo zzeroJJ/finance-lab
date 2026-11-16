@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/rakazo/repro_b1/experiments/e129_mull_sun_moon_aspects/run.py", line 7, in <module>
+    _s = importlib.util.spec_from_file_location("e115run", EXP / "e115_mcwhirter_moon_weekday_control/run.py"); E115 = importlib.util.module_from_spec(_s); _s.loader.exec_module(E115)
+                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/rakazo/repro_b1/experiments/e115_mcwhirter_moon_weekday_control/run.py", line 7, in <module>
+    _s = importlib.util.spec_from_file_location("e111run", EXP / "e111_crawford_mu_followup/run.py"); E111 = importlib.util.module_from_spec(_s); _s.loader.exec_module(E111)
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/rakazo/repro_b1/experiments/e111_crawford_mu_followup/run.py", line 28, in <module>
+    GEO, HEL = eph_table()
+               ^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e111_crawford_mu_followup/run.py", line 27, in eph_table
+    EXT.mkdir(exist_ok=True); np.savez(p, geo=geo, hel=hel); return geo, hel
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1117, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/e111d'

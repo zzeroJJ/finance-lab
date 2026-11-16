@@ -1,0 +1,15 @@
+표본 1952-10-01 ~ 2026-08-31, 수익일 18600 (French 행 26317, S&P 행 24820, 교집합 24783)
+TR W1         n   364 obs  -22.155 dev -15.53 hold -28.92 pM 0.027 pS 0.0003 pB 0.0002 pmain 0.0003 holm 0.0018 mde 13.86 미확정
+TR W2         n   222 obs  +15.525 dev 29.53 hold 1.27 pM 0.154 pS 0.0136 pB 0.0110 pmain 0.0136 holm 0.0136 mde 17.47 미확정
+TR TOM        n  5322 obs   +8.056 dev 10.95 hold 5.11 pM 0.059 pS 0.0003 pB 0.0001 pmain 0.0003 holm 0.0018 mde 5.08 미확정
+TR PH         n   675 obs  +18.364 dev 28.09 hold 8.03 pM 0.059 pS 0.0001 pB 0.0001 pmain 0.0001 holm 0.0007 mde 9.70 WATCH(강)
+TR SEP        n  1484 obs   -8.017 dev -8.2 hold -7.83 pM 0.083 pS 0.0036 pB 0.0024 pmain 0.0036 holm 0.0108 mde 7.76 WATCH(강)
+TR HAL        n  9151 obs   +4.396 dev 5.82 hold 2.95 pM 0.091 pS 0.0039 pB 0.0012 pmain 0.0039 holm 0.0108 mde 5.00 미확정
+TR SANTA      n   518 obs  +15.356 dev 21.55 hold 8.92 pM 0.077 pS 0.0013 pB 0.0003 pmain 0.0013 holm 0.0052 mde 11.99 WATCH(강)
+PX W1_PX      n   364 obs  -21.181 dev -14.69 hold -27.81 pM 0.027 pS 0.0003 pB 0.0003 pmain 0.0003 holm 0.0015 mde 13.58 미확정
+PX W2_PX      n   222 obs  +13.604 dev 26.35 hold 0.63 pM 0.154 pS 0.0254 pB 0.0216 pmain 0.0254 holm 0.0254 mde 17.41 미확정
+PX TOM_PX     n  5322 obs   +7.134 dev 10.27 hold 3.94 pM 0.059 pS 0.0001 pB 0.0001 pmain 0.0001 holm 0.0007 mde 4.93 WATCH(강)
+PX PH_PX      n   675 obs  +16.089 dev 26.04 hold 5.53 pM 0.059 pS 0.0001 pB 0.0002 pmain 0.0002 holm 0.0012 mde 9.97 WATCH(강)
+PX SEP_PX     n  1484 obs   -7.640 dev -7.2 hold -8.08 pM 0.083 pS 0.0022 pB 0.0025 pmain 0.0025 holm 0.0075 mde 7.14 WATCH(강)
+PX HAL_PX     n  9151 obs   +3.822 dev 4.9 hold 2.73 pM 0.091 pS 0.0039 pB 0.0020 pmain 0.0039 holm 0.0078 mde 4.18 미확정
+PX SANTA_PX   n   518 obs  +14.148 dev 20.85 hold 7.19 pM 0.077 pS 0.0009 pB 0.0005 pmain 0.0009 holm 0.0036 mde 11.30 WATCH(강)

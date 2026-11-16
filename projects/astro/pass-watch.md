@@ -1,6 +1,6 @@
 # PASS·WATCH 후보 — astro
 
-> 요약: 후보 78건 = 현재 후보 51건(PASS 1, WATCH(강) 36, WATCH 14) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 51건 가운데 50건은 `이관(재검증 전)`이고 e143만 2026-11-16 재현을 확인했다(등급 불변, 새 독립 확인 아님). 2026-11-12 재적용 감사로 e334는 PASS에서 WATCH(강)로 내리고 e98은 후보에서 뺐다.
+> 요약: 후보 71건 = 현재 후보 44건(PASS 1, WATCH(강) 31, WATCH 12) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 2026-11-16 e337 배치가 50건을 원 코드로 다시 돌렸다. 16건이 재적용을 통과했고(등급 불변, 새 독립 확인 아님), 5건은 행이 전부 `MDE > δ*`로 강등됐으며, 28건은 자료가 없어 보류, e80 1건은 재현 불일치다. 목록 오기 3건(e248·e255·e265)을 정정해 §2로 옮겼다. 2026-11-12 재적용 감사로 e334는 PASS에서 WATCH(강)로 내리고 e98은 후보에서 뺐다.
 > 등급 기준: [protocol/grading.md](../../protocol/grading.md)
 > 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 52·27·무효 4·제외 8이 일치했다(D-0017). 대조에서 잡힌 지식 요약 쪽 오류 두 건은 `knowledge/astro/summary.md`에 반영했다.
 > 갱신: 2026-11-16
@@ -19,61 +19,56 @@
 
 원문 색인의 현재 게이트 52건에서 재적용 감사로 두 건을 정리해 51건이다(e334 PASS 철회, e98 후보 제외 — [감사 노트](notes/2026-11-12-e334-e98-reapply.md)). 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
 
+2026-11-16 [e337 배치](experiments/e337_daily_repro_b1/results.md)가 이 가운데 50건(e143 제외)을 원 코드·원 시드로 다시 돌렸다. 결과는 16건 통과, 5건 전부 강등(§2로 이동), 28건 자료 없음 보류, e80 1건 재현 불일치다. 등급 옆 표시가 그 상태다.
+
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
-| e61 | WATCH(강) · 이관(재검증 전) | 월중 날짜(1일·2일·19일) 수익 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e61_day_of_month/) |
-| e63 | WATCH · 이관(재검증 전) | 화성–토성 각(SOFT·섹스타일) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e63_mars_saturn/) |
-| e65 | WATCH · 이관(재검증 전) | 수성 역행 정지·그림자 기간 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e65_retro_shadow/) |
-| e66 | WATCH(강) · 이관(재검증 전) | 9월 약세 / 핼러윈(11–4월) 강세 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e66_month_of_year/) |
-| e67 | WATCH · 이관(재검증 전) | 태양 데칸(10° 구간) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e67_sun_decans/) |
-| e68 | WATCH · 이관(재검증 전) | 행성 별자리 진입일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e68_planet_ingress/) |
-| e69 | WATCH · 이관(재검증 전) | 일식 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e69_eclipse_windows/) |
-| e72 | WATCH · 이관(재검증 전) | 무흑점일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e72_sunspots/) |
-| e74 | WATCH(강) · 이관(재검증 전) | 월중 몇째 주 × 요일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e74_dow_lunar_weekofmonth/) |
-| e75 | WATCH(강) · 이관(재검증 전) | 총수익 달력 군집(W1·W2·TOM·PH·SEP·HAL·SANTA) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e75_total_return_clusters/) |
-| e76 | WATCH(강) · 이관(재검증 전) | 달력 스캔 기준선(L7·L14) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e76_calendar_scan_baseline/) |
-| e77 | WATCH · 이관(재검증 전) | 달력 군집 – 외환·원자재 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e77_clusters_fx_commodity/) |
-| e78 | WATCH(강) · 이관(재검증 전) | 달력 군집 – 미열람 9시장 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e78_clusters_unseen_markets/) |
-| e79 | WATCH(강) · 이관(재검증 전) | TOM·PH 동시 회귀 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e79_joint_clusters_regression/) |
-| e80 | WATCH(강) · 이관(재검증 전) | 달력 변수 조정 R²(메타) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e80_calendar_variance_explained/) |
-| e81 | WATCH(강) · 이관(재검증 전) | 10년 단위 제외(LODO) 최소값 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e81_leave_decade_out/) |
-| e82 | WATCH · 이관(재검증 전) | TOM – 10년 국채 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e82_bonds_gold_clusters/) |
-| e83 | WATCH · 이관(재검증 전) | 1일 효과 분해 / 7월 5일 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e83_d01_jul5_decomposition/) |
-| e87 | WATCH(강) · 이관(재검증 전) | 목성–토성 합 위상 / 목성 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e87_jupiter_saturn_sign_return/) |
-| e88 | WATCH(강) · 이관(재검증 전) | 대통령 주기 하위 창(중간선거해 4–9월 등) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e88_presidential_subwindows/) |
-| e91 | WATCH · 이관(재검증 전) | 달 교점 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e91_lunar_node_sign_sector/) |
-| e93 | WATCH(강) · 이관(재검증 전) | PH 연도 분할(구·신) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e93_year_splits_clusters/) |
-| e95 | WATCH(강) · 이관(재검증 전) | FOMC 결정일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e95_fomc_decision_days/) |
-| e99 | WATCH · 이관(재검증 전) | 화성·금성 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e99_mars_venus_sign/) |
-| e110 | WATCH(강) · 이관(재검증 전) | Crawford 화성–천왕성 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e110_crawford_mars_uranus/) |
-| e111 | WATCH(강) · 이관(재검증 전) | Crawford 화성–천왕성 후속 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e111_crawford_mu_followup/) |
-| e123 | WATCH(강) · 이관(재검증 전) | 서머타임 가을 주말 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e123_kamstra_dst_weekend/) |
-| e129 | WATCH(강) · 이관(재검증 전) | Mull 태양–달 각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e129_mull_sun_moon_aspects/) |
-| e134 | WATCH · 이관(재검증 전) | Bayer 9번 규칙 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e134_nyse_mc_bayer_9_20_34/) |
-| e142 | WATCH(강) · 이관(재검증 전) | 연휴·음력설 직전 3일(아시아) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e142_lny_vs_generic_holiday/) |
+| e63 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 화성–토성 각(SOFT·섹스타일) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e63_mars_saturn/) |
+| e65 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 수성 역행 정지·그림자 기간 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e65_retro_shadow/) |
+| e67 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 태양 데칸(10° 구간) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e67_sun_decans/) |
+| e72 | WATCH · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 무흑점일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e72_sunspots/) |
+| e74 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | 월중 몇째 주 × 요일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e74_dow_lunar_weekofmonth/) |
+| e75 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | 총수익 달력 군집(W1·W2·TOM·PH·SEP·HAL·SANTA) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e75_total_return_clusters/) |
+| e76 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | 달력 스캔 기준선(L7·L14) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e76_calendar_scan_baseline/) |
+| e77 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 달력 군집 – 외환·원자재 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e77_clusters_fx_commodity/) |
+| e78 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 달력 군집 – 미열람 9시장 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e78_clusters_unseen_markets/) |
+| e79 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | TOM·PH 동시 회귀 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e79_joint_clusters_regression/) |
+| e80 | WATCH(강) · 이관(재검증 전) · 재현 불일치: e80 서술 통계(2026-11-16) | 달력 변수 조정 R²(메타) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e80_calendar_variance_explained/) |
+| e81 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | 10년 단위 제외(LODO) 최소값 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e81_leave_decade_out/) |
+| e82 | WATCH · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | TOM – 10년 국채 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e82_bonds_gold_clusters/) |
+| e83 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 1일 효과 분해 / 7월 5일 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e83_d01_jul5_decomposition/) |
+| e87 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | 목성–토성 합 위상 / 목성 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e87_jupiter_saturn_sign_return/) |
+| e88 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | 대통령 주기 하위 창(중간선거해 4–9월 등) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e88_presidential_subwindows/) |
+| e91 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 달 교점 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e91_lunar_node_sign_sector/) |
+| e93 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | PH 연도 분할(구·신) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e93_year_splits_clusters/) |
+| e95 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | FOMC 결정일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e95_fomc_decision_days/) |
+| e99 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 화성·금성 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e99_mars_venus_sign/) |
+| e110 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | Crawford 화성–천왕성 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e110_crawford_mars_uranus/) |
+| e111 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | Crawford 화성–천왕성 후속 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e111_crawford_mu_followup/) |
+| e123 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 서머타임 가을 주말 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e123_kamstra_dst_weekend/) |
+| e129 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | Mull 태양–달 각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e129_mull_sun_moon_aspects/) |
+| e134 | WATCH · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | Bayer 9번 규칙 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e134_nyse_mc_bayer_9_20_34/) |
+| e142 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 연휴·음력설 직전 3일(아시아) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e142_lny_vs_generic_holiday/) |
 | e143 | PASS · 재현 확인(OOS 2026-11-16) | 휴장 전일(Ariel) — 같은 바이트 재현, 새 독립 확인 아님 | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
-| e144 | WATCH · 이관(재검증 전) | 계절성 우울(SAD) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e144_kamstra_sad/) |
-| e147 | WATCH(강) · 이관(재검증 전) | 항공 참사 다음 날 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e147_kaplanski_aviation/) |
-| e158 | WATCH(강) · 이관(재검증 전) | 월요일 효과(French) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e158_french_monday/) |
-| e166 | WATCH(강) · 이관(재검증 전) | 아시아 화요일(닛케이) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e166_tuesday_asia/) |
-| e169 | WATCH(강) · 이관(재검증 전) | Penman 분기 초 1–15일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e169_penman_quarter_half/) |
-| e180 | WATCH(강) · 이관(재검증 전) | Dash for Cash(월말 현금 수요) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e180_dash_for_cash/) |
-| e182 | WATCH(강) · 이관(재검증 전) | 휴장 후 둘째 날 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e182_nontrading_autocorr/) |
-| e248 | WATCH(강) · 이관(재검증 전) | 월요일 거래량 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e248_monday_volume/) |
-| e249 | WATCH(강) · 이관(재검증 전) | 휴장 전 거래량 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e249_preholiday_volume/) |
-| e253 | WATCH(강) · 이관(재검증 전) | 휴장 전후 거래량(반일장 제외) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e253_prehol_vol_nohalf/) |
-| e255 | WATCH(강) · 이관(재검증 전) | 요일별 최대 거래량 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e255_dow_vol_intl/) |
-| e264 | WATCH(강) · 이관(재검증 전) | 휴장 전후 거래량(해외) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e264_prehol_vol_intl/) |
-| e265 | WATCH(강) · 이관(재검증 전) | 월·금 거래량(일본·영국) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e265_tue_volume_intl/) |
-| e267 | WATCH(강) · 이관(재검증 전) | FOMC일 거래량 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e267_fomc_day_volume/) |
-| e305 | WATCH(강) · 이관(재검증 전) | 대폭락 다음 날 반등(Cox–Peterson) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e305_cox_peterson_bigdrop/) |
-| e311 | WATCH · 이관(재검증 전) | 월요일(미국 금요일 β 통제) 거래 가능판 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e311_tradable_retests/) |
-| e320 | WATCH(강) · 이관(재검증 전) | FOMC [F−1,F+1] 10년 국채 수익률 변화 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e320_hillenbrand_fomc_yield/) |
-| e330 | WATCH(강) · 이관(재검증 전) | 국채 리펀딩(TRA) 발표 전일 30년 수익률 변화 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e330_tra_expand/) |
-| e333 | WATCH(강) · 이관(재검증 전) | 대폭락 다음 날 시가→종가 반등(47계열) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e333_bigdrop_expand/) |
-| e334 | WATCH(강) · 이관(재검증 전) † | 교차자산: 휴장 전일·산타(해외 15지수) — PASS 철회 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e334_cross_asset/) |
+| e144 | WATCH · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 계절성 우울(SAD) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e144_kamstra_sad/) |
+| e147 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 항공 참사 다음 날 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e147_kaplanski_aviation/) |
+| e158 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 월요일 효과(French) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e158_french_monday/) |
+| e166 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 아시아 화요일(닛케이) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e166_tuesday_asia/) |
+| e169 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | Penman 분기 초 1–15일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e169_penman_quarter_half/) |
+| e180 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | Dash for Cash(월말 현금 수요) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e180_dash_for_cash/) |
+| e182 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 휴장 후 둘째 날 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e182_nontrading_autocorr/) |
+| e249 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 휴장 전 거래량 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e249_preholiday_volume/) |
+| e253 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 휴장 전후 거래량(반일장 제외) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e253_prehol_vol_nohalf/) |
+| e264 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 휴장 전후 거래량(해외) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e264_prehol_vol_intl/) |
+| e267 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | FOMC일 거래량 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e267_fomc_day_volume/) |
+| e305 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 대폭락 다음 날 반등(Cox–Peterson) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e305_cox_peterson_bigdrop/) |
+| e311 | WATCH · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 월요일(미국 금요일 β 통제) 거래 가능판 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e311_tradable_retests/) |
+| e320 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | FOMC [F−1,F+1] 10년 국채 수익률 변화 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e320_hillenbrand_fomc_yield/) |
+| e330 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 국채 리펀딩(TRA) 발표 전일 30년 수익률 변화 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e330_tra_expand/) |
+| e333 | WATCH(강) · 이관(재검증 전) · 재적용 보류: 자료 없음(2026-11-16) | 대폭락 다음 날 시가→종가 반등(47계열) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e333_bigdrop_expand/) |
+| e334 | WATCH(강) · 이관(재검증 전) † · 재적용 보류: 자료 없음(2026-11-16) | 교차자산: 휴장 전일·산타(해외 15지수) — PASS 철회 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e334_cross_asset/) |
 
-합계 51 = PASS 1(e143) + WATCH(강) 36 + WATCH 14.
+합계 44 = PASS 1(e143) + WATCH(강) 31 + WATCH 12. 재적용 통과 16건은 등급을 바꾸지 않았다. 나머지 28건은 자료 없음 보류이고 e80은 재현 불일치다.
 
 ## 2. 철회와 강등
 
@@ -86,8 +81,15 @@
 | e193 | 무효 · 이관(재검증 전) | 국가 지수 단면 모멘텀과 반전(24시장). e197에서 기각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e193_country_mom_reversal/) |
 | e203 | 무효 · 이관(재검증 전) | 슈미타(안식년) 해와 엘룰 29 창. e204 강건성 실패 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e203_shemitah/) |
 | e98 | FAIL · 이관(재검증 전) | 보이드 오브 코스 달 — 주 표본 S&P FAIL 2, 풀 V_ABS WATCH는 보조 행 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e98_void_of_course_moon/) |
+| e61 | 강등 · 재적용(2026-11-16) | 월중 날짜(1일·2일·19일) 수익 | 재적용 강등(2026-11-16) — e337 재현에서 행 5개가 전부 `MDE > δ*`. D01 WATCH(강) 11.08 > 10, D02 10.90 > 10, D19 10.65 > 10, POOL D01 15.19 > 10, POOL D02 15.29 > 10 |
+| e66 | 강등 · 재적용(2026-11-16) | 9월 약세 / 핼러윈(11–4월) 강세 | 재적용 강등(2026-11-16) — e337 재현에서 SEP·HAL 세 행이 모두 `MDE > δ*`. SEP 6.88 > 6.0(obs −9.58), POOL SEP 11.28 > 6.0, HAL 8.91 > 3.0 |
+| e68 | 강등 · 재적용(2026-11-16) | 행성 별자리 진입일 | 재적용 강등(2026-11-16) — e337 재현에서 POOL Mercury 8.30 > 8.0, POOL Mars 12.17 > 8.0 |
+| e69 | 강등 · 재적용(2026-11-16) | 일식 창 | 재적용 강등(2026-11-16) — e337 재현에서 Sol_EVT MDE 16.91 > 15.0 |
+| e255 | 강등 · 재적용(2026-11-16) | 요일별 최대 거래량 | 재적용 강등(2026-11-16) — 원 result.json·results.md 가 이미 FAIL(DOW_MAXVOL_OOS p_main .8821, MDE 4.15 ≤ δ* 5)인데 목록이 WATCH(강)으로 옮겨 적었다. e337 재현에서 숫자 완전 일치로 FAIL 확인 |
+| e248 | 강등 · 재적용(2026-11-16) | 월요일 거래량 | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(MON_VOL_OOS p_main .1490, MDE 179.98 ≤ δ* 500). 자료가 없어 재실행은 못 했고 원 기록으로 정정 |
+| e265 | 강등 · 재적용(2026-11-16) | 월·금 거래량(일본·영국) | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(TUE_VOL_OOS p_main .8329, MONFRY p_main .9267). 자료가 없어 재실행은 못 했고 원 기록으로 정정 |
 
-합계 5 = 무효 4 + 강등 1(e98).
+합계 12 = 무효 4 + 강등 8(e98, 그리고 2026-11-16 e337 재적용·목록 정정분 e61·e66·e68·e69·e255·e248·e265).
 
 ## 3. 기록용 후보
 

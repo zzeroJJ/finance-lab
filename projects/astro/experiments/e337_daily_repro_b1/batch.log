@@ -1,0 +1,102 @@
+copying source tree -> /home/rakazo/repro_b1/experiments
+[1/50] 12:51:40 e61_day_of_month
+      -> ok 53.2s kept=0 changed=5 max_rel=0.0e+00 struct=0
+[2/50] 12:52:34 e63_mars_saturn
+      -> ok 36.5s kept=1 changed=1 max_rel=0.0e+00 struct=0
+[3/50] 12:53:10 e65_retro_shadow
+      -> ok 359.6s kept=2 changed=1 max_rel=0.0e+00 struct=0
+[4/50] 12:59:10 e66_month_of_year
+      -> ok 37.3s kept=0 changed=3 max_rel=0.0e+00 struct=0
+[5/50] 12:59:47 e67_sun_decans
+      -> ok 46.7s kept=2 changed=3 max_rel=0.0e+00 struct=0
+[6/50] 13:00:34 e68_planet_ingress
+      -> ok 38.3s kept=0 changed=2 max_rel=0.0e+00 struct=0
+[7/50] 13:01:12 e69_eclipse_windows
+      -> ok 33.8s kept=0 changed=1 max_rel=0.0e+00 struct=0
+[8/50] 13:01:46 e72_sunspots
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[9/50] 13:01:46 e74_dow_lunar_weekofmonth
+      -> ok 49.3s kept=3 changed=1 max_rel=0.0e+00 struct=0
+[10/50] 13:02:35 e75_total_return_clusters
+      -> ok 37.8s kept=7 changed=5 max_rel=0.0e+00 struct=0
+[11/50] 13:03:13 e76_calendar_scan_baseline
+      -> ok 14.3s kept=2 changed=0 max_rel=0.0e+00 struct=0
+[12/50] 13:03:28 e77_clusters_fx_commodity
+      -> ok 33.2s kept=1 changed=1 max_rel=0.0e+00 struct=0
+[13/50] 13:04:01 e78_clusters_unseen_markets
+      -> no_result 0.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[14/50] 13:04:01 e79_joint_clusters_regression
+      -> ok 39.2s kept=2 changed=0 max_rel=0.0e+00 struct=0
+[15/50] 13:04:41 e80_calendar_variance_explained
+      -> mismatch 4475.3s kept=1 changed=0 max_rel=5.9e-02 struct=0
+[16/50] 14:19:16 e81_leave_decade_out
+      -> ok 306.2s kept=5 changed=0 max_rel=0.0e+00 struct=0
+[17/50] 14:24:22 e82_bonds_gold_clusters
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[18/50] 14:24:23 e83_d01_jul5_decomposition
+      -> ok 38.7s kept=2 changed=0 max_rel=0.0e+00 struct=0
+[19/50] 14:25:01 e87_jupiter_saturn_sign_return
+      -> ok 33.3s kept=2 changed=0 max_rel=0.0e+00 struct=0
+[20/50] 14:25:35 e88_presidential_subwindows
+      -> ok 34.7s kept=4 changed=0 max_rel=0.0e+00 struct=0
+[21/50] 14:26:09 e91_lunar_node_sign_sector
+      -> ok 34.9s kept=2 changed=0 max_rel=0.0e+00 struct=0
+[22/50] 14:26:44 e93_year_splits_clusters
+      -> ok 32.3s kept=2 changed=0 max_rel=0.0e+00 struct=0
+[23/50] 14:27:17 e95_fomc_decision_days
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[24/50] 14:27:17 e99_mars_venus_sign
+      -> ok 34.6s kept=3 changed=0 max_rel=0.0e+00 struct=0
+[25/50] 14:27:52 e110_crawford_mars_uranus
+      -> ok 67.4s kept=1 changed=0 max_rel=0.0e+00 struct=0
+[26/50] 14:28:59 e111_crawford_mu_followup
+      -> no_result 2.6s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[27/50] 14:29:02 e123_kamstra_dst_weekend
+      -> no_result 2.6s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[28/50] 14:29:04 e129_mull_sun_moon_aspects
+      -> no_result 2.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[29/50] 14:29:07 e134_nyse_mc_bayer_9_20_34
+      -> no_result 2.6s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[30/50] 14:29:09 e142_lny_vs_generic_holiday
+      -> no_result 2.3s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[31/50] 14:29:12 e144_kamstra_sad
+      -> no_result 6.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[32/50] 14:29:18 e147_kaplanski_aviation
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[33/50] 14:29:19 e158_french_monday
+      -> no_result 1.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[34/50] 14:29:20 e166_tuesday_asia
+      -> no_result 0.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[35/50] 14:29:21 e169_penman_quarter_half
+      -> no_result 1.0s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[36/50] 14:29:22 e180_dash_for_cash
+      -> no_result 0.6s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[37/50] 14:29:22 e182_nontrading_autocorr
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[38/50] 14:29:23 e248_monday_volume
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[39/50] 14:29:23 e249_preholiday_volume
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[40/50] 14:29:23 e253_prehol_vol_nohalf
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[41/50] 14:29:24 e255_dow_vol_intl
+      -> ok 2.7s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[42/50] 14:29:26 e264_prehol_vol_intl
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[43/50] 14:29:27 e265_tue_volume_intl
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[44/50] 14:29:27 e267_fomc_day_volume
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[45/50] 14:29:28 e305_cox_peterson_bigdrop
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[46/50] 14:29:28 e311_tradable_retests
+      -> no_result 0.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[47/50] 14:29:29 e320_hillenbrand_fomc_yield
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[48/50] 14:29:29 e330_tra_expand
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[49/50] 14:29:30 e333_bigdrop_expand
+      -> no_result 0.4s kept=0 changed=0 max_rel=0.0e+00 struct=0
+[50/50] 14:29:30 e334_cross_asset
+      -> no_result 0.5s kept=0 changed=0 max_rel=0.0e+00 struct=0
+done. ok=21 / 50

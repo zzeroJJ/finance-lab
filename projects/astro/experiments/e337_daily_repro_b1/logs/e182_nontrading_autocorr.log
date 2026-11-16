@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/home/rakazo/repro_b1/experiments/e182_nontrading_autocorr/run.py", line 43, in <module>
+    selftest() if sys.argv[1:] == ["selftest"] else main()
+                                                    ^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e182_nontrading_autocorr/run.py", line 30, in main
+    rows = holm_grade([test("POOL_FIRST_OOS", MK, 1993, 2026, "first", B, SEEDS["pool_first"]), test("POOL_SECOND_OOS", MK, 1993, 2026, "second", B, SEEDS["pool_second"])])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e182_nontrading_autocorr/run.py", line 26, in test
+    y, x, m, al = build(keys, lo, hi, which); cl = 1 if which == "first" else -1; o = wstat(x, m); bs = win_boot(y, x, m, B, seed); alts = [wstat(x, a) for a in al if a.any()]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e182_nontrading_autocorr/run.py", line 21, in build
+    d, x, f, s2, _ = prep(k, None if rmap is None else rmap[k]); y = years(d); q = (y >= lo) & (y <= hi); m = f if which == "first" else s2
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e182_nontrading_autocorr/run.py", line 14, in prep
+    d, r0 = load(k); r = r0 if r is None else r; v = pd.Series(r).ewm(com=60).var().shift(1).values; z = r / np.sqrt(v)
+            ^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e143_ariel_preholiday/ycb.py", line 14, in load
+    t = pd.read_csv(EXP / f"e78_clusters_unseen_markets/data/{k}_yf.csv", parse_dates=["Date"]).dropna(subset=["Close"]); t = t[t["Close"] > 0].sort_values("Date").drop_duplicates("Date")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/common.py", line 954, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rakazo/repro_b1/experiments/e78_clusters_unseen_markets/data/mxx_yf.csv'

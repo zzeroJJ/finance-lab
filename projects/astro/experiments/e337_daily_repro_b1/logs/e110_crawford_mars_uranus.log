@@ -1,0 +1,8 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP MU_A_R                 n  9717 obs   -3.555 dev -3.32 hold -2.28 pM 0.033 pS 0.0005 pB 0.0104 pmain 0.0104 holm 0.0312 mde 3.84 dstar 6.0 WATCH(강)
+SP MU_A_ABS               n  9717 obs   +3.246 dev 4.66 hold 7.6 pM 0.333 pS 0.2387 pB 0.2232 pmain 0.2387 holm 0.3232 mde 11.37 dstar 6.0 미확정
+SP MU_B_R                 n  2379 obs   -2.719 dev -2.47 hold 2.38 pM 0.200 pS 0.1616 pB 0.1471 pmain 0.1616 holm 0.3232 mde 6.71 dstar 6.0 미확정
+POOL MU_A_R                 n  4005 obs   -2.719 dev -7.18 hold -2.41 pM 0.367 pS 0.2758 pB 0.1089 pmain 0.2758 holm 0.5515 mde 8.83 dstar 6.0 미확정
+POOL MU_A_ABS               n  4005 obs   +3.916 dev 2.96 hold 3.67 pM 0.167 pS 0.1785 pB 0.1678 pmain 0.1785 holm 0.5354 mde 10.35 dstar 6.0 미확정
+POOL MU_B_R                 n  1126 obs   -1.541 dev -34.65 hold -0.18 pM 0.400 pS 0.3571 pB 0.3132 pmain 0.3571 holm 0.5515 mde 10.84 dstar 6.0 미확정

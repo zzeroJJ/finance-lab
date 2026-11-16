@@ -1,0 +1,30 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP J01                    n  1882 obs   +1.187 dev 0.6 hold 0.48 pM 0.750 pS 0.6232 pB 0.6541 pmain 0.6541 holm 1.0000 mde 7.11 dstar 15.0 FAIL
+SP J02                    n  2108 obs   +0.692 dev -0.63 hold 1.04 pM 0.833 pS 0.7796 pB 0.8060 pmain 0.8060 holm 1.0000 mde 6.85 dstar 15.0 FAIL
+SP J03                    n  2175 obs   -2.711 dev -0.36 hold -1.85 pM 0.167 pS 0.2846 pB 0.3019 pmain 0.3019 holm 1.0000 mde 6.63 dstar 15.0 FAIL
+SP J04                    n  2310 obs   +0.061 dev 2.99 hold -2.81 pM 1.000 pS 0.9848 pB 0.9883 pmain 0.9883 holm 1.0000 mde 6.58 dstar 15.0 FAIL
+SP J05                    n  2147 obs   -1.442 dev 3.94 hold 0.6 pM 0.583 pS 0.6067 pB 0.6027 pmain 0.6067 holm 1.0000 mde 6.75 dstar 15.0 FAIL
+SP J06                    n  2138 obs   +1.275 dev -1.91 hold -1.12 pM 0.583 pS 0.6516 pB 0.6339 pmain 0.6516 holm 1.0000 mde 6.63 dstar 15.0 FAIL
+SP J07                    n  2175 obs   -3.233 dev -7.04 hold 1.21 pM 0.083 pS 0.2041 pB 0.2250 pmain 0.2250 holm 1.0000 mde 6.64 dstar 15.0 FAIL
+SP J08                    n  2163 obs   +2.432 dev 1.73 hold -0.57 pM 0.250 pS 0.3529 pB 0.3541 pmain 0.3541 holm 1.0000 mde 6.64 dstar 15.0 FAIL
+SP J09                    n  2093 obs   +2.492 dev 0.83 hold 2.79 pM 0.167 pS 0.3502 pB 0.3540 pmain 0.3540 holm 1.0000 mde 6.76 dstar 15.0 FAIL
+SP J10                    n  1975 obs   -2.534 dev 2.84 hold -4.3 pM 0.250 pS 0.3421 pB 0.3624 pmain 0.3624 holm 1.0000 mde 7.07 dstar 15.0 FAIL
+SP J11                    n  1853 obs   +2.041 dev -1.41 hold 5.98 pM 0.500 pS 0.4300 pB 0.4699 pmain 0.4699 holm 1.0000 mde 7.19 dstar 15.0 FAIL
+SP J12                    n  1800 obs   +0.080 dev -1.02 hold -0.43 pM 0.917 pS 0.9752 pB 0.9856 pmain 0.9856 holm 1.0000 mde 7.25 dstar 15.0 FAIL
+SP SR                     n  1858 obs   -0.716 dev -4.4 hold 5.17 pM 0.583 pS 0.8313 pB 0.7938 pmain 0.8313 holm 1.0000 mde 8.56 dstar 15.0 FAIL
+SP JR                     n  2187 obs   -1.428 dev -4.42 hold 2.31 pM 0.667 pS 0.5740 pB 0.5947 pmain 0.5947 holm 1.0000 mde 6.61 dstar 15.0 FAIL
+POOL J01                    n   615 obs   +7.175 dev 14.15 hold 6.42 pM 0.167 pS 0.1286 pB 0.1132 pmain 0.1286 holm 1.0000 mde 11.94 dstar 15.0 FAIL
+POOL J02                    n   889 obs   -2.805 dev 7.95 hold -5.74 pM 0.583 pS 0.4487 pB 0.4608 pmain 0.4608 holm 1.0000 mde 9.79 dstar 15.0 FAIL
+POOL J03                    n  1005 obs   -3.468 dev -12.41 hold -3.14 pM 0.500 pS 0.3052 pB 0.3262 pmain 0.3262 holm 1.0000 mde 8.94 dstar 15.0 FAIL
+POOL J04                    n  1100 obs   -0.911 dev -0.49 hold -1.26 pM 0.917 pS 0.7255 pB 0.7978 pmain 0.7978 holm 1.0000 mde 8.63 dstar 15.0 FAIL
+POOL J05                    n   919 obs   -1.495 dev None hold -1.22 pM 0.833 pS 0.5918 pB 0.6765 pmain 0.6765 holm 1.0000 mde 9.38 dstar 15.0 FAIL
+POOL J06                    n   848 obs   -2.366 dev None hold -2.09 pM 0.750 pS 0.4388 pB 0.5383 pmain 0.5383 holm 1.0000 mde 9.72 dstar 15.0 FAIL
+POOL J07                    n   846 obs   +8.027 dev None hold 8.35 pM 0.083 pS 0.0278 pB 0.0376 pmain 0.0376 holm 0.4512 mde 9.65 dstar 15.0 WATCH
+POOL J08                    n   846 obs   +3.431 dev None hold 3.73 pM 0.500 pS 0.2824 pB 0.3714 pmain 0.3714 holm 1.0000 mde 9.73 dstar 15.0 FAIL
+POOL J09                    n   832 obs   +0.302 dev None hold 0.59 pM 1.000 pS 0.9590 pB 0.9358 pmain 0.9590 holm 1.0000 mde 9.83 dstar 15.0 FAIL
+POOL J10                    n   823 obs   -7.019 dev None hold -6.77 pM 0.083 pS 0.0758 pB 0.0722 pmain 0.0758 holm 0.8337 mde 9.76 dstar 15.0 미확정
+POOL J11                    n   755 obs   +5.348 dev None hold 5.65 pM 0.333 pS 0.1822 pB 0.1905 pmain 0.1905 holm 1.0000 mde 10.25 dstar 15.0 FAIL
+POOL J12                    n   650 obs   -3.770 dev None hold -3.51 pM 0.417 pS 0.3719 pB 0.3868 pmain 0.3868 holm 1.0000 mde 11.19 dstar 15.0 FAIL
+POOL SR                     n   707 obs   +2.947 dev None hold 3.24 pM 0.417 pS 0.5172 pB 0.4765 pmain 0.5172 holm 0.5172 mde 11.30 dstar 15.0 FAIL
+POOL JR                     n   848 obs   +9.589 dev None hold 9.92 pM 0.083 pS 0.0146 pB 0.0147 pmain 0.0147 holm 0.0294 mde 9.69 dstar 15.0 WATCH(강)

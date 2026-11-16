@@ -1,0 +1,16 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP HARD                   n  1683 obs   +6.847 dev -1.01 hold 5.92 pM 1.000 pS 0.9924 pB 0.9903 pmain 0.9924 holm 1.0000 mde 7.31 dstar 10.0 FAIL
+SP SOFT                   n  1579 obs   -1.096 dev -5.31 hold 8.25 pM 0.833 pS 0.6377 pB 0.6397 pmain 0.6397 holm 1.0000 mde 7.59 dstar 10.0 FAIL
+SP CONJ                   n   455 obs   +6.839 dev -3.1 hold -5.75 pM 0.833 pS 0.8870 pB 0.9008 pmain 0.9008 holm 1.0000 mde 14.07 dstar 10.0 미확정
+SP SQ                     n   776 obs   +6.270 dev 0.37 hold 7.82 pM 0.917 pS 0.9311 pB 0.9295 pmain 0.9311 holm 1.0000 mde 10.61 dstar 10.0 미확정
+SP OPP                    n   452 obs   +6.703 dev -0.9 hold 11.01 pM 0.792 pS 0.8861 pB 0.8867 pmain 0.8867 holm 1.0000 mde 14.13 dstar 10.0 미확정
+SP SEXT                   n   828 obs   +0.596 dev -6.92 hold 13.71 pM 0.667 pS 0.4476 pB 0.4441 pmain 0.4476 holm 1.0000 mde 10.29 dstar 10.0 미확정
+SP TRI                    n   751 obs   -2.880 dev -2.68 hold 2.57 pM 0.917 pS 0.7519 pB 0.7473 pmain 0.7519 holm 1.0000 mde 10.78 dstar 10.0 미확정
+POOL HARD                   n   700 obs   +5.623 dev -2.69 hold 6.17 pM 0.833 pS 0.9199 pB 0.9261 pmain 0.9261 holm 1.0000 mde 10.05 dstar 10.0 미확정
+POOL SOFT                   n   716 obs   +9.390 dev 5.56 hold 9.61 pM 0.083 pS 0.0057 pB 0.0074 pmain 0.0074 holm 0.0518 mde 9.77 dstar 10.0 WATCH
+POOL CONJ                   n   146 obs   -4.135 dev 19.71 hold -5.32 pM 0.333 pS 0.3005 pB 0.2947 pmain 0.3005 holm 1.0000 mde 21.50 dstar 10.0 미확정
+POOL SQ                     n   372 obs   +6.867 dev 4.02 hold 6.86 pM 0.917 pS 0.8861 pB 0.9009 pmain 0.9009 holm 1.0000 mde 14.12 dstar 10.0 미확정
+POOL OPP                    n   182 obs  +10.063 dev -64.09 hold 13.11 pM 0.875 pS 0.9046 pB 0.9149 pmain 0.9149 holm 1.0000 mde 19.79 dstar 10.0 미확정
+POOL SEXT                   n   348 obs  +12.112 dev -0.75 hold 12.74 pM 0.083 pS 0.0098 pB 0.0111 pmain 0.0111 holm 0.0666 mde 13.82 dstar 10.0 미확정
+POOL TRI                    n   368 obs   +6.141 dev 11.15 hold 5.96 pM 0.250 pS 0.1239 pB 0.1237 pmain 0.1239 holm 0.6194 mde 13.60 dstar 10.0 미확정

@@ -1,0 +1,34 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP VEN                    n  1783 obs   +0.117 dev 0.33 hold -1.63 pM 0.984 pS 0.9595 pB 0.9588 pmain 0.9595 holm 1.0000 mde 7.32 dstar 5.0 미확정
+SP MAR                    n  2325 obs   +0.147 dev -0.45 hold -0.16 pM 0.960 pS 0.9424 pB 0.9751 pmain 0.9751 holm 1.0000 mde 6.77 dstar 5.0 미확정
+SP JUP                    n  7449 obs   +0.123 dev -2.05 hold 0.21 pM 0.990 pS 0.9375 pB 0.9357 pmain 0.9375 holm 1.0000 mde 4.13 dstar 5.0 FAIL
+SP SAT                    n  9088 obs   +1.156 dev 0.51 hold 0.31 pM 0.404 pS 0.4319 pB 0.4604 pmain 0.4604 holm 1.0000 mde 3.92 dstar 5.0 FAIL
+SP MPRE                   n  3753 obs   -1.089 dev 0.8 hold -2.76 pM 0.411 pS 0.6116 pB 0.5886 pmain 0.6116 holm 1.0000 mde 5.13 dstar 5.0 미확정
+SP MPOST                  n  3524 obs   -1.916 dev -1.39 hold -2.77 pM 0.196 pS 0.3712 pB 0.3671 pmain 0.3712 holm 1.0000 mde 5.27 dstar 5.0 미확정
+SP MST                    n  1284 obs   +1.908 dev -2.8 hold -0.73 pM 0.548 pS 0.5806 pB 0.5880 pmain 0.5880 holm 1.0000 mde 8.56 dstar 15.0 FAIL
+SP OST                    n  1182 obs   +5.931 dev 0.65 hold 9.33 pM 0.121 pS 0.0948 pB 0.0908 pmain 0.0948 holm 0.7583 mde 8.77 dstar 15.0 미확정
+SP VEN|abs                n  1783 obs   +4.914 dev 0.85 hold 15.51 pM 0.129 pS 0.1334 pB 0.4161 pmain 0.4161 holm 1.0000 mde 14.92 dstar 5.0 미확정
+SP MAR|abs                n  2325 obs   -3.137 dev -2.93 hold -5.89 pM 0.500 pS 0.5592 pB 0.6119 pmain 0.6119 holm 1.0000 mde 15.38 dstar 5.0 미확정
+SP JUP|abs                n  7449 obs   +1.007 dev 2.72 hold -2.97 pM 0.308 pS 0.5035 pB 0.8040 pmain 0.8040 holm 1.0000 mde 10.47 dstar 5.0 미확정
+SP SAT|abs                n  9088 obs   -3.931 dev -3.44 hold -8.07 pM 0.010 pS 0.3386 pB 0.3223 pmain 0.3386 holm 1.0000 mde 10.11 dstar 5.0 미확정
+SP MPRE|abs               n  3753 obs   -2.810 dev -0.24 hold -4.03 pM 0.054 pS 0.1513 pB 0.2270 pmain 0.2270 holm 1.0000 mde 5.83 dstar 5.0 미확정
+SP MPOST|abs              n  3524 obs   +4.031 dev -0.29 hold 9.35 pM 0.018 pS 0.0414 pB 0.0946 pmain 0.0946 holm 0.7567 mde 6.04 dstar 5.0 미확정
+SP MST|abs                n  1284 obs   +3.172 dev 2.61 hold 4.72 pM 0.226 pS 0.1977 pB 0.2391 pmain 0.2391 holm 1.0000 mde 6.72 dstar 15.0 FAIL
+SP OST|abs                n  1182 obs   +0.856 dev 1.32 hold -2.12 pM 0.548 pS 0.7910 pB 0.7818 pmain 0.7910 holm 1.0000 mde 7.81 dstar 15.0 FAIL
+POOL VEN                    n   738 obs   +2.046 dev 14.57 hold 1.52 pM 0.460 pS 0.5631 pB 0.6073 pmain 0.6073 holm 1.0000 mde 9.95 dstar 5.0 미확정
+POOL MAR                    n   946 obs   -1.065 dev 0.36 hold -1.11 pM 0.597 pS 0.7561 pB 0.7707 pmain 0.7707 holm 1.0000 mde 9.10 dstar 5.0 미확정
+POOL JUP                    n  3009 obs   +1.480 dev 10.25 hold 1.12 pM 0.413 pS 0.2817 pB 0.5312 pmain 0.5312 holm 1.0000 mde 5.82 dstar 5.0 미확정
+POOL SAT                    n  3716 obs   -0.820 dev -12.1 hold -0.21 pM 0.462 pS 0.6578 pB 0.7018 pmain 0.7018 holm 1.0000 mde 5.48 dstar 5.0 미확정
+POOL MPRE                   n  1529 obs   -0.322 dev 0.26 hold -0.38 pM 0.589 pS 0.9345 pB 0.8977 pmain 0.9345 holm 1.0000 mde 8.16 dstar 5.0 미확정
+POOL MPOST                  n  1434 obs   -4.550 dev -9.47 hold -4.28 pM 0.036 pS 0.1805 pB 0.1095 pmain 0.1805 holm 1.0000 mde 8.35 dstar 5.0 미확정
+POOL MST                    n   526 obs   -8.832 dev -14.59 hold -8.52 pM 0.056 pS 0.0467 pB 0.0398 pmain 0.0467 holm 0.3736 mde 11.05 dstar 15.0 WATCH
+POOL OST                    n   455 obs   +8.911 dev -22.52 hold 10.53 pM 0.032 pS 0.0463 pB 0.0486 pmain 0.0486 holm 0.3736 mde 11.31 dstar 15.0 WATCH
+POOL VEN|abs                n   738 obs   +8.523 dev -2.02 hold 8.87 pM 0.024 pS 0.1187 pB 0.1389 pmain 0.1389 holm 0.9722 mde 14.71 dstar 5.0 미확정
+POOL MAR|abs                n   946 obs   -4.914 dev -1.43 hold -5.17 pM 0.315 pS 0.4628 pB 0.4088 pmain 0.4628 holm 1.0000 mde 15.69 dstar 5.0 미확정
+POOL JUP|abs                n  3009 obs   -3.456 dev -15.23 hold -3.08 pM 0.048 pS 0.2355 pB 0.3977 pmain 0.3977 holm 1.0000 mde 10.33 dstar 5.0 미확정
+POOL SAT|abs                n  3716 obs   -2.174 dev 3.44 hold -2.43 pM 0.606 pS 0.5825 pB 0.5775 pmain 0.5825 holm 1.0000 mde 9.77 dstar 5.0 미확정
+POOL MPRE|abs               n  1529 obs   -1.114 dev -8.5 hold -0.62 pM 0.411 pS 0.6286 pB 0.6524 pmain 0.6524 holm 1.0000 mde 6.47 dstar 5.0 미확정
+POOL MPOST|abs              n  1434 obs   +6.560 dev 13.95 hold 6.14 pM 0.018 pS 0.0039 pB 0.0155 pmain 0.0155 holm 0.1240 mde 6.74 dstar 5.0 미확정
+POOL MST|abs                n   526 obs   +3.382 dev 16.27 hold 2.69 pM 0.298 pS 0.2339 pB 0.2465 pmain 0.2465 holm 1.0000 mde 7.43 dstar 15.0 FAIL
+POOL OST|abs                n   455 obs   -2.919 dev -9.42 hold -2.64 pM 0.476 pS 0.3671 pB 0.3805 pmain 0.3805 holm 1.0000 mde 8.53 dstar 15.0 FAIL

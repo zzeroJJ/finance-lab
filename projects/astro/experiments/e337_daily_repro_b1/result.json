@@ -1,0 +1,1012 @@
+{
+ "driver_sha256": "74c2e9cc4a5eab21d36139f3f5a325c012b1c67937984aafd834a84fad8c349a",
+ "manifest_sha256": "317036338d6732f1b81bde49a2a57884680a979b6855a93ee09509ba74d93332",
+ "source": "/home/rakazo/ai-memory-readonly/projects/astro/experiments",
+ "work": "/home/rakazo/repro_b1/experiments",
+ "python": "/home/rakazo/venv/bin/python",
+ "tolerance": 1e-09,
+ "started": "2026-11-16 12:51:40",
+ "results": [
+  {
+   "id": "e61",
+   "folder": "e61_day_of_month",
+   "status": "ok",
+   "seconds": 53.2,
+   "exit": 0,
+   "n_diffs": 7,
+   "n_grade_diffs": 7,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [],
+   "grade_changes": [
+    {
+     "path": "/sp[0]",
+     "name": "D01",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 11.08 > δ* 10.0)"
+    },
+    {
+     "path": "/sp[1]",
+     "name": "D02",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 10.90 > δ* 10.0)"
+    },
+    {
+     "path": "/sp[18]",
+     "name": "D19",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 10.65 > δ* 10.0)"
+    },
+    {
+     "path": "/pool[0]",
+     "name": "D01",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 15.19 > δ* 10.0)"
+    },
+    {
+     "path": "/pool[1]",
+     "name": "D02",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 15.29 > δ* 10.0)"
+    }
+   ],
+   "finished": "2026-11-16 12:52:34"
+  },
+  {
+   "id": "e63",
+   "folder": "e63_mars_saturn",
+   "status": "ok",
+   "seconds": 36.5,
+   "exit": 0,
+   "n_diffs": 2,
+   "n_grade_diffs": 2,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/pool[1]",
+     "name": "SOFT",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/pool[5]",
+     "name": "SEXT",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 13.82 > δ* 10.0)"
+    }
+   ],
+   "finished": "2026-11-16 12:53:10"
+  },
+  {
+   "id": "e65",
+   "folder": "e65_retro_shadow",
+   "status": "ok",
+   "seconds": 359.6,
+   "exit": 0,
+   "n_diffs": 2,
+   "n_grade_diffs": 2,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/pool[6]",
+     "name": "MST",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/pool[7]",
+     "name": "OST",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/pool[13]",
+     "name": "MPOST|abs",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 6.74 > δ* 5.0)"
+    }
+   ],
+   "finished": "2026-11-16 12:59:10"
+  },
+  {
+   "id": "e66",
+   "folder": "e66_month_of_year",
+   "status": "ok",
+   "seconds": 37.3,
+   "exit": 0,
+   "n_diffs": 5,
+   "n_grade_diffs": 5,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [],
+   "grade_changes": [
+    {
+     "path": "/sp[8]",
+     "name": "SEP",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 6.88 > δ* 6.0)"
+    },
+    {
+     "path": "/pool[8]",
+     "name": "SEP",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 11.28 > δ* 6.0)"
+    },
+    {
+     "path": "/pool[12]",
+     "name": "HAL 11–4월",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 8.91 > δ* 3.0)"
+    }
+   ],
+   "finished": "2026-11-16 12:59:47"
+  },
+  {
+   "id": "e67",
+   "folder": "e67_sun_decans",
+   "status": "ok",
+   "seconds": 46.7,
+   "exit": 0,
+   "n_diffs": 5,
+   "n_grade_diffs": 5,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[5]",
+     "name": "DEC05",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/sp[10]",
+     "name": "DEC10",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/sp[27]",
+     "name": "DEC27",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 12.08 > δ* 12.0)"
+    },
+    {
+     "path": "/pool[13]",
+     "name": "DEC13",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 17.37 > δ* 12.0)"
+    },
+    {
+     "path": "/pool[27]",
+     "name": "DEC27",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 17.73 > δ* 12.0)"
+    }
+   ],
+   "finished": "2026-11-16 13:00:34"
+  },
+  {
+   "id": "e68",
+   "folder": "e68_planet_ingress",
+   "status": "ok",
+   "seconds": 38.3,
+   "exit": 0,
+   "n_diffs": 4,
+   "n_grade_diffs": 4,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [],
+   "grade_changes": [
+    {
+     "path": "/pool[1]",
+     "name": "Mercury",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 8.30 > δ* 8.0)"
+    },
+    {
+     "path": "/pool[3]",
+     "name": "Mars",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 12.17 > δ* 8.0)"
+    }
+   ],
+   "finished": "2026-11-16 13:01:12"
+  },
+  {
+   "id": "e69",
+   "folder": "e69_eclipse_windows",
+   "status": "ok",
+   "seconds": 33.8,
+   "exit": 0,
+   "n_diffs": 1,
+   "n_grade_diffs": 1,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [],
+   "grade_changes": [
+    {
+     "path": "/sp[1]",
+     "name": "Sol_EVT",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 16.91 > δ* 15.0)"
+    }
+   ],
+   "finished": "2026-11-16 13:01:46"
+  },
+  {
+   "id": "e72",
+   "folder": "e72_sunspots",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 13:01:46"
+  },
+  {
+   "id": "e74",
+   "folder": "e74_dow_lunar_weekofmonth",
+   "status": "ok",
+   "seconds": 49.3,
+   "exit": 0,
+   "n_diffs": 2,
+   "n_grade_diffs": 2,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[10]",
+     "name": "W1_Mon",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/sp[24]",
+     "name": "W3_Fri",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/sp[25]",
+     "name": "W4_Mon",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/pool[3]",
+     "name": "Thu_NEW",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 15.90 > δ* 15.0)"
+    }
+   ],
+   "finished": "2026-11-16 13:02:35"
+  },
+  {
+   "id": "e75",
+   "folder": "e75_total_return_clusters",
+   "status": "ok",
+   "seconds": 37.8,
+   "exit": 0,
+   "n_diffs": 7,
+   "n_grade_diffs": 7,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[3]",
+     "name": "PH",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[4]",
+     "name": "SEP",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[6]",
+     "name": "SANTA",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[9]",
+     "name": "TOM_PX",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[10]",
+     "name": "PH_PX",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[11]",
+     "name": "SEP_PX",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[13]",
+     "name": "SANTA_PX",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/sp[0]",
+     "name": "W1",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 13.86 > δ* 12.0)"
+    },
+    {
+     "path": "/sp[2]",
+     "name": "TOM",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 5.08 > δ* 5.0)"
+    },
+    {
+     "path": "/sp[5]",
+     "name": "HAL",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 5.00 > δ* 3.0)"
+    },
+    {
+     "path": "/sp[7]",
+     "name": "W1_PX",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 13.58 > δ* 12.0)"
+    },
+    {
+     "path": "/sp[12]",
+     "name": "HAL_PX",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 4.18 > δ* 3.0)"
+    }
+   ],
+   "finished": "2026-11-16 13:03:13"
+  },
+  {
+   "id": "e76",
+   "folder": "e76_calendar_scan_baseline",
+   "status": "ok",
+   "seconds": 14.3,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[1]",
+     "name": "A_scan_L7",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/sp[2]",
+     "name": "A_scan_L14",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 13:03:28"
+  },
+  {
+   "id": "e77",
+   "folder": "e77_clusters_fx_commodity",
+   "status": "ok",
+   "seconds": 33.2,
+   "exit": 0,
+   "n_diffs": 1,
+   "n_grade_diffs": 1,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[1]",
+     "name": "W2",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/sp[6]",
+     "name": "SANTA",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 12.63 > δ* 12.0)"
+    }
+   ],
+   "finished": "2026-11-16 13:04:01"
+  },
+  {
+   "id": "e78",
+   "folder": "e78_clusters_unseen_markets",
+   "status": "no_result",
+   "seconds": 0.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 13:04:01"
+  },
+  {
+   "id": "e79",
+   "folder": "e79_joint_clusters_regression",
+   "status": "ok",
+   "seconds": 39.2,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[2]",
+     "name": "TOM",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[3]",
+     "name": "PH",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 13:04:41"
+  },
+  {
+   "id": "e80",
+   "folder": "e80_calendar_variance_explained",
+   "status": "mismatch",
+   "seconds": 4475.3,
+   "exit": 0,
+   "n_diffs": 1,
+   "n_grade_diffs": 0,
+   "max_rel": 0.05943909577885718,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[0]",
+     "name": "V1_adjR2_full",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:19:16"
+  },
+  {
+   "id": "e81",
+   "folder": "e81_leave_decade_out",
+   "status": "ok",
+   "seconds": 306.2,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[1]",
+     "name": "W2_minLODO",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[2]",
+     "name": "TOM_minLODO",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[3]",
+     "name": "PH_minLODO",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[4]",
+     "name": "SEP_minLODO",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[6]",
+     "name": "SANTA_minLODO",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:24:22"
+  },
+  {
+   "id": "e82",
+   "folder": "e82_bonds_gold_clusters",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:24:23"
+  },
+  {
+   "id": "e83",
+   "folder": "e83_d01_jul5_decomposition",
+   "status": "ok",
+   "seconds": 38.7,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[3]",
+     "name": "T4_D01_vs_TOMR",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/sp[5]",
+     "name": "T6_J5_vs_O5",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:25:01"
+  },
+  {
+   "id": "e87",
+   "folder": "e87_jupiter_saturn_sign_return",
+   "status": "ok",
+   "seconds": 33.3,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/pool[6]",
+     "name": "J07",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/pool[13]",
+     "name": "JR",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:25:35"
+  },
+  {
+   "id": "e88",
+   "folder": "e88_presidential_subwindows",
+   "status": "ok",
+   "seconds": 34.7,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[1]",
+     "name": "P2",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/sp[7]",
+     "name": "P8",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/pool[1]",
+     "name": "P2",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/pool[6]",
+     "name": "P7",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:26:09"
+  },
+  {
+   "id": "e91",
+   "folder": "e91_lunar_node_sign_sector",
+   "status": "ok",
+   "seconds": 34.9,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[9]",
+     "name": "N09",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/pool[3]",
+     "name": "N03",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:26:44"
+  },
+  {
+   "id": "e93",
+   "folder": "e93_year_splits_clusters",
+   "status": "ok",
+   "seconds": 32.3,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[21]",
+     "name": "O_PH",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp[30]",
+     "name": "V_PH",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:27:17"
+  },
+  {
+   "id": "e95",
+   "folder": "e95_fomc_decision_days",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:27:17"
+  },
+  {
+   "id": "e99",
+   "folder": "e99_mars_venus_sign",
+   "status": "ok",
+   "seconds": 34.6,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/pool[8]",
+     "name": "M08",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/pool[11]",
+     "name": "M11",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/pool[22]",
+     "name": "V10",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:27:52"
+  },
+  {
+   "id": "e110",
+   "folder": "e110_crawford_mars_uranus",
+   "status": "ok",
+   "seconds": 67.4,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[0]",
+     "name": "MU_A_R",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:28:59"
+  },
+  {
+   "id": "e111",
+   "folder": "e111_crawford_mu_followup",
+   "status": "no_result",
+   "seconds": 2.6,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:02"
+  },
+  {
+   "id": "e123",
+   "folder": "e123_kamstra_dst_weekend",
+   "status": "no_result",
+   "seconds": 2.6,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:04"
+  },
+  {
+   "id": "e129",
+   "folder": "e129_mull_sun_moon_aspects",
+   "status": "no_result",
+   "seconds": 2.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:07"
+  },
+  {
+   "id": "e134",
+   "folder": "e134_nyse_mc_bayer_9_20_34",
+   "status": "no_result",
+   "seconds": 2.6,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:09"
+  },
+  {
+   "id": "e142",
+   "folder": "e142_lny_vs_generic_holiday",
+   "status": "no_result",
+   "seconds": 2.3,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:12"
+  },
+  {
+   "id": "e144",
+   "folder": "e144_kamstra_sad",
+   "status": "no_result",
+   "seconds": 6.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:18"
+  },
+  {
+   "id": "e147",
+   "folder": "e147_kaplanski_aviation",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:19"
+  },
+  {
+   "id": "e158",
+   "folder": "e158_french_monday",
+   "status": "no_result",
+   "seconds": 1.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:20"
+  },
+  {
+   "id": "e166",
+   "folder": "e166_tuesday_asia",
+   "status": "no_result",
+   "seconds": 0.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:21"
+  },
+  {
+   "id": "e169",
+   "folder": "e169_penman_quarter_half",
+   "status": "no_result",
+   "seconds": 1.0,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:22"
+  },
+  {
+   "id": "e180",
+   "folder": "e180_dash_for_cash",
+   "status": "no_result",
+   "seconds": 0.6,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:22"
+  },
+  {
+   "id": "e182",
+   "folder": "e182_nontrading_autocorr",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:23"
+  },
+  {
+   "id": "e248",
+   "folder": "e248_monday_volume",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:23"
+  },
+  {
+   "id": "e249",
+   "folder": "e249_preholiday_volume",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:23"
+  },
+  {
+   "id": "e253",
+   "folder": "e253_prehol_vol_nohalf",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:24"
+  },
+  {
+   "id": "e255",
+   "folder": "e255_dow_vol_intl",
+   "status": "ok",
+   "seconds": 2.7,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [],
+   "grade_changes": [],
+   "finished": "2026-11-16 14:29:26"
+  },
+  {
+   "id": "e264",
+   "folder": "e264_prehol_vol_intl",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:27"
+  },
+  {
+   "id": "e265",
+   "folder": "e265_tue_volume_intl",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:27"
+  },
+  {
+   "id": "e267",
+   "folder": "e267_fomc_day_volume",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:28"
+  },
+  {
+   "id": "e305",
+   "folder": "e305_cox_peterson_bigdrop",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:28"
+  },
+  {
+   "id": "e311",
+   "folder": "e311_tradable_retests",
+   "status": "no_result",
+   "seconds": 0.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:29"
+  },
+  {
+   "id": "e320",
+   "folder": "e320_hillenbrand_fomc_yield",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:29"
+  },
+  {
+   "id": "e330",
+   "folder": "e330_tra_expand",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:30"
+  },
+  {
+   "id": "e333",
+   "folder": "e333_bigdrop_expand",
+   "status": "no_result",
+   "seconds": 0.4,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:30"
+  },
+  {
+   "id": "e334",
+   "folder": "e334_cross_asset",
+   "status": "no_result",
+   "seconds": 0.5,
+   "exit": 1,
+   "detail": "result.json 을 만들지 않았다 (종료코드 1)",
+   "finished": "2026-11-16 14:29:30"
+  }
+ ],
+ "finished": "2026-11-16 14:29:30"
+}

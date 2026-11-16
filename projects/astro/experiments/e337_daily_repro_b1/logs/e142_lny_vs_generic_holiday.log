@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/home/rakazo/repro_b1/experiments/e142_lny_vs_generic_holiday/run.py", line 102, in <module>
+    selftest() if sys.argv[1:] == ["selftest"] else main()
+                                                    ^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e142_lny_vs_generic_holiday/run.py", line 83, in main
+    for k, (y, r, M) in samples().items():
+                        ^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e142_lny_vs_generic_holiday/run.py", line 80, in samples
+    return {"oos": build(lambda d: (d < a) | (d > b)), "all": build(lambda d: np.ones(len(d), bool))}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e142_lny_vs_generic_holiday/run.py", line 42, in build
+    d, r = R.load(k); s = sel(d)
+           ^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e140_clny_pre_holiday_asia/run.py", line 18, in load
+    t = pd.read_csv(FILES[k], parse_dates=["Date"]).dropna(subset=["Close"]); t = t[t["Close"] > 0].sort_values("Date").drop_duplicates("Date")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/rakazo/venv/lib/python3.11/site-packages/pandas/io/common.py", line 954, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rakazo/repro_b1/experiments/e78_clusters_unseen_markets/data/klse_yf.csv'

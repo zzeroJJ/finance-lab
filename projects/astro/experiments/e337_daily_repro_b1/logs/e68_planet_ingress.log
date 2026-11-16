@@ -1,0 +1,14 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP Sun                    n  1638 obs   -6.046 dev -2.12 hold -9.57 pM 0.190 pS 0.0514 pB 0.0503 pmain 0.0514 holm 0.3084 mde 7.76 dstar 8.0 미확정
+SP Mercury                n  2018 obs   +2.844 dev 6.6 hold 5.44 pM 0.190 pS 0.3128 pB 0.2955 pmain 0.3128 holm 1.0000 mde 6.94 dstar 8.0 FAIL
+SP Venus                  n  1729 obs   +3.138 dev 1.35 hold 4.12 pM 0.381 pS 0.2845 pB 0.2882 pmain 0.2882 holm 1.0000 mde 7.35 dstar 8.0 FAIL
+SP Mars                   n   939 obs   +1.420 dev 0.49 hold -5.45 pM 0.476 pS 0.7177 pB 0.7099 pmain 0.7177 holm 1.0000 mde 9.77 dstar 8.0 미확정
+SP Jupiter                n   213 obs   +2.376 dev 2.81 hold -0.15 pM 0.524 pS 0.7539 pB 0.7632 pmain 0.7632 holm 1.0000 mde 20.55 dstar 25.0 FAIL
+SP Saturn                 n   115 obs  -13.986 dev 6.31 hold -27.41 pM 0.095 pS 0.2092 pB 0.2129 pmain 0.2129 holm 1.0000 mde 27.94 dstar 25.0 미확정
+POOL Sun                    n   664 obs   -7.654 dev -35.58 hold -6.14 pM 0.143 pS 0.1338 pB 0.0367 pmain 0.1338 holm 0.4014 mde 12.76 dstar 8.0 미확정
+POOL Mercury                n   835 obs   +7.556 dev 2.25 hold 7.85 pM 0.048 pS 0.0202 pB 0.0237 pmain 0.0237 holm 0.1422 mde 8.30 dstar 8.0 미확정
+POOL Venus                  n   702 obs   +7.243 dev -14.27 hold 8.46 pM 0.095 pS 0.0656 pB 0.0423 pmain 0.0656 holm 0.2624 mde 9.84 dstar 8.0 미확정
+POOL Mars                   n   377 obs  -10.020 dev -16.88 hold -9.64 pM 0.048 pS 0.0396 pB 0.0409 pmain 0.0409 holm 0.2045 mde 12.17 dstar 8.0 미확정
+POOL Jupiter                n    72 obs   +5.430 dev 22.39 hold 3.36 pM 0.667 pS 0.6265 pB 0.6247 pmain 0.6265 holm 0.6265 mde 27.55 dstar 25.0 미확정
+POOL Saturn                 n    45 obs  -16.082 dev None hold -18.74 pM 0.095 pS 0.2490 pB 0.2355 pmain 0.2490 holm 0.4980 mde 34.97 dstar 25.0 미확정

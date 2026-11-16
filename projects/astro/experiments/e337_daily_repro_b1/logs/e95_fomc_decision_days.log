@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/rakazo/repro_b1/experiments/e95_fomc_decision_days/run.py", line 23, in <module>
+    else: std_main(D, specs, SEEDS, pool=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/maskfam.py", line 54, in std_main
+    rows, sk = analyse_std(x, d1, E, specs_fn, B, seeds["sp_S"], seeds["sp_B"]); out = dict(B=B, seeds=seeds, n_sp=len(x), skipped_sp=sk, sp=rows, sha=E43.SHA)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/maskfam.py", line 45, in analyse_std
+    specs = specs_fn(dates, E); rows, skipped, keep = mask_family(r, specs, B, sS, sB); add_periods(rows, keep, r, dates); finish(rows, fam_idx(rows)); return rows, skipped
+            ^^^^^^^^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e95_fomc_decision_days/run.py", line 14, in specs
+    fd = fomc_days(); M = np.isin(dates, fd); idx = np.where(M)[0]; n = len(dates)
+         ^^^^^^^^^^^
+  File "/home/rakazo/repro_b1/experiments/e95_fomc_decision_days/run.py", line 11, in fomc_days
+    b = (D / "data/fomc_dates.csv").read_bytes(); assert hashlib.sha256(b).hexdigest() == EXPECT, "sha256 불일치"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rakazo/repro_b1/experiments/e95_fomc_decision_days/data/fomc_dates.csv'

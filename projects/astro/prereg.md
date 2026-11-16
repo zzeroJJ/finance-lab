@@ -9,7 +9,7 @@
 | [e334_cross_asset_rev1](#e334_cross_asset_rev1) | 원본 PREREG를 그대로 쓴다 (e334 신빈티지 재실행) | `6ab1071` (2026-11-14 01:08) | 완료 (WATCH(강) 2) | [results.md](experiments/e334_cross_asset_rev1/results.md) |
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
-| [e337_daily_repro_b1](#e337_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `c8d3e9e` (2026-11-16 12:40) | 사전등록 완료 (실행 전) | - |
+| [e337_daily_repro_b1](#e337_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `c8d3e9e` (2026-11-16 12:40) | 완료 (재현 21, 불일치 1, 자료 없음 28, 후보 유지 16) | [results.md](experiments/e337_daily_repro_b1/results.md) |
 
 ---
 
@@ -365,6 +365,13 @@
 
 - 코드: `projects/astro/experiments/e337_daily_repro_b1/run_batch.py`(드라이버), `manifest.json`(후보 목록·run.py sha256·result.json sha256). 실행 시 드라이버 자신의 sha256을 `report.json`에 적는다.
 - 원 코드: 후보별 `run.py`는 `ai-memory` `25fcbdf` 커밋본을 그대로 쓴다. 고치지 않는다. 그래서 이 저장소에 후보 코드를 복사하지 않고 드라이버와 매니페스트만 둔다.
-- 실행 직전 상태: 사전등록 커밋 `c8d3e9e`(12:40), 목차·시각 기입 `575baa1`, §4.1 문구 정정(이 커밋). 후보 50건 중 본 실행을 마친 것은 없다(하네스 점검 e61·드라이버 점검 e63은 별도 트리에서 돌렸고 그 사실을 §7에 적었다).
-- 실행 시각: (실행 직후 채움)
-- 결과: (실행 직후 채움)
+- 실행 직전 상태: 사전등록 커밋 `c8d3e9e`(12:40), 목차·시각 기입 `575baa1`, ID 정정·§4.1 문구 정정 `5edd75f`. 후보 50건 중 본 실행을 마친 것은 없다(하네스 점검 e61·드라이버 점검 e63은 별도 트리에서 돌렸고 그 사실을 §7에 적었다).
+- 실행 시각: 2026-11-16 12:51–14:30 KST. 후보 50건 합계 5,869초(97.8분). 가장 긴 것 e80 4,475초, 다음 e65 360초, e81 306초.
+- 환경: `/home/rakazo/venv/bin/python` 3.11.2, numpy 2.4.6, pandas 3.1.1, ephem 4.2.1, scipy 1.17.1
+- 배치 재시작 1회: 처음 3건(e61·e63·e65)에서 드라이버가 `pool_grade` 키를 구조 차이로 분류해 `mismatch`로 찍었다. 등급 키 분류를 고쳐(`f630706`) `--fresh`로 50건을 처음부터 다시 돌렸다(§4.7). 두 실행의 숫자는 모두 완전 일치했다.
+- 결과: 재현 21건 성공(모든 숫자 최대 상대차 0.0), 1건 불일치(e80: `desc/profile/spearman_fit_hold` 0.14768 → 0.15701, scipy 동점 처리 판본 차이. 검정 숫자는 1e-16 일치), 28건 자료 없음(실행 즉시 예외).
+- 재적용: 재현 성공 21건의 검정 행 571개 중 41개가 WATCH 이상 유지, 23개 강등. 강등 사유는 23건 전부 `MDE > δ*`이고 엔진 변경·숫자 불일치로 떨어진 행은 0개다.
+- 후보: 유지 16건(e63 e65 e67 e74 e75 e76 e77 e79 e81 e83 e87 e88 e91 e93 e99 e110), 전부 강등 5건(e61 e66 e68 e69 e255), 보류 26건, 판정 없음 1건(e80). PASS 0, 새 후보 0.
+- 목록 오기 3건: e248·e255·e265는 원 `result.json`·`results.md`가 FAIL인데 목록이 WATCH(강)이었다. e255는 재현에서도 FAIL이 나왔다.
+- 반영: `pass-watch.md` §1 44건(§2로 8건 이동), `ledger.md` 한 줄, `status.md` 갱신.
+- 남은 것: 자료 없음 26건은 다음 배치(e338)에서 채운다. 스크래치 파일은 정본에서 만들고, 미열람 9시장·FOMC 날짜표·흑점표·DGS10·금·사고 사건표는 수집이 필요하다.

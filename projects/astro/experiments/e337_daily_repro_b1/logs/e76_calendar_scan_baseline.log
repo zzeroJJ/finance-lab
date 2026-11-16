@@ -1,0 +1,23 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+A A_scan_L3        n   117 obs  +31.831 pS 0.1349 pB 0.1241 pmain 0.1349 holm 0.4047 mde 10.09 d* 20 null_med 26.87 null_p95 34.83 FAIL 최대창 시작 07-03 통계 +31.83
+A A_scan_L7        n   399 obs  +23.227 pS 0.0181 pB 0.0147 pmain 0.0181 holm 0.0905 mde 6.18 d* 12 null_med 16.41 null_p95 21.34 WATCH 최대창 시작 06-30 통계 +23.23
+A A_scan_L14       n   799 obs  +18.064 pS 0.0039 pB 0.0020 pmain 0.0039 holm 0.0234 mde 4.63 d* 8 null_med 10.76 null_p95 14.62 WATCH(강) 최대창 시작 12-24 통계 +18.06
+A A_scan_L30       n  2014 obs   +9.580 pS 0.0108 pB 0.0600 pmain 0.0600 holm 0.2400 mde 3.49 d* 6 null_med 7.08 null_p95 9.33 미확정 최대창 시작 09-01 통계 -9.58
+A A_scan_L91       n  6289 obs   +4.588 pS 0.3242 pB 0.2298 pmain 0.3242 holm 0.6483 mde 2.57 d* 4 null_med 3.99 null_p95 5.72 FAIL 최대창 시작 07-31 통계 -4.59
+A A_scan_L182      n 12157 obs   +2.914 pS 0.3138 pB 0.4364 pmain 0.4364 holm 0.6483 mde 2.17 d* 3 null_med 2.61 null_p95 4.07 FAIL 최대창 시작 10-28 통계 +2.91
+B B_DEV2HOLD_L3    n    42 obs  +22.901 pS 0.0808 pB 0.0847 pmain 0.0847 holm 0.4235 mde 42.16 d* 20 null_med -0.02 null_p95 27.29 미확정 시작 12-24 σ+1 dev 33.66
+B B_DEV2HOLD_L7    n   185 obs  -14.036 pS 0.9675 pB 0.9666 pmain 0.9675 holm 0.9675 mde 19.41 d* 12 null_med -0.12 null_p95 12.59 미확정 시작 10-13 σ-1 dev 24.51
+B B_DEV2HOLD_L14   n   296 obs   +4.429 pS 0.2054 pB 0.2309 pmain 0.2309 holm 0.6926 mde 15.28 d* 8 null_med 0.08 null_p95 9.46 미확정 시작 12-24 σ+1 dev 17.74
+B B_DEV2HOLD_L30   n   706 obs   +0.403 pS 0.4632 pB 0.4679 pmain 0.4679 holm 0.9357 mde 9.83 d* 6 null_med 0.08 null_p95 6.08 미확정 시작 12-07 σ+1 dev 7.98
+B B_DEV2HOLD_L91   n  2222 obs   +2.887 pS 0.0931 pB 0.1090 pmain 0.1090 holm 0.4360 mde 5.92 d* 4 null_med 0.04 null_p95 3.75 미확정 시작 10-29 σ+1 dev 6.23
+B B_DEV2HOLD_L182  n  4533 obs   +3.894 pS 0.0062 pB 0.0259 pmain 0.0259 holm 0.1554 mde 5.04 d* 3 null_med 0.03 null_p95 3.02 미확정 시작 10-28 σ+1 dev 5.76
+C C_DEV2POOL_L3    n    81 obs  +21.151 pS 0.0430 pB 0.0260 pmain 0.0430 holm 0.0860 mde 29.76 d* 20 null_med 0.09 null_p95 19.07 미확정 시작 12-24 σ+1 dev 33.66
+C C_DEV2POOL_L7    n   195 obs   -5.821 pS 0.7676 pB 0.7905 pmain 0.7905 holm 0.7905 mde 20.86 d* 12 null_med 0.12 null_p95 12.34 미확정 시작 10-13 σ-1 dev 24.51
+C C_DEV2POOL_L14   n   387 obs  +21.021 pS 0.0006 pB 0.0001 pmain 0.0006 holm 0.0036 mde 15.47 d* 8 null_med 0.09 null_p95 9.56 미확정 시작 12-24 σ+1 dev 17.74
+C C_DEV2POOL_L30   n   820 obs   +9.935 pS 0.0070 pB 0.0020 pmain 0.0070 holm 0.0280 mde 11.29 d* 6 null_med 0.10 null_p95 6.77 미확정 시작 12-07 σ+1 dev 7.98
+C C_DEV2POOL_L91   n  2492 obs   +7.121 pS 0.0094 pB 0.0013 pmain 0.0094 holm 0.0282 mde 9.08 d* 4 null_med -0.05 null_p95 5.31 미확정 시작 10-29 σ+1 dev 6.23
+C C_DEV2POOL_L182  n  5005 obs   +6.805 pS 0.0035 pB 0.0007 pmain 0.0035 holm 0.0175 mde 8.87 d* 3 null_med 0.04 null_p95 4.90 미확정 시작 10-28 σ+1 dev 5.76
+NAMED W1(9/20–26) {'L': 7, 's': 263, 'stat': -19.045360448301135, 'rank': 5, 'of': 366}
+NAMED SEP(9/1–9/30) {'L': 30, 's': 244, 'stat': -9.580430721947872, 'rank': 1, 'of': 366}
+NAMED HAL(11/1–4/30) {'L': 182, 's': 305, 'stat': 2.238022716965712, 'rank': 28, 'of': 366}

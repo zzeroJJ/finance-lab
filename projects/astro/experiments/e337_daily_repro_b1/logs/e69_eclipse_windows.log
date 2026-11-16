@@ -1,0 +1,14 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP Sol_PRE                n   771 obs   +0.603 dev 0.28 hold 1.53 pM 0.462 pS 0.8879 pB 0.8756 pmain 0.8879 holm 1.0000 mde 10.69 dstar 10.0 미확정
+SP Sol_EVT                n   308 obs  +13.892 dev 4.68 hold 17.59 pM 0.077 pS 0.0406 pB 0.0424 pmain 0.0424 holm 0.2544 mde 16.91 dstar 15.0 미확정
+SP Sol_POST               n  1391 obs   -1.685 dev 4.21 hold -2.0 pM 0.538 pS 0.5780 pB 0.5880 pmain 0.5880 holm 1.0000 mde 7.95 dstar 10.0 FAIL
+SP Lun_PRE                n   539 obs   -6.470 dev 4.03 hold -7.06 pM 0.308 pS 0.1858 pB 0.2093 pmain 0.2093 holm 0.8371 mde 12.83 dstar 10.0 미확정
+SP Lun_EVT                n   219 obs   -9.024 dev -10.32 hold -14.6 pM 0.231 pS 0.2543 pB 0.2641 pmain 0.2641 holm 0.8371 mde 20.09 dstar 15.0 미확정
+SP Lun_POST               n   962 obs   -5.368 dev -1.23 hold -2.09 pM 0.462 pS 0.1448 pB 0.1595 pmain 0.1595 holm 0.7974 mde 9.58 dstar 10.0 FAIL
+POOL Sol_PRE                n   314 obs   -1.862 dev 6.82 hold -2.37 pM 0.615 pS 0.7418 pB 0.7334 pmain 0.7418 holm 1.0000 mde 14.31 dstar 10.0 미확정
+POOL Sol_EVT                n   126 obs  +23.515 dev 2.22 hold 24.89 pM 0.231 pS 0.0078 pB 0.0058 pmain 0.0078 holm 0.0468 mde 21.22 dstar 15.0 미확정
+POOL Sol_POST               n   564 obs   -0.426 dev -7.75 hold -0.02 pM 0.846 pS 0.9063 pB 0.9204 pmain 0.9204 holm 1.0000 mde 10.68 dstar 10.0 미확정
+POOL Lun_PRE                n   222 obs   -7.867 dev -7.82 hold -7.93 pM 0.462 pS 0.2286 pB 0.2395 pmain 0.2395 holm 0.9579 mde 16.70 dstar 10.0 미확정
+POOL Lun_EVT                n    93 obs  -15.763 dev -0.15 hold -16.91 pM 0.154 pS 0.1123 pB 0.1040 pmain 0.1123 holm 0.5614 mde 24.79 dstar 15.0 미확정
+POOL Lun_POST               n   403 obs   -0.695 dev -8.72 hold -0.23 pM 0.846 pS 0.8828 pB 0.8825 pmain 0.8828 holm 1.0000 mde 12.56 dstar 10.0 미확정

@@ -1,0 +1,18 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP T1_D01                 n   757 obs  +17.036 dev 9.54 hold 17.59 pM 0.036 pS 0.0002 pB 0.0002 pmain 0.0002 holm 0.0016 mde 11.16 dstar 10.0 미확정
+SP T2_FTD1                n   429 obs   +0.284 dev -5.05 hold 12.09 pM 0.294 pS 0.4821 pB 0.4796 pmain 0.4821 holm 0.9641 mde 14.43 dstar 10.0 미확정
+SP T3_D01_vs_FTD1         n   757 obs  +16.237 dev 14.21 hold 5.17 pM 0.036 pS 0.0127 pB 0.0145 pmain 0.0145 holm 0.0725 mde 18.08 dstar 15.0 미확정
+SP T4_D01_vs_TOMR         n   757 obs   +9.845 dev 1.78 hold 15.88 pM 0.036 pS 0.0163 pB 0.0169 pmain 0.0169 holm 0.0725 mde 11.72 dstar 15.0 WATCH
+SP T5_J5                  n   495 obs  +16.883 dev 11.93 hold 11.27 pM 0.083 pS 0.0009 pB 0.0009 pmain 0.0009 holm 0.0054 mde 13.35 dstar 10.0 미확정
+SP T6_J5_vs_O5            n   495 obs  +11.624 dev 6.94 hold 9.47 pM 0.083 pS 0.0154 pB 0.0181 pmain 0.0181 holm 0.0725 mde 13.77 dstar 15.0 WATCH
+SP T7_JC                  n   259 obs  +25.943 dev 20.19 hold 12.69 pM 0.083 pS 0.0005 pB 0.0004 pmain 0.0005 holm 0.0035 mde 18.44 dstar 10.0 미확정
+SP T8_JR                  n  1597 obs   +1.135 dev -0.73 hold 0.59 pM 0.417 pS 0.7056 pB 0.7003 pmain 0.7056 holm 0.9641 mde 7.71 dstar 5.0 미확정
+POOL T1_D01                 n   334 obs  +12.740 dev -8.54 hold 13.94 pM 0.071 pS 0.0163 pB 0.0041 pmain 0.0163 holm 0.1304 mde 15.42 dstar 10.0 미확정
+POOL T2_FTD1                n   133 obs   +1.297 dev -25.05 hold 2.76 pM 0.118 pS 0.4317 pB 0.4293 pmain 0.4317 holm 0.8633 mde 22.60 dstar 10.0 미확정
+POOL T3_D01_vs_FTD1         n   334 obs  +11.040 dev 16.46 hold 10.76 pM 0.071 pS 0.1261 pB 0.1027 pmain 0.1261 holm 0.6304 mde 24.47 dstar 15.0 미확정
+POOL T4_D01_vs_TOMR         n   334 obs   +7.771 dev -17.89 hold 9.22 pM 0.071 pS 0.0648 pB 0.0553 pmain 0.0648 holm 0.4536 mde 13.22 dstar 15.0 미확정
+POOL T5_J5                  n   195 obs   +9.278 dev 23.18 hold 8.53 pM 0.417 pS 0.1417 pB 0.0951 pmain 0.1417 holm 0.6304 mde 21.15 dstar 10.0 미확정
+POOL T6_J5_vs_O5            n   195 obs   +4.909 dev 17.09 hold 4.26 pM 0.417 pS 0.2828 pB 0.2609 pmain 0.2828 holm 0.8483 mde 20.53 dstar 15.0 미확정
+POOL T7_JC                  n   139 obs  +13.547 dev 14.16 hold 13.56 pM 0.250 pS 0.0918 pB 0.0514 pmain 0.0918 holm 0.5507 mde 24.46 dstar 10.0 미확정
+POOL T8_JR                  n   668 obs   +0.459 dev 7.51 hold 0.12 pM 0.500 pS 0.9403 pB 0.9075 pmain 0.9403 holm 0.9403 mde 12.09 dstar 5.0 미확정

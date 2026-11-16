@@ -1,0 +1,25 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP W1                     n   494 obs   -8.937 dev -5.48 hold -23.46 pM 0.108 pS 0.0697 pB 0.0674 pmain 0.0697 holm 0.2724 mde 15.25 dstar 12 미확정
+SP W2                     n   296 obs   -5.524 dev 2.66 hold -12.35 pM 0.769 pS 0.7185 pB 0.7300 pmain 0.7300 holm 1.0000 mde 23.12 dstar 20 미확정
+SP TOM                    n  7116 obs   +8.040 dev 8.66 hold 1.25 pM 0.059 pS 0.0001 pB 0.0001 pmain 0.0001 holm 0.0009 mde 4.62 dstar 5 WATCH(강)
+SP PH                     n   941 obs  +18.047 dev 20.92 hold 2.69 pM 0.059 pS 0.0001 pB 0.0001 pmain 0.0001 holm 0.0009 mde 10.19 dstar 15 WATCH(강)
+SP SEP                    n  2014 obs   -6.734 dev -3.91 hold -0.94 pM 0.083 pS 0.0211 pB 0.0228 pmain 0.0228 holm 0.1140 mde 8.18 dstar 8 미확정
+SP HAL                    n 12159 obs   -0.088 dev 2.97 hold 1.71 pM 0.545 pS 0.5146 pB 0.5236 pmain 0.5236 holm 1.0000 mde 4.07 dstar 3 미확정
+SP SANTA                  n   688 obs  +16.142 dev 10.95 hold 10.82 pM 0.077 pS 0.0047 pB 0.0039 pmain 0.0047 holm 0.0329 mde 15.24 dstar 12 미확정
+SP D01                    n   757 obs  +10.424 dev 2.82 hold 15.68 pM 0.036 pS 0.0128 pB 0.0137 pmain 0.0137 holm 0.0822 mde 11.56 dstar 10.0 미확정
+SP JUL5                   n   495 obs   +8.204 dev 5.0 hold 8.77 pM 0.083 pS 0.0681 pB 0.0677 pmain 0.0681 holm 0.2724 mde 13.87 dstar 10.0 미확정
+POOL W1                     n   195 obs  -15.695 dev -9.41 hold -16.05 pM 0.081 pS 0.0438 pB 0.0251 pmain 0.0438 holm 0.3066 mde 23.41 dstar 12 미확정
+POOL W2                     n   117 obs   -8.442 dev -31.86 hold -7.06 pM 0.923 pS 0.7372 pB 0.7668 pmain 0.7668 holm 0.7668 mde 33.88 dstar 20 미확정
+POOL TOM                    n  2799 obs   +5.437 dev 12.03 hold 5.1 pM 0.059 pS 0.1721 pB 0.0090 pmain 0.1721 holm 0.6499 mde 10.87 dstar 5 미확정
+POOL SEP                    n   836 obs   -2.467 dev 12.82 hold -3.27 pM 0.250 pS 0.3178 pB 0.2735 pmain 0.3178 holm 0.6499 mde 12.12 dstar 8 미확정
+POOL HAL                    n  5008 obs   +4.555 dev 16.05 hold 3.95 pM 0.091 pS 0.0950 pB 0.0221 pmain 0.0950 holm 0.4860 mde 8.84 dstar 3 미확정
+POOL SANTA                  n   271 obs  +19.269 dev 5.3 hold 20.0 pM 0.077 pS 0.0233 pB 0.0079 pmain 0.0233 holm 0.1864 mde 23.00 dstar 12 미확정
+POOL D01                    n   334 obs   +7.312 dev -18.78 hold 8.65 pM 0.143 pS 0.0810 pB 0.0683 pmain 0.0810 holm 0.4860 mde 13.27 dstar 10.0 미확정
+POOL JUL5                   n   195 obs   +7.758 dev 26.85 hold 6.66 pM 0.333 pS 0.1625 pB 0.1477 pmain 0.1625 holm 0.6499 mde 19.21 dstar 10.0 미확정
+- S&P 결합 회귀 계수 대 한계 대비(bp/일; 계수/한계 비율, VIF, BH q): W1 계수 -8.9368 / 한계 -19.0454 (비율 0.47), VIF 1.31, BH q 0.0896; W2 계수 -5.5239 / 한계 +20.9172 (비율 -0.26), VIF 1.77, BH q 0.7300; TOM 계수 +8.0404 / 한계 +10.8212 (비율 0.74), VIF 1.16, BH q 0.0004; PH 계수 +18.0471 / 한계 +22.8540 (비율 0.79), VIF 1.06, BH q 0.0004; SEP 계수 -6.7335 / 한계 -9.5804 (비율 0.70), VIF 1.41, BH q 0.0410; HAL 계수 -0.0880 / 한계 +2.2380 (비율 -0.04), VIF 1.15, BH q 0.5891; SANTA 계수 +16.1421 / 한계 +20.2435 (비율 0.80), VIF 1.79, BH q 0.0141; D01 계수 +10.4244 / 한계 +17.0362 (비율 0.61), VIF 1.09, BH q 0.0308; JUL5 계수 +8.2040 / 한계 +16.8830 (비율 0.49), VIF 1.08, BH q 0.0896
+- S&P BH q<.05: TOM, PH, SEP, SANTA, D01; Holm<.05: TOM, PH, SANTA
+- 풀 결합 회귀 계수 대 한계 대비(bp/일; 계수/한계 비율, VIF, BH q): W1 계수 -15.6949 / 한계 -22.6558 (비율 0.69), VIF 1.29, BH q 0.1752; W2 계수 -8.4417 / 한계 +18.7276 (비율 -0.45), VIF 1.78, BH q 0.7668; TOM 계수 +5.4366 / 한계 +7.5672 (비율 0.72), VIF 1.16, BH q 0.2294; SEP 계수 -2.4671 / 한계 -9.1764 (비율 0.27), VIF 1.39, BH q 0.3632; HAL 계수 +4.5551 / 한계 +6.1346 (비율 0.74), VIF 1.15, BH q 0.1900; SANTA 계수 +19.2690 / 한계 +20.5776 (비율 0.94), VIF 1.77, BH q 0.1752; D01 계수 +7.3120 / 한계 +12.7400 (비율 0.57), VIF 1.11, BH q 0.1900; JUL5 계수 +7.7581 / 한계 +9.2784 (비율 0.84), VIF 1.06, BH q 0.2294
+- 풀 BH q<.05: 없음; Holm<.05: 없음

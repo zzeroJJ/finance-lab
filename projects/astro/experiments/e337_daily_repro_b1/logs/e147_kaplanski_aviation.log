@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/rakazo/repro_b1/experiments/e147_kaplanski_aviation/run.py", line 10, in <module>
+    EV = json.load(open("/tmp/e147/events.json"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/e147/events.json'

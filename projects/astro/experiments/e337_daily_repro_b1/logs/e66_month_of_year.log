@@ -1,0 +1,28 @@
+/home/rakazo/repro_b1/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP JAN                    n  2076 obs   +3.051 dev 4.82 hold -1.83 pM 0.500 pS 0.2613 pB 0.2557 pmain 0.2613 holm 1.0000 mde 6.77 dstar 6.0 미확정
+SP FEB                    n  1879 obs   -3.771 dev -4.19 hold -3.84 pM 0.250 pS 0.1830 pB 0.1857 pmain 0.1857 holm 1.0000 mde 7.08 dstar 6.0 미확정
+SP MAR                    n  2154 obs   -1.233 dev 2.1 hold -0.02 pM 0.750 pS 0.6342 pB 0.6449 pmain 0.6449 holm 1.0000 mde 6.69 dstar 6.0 미확정
+SP APR                    n  2049 obs   +3.527 dev 3.23 hold 4.98 pM 0.250 pS 0.1995 pB 0.1861 pmain 0.1995 holm 1.0000 mde 6.71 dstar 6.0 미확정
+SP MAY                    n  2099 obs   -2.899 dev -5.79 hold 2.49 pM 0.500 pS 0.2864 pB 0.2858 pmain 0.2864 holm 1.0000 mde 6.75 dstar 6.0 미확정
+SP JUN                    n  2111 obs   +0.686 dev -1.33 hold -3.46 pM 0.917 pS 0.7887 pB 0.8019 pmain 0.8019 holm 1.0000 mde 6.73 dstar 6.0 미확정
+SP JUL                    n  2092 obs   +5.161 dev 2.47 hold 3.31 pM 0.167 pS 0.0568 pB 0.0575 pmain 0.0575 holm 0.6324 mde 6.71 dstar 6.0 미확정
+SP AUG                    n  2185 obs   -0.027 dev -1.46 hold -6.14 pM 1.000 pS 0.9902 pB 0.9803 pmain 0.9902 holm 1.0000 mde 6.68 dstar 6.0 미확정
+SP SEP                    n  2014 obs   -9.580 dev -7.35 hold -8.02 pM 0.083 pS 0.0001 pB 0.0013 pmain 0.0013 holm 0.0156 mde 6.88 dstar 6.0 미확정
+SP OCT                    n  2159 obs   -0.882 dev -2.13 hold 2.83 pM 0.833 pS 0.7405 pB 0.7359 pmain 0.7405 holm 1.0000 mde 6.57 dstar 6.0 미확정
+SP NOV                    n  1935 obs   +2.142 dev 5.2 hold 7.38 pM 0.667 pS 0.4231 pB 0.4314 pmain 0.4314 holm 1.0000 mde 7.01 dstar 6.0 미확정
+SP DEC                    n  2066 obs   +3.485 dev 4.3 hold 2.4 pM 0.333 pS 0.2076 pB 0.1977 pmain 0.2076 holm 1.0000 mde 6.76 dstar 6.0 미확정
+SP HAL 11–4월              n 12159 obs   +2.238 dev 4.78 hold 2.75 pM 0.083 pS 0.0338 pB 0.0708 pmain 0.0708 holm 0.0708 mde 3.78 dstar 3.0 미확정
+POOL JAN                    n   864 obs   +3.551 dev 25.65 hold 2.4 pM 0.583 pS 0.5093 pB 0.3340 pmain 0.5093 holm 1.0000 mde 11.17 dstar 6.0 미확정
+POOL FEB                    n   787 obs   +1.693 dev -3.39 hold 1.97 pM 0.833 pS 0.7643 pB 0.6545 pmain 0.7643 holm 1.0000 mde 11.32 dstar 6.0 미확정
+POOL MAR                    n   864 obs   -2.088 dev 6.85 hold -2.6 pM 0.750 pS 0.7135 pB 0.5637 pmain 0.7135 holm 1.0000 mde 11.07 dstar 6.0 미확정
+POOL APR                    n   835 obs   +5.363 dev 7.31 hold 5.28 pM 0.333 pS 0.2743 pB 0.1478 pmain 0.2743 holm 1.0000 mde 11.30 dstar 6.0 미확정
+POOL MAY                    n   864 obs   -0.880 dev -18.37 hold 0.08 pM 0.917 pS 0.8797 pB 0.8112 pmain 0.8797 holm 1.0000 mde 10.96 dstar 6.0 미확정
+POOL JUN                    n   836 obs   -4.321 dev -5.71 hold -4.25 pM 0.417 pS 0.3907 pB 0.2392 pmain 0.3907 holm 1.0000 mde 11.17 dstar 6.0 미확정
+POOL JUL                    n   863 obs   +2.611 dev 11.73 hold 2.16 pM 0.667 pS 0.6404 pB 0.4601 pmain 0.6404 holm 1.0000 mde 10.97 dstar 6.0 미확정
+POOL AUG                    n   864 obs   -8.808 dev -27.04 hold -7.79 pM 0.167 pS 0.0274 pB 0.0173 pmain 0.0274 holm 0.3014 mde 11.14 dstar 6.0 미확정
+POOL SEP                    n   836 obs   -9.176 dev 1.37 hold -9.75 pM 0.083 pS 0.0194 pB 0.0142 pmain 0.0194 holm 0.2328 mde 11.28 dstar 6.0 미확정
+POOL OCT                    n   857 obs   +0.531 dev -1.59 hold 0.65 pM 1.000 pS 0.9169 pB 0.8752 pmain 0.9169 holm 1.0000 mde 11.02 dstar 6.0 미확정
+POOL NOV                    n   815 obs   +4.325 dev -0.68 hold 4.6 pM 0.417 pS 0.3883 pB 0.2539 pmain 0.3883 holm 1.0000 mde 11.31 dstar 6.0 미확정
+POOL DEC                    n   843 obs   +7.499 dev 6.09 hold 7.56 pM 0.250 pS 0.0832 pB 0.0434 pmain 0.0832 holm 0.8319 mde 11.25 dstar 6.0 미확정
+POOL HAL 11–4월              n  5008 obs   +6.135 dev 12.8 hold 5.77 pM 0.083 pS 0.0204 pB 0.0024 pmain 0.0204 holm 0.0204 mde 8.91 dstar 3.0 미확정
