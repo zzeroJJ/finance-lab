@@ -9,6 +9,7 @@
 | [e334_cross_asset_rev1](#e334_cross_asset_rev1) | 원본 PREREG를 그대로 쓴다 (e334 신빈티지 재실행) | `6ab1071` (2026-11-14 01:08) | 완료 (WATCH(강) 2) | [results.md](experiments/e334_cross_asset_rev1/results.md) |
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
+| [e_daily_repro_b1](#e_daily_repro_b1) | 일 단위 후보 50건 재현·재적용 일괄 배치 | `PENDING` | 사전등록 (실행 전) | - |
 
 ---
 
@@ -221,3 +222,145 @@
 - 자기검정: §5 네 항목이 원본 `selftest.txt`와 같은 값이다(9.48, 18,788, 2/40, +31.56/.0033/.032, +17.65/.323).
 - NEW: §6.4대로 재현 대상이 아니다. merv 절단으로 8시장만 계산했고 등급·게이트에 쓰지 않았다(n 3,005→2,648, +6.213→+4.710, 등급은 원본과 같다).
 - 등급: `SP_OOS` **PASS(재현)**, `SP_ALL`·`POOL` WATCH(강). 재현이며 새 독립 확인이 아니다. `pass-watch.md`의 e143 행을 `PASS · 재현 확인(OOS 2026-11-16)`으로 바꿨다.
+
+---
+
+## e_daily_repro_b1 — 일 단위 후보 50건 재현·재적용 일괄 배치
+
+- 작성: 2026-11-16 13:05 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro. 종류는 **재현 + 재적용**이다. 새 가설을 세우지 않는다.
+- 대상: `pass-watch.md` §1 현재 후보 51건 가운데 e143(2026-11-16 `e9f76d6`에서 재현 완료)을 뺀 50건 전부. 골라내지 않는다.
+- 원본: `ai-memory` 고정 커밋 `25fcbdf`의 `projects/astro/experiments/<폴더>/`(run.py·PREREG.md·result.json·selftest.txt). 후보별 `result.json` sha256은 §3.1 표에 있다.
+- 지시: YJK가 2026-11-16 12:34 KST에 "e143 보류 풀어서 재현부터 해서 일단위 이상 실험들을 마무리하고 넘어가자"라고 했다. e143은 끝났고 이 배치가 나머지 50건이다.
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 1. 가설과 출처
+
+이 실험의 질문은 두 개다.
+
+1. 재현: 50건의 원 `result.json` 숫자가 같은 자료·같은 코드·같은 시드로 다시 나오는가.
+2. 재적용: 그 숫자에 지금의 `protocol/grading.md`를 그대로 적용하면 어떤 등급이 남는가.
+
+- 새 효과를 주장하지 않는다. 방향 주장도 없다. δ*는 각 실험의 원 사전등록 값을 그대로 쓰고 새로 정하지 않는다.
+- 출처는 각 실험의 `PREREG.md`다(원문 링크는 `pass-watch.md` §1에 있다). 이 배치는 문헌을 다시 읽지 않는다.
+- 왜 한꺼번에 하는가: 후보 50건이 개별 실험이라 하나씩 재현하면 폴더와 사전등록이 50벌 생긴다. 같은 자료(A1·A2)와 같은 엔진(maskfam·astrolib)을 쓰므로 한 배치로 묶고 후보별 판정만 나눈다.
+
+### 2. 자료 출처와 누수 점검
+
+- S&P: 원 실험이 읽는 `e31_whaley_windows/data/gspc.csv`(sha256 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`)와 공유 정본 `sp500_yahoo_1d_20261022`(A1)이 **같은 바이트**임을 확인했다.
+- 해외 13시장 풀: 원 실험의 `e35_fib_foreign/data` 29파일과 공유 정본 `global_index_bundle_20261022`(A2)이 29/29 같은 sha256이다.
+- 그 밖의 부속 자료(FF 팩터, DGS10, gc_yf, 수익률, 사건표, KLSE·JKSE 등)는 원 실험 폴더에 커밋된 파일을 그대로 쓴다. 새로 받지 않는다.
+- 누수 점검:
+  - 미래 정보: 원 실험과 같은 정의, 같은 날짜 경계를 쓴다. 2026-10-22 이후 자료는 쓰지 않는다.
+  - 같은 홀드아웃 재사용: 예. 그래서 이 배치는 **재현**이고 독립 확인이 아니다. PASS를 새로 열지 않는다(§4).
+  - 원 결과를 이미 열람했다: 예. 그래서 판정 규칙을 결과 계산 전에 §4에 잠근다.
+  - 새 표본: 없다.
+
+### 3. 설계
+
+#### 3.1 후보와 원 등급 (50건, 결과 보기 전 고정)
+
+시드는 각 `result.json`의 `seeds`에 고정돼 있고 실행 코드가 그대로 읽는다. 이 배치는 시드를 새로 만들지 않는다. δ* 칸에 값이 여럿이면 행마다 원 사전등록 값이 다르다는 뜻이다. 검정 행 수는 원 `result.json`에 등급이 붙은 최상위 행의 개수다.
+
+| id | 폴더 | 원 등급 | 대표 행 (원 등급) | δ* | 검정 행 수 | result.json sha256 |
+|---|---|---|---|---|---|---|
+| e61 | e61_day_of_month | WATCH(강) | D01 (WATCH(강)) | 10 | 62 | `750cd50f9528` |
+| e63 | e63_mars_saturn | WATCH | SOFT (WATCH) | 10 | 14 | `eb1c1b09eff5` |
+| e65 | e65_retro_shadow | WATCH | MPOST\|abs (WATCH) | 5·15 | 32 | `bb70c2345556` |
+| e66 | e66_month_of_year | WATCH(강) | SEP (WATCH(강)) | 3·6 | 26 | `e0da193c4f26` |
+| e67 | e67_sun_decans | WATCH | DEC27 (WATCH) | 12 | 72 | `f414608bb63b` |
+| e68 | e68_planet_ingress | WATCH | Mercury (WATCH) | 8·25 | 12 | `b1e3a7887432` |
+| e69 | e69_eclipse_windows | WATCH | Sol_EVT (WATCH) | 10·15 | 12 | `74394fa73986` |
+| e72 | e72_sunspots | WATCH | SPOTLESS (WATCH) | 5·8 | 12 | `38e632fb0d37` |
+| e74 | e74_dow_lunar_weekofmonth | WATCH(강) | W4_Mon (WATCH(강)) | 10·15 | 70 | `60f858e9d008` |
+| e75 | e75_total_return_clusters | WATCH(강) | PH (WATCH(강)) | 3·5·8·12·15·20 | 14 | `66e67d5f0aa1` |
+| e76 | e76_calendar_scan_baseline | WATCH(강) | A_scan_L14 (WATCH(강)) | 3·4·6·8·12·20 | 18 | `f05e76cd27be` |
+| e77 | e77_clusters_fx_commodity | WATCH | SANTA (WATCH) | 3·5·8·12·15·20 | 14 | `e8a4e1cd0e54` |
+| e78 | e78_clusters_unseen_markets | WATCH(강) | W2 (WATCH(강)) | 3·5·8·12·15·20 | 14 | `37274f30c279` |
+| e79 | e79_joint_clusters_regression | WATCH(강) | TOM (WATCH(강)) | 3·5·8·10·12·15·20 | 17 | `f09d5d93570a` |
+| e80 | e80_calendar_variance_explained | WATCH(강) | V1_adjR2_full (WATCH(강)) | 10 | 4 | `e8c71bbc3c57` |
+| e81 | e81_leave_decade_out | WATCH(강) | TOM_minLODO (WATCH(강)) | 3·5·8·10·12·15·20 | 9 | `f50db16fa220` |
+| e82 | e82_bonds_gold_clusters | WATCH | TOM (WATCH) | 3·5·8·12·15·20 | 14 | `2a157891cfa3` |
+| e83 | e83_d01_jul5_decomposition | WATCH | T4_D01_vs_TOMR (WATCH) | 5·10·15 | 16 | `9129f6bc9765` |
+| e87 | e87_jupiter_saturn_sign_return | WATCH(강) | JR (WATCH(강)) | 15 | 28 | `70fa23cf28e5` |
+| e88 | e88_presidential_subwindows | WATCH(강) | P2 (WATCH(강)) | 8·12·15·20 | 16 | `063b00cafb44` |
+| e91 | e91_lunar_node_sign_sector | WATCH | N03 (WATCH) | 8·15 | 48 | `e1679fff91e3` |
+| e93 | e93_year_splits_clusters | WATCH(강) | V_PH (WATCH(강)) | 3·5·8·10·12·15·20 | 36 | `4924a13e8c5d` |
+| e95 | e95_fomc_decision_days | WATCH(강) | F_ALL (WATCH(강)) | 10·20 | 4 | `672e35e31dd2` |
+| e99 | e99_mars_venus_sign | WATCH | M08 (WATCH) | 12 | 48 | `53b43375c9f7` |
+| e110 | e110_crawford_mars_uranus | WATCH(강) | MU_A_R (WATCH(강)) | 6 | 6 | `e48ae3b67983` |
+| e111 | e111_crawford_mu_followup | WATCH(강) | D_FR (WATCH(강)) | 6 | 7 | `5f4245c531aa` |
+| e123 | e123_kamstra_dst_weekend | WATCH(강) | DST_FALL (WATCH(강)) | 20 | 6 | `e230e77f5245` |
+| e129 | e129_mull_sun_moon_aspects | WATCH(강) | MM_NEW (WATCH(강)) | 6 | 12 | `85d76b558657` |
+| e134 | e134_nyse_mc_bayer_9_20_34 | WATCH | B9_REV (WATCH) | 5·15·40 | 15 | `3a989f0e6faf` |
+| e142 | e142_lny_vs_generic_holiday | WATCH(강) | L_PRE3 (WATCH(강)) | 25 | 14 | `0c67d31e9625` |
+| e144 | e144_kamstra_sad | WATCH | SAD (WATCH) | 3.8·5.8 | 8 | `3395e7324cfb` |
+| e147 | e147_kaplanski_aviation | WATCH(강) | T1 (WATCH(강)) | 8·16 | 12 | `66b7727fa5d6` |
+| e158 | e158_french_monday | WATCH(강) | POOL_MON (WATCH(강)) | 10 | 4 | `6b56c917d9e1` |
+| e166 | e166_tuesday_asia | WATCH(강) | NIKKEI_IS_TUE (WATCH(강)) | 10 | 4 | `5c60682a11f1` |
+| e169 | e169_penman_quarter_half | WATCH(강) | SP_IS_Q1H (WATCH(강)) | 10 | 5 | `1b7a0916acb4` |
+| e180 | e180_dash_for_cash | WATCH(강) | SP_DASH_IS (WATCH(강)) | 8 | 4 | `b518c7bf45e5` |
+| e182 | e182_nontrading_autocorr | WATCH(강) | POOL_SECOND_OOS (WATCH(강)) | 5 | 4 | `74867c70c1d7` |
+| e248 | e248_monday_volume | WATCH(강) | - | 500 | 1 | `36016e4e5b2b` |
+| e249 | e249_preholiday_volume | WATCH(강) | PREHOL_VOL_OOS (WATCH(강)) | 500 | 1 | `c5b82ff8998e` |
+| e253 | e253_prehol_vol_nohalf | WATCH(강) | PREHOL_VOL_NOHALF_OOS (WATCH(강)) | 500 | 3 | `6bb48f0600b8` |
+| e255 | e255_dow_vol_intl | WATCH(강) | - | 5 | 1 | `9580387983ce` |
+| e264 | e264_prehol_vol_intl | WATCH(강) | PREHOL_VOL_INTL_OOS (WATCH(강)) | 500 | 3 | `cdc7ee387936` |
+| e265 | e265_tue_volume_intl | WATCH(강) | - | 500 | 2 | `8d4635a894f8` |
+| e267 | e267_fomc_day_volume | WATCH(강) | FOMC_DAY_VOL_OOS (WATCH(강)) | 500 | 1 | `d5e0e5d739c3` |
+| e305 | e305_cox_peterson_bigdrop | WATCH(강) | BIGDROP_POOL_OOS (WATCH(강)) | 20 | 2 | `a6ad49798df9` |
+| e311 | e311_tradable_retests | WATCH | R4_MON_RESID_POOL_CC (WATCH) | 5·10·20 | 7 | `d1bb906f5e10` |
+| e320 | e320_hillenbrand_fomc_yield | WATCH(강) | FOMC_DY_ALL (WATCH(강)) | 1 | 2 | `381fb142d91f` |
+| e330 | e330_tra_expand | WATCH(강) | TRA_DY30_FULL (WATCH(강)) | 1·1.5·6·10 | 5 | `c0819694abfe` |
+| e333 | e333_bigdrop_expand | WATCH(강) | R2_ALL_OC (WATCH(강)) | 20 | 3 | `3c5b798175ab` |
+| e334 | e334_cross_asset | WATCH(강) | PH_INTL_H2 (WATCH(강)) | 0.2·0.25·0.4·0.6·0.75·1.82·2.92·3.75·3.8·4.38·4.68·4.71·4.85·5.47·5.88·6.08·7.5·7.77·9.13·9.41·11.24·11.41·11.65·13.52·13.79·14.05·14.12·14.56·16.91·17.65·19.58·27.05·31.33·40.57·47·50.72·58.75 | 69 | `4e3c12ef44b8` |
+
+#### 3.2 실행 방법
+
+- 작업 트리: `ai-memory` `25fcbdf` 읽기 전용 클론의 `projects/astro/experiments/` **전체**를 `/home/rakazo/repro_b1/experiments`로 복사한다(340폴더, 81MB). 후보 코드가 다른 실험 폴더를 import하는 경우가 많기 때문이다. 확인된 예는 e147·e169 → `e143_ariel_preholiday/ycb.py`, e142 → `e140_clny_pre_holiday_asia/run.py`, e255 → `e233_dax_expiry/cal*.py`, e111 → `e78_clusters_unseen_markets/data`, e334 → `e233_dax_expiry/cal10.py` 경유 `e222_election_preret/eng9.py`다.
+- 실행: 후보 폴더에서 `python run.py`를 인자 없이 돌린다. 원 코드를 한 줄도 고치지 않는다. 셀프테스트는 다시 돌리지 않는다(원 `selftest.txt`가 커밋돼 있다).
+- 환경: `/home/rakazo/venv/bin/python`(3.11.2), numpy 2.4.6, pandas 3.1.1, ephem 4.2.1. 원 실행은 ai-memory 쪽 `/workspace/venv`였고 그 판본은 이 저장소에 기록이 없다. 그래서 숫자는 비트 단위가 아니라 §4의 허용오차로 본다.
+- 결과 비교: 새 `result.json`과 원 `result.json`의 키 집합, 리스트 길이, 모든 숫자를 재귀 비교한다. 허용오차는 |상대차| ≤ 1e-9다.
+- 천문 표: `astrolib.build_eph`가 만드는 `astrolib_cache/data/eph21.npz`를 작업 트리에 한 번 만들고 후보들이 공유한다. 원 실험도 같은 캐시를 썼다(없으면 같은 식으로 만든다).
+- 실행 순서: §3.1 표의 순서대로 하나씩. 병렬로 돌리지 않는다(같은 캐시와 같은 폴더를 공유한다).
+
+#### 3.3 등급 재적용
+
+- 원 등급: 원 `result.json`의 `grade`.
+- 재적용 등급: 재실행이 만드는 `grade`. 지금 엔진은 `MDE ≤ δ*` 게이트를 포함한다(`astrolib.MDE_GATE=True`, E79 이후). 게이트 없는 등급은 `grade_nogate`로 함께 남는다.
+- 원 `result.json`에 `grade_nogate` 키가 없는 실험은 게이트 도입 전에 돌린 것이다. 그 실험의 원 등급은 **게이트 없는 등급**이고, 재적용 등급과 다를 수 있다. 다르면 사유를 행별로 적는다.
+
+### 4. 합격 기준 (잠금)
+
+1. 재현 성공: 그 후보의 모든 숫자가 |상대차| ≤ 1e-9이고, 키 집합과 리스트 길이가 원본과 같고, 실행 종료코드가 0이다.
+2. 재현 실패: 위 조건을 못 채운다. 그 후보는 재적용 판정으로 넘어가지 않고 `재현 불일치`로 남긴다. 원 등급을 대체하지 않는다.
+3. 후보 유지: 재적용 등급이 `WATCH` 또는 `WATCH(강)`인 행이 하나 이상 있다.
+4. 후보 강등: 원 등급이 WATCH 이상인데 재적용 등급이 `미확정` 또는 `FAIL`이면 강등한다. 사유는 (a) MDE 게이트 미통과, (b) 엔진 변경, (c) 숫자 불일치 셋 가운데 행별로 적는다.
+5. PASS: 이 배치는 아무 행도 PASS로 올리지 않는다. 재현은 독립 확인이 아니다(`protocol/grading.md` §3).
+6. 판정 보류: 자료 파일이 없어 실행이 예외로 끝나면 `자료 없음`으로 남기고 등급을 건드리지 않는다. 자료를 새로 받아 다시 하는 것은 다음 배치다.
+7. 시험 횟수: 후보당 본 실행 1회. 코드를 고치지 않고 같은 조건으로 다시 돌리는 것은 1회까지 허용하고 사실을 기록한다. 코드를 고치면 재현이 아니다.
+
+### 5. 강건성 계획
+
+- 허용오차를 넘은 숫자가 나오면 그 후보만 1e-6까지 넓혀 다시 본다. 그 이상이면 재현 실패로 적는다. 원인 후보는 numpy 합 순서, pandas 파싱, 부동소수 누적 순서다.
+- 후보를 뺀 판, 기간을 바꾼 판, δ*를 바꾼 판은 만들지 않는다. 이 배치는 재현이 목적이다.
+- 재적용 등급이 원 등급과 갈린 후보는 `pass-watch.md` §2(철회와 강등)로 옮기고 사유를 남긴다.
+
+### 6. 버릴 수 있는 변형
+
+- 자료가 없어 실행되지 않는 후보는 버리지 않고 `자료 없음`으로 남긴다(§4.6). 재수집은 별도 배치다.
+- 실행이 예외로 끝난 후보의 코드를 고쳐서 돌리지 않는다. 고치면 재현이 아니라 새 실행이다.
+- 후보 목록에서 빼는 것은 없다. 50건 전부 시도한다.
+
+### 7. 자기검정
+
+- 하네스 점검: e61을 원 코드로 재실행해 원 `result.json`과 대조했다(2026-11-16 12:37 KST, 이 사전등록 커밋 전). 숫자는 최대 상대차 2.6e-14로 일치했고, 두 번째 실행도 같은 값이 나왔다(결정성 확인).
+- 그 점검에서 e61 pool 행의 등급이 원 등급(WATCH)과 다르게 나오는 것을 보았다. 원 `result.json`에 `grade_nogate` 키가 없어 게이트 없는 세대임이 드러난다. **이 관측이 §3.3과 §4.4의 사유 구분을 적는 근거가 됐고, 사전등록 커밋 전에 있었다는 사실을 숨기지 않는다.** 다만 판정 규칙 자체는 `protocol/grading.md` §1의 MDE 게이트와 e334·e98 재적용 감사 선례로 정했고, 이번 관측에 맞춰 만든 규칙은 없다.
+- 셀프테스트: 후보별로 다시 돌리지 않는다. 원 `selftest.txt`를 그대로 참조한다.
+
+### 8. 실행 기록
+
+- 코드: `projects/astro/experiments/e_daily_repro_b1/run_batch.py`(드라이버), `manifest.json`(후보 목록·run.py sha256·result.json sha256). 실행 시 드라이버 자신의 sha256을 `report.json`에 적는다.
+- 원 코드: 후보별 `run.py`는 `ai-memory` `25fcbdf` 커밋본을 그대로 쓴다. 고치지 않는다. 그래서 이 저장소에 후보 코드를 복사하지 않고 드라이버와 매니페스트만 둔다.
+- 실행 시각: (실행 직후 채움)
+- 결과: (실행 직후 채움)
