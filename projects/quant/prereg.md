@@ -17,7 +17,7 @@
 | [q011_corr_regime_conditioning](#q011_corr_regime_conditioning) | 주식·채권 상관 국면 조건화: 회전에 상관 스위치를 다는 판 (창 격자 12~60개월 + 확장 규칙) | `d9b33a4` (2026-11-16 12:35) | 완료 (미입증, R0468 계열 종료) | [results.md](experiments/q011_corr_regime_conditioning/results.md) |
 | [q012_vol_scaling](#q012_vol_scaling) | C0 변동성 스케일링: 국면 시계 없이 낙폭을 줄이는가 (창 20·60·120거래일 × 타깃 2) | `e937c2a` (2026-11-16 21:39) | 완료 (미입증) | [results.md](experiments/q012_vol_scaling/results.md) |
 | [q013_long_sample_trend](#q013_long_sample_trend) | 표본 확대: 12개월 SMA 추세 코어를 1926-07~1989-12에서 다시 잰다 (SMA 6·12·24 + C0 축약, N=4) | `6677dae` (2026-11-16 22:40) | 완료 (미입증: 낙폭은 개선, CAGR 유의성 미달) | [results.md](experiments/q013_long_sample_trend/results.md) |
-| [q014_price_reversal](#q014_price_reversal) | 가격 되돌림 코어: 지수 수준 1·3·6·12개월 반전이 추세 코어를 대체하는가 (k 격자 1·3·6·12, N=4) | 이 커밋 (2026-11-16 22:36) | 진행 중 | TBD |
+| [q014_price_reversal](#q014_price_reversal) | 가격 되돌림 코어: 지수 수준 1·3·6·12개월 반전이 추세 코어를 대체하는가 (k 격자 1·3·6·12, N=4) | `29ddf67` (2026-11-16 22:36) | 완료 (미입증: 네 칸 전부 C0L보다 유의하게 나쁨) | [results.md](experiments/q014_price_reversal/results.md) |
 
 ---
 

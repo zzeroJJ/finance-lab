@@ -1,0 +1,110 @@
+{
+ "id": "q014_price_reversal",
+ "note": "강건성·진단, 판정 미사용",
+ "R1_cost": {
+  "cost_5bp": {
+   "rc12_cagr": 7.77,
+   "rc12_mdd": -92.24,
+   "d_cagr_vs_c0l": -6.14
+  },
+  "cost_10bp": {
+   "rc12_cagr": 7.62,
+   "rc12_mdd": -92.24,
+   "d_cagr_vs_c0l": -6.12
+  },
+  "cost_20bp": {
+   "rc12_cagr": 7.34,
+   "rc12_mdd": -92.25,
+   "d_cagr_vs_c0l": -6.06
+  }
+ },
+ "R2_duration": {
+  "D5": {
+   "rc12_cagr": 7.73,
+   "rc12_mdd": -92.24,
+   "c0l_cagr": 13.65,
+   "c0l_mdd": -58.11,
+   "d_cagr_vs_c0l": -5.92
+  },
+  "D7": {
+   "rc12_cagr": 7.63,
+   "rc12_mdd": -92.24,
+   "c0l_cagr": 13.77,
+   "c0l_mdd": -58.11,
+   "d_cagr_vs_c0l": -6.14
+  },
+  "D10": {
+   "rc12_cagr": 7.46,
+   "rc12_mdd": -92.24,
+   "c0l_cagr": 13.93,
+   "c0l_mdd": -58.11,
+   "d_cagr_vs_c0l": -6.47
+  }
+ },
+ "R3_nomatch": {
+  "cagr": 6.11,
+  "mdd": -91.23,
+  "d_cagr_vs_c0l": -7.63
+ },
+ "R4_extremes": {
+  "f1": {
+   "mean_next_spread_top_quartile": 0.886,
+   "mean_next_spread_bottom_quartile": -0.076,
+   "n_top": 343,
+   "n_bottom": 249
+  },
+  "f3": {
+   "mean_next_spread_top_quartile": 1.015,
+   "mean_next_spread_bottom_quartile": 0.77,
+   "n_top": 353,
+   "n_bottom": 249
+  },
+  "f6": {
+   "mean_next_spread_top_quartile": 0.973,
+   "mean_next_spread_bottom_quartile": 0.142,
+   "n_top": 365,
+   "n_bottom": 245
+  },
+  "f12": {
+   "mean_next_spread_top_quartile": 0.755,
+   "mean_next_spread_bottom_quartile": -0.161,
+   "n_top": 374,
+   "n_bottom": 228
+  }
+ },
+ "R5_diag": {
+  "C0L_avg_w": 0.902,
+  "RC12_avg_w": 0.873
+ },
+ "R6_predictive": {
+  "f1": {
+   "slope": 0.0105,
+   "t": 1.95,
+   "r2": 0.0032,
+   "n": 1202
+  },
+  "f3": {
+   "slope": 0.0053,
+   "t": 0.98,
+   "r2": 0.0008,
+   "n": 1202
+  },
+  "f6": {
+   "slope": 0.0092,
+   "t": 1.7,
+   "r2": 0.0024,
+   "n": 1202
+  },
+  "f12": {
+   "slope": 0.0107,
+   "t": 1.95,
+   "r2": 0.0032,
+   "n": 1202
+  }
+ },
+ "leak_check_perfect_foresight": {
+  "cagr": 33.9,
+  "mdd": -9.18,
+  "note": "완전예지. 33% 근처가 나와야 simulate()가 신호를 해당 월 수익에 전달한다"
+ }
+}
