@@ -1,0 +1,108 @@
+{
+ "experiment": "e338_daily_repro_b2",
+ "source_commit": "25fcbdf",
+ "source": "/home/rakazo/ai-memory-readonly/projects/astro/experiments",
+ "tolerance": 1e-09,
+ "candidates": [
+  {
+   "id": "e248",
+   "folder": "e248_monday_volume",
+   "orig_grade": "FAIL(§2)",
+   "dstar": "500",
+   "n_grade_rows": 1,
+   "run_py": "cdb31f885ecdcc314db5d58f366bf6ab66f05960645804dbc16db9d2b1cc45ef",
+   "result_json": "36016e4e5b2bfaa706cfca4de55e300c1ddd67995d5f8d692c5f7d0c5e809e81",
+   "data_str": "/tmp/e178/GSPC.csv sha 9aead98edbc10072759344da76d8b968349114aacfb32019a7f3f2705cb206ed"
+  },
+  {
+   "id": "e249",
+   "folder": "e249_preholiday_volume",
+   "orig_grade": "WATCH(강)",
+   "dstar": "500",
+   "n_grade_rows": 1,
+   "run_py": "0a95cfc3a1771788ac36169d58f894efb517380049e5c6ddd94351339005dd8b",
+   "result_json": "c5b82ff8998ec6e09bbd1aab1f98ad423de0bdfde1a31e9efd13847687f8fcea",
+   "data_str": "/tmp/e178/GSPC.csv sha 9aead98edbc10072759344da76d8b968349114aacfb32019a7f3f2705cb206ed"
+  },
+  {
+   "id": "e253",
+   "folder": "e253_prehol_vol_nohalf",
+   "orig_grade": "WATCH(강)",
+   "dstar": "500",
+   "n_grade_rows": 3,
+   "run_py": "aff49dda076fee43acd599a302a76809f57f0043f38dfac907abe777caca0158",
+   "result_json": "6bb48f0600b8b1255e0dbc87d3010bec9ccf1ed25bffeb9d0b510007d0cbc6f4",
+   "data_str": "/tmp/e178/GSPC.csv sha 9aead98edbc10072759344da76d8b968349114aacfb32019a7f3f2705cb206ed"
+  },
+  {
+   "id": "e264",
+   "folder": "e264_prehol_vol_intl",
+   "orig_grade": "WATCH(강)",
+   "dstar": "500",
+   "n_grade_rows": 3,
+   "run_py": "cd601efff9f11b51e39416926d5982f15508dbdc7c2081052e3bf806665fce74",
+   "result_json": "cdc7ee387936c85403d6ed2d5170dc880a1553edfc6dde66e178686fb22c9641",
+   "data_str": "yfinance /tmp/e179·/tmp/e264 sha 000001_SS:d55d36c7,ATX:ff0c3b64,BSESN:5aabc878,BVSP:306ff730,FTSEMIB_MI:79d13b23,ISEQ:ec2e937a,JKSE:fc645356,KLSE:ca3f7227,MXX:52776e07,NZ50:acee23b9,OMX:de1057b3,OMXC25:f17db358,OSEBX_OL:bae382b0,STI:0cc45b29,TWII:6e519f1e,XU100_IS:55dd318b,GDAXI:bfa4f696,FTSE:8095d21d,N225:27a449e7,GSPTSE:1366af84,AXJO:9d51ab16,HSI:9fd73622,FCHI:df4d3961,AEX:8d6a8515,SSMI:689fdef3,KS11:43f23488,STOXX50E:7aab74e8,IBEX:47dc812b,BFX:1ed5181f"
+  },
+  {
+   "id": "e265",
+   "folder": "e265_tue_volume_intl",
+   "orig_grade": "FAIL(§2)",
+   "dstar": "500",
+   "n_grade_rows": 2,
+   "run_py": "c1657f023e8276c819a05d0daa25f17de6cdf5a2d5546aa56555bbf2aed44c86",
+   "result_json": "8d4635a894f8a4a2e2e5a8e83c5ac3060d401d02f77f740315e8269067b9b210",
+   "data_str": "yfinance /tmp/e264 sha GDAXI:bfa4f696,N225:27a449e7,FTSE:8095d21d,GSPTSE:1366af84"
+  },
+  {
+   "id": "e267",
+   "folder": "e267_fomc_day_volume",
+   "orig_grade": "WATCH(강)",
+   "dstar": "500",
+   "n_grade_rows": 1,
+   "run_py": "2ddd2a1f94733c45eef6e1aba6ffd219204ee441d8772335eabd92858ee4eeb3",
+   "result_json": "d5e0e5d739c3e5ce5622df4207d921131c5b791b6c9f4a1b2f932bba90d1da43",
+   "data_str": "/tmp/e178/GSPC.csv sha 9aead98edbc10072759344da76d8b968349114aacfb32019a7f3f2705cb206ed"
+  },
+  {
+   "id": "e305",
+   "folder": "e305_cox_peterson_bigdrop",
+   "orig_grade": "WATCH(강)",
+   "dstar": "20",
+   "n_grade_rows": 2,
+   "run_py": "e4f178e1b28d37e81ba0d25401737b86adbd8d3cd9034b8330870f6bf5cd4b82",
+   "result_json": "a6ad49798df99e9161adb8e66ff84a57eae8b02a4db5beff198033631a029cf9",
+   "data_str": "레포 e31 gspc.csv + e35 + /tmp/e179"
+  },
+  {
+   "id": "e311",
+   "folder": "e311_tradable_retests",
+   "orig_grade": "WATCH",
+   "dstar": "5·10·20",
+   "n_grade_rows": 7,
+   "run_py": "4ab374ad884763ac5ee2d7b21c3055afbb1de2ff2faa380bba6f57a7eb36917a",
+   "result_json": "d1bb906f5e10e9acde6eab5da23659b66111477fbf864290f7c3de24beb96770",
+   "data_str": "yfinance OHLC /tmp/e307(지수 13·ETF 20·SPY) + 레포 gspc.csv·e35·/tmp/e179"
+  },
+  {
+   "id": "e330",
+   "folder": "e330_tra_expand",
+   "orig_grade": "WATCH(강)",
+   "dstar": "1·1.5·6·10",
+   "n_grade_rows": 5,
+   "run_py": "817fdf189abb781cb690ca67521fe29732b2f82eda97dc208594008ef2baab81",
+   "result_json": "c0819694abfe537f317141c7a82f08d81e5fe03f204509aa9fd3d72cef105849",
+   "data_str": "FRED DGS10 sha a960c659b08dec31394a7150119fd54dcd45091ec4cc017e318ba54aa11adfac; DGS30 sha f430f4b79130af46e43ee1660733546013c0f4b28d0735d85c58014e247dc83f; yfinance TLT sha 30a8e89410085bafa4c0d86fe1e566687d9ef57b9c68bfff912312d780e2292a; IEF sha 3b5a55669e771a5e86384904c97d63f576a7923188334c0109a16acd5ea99650 (/tmp/e330); TRA 날짜 Wang–Zhao Table 1 + 재무부 보도자료 12개"
+  },
+  {
+   "id": "e333",
+   "folder": "e333_bigdrop_expand",
+   "orig_grade": "WATCH(강)",
+   "dstar": "20",
+   "n_grade_rows": 3,
+   "run_py": "3f5f8eaf1c343c52533c8a08b572408d1842e4fb30c8f70d883b5edb119804f7",
+   "result_json": "3c5b798175ab35b4bd0b628de5a3c06214d4103f77bd886de28ab43a92afb0f7",
+   "data_str": "yfinance OHLC /tmp/e307(지수 13·ETF 21) + /tmp/e332(새 ETF 13), 2026-11-04 이전"
+  }
+ ]
+}
