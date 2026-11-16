@@ -1,0 +1,20 @@
+{
+ "rows": 1870,
+ "first": "1871-01-31",
+ "last": "2026-10-31",
+ "stock_months": 1203,
+ "stock_first": "1926-07-31",
+ "stock_last": "2026-09-30",
+ "bond_first": "1871-02-28",
+ "stock_cagr_1926_07_2026_09": 10.36,
+ "bond_cagr_1926_07_2026_09": 4.51,
+ "stock_cagr_pre1990": 9.99,
+ "bond_cagr_pre1990": 4.45,
+ "stock_cagr_post1990": 11.04,
+ "bond_cagr_post1990": 4.69,
+ "y10_min": 0.62,
+ "y10_max": 15.32,
+ "y10_first": "1871-01-31",
+ "dgs10_vs_gs10_corr": 1.0,
+ "dgs10_vs_gs10_mean_abs_diff_pp": 0.003
+}

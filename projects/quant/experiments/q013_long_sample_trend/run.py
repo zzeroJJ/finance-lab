@@ -150,7 +150,8 @@ def main() -> int:
     for k in tab:
         for seg in ("pre", "post", "split_a", "split_b"):
             tab[k][seg]["d_cagr"] = round(tab[k][seg]["cagr"] - base[seg]["cagr"], 2)
-            tab[k][seg]["d_mdd"] = round(base[seg]["mdd"] - tab[k][seg]["mdd"], 2)
+            tab[k][seg]["d_mdd"] = round(tab[k][seg]["mdd"] - base[seg]["mdd"], 2)
+            tab[k][seg]["d_mdd_literal"] = round(base[seg]["mdd"] - tab[k][seg]["mdd"], 2)
     out["table"] = tab
 
     # 회전 진단

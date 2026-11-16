@@ -1,0 +1,51 @@
+{
+ "pre": {
+  "stock_mode": {
+   "months": 483,
+   "stock_mean_ann": 14.55,
+   "bond_mean_ann": 3.71,
+   "stock_vol_ann": 16.12
+  },
+  "bond_mode": {
+   "months": 278,
+   "stock_mean_ann": 6.2,
+   "bond_mean_ann": 5.82,
+   "stock_vol_ann": 25.2
+  }
+ },
+ "post": {
+  "stock_mode": {
+   "months": 338,
+   "stock_mean_ann": 13.53,
+   "bond_mean_ann": 4.05,
+   "stock_vol_ann": 12.74
+  },
+  "bond_mode": {
+   "months": 102,
+   "stock_mean_ann": 5.56,
+   "bond_mean_ann": 7.19,
+   "stock_vol_ann": 21.38
+  }
+ },
+ "dd": {
+  "pre": {
+   "peak": "1929-08-31",
+   "trough": "1933-02-28",
+   "dd_pct": -45.42,
+   "months_in_dd": 41,
+   "mode_at_trough": "stock"
+  },
+  "post": {
+   "peak": "2020-01-31",
+   "trough": "2020-03-31",
+   "dd_pct": -20.22,
+   "months_in_dd": 1,
+   "mode_at_trough": "stock"
+  }
+ },
+ "switch_fwd12_excess_pct": {
+  "n_switches": 107,
+  "mean_fwd12_excess": 0.32,
+  "share_negative": 0.486
+ }
+}

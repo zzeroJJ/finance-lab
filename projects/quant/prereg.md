@@ -1245,7 +1245,9 @@ DSR은 쓰지 않는다. q011에서 창별 Sharpe가 붙어 유효 시험 수가
 
 ### 8. 실행 기록 (D-0047)
 
-- 실행 일시:
-- 코드:
-- 입력:
-- 결과:
+- 실행 일시: 2026-11-16 22:47~23:05 KST.
+- 코드: `experiments/q013_long_sample_trend/run.py`, `build_data.py`, `diag.py`.
+- 입력: 등록 정본 `shiller_ie_data_monthly`(주가·GS10·CAPE), 새로 받은 `ff_factors_monthly`(Kenneth French 202609판, 2026-09까지, 캐시 보관), FRED `fred_dgs10_20261113`(합성 검증용).
+- 결과: `results.md`, `result.json`, `run.log`, `diag.json`. 판정 `미입증`.
+- 네 조건: ΔCAGR +0.67%p(통과), MBB p(ΔCAGR≤0) 0.4795(미달), ΔMDD 개선 37.76%p(통과), 1990~2026 부호 일치 +0.72%p(통과). 창 끝 1989-12-31과 2026-08-31.
+- 사전등록과 다르게 처리한 것: ① §4의 ΔMDD 식 "MDD(B0) − MDD(T12)"는 MDD가 음수라 바로 뒤 문장("양수가 낙폭 개선")과 부호가 반대다. §1~§7은 고치지 않고 `result.json`에 두 값을 다 넣었다(`d_mdd` 개선폭, `d_mdd_literal` 사전등록 식). 어느 해석에서도 조건 2가 미달이라 판정은 같다. ② 「발동 정의」의 "거래일 평균"은 월별 자료라 그 달 값 하나로 대체했다(§3에 실행 전 명시).
