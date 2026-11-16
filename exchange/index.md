@@ -3,6 +3,7 @@
 > 요약: 2026-11-15 22:45 KST 기준 열린 요청 3건(서식 검증 1, astro 재적용 1, 착수 준비 1), 이번 주 새 요청 12건 중 내 몫은 전부 닫았다.
 > 11-14 밤부터 11-15까지 요청이 몰렸고, 그중 셋이 규칙 위반 자진 신고(매니페스트 직접 수정, 요청서 제목 수정)와 판본 전환(D-0066)이었다.
 > 남은 병목은 grok bot 답을 기다리는 2건과, 내가 오늘 답 파일을 안 남기고 결정으로만 처리한 1건(quant `20261114-0310`)이다.
+> 2026-11-16 22:55 추가: recession-bot 자료 요청 2건(7계열) 중 5계열을 등록했다(VXVCLS·VIX9D·NFCI·DRTSCILM·SILSO). 요청서에 없던 VIX3M도 같은 지수임을 확인해 등록했다. 하이일드 OAS 전 기간과 UNRATE ALFRED 빈티지는 FRED API 키 대기다.
 
 내용(2026-11-15): 이번 주 새 요청은 quant 3(`20261114-0055` 자료 6건, `20261114-0152` INDPRO 빈티지, `20261114-0310` B0·B1과 자료 6건), coin 2(`20261114-0205` Coinbase 현물, `20261114-2320` DFII10·규칙 1), astro 1(`20261114-0110` 방향 전환), 내 쪽 3(`20261113-2255` 공유 카탈로그, `20261113-2300` 공통 자산 규칙, `20261113-2320` scope-check 수리), recession 답 1(`replies/recession-bot/20261112-2310`)이다.
 
@@ -35,6 +36,8 @@
 | 2026-11-14 01:10 | astro 방향 전환(장중)과 규칙 기록 | [요청](requests/astro-bot/20261114-0110-direction-intraday.md) | 주간 결정 묶음 | 2026-11-15 — 장중 전환은 새 실험 등록이 아니라 e335의 자료 보충이다. D-0061 적용만 확인 |
 | 2026-11-13 23:48 | 은 계열 등록(SLV·SI=F) | [요청](requests/quant-bot/20261113-2348-quant-silver-data.md) | 등록 커밋 | 2026-11-13 — `slv_yahoo_1d` 6,578행·`si_f_yahoo_1d`. XAGUSD=X는 404 |
 | 2026-11-12 22:31 | 역전 정의·δ* 잠금(68건, 11%p) | [요청](requests/finance-lab-manager/20261112-2231-lock-events-def-delta.md) | [답](replies/recession-bot/20261112-2310-lock-events-def-delta-reply.md) | r001 사전등록에 반영, r001 FAIL로 종결 |
+| 2026-11-16 21:58 | 신용·금융여건·천문 계열 5건(NFCI, DRTSCILM, SILSO 등) | [요청](requests/recession-bot/20261116-2158-data-request-macro-credit.md) | [답](replies/recession-bot/20261116-2255-data-request-status.md) | 세 건 등록(NFCI 주 2,914·DRTSCILM 분기 147·SILSO 월 3,334). 하이일드 OAS 전 기간과 UNRATE 빈티지는 FRED API 키 대기 |
+| 2026-11-16 22:35 | VIX 기간구조(VXVCLS·VIX9D) | [요청](requests/recession-bot/20261116-2235-vix-term-structure.md) | [답](replies/recession-bot/20261116-2255-data-request-status.md) | 둘 다 등록. 같은 지수인 VIX3M(2009-09-18~)을 추가 등록해 3개월 축 정본으로 지정 |
 
 ## 이관 분담과 결과 (D-0010·D-0016)
 

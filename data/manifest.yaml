@@ -734,3 +734,64 @@ datasets:
     frequency: monthly
     canonical: true
     notes: "열 realtime_start,realtime_end,observation_date,value 4열, 원본 CRLF, 헤더 1줄. 데이터행 39,368(1919-01-01~2026-09-01, 월별), 빈티지 1,224개(realtime_start 1927-01-26~2026-10-16), realtime_end 최대 9999-12-31, 바이트 1,615,747. 값이 '.'인 행 600개는 그 빈티지에 아직 그 달이 없거나 결측이라는 뜻이고 빈 문자열로 바꾸지 않는다. as-of 규칙: realtime_start <= T <= realtime_end 행만 쓴다. 다시 받지 않고 원장 사본으로 등록한 이유는 q007 재현이 2026-10-30 시점 원장에 의존하기 때문이다(새로 받으면 빈티지가 늘어 r0 선택이 달라진다). 0001_quant _r144/data/ 사본도 내용이 같다(행 39,368 동일, LF라 바이트만 다름, sha 6371dca6...). 실험에 쓰는 판본은 이 파일이다. R0468 9D CUT50 재검증(q007)의 성장 축 입력. 2026-11-14 Finance-lab-Manager 등록."
+  - id: nfci_fred_w
+    source: "FRED / NFCI (fredgraph.csv, API 키 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
+    path: data/raw/nfci_fred_w.csv
+    sha256: "e117166068b36141cf624cf4ae1d3982b03fa54e460c39eedbc974b4de64006b"
+    period_start: 1971-01-08
+    period_end: 2026-11-06
+    timezone: America/Chicago
+    unit: index_std
+    frequency: weekly
+    notes: "시카고 연준 전국 금융여건지수(주간). 2,914행, 관측일이 전부 금요일(요일분포 금요일 2,914), 값이 '.'인 행 0, 날짜 중복 0. 표준화 지수라 0이 표본 평균이고 양수가 평균보다 긴축이다. 범위 -1.096(1993-08-13)~5.233(1974-07-19), 최근 2026-11-06 -0.462. 계열이 매주 개정되므로(as-of) 결과에 값을 인용할 때 수집일을 함께 적는다. 요청: exchange/requests/recession-bot/20261116-2158-data-request-macro-credit.md 4번. 재현은 data/fetch/fetch_manager_recession_r008.py."
+  - id: drtscilm_fred_q
+    source: "FRED / DRTSCILM (fredgraph.csv, API 키 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
+    path: data/raw/drtscilm_fred_q.csv
+    sha256: "16134e6cc6923b8fac3d02ecef12f8290fa7e6eed89e2a89e111656682b0d489"
+    period_start: 1990-04-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    unit: percent_net_tightening
+    frequency: quarterly
+    notes: "SLOOS 대기업·중견기업 C&I 대출 신용기준 순긴축 비율(%). 147행, 값이 '.'인 행 0, 날짜 중복 0. 관측일이 분기 첫날(1·4·7·10월 1일)이라 그 분기 조사 결과를 그 날짜에 적는다. 범위 -32.4(2021-07-01, 순완화 최대)~83.6(2008-10-01). 음수는 완화 쪽이다. 최근 2026-10-01 1.7. 요청: exchange/requests/recession-bot/20261116-2158-data-request-macro-credit.md 5번. 재현은 data/fetch/fetch_manager_recession_r008.py."
+  - id: vxvcls_fred_1d
+    source: "FRED / VXVCLS (fredgraph.csv, API 키 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
+    path: data/raw/vxvcls_fred_1d.csv
+    sha256: "0cb586abd86a4a681db6582f71587d7ac469bba21e1b4b2b45576079b5873e9e"
+    period_start: 2007-12-04
+    period_end: 2026-11-12
+    timezone: America/Chicago
+    unit: index_annualized_vol
+    frequency: daily
+    notes: "CBOE S&P 500 3개월 변동성지수(VXV) 일별 종가. 4,943행 가운데 177행은 값이 '.'다. 그 177일은 전부 S&P500 거래일 달력(sp500_tr_yahoo_1d, 1988-01-04~2026-11-12)에 없는 휴장일이고 거래일인데 값이 빠진 행은 0이다. 쓸 수 있는 관측은 4,766행이다. '.' 행을 앞값으로 채우지 말고 버린다. 범위 11.85(2017-10-20)~72.98(2020-03-18), 최근 2026-11-12 20.06이라 계열이 끝난 것이 아니다. cboe_vix_history(VIX 현물)와 겹치는 4,766일에서 VXV/VIX 비율 중앙값 1.1222(최소 0.699, 최대 1.408)이고 3개월 쪽이 30일보다 높은 것이 정상이다. FRED 그래프 CSV가 이 계열은 3년이 아니라 전 기간을 준다(hy_oas_fred가 최근 3년만 받은 것과 다르다). 요청: exchange/requests/recession-bot/20261116-2235-vix-term-structure.md 1번."
+  - id: vix9d_cboe_1d
+    source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
+    path: data/raw/vix9d_cboe_1d.csv
+    sha256: "c29cb0795e2ab676e5d1fdc42cb3f53d8e66c3daf36a492ec0192f033e690874"
+    period_start: 2011-01-04
+    period_end: 2026-11-13
+    timezone: America/Chicago
+    unit: index_annualized_vol
+    frequency: daily
+    notes: "CBOE 9일 변동성지수 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 3,990(2011-01-04~2026-11-13), 날짜 중복 0, 빈 값 0. 같은 벤더의 VIX_History.csv에 있는 휴장일 행이 이 파일에는 없다(S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-11-13 하나뿐이다). cboe_vix_history와 겹치는 3,989일에서 VIX9D/VIX 비율 중앙값 0.9415이고 VIX9D가 VIX보다 높은 날이 1,046일(26.2%)이다. 그 1,046일이 단기 역전 구간이다. CBOE가 2011-01-04 이전 값을 주지 않으므로 1990~2010 구간은 이 파일로 만들 수 없다. 요청: exchange/requests/recession-bot/20261116-2235-vix-term-structure.md 2번."
+  - id: silso_sunspots_m
+    source: "SIDC (Royal Observatory of Belgium) 월별 흑점수 https://www.sidc.be/SILSO/INFO/snmtotcsv.php (벤더 원본 바이트). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
+    path: data/raw/silso_sunspots_m.csv
+    sha256: "1cf8a1f6f28ff9ee479783d72fa323eb70a824056450ccf60d0152fa28abd72f"
+    period_start: 1749-01
+    period_end: 2026-10
+    timezone: UTC
+    unit: sunspot_number_monthly_mean
+    frequency: monthly
+    canonical: true
+    notes: "SIDC 월평균 흑점수 원본. 헤더 줄이 없고 구분자는 ';'이며 열 7개다: 연, 월, 소수연도, 월평균 흑점수, 표준편차, 관측일수, 확정플래그. 데이터행 3,334(1749-01~2026-10), 빠진 달 0, 중복 0, 값 -1인 행 0. 확정플래그가 0인 잠정치가 4행이고 2026-07~2026-10이다. 그래서 2026-10까지 쓰되 2026-07 이후 값은 잠정치로 표시해야 한다. 첫 줄이 헤더가 아니라 데이터이므로 csv.DictReader로 바로 읽으면 첫 달이 사라진다. 요청: exchange/requests/recession-bot/20261116-2158-data-request-macro-credit.md 3번."
+  - id: vix3m_cboe_1d
+    source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-16 22:50 KST 수집"
+    path: data/raw/vix3m_cboe_1d.csv
+    sha256: "6fa2ba5f8b85bf62a98ba14acf5e03c712298dffe534d3c73998e21db1248a4b"
+    period_start: 2009-09-18
+    period_end: 2026-11-13
+    timezone: America/Chicago
+    unit: index_annualized_vol
+    frequency: daily
+    notes: "CBOE 3개월 변동성지수(VIX3M) 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 4,316(2009-09-18~2026-11-13), 날짜 중복 0, 빈 값 0, S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-11-13 하나뿐이다(휴장일 행 없음). 요청서에 없던 계열이지만 vxvcls_fred_1d와 같은 지수임을 확인하고 함께 등록한다. 겹치는 4,315일에서 두 파일 종가 차이가 최대 0.0(평균 0.0, 1e-2 넘는 날 0)이다. VXVCLS(FRED, 2007-12-04~, 휴장일 177행)보다 이 파일이 2년 길고 깨끗하므로 3개월 축은 이쪽을 정본으로 쓴다. VIX9D·VIX·VIX3M 세 점이 모두 있는 날은 3,989일(2011-01-04~2026-11-12)이고, 그 표본에서 9일>30일이 1,046일(26.2%), 30일>3개월이 301일(7.5%), 9일>30일>3개월 완전 역전이 272일(6.8%)이다. 평균 수준은 VIX9D 17.47, VIX 18.14, VIX3M 20.05다. VIX_History.csv의 휴장일 34행은 이 계열에 없고 교집합에서도 빠진다. 재현은 data/fetch/fetch_manager_recession_r008.py."
