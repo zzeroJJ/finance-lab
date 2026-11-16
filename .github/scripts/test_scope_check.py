@@ -13,6 +13,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
 SCRIPT = os.path.join(HERE, "scope_check.py")
 OWNERS = os.path.join(os.path.dirname(HERE), "scope-owners")
 
@@ -696,6 +697,121 @@ class ScopeCheckTest(unittest.TestCase):
         self.repo.commit("quant-bot: 남의 로그 폴더에 씀")
         self.assertFail(expect=("규칙 1",))
 
+    # 19. 빈 줄만 바뀌는 append는 통과한다(D-0073)
+    def test_blank_line_churn_passes(self):
+        self.repo.write("projects/coin/ledger.md", "| id | 판정 |\n|---|---|\n\n")
+        self.repo.commit("coin: 원장 서식")
+        self.repo.write("projects/coin/ledger.md", "| id | 판정 |\n|---|---|\n| e001 | 미확정 |\n")
+        self.repo.commit("coin: e001 원장 추가")
+        self.assertPass()
+
+    # 19-1. 머리말 updated 줄 갱신은 통과한다(D-0073)
+    def test_front_matter_update_passes(self):
+        body = "| id | 판정 |\n|---|---|\n"
+        self.repo.write(
+            "projects/coin/ledger.md", "---\nstatus: active\nupdated: 2026-11-12\n---\n" + body
+        )
+        self.repo.commit("coin: 원장 머리말")
+        self.repo.write(
+            "projects/coin/ledger.md", "---\nstatus: active\nupdated: 2026-11-13\n---\n" + body
+        )
+        self.repo.commit("coin: 원장 날짜 갱신")
+        self.assertPass()
+
+    # 19-2. 빈 줄을 봐주기로 해도 내용 줄을 지우면 실패한다
+    def test_removing_content_line_among_blank_lines_fails(self):
+        self.repo.write(
+            "projects/coin/ledger.md",
+            "| id | 판정 |\n|---|---|\n| e001 | 미확정 |\n\n| e002 | WATCH |\n",
+        )
+        self.repo.commit("coin: 원장 두 줄")
+        self.repo.write(
+            "projects/coin/ledger.md", "| id | 판정 |\n|---|---|\n\n| e002 | WATCH |\n"
+        )
+        self.repo.commit("coin: 원장 한 줄 삭제")
+        self.assertFail(expect=("규칙 3",))
+
+    # 20. 닫은 기록은 실패가 아니라 NOTE로 남는다(D-0073)
+    def test_closed_record_is_noted_not_failed(self):
+        path = "exchange/requests/system-manager/20261111-0250-scope-check.md"
+        self.repo.write(path, "# 요청 수정\n")
+        sha = self.repo.commit("system-manager: 요청 고침")
+        code, out = _run_main_in_process(
+            self.repo.path,
+            ["--range", self.repo.base + ".." + sha],
+            {(sha[:8], path, "2"): "테스트로 닫은 기록"},
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("기록으로 닫음", out)
+        self.assertIn("테스트로 닫은 기록", out)
+        self.assertNotIn("FAIL " + sha[:8], out)
+
+    # 20-1. 같은 커밋이라도 다른 경로는 닫히지 않는다
+    def test_closed_record_covers_only_its_path(self):
+        path = "exchange/requests/system-manager/20261111-0250-scope-check.md"
+        self.repo.write(path, "# 요청 수정\n")
+        sha = self.repo.commit("system-manager: 요청 고침")
+        code, out = _run_main_in_process(
+            self.repo.path,
+            ["--range", self.repo.base + ".." + sha],
+            {(sha[:8], "exchange/requests/system-manager/20261111-0250-other.md", "2"): "다른 파일"},
+        )
+        self.assertEqual(code, 1, out)
+        self.assertIn("규칙 2", out)
+
+    # 20-2. 같은 경로라도 다른 규칙은 닫히지 않는다
+    def test_closed_record_covers_only_its_rule(self):
+        path = "exchange/requests/system-manager/20261111-0250-scope-check.md"
+        self.repo.write(path, "# 요청 수정\n")
+        sha = self.repo.commit("system-manager: 요청 고침")
+        code, out = _run_main_in_process(
+            self.repo.path,
+            ["--range", self.repo.base + ".." + sha],
+            {(sha[:8], path, "3"): "다른 규칙"},
+        )
+        self.assertEqual(code, 1, out)
+        self.assertIn("규칙 2", out)
+
+    # 20-3. 실제 목록의 키는 커밋 8자리·경로·규칙 하나로 정확히 적혀 있다
+    def test_closed_registry_entries_are_exact(self):
+        module = _load_module()
+        self.assertTrue(module.CLOSED, "닫은 기록이 하나도 없다")
+        for (sha, path, rule), reason in module.CLOSED.items():
+            self.assertRegex(sha, r"^[0-9a-f]{8}$")
+            self.assertNotIn("*", path)
+            self.assertTrue(path.startswith((".github/", "data/", "exchange/", "log/", "projects/")))
+            self.assertIn(rule, "01234567")
+            self.assertTrue(reason.strip(), sha + " " + path)
+
+
+def _load_module(closed=None):
+    """점검기를 같은 프로세스에 불러온다. CLOSED를 바꿔 끼울 때만 쓴다."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("scope_check_under_test", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if closed is not None:
+        module.CLOSED = dict(closed)
+    return module
+
+
+def _run_main_in_process(repo_path, argv, closed):
+    import contextlib
+    import io
+
+    module = _load_module(closed)
+    buf = io.StringIO()
+    cwd = os.getcwd()
+    os.chdir(repo_path)
+    try:
+        with contextlib.redirect_stdout(buf):
+            code = module.main(argv)
+    finally:
+        os.chdir(cwd)
+    return code, buf.getvalue()
+
+
 class EmptyRangeTest(unittest.TestCase):
     def test_empty_range_passes(self):
         repo = TempRepo()
@@ -706,6 +822,44 @@ class EmptyRangeTest(unittest.TestCase):
             self.assertIn("커밋 0건", out)
         finally:
             repo.cleanup()
+
+
+class ClosedAuditTest(unittest.TestCase):
+    """실제 저장소 이력에서 닫은 기록이 아직 그 위반인지 확인한다(D-0073).
+
+    다른 테스트는 임시 저장소를 쓰므로 닫은 목록의 커밋이 없다. 이 테스트만 실제
+    이력을 본다. 얕은 클론이나 이력이 다른 클론에서는 건너뛴다.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+
+        module = _load_module()
+        missing = []
+        for sha, _path, _rule in module.CLOSED:
+            proc = subprocess.run(
+                ("git", "cat-file", "-e", sha + "^{commit}"),
+                cwd=REPO_ROOT,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            if proc.returncode != 0:
+                missing.append(sha)
+        if missing:
+            raise unittest.SkipTest("닫은 기록의 커밋이 이 클론에 없다: " + ", ".join(missing[:3]))
+
+    def test_closed_records_still_reproduce(self):
+        proc = subprocess.run(
+            (sys.executable, SCRIPT, "--audit-closed"),
+            cwd=REPO_ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("어긋남 0건", proc.stdout)
+        self.assertNotIn("STALE", proc.stdout)
 
 
 if __name__ == "__main__":

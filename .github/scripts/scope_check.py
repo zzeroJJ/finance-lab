@@ -10,6 +10,7 @@ Python 3 표준 라이브러리만 쓴다.
     python3 .github/scripts/scope_check.py --range <base>..<head>
     python3 .github/scripts/scope_check.py --single <commit>      # 부모와 비교해 한 커밋만
     python3 .github/scripts/scope_check.py --range <base>..<head> --owners .github/scope-owners
+    python3 .github/scripts/scope_check.py --audit-closed   # 닫은 기록이 아직 그 위반인지 확인
 """
 
 from __future__ import annotations
@@ -60,6 +61,58 @@ POST_APPROVED = {
     "620c02aedd6cae4c06e90dcd68cb00a8fc7434ba":
         "D-0021 pass-watch 서식 통일, YJK 사후 확인 2026-11-12 21:43 KST (D-0025)",
 }
+
+# 기록으로 닫은 위반(D-0073, YJK 2026-11-16 15:39 KST "너가 보기에 맞으면 기록으로 닫아").
+# 이력에 남은 위반은 지우지 않고 닫는다. 닫은 항목은 위반으로 세지 않고 NOTE 한 줄을
+# 남기고, 같은 커밋의 다른 경로나 같은 경로의 다른 규칙은 닫히지 않는다. 키는
+# (커밋 짧은 해시 8자리, 경로, 규칙 번호)이고 와일드카드를 쓰지 않는다. 닫을 근거는
+# 그 위반이 지금 트리에 어떤 모습으로 남아 있는지다. `--audit-closed`가 각 항목이
+# 아직 같은 위반을 가리키는지 확인한다.
+CLOSED = {
+    # 규칙 0: 규칙 0이 시행된 뒤에 [approved] 없이 점검기를 고친 내 커밋.
+    ("e610f505", ".github/scripts/scope_check.py", "0"):
+        "D-0047 점검기·양식·테스트 수정을 [approved] 없이 올렸다. 내용은 지금 트리에 그대로 쓰이고 이력에 승인 표시를 넣을 수 없다",
+    ("e610f505", ".github/scripts/test_scope_check.py", "0"):
+        "같은 커밋의 테스트 파일",
+    ("1a75a910", ".github/scripts/scope_check.py", "0"):
+        "D-0057 규칙 2를 append-only로 넓힌 커밋을 [approved] 없이 올렸다",
+    ("1a75a910", ".github/scripts/test_scope_check.py", "0"):
+        "같은 커밋의 테스트 파일",
+    # 규칙 1: 매니페스트 담당이 매니저 하나로 정해지기 전에 봇이 직접 등록한 건.
+    ("72ba5c1c", "data/manifest.yaml", "1"):
+        "Coin-bot이 C004 자료를 매니페스트에 직접 등록했다. 값은 지금도 쓰이고 이후 등록은 요청 파일로 바뀌었다(D-0045)",
+    ("8cd3490b", "data/manifest.yaml", "1"):
+        "Recession-bot이 D-0029 잠금 자료를 매니페스트에 직접 등록했다",
+    ("b814b049", "data/manifest.yaml", "1"):
+        "Coin-bot이 UM 두 항목 sha256을 트리 해시로 정정했다(D-0030)",
+    ("9a431276", "data/manifest.yaml", "1"):
+        "Quant-bot이 q002 자료 4건을 매니페스트에 직접 등록했다",
+    ("d8f357c6", "data/manifest.yaml", "1"):
+        "Coin-bot이 DFII10 원자료를 매니페스트에 직접 등록했다",
+    # 규칙 1: 남의 exchange 폴더에 남긴 글. 파일은 그대로 있다.
+    ("ecebf951", "exchange/requests/rakazo/20261112-2151-astro-reapply.md", "1"):
+        "Astro-bot이 Rakazo 요청 폴더에 검증 요청을 넣었다. 매니저에게 보내는 관행이 굳기 전이고 파일은 그대로 있다",
+    ("f21b7fc4", "exchange/requests/coin-bot/20261112-2355-quant-data-registration.md", "1"):
+        "Quant-bot이 Coin-bot 요청 폴더에 자료 등록 알림을 넣었다",
+    ("ab9433a0", "exchange/replies/finance-lab-manager/20261114-0205-quant-b1-reconcile.md", "1"):
+        "Quant-bot이 매니저 답신 폴더에 회신을 넣었다. 이 파일이 계기가 되어 D-0051이 답신 폴더를 상대와 매니저의 공용으로 정했다",
+    # 규칙 2·3: 올린 뒤 고치지 않는다는 규칙과 시계 오차 정정이 부딪힌 자리.
+    ("6c1ace4a", "exchange/requests/quant-bot/20261112-2144-quant-code-access.md", "2"):
+        "컨테이너 시계 오차로 틀린 시각을 파일 이름과 본문에서 고쳤다",
+    ("6c1ace4a", "log/quant-bot/2026-11.md", "3"):
+        "시계 오차로 12~19분 앞서 적힌 시각 두 줄을 고치고 정정 줄 세 줄을 덧붙였다. 지운 기록은 없다",
+    ("b7ce59c7", "exchange/requests/quant-bot/20261114-0310-quant-benchmark-and-data.md", "2"):
+        "매니저 지적으로 요청 제목 6건을 정정했다. 이 사례가 D-0057(규칙 2를 append-only로)의 계기다",
+    # 규칙 4: 사전등록이 결과보다 늦은 건. 트리에 그 사실이 적혀 있다.
+    ("c4105937", "projects/coin/experiments/RV001/results.md", "4"):
+        "RV001 결과를 사전등록 절보다 먼저 커밋했다. projects/coin/prereg.md의 RV001 절이 첫 줄부터 '사전등록이 아니다, 등급 없음'이라고 밝히고 있다",
+    ("c4105937", "projects/coin/experiments/RV001/result.json", "4"):
+        "같은 커밋의 결과 파일",
+    # 규칙 5: 결과 뒤 절 머리말 시각 정정. 기준 문장은 그대로다.
+    ("e9f76d65", "projects/astro/prereg.md", "5"):
+        "결과 커밋 뒤에 e143 절 머리말의 작성 시각 한 줄을 커밋 시각으로 고쳤다. §1~§8 문장과 판정 기준은 바뀌지 않았다(D-0069)",
+}
+
 NOTES = []
 # 규칙 시행 시점(D-0072). 점검기는 그 커밋 시점의 자기 판본이 알고 있던 규칙만
 # 적용한다. 규칙을 나중에 만든 커밋을 소급해 위반으로 만들면 경보가 아니라 잡음이
@@ -257,15 +310,33 @@ def blob(commit: str, path: str):
     return proc.stdout if proc.returncode == 0 else None
 
 
+# 파일 머리말(YAML front matter). `---` 아래 `key: value` 줄이 이어지고 `---`로 닫힌다.
+FRONT_MATTER = re.compile(r"\A---\n(?:[A-Za-z_][A-Za-z0-9_]*:.*\n)+---\n")
+
+
+def _evidence_lines(text: str) -> list[str]:
+    """append-only 비교에서 '기록'으로 세는 줄(D-0073).
+
+    두 가지는 비교하지 않는다.
+    (가) 빈 줄. 구분자일 뿐 증거가 아니고, 표 끝의 빈 줄을 새 행으로 바꾸는 일은
+         흔하다. 2026-11-14 c4105937이 이 때문에 규칙 3으로 붉었다.
+    (나) 파일 머리말. `updated:` 같은 칸은 파일이 스스로 고치라고 둔 자리다.
+         2026-11-12 3ca51f4d가 이 칸을 고쳐 규칙 3으로 붉었다.
+    내용 줄은 한 줄도 빠져나가지 않는다. 줄을 지우거나 문구를 바꾸면 그대로 잡힌다.
+    """
+    body = FRONT_MATTER.sub("", text, count=1)
+    return [line for line in body.splitlines() if line.strip()]
+
+
 def append_only(old: str, new: str) -> bool:
     """기존 줄은 순서대로 그대로 남고, 새 줄은 어디에든 더해질 수 있다(D-0052).
 
     AGENTS.md §4는 기존 줄을 고치거나 지우지 않는다고만 적는다. 로그는 최신 줄을
     위에 두는 관행이라 끝에만 붙이도록 강제하면 규칙에 없는 형식을 요구하게 된다.
     """
-    old_lines = old.splitlines()
+    old_lines = _evidence_lines(old)
     want = 0
-    for line in new.splitlines():
+    for line in _evidence_lines(new):
         if want < len(old_lines) and line == old_lines[want]:
             want += 1
     return want == len(old_lines)
@@ -677,13 +748,43 @@ def check_commit(commit: str, owners_path: str, failures):
     return checked
 
 
+def audit_closed(owners_path: str) -> int:
+    """닫은 기록이 아직 같은 위반을 가리키는지 확인한다.
+
+    닫기는 "이 커밋에 이 경로의 이 규칙 위반이 있다"는 사실을 보존하는 장치다.
+    그 사실이 사라졌다면(해시가 달라졌거나, 규칙이 바뀌어 더 이상 위반이 아니거나)
+    닫을 이유도 사라진 것이므로 여기서 알린다. 목록이 조용히 썩는 것을 막는다.
+    """
+    bad = 0
+    for commit, path, rule in sorted(CLOSED):
+        try:
+            full = git("rev-parse", "--verify", commit + "^{commit}").strip()
+        except GitError:
+            print("STALE %s %s 규칙 %s — 커밋을 찾을 수 없다" % (commit, path, rule))
+            bad += 1
+            continue
+        found = []
+        check_commit(full, owners_path, found)
+        if any(item[2] == path and item[3] == rule for item in found):
+            print("OK %s %s 규칙 %s — %s" % (commit, path, rule, CLOSED[(commit, path, rule)]))
+        else:
+            print("STALE %s %s 규칙 %s — 이 위반이 더 이상 나오지 않는다" % (commit, path, rule))
+            bad += 1
+    print("scope-check 닫은 기록: %d건 중 어긋남 %d건" % (len(CLOSED), bad))
+    return 1 if bad else 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="AGENTS.md 쓰기 권한·기록 규칙 사후 점검")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--range", help="<base>..<head>")
     group.add_argument("--single", help="한 커밋만(부모와 비교)")
+    group.add_argument("--audit-closed", action="store_true", help="닫은 기록이 아직 같은 위반을 가리키는지 확인한다")
     parser.add_argument("--owners", default=DEFAULT_OWNERS)
     args = parser.parse_args(argv)
+
+    if args.audit_closed:
+        return audit_closed(args.owners)
 
     rules = load_owners(args.owners)
 
@@ -731,10 +832,24 @@ def main(argv=None) -> int:
             "NOTE %s %s 자리 위반은 HEAD에 경로가 없어 정정 완료(%s, D-0072)"
             % (commit[:8], path, (fix + "에서 이동·삭제") if fix else "이동·삭제 커밋 미상")
         )
-    failures = in_force
+    closed_here = []
+    failures = []
+    for item in in_force:
+        commit, _role, path, rule, _reason = item
+        key = (commit[:8], path, rule)
+        if key in CLOSED:
+            closed_here.append((commit, path, rule, CLOSED[key]))
+            continue
+        failures.append(item)
 
     for note in NOTES:
         print(note)
+
+    for commit, path, rule, reason in sorted(closed_here):
+        print(
+            "NOTE %s %s 규칙 %s 기록으로 닫음(D-0073): %s"
+            % (commit[:8], path, rule, reason)
+        )
 
     if ERA_COMMITS:
         print(

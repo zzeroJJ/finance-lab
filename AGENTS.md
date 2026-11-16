@@ -76,7 +76,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 
 - 실행 **전에** `projects/<project>/prereg.md`에 목차 행과 `## <id>` 절을 추가해 커밋·푸시한다(D-0061). 실험 폴더마다 개별 `prereg.md`를 만들지 않는다. 결과를 본 뒤 기준을 바꾸면 사후 변경이며, 등급은 WATCH 상한이다.
 - `projects/<project>/prereg.md` 각 실험 절의 §8(실행 기록 칸)은 결과 뒤에 채운다. 항목 이름을 그대로 두고 값만 채우는 것은 규칙 5 예외다(D-0047). 항목 이름을 바꾸거나 §1~§7을 함께 고치면 예외가 아니다.
-- `ledger.md`와 `engine-changes.md`, `log/`는 **append-only**다. 기존 줄을 고치거나 지우지 않는다. 새 줄은 위에 넣어도 끝에 붙여도 된다(D-0053).
+- `ledger.md`와 `engine-changes.md`, `log/`는 **append-only**다. 기존 줄을 고치거나 지우지 않는다. 새 줄은 위에 넣어도 끝에 붙여도 된다(D-0053). 점검기는 빈 줄과 파일 머리말(`updated:` 등)을 기록으로 세지 않는다. 내용 줄은 한 줄도 봐준다 함이 없다(D-0073).
 - 실험 결과는 `results.md`와 `result.json`을 함께 남긴다. 숫자가 다르면 `result.json`이 우선이다.
 - 살아남은 PASS·WATCH 후보는 `pass-watch.md`에 올린다. 철회·강등도 줄을 지우지 않고 이유를 남긴다.
 - 실패한 실험과 버린 변형을 숨기지 않는다.
@@ -137,7 +137,7 @@ Astro 습관을 이 저장소의 기본으로 한다.
 
 `projects/` 서식·구조 정리처럼 YJK가 특정 작업을 직접 지시하면, 지시받은 주체가 `yjk:` 머리말로 쓸 수 있다. 조건은 넷이다. (1) 머리말 `yjk:`와 커밋 메시지의 `[approved]`가 둘 다 있다. (2) `decisions.md`에 그 건의 결정(지시 시각·범위)을 남긴다. (3) 서식·구조만 고치고 내용(등급·수치·요지)은 바꾸지 않는다. (4) 본문에 실제 작성자와 지시 시각을 적는다. 실험 기록의 내용은 계속 해당 연구 봇만 쓴다. 자동 점검이 (1)을 잡고(`projects/`를 건드리는 `yjk:` 커밋에 `[approved]`가 없으면 실패), `protocol/check_pass_watch.py --diff`가 `pass-watch.md`의 등급·요지 변경과 행 삭제를 연구 봇 머리말이 아닌 커밋에서 잡는다(D-0025). 2026-11-12 D-0021 서식 통일 커밋(`620c02a`)은 YJK가 사후 확인했다(D-0025).
 
-자동 점검: YJK가 승인한 정리 커밋(`yjk:` + `[approved]`)은 요청 파일 이동·수정을 예외로 허용한다(D-0015). 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 일요일 감사에서 실패 기록을 모은다.
+자동 점검: YJK가 승인한 정리 커밋(`yjk:` + `[approved]`)은 요청 파일 이동·수정을 예외로 허용한다(D-0015). 모든 push마다 GitHub Actions(`.github/workflows/scope-check.yml`)가 `.github/scripts/scope_check.py`로 이 표와 [`.github/scope-owners`](.github/scope-owners)를 대조한다. push를 막지 않는 사후 경보다. 빨간 X가 뜨면 작성자가 `git revert`로 되돌리고 `log/<자기>/`에 남긴다. grok bot은 일요일 감사에서 실패 기록을 모은다. 이력에 남아 되돌릴 수 없는 위반은 닫아서 남긴다. `scope_check.py`의 `CLOSED`에 커밋 8자리·경로·규칙 번호로 적고 사유를 함께 쓴다. 닫은 항목은 위반이 아니라 `NOTE`로 남고, 같은 커밋의 다른 경로나 같은 경로의 다른 규칙은 닫히지 않는다. `--audit-closed`가 그 항목이 아직 같은 위반을 가리키는지 확인하므로 목록이 조용히 썩지 않는다(D-0073).
 
 이관 예외(D-0020): 2026-11 ai-memory 이관(D-0016)에서 Finance-lab-Manager가 연구 봇 머리말(`astro:`·`coin:`·`quant:`)로 `projects/<project>/`를 대신 쓴 것과, 그 이관의 남은 수정(coin `pass-watch.md` 근거 링크 교체)은 YJK가 이번 한 번만 예외로 승인했다. 이 예외는 이관 마무리에만 쓰고, 이후 `projects/`는 위 표대로 해당 연구 봇만 쓴다.
 
