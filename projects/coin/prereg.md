@@ -10,7 +10,7 @@
 | [C005](#c005) | BTC 무기한 델타중립 캐리(펀딩 수취)의 비용 후 성과 | `537f99f` (2026-11-14 01:03) | 완료 (미확정) | [results.md](experiments/C005/results.md) |
 | [C006](#c006) | 교차 거래소 델타중립 캐리(Coinbase 현물 롱 + Binance UM 숏)의 비용 후 성과 | `bb7f052` (2026-11-14 01:31) | 완료 (미확정) | [results.md](experiments/C006/results.md) |
 | [RV001](#rv001) | 재검증 계획서 (사전등록 아님) | `9f3c8df` (2026-11-14 02:13) | 완료 (등급 없음) | [results.md](experiments/RV001/results.md) |
-| [C007](#c007) | BTC 일별 단기 되돌림(5일 표준화 수익) 롱 온리 오버레이 | `531a309` (2026-11-16 22:18) | 진행 중 | TBD |
+| [C007](#c007) | BTC 일별 단기 되돌림(5일 표준화 수익) 롱 온리 오버레이 | `531a309` (2026-11-16 22:18) | 완료 (미확정, 부호 반대) | [results.md](experiments/C007/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -442,8 +442,8 @@ N : 3 (k = 3, 5, 10 세 격자. 주 검정은 k=5 하나, k=3·10은 민감도�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `531a309` (2026-11-16 22:18 KST). 시각·해시 정정 `579a7ec`.
+- `code_commit`: 이 커밋 (`projects/coin/experiments/C007/run.py`, `selftest_C007.py`), 실행 후 변경 없음
+- `data_hashes` (`manifest.yaml`과 일치): `btcusdt_binance_spot_1d` dc6cdf9d…, `ethusdt_binance_spot_1d` 28e5b6a4…
+- 시드 확인(사전등록과 양방향 일치): `[20261116, 3101, 3102, 3103]` — p_boot 20261116, p_null 3101, 자기검정 3102·3103
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian bookworm, Python 3.11.2 (`/home/rakazo/venv/bin/python`), numpy 2.4.6, pandas 3.1.1. LLM 미사용
