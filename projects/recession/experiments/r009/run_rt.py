@@ -1,9 +1,9 @@
 """r009 본 실행: 실시간 빈티지 SAHM과 NFCI 신용지수의 이후 12개월 변동성·낙폭 증분 정보.
 
-사전등록: projects/recession/prereg.md ## r009 절 (실행 전 커밋, 해시는 §7).
+사전등록: projects/recession/prereg.md ## r009 절 (실행 전 커밋 14bc518).
 신호: sahm_rt(빈티지 첫 발표치), nfci_credit(월말). 종속: vol12, mdd12.
 통제: [1, log σ_t(직전 12개월), r12_t]. 통계량: 증분 R². 귀무: f 원형 이동 전수.
-증분 R²는 벡터화 항등식으로 계산한다: incr = ((z·y_res)² / |z|²) / SST.
+증분 R²는 항등식으로 계산한다: incr = ((z·y_res)² / |z|²) / SST, z = 통제에 대한 f의 잔차.
 """
 import csv
 import datetime
@@ -75,8 +75,7 @@ def load_vintage_sahm():
             obs.append(k)
             rows.append([np.nan if (c or "").strip() in ("", ".") else float(c) for c in row[1:]])
     M = np.array(rows, dtype=float)
-    rt = {}
-    prov = {}
+    rt, prov = {}, {}
     for j in range(M.shape[1]):
         col = M[:, j]
         ok = ~np.isnan(col)
@@ -166,19 +165,20 @@ def hac_cov(X, resid, k):
     return inv @ S @ inv
 
 
-def null_incr(fv, y, C):
-    """f를 1..T-1 원형 이동한 증분 R² 전수(벡터화)."""
+def null_stats(fv, y, C):
+    """f를 1..T-1 원형 이동한 (증분 R², 부호 있는 b) 전수. 통제 잔차화는 O(4T²)."""
     T = len(y)
-    P = C @ np.linalg.pinv(C.T @ C) @ C.T
-    yres = y - P @ y
+    Ci = np.linalg.pinv(C.T @ C)
+    yres = y - C @ (Ci @ (C.T @ y))
     sst = float(((y - y.mean()) ** 2).sum())
-    F = np.empty((T - 1, T))
-    for s in range(1, T):
-        F[s - 1] = np.roll(fv, s)
-    Z = F - F @ P.T
+    sh = np.arange(1, T)
+    F = fv[(np.arange(T)[None, :] - sh[:, None]) % T]
+    G = (F @ C) @ Ci
+    Z = F - G @ C.T
     num = Z @ yres
     den = np.einsum("ij,ij->i", Z, Z)
-    return (num ** 2 / den) / sst
+    bs = num / den
+    return (num ** 2 / den) / sst, bs
 
 
 def run_test(fv, y, C, sign):
@@ -190,17 +190,26 @@ def run_test(fv, y, C, sign):
     se = math.sqrt(max(V[-1, -1], 0.0))
     tstat = b / se if se > 0 else float("nan")
     obs = rsq(resid, y) - rsq(ols(C, y)[1], y)
-    null = null_incr(fv, y, C)
-    cnt = float((null >= obs).sum()) if sign > 0 else float((null <= obs).sum())
-    p = (1.0 + cnt) / T
+    incr_null, b_null = null_stats(fv, y, C)
+    # 부호 있는 통계량으로 사전 방향 단측 p를 계산한다.
+    dir_obs = sign * b
+    dir_null = sign * b_null
+    p = (1.0 + float((dir_null >= dir_obs).sum())) / T
+    # MDE80: 사전 방향 귀무의 80분위를 b 단위로 잡고, 관측 f의 잔차 노름으로 증분 R²로 환산한다.
+    Ci = np.linalg.pinv(C.T @ C)
+    z = fv - C @ (Ci @ (C.T @ fv))
+    sst = float(((y - y.mean()) ** 2).sum())
+    mde80_b = float(np.quantile(dir_null, 0.80))
+    mde80_r2 = (mde80_b ** 2) * float(z @ z) / sst
     h = T // 2
     b1 = float(ols(np.column_stack([C[:h], fv[:h]]), y[:h])[0][-1])
     b2 = float(ols(np.column_stack([C[h:], fv[h:]]), y[h:])[0][-1])
     return dict(
         n=T, incr_r2=round(float(obs), 4), b=round(b, 4), hac_t=round(float(tstat), 3),
-        p_raw=round(float(p), 6), mde80=round(float(np.quantile(null, 0.80)), 4),
-        null_q05=round(float(np.quantile(null, 0.05)), 4),
-        null_med=round(float(np.median(null)), 4),
+        p_raw=round(float(p), 6), mde80=round(float(mde80_r2), 4),
+        mde80_b=round(float(mde80_b), 4),
+        null_q05=round(float(np.quantile(incr_null, 0.05)), 4),
+        null_med=round(float(np.median(incr_null)), 4),
         half_b=[round(b1, 4), round(b2, 4)],
         half_ok=bool((b1 > 0) == (sign > 0) and (b2 > 0) == (sign > 0)),
         sign_ok=bool((b > 0) == (sign > 0)),
@@ -226,11 +235,10 @@ def build():
     sahm_fin = final_sahm(monthly_last("unrate_fred.csv", "unrate"))
     nfci = monthly_last("nfcicredit_fred_w.csv", "nfcicredit")
     baa = monthly_last("baa10y_fred.csv", "baa10y")
-    d = dict(keys=keys, r=r, vol=vol, mdd=mdd, sig=sig, r12=r12,
-             sahm_rt=sahm_rt, sahm_fin=sahm_fin, nfci=nfci, baa=baa, prov=prov,
-             z_rt=expanding_z(keys, sahm_rt), z_fin=expanding_z(keys, sahm_fin),
-             z_nf=expanding_z(keys, nfci), z_baa=expanding_z(keys, baa))
-    return d
+    return dict(keys=keys, r=r, vol=vol, mdd=mdd, sig=sig, r12=r12,
+                sahm_rt=sahm_rt, sahm_fin=sahm_fin, nfci=nfci, baa=baa, prov=prov,
+                z_rt=expanding_z(keys, sahm_rt), z_fin=expanding_z(keys, sahm_fin),
+                z_nf=expanding_z(keys, nfci), z_baa=expanding_z(keys, baa))
 
 
 def main():
@@ -240,11 +248,8 @@ def main():
     base = ~np.isnan(sig) & ~np.isnan(r12)
     Cfull = np.column_stack([np.ones(len(keys)), sig, r12])
 
-    def sample(fv, dep=None):
-        m = base & ~np.isnan(fv) & ~np.isnan(vol) & ~np.isnan(mdd)
-        if dep is not None:
-            m = m & ~np.isnan(dep)
-        return np.where(m)[0]
+    def sample(fv):
+        return np.where(base & ~np.isnan(fv) & ~np.isnan(vol) & ~np.isnan(mdd))[0]
 
     tests = [
         ("sahm_rt", "vol12", d["z_rt"], "vol", +1),
@@ -266,6 +271,11 @@ def main():
         res["passes"] = bool(a < 0.05 and res["incr_r2"] >= 0.05
                              and res["mde80"] <= 0.05 and res["half_ok"] and res["sign_ok"])
 
+    def simple(fv, y, C):
+        b = float(ols(np.column_stack([C, fv]), y)[0][-1])
+        inc = rsq(ols(np.column_stack([C, fv]), y)[1], y) - rsq(ols(C, y)[1], y)
+        return round(float(inc), 4), round(b, 4)
+
     ctrl = {}
     for dep_name, kind, sign in (("vol12", "vol", +1), ("mdd12", "mdd", -1)):
         for name, fv in (("sahm_final", d["z_fin"]), ("baa_lvl", d["z_baa"])):
@@ -283,20 +293,16 @@ def main():
             for dep_arr, kind in ((v2, "vol"), (d2, "mdd")):
                 m = base & ~np.isnan(fv) & ~np.isnan(dep_arr)
                 idx = np.where(m)[0]
-                b = float(ols(np.column_stack([Cfull[idx], fv[idx]]), dep_arr[idx])[0][-1])
-                inc = rsq(ols(np.column_stack([Cfull[idx], fv[idx]]), dep_arr[idx])[1], dep_arr[idx]) - \
-                    rsq(ols(Cfull[idx], dep_arr[idx])[1], dep_arr[idx])
-                sub["%s|%s" % (sig_name, kind)] = dict(n=len(idx), incr_r2=round(float(inc), 4), b=round(b, 4))
+                inc, bb = simple(fv[idx], dep_arr[idx], Cfull[idx])
+                sub["%s|%s" % (sig_name, kind)] = dict(n=len(idx), incr_r2=inc, b=bb)
         sens["horizon%d" % hz] = sub
 
     nocon = {}
     for sig_name, fv in (("sahm_rt", d["z_rt"]), ("nfci_credit", d["z_nf"])):
         for kind in ("vol", "mdd"):
             idx = sample(fv)
-            One = np.ones((len(idx), 1))
-            inc = rsq(ols(np.column_stack([One, fv[idx]]), dep[kind][idx])[1], dep[kind][idx]) - \
-                rsq(ols(One, dep[kind][idx])[1], dep[kind][idx])
-            nocon["%s|%s" % (sig_name, kind)] = round(float(inc), 4)
+            nocon["%s|%s" % (sig_name, kind)] = simple(
+                fv[idx], dep[kind][idx], np.ones((len(idx), 1)))[0]
     sens["no_controls"] = nocon
 
     ret12 = np.full(len(d["r"]), np.nan)
@@ -305,10 +311,8 @@ def main():
     retp = {}
     for sig_name, fv in (("sahm_rt", d["z_rt"]), ("nfci_credit", d["z_nf"])):
         idx = sample(fv)
-        b = float(ols(np.column_stack([Cfull[idx], fv[idx]]), ret12[idx])[0][-1])
-        inc = rsq(ols(np.column_stack([Cfull[idx], fv[idx]]), ret12[idx])[1], ret12[idx]) - \
-            rsq(ols(Cfull[idx], ret12[idx])[1], ret12[idx])
-        retp[sig_name] = dict(n=len(idx), incr_r2=round(float(inc), 4), b=round(b, 4))
+        inc, bb = simple(fv[idx], ret12[idx], Cfull[idx])
+        retp[sig_name] = dict(n=len(idx), incr_r2=inc, b=bb)
     sens["return12"] = retp
 
     common = [k for k in d["sahm_fin"] if k in d["sahm_rt"]]
@@ -330,7 +334,7 @@ def main():
                              mean=round(float(v.mean()), 4), sd=round(float(v.std(ddof=1)), 4),
                              p90=round(float(np.quantile(v, 0.90)), 4), max=round(float(v.max()), 4))
 
-    res = dict(experiment="r009", horizon=HORIZON, hac_lag=HAC_LAG,
+    res = dict(experiment="r009", prereg_commit="14bc518", horizon=HORIZON, hac_lag=HAC_LAG,
                sample_note="종속 t+1..t+12, FF 월별, 표본 끝 2026-09",
                tests=out, controls=ctrl, sensitivity=sens, rt_vs_final=diff,
                signals=signals, passed=[k for k, v in out.items() if v["passes"]])

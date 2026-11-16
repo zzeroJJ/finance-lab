@@ -1,0 +1,374 @@
+{
+ "experiment": "r009",
+ "prereg_commit": "14bc518",
+ "code_commit_note": "run_rt.py 3판(부호 있는 b 귀무)",
+ "horizon": 12,
+ "hac_lag": 12,
+ "sample_end": "2026-09",
+ "null": "circular shift of f, exhaustive 1..T-1, one-sided on signed b, plus-one",
+ "verdict": "정보 없음",
+ "tests": {
+  "sahm_rt|vol12": {
+   "n": 729,
+   "incr_r2": 0.0045,
+   "b": -0.3522,
+   "hac_t": -0.869,
+   "p_raw": 0.718793,
+   "mde80": 0.0067,
+   "mde80_b": 0.4286,
+   "null_q05": 0.0,
+   "null_med": 0.0063,
+   "half_b": [
+    -0.7331,
+    -0.124
+   ],
+   "half_ok": false,
+   "sign_ok": false,
+   "first": "(1965, 1)",
+   "last": "(2025, 9)",
+   "p_holm": 1.0,
+   "passes": false,
+   "p_v1_incr_r2": 0.588477
+  },
+  "sahm_rt|mdd12": {
+   "n": 729,
+   "incr_r2": 0.0063,
+   "b": 0.768,
+   "hac_t": 1.107,
+   "p_raw": 0.786008,
+   "mde80": 0.005,
+   "mde80_b": 0.6827,
+   "null_q05": 0.0001,
+   "null_med": 0.0052,
+   "half_b": [
+    1.8209,
+    0.1257
+   ],
+   "half_ok": false,
+   "sign_ok": false,
+   "first": "(1965, 1)",
+   "last": "(2025, 9)",
+   "p_holm": 1.0,
+   "passes": false,
+   "p_v1_incr_r2": 0.536351
+  },
+  "nfci_credit|vol12": {
+   "n": 598,
+   "incr_r2": 0.039,
+   "b": 1.8053,
+   "hac_t": 2.454,
+   "p_raw": 0.168896,
+   "mde80": 0.029,
+   "mde80_b": 1.5566,
+   "null_q05": 0.0002,
+   "null_med": 0.0196,
+   "half_b": [
+    1.2963,
+    7.2318
+   ],
+   "half_ok": true,
+   "sign_ok": true,
+   "first": "(1975, 12)",
+   "last": "(2025, 9)",
+   "p_holm": 0.675584,
+   "passes": false,
+   "p_v1_incr_r2": 0.341137
+  },
+  "nfci_credit|mdd12": {
+   "n": 598,
+   "incr_r2": 0.0143,
+   "b": -1.925,
+   "hac_t": -1.412,
+   "p_raw": 0.232441,
+   "mde80": 0.0187,
+   "mde80_b": 2.2006,
+   "null_q05": 0.0002,
+   "null_med": 0.0172,
+   "half_b": [
+    -1.1201,
+    -16.0763
+   ],
+   "half_ok": true,
+   "sign_ok": true,
+   "first": "(1975, 12)",
+   "last": "(2025, 9)",
+   "p_holm": 0.697323,
+   "passes": false,
+   "p_v1_incr_r2": 0.466555
+  }
+ },
+ "controls": {
+  "sahm_final|vol12": {
+   "n": 860,
+   "incr_r2": 0.0076,
+   "b": -0.5194,
+   "hac_t": -1.22,
+   "p_raw": 0.827907,
+   "mde80": 0.003,
+   "mde80_b": 0.3279,
+   "null_q05": 0.0,
+   "null_med": 0.0026,
+   "half_b": [
+    -1.0677,
+    -0.2974
+   ],
+   "half_ok": false,
+   "sign_ok": false,
+   "first": "(1954, 2)",
+   "last": "(2025, 9)"
+  },
+  "baa_lvl|vol12": {
+   "n": 418,
+   "incr_r2": 0.0271,
+   "b": 1.1081,
+   "hac_t": 1.472,
+   "p_raw": 0.064593,
+   "mde80": 0.0067,
+   "mde80_b": 0.5504,
+   "null_q05": 0.0001,
+   "null_med": 0.0115,
+   "half_b": [
+    2.2048,
+    -0.1616
+   ],
+   "half_ok": false,
+   "sign_ok": true,
+   "first": "(1990, 12)",
+   "last": "(2025, 9)"
+  },
+  "sahm_final|mdd12": {
+   "n": 860,
+   "incr_r2": 0.0087,
+   "b": 1.0076,
+   "hac_t": 1.381,
+   "p_raw": 0.863953,
+   "mde80": 0.0043,
+   "mde80_b": 0.7062,
+   "null_q05": 0.0,
+   "null_med": 0.0035,
+   "half_b": [
+    2.3512,
+    0.3684
+   ],
+   "half_ok": false,
+   "sign_ok": false,
+   "first": "(1954, 2)",
+   "last": "(2025, 9)"
+  },
+  "baa_lvl|mdd12": {
+   "n": 418,
+   "incr_r2": 0.0722,
+   "b": -3.3796,
+   "hac_t": -2.182,
+   "p_raw": 0.043062,
+   "mde80": 0.0061,
+   "mde80_b": 0.9849,
+   "null_q05": 0.0001,
+   "null_med": 0.0099,
+   "half_b": [
+    -6.9943,
+    -0.6563
+   ],
+   "half_ok": true,
+   "sign_ok": true,
+   "first": "(1990, 12)",
+   "last": "(2025, 9)"
+  }
+ },
+ "sensitivity": {
+  "horizon6": {
+   "sahm_rt|vol": {
+    "n": 729,
+    "incr_r2": 0.0,
+    "b": 0.0279
+   },
+   "sahm_rt|mdd": {
+    "n": 729,
+    "incr_r2": 0.0005,
+    "b": 0.1598
+   },
+   "nfci_credit|vol": {
+    "n": 604,
+    "incr_r2": 0.0284,
+    "b": 1.8578
+   },
+   "nfci_credit|mdd": {
+    "n": 604,
+    "incr_r2": 0.0166,
+    "b": -1.5144
+   }
+  },
+  "horizon3": {
+   "sahm_rt|vol": {
+    "n": 729,
+    "incr_r2": 0.0002,
+    "b": 0.0979
+   },
+   "sahm_rt|mdd": {
+    "n": 729,
+    "incr_r2": 0.0,
+    "b": 0.0276
+   },
+   "nfci_credit|vol": {
+    "n": 607,
+    "incr_r2": 0.0157,
+    "b": 1.7208
+   },
+   "nfci_credit|mdd": {
+    "n": 607,
+    "incr_r2": 0.0138,
+    "b": -0.9716
+   }
+  },
+  "no_controls": {
+   "sahm_rt|vol": 0.0065,
+   "sahm_rt|mdd": 0.0006,
+   "nfci_credit|vol": 0.0592,
+   "nfci_credit|mdd": 0.0219
+  },
+  "return12": {
+   "sahm_rt": {
+    "n": 729,
+    "incr_r2": 0.0171,
+    "b": 1.9824
+   },
+   "nfci_credit": {
+    "n": 598,
+    "incr_r2": 0.0014,
+    "b": 0.932
+   }
+  }
+ },
+ "rt_vs_final": {
+  "n": 788,
+  "first": "(1960, 2)",
+  "last": "(2025, 9)",
+  "mean_rt": 0.4548,
+  "mean_fin": 0.4462,
+  "diff_mean": 0.0087,
+  "diff_sd": 0.0668,
+  "abs_p90": 0.1,
+  "abs_max": 0.3667,
+  "corr": 0.99755
+ },
+ "signals": {
+  "sahm_rt": {
+   "n": 788,
+   "first": "(1960, 2)",
+   "last": "(2025, 9)",
+   "mean": 0.4548,
+   "sd": 0.9548,
+   "p90": 1.5,
+   "max": 9.5
+  },
+  "sahm_final": {
+   "n": 931,
+   "first": "(1949, 3)",
+   "last": "(2026, 10)",
+   "mean": 0.4995,
+   "sd": 0.9909,
+   "p90": 1.7333,
+   "max": 9.4333
+  },
+  "nfci_credit": {
+   "n": 671,
+   "first": "(1971, 1)",
+   "last": "(2026, 11)",
+   "mean": 0.0008,
+   "sd": 1.0005,
+   "p90": 0.859,
+   "max": 3.479
+  },
+  "baa10y": {
+   "n": 491,
+   "first": "(1986, 1)",
+   "last": "(2026, 11)",
+   "mean": 2.2624,
+   "sd": 0.6917,
+   "p90": 3.1,
+   "max": 6.1
+  }
+ },
+ "selftest": {
+  "sahm_rt|vol12|rho0.90": {
+   "n": 729,
+   "reps": 300,
+   "size": 0.057,
+   "power": 0.913
+  },
+  "sahm_rt|vol12|rho0.95": {
+   "n": 729,
+   "reps": 300,
+   "size": 0.043,
+   "power": 0.813
+  },
+  "sahm_rt|vol12|rho0.99": {
+   "n": 729,
+   "reps": 300,
+   "size": 0.03,
+   "power": 0.79
+  },
+  "sahm_rt|mdd12|rho0.90": {
+   "n": 729,
+   "reps": 300,
+   "size": 0.033,
+   "power": 0.93
+  },
+  "sahm_rt|mdd12|rho0.95": {
+   "n": 729,
+   "reps": 300,
+   "size": 0.047,
+   "power": 0.867
+  },
+  "sahm_rt|mdd12|rho0.99": {
+   "n": 729,
+   "reps": 300,
+   "size": 0.047,
+   "power": 0.77
+  },
+  "nfci_credit|vol12|rho0.90": {
+   "n": 598,
+   "reps": 300,
+   "size": 0.053,
+   "power": 0.877
+  },
+  "nfci_credit|vol12|rho0.95": {
+   "n": 598,
+   "reps": 300,
+   "size": 0.06,
+   "power": 0.773
+  },
+  "nfci_credit|vol12|rho0.99": {
+   "n": 598,
+   "reps": 300,
+   "size": 0.02,
+   "power": 0.65
+  },
+  "nfci_credit|mdd12|rho0.90": {
+   "n": 598,
+   "reps": 300,
+   "size": 0.037,
+   "power": 0.847
+  },
+  "nfci_credit|mdd12|rho0.95": {
+   "n": 598,
+   "reps": 300,
+   "size": 0.057,
+   "power": 0.747
+  },
+  "nfci_credit|mdd12|rho0.99": {
+   "n": 598,
+   "reps": 300,
+   "size": 0.05,
+   "power": 0.687
+  }
+ },
+ "passed": [],
+ "power_note": "증분 R² .10 주입 검출력 .65~.93(ρ .90~.99). .10 이하 효과는 배제하지 못한다.",
+ "folding": "SAHM과 NFCI 신용지수를 이후 12개월 위험 예측 신호로 쓰는 노선 접음",
+ "corrections": {
+  "p_v1": "증분 R²(부호 없음) 분포로 p를 계산해 음 방향 시험이 뒤집혔다",
+  "p_v3": "부호 있는 b 귀무로 사전 방향 단측 p. 판정 불변",
+  "selftest": "mdd12 주입 부호가 사전 방향과 반대여서 1차 검출력 0.000"
+ }
+}

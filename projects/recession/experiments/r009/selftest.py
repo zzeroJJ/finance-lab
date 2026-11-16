@@ -1,11 +1,9 @@
-"""r009 자기검정: 크기(위양성률)와 검출력.
+"""r009 자기검정(빠른 판): 크기와 검출력. HAC 없이 부호 있는 b 귀무만 쓴다.
 
-사전등록 §6: 신호를 AR(1) 대리로 교체해 위양성률(명목 .05, 통과대 .02~.08),
-증분 R²=.10를 주입해 검출률(.80 미만이면 "배제하지 못한다").
+사전등록 §6. 주입 방향은 사전 방향을 따른다(mdd12는 음의 주입).
 """
 import json
 import math
-from pathlib import Path
 
 import numpy as np
 
@@ -29,6 +27,12 @@ def std(v):
     return (v - v.mean()) / v.std(ddof=1)
 
 
+def pval(fv, y, C, sign):
+    b = float(np.linalg.lstsq(np.column_stack([C, fv]), y, rcond=None)[0][-1])
+    _, b_null = R.null_stats(fv, y, C)
+    return (1.0 + float((sign * b_null >= sign * b).sum())) / len(y)
+
+
 def main():
     d = R.build()
     keys = d["keys"]
@@ -38,10 +42,8 @@ def main():
     dep = {"vol12": vol, "mdd12": mdd}
     sign = {"vol12": +1, "mdd12": -1}
 
-    samples = {}
-    for name, fv in (("sahm_rt", d["z_rt"]), ("nfci_credit", d["z_nf"])):
-        idx = np.where(base & ~np.isnan(fv))[0]
-        samples[name] = idx
+    samples = {"sahm_rt": np.where(base & ~np.isnan(d["z_rt"]))[0],
+               "nfci_credit": np.where(base & ~np.isnan(d["z_nf"]))[0]}
 
     rng = np.random.default_rng(20261116)
     out = {}
@@ -49,8 +51,7 @@ def main():
         C = Cfull[idx]
         for dname, yfull in dep.items():
             y = yfull[idx]
-            b_ctrl = np.linalg.lstsq(C, y, rcond=None)[0]
-            fit = C @ b_ctrl
+            fit = C @ np.linalg.lstsq(C, y, rcond=None)[0]
             eres = y - fit
             se = eres.std(ddof=1)
             en = eres / se
@@ -59,31 +60,15 @@ def main():
                 pow_hits = 0
                 for _ in range(REPS):
                     f = std(ar1(len(y), rho, rng))
-                    # 크기: 관측 종속 그대로
-                    obs = R.rsq(R.ols(np.column_stack([C, f]), y)[1], y) - R.rsq(R.ols(C, y)[1], y)
-                    null = R.null_incr(f, y, C)
-                    if sign[dname] > 0:
-                        p = (1.0 + float((null >= obs).sum())) / len(y)
-                    else:
-                        p = (1.0 + float((null <= obs).sum())) / len(y)
-                    if p < 0.05:
+                    if pval(f, y, C, sign[dname]) < 0.05:
                         size_hits += 1
-                    # 검출력: 증분 R² = INJECT 주입
-                    ynew = fit + se * (math.sqrt(1 - INJECT) * en + math.sqrt(INJECT) * f)
-                    obs2 = R.rsq(R.ols(np.column_stack([C, f]), ynew)[1], ynew) - \
-                        R.rsq(R.ols(C, ynew)[1], ynew)
-                    null2 = R.null_incr(f, ynew, C)
-                    if sign[dname] > 0:
-                        p2 = (1.0 + float((null2 >= obs2).sum())) / len(y)
-                    else:
-                        p2 = (1.0 + float((null2 <= obs2).sum())) / len(y)
-                    if p2 < 0.05:
+                    ynew = fit + se * (math.sqrt(1 - INJECT) * en
+                                       + sign[dname] * math.sqrt(INJECT) * f)
+                    if pval(f, ynew, C, sign[dname]) < 0.05:
                         pow_hits += 1
                 out["%s|%s|rho%.2f" % (sname, dname, rho)] = dict(
                     n=len(y), reps=REPS,
-                    size=round(size_hits / REPS, 3),
-                    power=round(pow_hits / REPS, 3),
-                )
+                    size=round(size_hits / REPS, 3), power=round(pow_hits / REPS, 3))
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

@@ -1,0 +1,74 @@
+{
+  "sahm_rt|vol12|rho0.90": {
+    "n": 729,
+    "reps": 300,
+    "size": 0.057,
+    "power": 0.913
+  },
+  "sahm_rt|vol12|rho0.95": {
+    "n": 729,
+    "reps": 300,
+    "size": 0.043,
+    "power": 0.813
+  },
+  "sahm_rt|vol12|rho0.99": {
+    "n": 729,
+    "reps": 300,
+    "size": 0.03,
+    "power": 0.79
+  },
+  "sahm_rt|mdd12|rho0.90": {
+    "n": 729,
+    "reps": 300,
+    "size": 0.033,
+    "power": 0.93
+  },
+  "sahm_rt|mdd12|rho0.95": {
+    "n": 729,
+    "reps": 300,
+    "size": 0.047,
+    "power": 0.867
+  },
+  "sahm_rt|mdd12|rho0.99": {
+    "n": 729,
+    "reps": 300,
+    "size": 0.047,
+    "power": 0.77
+  },
+  "nfci_credit|vol12|rho0.90": {
+    "n": 598,
+    "reps": 300,
+    "size": 0.053,
+    "power": 0.877
+  },
+  "nfci_credit|vol12|rho0.95": {
+    "n": 598,
+    "reps": 300,
+    "size": 0.06,
+    "power": 0.773
+  },
+  "nfci_credit|vol12|rho0.99": {
+    "n": 598,
+    "reps": 300,
+    "size": 0.02,
+    "power": 0.65
+  },
+  "nfci_credit|mdd12|rho0.90": {
+    "n": 598,
+    "reps": 300,
+    "size": 0.037,
+    "power": 0.847
+  },
+  "nfci_credit|mdd12|rho0.95": {
+    "n": 598,
+    "reps": 300,
+    "size": 0.057,
+    "power": 0.747
+  },
+  "nfci_credit|mdd12|rho0.99": {
+    "n": 598,
+    "reps": 300,
+    "size": 0.05,
+    "power": 0.687
+  }
+}
