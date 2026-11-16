@@ -1062,3 +1062,10 @@ FAIL이면 R0468 계열(상관 조건화 포함)을 종료하고 다음 축으�
 ### 8. 실행 기록 (D-0047)
 
 실행 뒤에 채운다.
+
+- 실행 일시: 2026-11-16 12:52~13:02 KST. 코드 `experiments/q011_corr_regime_conditioning/run.py`(+`diag.py`~`diag4.py`, `probe.py`).
+- 입력: `cpiaucsl_alfred_vintages_20261115`, `indpro_alfred_vintages_20261115`, `sp500_tr_yahoo_1d`, `fred_dgs10_20261113`, `dtb3_fred_20261113`. 새 자료 없음.
+- 결과: `results.md`, `result.json`, `diag.json`~`diag4.json`, `run.log`. 판정 `미입증`.
+- 확장 규칙: 미발동(1차 격자 다섯 창이 전부 ΔCAGR > 0). 시험 횟수 N=5.
+- 판정: §4 조건 2번 실패(p 0.109~0.130). §4에 따라 R0468 계열 종료.
+- 사전등록과 다르게 처리한 것: 워밍업 NaN 처리(구현 칸, `warm="open"`), 기전 검정 추가(`diag4.py`, 판정 미사용). 둘 다 `results.md` §6에 적었다.

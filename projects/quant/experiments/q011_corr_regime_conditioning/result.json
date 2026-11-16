@@ -1,0 +1,291 @@
+{
+  "prereg": "d9b33a4",
+  "hold": [
+    "1990-01-02",
+    "2026-08-31"
+  ],
+  "bad_set": [
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "seed": 20261116,
+  "corr_def": "W개월 월별 SPX·B10 단순수익 피어슨, 결정일 포함, min_periods=W",
+  "windows": {
+    "12": {
+      "cagr": 13.05,
+      "mdd": -27.72,
+      "sharpe": 0.867,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31",
+      "d_cagr": 0.54,
+      "d_mdd": 0.17,
+      "d_sharpe": 0.068,
+      "rot_months": 459,
+      "blocked_bad_months": 414,
+      "bad_months": 873,
+      "blocked_share": 0.474,
+      "control_pos": {
+        "d_cagr": 0.05,
+        "d_mdd": 1.81,
+        "d_sharpe": 0.024,
+        "rot_months": 414
+      }
+    },
+    "24": {
+      "cagr": 13.24,
+      "mdd": -24.94,
+      "sharpe": 0.894,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31",
+      "d_cagr": 0.73,
+      "d_mdd": 2.95,
+      "d_sharpe": 0.095,
+      "rot_months": 680,
+      "blocked_bad_months": 193,
+      "bad_months": 873,
+      "blocked_share": 0.221,
+      "control_pos": {
+        "d_cagr": -0.13,
+        "d_mdd": 0.0,
+        "d_sharpe": -0.001,
+        "rot_months": 226
+      }
+    },
+    "36": {
+      "cagr": 13.17,
+      "mdd": -23.48,
+      "sharpe": 0.891,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31",
+      "d_cagr": 0.66,
+      "d_mdd": 4.41,
+      "d_sharpe": 0.092,
+      "rot_months": 766,
+      "blocked_bad_months": 107,
+      "bad_months": 873,
+      "blocked_share": 0.123,
+      "control_pos": {
+        "d_cagr": -0.07,
+        "d_mdd": 0.1,
+        "d_sharpe": 0.002,
+        "rot_months": 184
+      }
+    },
+    "48": {
+      "cagr": 13.02,
+      "mdd": -23.48,
+      "sharpe": 0.879,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31",
+      "d_cagr": 0.51,
+      "d_mdd": 4.41,
+      "d_sharpe": 0.08,
+      "rot_months": 779,
+      "blocked_bad_months": 94,
+      "bad_months": 873,
+      "blocked_share": 0.108,
+      "control_pos": {
+        "d_cagr": -0.03,
+        "d_mdd": 0.0,
+        "d_sharpe": 0.006,
+        "rot_months": 193
+      }
+    },
+    "60": {
+      "cagr": 13.01,
+      "mdd": -23.48,
+      "sharpe": 0.879,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31",
+      "d_cagr": 0.5,
+      "d_mdd": 4.41,
+      "d_sharpe": 0.08,
+      "rot_months": 796,
+      "blocked_bad_months": 77,
+      "bad_months": 873,
+      "blocked_share": 0.088,
+      "control_pos": {
+        "d_cagr": -0.02,
+        "d_mdd": 0.0,
+        "d_sharpe": 0.006,
+        "rot_months": 176
+      }
+    }
+  },
+  "extension_used": false,
+  "base": {
+    "c0": {
+      "cagr": 12.51,
+      "mdd": -27.89,
+      "sharpe": 0.799,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31"
+    },
+    "cut": {
+      "cagr": 13.11,
+      "mdd": -23.48,
+      "sharpe": 0.891,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31"
+    },
+    "d_cut": {
+      "cagr": 0.6,
+      "mdd": 4.41,
+      "sharpe": 0.09
+    }
+  },
+  "windows_tried": [
+    12,
+    24,
+    36,
+    48,
+    60
+  ],
+  "N_trials": 5,
+  "best": {
+    "W": 24,
+    "n_trials": 5,
+    "cagr": 13.24,
+    "mdd": -24.94,
+    "sharpe": 0.894,
+    "n_days": 9233,
+    "start": "1990-01-02",
+    "end": "2026-08-31",
+    "d_cagr": 0.73,
+    "d_mdd": 2.95,
+    "d_sharpe": 0.095,
+    "rot_months": 680,
+    "blocked_bad_months": 193,
+    "bad_months": 873,
+    "blocked_share": 0.221,
+    "control_pos": {
+      "d_cagr": -0.13,
+      "d_mdd": 0.0,
+      "d_sharpe": -0.001,
+      "rot_months": 226
+    }
+  },
+  "bootstrap": {
+    "L21": {
+      "p_dcagr_le0": 0.11,
+      "p_dmdd_le0": 0.0825,
+      "p_dsharpe_le0": 0.0035,
+      "d_cagr_mean": 0.007,
+      "d_cagr_sd": 0.006,
+      "d_cagr_ci90": [
+        -0.002,
+        0.018
+      ],
+      "dmdd_ci90": [
+        -0.001,
+        0.139
+      ]
+    },
+    "L63": {
+      "p_dcagr_le0": 0.13,
+      "p_dmdd_le0": 0.0955,
+      "p_dsharpe_le0": 0.0045,
+      "d_cagr_mean": 0.007,
+      "d_cagr_sd": 0.006,
+      "d_cagr_ci90": [
+        -0.003,
+        0.018
+      ],
+      "dmdd_ci90": [
+        -0.0,
+        0.144
+      ]
+    },
+    "L126": {
+      "p_dcagr_le0": 0.1095,
+      "p_dmdd_le0": 0.0735,
+      "p_dsharpe_le0": 0.011,
+      "d_cagr_mean": 0.007,
+      "d_cagr_sd": 0.006,
+      "d_cagr_ci90": [
+        -0.003,
+        0.018
+      ],
+      "dmdd_ci90": [
+        -0.0,
+        0.137
+      ]
+    },
+    "L252": {
+      "p_dcagr_le0": 0.1085,
+      "p_dmdd_le0": 0.076,
+      "p_dsharpe_le0": 0.0075,
+      "d_cagr_mean": 0.008,
+      "d_cagr_sd": 0.006,
+      "d_cagr_ci90": [
+        -0.003,
+        0.019
+      ],
+      "dmdd_ci90": [
+        -0.0,
+        0.118
+      ]
+    }
+  },
+  "dsr": {
+    "trial_sharpe_ann": [
+      1.018,
+      1.05,
+      1.045,
+      1.033,
+      1.033
+    ],
+    "trial_sr_sd_daily": 0.0008,
+    "sr_best_ann": 1.05,
+    "skew": -0.468,
+    "kurt": 8.853,
+    "by_N": {
+      "N1": 1.0,
+      "N5": 1.0
+    },
+    "note": "N은 창 격자에서 실제로 계산한 개수(확장 포함). sr은 일별 단위."
+  },
+  "halves": {
+    "first_cagr": 12.58,
+    "first_c0_cagr": 12.03,
+    "second_cagr": 13.96,
+    "second_c0_cagr": 13.03,
+    "d_first": 0.55,
+    "d_second": 0.93
+  },
+  "neighbors": {
+    "12": 0.54,
+    "36": 0.66
+  },
+  "verdict_conditions": {
+    "c1_d_cagr_pos": true,
+    "c2_p_lt_010": false,
+    "c3_dsr_ge_095": true,
+    "c4_both_halves_pos": true,
+    "c5_neighbors_pos": true
+  },
+  "verdict": "미입증",
+  "robustness": {
+    "cost_5bp": 0.73,
+    "cost_10bp": 0.52,
+    "cost_20bp": 0.12,
+    "thr_-0.1": 0.44,
+    "thr_+0.1": 0.73,
+    "ratio_0.25": 0.37,
+    "ratio_1.00": 1.37,
+    "warmup_closed": 0.73
+  }
+}
