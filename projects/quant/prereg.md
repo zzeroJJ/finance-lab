@@ -14,7 +14,7 @@
 | [q006_candidate_reverification](#q006_candidate_reverification) | 후보 11건 재검증: 자체 하네스로 다시 계산하고 바이앤홀드를 기준선에 넣는다 | `ec8f5ee` (2026-11-14 01:34) | 완료 (C0 재현 성공) | [results.md](experiments/q006_candidate_reverification/results.md) |
 | [q007_r0468_clock_revalidation](#q007_r0468_clock_revalidation) | R0468 9D CUT50 재검증: 3x3 성장·물가 시계가 C0를 개선하는가 | `2337922` (2026-11-14 01:49) | 완료 (재현) | [results.md](experiments/q007_r0468_clock_revalidation/results.md) |
 | [q008_asof_splice_repair](#q008_asof_splice_repair) | as-of 접합 규칙 이행: CPI 빈티지 절단 수리와 R0468 수치 재계산 | `a3dad95` (2026-11-15 22:40) | 완료 (수리 성공) | [results.md](experiments/q008_asof_splice_repair/results.md) |
-| [q011_corr_regime_conditioning](#q011_corr_regime_conditioning) | 주식·채권 상관 국면 조건화: 회전에 상관 스위치를 다는 판 (창 격자 12~60개월 + 확장 규칙) | `PLACEHOLDER` (2026-11-16 12:35) | 진행 중 | TBD |
+| [q011_corr_regime_conditioning](#q011_corr_regime_conditioning) | 주식·채권 상관 국면 조건화: 회전에 상관 스위치를 다는 판 (창 격자 12~60개월 + 확장 규칙) | `d9b33a4` (2026-11-16 12:35) | 진행 중 | TBD |
 
 ---
 
