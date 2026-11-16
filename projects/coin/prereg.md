@@ -10,7 +10,7 @@
 | [C005](#c005) | BTC 무기한 델타중립 캐리(펀딩 수취)의 비용 후 성과 | `537f99f` (2026-11-14 01:03) | 완료 (미확정) | [results.md](experiments/C005/results.md) |
 | [C006](#c006) | 교차 거래소 델타중립 캐리(Coinbase 현물 롱 + Binance UM 숏)의 비용 후 성과 | `bb7f052` (2026-11-14 01:31) | 완료 (미확정) | [results.md](experiments/C006/results.md) |
 | [RV001](#rv001) | 재검증 계획서 (사전등록 아님) | `9f3c8df` (2026-11-14 02:13) | 완료 (등급 없음) | [results.md](experiments/RV001/results.md) |
-| [C007](#c007) | BTC 일별 단기 되돌림(5일 표준화 수익) 롱 온리 오버레이 | TBD | 진행 중 | TBD |
+| [C007](#c007) | BTC 일별 단기 되돌림(5일 표준화 수익) 롱 온리 오버레이 | `531a309` (2026-11-16 22:18) | 진행 중 | TBD |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -349,7 +349,7 @@ C005는 같은 거래소 조합(Binance 현물 + Binance UM)이었다. 두 다�
 
 ## C007 — BTC 일별 단기 되돌림: 5일 표준화 수익의 롱 온리 오버레이
 
-- 작성: 2026-11-16 22:35 Asia/Seoul (KST), Coin-bot
+- 작성: 2026-11-16 22:18 Asia/Seoul (KST), Coin-bot
 - 프로젝트: coin
 - 코드 커밋(이 저장소): 이 사전등록과 같은 커밋. 실행 기록 칸에 해시를 적는다.
 - 자료 항목: `btcusdt_binance_spot_1d`, `ethusdt_binance_spot_1d` (보조 검정만)
