@@ -14,4 +14,8 @@ updated: 2026-11-11
 
 | r003 | 매도 다리 식별(재진입 12개월 고정, 청산 트리거만 변수) | 정보 없음 | X=10 Δ -3.25%p(귀무 평균 -2.73), p_a1 .682, Holm 1.00, X=15·20도 .716·.805. MDE 2.96 > δ* 1.5, 자기검정 위양성 .08·오라클 .000853 | [experiments/r003/results.md](experiments/r003/results.md) |
 
+| r004 | 거시·신용·변동성 7개 신호의 매도 다리 (재진입 12개월 고정) | 정보 없음(자기검정 실패) | Δ -3.46~+0.12%p, Holm 최소 .1465(icsa), NBER 고점+12개월 오라클 p_a1 .1603 | [experiments/r004/results.md](experiments/r004/results.md) |
+| r005 | 신호 f 연속값 vs 이후 12개월 수익·변동성·낙폭 (3×7) | 정보 없음 | 최대 R² .162(baa_lvl 낙폭), Holm 최소 .1469, 검출력 .555 | [experiments/r005/results.md](experiments/r005/results.md) |
+| r006 | [사후 설계] 7개 신호 평균 표준화 β 결합 S | 정보 없음 | S vol +1.08(p .1196), 낙폭 -0.99(p .1018), 수익 +0.09, Holm .3053, 검출력 .945 | [experiments/r006/results.md](experiments/r006/results.md) |
+
 r001 기록은 2026-11-12에 실험 ID를 받아 `experiments/r001/`로 옮겼다. 위 표의 [results.md](results.md)는 이동 전 경로이고 새 경로는 [experiments/r001/results.md](experiments/r001/results.md)다. 판정·수치는 그대로다.
