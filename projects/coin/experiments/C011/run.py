@@ -58,7 +58,7 @@ def build_universe(C, Q, F, top=TOP, min_names=MIN_NAMES, start=START):
 # ---------- 신호·가중치 ----------
 def carry_signal(F, k=K_MAIN):
     """연율 펀딩 캐리. F는 일별 펀딩 합(비율)."""
-    return F.rolling(k, min_periods=max(2, k // 2)).mean() * ANN
+    return F.rolling(k, min_periods=max(1, k // 2)).mean() * ANN
 
 
 def rebal_dates(C, start=START, weekday=6):
@@ -268,7 +268,8 @@ def main():
     srs = []
     for i in range(200):
         Wi, _ = make_weights(C, F, uni, shuffle_rng=np.random.default_rng(SEEDS[3] + i))
-        srs.append(judge(book(C, F, Wi)["net"])[0]["sr"])
+        ri = book(C, F, Wi)["net"]
+        srs.append(float(ri.mean() / ri.std(ddof=1) * np.sqrt(ANN)))
     srs = np.array(srs)
     res["placebo"] = dict(n=int(len(srs)), mean=round(float(srs.mean()), 4),
                           sd=round(float(srs.std(ddof=1)), 4),
@@ -300,13 +301,14 @@ def main():
 
     # 진단: 캐리 신호가 변동성 순위와 얼마나 겹치나(C008 재판인지 확인)
     vol = np.log(C).diff().rolling(30, min_periods=20).std(ddof=1)
+    car_main = carry_signal(F, K_MAIN)
     cors = []
     for t in R_rebal(C):
         past = [x for x in sorted(uni) if x <= t]
         if not past:
             continue
         names = uni[past[-1]]
-        a = carry_signal(F, K_MAIN).loc[t, names].dropna()
+        a = car_main.loc[t, names].dropna()
         b = vol.loc[t, names].dropna()
         j = a.index.intersection(b.index)
         if len(j) >= 40:

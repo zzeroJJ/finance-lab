@@ -1,0 +1,258 @@
+{
+ "meta": {
+  "built_at": "2026-11-17T22:20:16",
+  "symbols": 970,
+  "kl": 1040,
+  "fr": 971,
+  "rows": 2496,
+  "start": "2020-01-01",
+  "end": "2026-10-31",
+  "cache": "/home/rakazo/bots/cmwc4bbtasl46f3m545nv0wfc/finance-lab/data/raw/um/c011_panel.pkl",
+  "sha": "da07bfeef459cb5c"
+ },
+ "sample": {
+  "start": "2021-10-04",
+  "end": "2026-10-31",
+  "days": 1854,
+  "years": 5.079,
+  "rebals": 265,
+  "universe_mean": 100.0,
+  "universe_months": 61,
+  "first_universe": "2021-09-30",
+  "miss_weight_days": 337,
+  "gross_mean": 1.0,
+  "net_exp_mean": -0.0
+ },
+ "main": {
+  "name": "main",
+  "n": 1854,
+  "sr": -0.1533,
+  "mean_bp": -1.714,
+  "sd_bp": 213.66,
+  "t_hac": -0.362,
+  "t_iid": -0.345,
+  "se_hac_ratio": 0.913,
+  "rho1": 0.0283,
+  "cagr": -0.1349,
+  "mdd": -0.7585,
+  "p_boot": 0.5007,
+  "p_null": 0.6349,
+  "p_main": 0.6349,
+  "se_sr": 0.4463,
+  "mde": 1.25,
+  "delta_star": 1.5,
+  "turn_mean": 0.1195,
+  "cost_drag": 0.0218
+ },
+ "halves": {
+  "split": "2024-04-18",
+  "h1": {
+   "name": "h1",
+   "n": 927,
+   "sr": 0.6233,
+   "mean_bp": 4.107,
+   "sd_bp": 125.89,
+   "t_hac": 0.792,
+   "t_iid": 0.993,
+   "se_hac_ratio": 1.576,
+   "rho1": 0.086,
+   "cagr": 0.1293,
+   "mdd": -0.3399
+  },
+  "h2": {
+   "name": "h2",
+   "n": 927,
+   "sr": -0.5241,
+   "mean_bp": -7.535,
+   "sd_bp": 274.65,
+   "t_hac": -0.965,
+   "t_iid": -0.835,
+   "se_hac_ratio": 0.751,
+   "rho1": 0.0153,
+   "cagr": -0.3372,
+   "mdd": -0.7166
+  }
+ },
+ "grid_3": {
+  "sr": 0.2148,
+  "mean_bp": 3.048,
+  "t_hac": 0.598,
+  "p_boot": 0.4968,
+  "p_main": 0.4968,
+  "mde": 1.257,
+  "halves": [
+   0.6335,
+   0.0882
+  ]
+ },
+ "grid_7": {
+  "sr": -0.1533,
+  "mean_bp": -1.714,
+  "t_hac": -0.362,
+  "p_boot": 0.5007,
+  "p_main": 0.6349,
+  "mde": 1.25,
+  "halves": [
+   0.6233,
+   -0.5241
+  ]
+ },
+ "grid_14": {
+  "sr": -0.3014,
+  "mean_bp": -2.993,
+  "t_hac": -0.633,
+  "p_boot": 0.5053,
+  "p_main": 0.751,
+  "mde": 1.27,
+  "halves": [
+   0.5615,
+   -0.7312
+  ]
+ },
+ "grid_corr": {
+  "pairs": [
+   0.8896,
+   1.0,
+   0.8754
+  ],
+  "median": 0.8896,
+  "effective_n1": false
+ },
+ "legs": {
+  "funding": {
+   "name": "funding",
+   "n": 1854,
+   "sr": 8.9394,
+   "mean_bp": 14.28,
+   "sd_bp": 30.52,
+   "t_hac": 6.726,
+   "t_iid": 20.147,
+   "se_hac_ratio": 8.977,
+   "rho1": 0.5724,
+   "cagr": 0.6807,
+   "mdd": -0.0294
+  },
+  "price": {
+   "name": "price",
+   "n": 1854,
+   "sr": -1.3769,
+   "mean_bp": -15.397,
+   "sd_bp": 213.63,
+   "t_hac": -3.184,
+   "t_iid": -3.103,
+   "se_hac_ratio": 0.95,
+   "rho1": 0.0199,
+   "cagr": -0.4755,
+   "mdd": -0.9644
+  },
+  "cost": 0.1107
+ },
+ "bench": {
+  "btc": {
+   "name": "btc",
+   "n": 1854,
+   "sr": 0.4387,
+   "mean_bp": 6.141,
+   "sd_bp": 267.44,
+   "t_hac": 0.968,
+   "t_iid": 0.989,
+   "se_hac_ratio": 1.043,
+   "rho1": -0.0264,
+   "cagr": 0.0981,
+   "mdd": -0.7667
+  },
+  "ew_long": {
+   "name": "ew_long",
+   "n": 1854,
+   "sr": -0.2285,
+   "mean_bp": -4.836,
+   "sd_bp": 404.34,
+   "t_hac": -0.563,
+   "t_iid": -0.515,
+   "se_hac_ratio": 0.836,
+   "rho1": -0.0177,
+   "cagr": -0.3816,
+   "mdd": -0.9442
+  },
+  "corr_btc": -0.0645,
+  "corr_ew": -0.0403
+ },
+ "placebo": {
+  "n": 200,
+  "mean": -0.1978,
+  "sd": 0.4263,
+  "q05": -0.8872,
+  "q95": 0.5328,
+  "p_placebo": 0.42,
+  "obs": -0.1533
+ },
+ "robust": {
+  "cost_zero": -0.0998,
+  "cost_2x": -0.2067,
+  "funding_only": 8.9394,
+  "price_only": -1.3769,
+  "top50": 0.1404,
+  "k1_daily": 0.1172
+ },
+ "by_year": {
+  "2021": {
+   "n": 89,
+   "sr": -1.7941,
+   "mean_bp": -8.314
+  },
+  "2022": {
+   "n": 365,
+   "sr": 0.8523,
+   "mean_bp": 5.502
+  },
+  "2023": {
+   "n": 365,
+   "sr": 1.2541,
+   "mean_bp": 9.04
+  },
+  "2024": {
+   "n": 366,
+   "sr": 0.1376,
+   "mean_bp": 0.888
+  },
+  "2025": {
+   "n": 365,
+   "sr": -1.4881,
+   "mean_bp": -17.579
+  },
+  "2026": {
+   "n": 304,
+   "sr": -0.2634,
+   "mean_bp": -5.442
+  }
+ },
+ "diag": {
+  "carry_vol_rank_corr_median": 0.0774,
+  "n_rebal": 265
+ },
+ "delist": {
+  "names_traded": 587,
+  "weight_days_missing_price": 85
+ },
+ "verdict": {
+  "verdict": "FAIL",
+  "sr_pos": false,
+  "p_ok": false,
+  "mde_ok": true,
+  "halves_ok": false
+ },
+ "env": {
+  "python": "3.11.2",
+  "pandas": "3.1.1",
+  "numpy": "2.4.6",
+  "seeds": [
+   20261117,
+   20261118,
+   20261119,
+   20261120
+  ],
+  "block": 21,
+  "boot": 10000,
+  "hac_lag": 30
+ }
+}
