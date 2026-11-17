@@ -1,0 +1,5 @@
+inject b=0.0: sr=-0.11 t=-0.18 bp=-0.4 p_main=0.586
+inject b=2.0: sr=+0.81 t=+1.25 bp=+3.1 p_main=0.120
+inject b=5.0: sr=+0.73 t=+0.91 bp=+2.5 p_main=0.158
+inject b=10.0: sr=+3.71 t=+5.63 bp=+13.6 p_main=0.000
+null false-positive rate at 5%: 6/300 = 0.020

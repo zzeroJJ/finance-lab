@@ -3,7 +3,7 @@
 가설: BTC가 움직인 만큼 자기 베타에 못 미친 알트가 다음 주에 따라온다.
 신호: g_i = β_i·R_BTC(k) − R_i(k), f_i = clip(z_i, −3, 3), w = f / Σ|f|.
 주 통계량: 주간 리밸런스 북의 비용 후 연율 샤프 SR. p_main = max(p_boot, p_null).
-사전등록: projects/coin/prereg.md ## C010 (커밋 0ea4e80).
+사전등록: projects/coin/prereg.md ## C010 (커밋 8be0505).
 """
 import json
 import platform
