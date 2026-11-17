@@ -89,13 +89,17 @@ def main() -> None:
                             splits=(SPLIT_A, SPLIT_B), subs=SUBS, threshold=THRESHOLD,
                             judge_name=JUDGE))
 
+    # bool Series의 shift는 object가 되고 ~가 정수 비트연산으로 바뀐다. float로 센다.
     trans = {}
-    for name in list(CELLS) + ["C0"]:
+    for name in ["C0"] + list(CELLS):
         s = (s0 if name == "C0" else build(name)[2]).loc[LO:HI].fillna(0.0)
-        on = s.gt(1e-9)
-        prev = on.shift(1).fillna(on.iloc[0])
-        trans[name] = {"off_to_on": int((on & ~prev).sum()),
-                       "on_to_off": int((~on & prev).sum())}
+        on = (s.to_numpy(float) > 1e-9).astype(float)
+        on = pd.Series(on, index=s.index)
+        prev = on.shift(1)
+        trans[name] = {
+            "exit": int(((on == 0.0) & (prev == 1.0)).sum()),
+            "reenter": int(((on == 1.0) & (prev == 0.0)).sum()),
+        }
     out["transitions"] = trans
     qm.dump(HERE / "result.json", out)
     qm.summary(out)

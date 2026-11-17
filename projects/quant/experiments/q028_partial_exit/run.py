@@ -8,6 +8,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "lib"))
 import qcore as q  # noqa: E402
@@ -29,21 +32,18 @@ CELLS = {
 }
 
 
-def run_lengths(sig: pd.Series) -> pd.Series:
-    """sig가 0인 연속 개월 수(1부터). sig가 1이면 0."""
+def run_lengths(flag: pd.Series) -> pd.Series:
+    """flag(=SMA 아래)가 1인 연속 개월 수(1부터). flag가 0이면 0."""
     out = []
     n = 0
-    for v in sig.to_numpy(float):
+    for v in flag.to_numpy(float):
         if v != v:          # NaN
             out.append(np.nan)
             n = 0
             continue
-        n = n + 1 if v == 0 else 0
+        n = n + 1 if v == 1 else 0
         out.append(n)
-    return pd.Series(out, index=sig.index)
-
-
-import numpy as np  # noqa: E402
+    return pd.Series(out, index=flag.index)
 
 
 def main() -> None:
@@ -80,18 +80,23 @@ def main() -> None:
                             splits=(SPLIT_A, SPLIT_B), subs=SUBS, threshold=THRESHOLD,
                             judge_name=JUDGE))
 
-    # 왕복 진단: 후보와 C0의 청산·재진입 전환 횟수
-    trans = {}
-    for name in list(CELLS) + ["C0"]:
-        s = s0 if name == "C0" else q.weights_by_stock(build(name)[2])["stock"]
-        s = s.loc[LO:HI].fillna(0.0)
-        chg = s.diff().abs().gt(1e-9)
-        on = s.gt(1e-9)
-        trans[name] = {
-            "off_to_on": int((on & ~on.shift(1).fillna(on.iloc[0])).sum()),
-            "on_to_off": int((~on & on.shift(1).fillna(on.iloc[0])).sum()),
-            "months_changed": int(chg.sum()),
+    # 왕복 진단: 추세 상태(0=주식, 1=SMA 아래)의 전환 횟수와 보유 개월 분포.
+    # 부분 청산은 주식 비중이 0이 되지 않으므로 포지션 0/1로 세면 안 된다.
+    on_state = (1.0 - off.fillna(1.0)).shift(1).loc[LO:HI]
+    trans = {"trend_state": {}}
+    for name in ["C0"] + list(CELLS):
+        prev = on_state.shift(1)
+        trans["trend_state"][name] = {
+            "exit": int(((on_state == 0) & (prev == 1)).sum()),
+            "reenter": int(((on_state == 1) & (prev == 0)).sum()),
         }
+    trans["months_below_sma"] = int((on_state == 0).sum())
+    levels = {}
+    for name in CELLS:
+        s = build(name)[2].loc[LO:HI]
+        levels[name] = {f"{lvl:.2f}": round(float((s - lvl).abs().lt(1e-9).mean()), 3)
+                        for lvl in [0.0, 0.25, 0.375, 0.5, 0.625, 0.75, 1.0]}
+    trans["share_at_level"] = levels
     out["transitions"] = trans
     qm.dump(HERE / "result.json", out)
     qm.summary(out)

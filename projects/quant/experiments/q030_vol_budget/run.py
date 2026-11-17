@@ -65,7 +65,7 @@ def main() -> None:
                      "σ̂는 월별 주식 초과수익 표준편차×√12. 결정 t월, 적용 t+1월."),
             "sigma_annual_median": round(float(sigma(12).loc[LO:HI].median()) * 100, 2),
             "sigma_annual_p90": round(float(sigma(12).loc[LO:HI].quantile(0.9)) * 100, 2),
-            "share_capped": round(float((TARGET_VOL / sigma(12)).gt(1.5)).mean(), 3),
+            "share_capped": round(float((TARGET_VOL / sigma(12)).gt(1.5).mean()), 3),
         },
     }
     out.update(qm.run_cells(exp_id="q030_vol_budget", d=d, rf=rf, r_c0=r_c0, s_c0=s0,
