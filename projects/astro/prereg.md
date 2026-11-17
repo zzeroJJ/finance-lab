@@ -17,11 +17,11 @@
 | [e342_e335_s1s2_judge](#e342_e335_s1s2_judge) | [사후 기록] e341 자기검정 문구 정정 후 e335 S1·S2 판정 | `HASH_TBD` (2026-11-17 17:15) | 실행 전 | [results.md](experiments/e342_e335_s1s2_judge/results.md) |
 | [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `8df40ae` (2026-11-17 17:01) | 완료 (재현 2, 새 실행 2, 등급 대체 0) | [results.md](experiments/e343_fomc_table_restore/results.md) |
 | [e344_open_gaps_restore](#e344_open_gaps_restore) | 남은 자료 없음 15건의 입력 복원과 재현 | `bc9fe08` (2026-11-17 22:31) | 완료 (재현 3, 새 실행 10, 자료 없음 2, 가설 폐기) | [results.md](experiments/e344_open_gaps_restore/results.md) |
-| [e345_overnight_intraday_b1](#e345_overnight_intraday_b1) | 달력 마스크 효과의 밤·장중 분해 | `669b183` (2026-11-17 23:26) | 완료 (WATCH 0, 가설 기각) | [results.md](experiments/e345_overnight_intraday_b1/results.md) |
-| [e346_astro_volatility_b1](#e346_astro_volatility_b1) | 천문 마스크 396개의 변동성 감사(2차 적률) | `669b183` (2026-11-17 23:52) | 완료 (WATCH 0, Holm 최소 1.000) | [results.md](experiments/e346_astro_volatility_b1/results.md) |
-| [e347_astro_new_coords_b1](#e347_astro_new_coords_b1) | 적위·달 거리·달 위도·승교점 거리·달 속도 마스크 감사 | `669b183` (2026-11-18 00:14) | 접음 (자기검정: 빈 칸 73) | [results.md](experiments/e347_astro_new_coords_b1/results.md) |
-| [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `669b183` (2026-11-18 00:36) | 접음 (자기검정: 빈 칸 12 > 문턱 4) | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
-| [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `669b183` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
+| [e345_overnight_intraday_b1](#e345_overnight_intraday_b1) | 달력 마스크 효과의 밤·장중 분해 | `48f7041` (2026-11-17 23:26) | 완료 (WATCH 0, 가설 기각) | [results.md](experiments/e345_overnight_intraday_b1/results.md) |
+| [e346_astro_volatility_b1](#e346_astro_volatility_b1) | 천문 마스크 396개의 변동성 감사(2차 적률) | `48f7041` (2026-11-17 23:52) | 완료 (WATCH 0, Holm 최소 1.000) | [results.md](experiments/e346_astro_volatility_b1/results.md) |
+| [e347_astro_new_coords_b1](#e347_astro_new_coords_b1) | 적위·달 거리·달 위도·승교점 거리·달 속도 마스크 감사 | `48f7041` (2026-11-18 00:14) | 접음 (자기검정: 빈 칸 73) | [results.md](experiments/e347_astro_new_coords_b1/results.md) |
+| [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `48f7041` (2026-11-18 00:36) | 접음 (자기검정: 빈 칸 12 > 문턱 4) | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
+| [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `48f7041` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
 
 ---
 
