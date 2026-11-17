@@ -10,7 +10,7 @@ import os
 
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 RAW = os.path.join(ROOT, "data", "raw")
 BUNDLE = os.path.join(RAW, "global_index_bundle_20261022")
 
@@ -23,10 +23,13 @@ START = 10  # f 와 f_{t-1} 이 모두 정의되는 첫 인덱스
 def mk(ymd):
     """'YYYY-MM-DD' 또는 'YYYYMM' -> 연속 월 정수."""
     s = ymd.strip()
-    if len(s) == 6 and s.isdigit():
-        return int(s[:4]) * 12 + int(s[4:]) - 1
-    y, m = s.split("-")[0], s.split("-")[1]
-    return int(y) * 12 + int(m) - 1
+    if "-" in s:
+        y, m = s.split("-")[0], s.split("-")[1]
+        return int(y) * 12 + int(m) - 1
+    d = "".join(ch for ch in s if ch.isdigit())
+    if len(d) < 6:
+        raise ValueError(s)
+    return int(d[:4]) * 12 + int(d[4:6]) - 1
 
 
 def load_us():
@@ -48,10 +51,11 @@ def load_us():
     with open(os.path.join(RAW, "F-F_Research_Data_Factors.csv")) as fh:
         for line in fh:
             c = line.split(",")
-            if len(c) < 5 or not c[0].strip().isdigit():
+            k0 = c[0].strip()
+            if len(c) < 5 or not (k0.isdigit() and len(k0) == 6):
                 continue
-            ret[mk(c[0])] = float(c[1])
-            rf[mk(c[0])] = float(c[4])
+            ret[mk(k0)] = float(c[1])
+            rf[mk(k0)] = float(c[4])
     keys = sorted(set(px) & set(ret))
     p = np.array([px[k] for k in keys])
     x = np.array([ret[k] for k in keys])
