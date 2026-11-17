@@ -1,7 +1,7 @@
 # q030_vol_budget — 변동성 목표 리스크 예산: 실현변동성 역수로 주식 비중을 정한다 (cap 2 × 창 2, N=4)
 
 - 실험 ID: `q030_vol_budget`
-- 사전등록: `ee81b38` (2026-11-17 23:58 KST) — `projects/quant/prereg.md` §q030_vol_budget
+- 사전등록: `7a6307d` (2026-11-17 23:58 KST) — `projects/quant/prereg.md` §q030_vol_budget
 - 실행 커밋: 이 커밋
 - 실행 일시: 2026-11-18 00:21 KST
 - 창 끝: **2026-09-30**

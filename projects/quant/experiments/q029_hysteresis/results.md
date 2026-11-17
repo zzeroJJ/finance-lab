@@ -1,7 +1,7 @@
 # q029_hysteresis — 히스테리시스: 청산·재진입 문턱을 분리한다 (h_in·h_out 4칸, N=4)
 
 - 실험 ID: `q029_hysteresis`
-- 사전등록: `ee81b38` (2026-11-17 23:58 KST) — `projects/quant/prereg.md` §q029_hysteresis
+- 사전등록: `7a6307d` (2026-11-17 23:58 KST) — `projects/quant/prereg.md` §q029_hysteresis
 - 실행 커밋: 이 커밋
 - 실행 일시: 2026-11-18 00:16 KST
 - 창 끝: **2026-09-30**

@@ -1,7 +1,7 @@
 # q028_partial_exit — 부분 청산: 추세 이탈 때 단계적으로 줄이는 판 (p 2 × k 2, N=4)
 
 - 실험 ID: `q028_partial_exit`
-- 사전등록: `ee81b38` (2026-11-17 23:58 KST) — `projects/quant/prereg.md` §q028_partial_exit
+- 사전등록: `7a6307d` (2026-11-17 23:58 KST) — `projects/quant/prereg.md` §q028_partial_exit
 - 실행 커밋: 이 커밋
 - 실행 일시: 2026-11-18 00:12 KST
 - 창 끝: **2026-09-30**
