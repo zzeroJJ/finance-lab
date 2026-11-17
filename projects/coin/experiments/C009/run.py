@@ -95,21 +95,26 @@ def ols_beta(x, y):
 
 
 def nw_se(x, y, lag=HAC_L):
+    """기울기와 Newey-West(HAC) SE. 샌드위치를 x 스케일과 무관하게 계산한다.
+
+    2026-11-17 정정: C007에서 물려받은 구현은 se²를 s/(sxx·n)으로 나눠
+    참값의 var(x)배가 됐다. x의 표준편차가 1이 아니면 SE가 sqrt(var(x))배로
+    줄어 t가 부풀었다. 아래는 Var(b) = S/(Σxc²)² 를 그대로 쓴다.
+    """
     x = np.asarray(x, float)
     y = np.asarray(y, float)
     n = len(x)
     xc, yc = x - x.mean(), y - y.mean()
-    sxx = (xc * xc).sum() / n
-    b = (xc * yc).sum() / (xc * xc).sum()
+    sxx = float((xc * xc).sum())
+    b = float((xc * yc).sum() / sxx)
     u = yc - b * xc
     xu = xc * u
-    s = (xu * xu).sum() / n
+    S = float((xu * xu).sum())
     for l in range(1, lag + 1):
         w = 1.0 - l / (lag + 1.0)
-        s += 2.0 * w * (xu[l:] * xu[:-l]).sum() / n
-    se = float(np.sqrt(s / sxx / n))
-    sxx_iid = (xc * xc).sum()
-    se_iid = float(np.sqrt(((u * u).sum() / (n - 2)) / sxx_iid))
+        S += 2.0 * w * float((xu[l:] * xu[:-l]).sum())
+    se = float(np.sqrt(S / (sxx * sxx) * n / (n - 2)))
+    se_iid = float(np.sqrt(((u * u).sum() / (n - 2)) / sxx))
     return b, se, se_iid
 
 

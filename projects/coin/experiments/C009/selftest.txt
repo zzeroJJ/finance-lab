@@ -1,0 +1,9 @@
+inject   0.0bp: beta_hat=  +3.72bp t=+0.33 p_main(median)=0.415 검출률(p<.05)=0.05
+inject   5.0bp: beta_hat=  +6.00bp t=+0.43 p_main(median)=0.285 검출률(p<.05)=0.20
+inject  10.0bp: beta_hat=  +9.04bp t=+0.75 p_main(median)=0.308 검출률(p<.05)=0.10
+inject  20.0bp: beta_hat= +23.71bp t=+1.85 p_main(median)=0.021 검출률(p<.05)=0.65
+null false-positive rate at 5%: 18/300 = 0.060
+HAC L= 10: SE= 12.03bp SE_iid= 13.09bp 비율=0.92
+HAC L= 30: SE= 12.28bp SE_iid= 13.09bp 비율=0.94
+HAC L= 60: SE= 12.70bp SE_iid= 13.09bp 비율=0.97
+HAC L=120: SE= 11.90bp SE_iid= 13.09bp 비율=0.91
