@@ -18,8 +18,8 @@ def synth_panel(n_sym=100, n_days=1400, b=0.0, seed=3104):
     idx = pd.date_range("2020-01-01", periods=n_days, freq="D")
     cols = [f"S{i:03d}USDT" for i in range(n_sym)]
     sig = np.exp(rng.uniform(np.log(0.02), np.log(0.10), n_sym))
-    rank = pd.Series(np.arange(n_sym)).rank(pct=True)
-    z = (rank - 0.5) * 2  # -1..1, 저변동 -> 음
+    rank = pd.Series(sig).rank(pct=True)  # 변동성 순위로 z를 만든다(지수 순서가 아니다)
+    z = ((rank - 0.5) * 2).to_numpy()  # -1..1, 저변동 -> 음
     eps = rng.standard_normal((n_days, n_sym)) * sig[None, :]
     r = eps.copy()
     # t일 스프레드가 다음 날 수익에 걸리도록 b를 t+1에 적용
@@ -36,7 +36,7 @@ def main():
     # 1) 주입 검출
     for b in [0.0, 0.5, 1.0]:
         P = synth_panel(b=b, seed=3104 + int(b * 10))
-        bk, _, _ = run_book(P, top=80, min_names=80)
+        bk, _, _ = run_book(P, top=80, min_names=80, min_sig=40)
         r = bk["net"].values
         lines.append(f"inject b={b:.1f}: n={len(r)} sr={sr(r):+.3f} mean_bp={r.mean()*1e4:+.2f}")
     # 2) 위양성률 (B는 시간 때문에 300으로 줄이고, 실제 실행은 10,000)

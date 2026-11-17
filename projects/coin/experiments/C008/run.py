@@ -42,14 +42,19 @@ EXCL_RE = re.compile(
 # ---------- 자료 ----------
 def load_panel():
     P = pd.read_pickle(RAW / "um" / "panels.pkl")
-    cols = [c for c in P["close"].columns if not EXCL_RE.match(c) and "_" not in c]
+    common = set(P["close"].columns)
+    for k in ("qv", "fund"):
+        if k in P:
+            common &= set(P[k].columns)
+    cols = [c for c in P["close"].columns
+            if c in common and not EXCL_RE.match(c) and "_" not in c and "SETTLED" not in c]
     P = {k: v[cols] for k, v in P.items()}
     return P
 
 
 def month_ends(idx):
     s = pd.Series(idx, index=idx)
-    return list(s.groupby([idx.year, idx.month]).max().values)
+    return [pd.Timestamp(x) for x in s.groupby([idx.year, idx.month]).max().values]
 
 
 def build_universe(C, QV, top=TOP, min_names=MIN_NAMES):
@@ -91,10 +96,11 @@ def make_weights(C, uni, lb=LB_MAIN, n_side=N_SIDE, min_sig=MIN_SIG, start=START
     return Wd, sig
 
 
-def run_book(P, lb=LB_MAIN, fee=FEE, top=TOP, min_names=MIN_NAMES, shuffle_rng=None):
+def run_book(P, lb=LB_MAIN, fee=FEE, top=TOP, min_names=MIN_NAMES, shuffle_rng=None,
+             min_sig=MIN_SIG):
     C = P["close"]
     uni = build_universe(C, P["qv"], top=top, min_names=min_names)
-    Wd, sig = make_weights(C, uni, lb=lb, shuffle_rng=shuffle_rng)
+    Wd, sig = make_weights(C, uni, lb=lb, shuffle_rng=shuffle_rng, min_sig=min_sig)
     R = C.pct_change(fill_method=None)
     Wl = Wd.shift(1).fillna(0.0)
     price = (Wl * R.fillna(0.0)).sum(1)
@@ -122,7 +128,7 @@ def hac_t(r, L=HAC_L):
     s = (xc * xc).mean()
     for k in range(1, L + 1):
         s += 2.0 * (1.0 - k / (L + 1.0)) * (xc[k:] * xc[:-k]).mean()
-    return x.mean() / np.sqrt(s / n), np.sqrt(s / (xc.var(ddof=1) / n))
+    return x.mean() / np.sqrt(s / n), np.sqrt(s / xc.var(ddof=1))
 
 
 def boot_sr(r, B=B, block=BLOCK, seed=SEEDS[0], ann=ANN):
@@ -192,7 +198,7 @@ def main():
                          days=int(len(r)), years=float(len(r) / ANN),
                          months=len(uni),
                          universe_mean=float(np.mean([len(v) for v in uni.values()])),
-                         universe_months=list(uni.keys())[0].strftime("%Y-%m-%d"))
+                         universe_months=pd.Timestamp(list(uni.keys())[0]).strftime("%Y-%m-%d"))
 
     # 주 통계량
     s_main = summarize("lb30", r)
@@ -249,7 +255,7 @@ def main():
     long_only = (book["price"] + 0)  # 다리 분해는 별도 계산
     rob["cost_zero"] = summarize("fee0", book["price"])
     rob["cost_2x"] = summarize("fee10bp", book["price"] - 2 * book["cost"])
-    bk50, _, _ = run_book(P, top=50, min_names=MIN_NAMES)
+    bk50, _, _ = run_book(P, top=50, min_names=MIN_NAMES, min_sig=40)
     rob["top50"] = summarize("top50", bk50["net"])
     res["robust"] = rob
 

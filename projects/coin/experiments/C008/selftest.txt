@@ -1,0 +1,4 @@
+inject b=0.0: n=815 sr=-1.419 mean_bp=-14.27
+inject b=0.5: n=815 sr=+4.930 mean_bp=+45.15
+inject b=1.0: n=815 sr=+11.748 mean_bp=+114.74
+null false-positive rate at 5%: 12/300 = 0.040
