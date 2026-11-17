@@ -1,0 +1,6 @@
+{
+  "src": "projects/quant/experiments/q022_term_spread_product/data_monthly.csv",
+  "src_sha256": "90e4517a1c30c542286a0ff7119d545304f1117afd1b12cb5444667660f866f7",
+  "bytes": 212783,
+  "note": "월별 캐시를 그대로 쓴다. 실험 폴더에 복사하지 않고 경로로 참조한다."
+}
