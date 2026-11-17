@@ -22,7 +22,7 @@
 | [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:35) | 완료 (미입증: 신호 방향은 맞고 책은 C0L에 짐) | [results.md](experiments/q016_vrp_core/results.md) |
 | [q017_credit_spread](#q017_credit_spread) | 신용 스프레드 코어: Baa−10년 스프레드 z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `91c2c87` (2026-11-17 16:47) | 완료 (미입증: 신호 예측력 0, 대공황·2008에서 노출 확대) | [results.md](experiments/q017_credit_spread/results.md) |
 | [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `8839d88` (2026-11-17 17:06) | 완료 (미입증: 신호는 살아 있고 동일가중은 이기지만 문턱·C0L 미달) | [results.md](experiments/q018_sector_rotation/results.md) |
-| [q019_live_overlay](#q019_live_overlay) | 라이브 신호를 C0에 얹기: 업종 모멘텀 틸트 × VRP 게이트 (2×2, N=4) | TBD | 실행 전 | TBD |
+| [q019_live_overlay](#q019_live_overlay) | 라이브 신호를 C0에 얹기: 업종 모멘텀 틸트 × VRP 게이트 (2×2, N=4) | `e39f32e` (2026-11-17 22:26) | 완료 (미입증: 다섯 조건 전부 미달, MDE 0.239로 판정 불가) | [results.md](experiments/q019_live_overlay/results.md) |
 
 ---
 
@@ -1872,6 +1872,12 @@ DSR은 쓰지 않는다. N = 4이고 네 칸이 같은 신호의 on/off 변형�
 
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: TBD.
-- 실행 일시: TBD.
-- 결과: TBD.
+- 사전등록 커밋: `e39f32e` (2026-11-17 22:26 KST).
+- 실행 일시: 2026-11-17 22:28~22:31 KST. 코드 `experiments/q019_live_overlay/build_data.py`·`run.py`.
+- 입력: `sector_spdr_1d_20261113` 9종 조정종가(1998-12-22~2026-11-12, 월별 335개월), `cboe_vix_history`(1990-01-02~), `sp500_yahoo_1d`, q015 캐시 `data_monthly.csv`. VRP 442개월(1990-01~2026-10), 업종 월별 335개월(1998-12~2026-10).
+- 결과: **미입증**. OV_TG 11.62/−29.02/0.401 대 C0L 12.08/−27.95/0.432(2000-01-31~2026-09-30, 321개월, 창 끝 2026-09-30). ΔCAGR −0.46%p, ΔMDD −1.07%p, ΔCalmar −0.031, p(ΔCalmar≤0) 0.7185, 반쪽 +0.001/−0.072. 다섯 조건 전부 미달. 네 칸 ΔCalmar −0.007·−0.019·−0.031·−0.083. MDE 0.239로 문턱 +0.020의 12배라 이 표본으로는 판정 불가. 기전은 업종 모멘텀 t 0.80(죽음), VRP t 2.21(삶). 자기검정 위양성 0.0, 검출률 0/60.
+- 편차: 평가 창을 2026-09-30에서 끊었다(주식 월별 수익 원천이 2026-09까지). 322 → 321개월. 문턱·격자·접는 범위 불변.
+- `code_commit`: TBD.
+- `data_hashes`: `cboe_vix_history` `2a21208b9e9f61ad60e4d6b0…`, `sp500_yahoo_1d` `f9cb64cdcaa32ff8eff0cf3d…`, `sector_spdr_1d_20261113` 디렉터리 `hashes.csv`(XLK `7f2ffa7c…`).
+- 시드 확인(사전등록과 양방향 일치): 20261117 (부트스트랩 2,000회, 자기검정 100+60회).
+- `env`: Linux 컨테이너, Python 3.11 (`/home/rakazo/venv/bin/python`), numpy·pandas. LLM 미사용.

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-LO, HI = "2000-01-31", "2026-10-31"
+LO, HI = "2000-01-31", "2026-09-30"
 HALF_A = ("2000-01-31", "2013-05-31")
 HALF_B = ("2013-06-30", "2026-10-31")
 LONG_LO = "1992-01-31"
@@ -94,7 +94,7 @@ def simulate(d: pd.DataFrame, stock: pd.Series, sleeve: pd.DataFrame | None = No
         r_eq = d["r_stock"]
         turn_sleeve = pd.Series(0.0, index=d.index)
     else:
-        w = sleeve.reindex(d.index)
+        w = sleeve.reindex(d.index).shift(1)
         r_eq = (w * d[SCOLS]).sum(axis=1, min_count=1)
         mgross = pd.concat([stock, stock.shift(1)], axis=1).max(axis=1)
         turn_sleeve = (w - w.shift(1)).abs().sum(axis=1).fillna(0.0) * mgross.fillna(0.0)
@@ -202,6 +202,7 @@ def self_test(R: pd.DataFrame, m0: pd.Series, zv: pd.Series, rng) -> dict:
         Rf = pd.DataFrame(rows, index=R.index, columns=R.columns)
         f = mom_z(Rf, look)
         w = tilt_w(f, LAM_S)
+        w.columns = SCOLS
         m = apply_gate(m0, zv)
         rv = simulate(d_glob, m, w)
         rb = C0L_JUDGE
@@ -241,9 +242,9 @@ def main() -> int:
     rng = np.random.default_rng(SEED)
     d = load()
     d_glob = d
-    R = d[SCOLS].copy()
-    R.columns = list(SECTORS)
-    R = R.loc[LO:HI]
+    RALL = d[SCOLS].copy()
+    RALL.columns = list(SECTORS)
+    R = RALL.loc[LO:HI]
 
     m0 = c0_weights(d)["stock"]
     c0_r = simulate(d, m0)
@@ -255,8 +256,9 @@ def main() -> int:
     b1 = (wb1 - (pd.Series(0.6, index=d.index).diff().abs().fillna(0.0)
                  + pd.Series(0.4, index=d.index).diff().abs().fillna(0.0)) * B1_COST_BPS / 1e4).loc[LO:HI]
 
-    f = mom_z(R, LOOK)
+    f = mom_z(RALL, LOOK)
     ws = tilt_w(f, LAM_S)
+    ws.columns = SCOLS
     zv = z_expanding(d["vrp"])
     zv_a = zv.shift(1)
 
@@ -264,10 +266,11 @@ def main() -> int:
     books["OV_T"] = simulate(d, m0, ws)
     books["OV_G"] = simulate(d, apply_gate(m0, zv_a), None)
     books["OV_TG"] = simulate(d, apply_gate(m0, zv_a), ws)
-    ew = pd.DataFrame(1.0 / len(SECTORS), index=d.index, columns=SECTORS)
+    ew = pd.DataFrame(1.0 / len(SECTORS), index=d.index, columns=SCOLS)
     books["EW_S"] = simulate(d, m0, ew)
 
-    stocks = {"C0": m0, "OV_T": m0, "OV_G": apply_gate(m0, zv_a), "OV_TG": apply_gate(m0, zv_a)}
+    stocks = {"C0": m0, "OV_T": m0, "OV_G": apply_gate(m0, zv_a), "OV_TG": apply_gate(m0, zv_a),
+              "EW_S": m0}
     c0l_map: dict[str, pd.Series] = {}
     k_map: dict[str, float] = {}
     for key, st in stocks.items():
@@ -336,6 +339,7 @@ def main() -> int:
     rob["cost_20bp"]["d_calmar_vs_c0l"] = round(metrics(simulate(d, apply_gate(m0, zv_a), ws, cost_bps=20.0), LO, HI)["calmar"] - metrics(c0l_map[JUDGE], LO, HI)["calmar"], 3)
     for lam_s in (0.25, 1.0):
         w2 = tilt_w(f, lam_s)
+        w2.columns = SCOLS
         m = metrics(simulate(d, apply_gate(m0, zv_a), w2), LO, HI)
         rob[f"lam_s_{lam_s}"] = m
         rob[f"lam_s_{lam_s}"]["d_calmar_vs_c0l"] = round(m["calmar"] - metrics(c0l_map[JUDGE], LO, HI)["calmar"], 3)
@@ -350,7 +354,8 @@ def main() -> int:
     # 게이트만 장기 표본
     g_long = simulate(d, apply_gate(m0, zv_a), None, lo=LONG_LO, hi=HI)
     k_long = float(apply_gate(m0, zv_a).loc[LONG_LO:HI].mean()) / float(m0.loc[LONG_LO:HI].mean())
-    base_long = c0_r.loc[LONG_LO:HI] + (k_long - 1.0) * (c0_r.loc[LONG_LO:HI] - funding.loc[LONG_LO:HI])
+    c0_full = simulate(d, m0, lo=LONG_LO, hi=HI)
+    base_long = c0_full + (k_long - 1.0) * (c0_full - funding.loc[LONG_LO:HI])
     rob["gate_only_long"] = {"v": metrics(g_long, LONG_LO, HI), "base": metrics(base_long, LONG_LO, HI),
                              "d_calmar_vs_c0l": round(metrics(g_long, LONG_LO, HI)["calmar"] - metrics(base_long, LONG_LO, HI)["calmar"], 3),
                              "d_cagr_vs_c0l": round(metrics(g_long, LONG_LO, HI)["cagr"] - metrics(base_long, LONG_LO, HI)["cagr"], 2),

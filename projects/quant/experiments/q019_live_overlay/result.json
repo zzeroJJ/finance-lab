@@ -1,0 +1,398 @@
+{
+ "id": "q019_live_overlay",
+ "prereg": "e39f32e",
+ "eval": {
+  "main": [
+   "2000-01-31",
+   "2026-09-30"
+  ],
+  "half_a": [
+   "2000-01-31",
+   "2013-05-31"
+  ],
+  "half_b": [
+   "2013-06-30",
+   "2026-10-31"
+  ],
+  "gate_long": [
+   "1992-01-31",
+   "2026-09-30"
+  ]
+ },
+ "cost_bps_oneway": 10.0,
+ "b1_cost_bps": 5.0,
+ "seed": 20261117,
+ "block_months": 24,
+ "boot_reps": 2000,
+ "grid": {
+  "lam_s": 0.5,
+  "lam_v": 0.35,
+  "lookback": 12,
+  "z_minp": 24,
+  "cap": 1.5
+ },
+ "data": "sector_spdr_1d_20261113(9종 조정종가) + cboe_vix_history(VIX) + sp500_yahoo_1d(^GSPC) + q015 캐시(주식·채권·현금 월별, Shiller GS10·CAPE)",
+ "sign_conv": "d_calmar = Calmar(V) - Calmar(C0L); d_mdd = MDD(V) - MDD(C0L). 양수가 개선",
+ "judge_cell": "OV_TG",
+ "books": {
+  "C0": {
+   "cagr": 12.69,
+   "mdd": -29.69,
+   "vol": 14.42,
+   "calmar": 0.427,
+   "months": 321,
+   "end": "2026-09-30"
+  },
+  "B0": {
+   "cagr": 8.48,
+   "mdd": -50.31,
+   "vol": 15.63,
+   "calmar": 0.169,
+   "months": 321,
+   "end": "2026-09-30"
+  },
+  "B1": {
+   "cagr": 6.84,
+   "mdd": -28.63,
+   "vol": 9.45,
+   "calmar": 0.239,
+   "months": 321,
+   "end": "2026-09-30"
+  },
+  "OV_T": {
+   "cagr": 12.19,
+   "mdd": -29.01,
+   "vol": 13.57,
+   "calmar": 0.42,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": -0.007,
+   "d_cagr_vs_c0l": -0.5,
+   "d_mdd_vs_c0l": 0.68,
+   "d_calmar_vs_c0": -0.007
+  },
+  "OV_G": {
+   "cagr": 12.25,
+   "mdd": -29.69,
+   "vol": 14.13,
+   "calmar": 0.413,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": -0.019,
+   "d_cagr_vs_c0l": 0.17,
+   "d_mdd_vs_c0l": -1.74,
+   "d_calmar_vs_c0": -0.014
+  },
+  "OV_TG": {
+   "cagr": 11.62,
+   "mdd": -29.02,
+   "vol": 13.33,
+   "calmar": 0.401,
+   "months": 321,
+   "end": "2026-09-30"
+  },
+  "EW_S": {
+   "cagr": 11.8,
+   "mdd": -34.35,
+   "vol": 13.77,
+   "calmar": 0.344,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": -0.083,
+   "d_cagr_vs_c0l": -0.89,
+   "d_mdd_vs_c0l": -4.66,
+   "d_calmar_vs_c0": -0.083
+  },
+  "C0L_TG": {
+   "cagr": 12.08,
+   "mdd": -27.95,
+   "vol": 13.51,
+   "calmar": 0.432,
+   "months": 321,
+   "end": "2026-09-30"
+  }
+ },
+ "c0l": {
+  "C0": {
+   "k": 1.0,
+   "metrics": {
+    "cagr": 12.69,
+    "mdd": -29.69,
+    "vol": 14.42,
+    "calmar": 0.427,
+    "months": 321,
+    "end": "2026-09-30"
+   }
+  },
+  "OV_T": {
+   "k": 1.0,
+   "metrics": {
+    "cagr": 12.69,
+    "mdd": -29.69,
+    "vol": 14.42,
+    "calmar": 0.427,
+    "months": 321,
+    "end": "2026-09-30"
+   }
+  },
+  "OV_G": {
+   "k": 0.9372,
+   "metrics": {
+    "cagr": 12.08,
+    "mdd": -27.95,
+    "vol": 13.51,
+    "calmar": 0.432,
+    "months": 321,
+    "end": "2026-09-30"
+   }
+  },
+  "OV_TG": {
+   "k": 0.9372,
+   "metrics": {
+    "cagr": 12.08,
+    "mdd": -27.95,
+    "vol": 13.51,
+    "calmar": 0.432,
+    "months": 321,
+    "end": "2026-09-30"
+   }
+  },
+  "EW_S": {
+   "k": 1.0,
+   "metrics": {
+    "cagr": 12.69,
+    "mdd": -29.69,
+    "vol": 14.42,
+    "calmar": 0.427,
+    "months": 321,
+    "end": "2026-09-30"
+   }
+  }
+ },
+ "judge": {
+  "cell": "OV_TG",
+  "v": {
+   "cagr": 11.62,
+   "mdd": -29.02,
+   "vol": 13.33,
+   "calmar": 0.401,
+   "months": 321,
+   "end": "2026-09-30"
+  },
+  "base": {
+   "cagr": 12.08,
+   "mdd": -27.95,
+   "vol": 13.51,
+   "calmar": 0.432,
+   "months": 321,
+   "end": "2026-09-30"
+  },
+  "d_calmar": -0.031,
+  "d_cagr": -0.46,
+  "d_mdd": -1.07,
+  "boot": {
+   "p_le0": 0.7185,
+   "median": -0.0318,
+   "q05": -0.109,
+   "q95": 0.1489,
+   "sd": 0.0854,
+   "mde": 0.239,
+   "n_months": 321
+  },
+  "halves": {
+   "a": {
+    "v": {
+     "cagr": 10.93,
+     "mdd": -19.12,
+     "vol": 11.66,
+     "calmar": 0.572,
+     "months": 161,
+     "end": "2013-05-31"
+    },
+    "base": {
+     "cagr": 10.31,
+     "mdd": -18.06,
+     "vol": 11.26,
+     "calmar": 0.571,
+     "months": 161,
+     "end": "2013-05-31"
+    },
+    "d_calmar": 0.001,
+    "d_cagr": 0.62,
+    "d_mdd": -1.06
+   },
+   "b": {
+    "v": {
+     "cagr": 12.32,
+     "mdd": -29.02,
+     "vol": 14.84,
+     "calmar": 0.425,
+     "months": 160,
+     "end": "2026-09-30"
+    },
+    "base": {
+     "cagr": 13.9,
+     "mdd": -27.95,
+     "vol": 15.47,
+     "calmar": 0.497,
+     "months": 160,
+     "end": "2026-09-30"
+    },
+    "d_calmar": -0.072,
+    "d_cagr": -1.58,
+    "d_mdd": -1.07
+   }
+  },
+  "conditions": {
+   "c1_d_calmar_ge_0020": false,
+   "c2_d_cagr_ge_0": false,
+   "c3_d_mdd_gt_0": false,
+   "c4_boot_p_lt_010": false,
+   "c5_halves_both_positive": false
+  },
+  "verdict": "미입증"
+ },
+ "robust": {
+  "cost_5bp": {
+   "cagr": 11.97,
+   "mdd": -29.0,
+   "vol": 13.33,
+   "calmar": 0.413,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": -0.019
+  },
+  "cost_20bp": {
+   "cagr": 10.92,
+   "mdd": -29.05,
+   "vol": 13.32,
+   "calmar": 0.376,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": -0.056
+  },
+  "lam_s_0.25": {
+   "cagr": 11.44,
+   "mdd": -31.7,
+   "vol": 13.36,
+   "calmar": 0.361,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": -0.071
+  },
+  "lam_s_1.0": {
+   "cagr": 11.8,
+   "mdd": -27.17,
+   "vol": 13.67,
+   "calmar": 0.434,
+   "months": 321,
+   "end": "2026-09-30",
+   "d_calmar_vs_c0l": 0.002
+  },
+  "lam_v_0.7": {
+   "cagr": 11.13,
+   "mdd": -29.02,
+   "vol": 13.13,
+   "calmar": 0.384,
+   "months": 321,
+   "end": "2026-09-30",
+   "k": 0.879,
+   "d_calmar_vs_c0l": -0.054
+  },
+  "gate_only_long": {
+   "v": {
+    "cagr": 13.26,
+    "mdd": -29.69,
+    "vol": 14.44,
+    "calmar": 0.447,
+    "months": 417,
+    "end": "2026-09-30"
+   },
+   "base": {
+    "cagr": 13.09,
+    "mdd": -28.41,
+    "vol": 13.32,
+    "calmar": 0.461,
+    "months": 417,
+    "end": "2026-09-30"
+   },
+   "d_calmar_vs_c0l": -0.014,
+   "d_cagr_vs_c0l": 0.17,
+   "k": 0.954
+  },
+  "tilt_vs_ew": {
+   "d_calmar": 0.076,
+   "d_cagr": 0.39,
+   "d_mdd": 5.34
+  },
+  "late_only_tg": {
+   "v": {
+    "cagr": 12.32,
+    "mdd": -29.02,
+    "vol": 14.84,
+    "calmar": 0.425,
+    "months": 160,
+    "end": "2026-09-30"
+   },
+   "base": {
+    "cagr": 13.9,
+    "mdd": -27.95,
+    "vol": 15.47,
+    "calmar": 0.497,
+    "months": 160,
+    "end": "2026-09-30"
+   },
+   "d_calmar": -0.072
+  }
+ },
+ "diag": {
+  "avg_stock_c0": 0.935,
+  "avg_stock_tg": 0.876,
+  "lev_share_c0": 0.417,
+  "lev_share_tg": 0.489,
+  "zero_share_tg": 0.277,
+  "eff_n_mean": 7.61,
+  "max_w_mean": 0.189,
+  "tilt_month_share": 0.956,
+  "gate_month_share": 0.062,
+  "turnover_yr_c0": 3.7,
+  "turnover_yr_tg": 5.13,
+  "turnover_yr_sleeve": 1.69,
+  "rho1_judge": -0.031,
+  "rho1_c0l": 0.002,
+  "nw_ratio_judge": 0.703,
+  "nw_ratio_c0l": 0.74,
+  "worst_dd": {
+   "peak": "2019-12-31",
+   "trough": "2020-03-31",
+   "dd": -29.02,
+   "c0l_same": -25.05
+  }
+ },
+ "mech": {
+  "tilt_next_month_sector": {
+   "months": 320,
+   "mean_slope": 0.00092,
+   "t": 0.8
+  },
+  "gate_next_month_equity_excess": {
+   "slope": 0.00431,
+   "t": 2.21,
+   "r2": 0.0151,
+   "n": 321
+  }
+ },
+ "selftest": {
+  "false_positive_rate": 0.0,
+  "fp_median_d_calmar": -0.119,
+  "power": {
+   "kappa_0.005": 0.0,
+   "kappa_0.010": 0.0,
+   "kappa_0.020": 0.0
+  },
+  "reps_fp": 100,
+  "reps_power": 60
+ },
+ "code_commit": "TBD",
+ "window_note": "사전등록 2026-10-31(322개월)에서 2026-09-30(321개월)로 1개월 축소: 주식 월별 수익 원천이 2026-09까지"
+}
