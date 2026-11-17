@@ -1,0 +1,6 @@
+{
+  "src": "projects/quant/experiments/q021_term_spread/data_monthly.csv",
+  "src_sha256": "90e4517a1c30c542286a0ff7119d545304f1117afd1b12cb5444667660f866f7",
+  "dst_sha256": "90e4517a1c30c542286a0ff7119d545304f1117afd1b12cb5444667660f866f7",
+  "bytes": 212783
+}
