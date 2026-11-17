@@ -206,6 +206,14 @@ datasets:
     period_end: 2026-10-01
     timezone: America/New_York
     notes: "무디스 Baa 회사채 수익률(월별, 월평균). 1,294행 1919-01-01~2026-10-01, 결측 0, 날짜 중복 0, 빠진 달 0. 날짜가 월 첫날이므로 월말로 맞춰 쓴다. Shiller GS10(par 10년 근사)을 빼면 신용 스프레드가 되고, 1986-01~2026-10 490개월에서 FRED BAA10Y(baa10y_fred)와 상관 0.9892, 평균차 0.000, 평균절대차 0.067이다. 그래서 1986년 이전 구간의 신용 축으로 쓴다. q017 신호. 재현은 projects/quant/experiments/q017_credit_spread/build_data.py."
+  - id: tb3ms_fred
+    source: "FRED / TB3MS (API, 키 필요). 2026-11-17 Quant-bot 수집"
+    path: data/raw/tb3ms_fred.csv
+    sha256: "44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d"
+    period_start: 1934-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "3개월 만기 국채 할인율(secondary market, discount basis) 월평균. 1,114행 1934-01-01~2026-10-01, 결측 0, 날짜 중복 0, 빠진 달 0. 날짜가 월 첫날이므로 월말로 맞춰 쓴다. 원계열이라 리비전 없음. FRED DTB3 일별(1954-01-04~)을 월평균한 것과 874개월 겹쳐 상관 1.0000, 평균절대차 0.003%p. Shiller GS10(par 10년 근사)에서 이 값을 빼면 장단기 금리차가 되고 q021 신호로 쓴다. 판정 구간은 재무부-연준 합의 뒤인 1953-01~ 이고, 그 이전은 금리가 행정적으로 묶여 있어 참고용이다. 재현은 projects/quant/experiments/q021_term_spread/build_data.py."
 
   - id: hy_oas_fred
     source: "FRED / BAMLH0A0HYM2 (fredgraph.csv, API 키 없음)"

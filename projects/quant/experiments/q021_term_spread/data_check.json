@@ -1,0 +1,31 @@
+{
+  "rows": 1114,
+  "first": "1934-01-31",
+  "last": "2026-10-31",
+  "spread_min": -2.65,
+  "spread_max": 4.42,
+  "tb3ms_sha256": "44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d",
+  "tb3ms_months": 1114,
+  "tb3ms_missing_months": 0,
+  "src_q013_sha256": "766035594c9f8a6a9ffe438b264302f2badece49aafb669e05580bb9a8e6ef2a",
+  "dgs10_vs_gs10": {
+    "months": 778,
+    "corr": 1.0,
+    "mad_pp": 0.003
+  },
+  "dtb3_vs_tb3ms": {
+    "months": 874,
+    "corr": 1.0,
+    "mad_pp": 0.003
+  },
+  "judge_window": {
+    "months": 885,
+    "start": "1953-01-31",
+    "end": "2026-09-30",
+    "spread_mean": 1.35,
+    "spread_sd": 1.2,
+    "neg_share": 0.11,
+    "stock_missing": 0
+  },
+  "out_sha256": "c6fd764321f40056d59c8394b5d5d5399d333d9e3f0e458af52a96c256705aa2"
+}
