@@ -1,0 +1,15 @@
+{
+ "theta": 10.0,
+ "n": 1173,
+ "cashshare": 0.3034953111679455,
+ "arith_with_cash": -0.17714143680378872,
+ "arith_no_cash": -0.17714143680378858,
+ "arith_formula": -0.17714143680378847,
+ "arith_gap": 1.3877787807814457e-16,
+ "log_with_cash": 0.1878105461617701,
+ "log_no_cash": 0.18882272228457,
+ "log_gap": -0.0010121761227999126,
+ "cash_mean": 0.27018755328218247,
+ "verdict_arith_cancels": true,
+ "verdict_log_cancels": false
+}

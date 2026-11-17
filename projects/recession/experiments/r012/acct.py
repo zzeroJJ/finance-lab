@@ -58,7 +58,7 @@ def load_us():
             ret[mk(k0)] = float(c[1])
             rf[mk(k0)] = float(c[4])
     keys = sorted(set(px) & set(ret))
-    return {"name": "us", "month": keys,
+    return {"name": "us", "month": np.array(keys),
             "price": np.array([px[k] for k in keys]),
             "x": np.array([ret[k] for k in keys]),
             "cash": np.array([rf[k] for k in keys])}
