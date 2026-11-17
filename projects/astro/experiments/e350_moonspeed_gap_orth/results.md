@@ -1,7 +1,7 @@
 # e350 결과 — e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화
 
-- 사전등록: [prereg.md](../../prereg.md#e350_moonspeed_gap_orth) `7c00dcd` (2026-11-18 00:12 KST, 결과 계산 전)
-- 코드: [run.py](run.py) sha256 `05ec21c1372b…` (커밋 `e126e92`, 결과 전), numpy 2.5.5 / pandas 3.1.1 / python 3.12.14
+- 사전등록: [prereg.md](../../prereg.md#e350_moonspeed_gap_orth) `a956009` (2026-11-18 00:12 KST, 결과 계산 전)
+- 코드: [run.py](run.py) sha256 `05ec21c1372b…` (커밋 `488d966`, 결과 전), numpy 2.5.5 / pandas 3.1.1 / python 3.12.14
 - 자료: `sp500_yahoo_1d_20261022.csv` `f682bf06…`, 1927-12-30~**2026-10-22**, 수익일 24,819
 - 실행: `run.py` 32초(백그라운드, `run.log`), 자기검정 65초
 

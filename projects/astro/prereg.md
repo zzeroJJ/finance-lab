@@ -22,7 +22,7 @@
 | [e347_astro_new_coords_b1](#e347_astro_new_coords_b1) | 적위·달 거리·달 위도·승교점 거리·달 속도 마스크 감사 | `48f7041` (2026-11-18 00:14) | 접음 (자기검정: 빈 칸 73) | [results.md](experiments/e347_astro_new_coords_b1/results.md) |
 | [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `48f7041` (2026-11-18 00:36) | 접음 (자기검정: 빈 칸 12 > 문턱 4) | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
 | [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `48f7041` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
-| [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `7c00dcd` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
+| [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `a956009` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
 
 ---
 
@@ -1553,8 +1553,8 @@ e349가 `MOONSPEED-9`(달 황경 이동 상위 10분위, 2,482일, −10.81bp/�
 
 ### 8. 실행 기록
 
-- 사전등록 `7c00dcd` (2026-11-18 00:12 KST 커밋).
-- 코드 `e126e92`, `run.py` sha256 `05ec21c1372bd2eed35e5b8737ec2889b712e749671df12ed16e51f6d55381c3`. 사전등록·코드 모두 결과 계산 전 커밋이다.
+- 사전등록 `a956009` (2026-11-18 00:12 KST 커밋).
+- 코드 `488d966`, `run.py` sha256 `05ec21c1372bd2eed35e5b8737ec2889b712e749671df12ed16e51f6d55381c3`. 사전등록·코드 모두 결과 계산 전 커밋이다.
 - 실행 2026-11-18 00:23–00:24 KST(백그라운드, `run.log`), 자기검정 65초.
 - 결과: WATCH 1(`GAP-3PLUS` −11.90bp, Holm .0003, MDE 4.81), FAIL(닫힘) 2(`SPEED-ORTH` +0.92, `DIST-ORTH` −2.19), WATCH(강) 0, 후보 등록 0.
 - 사전등록 §4 규칙 2·5가 발동했다. `MOONSPEED-9`의 WATCH를 철회하고 속도·거리·간격 좌표를 닫는다. 등록 후보가 아니므로 `pass-watch.md`는 고치지 않는다.
