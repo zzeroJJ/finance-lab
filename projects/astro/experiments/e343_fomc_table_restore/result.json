@@ -1,0 +1,93 @@
+{
+ "exp": "e343_fomc_table_restore",
+ "prereg": "a8f4115",
+ "prereg_toc": "2026980",
+ "run_kst": "2026-11-17T17:01:43+09:00/2026-11-17T17:03:41+09:00",
+ "inputs": {
+  "fomc_dates.csv": "14f586db7406550e02b4da17638fc1b36bbd012a7b750c116118326d8f83362b",
+  "gspc_rows": 14324,
+  "gspc_sha256": "bef8fe3c605fd0c333dc4b456890ed542d3ee3e3ceb20791112f1cdafd50fabf",
+  "gspc_end": "2026-10-22"
+ },
+ "f_rule": "max |a-b|/max(|a|,|b|,1e-12) over numeric leaves; missing path -> 1.0",
+ "threshold": 1e-09,
+ "rows": [
+  {
+   "id": "e95",
+   "f": 3.655e-16,
+   "verdict": "재현",
+   "n": 262,
+   "N": 24819,
+   "grade": "WATCH(강)",
+   "grade_after": "WATCH(강)",
+   "worst_path": "/sp/2/hold",
+   "structure_diff": 0,
+   "data_string_diff": 0
+  },
+  {
+   "id": "e267",
+   "f": 2.536e-15,
+   "verdict": "재현",
+   "n": 117,
+   "N": 3690,
+   "obs": 983.0300085154541,
+   "p_main": 0.019998000199980003,
+   "holm": 0.019998000199980003,
+   "mde": 246.5623761265904,
+   "grade": "WATCH(강)",
+   "grade_after": "WATCH(강)",
+   "worst_path": "/rows/0/mde",
+   "structure_diff": 0,
+   "data_string_diff": 1
+  },
+  {
+   "id": "e320",
+   "f": 0.4648,
+   "verdict": "새 실행",
+   "n": 781,
+   "N": 8220,
+   "n_old": 780,
+   "N_old": 8211,
+   "grade": "WATCH(강)",
+   "grade_after": "WATCH(강)",
+   "worst_path": "/rows/1/p_boot",
+   "structure_diff": 0,
+   "data_string_diff": 1
+  },
+  {
+   "id": "e334",
+   "f": 0.7461,
+   "verdict": "새 실행",
+   "rows": 69,
+   "grade_changes": 0,
+   "nn_same_rows": 49,
+   "max_dobs": 6.216,
+   "worst_path": "/rows/0/alt_mean",
+   "structure_diff": 0,
+   "data_string_diff": 1
+  }
+ ],
+ "counts": {
+  "재현": 2,
+  "새 실행": 2,
+  "자료 없음": 0,
+  "등급 대체": 0
+ },
+ "no_result_remaining": [
+  "e72",
+  "e78",
+  "e82",
+  "e111",
+  "e123",
+  "e129",
+  "e134",
+  "e142",
+  "e144",
+  "e147",
+  "e158",
+  "e166",
+  "e169",
+  "e180",
+  "e182"
+ ]
+}

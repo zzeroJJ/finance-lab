@@ -1,0 +1,2 @@
+주 FOMC_DY_ALL      n 781/8220 obs     -0.76 boot 0.0037 null 0.0090 pmain 0.0090 pM 0.0145 holm 0.0090 mde 0.8 δ* 1.0 → WATCH(강) [WATCH(강)]
+보조 FOMC_DY_OOS      n 128/1340 obs     -1.21 boot 0.0152 null 0.0929 pmain 0.0929 pM 0.0290 holm 0.0929 mde 1.4 δ* 1.0 → 미확정 [미확정]

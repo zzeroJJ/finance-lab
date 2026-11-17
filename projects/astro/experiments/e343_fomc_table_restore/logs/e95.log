@@ -1,0 +1,4 @@
+SP F_ALL                  n   262 obs  +19.665 dev None hold 19.67 pM 0.077 pS 0.0088 pB 0.0051 pmain 0.0088 holm 0.0264 mde 18.74 dstar 20.0 WATCH(강)
+SP F_SRC                  n   145 obs  +31.640 dev None hold 31.64 pM 0.077 pS 0.0039 pB 0.0006 pmain 0.0039 holm 0.0156 mde 25.08 dstar 20.0 미확정
+SP F_OOS                  n   117 obs   +4.860 dev None hold 4.86 pM 0.385 pS 0.3016 pB 0.3318 pmain 0.3318 holm 0.3318 mde 27.88 dstar 20.0 미확정
+SP F_ABS                  n   262 obs   +6.516 dev None hold 6.52 pM 0.077 pS 0.0897 pB 0.0912 pmain 0.0912 holm 0.1824 mde 12.13 dstar 10.0 미확정
