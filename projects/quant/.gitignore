@@ -1,3 +1,4 @@
 # 실험 폴더의 파생물·캐시는 커밋하지 않는다
 experiments/*/__pycache__/
 experiments/*/data_monthly.csv
+experiments/*/data_etf.csv

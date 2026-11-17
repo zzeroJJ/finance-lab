@@ -21,7 +21,7 @@
 | [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 완료 (미입증: 네 칸 전부 C0L보다 나쁘고 낙폭도 더 깊음) | [results.md](experiments/q015_valuation_regression/results.md) |
 | [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:35) | 완료 (미입증: 신호 방향은 맞고 책은 C0L에 짐) | [results.md](experiments/q016_vrp_core/results.md) |
 | [q017_credit_spread](#q017_credit_spread) | 신용 스프레드 코어: Baa−10년 스프레드 z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `91c2c87` (2026-11-17 16:47) | 완료 (미입증: 신호 예측력 0, 대공황·2008에서 노출 확대) | [results.md](experiments/q017_credit_spread/results.md) |
-| [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `8839d88` (2026-11-17 17:06) | 진행 중 | TBD |
+| [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `8839d88` (2026-11-17 17:06) | 완료 (미입증: 신호는 살아 있고 동일가중은 이기지만 문턱·C0L 미달) | [results.md](experiments/q018_sector_rotation/results.md) |
 
 ---
 
@@ -1756,11 +1756,11 @@ DSR은 쓰지 않는다. N = 4이고 네 칸이 같은 신호의 룩백·강도 
 
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: TBD
-- 실행 일시: TBD
-- 입력: TBD
-- 결과: TBD
-- `code_commit`: TBD
-- `data_hashes`: TBD
-- 시드 확인(사전등록과 양방향 일치): TBD
-- `env`: TBD
+- 사전등록 커밋: `8839d88` (2026-11-17 17:06 KST, 목차 해시 정정 `0564a6b`).
+- 실행 일시: 2026-11-17 17:07~17:10 KST. 코드 `experiments/q018_sector_rotation/build_data.py`(+`run.py`). C0L 이중 시프트 결함을 결과 확정 전에 고쳐 재실행했다.
+- 입력: `french_12_industry_daily`(가치가중 일별, 1926-07-01~2026-09-30, 월별 복리 1,203개월, 결측 0), q015 캐시 `data_monthly.csv`(FF `Mkt-RF + RF`, Shiller GS10·CAPE·주가). 보조 `sector_spdr_1d_20261113`(11종, 1999-01~2026-09, 상관 0.9852). 파생 캐시 `data_monthly.csv`·`data_etf.csv`는 저장소에 넣지 않는다.
+- 결과: **미입증**. 주 판정 S_L12_lam050 11.53/−80.87/0.143 대 EW_S 10.67/−83.57/0.128(1927-07-31~2026-09-30, 1,191개월, 창 끝 2026-09-30). ΔCAGR +0.86%p, ΔMDD +2.70%p, ΔCalmar +0.015(문턱 +0.020 미달), p(ΔCalmar≤0) 0.0005, 반쪽 ΔCalmar +0.013/+0.048, Calmar는 C0L 0.234에 미달(0.143). 네 칸 ΔCalmar +0.008·+0.015·+0.015·+0.029, C0L 대비 −0.077~−0.098. 기전은 살아 있다(단면 회귀 기울기 t 12개월 4.54, 6개월 3.01). 자기검정 위양성 3%.
+- `code_commit`: 결과 커밋(같은 커밋에 결과 문서·수정 코드).
+- `data_hashes`: `french_12_industry_daily` `d11f87b4…1ebb4`, `sector_spdr_1d_20261113` `874b8fb5…99762a`.
+- 시드 확인(사전등록과 양방향 일치): 20261116 (부트스트랩 2,000회, 자기검정 100+180회).
+- `env`: Linux 컨테이너, Python 3.11 (`/home/rakazo/venv/bin/python`), numpy·pandas. LLM 미사용.

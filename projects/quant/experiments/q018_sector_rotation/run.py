@@ -159,11 +159,9 @@ def weights_trend(d: pd.DataFrame, w: int = 12) -> pd.DataFrame:
 def core_returns(d: pd.DataFrame) -> dict:
     trend = weights_trend(d)
     r_stock, r_bond, rf = d["r_stock"], d["r_bond"], d["rf"].fillna(0.0) / 100.0
-    prev = trend.shift(1).fillna(0.0)
-    turn = (trend - prev).abs().sum(axis=1).fillna(0.0)
-    c0l = (prev["stock"] * r_stock + prev["bond"] * r_bond
-           - (-prev["cash"]).clip(lower=0.0) * (rf + BORROW_SPREAD / 12.0)
-           + prev["cash"].clip(lower=0.0) * 0.0)
+    turn = (trend - trend.shift(1)).abs().sum(axis=1).fillna(0.0)
+    c0l = (trend["stock"] * r_stock + trend["bond"] * r_bond
+           - (-trend["cash"]).clip(lower=0.0) * rf)
     c0l = (c0l - turn * COST_BPS / 1e4).loc[LO:HI]
     b0 = r_stock.loc[LO:HI]
     wb1 = pd.DataFrame({"s": 0.6, "b": 0.4}, index=d.index)
@@ -278,7 +276,8 @@ def main() -> int:
     f_main = fs[PRIMARY[0]]
     w_main = ws[main_key]
     turn = (w_main - w_main.shift(1)).abs().sum(axis=1).fillna(0.0)
-    eff = 1.0 / (w_main ** 2).sum(axis=1)
+    ok = f_main.notna().all(axis=1)
+    eff = (1.0 / (w_main ** 2).sum(axis=1))[ok]
     out["diag"] = {
         "turnover_yr": round(float(turn.mean() * 12), 3),
         "avg_effective_n": round(float(eff.mean()), 2),
