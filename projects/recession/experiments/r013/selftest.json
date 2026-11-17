@@ -1,0 +1,14 @@
+{
+ "alpha": 0.05,
+ "reps_fp": 300,
+ "reps_pw": 300,
+ "shifts_used": 262,
+ "obs_D": 0.8439271652534035,
+ "p_obs": 0.9695817490494296,
+ "fp_rate": 0.0,
+ "fp_ok": false,
+ "injected_D_direction": "D<0 (사전등록 방향)",
+ "injected_size": 0.8439271652534035,
+ "power": 0.0,
+ "power_ok": false
+}

@@ -26,3 +26,4 @@ updated: 2026-11-11
 
 
 r001 기록은 2026-11-12에 실험 ID를 받아 `experiments/r001/`로 옮겼다. 위 표의 [results.md](results.md)는 이동 전 경로이고 새 경로는 [experiments/r001/results.md](experiments/r001/results.md)다. 판정·수치는 그대로다.
+| r013 | 재진입 규칙 4개(MA회복·12개월·6개월·+5%회복), 12개국 패널 | 미확정 | D +0.844(사전 가설과 반대, 반대 방향 p 0.0438), p 0.9581, MDE80 1.530, 반쪽 +0.742/+0.934, pooled MA +2.990·FLIP +2.791·FIX12 +2.146·FIX6 +1.053, MA>FIX12 11/12개국, 미국 계좌 MA CAGR 9.82·MDD -45.4·SR 0.857 대 B0 9.84·-83.7·0.604, 자기검정 위양성 0.000·검출력 0.000(통계량에 부적합), r010 재시작 규약에서 FIX12 +1.621로 r010 +1.619 재현, 부호 규약 정정 1건, 창 끝 2026-09 | [experiments/r013/results.md](experiments/r013/results.md) |

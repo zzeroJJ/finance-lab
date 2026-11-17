@@ -1,7 +1,7 @@
 """r013 공통 모듈: 같은 청산 사건에 네 가지 재진입 시점.
 
 사전등록 projects/recession/prereg.md ## r013 §2 참조.
-- f_t = -100 * ln(P_t / SMA10_t)
+- f_t = 100 * ln(P_t / SMA10_t)  (플러스 = 이평선 위, r010 규약)
 - 사건: f_{t-1} >= 0 이고 f_t < 0 인 달 t. t+1월부터 현금.
 - 재진입: MA(f>=0), FIX12(12개월), FIX6(6개월), FLIP(f>=5)
 - Delta = 12 * mean((w - wbar) * x)
@@ -100,7 +100,7 @@ def signal(price):
         ma[i] = (c[i + 1] - c[i + 1 - MA]) / MA
     f = np.full(n, np.nan)
     ok = ~np.isnan(ma)
-    f[ok] = -100.0 * np.log(price[ok] / ma[ok])
+    f[ok] = 100.0 * np.log(price[ok] / ma[ok])
     return f
 
 
@@ -114,7 +114,11 @@ def events(f):
     return out
 
 
-def weights(f, mode):
+def weights(f, mode, restart=False):
+    """restart=True 는 r010 규약: 현금 중에 다시 이탈하면 12개월 시계를 재시작한다.
+
+    False(사전등록 §2)는 현금 중 이탈을 무시한다. 두 규약의 차이는 r013 §5 민감도에 적는다.
+    """
     n = len(f)
     w = np.ones(n)
     if mode == "FIX12":
@@ -124,7 +128,7 @@ def weights(f, mode):
     else:
         hold = None
     for i in events(f):
-        if w[i] != 1.0:
+        if not restart and w[i] != 1.0:
             continue
         if hold is not None:
             k = i + 1 + hold
