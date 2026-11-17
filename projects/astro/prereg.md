@@ -15,7 +15,7 @@
 | [e340_e80_round_rank_b1](#e340_e80_round_rank_b1) | e80 서술 스피어먼을 pf 12자리 반올림 순위로 고정 | `b9c06fd` (2026-11-17 16:32) | 완료 (판별 불가, 규칙 미채택) | [results.md](experiments/e340_e80_round_rank_b1/results.md) |
 | [e341_e335_s1s2_full](#e341_e335_s1s2_full) | e335 S1·S2를 장중 hour 파일로 채워 다시 판정(원 PREREG 그대로) | `c57c777` (2026-11-17 17:05) | 실행 전 | [results.md](experiments/e341_e335_s1s2_full/results.md) |
 | [e342_e335_s1s2_judge](#e342_e335_s1s2_judge) | [사후 기록] e341 자기검정 문구 정정 후 e335 S1·S2 판정 | `HASH_TBD` (2026-11-17 17:15) | 실행 전 | [results.md](experiments/e342_e335_s1s2_judge/results.md) |
-| [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `HASH_TBD` (2026-11-17 17:26) | 실행 전 | [results.md](experiments/e343_fomc_table_restore/results.md) |
+| [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `8df40ae` (2026-11-17 17:26) | 실행 전 | [results.md](experiments/e343_fomc_table_restore/results.md) |
 
 ---
 
