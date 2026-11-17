@@ -1,0 +1,465 @@
+{
+ "driver_sha256": null,
+ "manifest_sha256": "a6c377ed4fb6ef37bf4ec396d5200cf11e9053affc273517d3e3c43549a058db",
+ "source": "/home/rakazo/ai-memory-readonly/projects/astro/experiments",
+ "work": "/home/rakazo/repro_e344/experiments",
+ "python": "/home/rakazo/venv/bin/python",
+ "tolerance": 1e-09,
+ "started": "2026-11-17 22:35:51",
+ "results": [
+  {
+   "id": "e72",
+   "folder": "e72_sunspots",
+   "status": "mismatch",
+   "seconds": 42.5,
+   "exit": 0,
+   "n_diffs": 23,
+   "n_grade_diffs": 0,
+   "max_rel": 0.03134159906231908,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[2]",
+     "name": "SPOTLESS",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:32:46"
+  },
+  {
+   "id": "e78",
+   "folder": "e78_clusters_unseen_markets",
+   "status": "mismatch",
+   "seconds": 31.7,
+   "exit": 0,
+   "n_diffs": 106,
+   "n_grade_diffs": 12,
+   "max_rel": 0.9929107021131561,
+   "struct_diffs": [
+    {
+     "path": "/meta/N/markets/merv/first",
+     "kind": "val",
+     "old": "1996-10-09",
+     "new": "2026-07-20"
+    },
+    {
+     "path": "/per_market/merv/HAL",
+     "kind": "key_missing_new"
+    },
+    {
+     "path": "/per_market/merv/PH",
+     "kind": "key_missing_new"
+    },
+    {
+     "path": "/per_market/merv/SANTA",
+     "kind": "key_missing_new"
+    },
+    {
+     "path": "/per_market/merv/W2",
+     "kind": "key_missing_new"
+    }
+   ],
+   "kept_rows": [
+    {
+     "path": "/sp[1]",
+     "name": "W2",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/sp[0]",
+     "name": "W1",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 16.49 > δ* 12.0)"
+    },
+    {
+     "path": "/sp[2]",
+     "name": "TOM",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 7.21 > δ* 5.0)"
+    },
+    {
+     "path": "/sp[3]",
+     "name": "PH",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 31.46 > δ* 15.0)"
+    },
+    {
+     "path": "/sp[4]",
+     "name": "SEP",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 10.38 > δ* 8.0)"
+    },
+    {
+     "path": "/sp[5]",
+     "name": "HAL",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 6.79 > δ* 3.0)"
+    },
+    {
+     "path": "/sp[6]",
+     "name": "SANTA",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 15.09 > δ* 12.0)"
+    },
+    {
+     "path": "/sp[7]",
+     "name": "W1",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 17.00 > δ* 12.0)"
+    },
+    {
+     "path": "/sp[8]",
+     "name": "W2",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 20.54 > δ* 20.0)"
+    },
+    {
+     "path": "/sp[9]",
+     "name": "TOM",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 8.85 > δ* 5.0)"
+    },
+    {
+     "path": "/sp[11]",
+     "name": "SEP",
+     "old_grade": "WATCH",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 9.58 > δ* 8.0)"
+    },
+    {
+     "path": "/sp[12]",
+     "name": "HAL",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 6.08 > δ* 3.0)"
+    },
+    {
+     "path": "/sp[13]",
+     "name": "SANTA",
+     "old_grade": "WATCH(강)",
+     "new_grade": "미확정",
+     "reason": "MDE 게이트 미통과 (MDE 15.28 > δ* 12.0)"
+    }
+   ],
+   "finished": "2026-11-17 22:33:18"
+  },
+  {
+   "id": "e82",
+   "folder": "e82_bonds_gold_clusters",
+   "status": "ok",
+   "seconds": 30.0,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[2]",
+     "name": "TOM",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:33:48"
+  },
+  {
+   "id": "e142",
+   "folder": "e142_lny_vs_generic_holiday",
+   "status": "ok",
+   "seconds": 17.2,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/oos[0]",
+     "name": "L_PRE3",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/oos[2]",
+     "name": "H_PRE3",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    },
+    {
+     "path": "/all[0]",
+     "name": "L_PRE3",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/all[2]",
+     "name": "H_PRE3",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/all[4]",
+     "name": "A_PRE1",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:34:05"
+  },
+  {
+   "id": "e144",
+   "folder": "e144_kamstra_sad",
+   "status": "mismatch",
+   "seconds": 12.5,
+   "exit": 0,
+   "n_diffs": 21,
+   "n_grade_diffs": 1,
+   "max_rel": 0.7382715899474467,
+   "struct_diffs": [
+    {
+     "path": "/new[0]/grade_nogate",
+     "kind": "val",
+     "old": "미확정",
+     "new": "WATCH"
+    },
+    {
+     "path": "/seeds/exmexa",
+     "kind": "key_missing_new"
+    }
+   ],
+   "kept_rows": [
+    {
+     "path": "/sp_all[0]",
+     "name": "SAD",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [
+    {
+     "path": "/new[0]",
+     "name": "SAD",
+     "old_grade": "미확정",
+     "new_grade": "WATCH",
+     "reason": "엔진 변경 (grade_nogate WATCH)"
+    }
+   ],
+   "finished": "2026-11-17 22:34:18"
+  },
+  {
+   "id": "e158",
+   "folder": "e158_french_monday",
+   "status": "mismatch",
+   "seconds": 1.6,
+   "exit": 0,
+   "n_diffs": 8,
+   "n_grade_diffs": 0,
+   "max_rel": 0.6049382716049382,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/rows[2]",
+     "name": "POOL_MON",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/rows[3]",
+     "name": "NEW_MON",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:34:19"
+  },
+  {
+   "id": "e166",
+   "folder": "e166_tuesday_asia",
+   "status": "ok",
+   "seconds": 0.6,
+   "exit": 0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0,
+   "max_rel": 0.0,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/aux[0]",
+     "name": "NIKKEI_IS_TUE",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:34:20"
+  },
+  {
+   "id": "e169",
+   "folder": "e169_penman_quarter_half",
+   "status": "mismatch",
+   "seconds": 1.8,
+   "exit": 0,
+   "n_diffs": 8,
+   "n_grade_diffs": 0,
+   "max_rel": 0.3208480565371024,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/aux[0]",
+     "name": "SP_IS_Q1H",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:34:22"
+  },
+  {
+   "id": "e180",
+   "folder": "e180_dash_for_cash",
+   "status": "mismatch",
+   "seconds": 0.7,
+   "exit": 0,
+   "n_diffs": 9,
+   "n_grade_diffs": 0,
+   "max_rel": 0.33333333333333337,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/aux[0]",
+     "name": "SP_DASH_IS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:34:23"
+  },
+  {
+   "id": "e182",
+   "folder": "e182_nontrading_autocorr",
+   "status": "mismatch",
+   "seconds": 1.6,
+   "exit": 0,
+   "n_diffs": 10,
+   "n_grade_diffs": 0,
+   "max_rel": 0.04034745316746042,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/rows[1]",
+     "name": "POOL_SECOND_OOS",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:34:24"
+  },
+  {
+   "id": "e129",
+   "folder": "e129_mull_sun_moon_aspects",
+   "status": "mismatch",
+   "seconds": 60.7,
+   "exit": 0,
+   "n_diffs": 36,
+   "n_grade_diffs": 0,
+   "max_rel": 0.22222222222222218,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/new[0]",
+     "name": "MM_NEW",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/new[1]",
+     "name": "MM_QTR",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:36:52"
+  },
+  {
+   "id": "e134",
+   "folder": "e134_nyse_mc_bayer_9_20_34",
+   "status": "mismatch",
+   "seconds": 297.3,
+   "exit": 0,
+   "n_diffs": 41,
+   "n_grade_diffs": 0,
+   "max_rel": 0.39784832244087803,
+   "struct_diffs": [],
+   "kept_rows": [
+    {
+     "path": "/sp[2]",
+     "name": "B9_REV",
+     "grade": "WATCH",
+     "old_grade": "WATCH"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:41:49"
+  },
+  {
+   "id": "e147",
+   "folder": "e147_kaplanski_aviation",
+   "status": "mismatch",
+   "seconds": 2.6,
+   "exit": 0,
+   "n_diffs": 102,
+   "n_grade_diffs": 0,
+   "max_rel": 1.014907906650997,
+   "struct_diffs": [
+    {
+     "path": "/new[1]/grade_nogate",
+     "kind": "val",
+     "old": "미확정",
+     "new": "WATCH"
+    },
+    {
+     "path": "/seeds/exmexa",
+     "kind": "key_missing_new"
+    }
+   ],
+   "kept_rows": [
+    {
+     "path": "/sp_all[0]",
+     "name": "T1",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    },
+    {
+     "path": "/sp_all[2]",
+     "name": "T1_COM",
+     "grade": "WATCH(강)",
+     "old_grade": "WATCH(강)"
+    }
+   ],
+   "grade_changes": [],
+   "finished": "2026-11-17 22:41:52"
+  }
+ ],
+ "finished": "2026-11-17 22:41:52"
+}

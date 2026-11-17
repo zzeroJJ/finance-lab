@@ -1,0 +1,190 @@
+{
+ "experiment": "e344_open_gaps_restore",
+ "date": "2026-11-17",
+ "prereg_commit": "HASH_TBD",
+ "driver_sha256": "74c2e9cc4a5eab21d36139f3f5a325c012b1c67937984aafd834a84fad8c349a",
+ "tolerance": 1e-09,
+ "work_tree": "/home/rakazo/repro_e344/experiments",
+ "source_tree": "/home/rakazo/ai-memory-readonly/projects/astro/experiments",
+ "inputs": {
+  "e78_new9_bundle": {
+   "dir": "share/raw/e78_new9_20261113",
+   "files": 9,
+   "end": "2026-10-28(29)",
+   "note": "merv_yf.csv 64행(2026-07-17~2026-10-16)"
+  },
+  "fred_dgs10_20261026": {
+   "sha256": "66cb30f506b9276fe2dc17dcf233d61ce09898f7327bfd664a1e5dc31a82d062",
+   "end": "2026-10-26"
+  },
+  "gold_gcf_yahoo_1d_20261027": {
+   "sha256": "59948ac6173d3954fe4afce3507d7e737d4b709c9aa0189a81b96b08aae88ee7",
+   "end": "2026-10-26"
+  },
+  "silso_daily_total_v20": {
+   "sha256": "28525cc0adeb43200dc8b5fd858d184cd56f669834a3701b6c34b588ae12fe51",
+   "end": "2026-10-31",
+   "rows": 76274
+  },
+  "wiki_aviation_raw": {
+   "sha256": "7034508c26bca16f1b98527439eb41551196c936d5a88bb38933643af5336901",
+   "fetched": "2026-11-17 22:20 KST",
+   "rows": 566
+  },
+  "events_json": {
+   "sha256": "3247e2943e52d078e62887c3a752e0bf7e3ece3e418a1089248a099ed771d75a",
+   "rows": 566
+  }
+ },
+ "code_changes": [
+  "e111_crawford_mu_followup/run.py: EXT = Path(\"/workspace/e111d\") -> Path(\"/home/rakazo/e111d\") (1줄, 캐시 경로만)"
+ ],
+ "results": [
+  {
+   "id": "e72",
+   "status": "새 실행",
+   "note": "f 3.13e-2 · SILSO 잠정값 개정, pool[1] n 778→779",
+   "max_rel": 0.03134159906231908,
+   "exit": 0,
+   "seconds": 42.5,
+   "n_diffs": 23,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e78",
+   "status": "새 실행",
+   "note": "f 9.93e-1 · merv 이력 소실(7,335→52행), /new 표본 7,283일 감소",
+   "max_rel": 0.9929107021131561,
+   "exit": 0,
+   "seconds": 31.7,
+   "n_diffs": 106,
+   "n_grade_diffs": 12
+  },
+  {
+   "id": "e82",
+   "status": "재현",
+   "note": "f 0.0 · DGS10·금 두 입력 해시가 코드 상수와 일치",
+   "max_rel": 0.0,
+   "exit": 0,
+   "seconds": 30.0,
+   "n_diffs": 0,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e111",
+   "status": "자료 없음",
+   "note": "dja.csv(sha 8853e1…) 가 저장소·공유 원자료·이 환경 어디에도 없다"
+  },
+  {
+   "id": "e123",
+   "status": "자료 없음",
+   "note": "e111과 같은 dja.csv 필요"
+  },
+  {
+   "id": "e129",
+   "status": "새 실행(경로 치환)",
+   "note": "f 2.22e-1 · /pool 36개 값만 차이(A2 판본), /sp·/new 일치",
+   "max_rel": 0.22222222222222218,
+   "exit": 0,
+   "seconds": 60.7,
+   "n_diffs": 36,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e134",
+   "status": "새 실행(경로 치환)",
+   "note": "f 3.98e-1 · /pool 41개 값만 차이(A2 판본)",
+   "max_rel": 0.39784832244087803,
+   "exit": 0,
+   "seconds": 297.3,
+   "n_diffs": 41,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e142",
+   "status": "재현",
+   "note": "f 0.0 · klse·jkse 재수집본이 원본과 같은 값",
+   "max_rel": 0.0,
+   "exit": 0,
+   "seconds": 17.2,
+   "n_diffs": 0,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e144",
+   "status": "새 실행",
+   "note": "f 7.38e-1 · /new n 71,738→64,456(merv)",
+   "max_rel": 0.7382715899474467,
+   "exit": 0,
+   "seconds": 12.5,
+   "n_diffs": 21,
+   "n_grade_diffs": 1
+  },
+  {
+   "id": "e147",
+   "status": "새 실행",
+   "note": "f 1.02 · 위키 표 562→566행(COM 445→447, 공격 43→45)",
+   "max_rel": 1.014907906650997,
+   "exit": 0,
+   "seconds": 2.6,
+   "n_diffs": 102,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e158",
+   "status": "새 실행",
+   "note": "f 6.05e-1 · n 71,747→64,465(merv)",
+   "max_rel": 0.6049382716049382,
+   "exit": 0,
+   "seconds": 1.6,
+   "n_diffs": 8,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e166",
+   "status": "재현",
+   "note": "f 0.0 · jkse 재수집본이 원본과 같은 값",
+   "max_rel": 0.0,
+   "exit": 0,
+   "seconds": 0.6,
+   "n_diffs": 0,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e169",
+   "status": "새 실행",
+   "note": "f 3.21e-1 · n_win 8,866→8,010(merv)",
+   "max_rel": 0.3208480565371024,
+   "exit": 0,
+   "seconds": 1.8,
+   "n_diffs": 8,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e180",
+   "status": "새 실행",
+   "note": "f 3.33e-1 · n_win 14,300→13,670(merv)",
+   "max_rel": 0.33333333333333337,
+   "exit": 0,
+   "seconds": 0.7,
+   "n_diffs": 9,
+   "n_grade_diffs": 0
+  },
+  {
+   "id": "e182",
+   "status": "새 실행",
+   "note": "f 4.04e-2 · n_win 40,895→39,259(merv)",
+   "max_rel": 0.04034745316746042,
+   "exit": 0,
+   "seconds": 1.6,
+   "n_diffs": 10,
+   "n_grade_diffs": 0
+  }
+ ],
+ "verdict": {
+  "reproduced": 3,
+  "new_execution": 10,
+  "no_data": 2,
+  "hypothesis": "폐기 (재현 3 < 사전등록 §3.3 문턱 5)"
+ }
+}

@@ -1,0 +1,5 @@
+SP_OOS_Q1H n 1378/9914 obs +3.376 pM 0.1200 pmain 0.3651 holm 0.3651 mde 10.44 alt -0.52 미확정 [미확정]
+POOL_Q1H n 15229/109463 obs +5.893 pM 0.0800 pmain 0.0577 holm 0.1731 mde 8.75 alt +0.34 미확정 [미확정]
+NEW_Q1H n 8010/56455 obs +5.400 pM 0.1200 pmain 0.0961 holm 0.1922 mde 9.19 alt +1.21 미확정 [미확정]
+SP_IS_Q1H n 1631/11896 obs +12.239 pM 0.0400 pmain 0.0003 holm 0.0003 mde 8.99 alt -0.34 WATCH(강) [WATCH(강)]
+SP_OOS_CTRL_Q1H n 1378/4214 obs +3.160 pM 0.4800 pmain 0.3719 holm 0.3719 mde 9.96 alt +3.48 FAIL [FAIL]

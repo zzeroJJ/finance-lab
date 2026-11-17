@@ -1,0 +1,14 @@
+/home/rakazo/repro_e344/experiments/e43_opex_weeks/run.py:50: RuntimeWarning: Mean of empty slice
+  with np.errstate(all="ignore"): r = np.nanmean(M, 1)
+SP HIGH                   n  2525 obs   +0.635 dev -3.52 hold 3.32 pM 0.462 pS 0.7942 pB 0.7865 pmain 0.7942 holm 1.0000 mde 6.18 dstar 8.0 FAIL
+SP LOW                    n  2512 obs   -4.401 dev 0.78 hold -5.76 pM 0.077 pS 0.0736 pB 0.0786 pmain 0.0786 holm 0.3930 mde 6.21 dstar 8.0 미확정
+SP SPOTLESS               n  2756 obs   +6.056 dev 3.47 hold 0.4 pM 0.077 pS 0.0100 pB 0.0123 pmain 0.0123 holm 0.0738 mde 5.96 dstar 8.0 WATCH
+SP RISE5                  n  2533 obs   +0.413 dev 2.94 hold -0.16 pM 0.385 pS 0.8597 pB 0.8592 pmain 0.8597 holm 1.0000 mde 6.18 dstar 8.0 FAIL
+SP FALL5                  n  2523 obs   -0.969 dev -4.02 hold 3.35 pM 0.769 pS 0.6923 pB 0.7023 pmain 0.7023 holm 1.0000 mde 6.28 dstar 8.0 FAIL
+SP MAXREG                 n 10325 obs   -0.071 dev 0.54 hold -1.19 pM 0.077 pS 0.9586 pB 0.9677 pmain 0.9677 holm 1.0000 mde 3.83 dstar 5.0 FAIL
+POOL HIGH                   n   829 obs   -1.478 dev -6.24 hold -1.83 pM 0.846 pS 0.6576 pB 0.6926 pmain 0.6926 holm 1.0000 mde 9.01 dstar 8.0 미확정
+POOL LOW                    n   779 obs   -1.210 dev 9.25 hold -1.29 pM 0.462 pS 0.7416 pB 0.7457 pmain 0.7457 holm 1.0000 mde 9.39 dstar 8.0 미확정
+POOL SPOTLESS               n  1403 obs   -1.683 dev None hold -1.4 pM 0.846 pS 0.5664 pB 0.5615 pmain 0.5664 holm 1.0000 mde 7.50 dstar 8.0 FAIL
+POOL RISE5                  n   851 obs   -6.131 dev -13.22 hold -5.73 pM 0.077 pS 0.0641 pB 0.0784 pmain 0.0784 holm 0.4704 mde 8.62 dstar 8.0 미확정
+POOL FALL5                  n   835 obs   +5.639 dev 10.41 hold 4.89 pM 0.077 pS 0.1049 pB 0.1077 pmain 0.1077 holm 0.5384 mde 8.63 dstar 8.0 미확정
+POOL MAXREG                 n  3576 obs   +0.055 dev 0.85 hold -0.25 pM 0.769 pS 0.9903 pB 0.9814 pmain 0.9903 holm 1.0000 mde 5.65 dstar 5.0 미확정

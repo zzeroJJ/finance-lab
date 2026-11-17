@@ -1,0 +1,12 @@
+/home/rakazo/repro_e344/experiments/e182_nontrading_autocorr/run.py:14: RuntimeWarning: divide by zero encountered in divide
+  d, r0 = load(k); r = r0 if r is None else r; v = pd.Series(r).ewm(com=60).var().shift(1).values; z = r / np.sqrt(v)
+/home/rakazo/repro_e344/experiments/e182_nontrading_autocorr/run.py:14: RuntimeWarning: invalid value encountered in divide
+  d, r0 = load(k); r = r0 if r is None else r; v = pd.Series(r).ewm(com=60).var().shift(1).values; z = r / np.sqrt(v)
+/home/rakazo/repro_e344/experiments/e182_nontrading_autocorr/run.py:14: RuntimeWarning: divide by zero encountered in divide
+  d, r0 = load(k); r = r0 if r is None else r; v = pd.Series(r).ewm(com=60).var().shift(1).values; z = r / np.sqrt(v)
+/home/rakazo/repro_e344/experiments/e182_nontrading_autocorr/run.py:14: RuntimeWarning: invalid value encountered in divide
+  d, r0 = load(k); r = r0 if r is None else r; v = pd.Series(r).ewm(com=60).var().shift(1).values; z = r / np.sqrt(v)
+POOL_FIRST_OOS n 39259/137983 obs +10.801 pM 0.0400 pmain 0.0001 holm 0.0002 mde 5.15 alt -1.51 미확정 [WATCH(강)]
+POOL_SECOND_OOS n 39261/137981 obs -8.426 pM 0.0400 pmain 0.0001 holm 0.0002 mde 4.34 alt +1.72 WATCH(강) [WATCH(강)]
+SP_FIRST_IS n 3553/12188 obs +15.297 pM 0.0400 pmain 0.0005 holm 0.0010 mde 11.48 alt -2.78 미확정 [WATCH(강)]
+SP_SECOND_IS n 3552/12189 obs -12.701 pM 0.0400 pmain 0.0036 holm 0.0036 mde 11.70 alt +1.76 미확정 [WATCH(강)]

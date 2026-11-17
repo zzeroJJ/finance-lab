@@ -1,0 +1,7 @@
+[1/3] 22:35:51 e129_mull_sun_moon_aspects
+      -> mismatch 60.7s kept=2 changed=0 max_rel=2.2e-01 struct=0
+[2/3] 22:36:52 e134_nyse_mc_bayer_9_20_34
+      -> mismatch 297.3s kept=1 changed=0 max_rel=4.0e-01 struct=0
+[3/3] 22:41:49 e147_kaplanski_aviation
+      -> mismatch 2.6s kept=2 changed=0 max_rel=1.0e+00 struct=2
+done. ok=3 / 13

@@ -1,0 +1,4 @@
+NIKKEI_OOS_TUE n 1831/7197 obs +5.539 pM 1.0000 pmain 0.1342 holm 0.4026 mde 10.34 alt -0.86 미확정 [미확정]
+AXJO_TUE n 1737/6837 obs +2.232 pM 0.8000 pmain 0.4696 holm 0.9391 mde 8.89 alt -0.60 FAIL [FAIL]
+ASIA_TUE n 11498/45403 obs +1.161 pM 0.5600 pmain 0.6613 holm 0.9391 mde 7.40 alt -0.08 FAIL [FAIL]
+NIKKEI_IS_TUE n 706/2799 obs -16.987 pM 0.0400 pmain 0.0001 holm 0.0001 mde 6.22 alt +2.74 WATCH(강) [WATCH(강)]

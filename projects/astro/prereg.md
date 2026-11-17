@@ -16,7 +16,7 @@
 | [e341_e335_s1s2_full](#e341_e335_s1s2_full) | e335 S1·S2를 장중 hour 파일로 채워 다시 판정(원 PREREG 그대로) | `c57c777` (2026-11-17 17:05) | 실행 전 | [results.md](experiments/e341_e335_s1s2_full/results.md) |
 | [e342_e335_s1s2_judge](#e342_e335_s1s2_judge) | [사후 기록] e341 자기검정 문구 정정 후 e335 S1·S2 판정 | `HASH_TBD` (2026-11-17 17:15) | 실행 전 | [results.md](experiments/e342_e335_s1s2_judge/results.md) |
 | [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `8df40ae` (2026-11-17 17:01) | 완료 (재현 2, 새 실행 2, 등급 대체 0) | [results.md](experiments/e343_fomc_table_restore/results.md) |
-| [e344_open_gaps_restore](#e344_open_gaps_restore) | 남은 자료 없음 15건의 입력 복원과 재현 | `HASH_TBD` (2026-11-17 22:41) | 실행 전 | [results.md](experiments/e344_open_gaps_restore/results.md) |
+| [e344_open_gaps_restore](#e344_open_gaps_restore) | 남은 자료 없음 15건의 입력 복원과 재현 | `bc9fe08` (2026-11-17 22:31) | 완료 (재현 3, 새 실행 10, 자료 없음 2, 가설 폐기) | [results.md](experiments/e344_open_gaps_restore/results.md) |
 
 ---
 
@@ -1011,5 +1011,7 @@ e341 §1과 같다. 새 가설을 세우지 않는다. 물음은 하나다. 입�
 
 ### 8. 실행 기록
 
-- 사전등록 `HASH_TBD`.
-- 실행: (기록 예정)
+- 사전등록 `bc9fe08`, 결과 `RESULT_HASH_TBD`.
+- 실행 2026-11-17 22:32:04–22:41:52 KST, 드라이버 `driver.py` sha256 `74c2e9cc4a5eab21d36139f3f5a325c012b1c67937984aafd834a84fad8c349a`, 로그 `experiments/e344_open_gaps_restore/logs/`.
+- 판정: 재현 3(e82 e142 e166, f 0.0), 새 실행 10, 자료 없음 2(e111 e123). §3.3에 따라 재현 5건 미만이라 가설 폐기.
+- 사전등록 문구 정정 없음. §1~§7은 결과 뒤에 고치지 않았다.

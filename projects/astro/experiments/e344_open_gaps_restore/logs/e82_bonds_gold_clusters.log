@@ -1,0 +1,15 @@
+{"DGS10": {"first": "1962-01-03", "last": "2026-09-30", "n": 16171, "sd_dy_pct": 0.06472816318073851}, "GOLD": {"first": "2000-08-31", "last": "2026-09-30", "n": 6545, "sd_log": 0.011315994246297692}}
+Y W1     n   325 obs   +4.489 dev 12.75 hold -1.76 pM 0.541 pS 0.4557 pB 0.4442 pmain 0.4557 holm 1.0000 mde 14.61 dstar 12.0 미확정
+Y W2     n   194 obs   +3.508 dev -1.05 hold 6.99 pM 0.538 pS 0.6370 pB 0.6354 pmain 0.6370 holm 1.0000 mde 19.20 dstar 20.0 FAIL
+Y TOM    n  4662 obs   -4.598 dev -4.74 hold -4.49 pM 0.059 pS 0.0196 pB 0.0110 pmain 0.0196 holm 0.1372 mde 4.77 dstar 5.0 WATCH
+Y PH     n   715 obs   -7.086 dev -23.63 hold 6.38 pM 0.059 pS 0.0658 pB 0.0657 pmain 0.0658 holm 0.3948 mde 9.57 dstar 15.0 미확정
+Y SEP    n  1325 obs   -0.776 dev -1.14 hold -0.5 pM 0.833 pS 0.8628 pB 0.8081 pmain 0.8628 holm 1.0000 mde 8.65 dstar 8.0 미확정
+Y HAL    n  7923 obs   +2.155 dev 1.06 hold 2.99 pM 0.636 pS 0.5671 pB 0.2249 pmain 0.5671 holm 1.0000 mde 6.33 dstar 3.0 미확정
+Y SANTA  n   450 obs   +1.468 dev 3.82 hold -0.36 pM 0.385 pS 0.7602 pB 0.7536 pmain 0.7602 holm 1.0000 mde 12.59 dstar 12.0 미확정
+G W1     n   135 obs  -12.645 dev None hold -12.65 pM 0.189 pS 0.1530 pB 0.1388 pmain 0.1530 holm 0.6119 mde 22.20 dstar 12.0 미확정
+G W2     n    78 obs  +28.070 dev None hold 28.07 pM 0.077 pS 0.0179 pB 0.0115 pmain 0.0179 holm 0.1074 mde 29.43 dstar 20.0 미확정 [MDE 게이트 없이는 WATCH]
+G TOM    n  1879 obs   +2.675 dev None hold 2.68 pM 0.235 pS 0.3155 pB 0.3155 pmain 0.3155 holm 0.6914 mde 6.66 dstar 5.0 미확정
+G PH     n   246 obs   +7.973 dev None hold 7.97 pM 0.588 pS 0.2305 pB 0.2121 pmain 0.2305 holm 0.6914 mde 16.50 dstar 15.0 미확정
+G SEP    n   549 obs   -2.720 dev None hold -2.72 pM 0.583 pS 0.5405 pB 0.5145 pmain 0.5405 holm 0.6914 mde 11.05 dstar 8.0 미확정
+G HAL    n  3197 obs   +3.654 dev None hold 3.65 pM 0.273 pS 0.0921 pB 0.0993 pmain 0.0993 holm 0.4965 mde 6.38 dstar 3.0 미확정
+G SANTA  n   182 obs  +20.053 dev None hold 20.05 pM 0.077 pS 0.0138 pB 0.0077 pmain 0.0138 holm 0.0966 mde 19.30 dstar 12.0 미확정 [MDE 게이트 없이는 WATCH]

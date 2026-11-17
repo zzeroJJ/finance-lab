@@ -1,0 +1,8 @@
+SP_OOS SAD   n   6490 obs   +0.861 dev None hold 0.8611688941896622 pM 0.4194 pmain 0.5257 holm 1.0000 mde 3.87 altmean -0.02 미확정 [미확정]
+SP_OOS FALL  n   6490 obs   +0.432 dev None hold 0.4318473749714835 pM 0.5484 pmain 0.9136 holm 1.0000 mde 11.41 altmean +0.10 미확정 [미확정]
+SP_ALL SAD   n  24818 obs   +1.520 dev 1.7751593499812022 hold 0.8611688941896622 pM 0.0323 pmain 0.0348 holm 0.0696 mde 2.01 altmean -0.00 WATCH [WATCH]
+SP_ALL FALL  n  24818 obs   -3.803 dev -5.2196116903752054 hold 0.4318473749714835 pM 0.1290 pmain 0.0726 holm 0.0726 mde 5.93 altmean +0.11 미확정 [미확정]
+POOL SAD   n  80600 obs   +1.059 dev None hold 1.05906582888617 pM 0.0645 pmain 0.2416 holm 0.4832 mde 2.52 altmean -0.03 FAIL [FAIL]
+POOL FALL  n  80600 obs   -2.222 dev None hold -2.2215505764878367 pM 0.1613 pmain 0.2483 holm 0.4832 mde 5.43 altmean +0.14 FAIL [FAIL]
+NEW SAD   n  64456 obs   +1.657 dev 3.0687946142587497 hold 1.300246908155794 pM 0.0968 pmain 0.0292 holm 0.0584 mde 2.09 altmean -0.06 WATCH [WATCH]
+NEW FALL  n  64456 obs   +0.577 dev -0.7454662706962337 hold 0.9495260430334536 pM 0.6129 pmain 0.7630 holm 0.7630 mde 5.19 altmean +0.04 FAIL [FAIL]

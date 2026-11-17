@@ -1,0 +1,16 @@
+OOS 마스크 {'L_PRE3': 510, 'L_POST3': 510, 'H_PRE3': 791, 'H_POST3': 792, 'A_PRE1': 1557}
+OOS L_PRE3   n   510 obs  +17.178 pM 0.0323 pmain 0.0272 holm 0.1904 mde 21.69 altmean +1.69 ge 0 WATCH [WATCH]
+OOS L_POST3  n   510 obs  +19.093 pM 0.0323 pmain 0.2028 holm 0.8111 mde 42.20 altmean +1.37 ge 0 미확정 [미확정]
+OOS H_PRE3   n   791 obs  +10.015 pM 0.0645 pmain 0.0451 holm 0.2706 mde 14.11 altmean +1.75 ge 1 WATCH [WATCH]
+OOS H_POST3  n   792 obs   +6.841 pM 0.2581 pmain 0.2523 holm 0.8111 mde 16.91 altmean +2.22 ge 7 FAIL [FAIL]
+OOS A_PRE1   n  1557 obs   +6.556 pM 0.0968 pmain 0.0570 holm 0.2850 mde 9.70 altmean -0.34 ge 2 미확정 [미확정]
+OOS D_PRE3   n   510 obs   +7.144 pM 0.0323 pmain 0.4036 holm 0.8111 mde 24.30 altmean -7.97 ge 0 FAIL [FAIL]
+OOS D_POST3  n   510 obs  +12.151 pM 0.0323 pmain 0.4382 holm 0.8111 mde 44.13 altmean -5.21 ge 0 미확정 [미확정]
+ALL 마스크 {'L_PRE3': 744, 'L_POST3': 744, 'H_PRE3': 1103, 'H_POST3': 1104, 'A_PRE1': 2242}
+ALL L_PRE3   n   744 obs  +22.557 pM 0.0323 pmain 0.0026 holm 0.0182 mde 20.83 altmean +3.00 ge 0 WATCH(강) [WATCH(강)]
+ALL L_POST3  n   744 obs  +19.621 pM 0.0645 pmain 0.0755 holm 0.2375 mde 31.13 altmean +3.10 ge 1 미확정 [미확정]
+ALL H_PRE3   n  1103 obs  +13.749 pM 0.0645 pmain 0.0036 holm 0.0216 mde 13.10 altmean +0.92 ge 1 WATCH(강) [WATCH(강)]
+ALL H_POST3  n  1104 obs   +9.657 pM 0.0968 pmain 0.0517 holm 0.2375 mde 13.93 altmean +1.44 ge 2 미확정 [미확정]
+ALL A_PRE1   n  2242 obs   +5.743 pM 0.0645 pmain 0.0475 holm 0.2375 mde 8.14 altmean -1.64 ge 1 WATCH [WATCH]
+ALL D_PRE3   n   744 obs   +8.782 pM 0.0323 pmain 0.2555 holm 0.5109 mde 21.80 altmean -10.40 ge 0 FAIL [FAIL]
+ALL D_POST3  n   744 obs   +9.899 pM 0.0645 pmain 0.3967 holm 0.5109 mde 32.96 altmean -6.57 ge 1 미확정 [미확정]

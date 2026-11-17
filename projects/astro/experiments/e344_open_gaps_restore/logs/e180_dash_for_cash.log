@@ -1,0 +1,4 @@
+SP_DASH_OOS n 651/2066 obs -2.515 pM 0.3500(19) pmain 0.5933 holm 0.7315 mde 13.19 alt +0.04 미확정 [미확정]
+POOL_DASH_OOS n 13670/42526 obs -1.757 pM 0.3000(19) pmain 0.3658 holm 0.7315 mde 5.45 alt -0.58 FAIL [FAIL]
+SP_DASH_IS n 2160/6921 obs -8.179 pM 0.0476(20) pmain 0.0004 holm 0.0004 mde 6.48 alt +0.77 WATCH(강) [WATCH(강)]
+SP_TOM_OOS n 910/1807 obs +4.744 pM 0.1600(24) pmain 0.3212 holm 0.3212 mde 13.25 alt -1.32 미확정 [미확정]

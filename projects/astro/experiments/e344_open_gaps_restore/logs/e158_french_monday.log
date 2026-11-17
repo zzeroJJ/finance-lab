@@ -1,0 +1,4 @@
+SP_OOS_MON n 12303 mon 2326 obs -3.816 pM 0.0400 pmain 0.1485 holm 0.2970 mde 7.39 alt +1.11 FAIL [FAIL]
+SP_RECENT_MON n 6742 mon 1265 obs -1.282 pM 0.3600 pmain 0.6155 holm 0.6155 mde 7.19 alt +0.88 FAIL [FAIL]
+POOL_MON n 124692 mon 24267 obs -6.335 pM 0.0400 pmain 0.0040 holm 0.0160 mde 6.11 alt +1.03 WATCH(강) [WATCH(강)]
+NEW_MON n 64465 mon 12765 obs -6.626 pM 0.0400 pmain 0.0081 holm 0.0243 mde 6.95 alt +1.18 WATCH(강) [WATCH(강)]

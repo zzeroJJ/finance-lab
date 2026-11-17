@@ -1,0 +1,21 @@
+[1/10] 22:32:04 e72_sunspots
+      -> mismatch 42.5s kept=1 changed=0 max_rel=3.1e-02 struct=0
+[2/10] 22:32:46 e78_clusters_unseen_markets
+      -> mismatch 31.7s kept=1 changed=12 max_rel=9.9e-01 struct=5
+[3/10] 22:33:18 e82_bonds_gold_clusters
+      -> ok 30.0s kept=1 changed=0 max_rel=0.0e+00 struct=0
+[4/10] 22:33:48 e142_lny_vs_generic_holiday
+      -> ok 17.2s kept=5 changed=0 max_rel=0.0e+00 struct=0
+[5/10] 22:34:05 e144_kamstra_sad
+      -> mismatch 12.5s kept=1 changed=1 max_rel=7.4e-01 struct=2
+[6/10] 22:34:18 e158_french_monday
+      -> mismatch 1.6s kept=2 changed=0 max_rel=6.0e-01 struct=0
+[7/10] 22:34:19 e166_tuesday_asia
+      -> ok 0.6s kept=1 changed=0 max_rel=0.0e+00 struct=0
+[8/10] 22:34:20 e169_penman_quarter_half
+      -> mismatch 1.8s kept=1 changed=0 max_rel=3.2e-01 struct=0
+[9/10] 22:34:22 e180_dash_for_cash
+      -> mismatch 0.7s kept=1 changed=0 max_rel=3.3e-01 struct=0
+[10/10] 22:34:23 e182_nontrading_autocorr
+      -> mismatch 1.6s kept=1 changed=0 max_rel=4.0e-02 struct=0
+done. ok=3 / 10

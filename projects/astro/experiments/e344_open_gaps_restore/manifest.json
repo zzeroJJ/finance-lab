@@ -1,0 +1,81 @@
+{
+ "created": "2026-11-17",
+ "note": "e344 사전등록 §2 대상 15건",
+ "candidates": [
+  {
+   "id": "e72",
+   "folder": "e72_sunspots",
+   "run_py": "67b01a47b8f3b6545d241c327cf0a1a7c7ac3e7d5e3d609ce7799a6a4c617231"
+  },
+  {
+   "id": "e78",
+   "folder": "e78_clusters_unseen_markets",
+   "run_py": "a0604a3b7cf6324cdf6f78bcd01a3d35959935fa84f531d2a0d89de58effdd70"
+  },
+  {
+   "id": "e82",
+   "folder": "e82_bonds_gold_clusters",
+   "run_py": "6263f74f48e3b01c9572ae4c823eaa5eff105fb15fbd7efae4ee6dfd9654d3b0"
+  },
+  {
+   "id": "e111",
+   "folder": "e111_crawford_mu_followup",
+   "run_py": "51ab79210822c61b599428e5f290c73e9dd1b570c81d4ade9eea41b3c402d5ae"
+  },
+  {
+   "id": "e123",
+   "folder": "e123_kamstra_dst_weekend",
+   "run_py": "baef7fb39bb08b61df045ba73336a1d618ac618fa4fe0deb7817a4eb2b725ff2"
+  },
+  {
+   "id": "e129",
+   "folder": "e129_mull_sun_moon_aspects",
+   "run_py": "636e4267af85620b0a07980d63ff6c913d2adcf3f41bca4966a28d9e9e90aeb3"
+  },
+  {
+   "id": "e134",
+   "folder": "e134_nyse_mc_bayer_9_20_34",
+   "run_py": "51207fd96a995ab9f4a1c598e5850f7f4d5e03bea975fbde49d8d179eafd717f"
+  },
+  {
+   "id": "e142",
+   "folder": "e142_lny_vs_generic_holiday",
+   "run_py": "f0de0d31eb69469fe27bfe495c44c1efc3a27dc295c7fe00edb27dd01782afd8"
+  },
+  {
+   "id": "e144",
+   "folder": "e144_kamstra_sad",
+   "run_py": "3cc64bc6940431d5b25417b48f164082875f336d3d3321049ff59dd5de3ce6e5"
+  },
+  {
+   "id": "e147",
+   "folder": "e147_kaplanski_aviation",
+   "run_py": "f28a68c385d457e80d631f6889deff74eb3bae15b3efeb288fffda4e3b2c1ae2"
+  },
+  {
+   "id": "e158",
+   "folder": "e158_french_monday",
+   "run_py": "fe8bdc02eabb26827fb8f3478a201c51087a012e388e412711b026c87e082718"
+  },
+  {
+   "id": "e166",
+   "folder": "e166_tuesday_asia",
+   "run_py": "8a2f9315b90c8a34dc999160f267f4e7187c9962a58a8d3f53ab8ea1b0268d91"
+  },
+  {
+   "id": "e169",
+   "folder": "e169_penman_quarter_half",
+   "run_py": "4c018ea109d7724b322f531ea6d6c559fd04f3cd787d7ab8a5c397440d23427b"
+  },
+  {
+   "id": "e180",
+   "folder": "e180_dash_for_cash",
+   "run_py": "76be66c2bd1f9f25b1c54eadad3b54063a66f279e0b15f5ac8f64f67bcda2a65"
+  },
+  {
+   "id": "e182",
+   "folder": "e182_nontrading_autocorr",
+   "run_py": "8f26cea30fbcc9d25753fd87bf5bc35d6adfc16832207aafd97474cc3f7a100b"
+  }
+ ]
+}
