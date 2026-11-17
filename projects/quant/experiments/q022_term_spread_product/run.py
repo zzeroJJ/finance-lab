@@ -155,6 +155,9 @@ def mbb_pair(a: pd.Series, fa: pd.Series, b: pd.Series, fb: pd.Series,
              block: int = BLOCK, boots: int = BOOT, seed: int = SEED) -> dict:
     x, fx = a.to_numpy(float), fa.to_numpy(float)
     y, fy = b.to_numpy(float), fb.to_numpy(float)
+    if not (np.isfinite(x).all() and np.isfinite(y).all()
+            and np.isfinite(fx).all() and np.isfinite(fy).all()):
+        raise ValueError("mbb_pair: 입력에 NaN/Inf. 판정 구간으로 잘라서 넘겨라.")
     n = len(x)
     nb = int(np.ceil(n / block))
     rng = np.random.default_rng(seed)
@@ -182,6 +185,8 @@ def self_test(a: pd.Series, fa: pd.Series, b: pd.Series, fb: pd.Series,
               block: int = BLOCK, boots: int = BOOT, seed: int = SEED) -> dict:
     x, fx = a.to_numpy(float), fa.to_numpy(float)
     y, fy = b.to_numpy(float), fb.to_numpy(float)
+    if not (np.isfinite(x).all() and np.isfinite(y).all()):
+        raise ValueError("self_test: 입력에 NaN/Inf. 판정 구간으로 잘라서 넘겨라.")
     n = len(x)
     nb = int(np.ceil(n / block))
     out = {}
@@ -347,8 +352,9 @@ def main() -> None:
         out["cells"][name] = row
         halves[name] = (r_v, r_l, m_v, f)
         if name == JUDGE:
-            out["judge_stats"] = mbb_pair(r_v, rf.loc[r_v.index], r_l, rf.loc[r_l.index])
-            out["selftest"] = self_test(r_v, rf.loc[r_v.index], r_l, rf.loc[r_l.index])
+            a_v, b_l = r_v.loc[LO:HI], r_l.loc[LO:HI]
+            out["judge_stats"] = mbb_pair(a_v, rf.loc[a_v.index], b_l, rf.loc[b_l.index])
+            out["selftest"] = self_test(a_v, rf.loc[a_v.index], b_l, rf.loc[b_l.index])
             out["persistence_f"] = persistence(f)
             out["mech"] = mechanism(f, d, s0)
             out["episodes"] = {
