@@ -1,0 +1,720 @@
+{
+  "id": "q017_credit_spread",
+  "prereg": "91c2c87",
+  "eval": {
+    "main": [
+      "1929-01-31",
+      "2026-08-31"
+    ],
+    "half_a": [
+      "1929-01-31",
+      "1977-10-31"
+    ],
+    "half_b": [
+      "1977-11-30",
+      "2026-08-31"
+    ],
+    "r360": [
+      "1949-01-31",
+      "2026-08-31"
+    ],
+    "post": [
+      "1990-01-31",
+      "2026-08-31"
+    ]
+  },
+  "cost_bps_oneway": 10.0,
+  "seed": 20261116,
+  "block_months": 24,
+  "boot_reps": 2000,
+  "data": "FRED BAA(1919-01~) 월별 + Shiller GS10/CAPE/주가 + FF Mkt-RF/RF, 채권은 GS10 par 10년 근사",
+  "sign_conv": "d_mdd = MDD(V) - MDD(C0L). 양수가 낙폭 개선(%p)",
+  "signal": "CS = BAA - GS10, f = log CS 확장창 z (최소 120개월) / 360개월 롤링",
+  "table": {
+    "B0": {
+      "main": {
+        "cagr": 9.86,
+        "mdd": -83.65,
+        "vol": 18.43,
+        "calmar": 0.118,
+        "months": 1172,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -3.1,
+        "d_cagr_vs_b0": 0.0,
+        "d_mdd_vs_c0l": -25.54,
+        "d_calmar_vs_c0l": -0.105
+      },
+      "half_a": {
+        "cagr": 7.31,
+        "mdd": -83.65,
+        "vol": 20.93,
+        "calmar": 0.087,
+        "months": 586,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -3.65,
+        "d_cagr_vs_b0": 0.0,
+        "d_mdd_vs_c0l": -25.54,
+        "d_calmar_vs_c0l": -0.102
+      },
+      "half_b": {
+        "cagr": 12.48,
+        "mdd": -50.31,
+        "vol": 15.53,
+        "calmar": 0.248,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.52,
+        "d_cagr_vs_b0": 0.0,
+        "d_mdd_vs_c0l": -20.66,
+        "d_calmar_vs_c0l": -0.258
+      },
+      "post": {
+        "cagr": 11.04,
+        "mdd": -50.31,
+        "vol": 15.19,
+        "calmar": 0.219,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.41,
+        "d_cagr_vs_b0": 0.0,
+        "d_mdd_vs_c0l": -20.66,
+        "d_calmar_vs_c0l": -0.234
+      },
+      "r360": {
+        "cagr": 11.78,
+        "mdd": -50.31,
+        "vol": 14.83,
+        "calmar": 0.234,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -3.3,
+        "d_cagr_vs_b0": 0.0,
+        "d_mdd_vs_c0l": -20.66,
+        "d_calmar_vs_c0l": -0.275
+      }
+    },
+    "B1": {
+      "main": {
+        "cagr": 8.17,
+        "mdd": -62.94,
+        "vol": 11.46,
+        "calmar": 0.13,
+        "months": 1172,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.79,
+        "d_cagr_vs_b0": -1.69,
+        "d_mdd_vs_c0l": -4.83,
+        "d_calmar_vs_c0l": -0.093
+      },
+      "half_a": {
+        "cagr": 6.2,
+        "mdd": -62.94,
+        "vol": 12.76,
+        "calmar": 0.098,
+        "months": 586,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -4.76,
+        "d_cagr_vs_b0": -1.11,
+        "d_mdd_vs_c0l": -4.83,
+        "d_calmar_vs_c0l": -0.091
+      },
+      "half_b": {
+        "cagr": 10.18,
+        "mdd": -28.63,
+        "vol": 9.97,
+        "calmar": 0.356,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.82,
+        "d_cagr_vs_b0": -2.3,
+        "d_mdd_vs_c0l": 1.02,
+        "d_calmar_vs_c0l": -0.15
+      },
+      "post": {
+        "cagr": 8.82,
+        "mdd": -28.63,
+        "vol": 9.38,
+        "calmar": 0.308,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.63,
+        "d_cagr_vs_b0": -2.22,
+        "d_mdd_vs_c0l": 1.02,
+        "d_calmar_vs_c0l": -0.145
+      },
+      "r360": {
+        "cagr": 9.29,
+        "mdd": -30.67,
+        "vol": 9.5,
+        "calmar": 0.303,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -5.79,
+        "d_cagr_vs_b0": -2.49,
+        "d_mdd_vs_c0l": -1.02,
+        "d_calmar_vs_c0l": -0.206
+      }
+    },
+    "C0L": {
+      "main": {
+        "cagr": 12.96,
+        "mdd": -58.11,
+        "vol": 16.71,
+        "calmar": 0.223,
+        "months": 1172,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": 0.0,
+        "d_cagr_vs_b0": 3.1,
+        "d_mdd_vs_c0l": 0.0,
+        "d_calmar_vs_c0l": 0.0
+      },
+      "half_a": {
+        "cagr": 10.96,
+        "mdd": -58.11,
+        "vol": 18.2,
+        "calmar": 0.189,
+        "months": 586,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": 0.0,
+        "d_cagr_vs_b0": 3.65,
+        "d_mdd_vs_c0l": 0.0,
+        "d_calmar_vs_c0l": 0.0
+      },
+      "half_b": {
+        "cagr": 15.0,
+        "mdd": -29.65,
+        "vol": 15.06,
+        "calmar": 0.506,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": 0.0,
+        "d_cagr_vs_b0": 2.52,
+        "d_mdd_vs_c0l": 0.0,
+        "d_calmar_vs_c0l": 0.0
+      },
+      "post": {
+        "cagr": 13.45,
+        "mdd": -29.65,
+        "vol": 14.06,
+        "calmar": 0.453,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": 0.0,
+        "d_cagr_vs_b0": 2.41,
+        "d_mdd_vs_c0l": 0.0,
+        "d_calmar_vs_c0l": 0.0
+      },
+      "r360": {
+        "cagr": 15.08,
+        "mdd": -29.65,
+        "vol": 14.49,
+        "calmar": 0.509,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": 0.0,
+        "d_cagr_vs_b0": 3.3,
+        "d_mdd_vs_c0l": 0.0,
+        "d_calmar_vs_c0l": 0.0
+      }
+    },
+    "C_EX_035": {
+      "main": {
+        "cagr": 8.66,
+        "mdd": -91.38,
+        "vol": 21.79,
+        "calmar": 0.095,
+        "months": 1172,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.3,
+        "d_cagr_vs_b0": -1.2,
+        "d_mdd_vs_c0l": -33.27,
+        "d_calmar_vs_c0l": -0.128
+      },
+      "half_a": {
+        "cagr": 4.07,
+        "mdd": -91.38,
+        "vol": 24.49,
+        "calmar": 0.044,
+        "months": 586,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -6.89,
+        "d_cagr_vs_b0": -3.24,
+        "d_mdd_vs_c0l": -33.27,
+        "d_calmar_vs_c0l": -0.145
+      },
+      "half_b": {
+        "cagr": 13.45,
+        "mdd": -64.63,
+        "vol": 18.65,
+        "calmar": 0.208,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -1.55,
+        "d_cagr_vs_b0": 0.97,
+        "d_mdd_vs_c0l": -34.98,
+        "d_calmar_vs_c0l": -0.298
+      },
+      "post": {
+        "cagr": 11.77,
+        "mdd": -64.63,
+        "vol": 18.64,
+        "calmar": 0.182,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -1.68,
+        "d_cagr_vs_b0": 0.73,
+        "d_mdd_vs_c0l": -34.98,
+        "d_calmar_vs_c0l": -0.271
+      },
+      "r360": {
+        "cagr": 11.33,
+        "mdd": -64.63,
+        "vol": 16.56,
+        "calmar": 0.175,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -3.75,
+        "d_cagr_vs_b0": -0.45,
+        "d_mdd_vs_c0l": -34.98,
+        "d_calmar_vs_c0l": -0.334
+      }
+    },
+    "C_EX_070": {
+      "main": {
+        "cagr": 7.92,
+        "mdd": -91.4,
+        "vol": 22.54,
+        "calmar": 0.087,
+        "months": 1172,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -5.04,
+        "d_cagr_vs_b0": -1.94,
+        "d_mdd_vs_c0l": -33.29,
+        "d_calmar_vs_c0l": -0.136
+      },
+      "half_a": {
+        "cagr": 2.27,
+        "mdd": -91.4,
+        "vol": 24.73,
+        "calmar": 0.025,
+        "months": 586,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -8.69,
+        "d_cagr_vs_b0": -5.04,
+        "d_mdd_vs_c0l": -33.29,
+        "d_calmar_vs_c0l": -0.164
+      },
+      "half_b": {
+        "cagr": 13.89,
+        "mdd": -66.25,
+        "vol": 20.02,
+        "calmar": 0.21,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -1.11,
+        "d_cagr_vs_b0": 1.41,
+        "d_mdd_vs_c0l": -36.6,
+        "d_calmar_vs_c0l": -0.296
+      },
+      "post": {
+        "cagr": 12.28,
+        "mdd": -66.25,
+        "vol": 20.02,
+        "calmar": 0.185,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -1.17,
+        "d_cagr_vs_b0": 1.24,
+        "d_mdd_vs_c0l": -36.6,
+        "d_calmar_vs_c0l": -0.268
+      },
+      "r360": {
+        "cagr": 10.68,
+        "mdd": -66.25,
+        "vol": 17.54,
+        "calmar": 0.161,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.4,
+        "d_cagr_vs_b0": -1.1,
+        "d_mdd_vs_c0l": -36.6,
+        "d_calmar_vs_c0l": -0.348
+      }
+    },
+    "C_R360_035": {
+      "main": {
+        "cagr": 10.85,
+        "mdd": -66.99,
+        "vol": 17.75,
+        "calmar": 0.162,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.23,
+        "d_cagr_vs_b0": -0.93,
+        "d_mdd_vs_c0l": -37.34,
+        "d_calmar_vs_c0l": -0.347
+      },
+      "half_a": {
+        "cagr": 7.39,
+        "mdd": -62.47,
+        "vol": 15.12,
+        "calmar": 0.118,
+        "months": 346,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -3.57,
+        "d_cagr_vs_b0": 0.08,
+        "d_mdd_vs_c0l": -4.36,
+        "d_calmar_vs_c0l": -0.071
+      },
+      "half_b": {
+        "cagr": 12.94,
+        "mdd": -66.99,
+        "vol": 19.11,
+        "calmar": 0.193,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.06,
+        "d_cagr_vs_b0": 0.46,
+        "d_mdd_vs_c0l": -37.34,
+        "d_calmar_vs_c0l": -0.313
+      },
+      "post": {
+        "cagr": 10.82,
+        "mdd": -66.99,
+        "vol": 18.33,
+        "calmar": 0.162,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.63,
+        "d_cagr_vs_b0": -0.22,
+        "d_mdd_vs_c0l": -37.34,
+        "d_calmar_vs_c0l": -0.291
+      },
+      "r360": {
+        "cagr": 10.85,
+        "mdd": -66.99,
+        "vol": 17.75,
+        "calmar": 0.162,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.23,
+        "d_cagr_vs_b0": -0.93,
+        "d_mdd_vs_c0l": -37.34,
+        "d_calmar_vs_c0l": -0.347
+      }
+    },
+    "C_R360_070": {
+      "main": {
+        "cagr": 9.63,
+        "mdd": -67.92,
+        "vol": 18.23,
+        "calmar": 0.142,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -5.45,
+        "d_cagr_vs_b0": -2.15,
+        "d_mdd_vs_c0l": -38.27,
+        "d_calmar_vs_c0l": -0.367
+      },
+      "half_a": {
+        "cagr": 4.59,
+        "mdd": -64.57,
+        "vol": 14.99,
+        "calmar": 0.071,
+        "months": 346,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -6.37,
+        "d_cagr_vs_b0": -2.72,
+        "d_mdd_vs_c0l": -6.46,
+        "d_calmar_vs_c0l": -0.118
+      },
+      "half_b": {
+        "cagr": 12.72,
+        "mdd": -67.92,
+        "vol": 19.85,
+        "calmar": 0.187,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.28,
+        "d_cagr_vs_b0": 0.24,
+        "d_mdd_vs_c0l": -38.27,
+        "d_calmar_vs_c0l": -0.319
+      },
+      "post": {
+        "cagr": 10.57,
+        "mdd": -67.92,
+        "vol": 18.79,
+        "calmar": 0.156,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.88,
+        "d_cagr_vs_b0": -0.47,
+        "d_mdd_vs_c0l": -38.27,
+        "d_calmar_vs_c0l": -0.297
+      },
+      "r360": {
+        "cagr": 9.63,
+        "mdd": -67.92,
+        "vol": 18.23,
+        "calmar": 0.142,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -5.45,
+        "d_cagr_vs_b0": -2.15,
+        "d_mdd_vs_c0l": -38.27,
+        "d_calmar_vs_c0l": -0.367
+      }
+    },
+    "C_nolev": {
+      "main": {
+        "cagr": 8.27,
+        "mdd": -82.32,
+        "vol": 17.13,
+        "calmar": 0.101,
+        "months": 1172,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.69,
+        "d_cagr_vs_b0": -1.59,
+        "d_mdd_vs_c0l": -24.21,
+        "d_calmar_vs_c0l": -0.122
+      },
+      "half_a": {
+        "cagr": 4.4,
+        "mdd": -82.32,
+        "vol": 18.75,
+        "calmar": 0.053,
+        "months": 586,
+        "end": "1977-10-31",
+        "d_cagr_vs_c0l": -6.56,
+        "d_cagr_vs_b0": -2.91,
+        "d_mdd_vs_c0l": -24.21,
+        "d_calmar_vs_c0l": -0.136
+      },
+      "half_b": {
+        "cagr": 12.29,
+        "mdd": -50.31,
+        "vol": 15.29,
+        "calmar": 0.244,
+        "months": 586,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.71,
+        "d_cagr_vs_b0": -0.19,
+        "d_mdd_vs_c0l": -20.66,
+        "d_calmar_vs_c0l": -0.262
+      },
+      "post": {
+        "cagr": 10.95,
+        "mdd": -50.31,
+        "vol": 15.08,
+        "calmar": 0.218,
+        "months": 440,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -2.5,
+        "d_cagr_vs_b0": -0.09,
+        "d_mdd_vs_c0l": -20.66,
+        "d_calmar_vs_c0l": -0.235
+      },
+      "r360": {
+        "cagr": 10.39,
+        "mdd": -50.31,
+        "vol": 13.87,
+        "calmar": 0.206,
+        "months": 932,
+        "end": "2026-08-31",
+        "d_cagr_vs_c0l": -4.69,
+        "d_cagr_vs_b0": -1.39,
+        "d_mdd_vs_c0l": -20.66,
+        "d_calmar_vs_c0l": -0.303
+      }
+    }
+  },
+  "boot": {
+    "C_EX_035": {
+      "p_le0": 0.9845,
+      "median": -0.1678,
+      "q05": -0.3094,
+      "q95": -0.0391,
+      "n_months": 1172
+    },
+    "C_EX_070": {
+      "p_le0": 0.989,
+      "median": -0.1786,
+      "q05": -0.3443,
+      "q95": -0.0561,
+      "n_months": 1172
+    },
+    "C_R360_035": {
+      "p_le0": 0.9985,
+      "median": -0.3438,
+      "q05": -0.5726,
+      "q95": -0.1963,
+      "n_months": 932
+    },
+    "C_R360_070": {
+      "p_le0": 0.9995,
+      "median": -0.3672,
+      "q05": -0.5927,
+      "q95": -0.2194,
+      "n_months": 932
+    },
+    "half": {
+      "A": {
+        "p_le0": 0.96,
+        "median": -0.1678,
+        "q05": -0.3645,
+        "q95": -0.0094,
+        "n_months": 586
+      },
+      "B": {
+        "p_le0": 0.9655,
+        "median": -0.294,
+        "q05": -0.5429,
+        "q95": -0.0384,
+        "n_months": 586
+      }
+    }
+  },
+  "diag": {
+    "C0L": {
+      "avg_stock_w": 0.887
+    },
+    "C_EX_035": {
+      "window": [
+        "1929-01-31",
+        "2026-08-31"
+      ],
+      "avg_stock_w": 0.933,
+      "share_f_ge_1": 0.105,
+      "share_f_ge_2": 0.02,
+      "share_f_le_m1": 0.22,
+      "share_lev": 0.497,
+      "share_zero": 0.003,
+      "turnover_yr": 0.961
+    },
+    "C_EX_070": {
+      "window": [
+        "1929-01-31",
+        "2026-08-31"
+      ],
+      "avg_stock_w": 0.88,
+      "share_f_ge_1": 0.105,
+      "share_f_ge_2": 0.02,
+      "share_f_le_m1": 0.22,
+      "share_lev": 0.497,
+      "share_zero": 0.178,
+      "turnover_yr": 1.273
+    },
+    "C_R360_035": {
+      "window": [
+        "1949-01-31",
+        "2026-08-31"
+      ],
+      "avg_stock_w": 1.035,
+      "share_f_ge_1": 0.241,
+      "share_f_ge_2": 0.068,
+      "share_f_le_m1": 0.168,
+      "share_lev": 0.557,
+      "share_zero": 0.0,
+      "turnover_yr": 1.118
+    },
+    "C_R360_070": {
+      "window": [
+        "1949-01-31",
+        "2026-08-31"
+      ],
+      "avg_stock_w": 0.975,
+      "share_f_ge_1": 0.241,
+      "share_f_ge_2": 0.068,
+      "share_f_le_m1": 0.168,
+      "share_lev": 0.557,
+      "share_zero": 0.091,
+      "turnover_yr": 1.483
+    }
+  },
+  "predict": {
+    "exc_1m": {
+      "slope": 0.0003,
+      "t": 0.21,
+      "r2": 0.0,
+      "n": 1172
+    },
+    "exc_12m": {
+      "slope": -0.0012,
+      "t": -0.23,
+      "r2": 0.0,
+      "n": 1151
+    },
+    "corr_cs_vs_next_exc": 0.0269
+  },
+  "robust": {
+    "cost_5bp": {
+      "calmar": 0.095,
+      "d_calmar": -0.132,
+      "cagr": 8.71,
+      "mdd": -91.37
+    },
+    "cost_10bp": {
+      "calmar": 0.095,
+      "d_calmar": -0.128,
+      "cagr": 8.66,
+      "mdd": -91.38
+    },
+    "cost_20bp": {
+      "calmar": 0.094,
+      "d_calmar": -0.121,
+      "cagr": 8.55,
+      "mdd": -91.41
+    },
+    "lam_+0.20": {
+      "cagr": 9.13,
+      "mdd": -91.03,
+      "calmar": 0.1,
+      "d_calmar": -0.123,
+      "d_cagr": -3.83
+    },
+    "lam_+0.50": {
+      "cagr": 8.23,
+      "mdd": -91.43,
+      "calmar": 0.09,
+      "d_calmar": -0.133,
+      "d_cagr": -4.73
+    },
+    "lam_-0.35": {
+      "cagr": 10.34,
+      "mdd": -62.74,
+      "calmar": 0.165,
+      "d_calmar": -0.058,
+      "d_cagr": -2.62
+    },
+    "c0_sma_only": {
+      "cagr": 10.77,
+      "mdd": -45.89,
+      "calmar": 0.235,
+      "d_calmar_vs_c0l": 0.012
+    }
+  },
+  "conditional": {
+    "f_ge_2": {
+      "months": 23,
+      "mean_exc_m": 1.129
+    },
+    "f_le_m1": {
+      "months": 258,
+      "mean_exc_m": 0.838
+    },
+    "all": {
+      "months": 1172,
+      "mean_exc_m": 0.543
+    }
+  },
+  "worst_dd": {
+    "peak": "1929-08-31",
+    "trough": "1932-06-30",
+    "depth": -91.38,
+    "avg_stock_w_in_dd": 1.212,
+    "c0l_same": {
+      "peak": "1929-08-31",
+      "mdd": -58.11
+    }
+  }
+}

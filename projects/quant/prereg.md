@@ -20,7 +20,7 @@
 | [q014_price_reversal](#q014_price_reversal) | 가격 되돌림 코어: 지수 수준 1·3·6·12개월 반전이 추세 코어를 대체하는가 (k 격자 1·3·6·12, N=4) | `29ddf67` (2026-11-16 22:36) | 완료 (미입증: 네 칸 전부 C0L보다 유의하게 나쁨) | [results.md](experiments/q014_price_reversal/results.md) |
 | [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 완료 (미입증: 네 칸 전부 C0L보다 나쁘고 낙폭도 더 깊음) | [results.md](experiments/q015_valuation_regression/results.md) |
 | [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:35) | 완료 (미입증: 신호 방향은 맞고 책은 C0L에 짐) | [results.md](experiments/q016_vrp_core/results.md) |
-| [q017_credit_spread](#q017_credit_spread) | 신용 스프레드 코어: Baa−10년 스프레드 z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `TBD` (2026-11-17 16:48) | 사전등록 | TBD |
+| [q017_credit_spread](#q017_credit_spread) | 신용 스프레드 코어: Baa−10년 스프레드 z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `91c2c87` (2026-11-17 16:47) | 완료 (미입증: 신호 예측력 0, 대공황·2008에서 노출 확대) | [results.md](experiments/q017_credit_spread/results.md) |
 
 ---
 
@@ -1645,4 +1645,7 @@ DSR은 쓰지 않는다. N = 4(z 창 2 × λ 2). 나머지 세 칸은 방향으�
 
 ### 8. 실행 기록 (D-0047)
 
-- 실행 일시: (실행 뒤 기입)
+- 실행 일시: 2026-11-17 16:48~16:49 KST. 코드 `experiments/q017_credit_spread/run.py`(+`build_data.py`).
+- 입력: FRED `BAA`(월별, 1919-01~2026-10, `data/raw/baa_fred.csv`), `shiller_ie_data_monthly`(GS10·CAPE·주가), FF 월별 `Mkt-RF/RF`. 파생 캐시 `data_monthly.csv`는 저장소에 넣지 않는다.
+- 결과: **미입증**. 주 판정 C_EX_035 8.66/−91.38/0.095 대 C0L 12.96/−58.11/0.223(1929-01-31~2026-08-31, 1,172개월, 창 끝 2026-08-31). ΔCAGR −4.30%p, ΔMDD −33.27%p, MBB p(ΔCalmar≤0) 0.9845, 반쪽 ΔCalmar −0.145/−0.298. 네 칸 ΔCAGR −4.23~−5.45%p, ΔCalmar −0.096~−0.367. 신호 예측력은 없다(다음 달 초과수익 t 0.21, 12개월 앞 t −0.23). 손실은 대공황 1929-08~1932-06(V −90.71% 대 C0L −28.15%, 평균 비중 1.21)과 2007-10~2009-02(V −63.81% 대 C0L +1.59%, 평균 비중 1.38)에서 나온다. 부호를 뒤집은 λ = −0.35도 ΔCalmar −0.058로 기준선을 못 넘는다.
+- 기록 정정: 이 절 머리의 작성 시각을 16:48로 적었는데 실제 사전등록 커밋은 16:47이다. 초안 작성 시각을 그대로 옮긴 오기이고 설계·문턱은 바뀌지 않았다.
