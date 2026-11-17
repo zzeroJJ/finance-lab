@@ -17,11 +17,11 @@
 | [e342_e335_s1s2_judge](#e342_e335_s1s2_judge) | [사후 기록] e341 자기검정 문구 정정 후 e335 S1·S2 판정 | `HASH_TBD` (2026-11-17 17:15) | 실행 전 | [results.md](experiments/e342_e335_s1s2_judge/results.md) |
 | [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `8df40ae` (2026-11-17 17:01) | 완료 (재현 2, 새 실행 2, 등급 대체 0) | [results.md](experiments/e343_fomc_table_restore/results.md) |
 | [e344_open_gaps_restore](#e344_open_gaps_restore) | 남은 자료 없음 15건의 입력 복원과 재현 | `bc9fe08` (2026-11-17 22:31) | 완료 (재현 3, 새 실행 10, 자료 없음 2, 가설 폐기) | [results.md](experiments/e344_open_gaps_restore/results.md) |
-| [e345_overnight_intraday_b1](#e345_overnight_intraday_b1) | 달력 마스크 효과의 밤·장중 분해 | `PREREG_HASH_TBD` (2026-11-17) | 실행 전 | [results.md](experiments/e345_overnight_intraday_b1/results.md) |
-| [e346_astro_volatility_b1](#e346_astro_volatility_b1) | 천문 마스크 396개의 변동성 감사(2차 적률) | `PREREG_HASH_TBD` (2026-11-17) | 실행 전 | [results.md](experiments/e346_astro_volatility_b1/results.md) |
-| [e347_astro_new_coords_b1](#e347_astro_new_coords_b1) | 적위·달 거리·달 위도·승교점 거리·달 속도 마스크 감사 | `PREREG_HASH_TBD` (2026-11-17) | 실행 전 | [results.md](experiments/e347_astro_new_coords_b1/results.md) |
-| [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `PREREG_HASH_TBD` (2026-11-17) | 실행 전 | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
-| [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `PREREG_HASH_TBD` (2026-11-17) | 실행 전 | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
+| [e345_overnight_intraday_b1](#e345_overnight_intraday_b1) | 달력 마스크 효과의 밤·장중 분해 | `669b183` (2026-11-17 23:26) | 완료 (WATCH 0, 가설 기각) | [results.md](experiments/e345_overnight_intraday_b1/results.md) |
+| [e346_astro_volatility_b1](#e346_astro_volatility_b1) | 천문 마스크 396개의 변동성 감사(2차 적률) | `669b183` (2026-11-17 23:52) | 완료 (WATCH 0, Holm 최소 1.000) | [results.md](experiments/e346_astro_volatility_b1/results.md) |
+| [e347_astro_new_coords_b1](#e347_astro_new_coords_b1) | 적위·달 거리·달 위도·승교점 거리·달 속도 마스크 감사 | `669b183` (2026-11-18 00:14) | 접음 (자기검정: 빈 칸 73) | [results.md](experiments/e347_astro_new_coords_b1/results.md) |
+| [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `669b183` (2026-11-18 00:36) | 접음 (자기검정: 빈 칸 12 > 문턱 4) | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
+| [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `669b183` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
 
 ---
 
@@ -1109,6 +1109,11 @@ N : 달력 마스크 92, 가족 A 92시험이 판정, B·C 92씩은 서술. 주�
 
 ### 8. 실행 기록
 - 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `669b183` (2026-11-17 23:26 KST 커밋).
+- 코드 `669b183` → 출력 줄 수정 `669b183`(판정 규칙 불변). 사전등록·코드 모두 결과 계산 전 커밋이다.
+- 실행 2026-11-17 23:33:0x–23:41 KST, `run.py` sha256 `5cd48c864d1f3fb4388fdca99bcfd7167b930ef6042edcca7abe2527114419e2`.
+- 결과: WATCH 0, FAIL(닫힘) 23, 미확정 69. 가족 A 최소 Holm 0.198(`DOM-20`). 가설 기각.
+- 사전등록 확정: `669b183`, 결과 `RESULT_HASH_TBD`.
 
 ## e346_astro_volatility_b1 — 천문 마스크 396개의 변동성 감사
 
@@ -1188,6 +1193,11 @@ N : 천문 마스크 396 전수, Holm m=396. 주입 1회·귀무 20회.
 
 ### 8. 실행 기록
 - 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `669b183` (2026-11-17 23:52 KST 커밋).
+- 코드 `669b183` → 자기검정 (b) 수정 `669b183` → 단위 버그 수정 `669b183` → LODO 단위 정정 `669b183`. 넷 다 결과 계산 전이다.
+- 실행 2026-11-17 23:58–00:02 KST. `run.py` sha256 `1da39e4ba648c1ef54c624a87291657d6b977a15f07c78c91005d7b529b31d25…`, 자기검정 47초, 본 실행 29초.
+- 결과: WATCH 0, 미확정 379, 검정 불가 17. Holm 최소 1.000, p_global 0.2956, 최대 |t| 3.94. 천문 2차 적률 감사를 닫았다.
+- 확정: 사전등록 `669b183`, 결과 `RESULT_HASH_TBD`.
 
 ## e347_astro_new_coords_b1 — 적위·달 거리·달 위도·승교점 거리·달 속도 마스크 감사
 
@@ -1272,6 +1282,10 @@ N : 마스크 146 전수, Holm m=146. 주입 1회·귀무 20회.
 
 ### 8. 실행 기록
 - 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `669b183` (2026-11-18 00:14 KST 커밋).
+- 코드 `a1bb4bc`. 본 실행 없음. 자기검정만 돌렸다(2026-11-18 00:25 KST).
+- 결과: 자기검정 (a)에서 구조적 0일 73개(적위 108칸 중 72칸이 빈 칸). 사전등록 §6(a) 점검에 걸려 §4 접는 범위에 따라 판정 없이 접었다. `result.json` 없음.
+- 확정: 사전등록 `669b183`, 결과 `RESULT_HASH_TBD`.
 
 ## e348_astro_new_coords_b2 — 적위 칸을 고친 적위·거리 좌표 감사
 
@@ -1353,6 +1367,10 @@ N : 마스크 146 전수, Holm m=146. 주입 1회·귀무 20회.
 
 ### 8. 실행 기록
 - 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `669b183` (2026-11-18 00:36 KST 커밋, 코드도 같은 커밋).
+- 실행 2026-11-18 00:47–00:52 KST. 자기검정만. 본 실행 없음.
+- 결과: 구조적 0일 12개로 내가 잠근 문턱 4개를 넘어 판정 없이 접었다. `result.json` 없음.
+- 확정: 사전등록 `669b183`, 결과 `RESULT_HASH_TBD`.
 
 ## e349_astro_new_coords_b3 — 적위를 몸체별 12분위로 잡은 좌표 감사
 
@@ -1435,3 +1453,7 @@ N : 마스크 146 전수, Holm m=146. 주입 1회·귀무 20회.
 
 ### 8. 실행 기록
 - 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `669b183` (2026-11-18 01:04 KST 커밋, 코드도 같은 커밋).
+- 실행 2026-11-18 01:12–01:20 KST. `run.py` sha256 `e0536c4e016089aff75945b6d17461ba69c359d33e4330dd3cd5f91585138997…`, 자기검정 65초, 본 실행 40초.
+- 결과: WATCH 1(`MOONSPEED-9`, f −10.81bp, Holm .015, MDE 6.37), 미확정 145. p_global 0.0185, 최대 |t| 4.23.
+- 확정: 사전등록 `669b183`, 결과 `RESULT_HASH_TBD`.
