@@ -1,4 +1,4 @@
-"""r011 자기검정: 위양성률과 검출력.
+"""r011 자기검정: 위양성률과 검출력 (벡터화).
 
 - 위양성: 규칙에 우위가 없는 세상(각국 w 를 12개월 블록으로 무작위 재배치)에서 같은
   귀무(공통 원형 이동)로 p 를 계산해 명목 .05 에서의 비율을 잰다.
@@ -42,11 +42,15 @@ def oracle(ser, target_zeros):
     return np.ones(n)
 
 
-def p_of(pairs, shifts):
-    obs = float(np.mean([12.0 * ((w - w.mean()) * x).mean() for w, x in pairs]))
-    nul = np.array([float(np.mean([12.0 * ((np.roll(w, sh) - w.mean()) * x).mean()
-                                   for w, x in pairs])) for sh in shifts])
-    return obs, (1 + int((nul >= obs).sum())) / (len(shifts) + 1)
+def prep(pairs, shifts):
+    """각국 (w, x, idx) 를 받아 관측 통계량과 귀무 배열을 한 번에 만든다."""
+    obs, nul = [], []
+    for w, x, idx in pairs:
+        W = np.stack([np.roll(w, sh)[idx] for sh in shifts])
+        X = x[idx]
+        obs.append(12.0 * ((w[idx] - w[idx].mean()) * X).mean())
+        nul.append(12.0 * ((W - W.mean(axis=1, keepdims=True)) * X).mean(axis=1))
+    return float(np.mean(obs)), np.mean(np.stack(nul), axis=0)
 
 
 def main():
@@ -57,27 +61,27 @@ def main():
     for s in sers:
         f, _, _ = C.signal(s["price"])
         w, _ = C.weights(f, THETA)
-        base.append((w, s["x"]))
+        base.append((w, s))
 
     fps = 0
     for _ in range(REPS):
         pairs = []
-        for w, x in base:
+        for w, s in base:
             w2 = block_shuffle(w, 12, rng)
-            idx = np.arange(C.START, len(w2))
-            pairs.append((w2[idx], x[idx]))
-        _, pv = p_of(pairs, shifts)
+            pairs.append((w2, s["x"], np.arange(C.START, len(w2))))
+        obs, nul = prep(pairs, shifts)
+        pv = (1 + int((nul >= obs).sum())) / (len(shifts) + 1)
         fps += int(pv < 0.05)
 
     det = 0
     for _ in range(REPS):
         pairs = []
-        for (w, x), s in zip(base, sers):
+        for w, s in base:
             tz = int((w == 0.0).sum())
             wo = oracle(s, tz) if tz > 0 else w
-            idx = np.arange(C.START, len(wo))
-            pairs.append((wo[idx], x[idx]))
-        _, pv = p_of(pairs, shifts)
+            pairs.append((wo, s["x"], np.arange(C.START, len(wo))))
+        obs, nul = prep(pairs, shifts)
+        pv = (1 + int((nul >= obs).sum())) / (len(shifts) + 1)
         det += int(pv < 0.05)
 
     out = {"reps": REPS, "shifts": len(shifts), "theta": THETA,

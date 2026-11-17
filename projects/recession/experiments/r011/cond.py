@@ -137,8 +137,10 @@ def stats(ser, theta, hold=HOLD, idx=None, barcap=False):
     ws, xs, cs = w[idx], ser["x"][idx], ser["cash"][idx]
     wbar = ws.mean()
     delta = 12.0 * ((ws - wbar) * xs).mean()
-    r_s = ws * xs + (1.0 - ws) * cs
-    r_b = wbar * xs + (1.0 - wbar) * cs
+    # 총수익: 현금 이자 + 노출 x 초과수익. x 가 이미 초과수익(미국)이고
+    # 해외는 현금수익 0 이라 w*x 와 같아진다.
+    r_s = cs + ws * xs
+    r_b = cs + wbar * xs
     return {"name": ser["name"], "delta": float(delta), "wbar": float(wbar),
             "events": len(events), "n": int(len(idx)),
             "mdd_s": mdd(r_s), "mdd_b": mdd(r_b),
