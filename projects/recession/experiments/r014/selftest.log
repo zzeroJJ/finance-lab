@@ -1,0 +1,8 @@
+obs_D          4.383985603903379
+injected_size  4.383985603903379
+fp_rate        1.0
+fp_ok          False
+power          1.0
+power_ok       True
+alpha          0.05
+n_shifts       300

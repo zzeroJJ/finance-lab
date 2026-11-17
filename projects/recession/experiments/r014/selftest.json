@@ -1,0 +1,10 @@
+{
+ "obs_D": 4.383985603903379,
+ "injected_size": 4.383985603903379,
+ "fp_rate": 1.0,
+ "fp_ok": false,
+ "power": 1.0,
+ "power_ok": true,
+ "alpha": 0.05,
+ "n_shifts": 300
+}
