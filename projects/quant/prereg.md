@@ -21,7 +21,7 @@
 | [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 완료 (미입증: 네 칸 전부 C0L보다 나쁘고 낙폭도 더 깊음) | [results.md](experiments/q015_valuation_regression/results.md) |
 | [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:35) | 완료 (미입증: 신호 방향은 맞고 책은 C0L에 짐) | [results.md](experiments/q016_vrp_core/results.md) |
 | [q017_credit_spread](#q017_credit_spread) | 신용 스프레드 코어: Baa−10년 스프레드 z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `91c2c87` (2026-11-17 16:47) | 완료 (미입증: 신호 예측력 0, 대공황·2008에서 노출 확대) | [results.md](experiments/q017_credit_spread/results.md) |
-| [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `f15f663` (2026-11-17 17:06) | 진행 중 | TBD |
+| [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `8839d88` (2026-11-17 17:06) | 진행 중 | TBD |
 
 ---
 
