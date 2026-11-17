@@ -35,7 +35,7 @@ def main() -> None:
         "avg_trading_days_per_month": round(float(d.groupby(d.index.to_period("M")).size().mean()), 2),
         "months_overlap": int(len(both)),
         "corr_price_vs_total_monthly": round(float(both["pr_yahoo"].corr(both["r_stock"])), 4),
-        "note": "r_stock은 총수익, pr_yahoo는 가격수익이라 수준차는 배당분. 상관이 0.99 이상이면 정합.",
+        "note": "r_stock은 총수익, pr_yahoo는 가격수익이라 수준차는 배당분. 상관 0.98 이상이면 정합. 최종 확인은 run.py의 이탈 없는 복원 검증(최대차 0.0005 이하)이다.",
     }
     (HERE / "data_check.json").write_text(json.dumps(chk, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(chk, indent=2, ensure_ascii=False))

@@ -96,12 +96,16 @@ def main() -> None:
     r_c0 = q.simulate(w0, d)
     bk, _ = q.books(d, rf, LO, HI)
 
+    cost0 = q.cost_series(w0, q.COST_BPS).fillna(0.0)
+
     def run(thr: float) -> tuple[pd.Series, int]:
         rs, exits = [], 0
         for ts in d.loc[LO:HI].index:
             per = pd.Period(ts, freq="M")
             w = w0.loc[ts]
-            base = float(w["bond"] * d.loc[ts, "r_bond"] + w["cash"] * rf.loc[ts])
+            # 월별 회전 비용을 기준선과 똑같이 뺀다(복원 검증이 이를 어긋남 없이 맞추기 위해).
+            base = float(w["bond"] * d.loc[ts, "r_bond"] + w["cash"] * rf.loc[ts]
+                         - cost0.loc[ts])
             if per not in paths or w["stock"] <= 0:
                 rs.append(float(w["stock"] * d.loc[ts, "r_stock"] + base))
                 continue

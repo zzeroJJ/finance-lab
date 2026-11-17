@@ -1,0 +1,415 @@
+{
+  "id": "q025_bond_duration",
+  "prereg": "TBD",
+  "eval": {
+    "main": [
+      "1934-01-31",
+      "2026-09-30"
+    ],
+    "half_a": [
+      "1934-01-31",
+      "1980-05-31"
+    ],
+    "half_b": [
+      "1980-06-30",
+      "2026-09-30"
+    ],
+    "subs": [
+      [
+        "1934-01-31",
+        "1969-12-31"
+      ],
+      [
+        "1970-01-31",
+        "1999-12-31"
+      ],
+      [
+        "2000-01-31",
+        "2026-09-30"
+      ]
+    ]
+  },
+  "threshold_d_sharpe": 0.03,
+  "cost_bps_oneway": 10.0,
+  "b1_cost_bps": 5.0,
+  "seed": 20261117,
+  "block_months": 24,
+  "boot_reps": 2000,
+  "books": {
+    "B0": {
+      "cagr": 11.26,
+      "mdd": -50.31,
+      "vol": 15.8,
+      "sharpe": 0.547,
+      "calmar": 0.224,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30"
+    },
+    "B1": {
+      "cagr": 8.88,
+      "mdd": -31.34,
+      "vol": 9.96,
+      "sharpe": 0.572,
+      "calmar": 0.283,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30"
+    },
+    "C0": {
+      "cagr": 13.91,
+      "mdd": -51.92,
+      "vol": 15.53,
+      "sharpe": 0.707,
+      "calmar": 0.268,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30"
+    }
+  },
+  "judge_cell": "B_L10_EXP",
+  "cells": {
+    "B_L10_EXP": {
+      "cagr": 13.64,
+      "mdd": -53.59,
+      "vol": 15.4,
+      "sharpe": 0.696,
+      "calmar": 0.255,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30",
+      "base_cagr": 13.91,
+      "base_mdd": -51.92,
+      "base_sharpe": 0.707,
+      "d_cagr": -0.27,
+      "d_mdd": -1.67,
+      "d_sharpe": -0.011,
+      "p_cagr_le0": 0.8865,
+      "p_sharpe_le0": 0.796,
+      "boot": {
+        "p_cagr_le0": 0.8865,
+        "p_sharpe_le0": 0.796,
+        "sd_cagr": 0.242,
+        "sd_sharpe": 0.0144,
+        "ci_cagr": [
+          -0.69,
+          0.12
+        ],
+        "ci_sharpe": [
+          -0.034,
+          0.013
+        ],
+        "blocks": 24,
+        "reps": 2000,
+        "seed": 20261117
+      },
+      "half_a_d_sharpe": -0.026,
+      "half_b_d_sharpe": 0.005,
+      "mean_long_share": 0.47,
+      "flip_share": 0.534,
+      "judge": {
+        "d_sharpe_ge_0.030": false,
+        "d_cagr_ge_0": false,
+        "d_mdd_gt_0": false,
+        "p_sharpe_le0_lt_010": false,
+        "halves_both_positive": false
+      }
+    },
+    "B_L10_R120": {
+      "cagr": 13.72,
+      "mdd": -51.92,
+      "vol": 15.41,
+      "sharpe": 0.7,
+      "calmar": 0.264,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30",
+      "base_cagr": 13.91,
+      "base_mdd": -51.92,
+      "base_sharpe": 0.707,
+      "d_cagr": -0.19,
+      "d_mdd": 0.0,
+      "d_sharpe": -0.007,
+      "p_cagr_le0": 0.809,
+      "p_sharpe_le0": 0.7105,
+      "boot": {
+        "p_cagr_le0": 0.809,
+        "p_sharpe_le0": 0.7105,
+        "sd_cagr": 0.23,
+        "sd_sharpe": 0.0135,
+        "ci_cagr": [
+          -0.58,
+          0.17
+        ],
+        "ci_sharpe": [
+          -0.029,
+          0.016
+        ],
+        "blocks": 24,
+        "reps": 2000,
+        "seed": 20261117
+      },
+      "half_a_d_sharpe": -0.017,
+      "half_b_d_sharpe": 0.004,
+      "mean_long_share": 0.577,
+      "flip_share": 0.422,
+      "judge": {
+        "d_sharpe_ge_0.030": false,
+        "d_cagr_ge_0": false,
+        "d_mdd_gt_0": false,
+        "p_sharpe_le0_lt_010": false,
+        "halves_both_positive": false
+      }
+    },
+    "B_L20_EXP": {
+      "cagr": 13.59,
+      "mdd": -54.01,
+      "vol": 15.4,
+      "sharpe": 0.694,
+      "calmar": 0.252,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30",
+      "base_cagr": 13.91,
+      "base_mdd": -51.92,
+      "base_sharpe": 0.707,
+      "d_cagr": -0.32,
+      "d_mdd": -2.09,
+      "d_sharpe": -0.013,
+      "p_cagr_le0": 0.9175,
+      "p_sharpe_le0": 0.84,
+      "boot": {
+        "p_cagr_le0": 0.9175,
+        "p_sharpe_le0": 0.84,
+        "sd_cagr": 0.246,
+        "sd_sharpe": 0.0145,
+        "ci_cagr": [
+          -0.73,
+          0.08
+        ],
+        "ci_sharpe": [
+          -0.037,
+          0.01
+        ],
+        "blocks": 24,
+        "reps": 2000,
+        "seed": 20261117
+      },
+      "half_a_d_sharpe": -0.028,
+      "half_b_d_sharpe": 0.002,
+      "mean_long_share": 0.413,
+      "flip_share": 0.586,
+      "judge": {
+        "d_sharpe_ge_0.030": false,
+        "d_cagr_ge_0": false,
+        "d_mdd_gt_0": false,
+        "p_sharpe_le0_lt_010": false,
+        "halves_both_positive": false
+      }
+    },
+    "B_L20_R120": {
+      "cagr": 13.71,
+      "mdd": -51.92,
+      "vol": 15.4,
+      "sharpe": 0.7,
+      "calmar": 0.264,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30",
+      "base_cagr": 13.91,
+      "base_mdd": -51.92,
+      "base_sharpe": 0.707,
+      "d_cagr": -0.2,
+      "d_mdd": 0.0,
+      "d_sharpe": -0.007,
+      "p_cagr_le0": 0.8135,
+      "p_sharpe_le0": 0.7115,
+      "boot": {
+        "p_cagr_le0": 0.8135,
+        "p_sharpe_le0": 0.7115,
+        "sd_cagr": 0.236,
+        "sd_sharpe": 0.0139,
+        "ci_cagr": [
+          -0.59,
+          0.19
+        ],
+        "ci_sharpe": [
+          -0.029,
+          0.017
+        ],
+        "blocks": 24,
+        "reps": 2000,
+        "seed": 20261117
+      },
+      "half_a_d_sharpe": -0.015,
+      "half_b_d_sharpe": 0.003,
+      "mean_long_share": 0.527,
+      "flip_share": 0.472,
+      "judge": {
+        "d_sharpe_ge_0.030": false,
+        "d_cagr_ge_0": false,
+        "d_mdd_gt_0": false,
+        "p_sharpe_le0_lt_010": false,
+        "halves_both_positive": false
+      }
+    }
+  },
+  "validation": {
+    "note": "주식 슬리브 동일. 기준선 C0. 금리차는 Shiller GS10 − FRED TB3MS.",
+    "c0_full": {
+      "cagr": 13.62,
+      "mdd": -58.13,
+      "vol": 16.82,
+      "sharpe": 0.655,
+      "calmar": 0.234,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30"
+    },
+    "target": {
+      "cagr": 13.62,
+      "mdd": -58.13,
+      "sharpe": 0.655,
+      "months": 1203
+    }
+  },
+  "judge": {
+    "d_sharpe_ge_0.030": false,
+    "d_cagr_ge_0": false,
+    "d_mdd_gt_0": false,
+    "p_sharpe_le0_lt_010": false,
+    "halves_both_positive": false
+  },
+  "judge_stats": {
+    "p_cagr_le0": 0.8865,
+    "p_sharpe_le0": 0.796,
+    "sd_cagr": 0.242,
+    "sd_sharpe": 0.0144,
+    "ci_cagr": [
+      -0.69,
+      0.12
+    ],
+    "ci_sharpe": [
+      -0.034,
+      0.013
+    ],
+    "blocks": 24,
+    "reps": 2000,
+    "seed": 20261117
+  },
+  "selftest": {
+    "threshold": 0.03,
+    "reps": 60,
+    "detect": {
+      "0.0": 0.0,
+      "0.025": 1.0,
+      "0.015": 1.0,
+      "0.03": 1.0,
+      "0.06": 1.0
+    }
+  },
+  "subs": {
+    "1934-1969": -0.024,
+    "1970-1999": -0.003,
+    "2000-2026": -0.001
+  },
+  "episodes": {
+    "1937-02~1938-06": {
+      "cand": -10.1,
+      "c0": -7.48,
+      "cand_mdd": -12.68,
+      "c0_mdd": -12.44,
+      "cand_stock": 0.353,
+      "c0_stock": 0.353,
+      "months": 17
+    },
+    "1973-01~1974-09": {
+      "cand": -2.87,
+      "c0": -12.46,
+      "cand_mdd": -10.12,
+      "c0_mdd": -12.84,
+      "cand_stock": 0.19,
+      "c0_stock": 0.19,
+      "months": 21
+    },
+    "1980-01~1981-09": {
+      "cand": 34.64,
+      "c0": 46.4,
+      "cand_mdd": -12.65,
+      "c0_mdd": -12.65,
+      "cand_stock": 0.929,
+      "c0_stock": 0.929,
+      "months": 21
+    },
+    "2007-10~2009-02": {
+      "cand": 1.14,
+      "c0": 1.59,
+      "cand_mdd": -11.89,
+      "c0_mdd": -11.5,
+      "cand_stock": 0.176,
+      "c0_stock": 0.176,
+      "months": 17
+    },
+    "2021-07~2023-10": {
+      "cand": 1.65,
+      "c0": -3.93,
+      "cand_mdd": -16.0,
+      "c0_mdd": -21.12,
+      "cand_stock": 0.75,
+      "c0_stock": 0.75,
+      "months": 28
+    }
+  },
+  "verdict": "미입증",
+  "checks_passed": "0/5",
+  "diag_lambda": {
+    "0.5": {
+      "d_sharpe": -0.01,
+      "d_cagr": -0.25,
+      "mean_long_share": 0.608
+    },
+    "1.0": {
+      "d_sharpe": -0.011,
+      "d_cagr": -0.27,
+      "mean_long_share": 0.47
+    },
+    "2.0": {
+      "d_sharpe": -0.013,
+      "d_cagr": -0.32,
+      "mean_long_share": 0.413
+    },
+    "4.0": {
+      "d_sharpe": -0.016,
+      "d_cagr": -0.36,
+      "mean_long_share": 0.387
+    },
+    "-1.0": {
+      "d_sharpe": -0.023,
+      "d_cagr": -0.49,
+      "mean_long_share": 0.753
+    }
+  },
+  "sleeve_only": {
+    "note": "주식 0, 채권 슬리브만 10년 보유했을 때의 성과(맥락용, 판정 아님).",
+    "ten_year_buy_hold": {
+      "cagr": 4.56,
+      "mdd": -25.84,
+      "vol": 5.62,
+      "sharpe": 0.234,
+      "calmar": 0.176,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30"
+    },
+    "three_month": {
+      "cagr": 3.36,
+      "mdd": -0.09,
+      "vol": 0.88,
+      "sharpe": null,
+      "calmar": 37.373,
+      "months": 1113,
+      "start": "1934-01-31",
+      "end": "2026-09-30"
+    }
+  }
+}

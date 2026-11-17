@@ -1,0 +1,260 @@
+{
+  "id": "q023_daily_timing",
+  "prereg": "TBD",
+  "eval": {
+    "main": [
+      "1971-01-31",
+      "2026-09-30"
+    ],
+    "half_a": [
+      "1971-01-31",
+      "1998-11-30"
+    ],
+    "half_b": [
+      "1998-12-31",
+      "2026-09-30"
+    ],
+    "subs": [
+      [
+        "1971-01-31",
+        "1989-12-31"
+      ],
+      [
+        "1990-01-31",
+        "2009-12-31"
+      ],
+      [
+        "2010-01-31",
+        "2026-09-30"
+      ]
+    ]
+  },
+  "threshold_d_sharpe": 0.03,
+  "cost_bps_oneway": 10.0,
+  "b1_cost_bps": 5.0,
+  "seed": 20261117,
+  "block_months": 24,
+  "boot_reps": 2000,
+  "sma_days": 252,
+  "judge_cell": "EXIT_0",
+  "books": {
+    "B0": {
+      "cagr": 11.32,
+      "mdd": -50.31,
+      "vol": 15.67,
+      "sharpe": 0.491,
+      "calmar": 0.225,
+      "months": 669,
+      "start": "1971-01-31",
+      "end": "2026-09-30"
+    },
+    "B1": {
+      "cagr": 9.47,
+      "mdd": -30.67,
+      "vol": 10.07,
+      "sharpe": 0.523,
+      "calmar": 0.309,
+      "months": 669,
+      "start": "1971-01-31",
+      "end": "2026-09-30"
+    },
+    "C0": {
+      "cagr": 14.2,
+      "mdd": -29.69,
+      "vol": 14.87,
+      "sharpe": 0.682,
+      "calmar": 0.478,
+      "months": 669,
+      "start": "1971-01-31",
+      "end": "2026-09-30"
+    }
+  },
+  "cells": {
+    "EXIT_0": {
+      "cagr": 12.7,
+      "mdd": -32.19,
+      "vol": 14.17,
+      "sharpe": 0.614,
+      "calmar": 0.395,
+      "months": 669,
+      "start": "1971-01-31",
+      "end": "2026-09-30",
+      "c0_cagr": 14.2,
+      "c0_mdd": -29.69,
+      "c0_sharpe": 0.682,
+      "d_cagr": -1.5,
+      "d_mdd": -2.5,
+      "d_sharpe": -0.068,
+      "exits": 72,
+      "p_cagr_le0": 0.954,
+      "p_sharpe_le0": 0.8535,
+      "boot": {
+        "p_cagr_le0": 0.954,
+        "p_sharpe_le0": 0.8535,
+        "sd_cagr": 0.932,
+        "sd_sharpe": 0.067,
+        "ci_cagr": [
+          -3.06,
+          -0.05
+        ],
+        "ci_sharpe": [
+          -0.183,
+          0.036
+        ],
+        "blocks": 24,
+        "reps": 2000,
+        "seed": 20261117
+      },
+      "half_a_d_sharpe": 0.011,
+      "half_b_d_sharpe": -0.156,
+      "judge": {
+        "d_sharpe_ge_0.030": false,
+        "d_cagr_ge_0": false,
+        "d_mdd_gt_0": false,
+        "p_sharpe_le0_lt_010": false,
+        "halves_both_positive": false
+      }
+    },
+    "EXIT_N2": {
+      "cagr": 13.22,
+      "mdd": -33.16,
+      "vol": 15.05,
+      "sharpe": 0.619,
+      "calmar": 0.399,
+      "months": 669,
+      "start": "1971-01-31",
+      "end": "2026-09-30",
+      "c0_cagr": 14.2,
+      "c0_mdd": -29.69,
+      "c0_sharpe": 0.682,
+      "d_cagr": -0.98,
+      "d_mdd": -3.47,
+      "d_sharpe": -0.063,
+      "exits": 35,
+      "p_cagr_le0": 0.976,
+      "p_sharpe_le0": 0.9595,
+      "boot": {
+        "p_cagr_le0": 0.976,
+        "p_sharpe_le0": 0.9595,
+        "sd_cagr": 0.543,
+        "sd_sharpe": 0.0387,
+        "ci_cagr": [
+          -1.91,
+          -0.16
+        ],
+        "ci_sharpe": [
+          -0.127,
+          -0.003
+        ],
+        "blocks": 24,
+        "reps": 2000,
+        "seed": 20261117
+      },
+      "half_a_d_sharpe": -0.04,
+      "half_b_d_sharpe": -0.086,
+      "judge": {
+        "d_sharpe_ge_0.030": false,
+        "d_cagr_ge_0": false,
+        "d_mdd_gt_0": false,
+        "p_sharpe_le0_lt_010": false,
+        "halves_both_positive": false
+      }
+    }
+  },
+  "validation": {
+    "no_exit_reconstruction": {
+      "corr_vs_monthly_c0": 0.999998,
+      "max_abs_diff": 0.000167,
+      "note": "일별 경로 복원이 월별 r_stock을 되살리는지 확인. 최대차가 0.0005 이하여야 한다. 차이가 나면 복원 방식이 틀린 것이라 판정을 신뢰하지 않는다."
+    }
+  },
+  "judge": {
+    "d_sharpe_ge_0.030": false,
+    "d_cagr_ge_0": false,
+    "d_mdd_gt_0": false,
+    "p_sharpe_le0_lt_010": false,
+    "halves_both_positive": false
+  },
+  "judge_stats": {
+    "p_cagr_le0": 0.954,
+    "p_sharpe_le0": 0.8535,
+    "sd_cagr": 0.932,
+    "sd_sharpe": 0.067,
+    "ci_cagr": [
+      -3.06,
+      -0.05
+    ],
+    "ci_sharpe": [
+      -0.183,
+      0.036
+    ],
+    "blocks": 24,
+    "reps": 2000,
+    "seed": 20261117
+  },
+  "selftest": {
+    "threshold": 0.03,
+    "reps": 60,
+    "detect": {
+      "0.0": 0.117,
+      "0.025": 1.0,
+      "0.015": 1.0,
+      "0.03": 1.0,
+      "0.06": 1.0
+    }
+  },
+  "subs": {
+    "1971-1989": 0.005,
+    "1990-2009": -0.13,
+    "2010-2026": -0.108
+  },
+  "episodes": {
+    "1987-09~1987-12": {
+      "cand": -10.43,
+      "c0": -20.73,
+      "cand_mdd": -12.53,
+      "c0_mdd": -22.59,
+      "cand_stock": 0.5,
+      "c0_stock": 0.5,
+      "months": 4
+    },
+    "2007-10~2009-02": {
+      "cand": 4.96,
+      "c0": 1.59,
+      "cand_mdd": -8.57,
+      "c0_mdd": -11.5,
+      "cand_stock": 0.176,
+      "c0_stock": 0.176,
+      "months": 17
+    },
+    "2020-02~2020-04": {
+      "cand": -7.44,
+      "c0": -28.41,
+      "cand_mdd": 0.0,
+      "c0_mdd": -19.95,
+      "cand_stock": 1.0,
+      "c0_stock": 1.0,
+      "months": 3
+    },
+    "2022-01~2022-10": {
+      "cand": -32.19,
+      "c0": -21.12,
+      "cand_mdd": -20.08,
+      "c0_mdd": -13.94,
+      "cand_stock": 0.45,
+      "c0_stock": 0.45,
+      "months": 10
+    },
+    "2018-09~2018-12": {
+      "cand": -6.06,
+      "c0": -6.47,
+      "cand_mdd": -9.94,
+      "c0_mdd": -11.3,
+      "cand_stock": 1.125,
+      "c0_stock": 1.125,
+      "months": 4
+    }
+  },
+  "verdict": "미입증",
+  "checks_passed": "0/5"
+}
