@@ -41,13 +41,18 @@ def build() -> tuple[pd.DataFrame, dict]:
     tb["observation_date"] = pd.to_datetime(tb["observation_date"])
     tb["observation_date"] = tb["observation_date"] + pd.offsets.MonthEnd(0)
     tb = tb.set_index("observation_date")["TB3MS"].astype(float)
-    d = base.join(tb.rename("tb3ms"), how="inner")
+    # C0의 12개월 SMA 워밍업이 1926-07부터 서도록 1920-01부터 남긴다(금리차는 1934-01부터).
+    # 워밍업을 q020과 똑같이 맞춰야 C0 재현이 소수 셋째 자리까지 맞는다.
+    d = base.join(tb.rename("tb3ms"), how="left")
+    d = d.loc["1920-01-31":]
     d["spread"] = d["gs10"] - d["tb3ms"]
 
     chk: dict = {
         "rows": int(len(d)),
         "first": str(d.index[0].date()),
         "last": str(d.index[-1].date()),
+        "spread_first": str(d["spread"].dropna().index[0].date()),
+        "spread_months": int(d["spread"].notna().sum()),
         "spread_min": round(float(d["spread"].min()), 2),
         "spread_max": round(float(d["spread"].max()), 2),
         "tb3ms_sha256": sha(TB3),

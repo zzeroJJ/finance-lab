@@ -1,7 +1,9 @@
 {
-  "rows": 1114,
-  "first": "1934-01-31",
+  "rows": 1282,
+  "first": "1920-01-31",
   "last": "2026-10-31",
+  "spread_first": "1934-01-31",
+  "spread_months": 1114,
   "spread_min": -2.65,
   "spread_max": 4.42,
   "tb3ms_sha256": "44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d",
@@ -27,5 +29,5 @@
     "neg_share": 0.11,
     "stock_missing": 0
   },
-  "out_sha256": "c6fd764321f40056d59c8394b5d5d5399d333d9e3f0e458af52a96c256705aa2"
+  "out_sha256": "90e4517a1c30c542286a0ff7119d545304f1117afd1b12cb5444667660f866f7"
 }

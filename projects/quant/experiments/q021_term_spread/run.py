@@ -120,9 +120,10 @@ def zscore_of(raw: pd.Series, kind: str, win: int = 120, minp: int = 60) -> pd.S
 
 
 def cand(d: pd.DataFrame, lam: float, kind: str, win: int = 120) -> tuple[pd.DataFrame, pd.Series]:
+    """신호가 아직 없는 달(f NaN)은 틸트 없이 m=1.0으로 둔다(현금으로 비우지 않는다)."""
     f = zscore_of(d["spread"], kind, win)
-    m = (1.0 + lam * f).clip(lower=0.0, upper=1.5).where(f.notna())
-    return weights_by_stock(m.shift(1)), f
+    m = (1.0 + lam * f).clip(lower=0.0, upper=1.5).where(f.notna(), 1.0)
+    return weights_by_stock(m.shift(1).fillna(1.0)), f
 
 
 def c0l_series(r_c0: pd.Series, d: pd.DataFrame, w_c0: pd.DataFrame, w_v: pd.DataFrame,
@@ -304,7 +305,8 @@ def main() -> None:
 
     # 재현 점검: C0는 q020과 같은 구성이라 1926~ 수치가 같아야 한다.
     out["validation"] = {
-        "q020_C0_full": {"target": {"cagr": 15.21, "mdd": -58.11, "note": "q020 result.json books.C0"},
+        "q020_C0_full": {"target": {"cagr": 13.62, "mdd": -58.13, "sharpe": 0.655, "months": 1203,
+                                    "note": "q020 result.json books.C0 (1926-07-31~2026-09-30)"},
                          "mine_C0": metrics(r_c0, rf, "1926-07-31", "2026-09-30")},
         "q019_C0_2000": {"target": {"cagr": 12.69, "mdd": -29.69, "vol": 14.42, "months": 321},
                          "mine_C0": metrics(r_c0, rf, "2000-01-31", "2026-09-30")},
