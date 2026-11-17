@@ -122,7 +122,7 @@ def main():
     out = dict(
         experiment="e340_e80_round_rank_b1",
         prereg="projects/astro/prereg.md e340 절",
-        window="1928-12-30~2026-10-22 (S&P 일 로그수익 수익일 24,819)",
+        window="1928-01-03~2026-10-22 (S&P 일 로그수익 수익일 24,819, 등록 정본 시작 1927-12-30)",
         n_keys=int(ok.sum()),
         orig_spearman_fit_hold=ORIG,
         rho_20261116_plain=RHO_20261116,

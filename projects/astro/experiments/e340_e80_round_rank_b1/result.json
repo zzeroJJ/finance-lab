@@ -1,0 +1,53 @@
+{
+ "experiment": "e340_e80_round_rank_b1",
+ "prereg": "projects/astro/prereg.md e340 절",
+ "window": "1928-01-03~2026-10-22 (S&P 일 로그수익 수익일 24,819, 등록 정본 시작 1927-12-30)",
+ "n_keys": 363,
+ "orig_spearman_fit_hold": 0.14767520606583734,
+ "rho_20261116_plain": 0.15700759557736862,
+ "rho_plain_now": 0.15700759557736862,
+ "rho_rounded12": 0.15447628700819202,
+ "rounding": "np.round(x, 12) (은행가 반올림)",
+ "rank_method": "average",
+ "f": 0.046054318280907544,
+ "f_threshold": 1e-09,
+ "noise": {
+  "seed": 340101,
+  "n": 200,
+  "sigma": 1e-13,
+  "rounded12_min": 0.14563425705343142,
+  "rounded12_max": 0.16404471349032895,
+  "rounded12_width": 0.018410456436897538,
+  "plain_min": 0.13415339055720774,
+  "plain_max": 0.17102987419411328,
+  "seed340102_rounded12_min": 0.14223181715214456,
+  "seed340102_rounded12_max": 0.1660780808273945
+ },
+ "ties": {
+  "pairs_before": 5587,
+  "unique_before": 123,
+  "pairs_after": 7234,
+  "unique_after": 100
+ },
+ "checks": {
+  "결정성": true,
+  "회귀(반올림 전 0.15700759557736862와 1e-12 이내)": true,
+  "반올림 뒤 동점 쌍이 늘었다": true,
+  "안정성(잡음 200회 범위 0)": false
+ },
+ "verdict": "판별 불가(구간 보고)",
+ "versions": {
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.1"
+ },
+ "code": {
+  "run_round_sha256": "9c181ef0d5778f5bce4e0b523d5421d863fbd19b38b660ab6a457d729a0cb613",
+  "source": {
+   "run.py": "962d5af93e1a6cd9",
+   "result.json": "e8c71bbc3c5702c1",
+   "PREREG.md": "42dc0c734ce79d56"
+  }
+ }
+}
