@@ -23,7 +23,7 @@
 | [q017_credit_spread](#q017_credit_spread) | 신용 스프레드 코어: Baa−10년 스프레드 z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `91c2c87` (2026-11-17 16:47) | 완료 (미입증: 신호 예측력 0, 대공황·2008에서 노출 확대) | [results.md](experiments/q017_credit_spread/results.md) |
 | [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `8839d88` (2026-11-17 17:06) | 완료 (미입증: 신호는 살아 있고 동일가중은 이기지만 문턱·C0L 미달) | [results.md](experiments/q018_sector_rotation/results.md) |
 | [q019_live_overlay](#q019_live_overlay) | 라이브 신호를 C0에 얹기: 업종 모멘텀 틸트 × VRP 게이트 (2×2, N=4) | `e39f32e` (2026-11-17 22:26) | 완료 (미입증: 다섯 조건 전부 미달, MDE 0.239로 판정 불가) | [results.md](experiments/q019_live_overlay/results.md) |
-| [q020_continuous_trend](#q020_continuous_trend) | 추세 코어의 연속 노출: 이진 SMA12 신호를 연속 f로 바꾸는 판 (λ 2 × σ창 2, N=4) | `096e285` (2026-11-17 22:40) | 사전등록 | TBD |
+| [q020_continuous_trend](#q020_continuous_trend) | 추세 코어의 연속 노출: 이진 SMA12 신호를 연속 f로 바꾸는 판 (λ 2 × σ창 2, N=4) | `096e285` (2026-11-17 22:40) | 완료 (미입증) | [results.md](experiments/q020_continuous_trend/results.md) |
 
 ---
 
@@ -1987,6 +1987,10 @@ DSR은 쓰지 않는다. N = 4이고 네 칸이 같은 신호의 파라미터 �
 
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: `096e285` (2026-11-17 22:40 KST).
-- 실행 일시: (실행 뒤 기입)
-- 결과: (실행 뒤 기입)
+- 사전등록 커밋: `096e285` (2026-11-17 22:40 KST). 목차 해시 기입 커밋 `8da2b22`.
+- 실행 일시: 2026-11-17 22:42 KST (엔진 `/home/rakazo/venv/bin/python`, numpy·pandas).
+- `data_hashes`: q013 캐시 `experiments/q013_long_sample_trend/data_monthly.csv` sha256 `766035594c9f8a6a9ffe438b264302f2badece49aafb669e05580bb9a8e6ef2a`(사본 동일, `data_check.json`). 원자료는 Shiller 월별 + FF 월별 Mkt-RF·RF(시장 수익 계열만).
+- `code_commit`: `experiments/q020_continuous_trend/build_data.py`, `run.py`(결과 커밋에 포함).
+- 시드 확인: 20261117 (부트스트랩 2,000회, 자기검정 60회 × 4개 효과).
+- 결과: 미입증. T_L20_EXP 10.77/−46.08/0.601 대 C0L 12.15/−50.76/0.655, ΔCAGR −1.38%p, ΔMDD +4.68%p, ΔSharpe −0.054, p(ΔCAGR≤0) 0.995, 반쪽 −0.073/−0.051. 다섯 조건 중 c3만 충족. 상세는 `results.md`.
+- 실행 중 고친 코드 결함 2건과 재현 목표 오류 1건은 `results.md` §6에 적었다(§1~§7 불변, 판정 기준 변경 없음).

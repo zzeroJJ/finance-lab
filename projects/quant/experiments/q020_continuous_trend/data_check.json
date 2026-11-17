@@ -1,0 +1,6 @@
+{
+  "src": "experiments/q013_long_sample_trend/data_monthly.csv",
+  "src_sha256": "766035594c9f8a6a9ffe438b264302f2badece49aafb669e05580bb9a8e6ef2a",
+  "dst_sha256": "766035594c9f8a6a9ffe438b264302f2badece49aafb669e05580bb9a8e6ef2a",
+  "bytes": 248329
+}

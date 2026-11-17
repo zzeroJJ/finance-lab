@@ -84,7 +84,7 @@ def simulate(w: pd.DataFrame, d: pd.DataFrame, bps: float = COST_BPS) -> pd.Seri
 def weights_by_stock(s: pd.Series) -> pd.DataFrame:
     s = s.clip(lower=0.0)
     bond = (1.0 - s).clip(lower=0.0, upper=1.0)
-    cash = -(1.0 - s).clip(upper=0.0)
+    cash = (1.0 - s).clip(upper=0.0)  # 1.5배면 -0.5(차입), 0이면 0
     return pd.DataFrame({"stock": s, "bond": bond, "cash": cash})
 
 
@@ -280,15 +280,18 @@ def main() -> None:
     out["books"]["B1"] = metrics(r_b1, rf)
     out["books"]["C0"] = metrics(r_c0, rf)
 
-    # 재현 점검: q013 C0L post(1990-01~2026-08) = 13.45 / -29.65 / 14.06, k = 1/평균주식비중
-    vlo, vhi = "1990-01-31", "2026-08-31"
-    k_v = 1.0 / float(c0_w["stock"].loc[vlo:vhi].mean())
-    r_check = r_c0 + (k_v - 1.0) * (r_c0 - d["fund"])
-    mc = metrics(r_check, rf, vlo, vhi)
+    # 재현 점검: q013의 C0L은 EY 북(추세 코어 + EY 1.5배)이라 내 C0와 같은 구성이다.
+    # q019 C0는 2000-01-31~2026-09-30에서 12.69 / -29.69 / vol 14.42.
+    v_rf = rf
     out["validation"] = {
-        "target": {"cagr": 13.45, "mdd": -29.65, "vol": 14.06, "source": "q013 table C0L post"},
-        "mine": mc, "k": round(k_v, 4),
-        "note": "q013 C0L은 B0(주식 1.0) 기준 노출 맞춤. 내 하네스가 같은 값을 내면 C0·비용·조달 규칙이 일치한다.",
+        "q013_C0L_pre": {"target": {"cagr": 13.46, "mdd": -58.11},
+                         "mine_C0": metrics(r_c0, v_rf, "1926-07-31", "1989-12-31")},
+        "q013_C0L_post": {"target": {"cagr": 13.45, "mdd": -29.65},
+                          "mine_C0": metrics(r_c0, v_rf, "1990-01-31", "2026-08-31")},
+        "q019_C0": {"target": {"cagr": 12.69, "mdd": -29.69, "vol": 14.42, "months": 321},
+                    "mine_C0": metrics(r_c0, v_rf, "2000-01-31", "2026-09-30")},
+        "note": "q013 C0L과 q019 C0는 같은 EY 북이다. 수익 계열은 q013 캐시를 그대로 쓰고, "
+                "차이는 비용·조달 규칙과 채권 계열 캐시 판본에서 온다.",
     }
 
     for name, lam, kind, win in CELLS:
@@ -325,7 +328,8 @@ def main() -> None:
                 "d_return_persist": persistence(r_v.loc[sl] - r_l.loc[sl]),
             }
             eq = (1 + r_v.loc[sl]).cumprod()
-            trough = eq.idxmin()
+            dd = eq / eq.cummax() - 1.0
+            trough = dd.idxmin()
             peak = eq.loc[:trough].idxmax()
             out["judge"]["worst"] = {
                 "peak": str(peak.date()), "trough": str(trough.date()),
