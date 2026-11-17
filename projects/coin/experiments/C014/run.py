@@ -76,35 +76,37 @@ def pair_z(L, i, j, t0, t1):
 
 
 def pair_pnl(L, R, i, j, beta, z, thr):
-    """z 경로에서 진입·청산 상태기계를 돌려 (일별 손익, 회전)을 만든다."""
+    """z 경로에서 진입·청산 상태기계를 돌려 (일별 손익, 회전, 보유 여부)을 만든다.
+
+    t일 종가에 내린 결정은 t+1일 수익부터 먹는다. 그래서 손익은 직전 결정의
+    포지션으로 계산한다(당일 수익을 신호와 겹쳐 먹는 순환을 막는다).
+    """
     idx = z.index
-    pos = 0.0
     held = 0
     out, turn, live = [], [], []
     w_i, w_j = 1.0 / (1 + beta), beta / (1 + beta)
-    prev_w = (0.0, 0.0)
+    prev_pos = 0.0
     for t in idx:
         zi = z.loc[t]
-        if not np.isfinite(zi):
-            out.append(0.0)
-            turn.append(0.0)
-            live.append(0.0)
-            continue
-        if pos == 0.0:
-            if zi <= -thr:
-                pos, held = 1.0, 0  # 스프레드가 낮다: i 롱 / j 숏
-            elif zi >= thr:
-                pos, held = -1.0, 0
-        else:
-            held += 1
-            if abs(zi) < EXIT_Z or held >= MAX_HOLD:
-                pos = 0.0
-        cur = (pos * w_i, -pos * w_j)
-        turn.append(abs(cur[0] - prev_w[0]) + abs(cur[1] - prev_w[1]))
-        prev_w = cur
+        pos = prev_pos
+        if np.isfinite(zi):
+            if prev_pos == 0.0:
+                if zi <= -thr:
+                    pos, held = 1.0, 0
+                elif zi >= thr:
+                    pos, held = -1.0, 0
+            else:
+                held += 1
+                if abs(zi) < EXIT_Z or held >= MAX_HOLD:
+                    pos, held = 0.0, 0
+        # 직전 결정으로 보유한 포지션의 오늘 손익
+        cur = (prev_pos * w_i, -prev_pos * w_j)
+        nxt = (pos * w_i, -pos * w_j)
+        turn.append(abs(nxt[0] - cur[0]) + abs(nxt[1] - cur[1]))
+        live.append(1.0 if prev_pos != 0.0 else 0.0)
         pnl = cur[0] * R.loc[t, i] + cur[1] * R.loc[t, j]
         out.append(0.0 if not np.isfinite(pnl) else pnl)
-        live.append(1.0 if pos != 0.0 else 0.0)
+        prev_pos = pos
     return np.array(out), np.array(turn), np.array(live)
 
 
