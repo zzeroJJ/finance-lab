@@ -1,6 +1,6 @@
 {
   "id": "q021_term_spread",
-  "prereg": "fbdad05",
+  "prereg": "b63644d",
   "eval": {
     "main": [
       "1953-01-31",
@@ -635,5 +635,6 @@
     "underpowered_rule": "자기검정 검출률(0.05 주입) < 0.5 이면 미달을 판정 불가로 적는다",
     "label": "미입증"
   },
-  "run_note": "v1(inner join 1934-01 시작, 워밍업 0수익)에서 워밍업 절단을 고쳐 v2/v3로 다시 돌렸다. 판정 구간 수치는 v1과 같다. results.md §6 참조."
+  "run_note": "v1(inner join 1934-01 시작, 워밍업 0수익)에서 워밍업 절단을 고쳐 v2/v3로 다시 돌렸다. 판정 구간 수치는 v1과 같다. results.md §6 참조.",
+  "prereg_note": "rebase 뒤 해시 정정(fbdad05 -> b63644d), 내용 동일"
 }

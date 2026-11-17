@@ -1,7 +1,7 @@
 # q021_term_spread — 장단기 금리차 국면을 C0 주식 노출에 얹는 판 (λ 0.35·0.70 × z창 확장·롤링120, N=4)
 
 - 실험 ID: `q021_term_spread`
-- 사전등록: `fbdad05` (2026-11-17 23:05 KST) — `projects/quant/prereg.md` §q021_term_spread
+- 사전등록: `b63644d` (2026-11-17 23:05 KST) — `projects/quant/prereg.md` §q021_term_spread
 - 실행 커밋: 이 커밋
 - 실행 일시: 2026-11-17 23:14 KST
 - 창 끝: **2026-09-30**

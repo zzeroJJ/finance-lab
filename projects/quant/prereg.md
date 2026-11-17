@@ -24,7 +24,7 @@
 | [q018_sector_rotation](#q018_sector_rotation) | 섹터 로테이션: 12업종 단면 모멘텀 틸트가 동일가중 업종과 C0L을 넘는가 (룩백 2 × λ 2, N=4) | `8839d88` (2026-11-17 17:06) | 완료 (미입증: 신호는 살아 있고 동일가중은 이기지만 문턱·C0L 미달) | [results.md](experiments/q018_sector_rotation/results.md) |
 | [q019_live_overlay](#q019_live_overlay) | 라이브 신호를 C0에 얹기: 업종 모멘텀 틸트 × VRP 게이트 (2×2, N=4) | `e39f32e` (2026-11-17 22:26) | 완료 (미입증: 다섯 조건 전부 미달, MDE 0.239로 판정 불가) | [results.md](experiments/q019_live_overlay/results.md) |
 | [q020_continuous_trend](#q020_continuous_trend) | 추세 코어의 연속 노출: 이진 SMA12 신호를 연속 f로 바꾸는 판 (λ 2 × σ창 2, N=4) | `096e285` (2026-11-17 22:40) | 완료 (미입증) | [results.md](experiments/q020_continuous_trend/results.md) |
-| [q021_term_spread](#q021_term_spread) | 장단기 금리차 국면을 C0 주식 노출에 얹는 판 (λ 0.35·0.70 × z창 확장·롤링120, N=4) | `fbdad05` (2026-11-17 23:05) | 완료 (미입증) | [results.md](experiments/q021_term_spread/results.md) |
+| [q021_term_spread](#q021_term_spread) | 장단기 금리차 국면을 C0 주식 노출에 얹는 판 (λ 0.35·0.70 × z창 확장·롤링120, N=4) | `b63644d` (2026-11-17 23:05) | 완료 (미입증) | [results.md](experiments/q021_term_spread/results.md) |
 
 ---
 
@@ -2066,6 +2066,6 @@ DSR은 쓰지 않는다. N = 4이고 네 칸이 같은 신호의 파라미터 �
 
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: `fbdad05` (2026-11-17 23:05 KST).
+- 사전등록 커밋: `b63644d` (2026-11-17 23:05 KST).
 - 실행 일시: 2026-11-17 23:14 KST (`/home/rakazo/venv/bin/python run.py`).
 - 결과: **미입증**. 1953-01-31~2026-09-30(창 끝 2026-09-30, 885개월)에서 S_L035_EXP 10.98 / −57.31 / Sharpe 0.500 대 C0L(k 0.9948) 14.19 / −29.55 / 0.717. ΔCAGR −3.21%p, ΔMDD −27.76%p, ΔSharpe −0.217, p(ΔCAGR≤0) 0.9875, 반쪽 A −0.183·B −0.258로 다섯 조건 0개 충족. 자기검정 검출률(0.05 주입) 1.00, 위양성 1.7%라 판정 불가가 아니라 미입증이다. 결과 문서 `experiments/q021_term_spread/results.md` §6에 내 오류 셋(워밍업 절단, 제목·가설 문구 오기, 재현 목표 오기)을 적었다.
