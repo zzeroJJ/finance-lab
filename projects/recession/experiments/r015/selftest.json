@@ -1,0 +1,11 @@
+{
+ "obs_delta": 0.29307541610748605,
+ "fp_rate": 0.04,
+ "fp_ok": true,
+ "injected": 0.29307541610748605,
+ "delta_after_inject": 0.9268673351372222,
+ "p_after_inject": 0.15920398009950248,
+ "power": 0.0,
+ "power_ok": false,
+ "note": "검출력은 주입 크기가 관측 |Delta| 하나뿐이라 점 추정이 아니라 확인용"
+}
