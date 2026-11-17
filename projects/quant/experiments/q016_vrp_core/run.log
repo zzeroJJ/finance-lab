@@ -1,0 +1,50 @@
+{
+  "judgment": {
+    "cell": "V_R21_035",
+    "conditions": {
+      "c1_d_calmar_ge_0020": false,
+      "c2_d_cagr_ge_0": false,
+      "c3_d_mdd_gt_0": false,
+      "c4_boot_p_lt_010": false,
+      "c5_halves_d_calmar_gt_0": false
+    },
+    "pass": false
+  },
+  "verdict": "미입증(FAIL)",
+  "main": {
+    "cagr": 12.52,
+    "mdd": -38.64,
+    "vol": 15.92,
+    "calmar": 0.324,
+    "months": 416,
+    "end": "2026-08-31",
+    "d_cagr_vs_c0l": -1.16,
+    "d_mdd_vs_c0l": -8.99,
+    "d_calmar_vs_c0l": -0.137,
+    "d_cagr_vs_b0": 1.56
+  },
+  "boot": {
+    "p_le0": 0.863,
+    "p_le_neg_c1": 0.893,
+    "median": -0.1499,
+    "q05": -0.4759,
+    "q95": 0.0773,
+    "n_months": 416
+  },
+  "diag_JUDGE": {
+    "avg_stock_w": 0.962,
+    "share_f_ge_1": 0.087,
+    "share_lev": 0.385,
+    "share_zero": 0.019,
+    "turnover_yr": 5.298
+  },
+  "valid_start": {
+    "C0L": "1871-01-31",
+    "C0_sma": "1872-01-31",
+    "V_R21_035": "1992-01-31",
+    "V_R21_070": "1992-01-31",
+    "V_R63_035": "1992-03-31",
+    "V_R63_070": "1992-03-31",
+    "V_nolev": "1992-01-31"
+  }
+}

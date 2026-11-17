@@ -1,0 +1,19 @@
+{
+  "rows": 1870,
+  "first": "1871-01-31",
+  "last": "2026-10-31",
+  "stock_first": "1926-07-31",
+  "stock_last": "2026-09-30",
+  "vix_first": "1990-01-31",
+  "vix_last": "2026-10-31",
+  "vix_months": 442,
+  "vix_days_filled_on_spx_calendar": 24,
+  "vix_extra_dates_dropped": 34,
+  "vrp21_mean": 0.01134,
+  "vrp21_sd": 0.03989,
+  "vrp21_first": "1990-01-31",
+  "vrp21_q05": -0.01346,
+  "vrp21_q95": 0.04802,
+  "vrp21_corr_vix": 0.6971,
+  "stock_cagr_1992_2026_08": 10.96
+}

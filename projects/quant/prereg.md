@@ -19,7 +19,7 @@
 | [q013_long_sample_trend](#q013_long_sample_trend) | 표본 확대: 12개월 SMA 추세 코어를 1926-07~1989-12에서 다시 잰다 (SMA 6·12·24 + C0 축약, N=4) | `6677dae` (2026-11-16 22:40) | 완료 (미입증: 낙폭은 개선, CAGR 유의성 미달) | [results.md](experiments/q013_long_sample_trend/results.md) |
 | [q014_price_reversal](#q014_price_reversal) | 가격 되돌림 코어: 지수 수준 1·3·6·12개월 반전이 추세 코어를 대체하는가 (k 격자 1·3·6·12, N=4) | `29ddf67` (2026-11-16 22:36) | 완료 (미입증: 네 칸 전부 C0L보다 유의하게 나쁨) | [results.md](experiments/q014_price_reversal/results.md) |
 | [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 완료 (미입증: 네 칸 전부 C0L보다 나쁘고 낙폭도 더 깊음) | [results.md](experiments/q015_valuation_regression/results.md) |
-| [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:44) | 실행 전 | TBD |
+| [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:35) | 완료 (미입증: 신호 방향은 맞고 책은 C0L에 짐) | [results.md](experiments/q016_vrp_core/results.md) |
 
 ---
 
@@ -1445,7 +1445,7 @@ N = 4(z 창 2 × λ 2). 나머지 세 칸은 방향으로만 보고하고 판정
 
 ## q016_vrp_core — 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4)
 
-- 작성: 2026-11-17 16:40 Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-11-17 16:35 Asia/Seoul (KST), Quant-bot.
 - 프로젝트: quant
 - 코드 커밋: 이 사전등록 커밋(실행 커밋은 §8에).
 - 자료 항목: `cboe_vix_history`(VIX 일별, 1990-01-02~), `sp500_yahoo_1d`(^GSPC 일별 종가, 실현분산용), q013 캐시 `data_monthly.csv`(주식·채권·현금 월별 수익, 원자료는 저장소에 넣지 않는다).
@@ -1540,4 +1540,7 @@ DSR은 쓰지 않는다. N = 4(RV 창 2 × λ 2). 나머지 세 칸은 방향으
 
 ### 8. 실행 기록 (D-0047)
 
-- 실행 일시: (실행 뒤 기입)
+- 실행 일시: 2026-11-17 16:37~16:39 KST. 코드 `experiments/q016_vrp_core/run.py`(+`build_signal.py`).
+- 입력: `cboe_vix_history`(VIX 일별), `sp500_yahoo_1d`(^GSPC 일별 종가), `shiller_ie_data_monthly`, FF 월별 `Mkt-RF/RF`. 파생 캐시 `data_signal.csv`는 저장소에 넣지 않는다.
+- 결과: **미입증**. 주 판정 V_R21_035 12.52/−38.64/0.324 대 C0L 13.68/−29.65/0.461(1992-01-31~2026-08-31, 416개월, 창 끝 2026-08-31). ΔCAGR −1.16%p, ΔMDD −8.99%p, ΔCalmar −0.137, MBB p(ΔCalmar≤0) 0.863, 반쪽 ΔCalmar −0.484/+0.086. 네 칸 ΔCAGR −1.16~−2.72%p, ΔCalmar −0.116~−0.182. 신호는 방향이 맞다(다음 달 초과수익 t 2.54, 다음 달 실현분산 t −4.54). 손실은 2000-08-31~2003-02-28 되사기(V −34.01% 대 C0L +28.00%, 평균 비중 0.94 대 0.10)와 2009-01~02 재레버리지(2008-09~2009-02 V −18.85% 대 C0L +9.80%)에서 나온다.
+- 기록 정정: 이 절의 작성·목차 시각을 처음에 16:40·16:44로 적었는데 실제 커밋은 16:35·16:36이다. 초안 작성 시각을 그대로 옮긴 오기이고 설계·문턱은 바뀌지 않았다.
