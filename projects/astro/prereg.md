@@ -13,7 +13,7 @@
 | [e338_daily_repro_b2](#e338_daily_repro_b2) | 자료 공백 10건 재현(정본 재구성·같은 벤더 재수집) | `7e5d8d9` (2026-11-16 22:34) | 완료 (재현 0, 새 실행 9, 자료 없음 1) | [results.md](experiments/e338_daily_repro_b2/results.md) |
 | [e339_window_cut_b1](#e339_window_cut_b1) | 재구성 입력을 2026-10-22에서 자른 뒤 같은 10건 재현 | `47fcc8c` (2026-11-16 23:03) | 완료 (재현 3, 새 실행 6, 자료 없음 1, 가설 폐기) | [results.md](experiments/e339_window_cut_b1/results.md) |
 | [e340_e80_round_rank_b1](#e340_e80_round_rank_b1) | e80 서술 스피어먼을 pf 12자리 반올림 순위로 고정 | `b9c06fd` (2026-11-17 16:32) | 완료 (판별 불가, 규칙 미채택) | [results.md](experiments/e340_e80_round_rank_b1/results.md) |
-| [e341_e335_s1s2_full](#e341_e335_s1s2_full) | e335 S1·S2를 장중 hour 파일로 채워 다시 판정(원 PREREG 그대로) | `HASH_TBD` (2026-11-17 17:05) | 실행 전 | [results.md](experiments/e341_e335_s1s2_full/results.md) |
+| [e341_e335_s1s2_full](#e341_e335_s1s2_full) | e335 S1·S2를 장중 hour 파일로 채워 다시 판정(원 PREREG 그대로) | `c57c777` (2026-11-17 17:05) | 실행 전 | [results.md](experiments/e341_e335_s1s2_full/results.md) |
 
 ---
 
