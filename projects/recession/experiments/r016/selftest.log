@@ -1,0 +1,10 @@
+obs_dsr          0.38856820162149164
+fp_rate          0.0
+fp_ok            False
+null_dsr_mean    -0.05081371100763509
+null_dsr_sd      0.05310935932376977
+inject_size      0.38856820162149164
+power            1.0
+power_ok         True
+reps             300
+boot             400

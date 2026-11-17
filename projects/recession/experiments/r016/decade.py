@@ -89,17 +89,64 @@ def events(f):
     return out
 
 
-def weights(f):
+def weights(f, mode="MA", hold=12, flip=5.0):
+    """상태 기계로 보유 가중치를 만든다. 룩어헤드 없음.
+
+    규약: t월 종가로 아는 상태가 t+1월 가중치를 정한다.
+    - 하락 이탈(직전달 f>=0, 이번달 f<0) 상태가 t 에 현금이 되면 t+1월부터 w=0.
+    - 현금 중 f_t >= 0 이면 t+1월부터 w=1 (mode="MA"). FIX12 는 이탈 후 hold 개월,
+      FLIP 은 f_t >= flip 에서 복귀.
+    - 현금 중 재이탈은 무시한다(r013 규약).
+    """
+    n = len(f)
+    w = np.ones(n)
+    state = 1
+    since = 0
+    for t in range(n):
+        ft = f[t]
+        if np.isnan(ft):
+            if t + 1 < n:
+                w[t + 1] = state
+            continue
+        if state == 1:
+            if t > 0 and not np.isnan(f[t - 1]) and f[t - 1] >= 0.0 and ft < 0.0:
+                state = 0
+                since = t
+        else:
+            if mode == "MA":
+                if ft >= 0.0:
+                    state = 1
+            elif mode == "FLIP":
+                if ft >= flip:
+                    state = 1
+            else:
+                if t - since >= hold:
+                    state = 1
+        if t + 1 < n:
+            w[t + 1] = state
+    return w
+
+
+def weights_lookahead(f, mode="MA", hold=12, flip=5.0):
+    """[참고] 사후 진단용: r013~r016 초안이 쓴 규약. 복귀 판정 달의 수익률까지 현금으로 둔다.
+
+    f_t 는 t월 종가로 알므로 t월 수익률에 쓰면 룩어헤드다. 두 규약의 차이를 재서 적는다.
+    """
     n = len(f)
     w = np.ones(n)
     for i in events(f):
         if w[i] != 1.0:
             continue
-        w[i + 1:i + 1 + 1] = 0.0
-        j = i + 1
-        while j < n and (np.isnan(f[j]) or f[j] < 0.0):
-            w[j] = 0.0
-            j += 1
+        if mode == "FIX12":
+            k = min(i + 13, n)
+        else:
+            thr = 0.0 if mode == "MA" else flip
+            k = n
+            for j in range(i + 1, n):
+                if not np.isnan(f[j]) and f[j] >= thr:
+                    k = j + 1
+                    break
+        w[i + 1:k] = 0.0
     return w
 
 
