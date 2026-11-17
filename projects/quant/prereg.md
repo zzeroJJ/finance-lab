@@ -19,7 +19,7 @@
 | [q013_long_sample_trend](#q013_long_sample_trend) | 표본 확대: 12개월 SMA 추세 코어를 1926-07~1989-12에서 다시 잰다 (SMA 6·12·24 + C0 축약, N=4) | `6677dae` (2026-11-16 22:40) | 완료 (미입증: 낙폭은 개선, CAGR 유의성 미달) | [results.md](experiments/q013_long_sample_trend/results.md) |
 | [q014_price_reversal](#q014_price_reversal) | 가격 되돌림 코어: 지수 수준 1·3·6·12개월 반전이 추세 코어를 대체하는가 (k 격자 1·3·6·12, N=4) | `29ddf67` (2026-11-16 22:36) | 완료 (미입증: 네 칸 전부 C0L보다 유의하게 나쁨) | [results.md](experiments/q014_price_reversal/results.md) |
 | [q015_valuation_regression](#q015_valuation_regression) | 밸류에이션 회귀 코어: log CAPE z로 주식 비중을 정하는 판 (z창 2 × λ 2, N=4) | `3bb5829` (2026-11-16 23:03) | 완료 (미입증: 네 칸 전부 C0L보다 나쁘고 낙폭도 더 깊음) | [results.md](experiments/q015_valuation_regression/results.md) |
-| [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | TBD (2026-11-17 16:40) | 실행 전 | TBD |
+| [q016_vrp_core](#q016_vrp_core) | 분산위험프리미엄 코어: 내재분산과 실현분산의 격차로 주식 비중을 정하는 판 (RV 창 2 × λ 2, N=4) | `e2b2a35` (2026-11-17 16:44) | 실행 전 | TBD |
 
 ---
 
