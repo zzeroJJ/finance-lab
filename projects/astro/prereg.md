@@ -15,7 +15,7 @@
 | [e340_e80_round_rank_b1](#e340_e80_round_rank_b1) | e80 서술 스피어먼을 pf 12자리 반올림 순위로 고정 | `b9c06fd` (2026-11-17 16:32) | 완료 (판별 불가, 규칙 미채택) | [results.md](experiments/e340_e80_round_rank_b1/results.md) |
 | [e341_e335_s1s2_full](#e341_e335_s1s2_full) | e335 S1·S2를 장중 hour 파일로 채워 다시 판정(원 PREREG 그대로) | `c57c777` (2026-11-17 17:05) | 실행 전 | [results.md](experiments/e341_e335_s1s2_full/results.md) |
 | [e342_e335_s1s2_judge](#e342_e335_s1s2_judge) | [사후 기록] e341 자기검정 문구 정정 후 e335 S1·S2 판정 | `HASH_TBD` (2026-11-17 17:15) | 실행 전 | [results.md](experiments/e342_e335_s1s2_judge/results.md) |
-| [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `8df40ae` (2026-11-17 17:01) | 실행 전 | [results.md](experiments/e343_fomc_table_restore/results.md) |
+| [e343_fomc_table_restore](#e343_fomc_table_restore) | FOMC 표 복원 뒤 미실행 4건 재현 | `8df40ae` (2026-11-17 17:01) | 완료 (재현 2, 새 실행 2, 등급 대체 0) | [results.md](experiments/e343_fomc_table_restore/results.md) |
 
 ---
 
@@ -940,4 +940,7 @@ e341 §1과 같다. 새 가설을 세우지 않는다. 물음은 하나다. 입�
 
 ### 8. 실행 기록
 
-- 결과: `results.md`·`result.json` 참조. 커밋 해시는 실행 뒤에 적는다.
+- 사전등록 `a8f4115`, 목차 해시 `2026980`, 결과 `5937142`(rebase 뒤).
+- 실행 2026-11-17 17:01:43–17:03:41 KST, 로그 `experiments/e343_fomc_table_restore/logs/`.
+- 판정: 재현 2(e95 f 3.655e-16, e267 f 2.536e-15), 새 실행 2(e320 f 4.648e-1, e334 f 7.461e-1), 등급 대체 0.
+- 머리말 작성 시각 정정: `17:26`으로 적었으나 실제 커밋은 17:01:21이다(결과 뒤 고치지 않고 여기에 남긴다).
