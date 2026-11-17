@@ -198,6 +198,15 @@ datasets:
     timezone: America/New_York
     notes: "무디스 Baa 회사채 - 10년 국채 스프레드. 2026-11-12 수집."
 
+  - id: baa_fred
+    source: "FRED / BAA (API, 키 필요). 2026-11-17 Quant-bot 수집"
+    path: data/raw/baa_fred.csv
+    sha256: "6bcec427056ba1894c34ae150082aaf62da56a187fb80469a8ea04ae2f101263"
+    period_start: 1919-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "무디스 Baa 회사채 수익률(월별, 월평균). 1,294행 1919-01-01~2026-10-01, 결측 0, 날짜 중복 0, 빠진 달 0. 날짜가 월 첫날이므로 월말로 맞춰 쓴다. Shiller GS10(par 10년 근사)을 빼면 신용 스프레드가 되고, 1986-01~2026-10 490개월에서 FRED BAA10Y(baa10y_fred)와 상관 0.9892, 평균차 0.000, 평균절대차 0.067이다. 그래서 1986년 이전 구간의 신용 축으로 쓴다. q017 신호. 재현은 projects/quant/experiments/q017_credit_spread/build_data.py."
+
   - id: hy_oas_fred
     source: "FRED / BAMLH0A0HYM2 (fredgraph.csv, API 키 없음)"
     path: data/raw/hy_oas_fred.csv
