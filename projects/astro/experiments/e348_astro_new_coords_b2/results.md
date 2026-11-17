@@ -1,7 +1,7 @@
 # e348 결과 — 적위 칸을 고친 좌표 감사 (자기검정에서 다시 접음)
 
-- 사전등록: [prereg.md](../../prereg.md#e348_astro_new_coords_b2) `669b183` (결과 계산 전 커밋)
-- 코드: [run.py](run.py) sha256 `0fa98c71edae…` (커밋 `669b183`)
+- 사전등록: [prereg.md](../../prereg.md#e348_astro_new_coords_b2) `48f7041` (결과 계산 전 커밋)
+- 코드: [run.py](run.py) sha256 `0fa98c71edae…` (커밋 `48f7041`)
 - 자료: `sp500_yahoo_1d_20261022.csv` `f682bf06…`, 1927-12-30~2026-10-22, 수익일 24,819
 
 ## 1. 요약

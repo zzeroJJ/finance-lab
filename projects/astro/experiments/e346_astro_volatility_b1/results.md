@@ -1,7 +1,7 @@
 # e346 결과 — 천문 마스크 396개의 변동성 감사
 
-- 사전등록: [prereg.md](../../prereg.md#e346_astro_volatility_b1) `669b183` (결과 계산 전 커밋)
-- 코드: [run.py](run.py) sha256 `1da39e4ba648…` (커밋 `669b183`, 단위 정정 2회 포함), numpy 2.5.5 / pandas 3.1.1 / ephem 4.2.1 / python 3.12.14
+- 사전등록: [prereg.md](../../prereg.md#e346_astro_volatility_b1) `48f7041` (결과 계산 전 커밋)
+- 코드: [run.py](run.py) sha256 `1da39e4ba648…` (커밋 `48f7041`, 단위 정정 2회 포함), numpy 2.5.5 / pandas 3.1.1 / ephem 4.2.1 / python 3.12.14
 - 자료: `sp500_yahoo_1d_20261022.csv` `f682bf06…`, 1927-12-30~**2026-10-22**, 수익일 24,819
 - 실행: `.venv/bin/python run.py` 29초, 자기검정 47초
 
