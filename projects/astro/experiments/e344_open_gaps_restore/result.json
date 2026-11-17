@@ -1,7 +1,7 @@
 {
  "experiment": "e344_open_gaps_restore",
  "date": "2026-11-17",
- "prereg_commit": "HASH_TBD",
+ "prereg_commit": "bc9fe08",
  "driver_sha256": "74c2e9cc4a5eab21d36139f3f5a325c012b1c67937984aafd834a84fad8c349a",
  "tolerance": 1e-09,
  "work_tree": "/home/rakazo/repro_e344/experiments",
@@ -186,5 +186,6 @@
   "new_execution": 10,
   "no_data": 2,
   "hypothesis": "폐기 (재현 3 < 사전등록 §3.3 문턱 5)"
- }
+ },
+ "result_commit": "35c0f31"
 }
