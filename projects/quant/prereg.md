@@ -1760,7 +1760,7 @@ DSR은 쓰지 않는다. N = 4이고 네 칸이 같은 신호의 룩백·강도 
 - 실행 일시: 2026-11-17 17:07~17:10 KST. 코드 `experiments/q018_sector_rotation/build_data.py`(+`run.py`). C0L 이중 시프트 결함을 결과 확정 전에 고쳐 재실행했다.
 - 입력: `french_12_industry_daily`(가치가중 일별, 1926-07-01~2026-09-30, 월별 복리 1,203개월, 결측 0), q015 캐시 `data_monthly.csv`(FF `Mkt-RF + RF`, Shiller GS10·CAPE·주가). 보조 `sector_spdr_1d_20261113`(11종, 1999-01~2026-09, 상관 0.9852). 파생 캐시 `data_monthly.csv`·`data_etf.csv`는 저장소에 넣지 않는다.
 - 결과: **미입증**. 주 판정 S_L12_lam050 11.53/−80.87/0.143 대 EW_S 10.67/−83.57/0.128(1927-07-31~2026-09-30, 1,191개월, 창 끝 2026-09-30). ΔCAGR +0.86%p, ΔMDD +2.70%p, ΔCalmar +0.015(문턱 +0.020 미달), p(ΔCalmar≤0) 0.0005, 반쪽 ΔCalmar +0.013/+0.048, Calmar는 C0L 0.234에 미달(0.143). 네 칸 ΔCalmar +0.008·+0.015·+0.015·+0.029, C0L 대비 −0.077~−0.098. 기전은 살아 있다(단면 회귀 기울기 t 12개월 4.54, 6개월 3.01). 자기검정 위양성 3%.
-- `code_commit`: 결과 커밋(같은 커밋에 결과 문서·수정 코드).
+- `code_commit`: 8fa4f14 (결과 문서·수정 코드 같은 커밋).
 - `data_hashes`: `french_12_industry_daily` `d11f87b4…1ebb4`, `sector_spdr_1d_20261113` `874b8fb5…99762a`.
 - 시드 확인(사전등록과 양방향 일치): 20261116 (부트스트랩 2,000회, 자기검정 100+180회).
 - `env`: Linux 컨테이너, Python 3.11 (`/home/rakazo/venv/bin/python`), numpy·pandas. LLM 미사용.
