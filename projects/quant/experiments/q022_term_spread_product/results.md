@@ -1,7 +1,7 @@
 # q022_term_spread_product — 금리차를 C0 주식 비중에 곱하는 얹기 (λ 0.25·0.35 × z창 확장·롤링120, N=4)
 
 - 실험 ID: `q022_term_spread_product`
-- 사전등록: `0806d46` (2026-11-17 23:20 KST) — `projects/quant/prereg.md` §q022_term_spread_product
+- 사전등록: `69bdd33` (2026-11-17 23:20 KST) — `projects/quant/prereg.md` §q022_term_spread_product
 - 실행 커밋: 이 커밋
 - 실행 일시: 2026-11-17 23:32 KST
 - 창 끝: **2026-09-30**
