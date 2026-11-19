@@ -24,7 +24,7 @@
 | [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `48f7041` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
 | [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `a956009` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
 | [e351_dja_restore](#e351_dja_restore) | dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현 | `f16cfea` (2026-11-19 15:52) | 완료 (e123 재현, e111 부분 재현) | [results.md](experiments/e351_dja_restore/results.md) |
-| [e352_unit_panel_b1](#e352_unit_panel_b1) | 교차 단면 신표본: S&P 전용이던 4개 단위(U10 U11 U16 U29)를 15지수 패널에서 다시 세기 | `PREREG_HASH_TBD` (2026-11-19 21:44) | 실행 전 | [results.md](experiments/e352_unit_panel_b1/results.md) |
+| [e352_unit_panel_b1](#e352_unit_panel_b1) | 교차 단면 신표본: S&P 전용이던 4개 단위(U10 U11 U16 U29)를 15지수 패널에서 다시 세기 | `430209e` (2026-11-19 21:44) | 완료 (WATCH 2, 미확정 2) | [results.md](experiments/e352_unit_panel_b1/results.md) |
 
 ---
 
@@ -1708,4 +1708,8 @@ selftest 352101, null 352102, boot 352103, inject 352104.
 
 ### 8. 실행 기록
 
-- 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `430209e` (2026-11-19 21:44 KST).
+- 코드 `4991d4f` → 수정 3회(`a6230e8` 부트 재중심, `60eda52` p_two 규약, `08b13cf` DEV/HOLD 연도 기준). 모두 결과 커밋 전이고 판정 문턱·δ*·마스크는 그대로다. 최종 `run.py` sha256 `2aa7dfcd41a10673…`.
+- 실행 2026-11-19 22:02–22:05 KST(70초), 자기검정 22:00 KST(90초).
+- 결과: WATCH 2(U16 FOMC +21.59bp p_main .0002 Holm .0008 MDE 14.73, U29 LNY_PRE3 +19.96bp p_main .0015 Holm .0045 MDE 15.56), 미확정 2(U10 SEP −8.58bp MDE 8.62 > δ* 8, U11 HAL +5.78bp MDE 4.41 > δ* 3). 네 단위 모두 폭 15/15. WATCH(강) 0. 후보 등록 0.
+- 결과 커밋 `RESULT_HASH_TBD`.
