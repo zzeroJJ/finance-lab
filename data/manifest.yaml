@@ -4,6 +4,14 @@
 
 version: 1
 datasets:
+  - id: gold_wb_monthly
+    source: "World Bank Commodity Markets CMO-Historical-Data-Monthly.xlsx, Monthly Prices 시트 Gold 열 (출처 표기: World Bank, 원 LBMA/Commodity Markets)"
+    path: data/raw/gold_wb_monthly.csv
+    sha256: "f330ec254dbf0ef126d59188ce913bc602be8f51cbe7565b5ad9b84fd2948142"
+    period_start: 1960-01-31
+    period_end: 2024-12-31
+    timezone: UTC
+    notes: "월평균 USD/oz, 날짜는 그 달 말일로 적었다. 2025-01-03 발표 판본. 일별 계열이 아니다. q033은 2000-08-30 이전 구간만 이 파일로 대체한다."
   - id: btcusdt_binance_spot_1d
     source: "Binance 현물 BTCUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/btcusdt_binance_1d.csv
