@@ -25,7 +25,7 @@
 | [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `a956009` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
 | [e351_dja_restore](#e351_dja_restore) | dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현 | `f16cfea` (2026-11-19 15:52) | 완료 (e123 재현, e111 부분 재현) | [results.md](experiments/e351_dja_restore/results.md) |
 | [e352_unit_panel_b1](#e352_unit_panel_b1) | 교차 단면 신표본: S&P 전용이던 4개 단위(U10 U11 U16 U29)를 15지수 패널에서 다시 세기 | `430209e` (2026-11-19 21:44) | 완료 (WATCH 2, 미확정 2) | [results.md](experiments/e352_unit_panel_b1/results.md) |
-| [e353_fomc_extend](#e353_fomc_extend) | FOMC 결정일 표를 1936년까지 늘린 뒤 U16 재측정 | `PREREG_HASH_TBD` (2026-11-19 22:31) | 실행 전 | [results.md](experiments/e353_fomc_extend/results.md) |
+| [e353_fomc_extend](#e353_fomc_extend) | FOMC 결정일 표를 1936년까지 늘린 뒤 U16 재측정 | `069723b` (2026-11-19 22:31) | 완료 (WATCH 1) | [results.md](experiments/e353_fomc_extend/results.md) |
 
 ---
 
@@ -1786,4 +1786,7 @@ N : 시험 1개(U16 확장), 시장 34(기존 15 + 신규 19), 결정일 852.
 
 ### 8. 실행 기록
 
-- 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `069723b` (2026-11-19 22:31 KST 커밋), 코드 `65e4929` (결과 전, run.py sha256 2408ae3e…).
+- 실행 2026-11-19 22:56~23:00 KST, 자기검정 23:00~23:03 KST.
+- 결과: WATCH 1(f +14.893bp/일, p_main .0016, MDE 11.21, 폭 30/34, DEV +6.261 4시장 p .2864, HOLD +14.778). WATCH(강) 아님(DEV p 요건 미충족).
+- 결과: `RESULT_HASH_TBD`.
