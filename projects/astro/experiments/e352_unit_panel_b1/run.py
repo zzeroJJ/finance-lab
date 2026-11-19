@@ -111,7 +111,7 @@ def p_shift(panel, name, obs, claim):
         if ks:
             fs.append(np.mean(ks))
     fs = np.asarray(fs)
-    return float((np.abs(fs) >= abs(obs)).mean()), fs
+    return float((1 + np.sum(np.abs(fs - fs.mean()) >= abs(obs))) / (len(fs) + 1)), fs
 
 
 def year_tables(panel, name):
@@ -174,8 +174,7 @@ def main(selftest=False):
         n = sum(int(p["M"][name].sum()) for p in panel)
         pS, fs = p_shift(panel, name, f, claim)
         bd = boot(panel, name, B_BOOT, SEEDS["boot"] + len(rows))
-        ctr = float(np.nanmean(bd))
-        pB = float((np.abs(bd - ctr) >= abs(f - ctr)).mean())
+        pB = float((1 + np.sum(np.abs(bd - np.nanmean(bd)) >= abs(f))) / (B_BOOT + 1))
         p_main = max(pS, pB)
         mde = MDEK * float(np.nanstd(bd))
         breadth = int(sum(np.sign(x) == claim for x in ks))
@@ -246,9 +245,10 @@ def selftest():
         p2.append(dict(k=p["k"], d=p["d"], r=r, M=p["M"]))
     f0, _ = fstat(panel, "SEP")
     f, _ = fstat(p2, "SEP"); pS, _ = p_shift(p2, "SEP", f, -1)
-    bd = boot(p2, "SEP", 2000, SEEDS["inject"]); ctr = float(np.nanmean(bd))
+    bd = boot(p2, "SEP", 2000, SEEDS["inject"])
+    pBi = float((1 + np.sum(np.abs(bd - np.nanmean(bd)) >= abs(f))) / (len(bd) + 1))
     P("(c) SEP −8bp 주입: f %+.3f(원 f %+.3f, 증분 %+.3f) pS %.4f pB %.4f mde %.2f"
-      % (f, f0, f - f0, pS, float((np.abs(bd - ctr) >= abs(f - ctr)).mean()), MDEK * float(np.nanstd(bd))))
+      % (f, f0, f - f0, pS, pBi, MDEK * float(np.nanstd(bd))))
     for _, name, _, _ in UNITS:
         tot_m = sum(int(p["M"][name].sum()) for p in panel); tot = sum(len(p["M"][name]) for p in panel)
         P("(d) %-9s 마스크 %d / 전체 %d (%.1f%%)" % (name, tot_m, tot, 100.0 * tot_m / tot))
