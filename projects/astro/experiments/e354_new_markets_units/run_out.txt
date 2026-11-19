@@ -1,0 +1,23 @@
+표본 2026-10-22, 시장 19, 단위 11(Holm m=10)
+U01  PH_PRE    n  2685 f  +22.656 pS 0.0008 pB 0.0001 pmain 0.0008 holm 0.0083 mde  8.69 폭 17/18 dev +29.89 hold +9.75 WATCH(강)
+U04  SANTA     n  2397 f  +23.816 pS 0.0033 pB 0.0001 pmain 0.0033 holm 0.0266 mde  9.09 폭 19/19 dev +28.11 hold +19.15 WATCH(강)
+U05  TOM       n 17229 f  +10.708 pS 0.0008 pB 0.0001 pmain 0.0008 holm 0.0083 mde  6.53 폭 18/19 dev +19.75 hold +2.37 WATCH(강)
+U06  MON       n 23707 f   -7.345 pS 0.0008 pB 0.0038 pmain 0.0038 holm 0.0266 mde  6.28 폭 15/19 dev -8.84 hold -4.66 WATCH(강)
+U07  TUE       n 24584 f   +1.315 pS 0.2689 pB 0.6789 pmain 0.6789 holm 1.0000 mde  7.77 폭 9/19 dev -5.26 hold +5.52 미확정(반대 부호)
+U09  DOM       n 11383 f   +9.010 pS 0.0008 pB 0.0042 pmain 0.0042 holm -      mde  7.90 폭 - dev +16.45 hold +2.56 서술(방향 주장 없음)
+U12  QTR       n 19701 f   +6.498 pS 0.0325 pB 0.0413 pmain 0.0413 holm 0.2065 mde  7.84 폭 17/19 dev +0.54 hold +7.79 미확정
+U18  REBOUND   n   250 f     +nan pS 1.0000 pB 1.0000 pmain 1.0000 holm 1.0000 mde   inf 폭 0/0 dev - hold - 미확정(마스크 부족)
+U20  DST_FALL  n  1842 f   +6.069 pS 0.2689 pB 0.3638 pmain 0.3638 holm 1.0000 mde 16.93 폭 7/18 dev -0.69 hold +19.33 미확정(반대 부호)
+U21  SAD       n 60742 f   +0.904 pS 0.7993 pB 0.7016 pmain 0.7993 holm 1.0000 mde  5.96 폭 8/19 dev +1.14 hold -0.43 미확정(반대 부호)
+U22  MIDTERM   n 16367 f   -7.879 pS 0.0183 pB 0.0164 pmain 0.0183 holm 0.1099 mde  8.19 폭 1/19 dev -7.07 hold -7.17 미확정(반대 부호)
+PH_PRE a50:+24.9 athens:+1.9 bist100:-10.1 colcap:+8.9 egx30:+39.2 ipc:+18.2 ipsa:+12.0 iseq:+4.5 jseall:+5.5 obx:+29.9 omxc25:+18.4 omxh25:+33.3 psi20:+26.1 px:+50.9 set:+22.3 tasi:+55.2 vn:+46.3 wig20:+20.4
+SANTA a50:+17.5 athens:+40.0 bist100:+20.7 colcap:+9.2 egx30:+33.7 imoex:+39.1 ipc:+12.6 ipsa:+9.5 iseq:+8.2 jseall:+16.8 obx:+42.9 omxc25:+42.9 omxh25:+21.3 psi20:+17.0 px:+41.2 set:+22.1 tasi:+9.6 vn:+10.3 wig20:+38.0
+TOM a50:+14.6 athens:+13.7 bist100:+20.9 colcap:+10.6 egx30:+11.8 imoex:+5.4 ipc:+13.0 ipsa:+14.1 iseq:+9.1 jseall:+8.1 obx:+15.7 omxc25:+12.3 omxh25:-0.2 psi20:+6.5 px:+9.6 set:+13.7 tasi:+5.4 vn:+7.1 wig20:+12.0
+MON a50:-7.0 athens:-17.5 bist100:-13.7 colcap:-11.8 egx30:-12.4 imoex:+6.4 ipc:-18.1 ipsa:-17.0 iseq:-10.1 jseall:+3.3 obx:-3.0 omxc25:+3.8 omxh25:-6.7 psi20:-3.9 px:-2.1 set:-22.4 tasi:-0.1 vn:-17.5 wig20:+10.2
+TUE a50:+9.4 athens:+18.8 bist100:-15.0 colcap:+7.3 egx30:-1.0 imoex:+8.9 ipc:-0.5 ipsa:-2.0 iseq:+4.9 jseall:+0.4 obx:+1.5 omxc25:-3.9 omxh25:+9.5 psi20:+4.6 px:+3.7 set:-4.4 tasi:-4.7 vn:-6.8 wig20:-5.6
+DOM a50:+8.2 athens:+5.2 bist100:+13.9 colcap:+8.1 egx30:+12.1 imoex:-8.2 ipc:+10.4 ipsa:+6.8 iseq:+9.2 jseall:+13.6 obx:+14.4 omxc25:+18.7 omxh25:+8.7 psi20:+9.5 px:+15.3 set:+6.0 tasi:-3.4 vn:+4.7 wig20:+17.9
+QTR a50:+10.7 athens:+6.8 bist100:+15.7 colcap:+4.2 egx30:+14.5 imoex:-13.2 ipc:+3.1 ipsa:+4.2 iseq:+1.2 jseall:+11.0 obx:+2.4 omxc25:+6.5 omxh25:+8.1 psi20:+8.7 px:+8.9 set:+10.2 tasi:-0.1 vn:+6.9 wig20:+13.8
+REBOUND 
+DST_FALL a50:-21.5 athens:+16.7 bist100:+19.5 colcap:-17.6 egx30:+18.1 ipc:-9.6 ipsa:+0.3 iseq:+42.0 jseall:+16.9 obx:+12.5 omxc25:+1.0 omxh25:+23.1 psi20:+1.7 px:-7.5 set:-1.4 tasi:-1.8 vn:-8.9 wig20:+25.9
+SAD a50:+6.5 athens:-4.8 bist100:+4.9 colcap:-4.9 egx30:+4.8 imoex:+6.6 ipc:-1.1 ipsa:+0.7 iseq:+1.5 jseall:+3.1 obx:-0.8 omxc25:-2.2 omxh25:-4.9 psi20:+2.7 px:+4.6 set:-1.0 tasi:-1.4 vn:+2.3 wig20:+0.7
+MIDTERM a50:-1.8 athens:-7.2 bist100:-5.0 colcap:-2.8 egx30:-8.8 imoex:-22.1 ipc:-11.9 ipsa:-4.6 iseq:-4.5 jseall:-11.2 obx:-9.6 omxc25:-5.9 omxh25:+0.0 psi20:-5.5 px:-13.3 set:-3.6 tasi:-8.8 vn:-11.7 wig20:-11.4
