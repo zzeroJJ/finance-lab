@@ -91,7 +91,11 @@ def run_one(eid, folder, want_sha, do_run=True):
     res["work_differs_from_orig"] = res["work_run_py_sha"] != res["orig_run_py_sha"]
     if not do_run:
         return res
+    old_res = wd / "result.json"
+    if old_res.exists():
+        old_res.replace(wd / "result.pre_e351.json")
     t0 = time.time()
+    t0s = time.time()
     log = D / (folder + ".log")
     with log.open("w") as fh:
         code = subprocess.run([PY, "run.py"], cwd=str(wd), stdout=fh, stderr=subprocess.STDOUT).returncode
@@ -101,6 +105,11 @@ def run_one(eid, folder, want_sha, do_run=True):
     res["new_result"] = str(new)
     if not new.exists():
         res["status"] = "새 result.json 없음"
+        return res
+    res["new_result_sha"] = sha(new)
+    res["new_result_mtime"] = time.strftime("%H:%M:%S", time.localtime(new.stat().st_mtime))
+    if new.stat().st_mtime < t0s - 1:
+        res["status"] = "새 파일 아님(실행이 result.json 을 쓰지 않았다)"
         return res
     old_obj = json.loads((SRC / folder / "result.json").read_text())
     new_obj = json.loads(new.read_text())
