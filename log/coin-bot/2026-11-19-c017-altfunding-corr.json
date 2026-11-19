@@ -1,0 +1,48 @@
+{
+ "corr": {
+  "ret_daily": 0.768,
+  "ret_monthly": 0.966,
+  "fund_daily": 0.871,
+  "basis_daily": 0.846
+ },
+ "pair_5050": {
+  "sr_m": 2.455,
+  "cagr": 0.1309,
+  "mdd": -0.0059,
+  "n": 82
+ },
+ "survivors": {
+  "LUNAUSDT": {
+   "first": "2021-01-28",
+   "last": "2022-05-13",
+   "days": 466,
+   "max_dd": -0.9999,
+   "fund_ann": 22.07,
+   "last_vs_peak": -0.9999
+  },
+  "FTMUSDT": {
+   "first": "2020-09-24",
+   "last": "2026-10-31",
+   "days": 2224,
+   "max_dd": -0.9489,
+   "fund_ann": 18.53,
+   "last_vs_peak": -0.7671
+  },
+  "MATICUSDT": {
+   "first": "2020-10-22",
+   "last": "2024-09-11",
+   "days": 1421,
+   "max_dd": -0.8799,
+   "fund_ann": 14.44,
+   "last_vs_peak": -0.8663
+  },
+  "EOSUSDT": {
+   "first": "2020-01-08",
+   "last": "2025-05-21",
+   "days": 1961,
+   "max_dd": -0.9718,
+   "fund_ann": 15.67,
+   "last_vs_peak": -0.9486
+  }
+ }
+}
