@@ -38,7 +38,9 @@ def main():
     w = D.weights(f)
     ful, boots = judge(ser, w)
 
-    d_mdd = ful["mdd_b0"] - ful["mdd"]          # 양수면 낙폭 개선(%p)
+    # MDD 는 부호 있는 값(예: -45.6). 개선 = 낙폭 크기 감소 = |MDD(B0)| - |MDD(규칙)|.
+    # 사전등록 §3 의 "MDD(B0) - MDD(규칙)" 는 낙폭을 크기로 읽는 관례를 따른 표기다.
+    d_mdd = abs(ful["mdd_b0"]) - abs(ful["mdd"])
     cost_cagr = ful["cagr_b0"] - ful["cagr"]    # 양수면 수익 희생(%p)
     per_mdd = cost_cagr / d_mdd if d_mdd > 0 else float("nan")
 
