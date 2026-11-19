@@ -43,7 +43,7 @@ def masks(d, r):
     mo = x.astype("datetime64[M]").astype(int) % 12 + 1
     dom = (x - x.astype("datetime64[M]")).astype(int) + 1
     dow = x.astype("datetime64[D]").astype("datetime64[D]").astype(object)
-    wk = np.array([pd.Timestamp(int(v)).dayofweek for v in d])
+    wk = np.array([pd.Timestamp(int(v)).day_of_week for v in d])
     gap = np.concatenate([[99], np.diff(d)])  # 직전 거래일과의 달력일 간격
     out = {}
     out["PH_PRE"] = np.zeros(len(d), bool)
@@ -63,7 +63,7 @@ def masks(d, r):
     out["DOM"] = np.isin(dom, [1, 2, 19])
     out["QTR"] = np.isin(mo, [1, 4, 7, 10]) & (dom <= 15)
     sd = pd.Series(r).rolling(60, min_periods=40).std().values
-    crash_prev = np.concatenate([[False], (r < -4 * sd[:-1])])
+    crash_prev = np.concatenate([[False], (r[:-1] < -4 * sd[:-1])])
     out["REBOUND"] = crash_prev  # 마스크는 '다음 날'에 세운다
     # DST: 미국 11월 첫 일요일, 유럽 10월 마지막 일요일
     dst = np.zeros(len(d), bool)
