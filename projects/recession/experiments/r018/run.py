@@ -38,8 +38,8 @@ def month_end_series(path, col):
     out = {}
     with open(path, newline="") as fh:
         rdr = csv.reader(fh)
-        head = next(rdr)
-        idx = head.index(col) if isinstance(col, str) else col
+        head = [h.strip().upper() for h in next(rdr)]
+        idx = head.index(col.upper()) if isinstance(col, str) else col
         for row in rdr:
             if not row:
                 continue
@@ -124,7 +124,7 @@ def rearrangement_null(w, x, rf, k=NULL, block=BLOCK, seed=SEED):
     obs = sr(account(w, x, rf)) - sr(x + rf)
     vals = []
     for _ in range(k):
-        perm = np.concatenate(blocks(len(w), block, rng))
+        perm = blocks(len(w), block, rng)
         vals.append(sr(account(w[perm], x, rf)) - sr(x + rf))
     return obs, np.array(vals)
 
@@ -134,7 +134,7 @@ def bootstrap_ci(w, x, rf, k=BOOT, block=BLOCK, seed=SEED + 1):
     vals = []
     n = len(w)
     for _ in range(k):
-        idx = np.concatenate(blocks(n, block, rng))
+        idx = blocks(n, block, rng)
         vals.append(sr(account(w[idx], x[idx], rf[idx])) - sr(x[idx] + rf[idx]))
     v = np.array(vals)
     return float(np.percentile(v, 5)), float(np.percentile(v, 95))
