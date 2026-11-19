@@ -25,6 +25,7 @@
 | [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `a956009` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
 | [e351_dja_restore](#e351_dja_restore) | dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현 | `f16cfea` (2026-11-19 15:52) | 완료 (e123 재현, e111 부분 재현) | [results.md](experiments/e351_dja_restore/results.md) |
 | [e352_unit_panel_b1](#e352_unit_panel_b1) | 교차 단면 신표본: S&P 전용이던 4개 단위(U10 U11 U16 U29)를 15지수 패널에서 다시 세기 | `430209e` (2026-11-19 21:44) | 완료 (WATCH 2, 미확정 2) | [results.md](experiments/e352_unit_panel_b1/results.md) |
+| [e353_fomc_extend](#e353_fomc_extend) | FOMC 결정일 표를 1936년까지 늘린 뒤 U16 재측정 | `PREREG_HASH_TBD` (2026-11-19 22:31) | 실행 전 | [results.md](experiments/e353_fomc_extend/results.md) |
 
 ---
 
@@ -1715,3 +1716,74 @@ selftest 352101, null 352102, boot 352103, inject 352104.
 - 결과 커밋 `5b3d77b` (2026-11-19 22:12 KST).
 - 결과 커밋 정정: `d9746a2` (2026-11-19 22:12 KST). 위 줄의 `5b3d77b`는 push 전 rebase로 해시가 바뀐 값이다. 커밋 내용은 같다(e352 결과 + 원장·상태·§8).
 - 결과 커밋 `d9746a2` (2026-11-19 22:12 KST). rebase 뒤 해시가 바뀌어 `5b3d77b`에서 정정했다. 커밋 내용은 같다(e352 결과 + 원장·상태·§8).
+
+## e353_fomc_extend — FOMC 결정일 표를 1936년까지 늘린 뒤 U16 재측정
+
+- 작성: 2026-11-19 22:31 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드: `experiments/e353_fomc_extend/run.py` 단일 파일. 사전등록 커밋 다음 커밋에 넣고 실행하며, 실행 시 자기 sha256과 입력 파일 해시를 result.json에 적는다.
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 0. 다섯 줄
+
+가설 : FOMC 결정일 효과는 1994년 이전 결정일에서도 같은 부호(+)로 나타난다.
+
+발동 정의 : f = 1e4·평균_시장(평균_m r − 평균_¬m r), m = 결정일(회의 마지막 날, kind=scheduled), 34시장, r = 일 로그 종가수익.
+
+판정 : p_main<.05·MDE≤20bp·DEV(≤1989)>0이고 p<.10·HOLD(≥1990)>0이면 WATCH(강), p_main 통과·MDE 충족이나 DEV가 0 이하이거나 p≥.10이면 WATCH, p_main≥.05·MDE≤20이면 FAIL, 아니면 미확정.
+
+N : 시험 1개(U16 확장), 시장 34(기존 15 + 신규 19), 결정일 852.
+
+특이사항 : 결정일 표를 1936-03-18까지 늘렸다(588개 추가, Fed 역사 페이지에서 수집). e352의 HOLD 값은 +21.59bp였다. 신규 19시장은 investing.com에서 2026-11-19에 받았다.
+
+### 1. 가설과 출처
+
+- 원 단위: 효과 단위 지도 U16(FOMC 결정일). 원 실험 e95·e267·e320·e335.
+- e352는 1994년 이후 일정만 있어 DEV 칸이 비었다. 그래서 WATCH(강) 요건(DEV·HOLD 부호 일치)을 채울 수 없었다.
+- 문헌: Lucca & Moench (2015). 원 표본 1994-2011. 이 실험은 그 이전 구간이 같은 부호인지를 본다. 확인이 아니라 확장이다.
+
+### 2. 자료
+
+- 결정일: `data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv` sha256 `705e645a455505a077c413456ae9f3ace4b2e4699e27c7186a56fe085d47fb89`. 1936-1993은 `federalreserve.gov/monetarypolicy/fomchistorical<연도>.htm` 58개 페이지에서 `Meeting` 항목만 골라 마지막 날을 적었다(Conference Call 113건은 kind=call로 남기고 판정에서 뺀다). 1994-2026은 등록 정본 `e95_fomc_20261113`을 그대로 이어 붙였다.
+- 기존 15지수: `global_index_bundle_20261022` (e352와 같은 파일).
+- 신규 19시장: `data/raw/astro_inv_20261119/` a50·athens·bist100·colcap·egx30·imoex·ipc·ipsa·iseq·jseall·obx·omxc25·omxh25·psi20·px·set·tasi·vn·wig20. investing.com 일별 종가 API에서 2026-11-19에 받았고 파일별 sha256은 result.json에 있다.
+- 표본 끝 2026-10-22로 자른다. e352와 같은 끝이다.
+
+### 3. 발동 정의와 계산
+
+- m(t)=1이면 그 시장의 그 날이 결정일이다. 결정일이 휴장이면 그 날은 표본에 없다(앞당기지 않는다).
+- k(시장) = 1e4·(평균_m r − 평균_¬m r). 마스크 안 30일, 밖 30일이 안 되면 그 시장은 뺀다.
+- f = 시장별 k의 단순 평균(등가중).
+- p_S: 마스크를 시장별로 k=1..1200 거래일 원형 이동해 다시 계산한 f의 분포에서 |f−평균| 이상인 비율.
+- p_B: 연도 블록 부트스트랩 B=10,000(연도를 복원추출, 각 시장의 연도 합을 다시 합산).
+- p_main = max(p_S, p_B). MDE = 2.49·sd(p_B 분포).
+- DEV = 각 시장에서 1990-01-01 이전 날만 남긴 k의 평균, HOLD = 1990-01-01 이후의 같은 값. DEV의 p는 DEV 부분표본에서 이동귀무를 다시 돌려 구한다.
+
+### 4. 판정과 접는 범위
+
+- WATCH(강): p_main<.05, MDE≤20bp, DEV>0, HOLD>0, DEV p<.10.
+- WATCH: p_main<.05, MDE≤20bp, 위 네 조건 중 하나라도 못 채움.
+- FAIL(닫힘): p_main≥.05 이고 MDE≤20bp.
+- 미확정: 그 밖(검정력 부족 포함).
+- Holm은 가족이 1개라 쓰지 않는다. 대신 p_S·p_B 둘 다 적는다.
+- 접는 범위: FAIL이면 U16을 닫고 결정일 표·창·δ*를 바꿔 다시 재지 않는다. 미확정이면 표를 더 늘리지 않고, 시장을 더 모아 재측정하지 않는다.
+
+### 5. 자기검정
+
+- (a) 시장별 표본 시작·끝·결정일 수를 찍는다.
+- (b) 수익률을 시장별로 순열 파괴해 위양성률이 20회 중 2회 이하인지 본다.
+- (c) 결정일 수익에 +30bp를 주입해 검출되는지 본다.
+- (d) 마스크 비중을 찍는다.
+
+### 6. 결과 기록
+
+- results.md, result.json, ledger 한 줄, status.md, pass-watch.md의 e95 행과 효과 단위 지도 U16 칸을 갱신한다. 등급은 재현이 아니라 확장 결과이므로 근거 칸에 e353을 덧붙인다.
+
+### 7. 공개
+
+- 34시장은 독립 34증거가 아니다. 결정일은 전 세계 위험선호를 같이 움직이고, 시장 간 상관이 있다. p_S는 공통 이동으로 상관을 보존하지만 폭(breadth)을 독립 증거로 세지 않는다.
+- 신규 19시장은 investing.com 단일 벤더다. 원자료는 저장소에 올리지 않고 해시와 출처만 남긴다. `data/manifest.yaml` 등록은 매니저 몫이라 여기서 하지 않는다.
+
+### 8. 실행 기록
+
+- 사전등록 `PREREG_HASH_TBD`.
