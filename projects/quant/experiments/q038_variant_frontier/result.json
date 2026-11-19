@@ -1,0 +1,279 @@
+{
+ "exp": "q038_variant_frontier",
+ "prereg": "4ab4dd9",
+ "tol": 0.05,
+ "window": [
+  "2004-01",
+  "2026-08"
+ ],
+ "bp": 5.0,
+ "baseline_variant_family": {
+  "cagr": 12.95,
+  "mdd": -29.69,
+  "sharpe": 0.772
+ },
+ "baseline_q037_family": {
+  "cagr": 11.75,
+  "mdd": -26.84,
+  "sharpe": 0.804
+ },
+ "rows": [
+  {
+   "name": "B0",
+   "family": "q037",
+   "cagr": 10.98,
+   "mdd": -50.95,
+   "sharpe": 0.671,
+   "months": 272,
+   "d_cagr_vs_own_c0": -0.77,
+   "d_mdd_vs_own_c0": -24.11
+  },
+  {
+   "name": "B1",
+   "family": "q037",
+   "cagr": 8.07,
+   "mdd": -29.07,
+   "sharpe": 0.717,
+   "months": 272,
+   "d_cagr_vs_own_c0": -3.68,
+   "d_mdd_vs_own_c0": -2.23
+  },
+  {
+   "name": "C0",
+   "family": "q037",
+   "cagr": 11.75,
+   "mdd": -26.84,
+   "sharpe": 0.804,
+   "months": 272,
+   "d_cagr_vs_own_c0": 0.0,
+   "d_mdd_vs_own_c0": 0.0
+  },
+  {
+   "name": "C0L",
+   "family": "q037",
+   "cagr": 20.91,
+   "mdd": -50.05,
+   "sharpe": 0.787,
+   "months": 272,
+   "d_cagr_vs_own_c0": 9.16,
+   "d_mdd_vs_own_c0": -23.21
+  },
+  {
+   "name": "R0430",
+   "family": "q037",
+   "cagr": 13.98,
+   "mdd": -22.44,
+   "sharpe": 0.9,
+   "months": 272,
+   "d_cagr_vs_own_c0": 2.23,
+   "d_mdd_vs_own_c0": 4.4
+  },
+  {
+   "name": "EQ3T",
+   "family": "q037",
+   "cagr": 14.52,
+   "mdd": -20.46,
+   "sharpe": 0.955,
+   "months": 272,
+   "d_cagr_vs_own_c0": 2.77,
+   "d_mdd_vs_own_c0": 6.38
+  },
+  {
+   "name": "LB1",
+   "family": "q037",
+   "cagr": 13.67,
+   "mdd": -16.69,
+   "sharpe": 0.906,
+   "months": 272,
+   "d_cagr_vs_own_c0": 1.92,
+   "d_mdd_vs_own_c0": 10.15
+  },
+  {
+   "name": "C4",
+   "family": "q037",
+   "cagr": 11.97,
+   "mdd": -16.68,
+   "sharpe": 0.944,
+   "months": 223,
+   "d_cagr_vs_own_c0": 0.22,
+   "d_mdd_vs_own_c0": 10.16
+  },
+  {
+   "name": "q019 라이브 오버레이",
+   "family": "변형",
+   "cell": "OV_TG",
+   "cagr": 11.62,
+   "mdd": -29.02,
+   "sharpe": null,
+   "months": 272,
+   "d_cagr_vs_own_c0": -1.33,
+   "d_mdd_vs_own_c0": 0.67,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q020 연속 추세",
+   "family": "변형",
+   "cell": "T_L20_EXP",
+   "cagr": 10.09,
+   "mdd": -21.58,
+   "sharpe": 0.727,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.86,
+   "d_mdd_vs_own_c0": 8.11,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q021 금리차",
+   "family": "변형",
+   "cell": "S_L035_EXP",
+   "cagr": 8.88,
+   "mdd": -57.31,
+   "sharpe": 0.518,
+   "months": 272,
+   "d_cagr_vs_own_c0": -4.07,
+   "d_mdd_vs_own_c0": -27.62,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q022 금리차 곱셈",
+   "family": "변형",
+   "cell": "P_L035_EXP",
+   "cagr": 10.85,
+   "mdd": -23.06,
+   "sharpe": 0.742,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.1,
+   "d_mdd_vs_own_c0": 6.63,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q023 일별 집행",
+   "family": "변형",
+   "cell": "EXIT_0",
+   "cagr": 10.79,
+   "mdd": -32.19,
+   "sharpe": 0.652,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.16,
+   "d_mdd_vs_own_c0": -2.5,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q024 EY 연속 레버리지",
+   "family": "변형",
+   "cell": "L050_EXP",
+   "cagr": 10.68,
+   "mdd": -20.22,
+   "sharpe": 0.796,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.27,
+   "d_mdd_vs_own_c0": 9.47,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q025 채권 듀레이션",
+   "family": "변형",
+   "cell": "B_L10_EXP",
+   "cagr": 13.06,
+   "mdd": -29.79,
+   "sharpe": 0.783,
+   "months": 272,
+   "d_cagr_vs_own_c0": 0.11,
+   "d_mdd_vs_own_c0": -0.1,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q026 실질가격 추세",
+   "family": "변형",
+   "cell": "R_L20_EXP",
+   "cagr": 10.06,
+   "mdd": -21.51,
+   "sharpe": 0.766,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.89,
+   "d_mdd_vs_own_c0": 8.18,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q027 총수익 추세",
+   "family": "변형",
+   "cell": "T_L20_EXP",
+   "cagr": 10.2,
+   "mdd": -22.39,
+   "sharpe": 0.838,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.75,
+   "d_mdd_vs_own_c0": 7.3,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q028 부분 청산",
+   "family": "변형",
+   "cell": "S_P50_K2",
+   "cagr": 10.76,
+   "mdd": -29.68,
+   "sharpe": 0.747,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.19,
+   "d_mdd_vs_own_c0": 0.01,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q029 히스테리시스",
+   "family": "변형",
+   "cell": "H_S022",
+   "cagr": 9.87,
+   "mdd": -21.46,
+   "sharpe": 0.708,
+   "months": 272,
+   "d_cagr_vs_own_c0": -3.08,
+   "d_mdd_vs_own_c0": 8.23,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  },
+  {
+   "name": "q030 변동성 예산",
+   "family": "변형",
+   "cell": "V_C15_W12",
+   "cagr": 10.09,
+   "mdd": -49.9,
+   "sharpe": 0.577,
+   "months": 272,
+   "d_cagr_vs_own_c0": -2.86,
+   "d_mdd_vs_own_c0": -20.21,
+   "base_cagr": 12.95,
+   "base_mdd": -29.69
+  }
+ ],
+ "frontier_all": [
+  "C0L",
+  "EQ3T",
+  "LB1",
+  "C4"
+ ],
+ "frontier_variants": [
+  "q019 라이브 오버레이",
+  "q022 금리차 곱셈",
+  "q024 EY 연속 레버리지",
+  "q025 채권 듀레이션"
+ ],
+ "frontier_q037": [
+  "C0L",
+  "EQ3T",
+  "LB1",
+  "C4"
+ ],
+ "variants_dominating_own_c0": [],
+ "verdict": "가설 채택",
+ "note": "두 계열의 기준선 C0가 같지 않다(오프셋 11개 평균 11.75/−26.84 대 단일 경로 12.95/−29.69). 절대 좌표 비교는 계열 안에서만 하고, 계열 사이는 Δ(자기 C0 대비)로 본다."
+}

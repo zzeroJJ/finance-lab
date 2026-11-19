@@ -1,0 +1,121 @@
+{
+ "variant": "q028_partial_exit",
+ "judge_cell": "S_P50_K2",
+ "seconds": 0.4,
+ "window": [
+  "2004-01-31",
+  "2026-08-31"
+ ],
+ "patched_defaults": [],
+ "cells": [
+  "S_P50_K2",
+  "S_P50_K3",
+  "S_P75_K2",
+  "S_P25_K2"
+ ],
+ "books_all": [
+  "B0",
+  "B1",
+  "C0"
+ ],
+ "error": null,
+ "cell": {
+  "cagr": 10.76,
+  "mdd": -29.68,
+  "vol": 12.52,
+  "sharpe": 0.747,
+  "calmar": 0.363,
+  "months": 272,
+  "start": "2004-01-31",
+  "end": "2026-08-31",
+  "k": 0.8806,
+  "base_cagr": 11.69,
+  "base_mdd": -26.36,
+  "base_sharpe": 0.772,
+  "d_cagr": -0.93,
+  "d_mdd": -3.32,
+  "d_sharpe": -0.025,
+  "p_cagr_le0": 0.796,
+  "p_sharpe_le0": 0.628,
+  "boot": {
+   "p_cagr_le0": 0.796,
+   "p_sharpe_le0": 0.628,
+   "sd_cagr": 1.496,
+   "sd_sharpe": 0.1189,
+   "ci_cagr": [
+    -3.69,
+    1.14
+   ],
+   "ci_sharpe": [
+    -0.252,
+    0.14
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": -0.138,
+  "half_b_d_sharpe": 0.062,
+  "diag": {
+   "mean_stock": 0.908,
+   "mean_stock_c0": 1.031,
+   "share_zero": 0.0,
+   "share_levered": 0.0,
+   "activation_share": 0.158,
+   "f_mean": 0.184,
+   "f_sd": 0.371,
+   "months_changed": 188,
+   "turnover_yr": 0.971
+  },
+  "judge": {
+   "d_sharpe_ge_0.030": false,
+   "d_cagr_ge_0": false,
+   "d_mdd_gt_0": false,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": false
+  }
+ },
+ "c0": {
+  "cagr": 12.95,
+  "mdd": -29.69,
+  "vol": 15.1,
+  "sharpe": 0.772,
+  "calmar": 0.436,
+  "months": 272,
+  "start": "2004-01-31",
+  "end": "2026-08-31"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 11.12,
+   "mdd": -50.31,
+   "vol": 15.04,
+   "sharpe": 0.666,
+   "calmar": 0.221,
+   "months": 272,
+   "start": "2004-01-31",
+   "end": "2026-08-31"
+  },
+  "B1": {
+   "cagr": 8.02,
+   "mdd": -28.63,
+   "vol": 9.19,
+   "sharpe": 0.703,
+   "calmar": 0.28,
+   "months": 272,
+   "start": "2004-01-31",
+   "end": "2026-08-31"
+  },
+  "C0": {
+   "cagr": 12.95,
+   "mdd": -29.69,
+   "vol": 15.1,
+   "sharpe": 0.772,
+   "calmar": 0.436,
+   "months": 272,
+   "start": "2004-01-31",
+   "end": "2026-08-31"
+  }
+ }
+}

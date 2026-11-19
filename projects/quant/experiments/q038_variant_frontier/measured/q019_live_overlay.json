@@ -1,0 +1,67 @@
+{
+ "variant": "q019_live_overlay",
+ "judge_cell": "OV_TG",
+ "seconds": 4.9,
+ "window": [
+  "2004-01-31",
+  "2026-08-31"
+ ],
+ "patched_defaults": [
+  "simulate"
+ ],
+ "cells": [],
+ "books_all": [
+  "C0",
+  "B0",
+  "B1",
+  "OV_T",
+  "OV_G",
+  "OV_TG",
+  "EW_S",
+  "C0L_TG"
+ ],
+ "error": null,
+ "cell": {
+  "cagr": 11.62,
+  "mdd": -29.02,
+  "vol": 13.83,
+  "calmar": 0.4,
+  "months": 272,
+  "end": "2026-08-31"
+ },
+ "c0": {
+  "cagr": 12.95,
+  "mdd": -29.69,
+  "vol": 15.1,
+  "calmar": 0.436,
+  "months": 272,
+  "end": "2026-08-31"
+ },
+ "c0l": null,
+ "books": {
+  "C0": {
+   "cagr": 12.95,
+   "mdd": -29.69,
+   "vol": 15.1,
+   "calmar": 0.436,
+   "months": 272,
+   "end": "2026-08-31"
+  },
+  "B0": {
+   "cagr": 11.12,
+   "mdd": -50.31,
+   "vol": 15.04,
+   "calmar": 0.221,
+   "months": 272,
+   "end": "2026-08-31"
+  },
+  "B1": {
+   "cagr": 8.02,
+   "mdd": -28.63,
+   "vol": 9.19,
+   "calmar": 0.28,
+   "months": 272,
+   "end": "2026-08-31"
+  }
+ }
+}
