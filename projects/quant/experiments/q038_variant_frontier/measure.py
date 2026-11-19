@@ -2,8 +2,10 @@
 
 사전등록: projects/quant/prereg.md §q038_variant_frontier (4ab4dd9).
 
-각 실험의 run.py를 그대로 불러 LO·HI만 바꾸고, 부트스트랩 반복만 100회로 줄인다.
-원 result.json은 덮어쓰지 않는다(Path.write_text를 가로채 객체만 받는다).
+각 실험의 run.py를 그대로 불러 창만 바꾼다.
+- 모듈 전역 LO·HI 교체 + 함수 기본인자(lo=LO, hi=HI) 재바인딩
+- 부트스트랩 반복만 100회로 축소(지표에는 안 들어간다)
+- 원 result.json은 덮어쓰지 않는다(Path.write_text 가로채기)
 """
 from __future__ import annotations
 
@@ -44,6 +46,22 @@ def _wt(self, data, *a, **kw):
 pathlib.Path.write_text = _wt
 
 
+def patch_defaults(mod, old_lo: str, old_hi: str) -> list:
+    """모듈 안 함수의 기본인자에서 옛 창 경계를 새 값으로 바꾼다."""
+    changed = []
+    for nm, fn in list(vars(mod).items()):
+        d = getattr(fn, "__defaults__", None)
+        if not d:
+            continue
+        if getattr(fn, "__module__", None) != mod.__name__:
+            continue
+        nd = tuple(LO_A if x == old_lo else (HI_A if x == old_hi else x) for x in d)
+        if nd != d:
+            fn.__defaults__ = nd
+            changed.append(nm)
+    return changed
+
+
 def load_module(path: Path, key: str):
     spec = importlib.util.spec_from_file_location(key, path)
     mod = importlib.util.module_from_spec(spec)
@@ -56,9 +74,14 @@ def measure(name: str) -> dict:
     path = EXP / name / "run.py"
     t0 = time.time()
     CAP.clear()
+    mod = None
     try:
         mod = load_module(path, "q038_" + name)
-        mod.LO, mod.HI = LO_A, HI_A
+        old_lo, old_hi = getattr(mod, "LO", None), getattr(mod, "HI", None)
+        changed = []
+        if old_lo and old_hi:
+            changed = patch_defaults(mod, old_lo, old_hi)
+            mod.LO, mod.HI = LO_A, HI_A
         for attr in ("BOOT", "BOOT_REPS"):
             if hasattr(mod, attr):
                 setattr(mod, attr, 100)
@@ -72,7 +95,7 @@ def measure(name: str) -> dict:
             err = traceback.format_exc(limit=4)
     except Exception:
         err = traceback.format_exc(limit=4)
-        mod = None
+        changed = []
     obj = CAP.get("obj")
     if obj is None:
         rec = {"variant": name, "error": err or "no result captured", "raw": CAP.get("raw"),
@@ -83,7 +106,7 @@ def measure(name: str) -> dict:
     cells = obj.get("cells") or {}
     books = obj.get("books") or {}
     rec = {"variant": name, "judge_cell": judge, "seconds": round(time.time() - t0, 1),
-           "window": [LO_A, HI_A], "cells": list(cells), "error": err,
+           "window": [LO_A, HI_A], "patched_defaults": changed, "cells": list(cells), "error": err,
            "cell": cells.get(judge) if judge else None,
            "c0": books.get("C0"), "c0l": books.get("C0L"),
            "books": {k: v for k, v in books.items() if k in ("B0", "B1", "C0", "C0L")}}
