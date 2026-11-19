@@ -1,0 +1,101 @@
+{
+ "verdict": "재현·우위 미달",
+ "C4": {
+  "cagr": 11.9,
+  "mdd": -16.68,
+  "sharpe": 0.94,
+  "vol": 11.12,
+  "months": 225,
+  "start": "2008-02",
+  "end": "2026-10"
+ },
+ "C0": {
+  "cagr": 12.6,
+  "mdd": -26.84,
+  "sharpe": 0.844,
+  "vol": 13.49,
+  "months": 225,
+  "start": "2008-02",
+  "end": "2026-10"
+ },
+ "d": [
+  -0.7,
+  10.16,
+  0.096
+ ],
+ "boot": {
+  "p_cagr_le0": 0.8735,
+  "p_sharpe_le0": 0.0165,
+  "sd_cagr": 0.784,
+  "sd_sharpe": 0.0395,
+  "ci_cagr": [
+   -2.12,
+   0.4
+  ],
+  "ci_sharpe": [
+   0.018,
+   0.148
+  ],
+  "blocks": 24,
+  "reps": 2000,
+  "seed": 20261119
+ },
+ "criteria": {
+  "R1_cagr": true,
+  "R1_mdd": true,
+  "R2_dsharpe": true,
+  "R2_dmdd": true,
+  "R2_dcagr": false,
+  "R2_p": true,
+  "R2_halves": true
+ },
+ "kwins": 11,
+ "halves": {
+  "h1_2008-01_2016-12": {
+   "C4": {
+    "cagr": 12.37,
+    "mdd": -10.92,
+    "sharpe": 1.081,
+    "vol": 11.19,
+    "months": 107,
+    "start": "2008-02",
+    "end": "2016-12"
+   },
+   "C0": {
+    "cagr": 13.17,
+    "mdd": -14.17,
+    "sharpe": 1.001,
+    "vol": 13.02,
+    "months": 107,
+    "start": "2008-02",
+    "end": "2016-12"
+   },
+   "d_sharpe": 0.08,
+   "d_cagr": -0.8,
+   "d_mdd": 3.25
+  },
+  "h2_2017-01_2026-10": {
+   "C4": {
+    "cagr": 11.48,
+    "mdd": -16.68,
+    "sharpe": 0.809,
+    "vol": 11.11,
+    "months": 118,
+    "start": "2017-01",
+    "end": "2026-10"
+   },
+   "C0": {
+    "cagr": 12.08,
+    "mdd": -26.84,
+    "sharpe": 0.709,
+    "vol": 13.96,
+    "months": 118,
+    "start": "2017-01",
+    "end": "2026-10"
+   },
+   "d_sharpe": 0.1,
+   "d_cagr": -0.6,
+   "d_mdd": 10.16
+  }
+ }
+}

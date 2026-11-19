@@ -1,0 +1,104 @@
+{
+ "verdict": "재현·우위",
+ "repro": "재현",
+ "edge": "우위",
+ "EQ3T_5bp": {
+  "cagr": 14.52,
+  "mdd": -20.46,
+  "sharpe": 0.955,
+  "vol": 13.42,
+  "months": 272,
+  "start": "2004-01",
+  "end": "2026-08"
+ },
+ "R0430_5bp": {
+  "cagr": 13.98,
+  "mdd": -22.44,
+  "sharpe": 0.9,
+  "vol": 13.77,
+  "months": 272,
+  "start": "2004-01",
+  "end": "2026-08"
+ },
+ "d": [
+  0.54,
+  1.98,
+  0.055
+ ],
+ "boot": {
+  "p_cagr_le0": 0.085,
+  "p_sharpe_le0": 0.0265,
+  "sd_cagr": 0.351,
+  "sd_sharpe": 0.0242,
+  "ci_cagr": [
+   -0.09,
+   1.04
+  ],
+  "ci_sharpe": [
+   0.007,
+   0.086
+  ],
+  "blocks": 24,
+  "reps": 2000,
+  "seed": 20261119
+ },
+ "criteria": {
+  "R1_cagr": true,
+  "R1_mdd": true,
+  "R2_dcagr_all_bp": true,
+  "R2_dmdd": true,
+  "R2_dsharpe": true,
+  "R2_p": true,
+  "R2_halves": true,
+  "R2_kwins": true
+ },
+ "kwins": 11,
+ "halves": {
+  "h1_2004-01_2015-12": {
+   "EQ3T": {
+    "cagr": 12.61,
+    "mdd": -20.46,
+    "sharpe": 0.898,
+    "vol": 12.8,
+    "months": 144,
+    "start": "2004-01",
+    "end": "2015-12"
+   },
+   "R0430": {
+    "cagr": 12.23,
+    "mdd": -22.44,
+    "sharpe": 0.863,
+    "vol": 12.94,
+    "months": 144,
+    "start": "2004-01",
+    "end": "2015-12"
+   },
+   "d_sharpe": 0.035,
+   "d_cagr": 0.38,
+   "d_mdd": 1.98
+  },
+  "h2_2016-01_2026-08": {
+   "EQ3T": {
+    "cagr": 16.72,
+    "mdd": -18.36,
+    "sharpe": 1.012,
+    "vol": 14.13,
+    "months": 128,
+    "start": "2016-01",
+    "end": "2026-08"
+   },
+   "R0430": {
+    "cagr": 15.98,
+    "mdd": -19.49,
+    "sharpe": 0.936,
+    "vol": 14.67,
+    "months": 128,
+    "start": "2016-01",
+    "end": "2026-08"
+   },
+   "d_sharpe": 0.076,
+   "d_cagr": 0.74,
+   "d_mdd": 1.13
+  }
+ }
+}

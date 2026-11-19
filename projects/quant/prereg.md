@@ -34,8 +34,8 @@
 | [q025_bond_duration](#q025_bond_duration) | 채권 슬리브 듀레이션: 금리차로 10년과 3개월을 고르기 (λ 1.0·2.0 × z창 2, N=4) | `7a6307d` (2026-11-17 23:40) | 미입증 (0/5) | [results.md](experiments/q025_bond_duration/results.md) |
 | [q026_real_price_trend](#q026_real_price_trend) | 실질가격 추세: CPI 디플레이트 가격에 SMA12 (λ 2.0·4.0 × z창 2, N=4) | `7a6307d` (2026-11-17 23:40) | 미입증 (1/5) | [results.md](experiments/q026_real_price_trend/results.md) |
 | [q027_total_return_trend](#q027_total_return_trend) | 총수익 기준 신호: 배당 넣은 지수에 SMA12 (λ 2.0·4.0 × z창 2, N=4) | `7a6307d` (2026-11-17 23:40) | 미입증 (1/5) | [results.md](experiments/q027_total_return_trend/results.md) |
-| [q031_r0496_eq3t_reverification](#q031_r0496_eq3t_reverification) | R0496 EQ3T 재검증: C0·금 추세·TSMOM 3분할에 변동성 목표 13%를 씌운 책이 R0430을 앞서는가 (N=1) | `COMMIT` (2026-11-19 16:10) | 진행 중 | TBD |
-| [q032_r0329_c4_reverification](#q032_r0329_c4_reverification) | C4 R0329 재검증: C0 + ETF TSMOM 슬리브 10/30%가 위험조정에서 C0를 앞서는가 (N=1) | `COMMIT` (2026-11-19 16:10) | 진행 중 | TBD |
+| [q031_r0496_eq3t_reverification](#q031_r0496_eq3t_reverification) | R0496 EQ3T 재검증: C0·금 추세·TSMOM 3분할에 변동성 목표 13%를 씌운 책이 R0430을 앞서는가 (N=1) | `7844df1` (2026-11-19 16:10) | 완료 (재현·우위, 등급 없음: MDE 0.98%p > δ* 0.70%p) | [results.md](experiments/q031_r0496_eq3t_reverification/results.md) |
+| [q032_r0329_c4_reverification](#q032_r0329_c4_reverification) | C4 R0329 재검증: C0 + ETF TSMOM 슬리브 10/30%가 위험조정에서 C0를 앞서는가 (N=1) | `7844df1` (2026-11-19 16:10) | 완료 (재현·우위 미달: ΔCAGR −0.70%p) | [results.md](experiments/q032_r0329_c4_reverification/results.md) |
 
 ---
 
@@ -2663,9 +2663,9 @@ R0362·R0376의 단독 성과(선물 계좌·숏 전제), TSMOM 자산별 기여
 
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: `COMMIT` (2026-11-19 16:10 KST).
-- 실행 일시: TBD
-- 결과: TBD
+- 사전등록 커밋: `7844df1` (2026-11-19 16:10 KST). 실행 코드 커밋 `8054d92`.
+- 실행 일시: 2026-11-19 16:40 KST.
+- 결과: **재현·우위, 등급 없음**. 창 2004-01-30~2026-08-31(272개월, 창 끝 2026-08-31). EQ3T 14.52/−20.46/0.955 대 R0430 13.98/−22.44/0.900. ΔCAGR +0.54%p, ΔMDD +1.98%p, ΔSharpe +0.055, p(ΔCAGR≤0) 0.085, p(ΔSharpe≤0) 0.027, 11/11 오프셋 승, 반쪽 +0.035/+0.076. R1 재현 문턱(14.14±2.0, −23.7±5.0) 둘 다 통과. 다만 δ* 0.70%p보다 효과가 작고 MDE 0.98%p라 등급은 미확정(검정력 부족). 1990~2003은 금 일별 부재로 재현하지 못했다.
 
 ## q032_r0329_c4_reverification — C4 R0329 재검증: C0 + ETF TSMOM 슬리브 10/30%가 위험조정에서 C0를 앞서는가 (N=1)
 
@@ -2726,6 +2726,6 @@ R0273 슬리브의 단독 채택 여부, 레버리지 판(R0333, D0331에서 FAI
 
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: `COMMIT` (2026-11-19 16:10 KST).
-- 실행 일시: TBD
-- 결과: TBD
+- 사전등록 커밋: `7844df1` (2026-11-19 16:10 KST). 실행 코드 커밋 `8054d92`.
+- 실행 일시: 2026-11-19 16:40 KST.
+- 결과: **재현·우위 미달**. 창 2008-02-29~2026-10-31(225개월, 창 끝 2026-10-31). C4 11.90/−16.68/0.940 대 C0 12.60/−26.84/0.844. ΔCAGR −0.70%p(조건 미달), ΔMDD +10.16%p, ΔSharpe +0.096, p(ΔSharpe≤0) 0.0165, 11/11 오프셋 승, 반쪽 +0.080/+0.100. ΔSharpe의 MDE 0.111로 δ* 0.050의 2.2배다. 고정 10% 판은 ΔSharpe +0.008뿐이라 이득은 국면 스위치에서 나온다.

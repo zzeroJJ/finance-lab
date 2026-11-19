@@ -142,7 +142,7 @@ def run() -> dict:
 
     # 에피소드 (5bp, 오프셋 평균)
     for lo, hi in EPI:
-        out["episodes"][f"{lo}~{hi}"] = {nm: S.metrics_m(S.avg_over_k(books[5][nm]), tb, lo, hi)
+        out["episodes"][f"{lo}~{hi}"] = {nm: S.metrics_m(S.avg_over_k(books[5][nm]), tb, lo, hi, min_months=3)
                                          for nm in ("C0", "R0430", "EQ3T")}
 
     crit = {
