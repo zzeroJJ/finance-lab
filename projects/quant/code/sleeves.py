@@ -56,12 +56,13 @@ def tb_month() -> pd.Series:
 
 
 # ---------------------------------------------------------------- 카드
-def gold_card(tb: pd.Series, bp: float = 5.0) -> tuple[pd.Series, pd.Series]:
+def gold_card(tb: pd.Series, bp: float = 5.0, gold: pd.Series | None = None) -> tuple[pd.Series, pd.Series]:
     """R0430 금 추세 카드: 12개월 초과수익 > 0이면 금, 아니면 현금.
 
     반환 (월 수익, gross). gross는 0 아니면 1.
+    `gold`를 주면 A.gold_d 대신 그 계열을 쓴다(q033 스플라이스).
     """
-    gp = month_px(A.gold_d)
+    gp = month_px(A.gold_d if gold is None else gold)
     exc12 = gp / gp.shift(12) - (1.0 + tb).cumprod() / (1.0 + tb).cumprod().shift(12)
     W = pd.Series(np.where(exc12 > 0, 1.0, 0.0), index=PIDX).where(exc12.notna())
     W = W.fillna(0.0)
@@ -72,7 +73,8 @@ def gold_card(tb: pd.Series, bp: float = 5.0) -> tuple[pd.Series, pd.Series]:
     return r.dropna(), Wh
 
 
-def tsmom_card(tb: pd.Series, bp: float, cols: dict | None = None) -> tuple[pd.Series, pd.Series]:
+def tsmom_card(tb: pd.Series, bp: float, cols: dict | None = None,
+               gold: pd.Series | None = None) -> tuple[pd.Series, pd.Series]:
     """R0362 TSMOM 카드(모드 VS). 자산별 f=(1[r1>0]+1[r3>0]+1[r12>0])/3,
     W_i = f_i (1/σ12_i) / Σ_j (1/σ12_j), 다음 달 적용, gross = Σ|W|.
     """
@@ -80,7 +82,7 @@ def tsmom_card(tb: pd.Series, bp: float, cols: dict | None = None) -> tuple[pd.S
         cols = {
             "SPX": mret_daily(A.R_SPX),
             "BOND": mret_daily(A.R_B10),
-            "GOLD": month_ret(A.gold_d),
+            "GOLD": month_ret(A.gold_d if gold is None else gold),
             "COM": month_ret(price("spgsci_yahoo_1d.csv")),
             "USD": month_ret(price("dxy_yahoo_1d.csv")),
         }
