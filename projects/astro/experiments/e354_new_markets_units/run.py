@@ -43,7 +43,7 @@ def masks(d, r):
     mo = x.astype("datetime64[M]").astype(int) % 12 + 1
     dom = (x - x.astype("datetime64[M]")).astype(int) + 1
     dow = x.astype("datetime64[D]").astype("datetime64[D]").astype(object)
-    wk = np.array([pd.Timestamp(int(v)).day_of_week for v in d])
+    wk = pd.to_datetime(pd.Series(d), unit="D").dt.dayofweek.values
     gap = np.concatenate([[99], np.diff(d)])  # 직전 거래일과의 달력일 간격
     out = {}
     out["PH_PRE"] = np.zeros(len(d), bool)
