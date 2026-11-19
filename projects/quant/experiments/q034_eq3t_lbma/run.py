@@ -63,7 +63,7 @@ def splice_diag(lb: pd.Series, gcf: pd.Series) -> dict:
     w = lb.copy()
     g = gcf.groupby([gcf.index.year, gcf.index.month]).last()
     g.index = pd.to_datetime([f"{a}-{b:02d}-01" for a, b in g.index]) + pd.offsets.MonthEnd(0)
-    ov = pd.concat([g.rename("gcf"), w.rename("lbma")], axis=1).dropna(sort=True)
+    ov = pd.concat([g.rename("gcf"), w.rename("lbma")], axis=1, sort=True).dropna()
     r = ov.pct_change().dropna()
     tr = (ov / ov.shift(12) - 1.0).dropna()
     same = (np.sign(tr.gcf) == np.sign(tr.lbma))
