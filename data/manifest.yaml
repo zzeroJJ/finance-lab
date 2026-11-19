@@ -4,6 +4,14 @@
 
 version: 1
 datasets:
+  - id: lbma_gold_pm_1d
+    source: "LBMA Gold Price PM 고시 일별. 공개 저장소 사본(github.com/unbalancedparentheses/forex-centuries, data/sources/lbma/lbma_gold_daily.csv). 원 배포처 prices.lbma.org.uk는 Cloudflare 403으로 직접 수집 불가"
+    path: data/raw/lbma_gold_pm_1d.csv
+    sha256: "d4ca10e1dd020661dc4d104b69f4ba599527781e83b970513282985f19cd1170"
+    period_start: 1968-04-01
+    period_end: 2026-02-25
+    timezone: Europe/London
+    notes: "USD/oz, date+close. 0값 행 제외. GC=F와 겹치는 307개월에서 월수익 상관 0.9728, 수준비 중앙 0.9995, 12개월 추세 부호 일치 0.9763(2026-11-19 측정). 1990년 평균 383.56, 1980-01-21 850.0으로 알려진 값과 일치."
   - id: gold_wb_monthly
     source: "World Bank Commodity Markets CMO-Historical-Data-Monthly.xlsx, Monthly Prices 시트 Gold 열 (출처 표기: World Bank, 원 LBMA/Commodity Markets)"
     path: data/raw/gold_wb_monthly.csv
