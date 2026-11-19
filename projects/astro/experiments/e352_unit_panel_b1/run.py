@@ -178,12 +178,14 @@ def main(selftest=False):
         p_main = max(pS, pB)
         mde = MDEK * float(np.nanstd(bd))
         breadth = int(sum(np.sign(x) == claim for x in ks))
-        dev = [kstat(p["r"], p["M"][name]) for p in panel
-               if p["d"][-1] < dnum("1990-01-01")]
-        hold = [kstat(p["r"], p["M"][name]) for p in panel
-                if p["d"][0] >= dnum("1990-01-01")]
-        dev = float(np.mean([x for x in dev if x is not None])) if dev else None
-        hold = float(np.mean([x for x in hold if x is not None])) if hold else None
+        dev = [kstat(p["r"], p["M"][name] & pre) for p in panel
+               for pre in [p["d"] < dnum("1990-01-01")]]
+        hold = [kstat(p["r"], p["M"][name] & post) for p in panel
+                for post in [p["d"] >= dnum("1990-01-01")]]
+        dev = [x for x in dev if x is not None]
+        hold = [x for x in hold if x is not None]
+        dev = float(np.mean(dev)) if dev else None
+        hold = float(np.mean(hold)) if hold else None
         rows.append(dict(uid=uid, name=name, claim=claim, dstar=dstar, n_mask=n,
                          f=f, p_S=pS, p_B=pB, p_main=p_main, mde=mde, breadth=breadth,
                          n_mkt=len(ks), k_mkt={p["k"]: round(x, 3) for p, x in zip(panel, ks)},
