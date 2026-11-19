@@ -174,7 +174,8 @@ def main(selftest=False):
         n = sum(int(p["M"][name].sum()) for p in panel)
         pS, fs = p_shift(panel, name, f, claim)
         bd = boot(panel, name, B_BOOT, SEEDS["boot"] + len(rows))
-        pB = float((np.abs(bd) >= abs(f)).mean())
+        ctr = float(np.nanmean(bd))
+        pB = float((np.abs(bd - ctr) >= abs(f - ctr)).mean())
         p_main = max(pS, pB)
         mde = MDEK * float(np.nanstd(bd))
         breadth = int(sum(np.sign(x) == claim for x in ks))
@@ -243,9 +244,11 @@ def selftest():
     for p in panel:
         r = p["r"].copy(); r[p["M"]["SEP"]] -= 8e-4
         p2.append(dict(k=p["k"], d=p["d"], r=r, M=p["M"]))
+    f0, _ = fstat(panel, "SEP")
     f, _ = fstat(p2, "SEP"); pS, _ = p_shift(p2, "SEP", f, -1)
-    bd = boot(p2, "SEP", 2000, SEEDS["inject"])
-    P("(c) SEP −8bp 주입: f %+.3f pS %.4f pB %.4f mde %.2f" % (f, pS, (np.abs(bd) >= abs(f)).mean(), MDEK * float(np.nanstd(bd))))
+    bd = boot(p2, "SEP", 2000, SEEDS["inject"]); ctr = float(np.nanmean(bd))
+    P("(c) SEP −8bp 주입: f %+.3f(원 f %+.3f, 증분 %+.3f) pS %.4f pB %.4f mde %.2f"
+      % (f, f0, f - f0, pS, float((np.abs(bd - ctr) >= abs(f - ctr)).mean()), MDEK * float(np.nanstd(bd))))
     for _, name, _, _ in UNITS:
         tot_m = sum(int(p["M"][name].sum()) for p in panel); tot = sum(len(p["M"][name]) for p in panel)
         P("(d) %-9s 마스크 %d / 전체 %d (%.1f%%)" % (name, tot_m, tot, 100.0 * tot_m / tot))
