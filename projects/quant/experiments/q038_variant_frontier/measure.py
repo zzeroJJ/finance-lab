@@ -3,12 +3,13 @@
 사전등록: projects/quant/prereg.md §q038_variant_frontier (4ab4dd9).
 
 각 실험의 run.py를 그대로 불러 LO·HI만 바꾸고, 부트스트랩 반복만 100회로 줄인다.
-원 result.json은 덮어쓰지 않는다(json.dump를 가로채 객체만 받는다).
+원 result.json은 덮어쓰지 않는다(Path.write_text를 가로채 객체만 받는다).
 """
 from __future__ import annotations
 
 import importlib.util
 import json
+import pathlib
 import sys
 import time
 import traceback
@@ -26,19 +27,21 @@ VARIANTS = [
     "q027_total_return_trend", "q028_partial_exit", "q029_hysteresis", "q030_vol_budget",
 ]
 
+CAP: dict = {}
+_WT = pathlib.Path.write_text
 
-class Capture:
-    """json 모듈 대역: dump는 가로채고 나머지는 원래 모듈로 넘긴다."""
 
-    def __init__(self, real):
-        self._real = real
-        self.obj = None
+def _wt(self, data, *a, **kw):
+    if self.name == "result.json":
+        try:
+            CAP["obj"] = json.loads(data)
+        except Exception:
+            CAP["raw"] = str(data)[:500]
+        return len(data)
+    return _WT(self, data, *a, **kw)
 
-    def dump(self, obj, fp=None, **kw):
-        self.obj = obj
 
-    def __getattr__(self, name):
-        return getattr(self._real, name)
+pathlib.Path.write_text = _wt
 
 
 def load_module(path: Path, key: str):
@@ -52,34 +55,38 @@ def load_module(path: Path, key: str):
 def measure(name: str) -> dict:
     path = EXP / name / "run.py"
     t0 = time.time()
-    mod = load_module(path, "q038_" + name)
-    cap = Capture(json)
-    mod.json = cap
-    mod.LO, mod.HI = LO_A, HI_A
-    if hasattr(mod, "BOOT"):
-        mod.BOOT = 100
-    if hasattr(mod, "BOOT_REPS"):
-        mod.BOOT_REPS = 100
-    fn = getattr(mod, "main", None) or getattr(mod, "run", None)
-    err = None
+    CAP.clear()
     try:
-        fn()
-    except SystemExit:
-        pass
+        mod = load_module(path, "q038_" + name)
+        mod.LO, mod.HI = LO_A, HI_A
+        for attr in ("BOOT", "BOOT_REPS"):
+            if hasattr(mod, attr):
+                setattr(mod, attr, 100)
+        fn = getattr(mod, "main", None) or getattr(mod, "run", None)
+        err = None
+        try:
+            fn()
+        except SystemExit:
+            pass
+        except Exception:
+            err = traceback.format_exc(limit=4)
     except Exception:
         err = traceback.format_exc(limit=4)
-    obj = cap.obj
+        mod = None
+    obj = CAP.get("obj")
     if obj is None:
-        return {"variant": name, "error": err or "no json.dump captured", "seconds": round(time.time() - t0, 1)}
-    judge = getattr(mod, "JUDGE", None)
+        rec = {"variant": name, "error": err or "no result captured", "raw": CAP.get("raw"),
+               "seconds": round(time.time() - t0, 1)}
+        (OUT / f"{name}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=float))
+        return rec
+    judge = getattr(mod, "JUDGE", None) if mod else None
     cells = obj.get("cells") or {}
     books = obj.get("books") or {}
     rec = {"variant": name, "judge_cell": judge, "seconds": round(time.time() - t0, 1),
-           "window": [LO_A, HI_A], "cells": list(cells), "error": err}
-    rec["cell"] = cells.get(judge) if judge else None
-    rec["c0"] = books.get("C0")
-    rec["c0l"] = books.get("C0L")
-    rec["books"] = {k: v for k, v in books.items() if k in ("B0", "B1", "C0", "C0L")}
+           "window": [LO_A, HI_A], "cells": list(cells), "error": err,
+           "cell": cells.get(judge) if judge else None,
+           "c0": books.get("C0"), "c0l": books.get("C0L"),
+           "books": {k: v for k, v in books.items() if k in ("B0", "B1", "C0", "C0L")}}
     (OUT / f"{name}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=float))
     return {k: rec.get(k) for k in ("variant", "judge_cell", "seconds", "error")}
 
@@ -87,5 +94,4 @@ def measure(name: str) -> dict:
 if __name__ == "__main__":
     only = sys.argv[1:] or VARIANTS
     for v in only:
-        r = measure(v)
-        print(json.dumps(r, ensure_ascii=False, default=float), flush=True)
+        print(json.dumps(measure(v), ensure_ascii=False, default=float), flush=True)
