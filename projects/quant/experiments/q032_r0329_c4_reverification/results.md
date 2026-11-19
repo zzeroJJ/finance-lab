@@ -2,7 +2,7 @@
 
 - 실험 ID: `q032_r0329_c4_reverification`
 - 사전등록: `7844df1` (2026-11-19 16:10 KST) — `projects/quant/prereg.md` §q032_r0329_c4_reverification
-- 코드: `e079146` (2026-11-19, `code/sleeves.py` · `experiments/q032_r0329_c4_reverification/run.py`)
+- 코드: `96b6f64` (2026-11-19, `code/sleeves.py` · `experiments/q032_r0329_c4_reverification/run.py`). 리베이스 전 해시는 e079146이었다.
 - 실행 일시: 2026-11-19 16:55 KST
 - 창 끝: **2026-10-31** (판정 구간 2008-02-29~2026-10-31, 225개월. 자료 종료 2026-11-12, 11월은 미완결이라 뺐다)
 - 판정: **재현·우위 미달**. 이관 수치(위험조정 우위·낙폭 개선)는 재현됐으나 사전등록 R2의 `ΔCAGR ≥ 0`에서 걸렸다.

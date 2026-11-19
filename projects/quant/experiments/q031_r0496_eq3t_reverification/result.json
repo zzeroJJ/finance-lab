@@ -520,7 +520,7 @@
   "edge": "우위",
   "verdict": "재현·우위",
   "id": "q031_r0496_eq3t_reverification",
-  "code": "8054d92",
+  "code": "5e018cf",
   "grade": "미확정 (검정력 부족): 재현·우위 조건은 전부 충족, MDE 0.98%p > δ* 0.70%p",
   "data_hashes": {
     "sp500_tr_yahoo_1d": "d953eb0fe6be3a739352a923ef4f6cefa862a8c00324db30897740136e9648c2",
