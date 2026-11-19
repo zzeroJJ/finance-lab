@@ -34,3 +34,4 @@ r001 기록은 2026-11-12에 실험 ID를 받아 `experiments/r001/`로 옮겼�
 
 | r018 | VIX 기간구조 역전에 비례한 노출 축소(월별 계좌) | 정보 없음 | ΔSR +0.0875, 부트스트랩 [-0.0017,+0.1676], 귀무 p .0020, MDE80 .045, MDD -42.3% 대 -47.7% | [experiments/r018/results.md](experiments/r018/results.md) |
 | r019 | 지표 위계 확정과 10년 블록 부트스트랩 재판정 (이평선 규칙) | 정보 있음 | DeltaSR +0.2445, 120개월 블록 5분위 +0.064(구간 [+0.029, +0.384], p .0110), MDD -83.7 -> -45.6(개선 +38.0%p), CAGR 희생 0.18%p, 위양성 .025. 창 끝 2026-09 | [experiments/r019/results.md](experiments/r019/results.md) |
+| r020 | 섹터 breadth(10개월선 위 비중)에 비례한 노출 축소 | 정보 없음 | DeltaSR +0.1058, 36개월 블록 5분위 -0.0977(p .2174), MDD -50.3 -> -27.7(개선 +22.6%p), CAGR 희생 1.88%p, MDE80 0.349. 창 끝 2026-09 | [experiments/r020/results.md](experiments/r020/results.md) |
