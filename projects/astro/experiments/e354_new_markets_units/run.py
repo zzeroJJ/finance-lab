@@ -217,7 +217,7 @@ def main():
     for r in rows:
         if r["claim"] == 0:
             r["holm"] = None
-        if r["grade"] == "미확정(마스크 부족)":
+        if r.get("grade") == "미확정(마스크 부족)":
             continue
         r["grade"] = grade(r["claim"], r["f"], r["p_main"], r.get("holm", 1.0), r["mde"],
                            r["breadth"] or 0, r["dev"], r["hold"])
