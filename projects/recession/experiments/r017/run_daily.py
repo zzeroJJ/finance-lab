@@ -106,10 +106,9 @@ def inc_r2(rf, ry, sst):
     return float((b * np.dot(rf, ry)) / sst)
 
 
-def nw_tstat(x, e, lag):
-    """b = x'e / x'x 의 HAC t. e는 잔차."""
+def nw_tstat(x, e, b, lag):
+    """주어진 b에 대한 HAC t. e는 잔차, x는 부분회귀 잔차."""
     xx = np.dot(x, x)
-    b = np.dot(x, e) / xx
     g0 = np.dot((x * e), (x * e))
     s = g0
     for L in range(1, lag + 1):
@@ -117,7 +116,7 @@ def nw_tstat(x, e, lag):
         a = (x * e)[L:] * (x * e)[:-L]
         s += 2.0 * w * float(np.sum(a))
     se = math.sqrt(max(s, 1e-18)) / xx
-    return b, b / se
+    return b / se
 
 
 def fit(f, C, y):
@@ -128,7 +127,7 @@ def fit(f, C, y):
     r2 = inc_r2(rf, ry, sst)
     b = float(np.dot(rf, ry) / np.dot(rf, rf)) if np.dot(rf, rf) else 0.0
     e = ry - b * rf
-    _, t = nw_tstat(rf, e, NW_LAG)
+    t = nw_tstat(rf, e, b, NW_LAG)
     return r2, b, t
 
 
