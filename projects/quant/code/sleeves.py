@@ -111,8 +111,13 @@ def mixn(cards: dict, w: dict | float, gross: dict | None = None, tb: pd.Series 
     D = pd.DataFrame(cards).dropna()
     W = pd.Series({k: (w[k] if isinstance(w, dict) else w) for k in D.columns})
     B = (D * W).sum(axis=1)
-    g = pd.Series({k: (gross.get(k, pd.Series(1.0, index=D.index)).reindex(D.index).fillna(1.0)
-                       if k in gross else pd.Series(1.0, index=D.index)) for k in D.columns})
+    gcols = {}
+    for k in D.columns:
+        if k in gross:
+            gcols[k] = gross[k].reindex(D.index).fillna(1.0)
+        else:
+            gcols[k] = pd.Series(1.0, index=D.index)
+    g = pd.DataFrame(gcols)
     sg = B.rolling(vol_win, min_periods=12).std() * np.sqrt(12.0)
     cp = (cap / (W * g).sum(axis=1)).clip(upper=lmax)
     L = pd.concat([tv / sg, cp], axis=1).min(axis=1).shift(1).dropna()
@@ -121,16 +126,16 @@ def mixn(cards: dict, w: dict | float, gross: dict | None = None, tb: pd.Series 
     e = (L - 1.0).clip(lower=0.0)
     r = np.where(L >= 1.0, L * Bb - e * (tt + tb_fin / 12.0), L * Bb + (1.0 - L) * tt)
     r = pd.Series(r, index=L.index)
-    drift = (pd.DataFrame({k: W[k] * (1.0 + D[k].reindex(L.index)) for k in D.columns}).div(1.0 + Bb, axis=0)
-             - W.reindex(L.index).to_numpy()).abs().sum(axis=1)
+    drift = (pd.DataFrame({k: W[k] * (1.0 + D[k].reindex(L.index)) for k in D.columns})
+             .div(1.0 + Bb, axis=0).sub(W, axis=1)).abs().sum(axis=1)
     cost = (L.diff().abs().fillna(L.iloc[0] - 1.0).clip(lower=0.0) + L * drift) * bp / 1e4
     return (r - cost).dropna(), L
 
 
 # ---------------------------------------------------------------- 성과
-def metrics_m(r: pd.Series, tb: pd.Series, lo: str, hi: str) -> dict:
+def metrics_m(r: pd.Series, tb: pd.Series, lo: str, hi: str, min_months: int = 12) -> dict:
     x = r[(r.index >= pd.Period(lo, "M")) & (r.index <= pd.Period(hi, "M"))].dropna()
-    if len(x) < 12:
+    if len(x) < min_months:
         return {}
     eq = (1.0 + x).cumprod()
     yrs = len(x) / 12.0
@@ -145,3 +150,26 @@ def metrics_m(r: pd.Series, tb: pd.Series, lo: str, hi: str) -> dict:
 
 def avg_over_k(series: dict) -> pd.Series:
     return pd.concat(series.values(), axis=1).mean(axis=1)
+
+
+# ---------------------------------------------------------------- ETF 슬리브 (C4)
+ETF = {"IEF": ("ief_yahoo_1d.csv", "adjclose"), "BWX": ("bwx_yahoo_1d.csv", "adjclose"),
+       "DBC": ("dbc_yahoo_1d.csv", "adjclose"), "GLD": ("gld_yahoo_1d.csv", "adjclose"),
+       "USO": ("uso_yahoo_1d.csv", "adjclose")}
+
+
+def etf_card(tb: pd.Series, bp: float = 5.0, look: int = 3) -> tuple[pd.Series, pd.Series]:
+    """R0273-ETF 슬리브: 5 ETF 각각 look개월 초과수익 > 0이면 1/5, 아니면 현금.
+
+    반환 (월 수익, gross=Σ|w|).
+    """
+    R = pd.DataFrame({k: month_ret(price(fn, col)) for k, (fn, col) in ETF.items()})
+    R = R.reindex(PIDX)
+    EX = R.sub(tb.reindex(PIDX), axis=0)
+    exc = (1.0 + EX).rolling(look, min_periods=look).apply(np.prod, raw=True) - 1.0
+    W = pd.DataFrame(np.where(exc > 0, 1.0 / len(ETF), 0.0), index=exc.index, columns=exc.columns).where(exc.notna())
+    W = W.dropna(how="any")
+    Wh = W.shift(1).dropna(how="all")
+    turn = W.diff().abs().sum(axis=1).shift(1).reindex(Wh.index).fillna(W.abs().sum(axis=1).mean())
+    r = tb.reindex(Wh.index) + (Wh * EX.reindex(Wh.index)).sum(axis=1) - turn * bp / 1e4
+    return r.dropna(), Wh.abs().sum(axis=1)
