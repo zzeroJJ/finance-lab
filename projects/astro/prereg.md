@@ -1712,4 +1712,4 @@ selftest 352101, null 352102, boot 352103, inject 352104.
 - 코드 `4991d4f` → 수정 3회(`a6230e8` 부트 재중심, `60eda52` p_two 규약, `08b13cf` DEV/HOLD 연도 기준). 모두 결과 커밋 전이고 판정 문턱·δ*·마스크는 그대로다. 최종 `run.py` sha256 `2aa7dfcd41a10673…`.
 - 실행 2026-11-19 22:02–22:05 KST(70초), 자기검정 22:00 KST(90초).
 - 결과: WATCH 2(U16 FOMC +21.59bp p_main .0002 Holm .0008 MDE 14.73, U29 LNY_PRE3 +19.96bp p_main .0015 Holm .0045 MDE 15.56), 미확정 2(U10 SEP −8.58bp MDE 8.62 > δ* 8, U11 HAL +5.78bp MDE 4.41 > δ* 3). 네 단위 모두 폭 15/15. WATCH(강) 0. 후보 등록 0.
-- 결과 커밋 `RESULT_HASH_TBD`.
+- 결과 커밋 `5b3d77b` (2026-11-19 22:12 KST).
