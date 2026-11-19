@@ -1,0 +1,66 @@
+{
+ "verdict": "판정 불가",
+ "winner": "d_sharpe",
+ "r272": {
+  "d_sharpe": 1.547,
+  "d_cagr": 3.736,
+  "d_calmar": 2.237,
+  "d_ce2": 3.472,
+  "d_ce3": 3.447,
+  "d_mdd": 19.897
+ },
+ "w272": {
+  "P1_C0L_vs_LB1": {
+   "d_sharpe": 0.837,
+   "d_cagr": 3.123,
+   "d_calmar": 1.472,
+   "d_ce2": 2.837,
+   "d_ce3": 2.828,
+   "d_mdd": 23.771
+  },
+  "P2_C0L_vs_EQ3T": {
+   "d_sharpe": 2.257,
+   "d_cagr": 4.349,
+   "d_calmar": 3.002,
+   "d_ce2": 4.107,
+   "d_ce3": 4.066,
+   "d_mdd": 16.023
+  }
+ },
+ "mde272": {
+  "P1_C0L_vs_LB1": {
+   "d_sharpe": 0.14493,
+   "d_cagr": 8.14239,
+   "d_calmar": 0.2975,
+   "d_ce2": 6.50161,
+   "d_ce3": 6.48217,
+   "d_mdd": 17.80662
+  },
+  "P2_C0L_vs_EQ3T": {
+   "d_sharpe": 0.39094,
+   "d_cagr": 11.464,
+   "d_calmar": 0.55326,
+   "d_ce2": 9.45114,
+   "d_ce3": 9.35515,
+   "d_mdd": 20.27642
+  }
+ },
+ "offset": {
+  "P1_C0L_vs_LB1": {
+   "single_k0_se_sharpe": 0.07193,
+   "avg11_se_sharpe": 0.06826,
+   "ratio_avg_to_single": 0.949
+  },
+  "P2_C0L_vs_EQ3T": {
+   "single_k0_se_sharpe": 0.18125,
+   "avg11_se_sharpe": 0.18413,
+   "ratio_avg_to_single": 1.016
+  }
+ },
+ "winner_top": 3,
+ "winners": {
+  "272": "d_sharpe",
+  "120": "d_sharpe",
+  "60": "d_sharpe"
+ }
+}
