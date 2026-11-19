@@ -192,6 +192,12 @@ def main():
     for uid, name, claim in UNITS:
         f, ks = fstat(panel, name)
         n_mask = sum(int(p["M"][name].sum()) for p in panel)
+        if len(ks) == 0 or not np.isfinite(f):
+            rows.append(dict(uid=uid, name=name, claim=claim, n_mask=n_mask, n_mkt=0,
+                             f=float("nan"), p_S=1.0, p_B=1.0, p_main=1.0, mde=float("inf"),
+                             breadth=0, dev=None, dev_mkt=0, hold=None, hold_mkt=0, k_mkt={},
+                             holm=None, grade="미확정(마스크 부족)"))
+            continue
         pS, _ = p_shift(panel, name, f)
         bd = boot(panel, name, B_BOOT, SEEDS["boot"] + len(rows))
         pB = float((1 + np.sum(np.abs(bd - np.nanmean(bd)) >= abs(f))) / (B_BOOT + 1))
@@ -211,6 +217,8 @@ def main():
     for r in rows:
         if r["claim"] == 0:
             r["holm"] = None
+        if r["grade"] == "미확정(마스크 부족)":
+            continue
         r["grade"] = grade(r["claim"], r["f"], r["p_main"], r.get("holm", 1.0), r["mde"],
                            r["breadth"] or 0, r["dev"], r["hold"])
     out = dict(experiment="e354_new_markets_units", end=END, seeds=SEEDS, B=B_BOOT, KMAX=KMAX,
