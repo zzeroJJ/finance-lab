@@ -1,0 +1,28 @@
+injection (f 주입, w 아님)
+[
+ {
+  "inject_bp": 0.0,
+  "sr": 0.536,
+  "mean_bp": 4.16,
+  "inj_mean_bp": 0.0
+ },
+ {
+  "inject_bp": 2.0,
+  "sr": 0.579,
+  "mean_bp": 4.495,
+  "inj_mean_bp": 0.335
+ },
+ {
+  "inject_bp": 5.0,
+  "sr": 0.644,
+  "mean_bp": 4.997,
+  "inj_mean_bp": 0.837
+ },
+ {
+  "inject_bp": 10.0,
+  "sr": 0.751,
+  "mean_bp": 5.834,
+  "inj_mean_bp": 1.673
+ }
+]
+주입 평균은 b × mean(Σ w·f) 이므로 b에 비례해야 한다.
