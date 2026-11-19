@@ -1,0 +1,249 @@
+{
+ "created": "2026-11-19 15:42:55",
+ "driver_sha": "1aaa9ffc55de909f176554184af59d022746063b1a59b91df784da10748ddaba",
+ "dja": {
+  "path": "/home/rakazo/e111d/dja.csv",
+  "sha": "8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa",
+  "expect": "8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa",
+  "ok": true
+ },
+ "tol": 1e-09,
+ "results": [
+  {
+   "id": "e111",
+   "folder": "e111_crawford_mu_followup",
+   "work": "/home/rakazo/repro_e344/experiments/e111_crawford_mu_followup",
+   "orig_run_py_sha": "51ab79210822c61b599428e5f290c73e9dd1b570c81d4ade9eea41b3c402d5ae",
+   "work_run_py_sha": "0466f55f7df32e3f18d1d22c1c6f1901b0b0db250f95cf45e8088a2f2af84eb4",
+   "sha_matches_manifest": true,
+   "work_differs_from_orig": true,
+   "seconds": 117.4,
+   "exit": 0,
+   "new_result": "/home/rakazo/repro_e344/experiments/e111_crawford_mu_followup/result.json",
+   "new_result_sha": "a6539c34d884261ced39a0da287369f0c59c0bcdf0abe11ce6e36b5a1ba7f633",
+   "new_result_mtime": "15:44:53",
+   "f_overall": 0.9929107021131561,
+   "n_diffs": 32,
+   "struct_diffs": [],
+   "rows": [
+    {
+     "name": "R_IND",
+     "f": 0.28571428571428575,
+     "n_old": 7915,
+     "n_new": 7915,
+     "status": "새 실행",
+     "n_diffs": 10
+    },
+    {
+     "name": "R_F",
+     "f": 0.0059760956175299515,
+     "n_old": 4078,
+     "n_new": 4078,
+     "status": "새 실행",
+     "n_diffs": 1
+    },
+    {
+     "name": "R_N",
+     "f": 0.0767101621194147,
+     "n_old": 3837,
+     "n_new": 3837,
+     "status": "새 실행",
+     "n_diffs": 9
+    },
+    {
+     "name": "H_IND",
+     "f": 0.38734836924503263,
+     "n_old": 7855,
+     "n_new": 7855,
+     "status": "새 실행",
+     "n_diffs": 10
+    },
+    {
+     "name": "H_SP",
+     "f": 0.0,
+     "n_old": 9834,
+     "n_new": 9834,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "D_DJ",
+     "f": 0.0,
+     "n_old": 5366,
+     "n_new": 5366,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "D_FR",
+     "f": 0.0,
+     "n_old": 10204,
+     "n_new": 10204,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "n_sp",
+     "f": 0.0,
+     "n_old": 19454,
+     "n_new": 19454,
+     "status": "재현",
+     "n_diffs": 0
+    }
+   ],
+   "n_repro": 4,
+   "n_new": 4,
+   "status": "ok",
+   "new_summary": {
+    "R_IND": {
+     "n": 7915,
+     "obs": -1.4236586807286224,
+     "grade": "FAIL"
+    },
+    "R_F": {
+     "n": 4078,
+     "obs": -0.9088387900457933,
+     "grade": "미확정"
+    },
+    "R_N": {
+     "n": 3837,
+     "obs": -1.9875320401209111,
+     "grade": "미확정"
+    },
+    "H_IND": {
+     "n": 7855,
+     "obs": -0.26564497390085756,
+     "grade": "FAIL"
+    },
+    "H_SP": {
+     "n": 9834,
+     "obs": -1.6133294160379488,
+     "grade": "FAIL"
+    },
+    "D_DJ": {
+     "n": 5366,
+     "obs": 2.637270614361808,
+     "grade": "FAIL"
+    },
+    "D_FR": {
+     "n": 10204,
+     "obs": -3.3706382456377972,
+     "grade": "WATCH(강)"
+    }
+   }
+  },
+  {
+   "id": "e123",
+   "folder": "e123_kamstra_dst_weekend",
+   "work": "/home/rakazo/repro_e344/experiments/e123_kamstra_dst_weekend",
+   "orig_run_py_sha": "baef7fb39bb08b61df045ba73336a1d618ac618fa4fe0deb7817a4eb2b725ff2",
+   "work_run_py_sha": "baef7fb39bb08b61df045ba73336a1d618ac618fa4fe0deb7817a4eb2b725ff2",
+   "sha_matches_manifest": true,
+   "work_differs_from_orig": false,
+   "seconds": 43.3,
+   "exit": 0,
+   "new_result": "/home/rakazo/repro_e344/experiments/e123_kamstra_dst_weekend/result.json",
+   "new_result_sha": "0ede7af54642f7175f4ff9eb0b1edda0c26d6021fb5c1617a5844f75bc725668",
+   "new_result_mtime": "15:45:36",
+   "f_overall": 0.0,
+   "n_diffs": 0,
+   "struct_diffs": [],
+   "rows": [
+    {
+     "name": "DST_ALL",
+     "f": 0.0,
+     "n_old": 191,
+     "n_new": 191,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "DST_SPR",
+     "f": 0.0,
+     "n_old": 96,
+     "n_new": 96,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "DST_FALL",
+     "f": 0.0,
+     "n_old": 95,
+     "n_new": 95,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "DST_ALL",
+     "f": 0.0,
+     "n_old": 519,
+     "n_new": 519,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "DST_SPR",
+     "f": 0.0,
+     "n_old": 262,
+     "n_new": 262,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "DST_FALL",
+     "f": 0.0,
+     "n_old": 257,
+     "n_new": 257,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "n_sp",
+     "f": 0.0,
+     "n_old": 24819,
+     "n_new": 24819,
+     "status": "재현",
+     "n_diffs": 0
+    },
+    {
+     "name": "n_eu",
+     "f": 0.0,
+     "n_old": 71671,
+     "n_new": 71671,
+     "status": "재현",
+     "n_diffs": 0
+    }
+   ],
+   "n_repro": 8,
+   "n_new": 0,
+   "status": "ok",
+   "new_summary": {
+    "DST_ALL": {
+     "n": 519,
+     "obs": -10.529076837381487,
+     "grade": "미확정"
+    },
+    "DST_SPR": {
+     "n": 262,
+     "obs": 0.685051804445404,
+     "grade": "FAIL"
+    },
+    "DST_FALL": {
+     "n": 257,
+     "obs": -21.575847839238236,
+     "grade": "WATCH(강)"
+    }
+   }
+  }
+ ],
+ "dja_rows": {
+  "header": [
+   "Date",
+   "DJIA"
+  ],
+  "n": 36863,
+  "first": "5/2/1885",
+  "last": "12/24/2019",
+  "rows_to_1927": 901
+ }
+}

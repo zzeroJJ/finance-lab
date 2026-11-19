@@ -23,7 +23,7 @@
 | [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `48f7041` (2026-11-18 00:36) | 접음 (자기검정: 빈 칸 12 > 문턱 4) | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
 | [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `48f7041` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
 | [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `a956009` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
-| [e351_dja_restore](#e351_dja_restore) | dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현 | `PREREG_HASH_TBD` (2026-11-19 15:52) | 실행 전 | [results.md](experiments/e351_dja_restore/results.md) |
+| [e351_dja_restore](#e351_dja_restore) | dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현 | `f16cfea` (2026-11-19 15:52) | 완료 (e123 재현, e111 부분 재현) | [results.md](experiments/e351_dja_restore/results.md) |
 
 ---
 
@@ -1624,4 +1624,7 @@ N : 2건(e111·e123). e111은 판정 행 7개(D_DJ·D_FR·H_SP·H_IND·R_IND·R_
 
 ### 7. 실행 기록
 
-- 사전등록 `PREREG_HASH_TBD`.
+- 사전등록 `f16cfea` (2026-11-19 15:52 KST).
+- 코드 `CODE_HASH_TBD` → 드라이버 수정 `DRIVER_FIX_TBD`(옛 result.json 을 옮기고 mtime 확인). 사전등록·코드 모두 결과 계산 전 커밋이다.
+- 실행 2026-11-19 15:44–15:52 KST, `driver.py` sha256 `1aaa9ffc…`.
+- 결과: e123 8행 전부 재현(f 0.0, 등급 불변) → 재적용 통과. e111 4행 재현(`D_DJ`·`D_FR`·`H_SP`·n_sp), 4행 새 실행(merv 이력 소실). `자료 없음` 0건.

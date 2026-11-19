@@ -1,0 +1,26 @@
+{
+ "created": "2026-11-19 15:39:25",
+ "driver_sha": "24af44b7b6e2aeab838b89b0fc85e53185408c7a3e1ebeece2333156e6d26b20",
+ "dja": {
+  "path": "/home/rakazo/e111d/dja.csv",
+  "sha": "8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa",
+  "expect": "8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa",
+  "ok": true
+ },
+ "tol": 1e-09,
+ "results": [],
+ "dja_rows": {
+  "header": [
+   "Date",
+   "DJIA"
+  ],
+  "n": 36863,
+  "first": "5/2/1885",
+  "last": "12/24/2019",
+  "rows_to_1927": 901
+ },
+ "selftest_b": {
+  "f": 9.999989999761947e-07,
+  "caught": true
+ }
+}

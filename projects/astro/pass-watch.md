@@ -44,8 +44,8 @@
 | e95 | WATCH(강) · 이관(재검증 전) · 재적용 통과: e343 재현(f 3.66e-16, 2026-11-17), 등급 불변 | FOMC 결정일 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e95_fomc_decision_days/) |
 | e99 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 화성·금성 별자리 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e99_mars_venus_sign/) |
 | e110 | WATCH(강) · 이관(재검증 전) · 재적용 통과(2026-11-16) | Crawford 화성–천왕성 창 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e110_crawford_mars_uranus/) |
-| e111 | WATCH(강) · 재적용 보류: 자료 없음(dja.csv 없음, 2026-11-17) | Crawford 화성–천왕성 후속 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e111_crawford_mu_followup/) |
-| e123 | WATCH(강) · 재적용 보류: 자료 없음(dja.csv 없음, 2026-11-17) | 서머타임 가을 주말 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e123_kamstra_dst_weekend/) |
+| e111 | WATCH(강) · 새 실행: e351 입력 판본 다름(merv 이력 소실, 2026-11-19). `D_DJ`·`D_FR`·`H_SP` 재현, 풀 3행 새 실행. 원 등급 유지 | Crawford 화성–천왕성 후속 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e111_crawford_mu_followup/) |
+| e123 | WATCH(강) · 재적용 통과: e351 재현(f 0.0, 2026-11-19), 등급 불변 | 서머타임 가을 주말 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e123_kamstra_dst_weekend/) |
 | e129 | WATCH(강) · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | Mull 태양–달 각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e129_mull_sun_moon_aspects/) |
 | e134 | WATCH · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | Bayer 9번 규칙 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e134_nyse_mc_bayer_9_20_34/) |
 | e142 | WATCH(강) · 재적용 통과: e344 재현(f 0.0, 2026-11-17), 등급 불변 | 연휴·음력설 직전 3일(아시아) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e142_lny_vs_generic_holiday/) |
@@ -68,7 +68,7 @@
 | e333 | WATCH(강) · 이관(재검증 전) · 새 실행: e339 절단 입력에서도 어긋남(입력 판본 다름, 2026-11-16), 원 등급 유지 | 대폭락 다음 날 시가→종가 반등(47계열) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e333_bigdrop_expand/) [e339 결과](experiments/e339_window_cut_b1/results.md) |
 | e334 | WATCH(강) · 이관(재검증 전) † · 새 실행: e343 입력 판본 다름(f 7.5e-1, 69행 등급 변화 0, 2026-11-17), 원 등급 유지 | 교차자산: 휴장 전일·산타(해외 15지수) — PASS 철회 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e334_cross_asset/) |
 
-합계 44 = PASS 1(e143) + WATCH(강) 31 + WATCH 12. 재검증 상태는 재적용 통과 23건(e337 16 + e339 2 + e343 2 + e344 3), 새 실행 17건(e337 5·e338·e339·e343·e344 누적), 판별 불가 1건(e80), PASS 1건(e143), 자료 없음 2건(e111·e123)이다. 정정(2026-11-19): 앞선 판본의 "재적용 통과 19건(16 + e344의 3건)"은 e339 2건과 e343 2건을 빼먹어 합이 33이 됐다. 표에서 다시 센 값이 위 23·17·1·1·2다. 등급과 판정 숫자는 바뀌지 않았다.
+합계 44 = PASS 1(e143) + WATCH(강) 31 + WATCH 12. 재검증 상태는 재적용 통과 24건(e337 16 + e339 2 + e343 2 + e344 3 + e351 1), 새 실행 18건(e337 5·e338·e339·e343·e344·e351 누적), 판별 불가 1건(e80), PASS 1건(e143), 자료 없음 0건이다. 정정(2026-11-19): e351이 e111·e123을 닫아 자료 없음이 0이 됐다(e123 재현, e111은 merv 때문에 새 실행). 정정(2026-11-19): 앞선 판본의 "재적용 통과 19건(16 + e344의 3건)"은 e339 2건과 e343 2건을 빼먹어 합이 33이 됐다. 표에서 다시 센 값이 위 23·17·1·1·2다. 등급과 판정 숫자는 바뀌지 않았다.
 
 ## 2. 철회와 강등
 
