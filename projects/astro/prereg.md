@@ -23,6 +23,7 @@
 | [e348_astro_new_coords_b2](#e348_astro_new_coords_b2) | 적위 칸을 고친 적위·거리 좌표 감사(e347 접음 뒤) | `48f7041` (2026-11-18 00:36) | 접음 (자기검정: 빈 칸 12 > 문턱 4) | [results.md](experiments/e348_astro_new_coords_b2/results.md) |
 | [e349_astro_new_coords_b3](#e349_astro_new_coords_b3) | 적위를 몸체별 12분위로 잡은 좌표 감사(e347·e348 접음 뒤) | `48f7041` (2026-11-18 01:04) | 완료 (WATCH 1: MOONSPEED-9) | [results.md](experiments/e349_astro_new_coords_b3/results.md) |
 | [e350_moonspeed_gap_orth](#e350_moonspeed_gap_orth) | e349 달 속도의 정체: 거래일 간격을 고정한 속도·거리 직교화 | `a956009` (2026-11-18 00:12) | 완료 (WATCH 1 대조군, T1·T2 닫힘) | [results.md](experiments/e350_moonspeed_gap_orth/results.md) |
+| [e351_dja_restore](#e351_dja_restore) | dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현 | `PREREG_HASH_TBD` (2026-11-19 15:52) | 실행 전 | [results.md](experiments/e351_dja_restore/results.md) |
 
 ---
 
@@ -1562,3 +1563,65 @@ e349가 `MOONSPEED-9`(달 황경 이동 상위 10분위, 2,482일, −10.81bp/�
 - 첫 자기검정에서 T2 마스크가 15,438일(80%)로 잡힌 분위수 오류를 고쳐 3,860일로 맞췄다. 그 실행의 (b)가 최소 p_S 마스크 이름(`GAP-3PLUS`)을 찍은 것을 기록에 남긴다. 본 판정은 Holm·MDE·HOLD 부호로 따로 정해졌다.
 - 기록 정정: e342~e349 절 §8에 남아 있던 자리표시 줄 6개를 지우고 `RESULT_HASH_TBD` 6개를 실제 결과 커밋(e342 `1350897`, e344 `48ba692`, e345~e349 `2740fc8`)으로 채웠다. 숫자·판정은 그대로다.
 - 결과 문서: `experiments/e350_moonspeed_gap_orth/results.md`.
+
+## e351_dja_restore — dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현
+
+- 작성: 2026-11-19 15:52 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드: `experiments/e351_dja_restore/driver.py` 단일 파일. 사전등록 커밋 다음 커밋에 넣고 실행하며, 실행 시 자기 sha256과 대상 `run.py` sha256을 result.json에 적는다.
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 0. 다섯 줄
+
+가설 : dja.csv를 복원하면 e111·e123이 원 숫자를 재현한다.
+
+발동 정의 : f = 원 result.json과 새 result.json의 숫자 잎 최대 상대차. 행 단위로도 같은 식으로 잰다(키 `data_sha`·`sha`·`code_sha`·라벨 문자열 제외).
+
+판정 : 행별 f ≤ 1e-9이고 n이 같으면 재현, 넘으면 새 실행(원 등급 유지). 두 건 모두 재현 행 0이면 가설 폐기.
+
+N : 2건(e111·e123). e111은 판정 행 7개(D_DJ·D_FR·H_SP·H_IND·R_IND·R_F·R_N)로, e123은 6개(S&P·EU 각 3)로 나눠 센다. 합 13행.
+
+특이사항 : `dja.csv`는 GitHub `fja05680/dow-sp500-100-years`의 `DJA-orig.csv`이고 sha256이 원 실험 상수 `8853e101…`과 일치한다(2026-11-19 확인). e78의 merv 이력이 사라져(7,335행 → 64행) N·IND 풀을 쓰는 행은 판본이 다르다.
+
+### 1. 가설과 출처
+
+- e344가 남긴 `자료 없음` 2건(e111·e123)의 blocker가 `$HOME/e111d/dja.csv` 하나였다. 그 파일의 정체는 다우존스 산업평균 일별 종가(MeasuringWorth 2019 계열)이고 공개 사본이 있다.
+- e111 PREREG(2026-10-30)이 "DJIA 파일은 이 커밋 뒤 내려받음", "못 받으면 생략·공개"로 열어 두었다. 지금 받았으므로 그 조건이 채워졌다. 등급 규칙과 δ*는 원 사전등록 그대로 쓴다.
+- e123 PREREG은 서머타임 전환 주말(비점성 대조)이고 EU 가을 DST_FALL이 WATCH(강)이다. dja.csv는 e123 코드가 e111 모듈을 import하는 경로에서만 걸린다.
+
+### 2. 대상과 코드
+
+| 후보 | 폴더 | 원 `run.py` sha256 | 실행본 차이 |
+|---|---|---|---|
+| e111 | `e111_crawford_mu_followup` | `51ab7921…` | `EXT` 한 줄만 `/workspace/e111d` → `/home/rakazo/e111d` |
+| e123 | `e123_kamstra_dst_weekend` | `baef7fb3…` | 없음(원본 그대로) |
+
+- 실행 트리: `/home/rakazo/repro_e344/experiments`(e344가 스냅숏 `ai-memory-snap`을 복사해 둔 트리). e111의 `EXT` 한 줄 치환은 e129·e134에서 쓴 것과 같은 종류의 캐시·경로 치환이고, 계산에는 관여하지 않는다.
+- 비교 기준: 스냅숏 `ai-memory-snap/projects/astro/experiments/<폴더>/result.json`.
+- 시드·B는 원 코드에 박힌 값 그대로(수정 없음).
+
+### 3. 판정
+
+- 행 하나하나에 대해 f를 재고, f ≤ 1e-9이고 `n`이 같으면 `재현`, 아니면 `새 실행`으로 적는다.
+- 등급 문자열 차이는 재현 판정과 섞지 않는다. 등급은 원 등급을 유지하고, 재현된 행만 "재적용 통과"로 적는다.
+- 재현 행이 0이면 가설 폐기. 두 건 다 `새 실행`이면 `자료 없음` 보류를 0으로 만들고 그것으로 닫는다.
+- 판정에 p 문턱은 쓰지 않는다(재현 시험이라 새 가설 검정이 아니다). 접는 범위: 이 실험에서 한 번 돌리고, 결과가 어긋나면 표본·창·δ*를 바꿔 다시 재지 않는다.
+
+### 4. 자기검정
+
+- (a) `dja.csv` sha256이 상수와 같은지, 파싱 뒤 날짜 범위와 행 수(1885-05-02 시작, 1927-12-31 이전 행 수)를 찍는다.
+- (b) 숫자 비교기가 실제로 차이를 잡는지: 새 결과 한 행의 `obs`를 1e-6 상대만큼 흔든 사본으로 f가 1e-9를 넘는지 확인한다.
+- (c) e111의 D_DJ 행이 dja.csv만 쓰는지 확인: dja.csv를 다른 파일로 바꿔 넣으면 종료코드가 0이 아닌지(sha 단언) 본다. 원 코드에 sha 단언이 있어 실패해야 정상이다.
+
+### 5. 결과 기록
+
+- results.md, result.json, ledger 한 줄, status.md, pass-watch.md의 e111·e123 행을 갱신한다.
+
+### 6. 공개
+
+- 이 재현은 원 숫자가 다시 나오는지만 본다. 독립 표본 검증이 아니다. 재현됐다고 등급을 올리지 않는다.
+- merv 이력 소실로 e111의 N·IND 풀 행은 원 표본과 다르다. 어긋나면 원인을 merv로 적고, 그 행은 `새 실행`이다.
+
+### 7. 실행 기록
+
+- 사전등록 `PREREG_HASH_TBD`.
