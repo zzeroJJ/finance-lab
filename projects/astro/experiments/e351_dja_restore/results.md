@@ -1,7 +1,7 @@
 # e351 결과 — dja.csv 복원 뒤 마지막 자료 없음 2건(e111·e123) 재현
 
 - 사전등록: [prereg.md](../../prereg.md#e351_dja_restore) `f16cfea` (2026-11-19 15:52 KST, 결과 계산 전)
-- 코드: [driver.py](driver.py) sha256 `1aaa9ffc…` (커밋 `CODE_HASH_TBD`, 결과 전; 실행 전 기존 `result.json`을 `result.pre_e351.json`으로 옮기고 mtime으로 새 파일을 확인하는 수정 1회 포함)
+- 코드: [driver.py](driver.py) sha256 `1aaa9ffc…` (커밋 `fed60e4`, 결과 전; 실행 전 기존 `result.json`을 `result.pre_e351.json`으로 옮기고 mtime으로 새 파일을 확인하는 수정 1회 포함)
 - 자료: `$HOME/e111d/dja.csv` sha256 `8853e101…`(원 상수와 일치, 1885-05-02~2019-12-24 36,863행), e08 `gspc.csv` sha `f682bf06…`(스냅숏 e28 사본과 바이트 동일)
 - 실행: e111 117.4초, e123 43.3초, 자기검정 2회
 
