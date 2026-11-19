@@ -162,6 +162,7 @@ def run() -> dict:
             "2004~2026": S.metrics_m(per[5], tb, "2004-01", HI)}
 
     # ---------------- M1: 스플라이스 오차 ----------------
+    m1 = {}
     # WB 판과 GC=F 판을 같은 창에서 따로 계산한다
     tb5 = tb
     eq_ext = S.avg_over_k(books[5]["EQ3T"])
@@ -181,7 +182,7 @@ def run() -> dict:
             rs[k] = S.mixn(cards, {"C0": 1 / 3, "G": 1 / 3, "T": 1 / 3}, gross, tb5, bp=5.0)[0]
         per = S.avg_over_k(rs)
         m1[v] = S.metrics_m(per, tb5, M1_LO, M1_HI)
-        out.setdefault("m1_series", {})[v] = {k: round(float(x), 6) for k, x in
+        out.setdefault("m1_series", {})[v] = {str(k): round(float(x), 6) for k, x in
                                               per[(per.index >= pd.Period(M1_LO, "M")) & (per.index <= pd.Period(M1_HI, "M"))].items()}
     d_wb = m1["wb"]["cagr"] - m1["gcf"]["cagr"]
     d_sh = m1["wb"]["sharpe"] - m1["gcf"]["sharpe"]
