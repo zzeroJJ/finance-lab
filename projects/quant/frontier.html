@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퀀트 CAGR·MDD 프론티어</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #232b36; --text: #e6edf3;
+    --muted: #8b949e; --accent: #1f6feb; --alt: #f0883e; --good: #3fb950; --bad: #f85149;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --panel: #fff; --border: #d8dee4; --text: #1f2328; --muted: #59636e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 60px; background: var(--bg); color: var(--text);
+         font: 14px/1.55 -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+  .kpi .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi .d { font-size: 11px; color: var(--muted); opacity: .85; margin-top: 6px; }
+  .kpi.bad .v { color: var(--bad); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+  .card .cap { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 9px; margin-right: 6px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+       cursor: pointer; user-select: none; font-weight: 600; }
+  th:hover { color: var(--text); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.on td { font-weight: 600; }
+  tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.fr { border-color: var(--accent); color: var(--accent); }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+  ul { margin: 0; padding-left: 18px; } li { margin-bottom: 7px; font-size: 13px; }
+  .foot { color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>퀀트 CAGR·MDD 프론티어</h1>
+  <div class="sub">20개 책 · 창 2004-01~2026-08 (272개월) · 5bp · 창 끝 2026-08-31 · 오프셋 11개 평균(q037 계열)</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>CAGR·MDD 평면</h2>
+    <div class="cap">단위 %. 오른쪽이 낙폭 작음. 위가 수익 높음. 점선은 지배되지 않는 점을 이은 선. q0xx의 전체 이름은 아래 표에 있다.</div>
+    <svg id="scatter" viewBox="0 0 760 430" role="img" aria-label="CAGR 대 MDD 산점도"></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:#1f6feb"></i>q037 책 8종 (오프셋 평균)</span>
+      <span><i class="dot" style="background:#f0883e"></i>q019~q030 변형 12개 (단일 경로)</span>
+      <span><i class="dot" style="background:#8b949e"></i>C0 고정 배율 참조선 (1·1.5·2·2.5·3배)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>책별 수치</h2>
+    <div class="cap">열 머리를 누르면 정렬. Δ는 각 계열 자기 C0 대비 %p.</div>
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="book">책</th>
+        <th data-k="family">계열</th>
+        <th data-k="cagr" class="num">CAGR %</th>
+        <th data-k="mdd" class="num">MDD %</th>
+        <th data-k="sharpe" class="num">Sharpe</th>
+        <th data-k="dc" class="num">ΔCAGR</th>
+        <th data-k="dm" class="num">ΔMDD</th>
+        <th data-k="front" class="num">프론티어</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>읽는 법</h2>
+      <ul>
+        <li>C0 1배(11.75/−26.84)는 프론티어에 없다. EQ3T가 CAGR +2.77%p, MDD +6.38%p로 두 축 모두 앞선다.</li>
+        <li>변형 12개는 낙폭을 −21%까지 줄였지만 CAGR을 2.2~3.1%p 내줬다. 하나도 C0를 이기지 못했다.</li>
+        <li>q021 금리차가 가장 나쁘다(8.88/−57.31). 2008년에 레버리지가 물렸다.</li>
+        <li>프론티어 기울기는 낙폭 1%p당 CAGR 3.8%p. C0 고정 배율 참조선과 거의 같다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>한계</h2>
+      <ul>
+        <li>두 계열의 기준선 C0가 다르다. 오프셋 평균 11.75/−26.84 대 단일 경로 12.95/−29.69. 계열 사이 비교는 Δ로만 한다.</li>
+        <li>q024·q027은 원래 1926년부터였다. 여기서는 22년만 남았다.</li>
+        <li>등급은 붙이지 않았다. 원 판정은 각 experiments/*/results.md를 따른다.</li>
+        <li>프론티어는 전 구간을 한 번에 그린 것이다. 표본 밖 안정성은 아직 안 쟀다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier. 2026-11-19 실행.
+  </div>
+</div>
+
+<script>
+const ROWS = [
+  { book: "C0L", code: "C0L", family: "q037", cagr: 20.91, mdd: -50.05, sharpe: 0.787, dc: 9.16, dm: -23.21, front: true },
+  { book: "EQ3T", code: "EQ3T", family: "q037", cagr: 14.52, mdd: -20.46, sharpe: 0.955, dc: 2.77, dm: 6.38, front: true },
+  { book: "LB1", code: "LB1", family: "q037", cagr: 13.67, mdd: -16.69, sharpe: 0.906, dc: 1.92, dm: 10.15, front: true },
+  { book: "R0430", code: "R0430", family: "q037", cagr: 13.98, mdd: -22.44, sharpe: 0.900, dc: 2.23, dm: 4.40, front: false },
+  { book: "C4", code: "C4", family: "q037", cagr: 11.97, mdd: -16.68, sharpe: 0.944, dc: 0.22, dm: 10.16, front: true },
+  { book: "C0", code: "C0", family: "q037", cagr: 11.75, mdd: -26.84, sharpe: 0.804, dc: 0.00, dm: 0.00, front: false },
+  { book: "B0 (SPX TR)", code: "B0", family: "q037", cagr: 10.98, mdd: -50.95, sharpe: 0.671, dc: -0.77, dm: -24.11, front: false },
+  { book: "B1 (60/40)", code: "B1", family: "q037", cagr: 8.07, mdd: -29.07, sharpe: 0.717, dc: -3.68, dm: -2.23, front: false },
+  { book: "q025 채권 듀레이션", code: "q025", family: "변형", cagr: 13.06, mdd: -29.79, sharpe: 0.783, dc: 0.11, dm: -0.10, front: false },
+  { book: "q019 라이브 오버레이", code: "q019", family: "변형", cagr: 11.62, mdd: -29.02, sharpe: null, dc: -1.33, dm: 0.67, front: false },
+  { book: "q022 금리차 곱셈", code: "q022", family: "변형", cagr: 10.85, mdd: -23.06, sharpe: 0.742, dc: -2.10, dm: 6.63, front: false },
+  { book: "q023 일별 집행", code: "q023", family: "변형", cagr: 10.79, mdd: -32.19, sharpe: 0.652, dc: -2.16, dm: -2.50, front: false },
+  { book: "q028 부분 청산", code: "q028", family: "변형", cagr: 10.76, mdd: -29.68, sharpe: 0.747, dc: -2.19, dm: 0.01, front: false },
+  { book: "q024 EY 연속 레버리지", code: "q024", family: "변형", cagr: 10.68, mdd: -20.22, sharpe: 0.796, dc: -2.27, dm: 9.47, front: false },
+  { book: "q027 총수익 추세", code: "q027", family: "변형", cagr: 10.20, mdd: -22.39, sharpe: 0.838, dc: -2.75, dm: 7.30, front: false },
+  { book: "q020 연속 추세", code: "q020", family: "변형", cagr: 10.09, mdd: -21.58, sharpe: 0.727, dc: -2.86, dm: 8.11, front: false },
+  { book: "q030 변동성 예산", code: "q030", family: "변형", cagr: 10.09, mdd: -49.90, sharpe: 0.577, dc: -2.86, dm: -20.21, front: false },
+  { book: "q026 실질가격 추세", code: "q026", family: "변형", cagr: 10.06, mdd: -21.51, sharpe: 0.766, dc: -2.89, dm: 8.18, front: false },
+  { book: "q029 히스테리시스", code: "q029", family: "변형", cagr: 9.87, mdd: -21.46, sharpe: 0.708, dc: -3.08, dm: 8.23, front: false },
+  { book: "q021 금리차", code: "q021", family: "변형", cagr: 8.88, mdd: -57.31, sharpe: 0.518, dc: -4.07, dm: -27.62, front: false },
+];
+const RAY = [
+  { L: "1.0배", cagr: 12.63, mdd: -26.73 },
+  { L: "1.5배", cagr: 17.50, mdd: -38.91 },
+  { L: "2.0배", cagr: 22.06, mdd: -49.44 },
+  { L: "2.5배", cagr: 26.28, mdd: -58.48 },
+  { L: "3.0배", cagr: 30.08, mdd: -66.18 },
+];
+
+const CSS = getComputedStyle(document.documentElement);
+const C = {
+  text: CSS.getPropertyValue("--text").trim(),
+  muted: CSS.getPropertyValue("--muted").trim(),
+  border: CSS.getPropertyValue("--border").trim(),
+  accent: CSS.getPropertyValue("--accent").trim(),
+  alt: CSS.getPropertyValue("--alt").trim(),
+  good: CSS.getPropertyValue("--good").trim(),
+  bad: CSS.getPropertyValue("--bad").trim(),
+};
+
+// ---------- KPI
+const kpis = [
+  { v: "4", l: "프론티어 점", d: "C0L · EQ3T · LB1 · C4" },
+  { v: "0", l: "C0를 이긴 변형", d: "12개 중, 문턱 +0.05%p", bad: true },
+  { v: "3.8", l: "프론티어 기울기", d: "낙폭 1%p당 CAGR %p" },
+  { v: "272", l: "개월", d: "2004-01~2026-08" },
+];
+document.getElementById("kpis").innerHTML = kpis.map(k =>
+  `<div class="kpi ${k.bad ? "bad" : ""}"><div class="v">${k.v}</div><div class="l">${k.l}</div><div class="d">${k.d}</div></div>`
+).join("");
+
+// ---------- scatter
+const W = 760, H = 430, PL = 54, PR = 18, PT = 16, PB = 46;
+const X0 = -66, X1 = -14, Y0 = 7, Y1 = 22;
+const sx = m => PL + ((m - X0) / (X1 - X0)) * (W - PL - PR);
+const sy = c => PT + (1 - (c - Y0) / (Y1 - Y0)) * (H - PT - PB);
+
+(function draw() {
+  const el = document.getElementById("scatter");
+  const p = [];
+  for (let x = -60; x <= -20; x += 10) {
+    p.push(`<line x1="${sx(x)}" y1="${PT}" x2="${sx(x)}" y2="${H - PB}" stroke="${C.border}" stroke-width="1"/>`);
+    p.push(`<text x="${sx(x)}" y="${H - PB + 18}" fill="${C.muted}" font-size="11" text-anchor="middle">${x}</text>`);
+  }
+  for (let y = 8; y <= 22; y += 2) {
+    p.push(`<line x1="${PL}" y1="${sy(y)}" x2="${W - PR}" y2="${sy(y)}" stroke="${C.border}" stroke-width="1"/>`);
+    p.push(`<text x="${PL - 8}" y="${sy(y) + 4}" fill="${C.muted}" font-size="11" text-anchor="end">${y}</text>`);
+  }
+  p.push(`<text x="${(PL + W - PR) / 2}" y="${H - 8}" fill="${C.muted}" font-size="12" text-anchor="middle">MDD % (오른쪽이 낙폭 작음)</text>`);
+  p.push(`<text x="16" y="${(PT + H - PB) / 2}" fill="${C.muted}" font-size="12" text-anchor="middle" transform="rotate(-90 16 ${(PT + H - PB) / 2})">CAGR %</text>`);
+
+  // C0 고정 배율 참조선
+  const rayPts = RAY.slice().reverse().map(r => `${sx(r.mdd)},${sy(r.cagr)}`).join(" ");
+  p.push(`<polyline points="${rayPts}" fill="none" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="2 4" opacity="0.85"/>`);
+  p.push(`<text x="${sx(RAY[0].mdd) - 6}" y="${sy(RAY[0].cagr) + 14}" fill="${C.muted}" font-size="9" text-anchor="end" opacity="0.8">C0 1.0배</text>`);
+  p.push(`<text x="${sx(RAY[RAY.length - 1].mdd) + 6}" y="${sy(RAY[RAY.length - 1].cagr) + 12}" fill="${C.muted}" font-size="9" opacity="0.8">C0 3.0배</text>`);
+
+  // 프론티어 선
+  const fr = ROWS.filter(r => r.front).slice().sort((a, b) => a.mdd - b.mdd);
+  p.push(`<polyline points="${fr.map(r => `${sx(r.mdd)},${sy(r.cagr)}`).join(" ")}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>`);
+
+  // 점 + 라벨(충돌 회피: 점을 먼저 장애물로 등록하고 라벨 자리를 찾는다)
+  const placed = [];
+  ROWS.forEach(r => {
+    const cx = sx(r.mdd), cy = sy(r.cagr), rad = r.front ? 8 : 6;
+    placed.push({ x1: cx - rad, x2: cx + rad, y1: cy - rad, y2: cy + rad });
+  });
+  const hit = (b) => placed.some(o => !(b.x2 < o.x1 || b.x1 > o.x2 || b.y2 < o.y1 || b.y1 > o.y2));
+  const tryLab = (cx, cy, txt) => {
+    const w = txt.length * 5.4, h = 11;
+    const cand = [];
+    // 오른쪽·왼쪽을 위아래로 조금씩 밀어 가며 12자리를 본다
+    [-2, 3, 9, -8, 15, -14, 21, -20].forEach((dy, i) => {
+      cand.push({ x1: cx + 9, x2: cx + 9 + w, y1: cy + dy - 7, y2: cy + dy + 5, anchor: "start", dx: 9, dy: dy + 4 });
+      cand.push({ x1: cx - 9 - w, x2: cx - 9, y1: cy + dy - 7, y2: cy + dy + 5, anchor: "end", dx: -9, dy: dy + 4 });
+    });
+    for (const c of cand) {
+      if (c.x2 > W - PR + 1 || c.x1 < PL - 1 || c.y2 > H - PB - 1 || c.y1 < PT + 1) continue;
+      if (!hit(c)) { placed.push(c); return c; }
+    }
+    const fb = cand.find(c => c.x2 <= W - PR + 1 && c.x1 >= PL - 1) || cand[0];
+    placed.push(fb);
+    return fb;
+  };
+  ROWS.slice().sort((a, b) => b.cagr - a.cagr).forEach(r => {
+    const c = r.family === "변형" ? C.alt : C.accent;
+    const cx = sx(r.mdd), cy = sy(r.cagr);
+    p.push(`<circle cx="${cx}" cy="${cy}" r="${r.front ? 7 : 4.5}" fill="${c}" opacity="${r.front ? 1 : 0.8}"/>`);
+    const lab = tryLab(cx, cy, r.code || r.book);
+    if (lab) {
+      p.push(`<text x="${cx + lab.dx}" y="${cy + lab.dy}" fill="${C.muted}" font-size="10" text-anchor="${lab.anchor}">${r.code || r.book}</text>`);
+    }
+  });
+  el.innerHTML = p.join("");
+})();
+
+// ---------- table
+let sortKey = "cagr", sortDir = -1;
+function fmt(v, d) { return v === null || v === undefined ? "—" : v.toFixed(d); }
+function sign(v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; }
+
+function render() {
+  const rows = ROWS.slice().sort((a, b) => {
+    let x = a[sortKey], y = b[sortKey];
+    if (typeof x === "string" || typeof y === "string") return sortDir * String(x).localeCompare(String(y), "ko");
+    x = x === null ? -1e9 : x; y = y === null ? -1e9 : y;
+    return sortDir * (x - y);
+  });
+  document.querySelector("#tbl tbody").innerHTML = rows.map(r => `
+    <tr class="${r.front ? "on" : ""}">
+      <td>${r.book}</td>
+      <td><span class="tag">${r.family}</span></td>
+      <td class="num">${fmt(r.cagr, 2)}</td>
+      <td class="num">${fmt(r.mdd, 2)}</td>
+      <td class="num">${fmt(r.sharpe, 3)}</td>
+      <td class="num ${sign(r.dc)}">${r.dc > 0 ? "+" : ""}${fmt(r.dc, 2)}</td>
+      <td class="num ${sign(r.dm)}">${r.dm > 0 ? "+" : ""}${fmt(r.dm, 2)}</td>
+      <td class="num">${r.front ? '<span class="tag fr">예</span>' : ""}</td>
+    </tr>`).join("");
+}
+document.querySelectorAll("#tbl th").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.k;
+    sortDir = sortKey === k ? -sortDir : -1;
+    sortKey = k;
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
