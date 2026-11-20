@@ -39,6 +39,7 @@
   tr.on td { font-weight: 600; }
   tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
   .tag { font-size: 11px; padding: 1px 6px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.warn { background: #f0883e22; color: var(--alt); border-color: #f0883e55; }
   .tag.fr { border-color: var(--accent); color: var(--accent); }
   .pos { color: var(--good); } .neg { color: var(--bad); }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -81,6 +82,8 @@
         <th data-k="front" class="num">프론티어</th>
         <th data-k="h1" class="num">전반</th>
         <th data-k="h2" class="num">후반</th>
+        <th data-k="d22" class="num">2022 제외 ΔMDD</th>
+        <th data-k="y1" class="num">한 해 의존</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -117,12 +120,12 @@
 <script>
 const ROWS = [
   { book: "C0L", code: "C0L", family: "q037", cagr: 20.91, mdd: -50.05, sharpe: 0.787, dc: 9.16, dm: -23.21, front: true, h1: true, h2: true, h1c: 23.66, h1m: -27.05, h2c: 18.22, h2m: -50.06 },
-  { book: "EQ3T", code: "EQ3T", family: "q037", cagr: 14.52, mdd: -20.46, sharpe: 0.955, dc: 2.77, dm: 6.38, front: true, h1: false, h2: true, h1c: 14.74, h1m: -20.46, h2c: 14.31, h2m: -18.36 },
-  { book: "LB1", code: "LB1", family: "q037", cagr: 13.67, mdd: -16.69, sharpe: 0.906, dc: 1.92, dm: 10.15, front: true, h1: true, h2: true, h1c: 15.81, h1m: -15.36, h2c: 11.57, h2m: -16.69 },
-  { book: "R0430", code: "R0430", family: "q037", cagr: 13.98, mdd: -22.44, sharpe: 0.900, dc: 2.23, dm: 4.40, front: false, h1: false, h2: false, h1c: 14.02, h1m: -22.44, h2c: 13.94, h2m: -19.49 },
-  { book: "C4", code: "C4", family: "q037", cagr: 11.97, mdd: -16.68, sharpe: 0.944, dc: 0.22, dm: 10.16, front: true, h1: true, h2: true, h1c: 14.54, h1m: -10.59, h2c: 10.35, h2m: -16.68 },
+  { book: "EQ3T", code: "EQ3T", d22: -4.58, y1: true, family: "q037", cagr: 14.52, mdd: -20.46, sharpe: 0.955, dc: 2.77, dm: 6.38, front: true, h1: false, h2: true, h1c: 14.74, h1m: -20.46, h2c: 14.31, h2m: -18.36 },
+  { book: "LB1", code: "LB1", d22: -0.81, y1: true, family: "q037", cagr: 13.67, mdd: -16.69, sharpe: 0.906, dc: 1.92, dm: 10.15, front: true, h1: true, h2: true, h1c: 15.81, h1m: -15.36, h2c: 11.57, h2m: -16.69 },
+  { book: "R0430", code: "R0430", d22: -6.56, y1: true, family: "q037", cagr: 13.98, mdd: -22.44, sharpe: 0.900, dc: 2.23, dm: 4.40, front: false, h1: false, h2: false, h1c: 14.02, h1m: -22.44, h2c: 13.94, h2m: -19.49 },
+  { book: "C4", code: "C4", d22: 3.73, y1: true, family: "q037", cagr: 11.97, mdd: -16.68, sharpe: 0.944, dc: 0.22, dm: 10.16, front: true, h1: true, h2: true, h1c: 14.54, h1m: -10.59, h2c: 10.35, h2m: -16.68 },
   { book: "C0", code: "C0", family: "q037", cagr: 11.75, mdd: -26.84, sharpe: 0.804, dc: 0.00, dm: 0.00, front: false, h1: false, h2: false, h1c: 12.57, h1m: -13.23, h2c: 10.92, h2m: -26.84 },
-  { book: "B0 (SPX TR)", code: "B0", family: "q037", cagr: 10.98, mdd: -50.95, sharpe: 0.671, dc: -0.77, dm: -24.11, front: false, h1: false, h2: false, h1c: 7.9, h1m: -50.95, h2c: 14.15, h2m: -23.87 },
+  { book: "B0 (SPX TR)", code: "B0", d22: -35.07, y1: null, family: "q037", cagr: 10.98, mdd: -50.95, sharpe: 0.671, dc: -0.77, dm: -24.11, front: false, h1: false, h2: false, h1c: 7.9, h1m: -50.95, h2c: 14.15, h2m: -23.87 },
   { book: "B1 (60/40)", code: "B1", family: "q037", cagr: 8.07, mdd: -29.07, sharpe: 0.717, dc: -3.68, dm: -2.23, front: false, h1: false, h2: false, h1c: 7.23, h1m: -29.07, h2c: 8.92, h2m: -20.89 },
   { book: "q019 라이브 오버레이", code: "q019", family: "변형", cagr: 11.62, mdd: -29.02, sharpe: null, dc: -1.33, dm: 0.67, front: false, h1: false, h2: false, h1c: 11.89, h1m: -19.12, h2c: 11.35, h2m: -29.02 },
   { book: "q025 채권 듀레이션", code: "q025", family: "변형", cagr: 13.06, mdd: -29.79, sharpe: 0.783, dc: 0.11, dm: -0.10, front: false, h1: false, h2: false, h1c: 12.63, h1m: -19.21, h2c: 13.49, h2m: -29.79 },
@@ -164,6 +167,7 @@ const kpis = [
   { v: "3.8", l: "프론티어 기울기", d: "낙폭 1%p당 CAGR %p" },
   { v: "272", l: "개월", d: "2004-01~2026-08" },
   { v: "3/3", l: "전반→후반 유지", d: "q039 반쪽 분할" },
+  { v: "0/4", l: "2022년 빼고 유지", d: "q040, 프론티어 4점", bad: true },
 ];
 document.getElementById("kpis").innerHTML = kpis.map(k =>
   `<div class="kpi ${k.bad ? "bad" : ""}"><div class="v">${k.v}</div><div class="l">${k.l}</div><div class="d">${k.d}</div></div>`
@@ -258,6 +262,8 @@ function render() {
       <td class="num">${r.front ? '<span class="tag fr">예</span>' : ""}</td>
       <td class="num">${r.h1 ? '<span class="tag fr">예</span>' : ""}</td>
       <td class="num">${r.h2 ? '<span class="tag fr">예</span>' : ""}</td>
+      <td class="num ${sign(r.d22)}">${r.d22 === null || r.d22 === undefined ? "—" : (r.d22 > 0 ? "+" : "") + fmt(r.d22, 2)}</td>
+      <td class="num">${r.y1 === true ? '<span class="tag warn">예</span>' : ""}</td>
     </tr>`).join("");
 }
 document.querySelectorAll("#tbl th").forEach(th => {
