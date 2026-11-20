@@ -1,0 +1,202 @@
+{
+ "exp": "q041_sleeve_correlation",
+ "window": [
+  "2004-01",
+  "2026-08"
+ ],
+ "bp": 5.0,
+ "block": 12,
+ "boots": 4000,
+ "seed": 20261120,
+ "delta_star": 0.25,
+ "pairs": {
+  "C0-G": {
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08",
+   "down_months": 95,
+   "rho_all": 0.0638,
+   "rho_down": -0.0273,
+   "rho_up": -0.046,
+   "delta": -0.0911
+  },
+  "C0-T": {
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08",
+   "down_months": 95,
+   "rho_all": 0.3124,
+   "rho_down": -0.0265,
+   "rho_up": 0.2074,
+   "delta": -0.3389
+  },
+  "C0-E": {
+   "months": 223,
+   "start": "2008-02",
+   "end": "2026-08",
+   "down_months": 77,
+   "rho_all": 0.1408,
+   "rho_down": -0.0758,
+   "rho_up": 0.1734,
+   "delta": -0.2167
+  },
+  "G-T": {
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08",
+   "down_months": 102,
+   "rho_all": 0.5736,
+   "rho_down": 0.2741,
+   "rho_up": 0.5698,
+   "delta": -0.2996
+  },
+  "G-E": {
+   "months": 223,
+   "start": "2008-02",
+   "end": "2026-08",
+   "down_months": 81,
+   "rho_all": 0.3228,
+   "rho_down": -0.0062,
+   "rho_up": 0.3942,
+   "delta": -0.329
+  },
+  "T-E": {
+   "months": 223,
+   "start": "2008-02",
+   "end": "2026-08",
+   "down_months": 93,
+   "rho_all": 0.5874,
+   "rho_down": 0.3214,
+   "rho_up": 0.3846,
+   "delta": -0.266
+  }
+ },
+ "boot": {
+  "C0-G": {
+   "p_delta_le0": 0.802,
+   "boot_mean": -0.0936,
+   "boot_sd": 0.1104,
+   "boot_n": 4000
+  },
+  "C0-T": {
+   "p_delta_le0": 0.9998,
+   "boot_mean": -0.3343,
+   "boot_sd": 0.0891,
+   "boot_n": 4000
+  },
+  "C0-E": {
+   "p_delta_le0": 0.9915,
+   "boot_mean": -0.2322,
+   "boot_sd": 0.0975,
+   "boot_n": 4000
+  },
+  "G-T": {
+   "p_delta_le0": 0.9998,
+   "boot_mean": -0.3094,
+   "boot_sd": 0.0829,
+   "boot_n": 4000
+  },
+  "G-E": {
+   "p_delta_le0": 0.9998,
+   "boot_mean": -0.3226,
+   "boot_sd": 0.1013,
+   "boot_n": 4000
+  },
+  "T-E": {
+   "p_delta_le0": 0.9942,
+   "boot_mean": -0.2713,
+   "boot_sd": 0.1111,
+   "boot_n": 4000
+  }
+ },
+ "verdict": "기각: 하락월 상관 상승이 확인되지 않는다",
+ "corr_matrix_common": {
+  "window": [
+   "2008-02",
+   "2026-08"
+  ],
+  "months": 223,
+  "rows": {
+   "C0": {
+    "C0": 1.0,
+    "G": 0.053,
+    "T": 0.303,
+    "E": 0.141
+   },
+   "G": {
+    "C0": 0.053,
+    "G": 1.0,
+    "T": 0.543,
+    "E": 0.323
+   },
+   "T": {
+    "C0": 0.303,
+    "G": 0.543,
+    "T": 1.0,
+    "E": 0.587
+   },
+   "E": {
+    "C0": 0.141,
+    "G": 0.323,
+    "T": 0.587,
+    "E": 1.0
+   }
+  }
+ },
+ "ann_vol_pct": {
+  "C0": 13.85,
+  "G": 14.8,
+  "T": 3.07,
+  "E": 7.46
+ },
+ "divers": {
+  "equal4": {
+   "vol": 6.62,
+   "wavg_vol": 9.79,
+   "ratio": 1.4807
+  },
+  "eq3t_like": {
+   "vol": 7.58,
+   "wavg_vol": 10.57,
+   "ratio": 1.3947
+  },
+  "lb1_like": {
+   "vol": 7.53,
+   "wavg_vol": 8.46,
+   "ratio": 1.123
+  }
+ },
+ "y2022": {
+  "months": 12,
+  "corr": {
+   "C0-G": -0.373,
+   "C0-T": -0.683,
+   "C0-E": -0.328,
+   "G-T": 0.272,
+   "E-G": 0.156,
+   "E-T": 0.509
+  }
+ },
+ "judge": [
+  {
+   "pair": "C0-G",
+   "delta": -0.0911,
+   "p": 0.802,
+   "hit": false
+  },
+  {
+   "pair": "C0-T",
+   "delta": -0.3389,
+   "p": 0.9998,
+   "hit": false
+  },
+  {
+   "pair": "C0-E",
+   "delta": -0.2167,
+   "p": 0.9915,
+   "hit": false
+  }
+ ],
+ "n_hit": 0,
+ "adopted": false
+}
