@@ -105,6 +105,26 @@
     </table>
   </div>
 
+  <div class="card">
+    <h2>슬리브 중복 검사 (q042, 레버리지 없음, 2004-01~2026-08)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      금 추세와 TSMOM을 함께 두는 값이 있는지. 세 책 모두 월별 리밸런스 순수 혼합이고 변동성 목표가 없다.
+      A3는 AG와 AT 사이에 놓인다. 두 축 어느 것도 지배하지 못한다(f −5.13).
+    </p>
+    <table class="corr">
+      <thead><tr><th>책</th><th>구성</th><th class="num">CAGR%</th><th class="num">MDD%</th>
+      <th class="num">Sharpe</th><th class="num">변동성%</th></tr></thead>
+      <tbody>
+        <tr><td>AG</td><td>1/3 C0 + 2/3 금</td><td class="num">9.15</td><td class="num">−21.00</td><td class="num">0.688</td><td class="num">11.14</td></tr>
+        <tr><td>A3</td><td>1/3 C0 + 1/3 금 + 1/3 TSMOM</td><td class="num">7.58</td><td class="num">−15.02</td><td class="num">0.781</td><td class="num">7.47</td></tr>
+        <tr><td>AT</td><td>1/3 C0 + 2/3 TSMOM</td><td class="num">5.82</td><td class="num">−9.89</td><td class="num">0.754</td><td class="num">5.30</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin:10px 0 0">
+      A3−AG 상관 0.960. 금을 절반으로 줄여도 계열이 사실상 그대로다. 창 끝 2026-08-31.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -113,6 +133,7 @@
         <li>변형 12개는 낙폭을 −21%까지 줄였지만 CAGR을 2.2~3.1%p 내줬다. 하나도 C0를 이기지 못했다.</li>
         <li>q021 금리차가 가장 나쁘다(8.88/−57.31). 2008년에 레버리지가 물렸다.</li>
         <li>프론티어 기울기는 낙폭 1%p당 CAGR 3.8%p. C0 고정 배율 참조선과 거의 같다.</li>
+        <li>금 2/3와 TSMOM 2/3는 A3의 양 끝이고 A3는 그 사이를 채운다. 새 다리가 아니다(q042).</li>
         <li>혼합의 위험은 상관이 아니라 중복이다. G와 T가 0.543, T와 E가 0.587이고 둘 다 금 또는 같은 TSMOM 규칙을 공유한다(q041).</li>
         <li>2022년을 빼면 프론티어 낙폭 우위가 사라진다. LB1 −0.81, EQ3T −4.58, R0430 −6.56 (2022 제외 ΔMDD). C4만 +3.73으로 남는다(q040).</li>
       </ul>
