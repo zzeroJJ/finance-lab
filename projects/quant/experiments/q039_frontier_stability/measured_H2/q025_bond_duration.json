@@ -1,0 +1,100 @@
+{
+ "variant": "q025_bond_duration",
+ "judge_cell": "B_L10_EXP",
+ "seconds": 0.3,
+ "window": [
+  "2015-05-31",
+  "2026-08-31"
+ ],
+ "patched_defaults": [],
+ "error": null,
+ "cell": {
+  "cagr": 13.49,
+  "mdd": -29.79,
+  "vol": 16.63,
+  "sharpe": 0.725,
+  "calmar": 0.453,
+  "months": 136,
+  "start": "2015-05-31",
+  "end": "2026-08-31",
+  "base_cagr": 13.26,
+  "base_mdd": -29.69,
+  "base_sharpe": 0.707,
+  "d_cagr": 0.23,
+  "d_mdd": -0.1,
+  "d_sharpe": 0.018,
+  "p_cagr_le0": 0.4195,
+  "p_sharpe_le0": 0.3765,
+  "boot": {
+   "p_cagr_le0": 0.4195,
+   "p_sharpe_le0": 0.3765,
+   "sd_cagr": 0.806,
+   "sd_sharpe": 0.051,
+   "ci_cagr": [
+    -1.05,
+    1.56
+   ],
+   "ci_sharpe": [
+    -0.05,
+    0.117
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": -0.041,
+  "half_b_d_sharpe": 0.112,
+  "mean_long_share": 0.398,
+  "flip_share": 0.596,
+  "judge": {
+   "d_sharpe_ge_0.030": false,
+   "d_cagr_ge_0": true,
+   "d_mdd_gt_0": false,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": false
+  }
+ },
+ "c0": {
+  "cagr": 13.26,
+  "mdd": -29.69,
+  "vol": 16.81,
+  "sharpe": 0.707,
+  "calmar": 0.447,
+  "months": 136,
+  "start": "2015-05-31",
+  "end": "2026-08-31"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 13.87,
+   "mdd": -24.84,
+   "vol": 15.6,
+   "sharpe": 0.784,
+   "calmar": 0.558,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  },
+  "B1": {
+   "cagr": 8.66,
+   "mdd": -21.04,
+   "vol": 9.79,
+   "sharpe": 0.691,
+   "calmar": 0.412,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  },
+  "C0": {
+   "cagr": 13.26,
+   "mdd": -29.69,
+   "vol": 16.81,
+   "sharpe": 0.707,
+   "calmar": 0.447,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  }
+ }
+}

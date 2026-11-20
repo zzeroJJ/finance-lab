@@ -1,0 +1,110 @@
+{
+ "variant": "q029_hysteresis",
+ "judge_cell": "H_S022",
+ "seconds": 0.3,
+ "window": [
+  "2004-01-31",
+  "2015-04-30"
+ ],
+ "patched_defaults": [],
+ "error": null,
+ "cell": {
+  "cagr": 10.77,
+  "mdd": -13.0,
+  "vol": 10.63,
+  "sharpe": 0.889,
+  "calmar": 0.828,
+  "months": 136,
+  "start": "2004-01-31",
+  "end": "2015-04-30",
+  "k": 0.8296,
+  "base_cagr": 10.78,
+  "base_mdd": -16.08,
+  "base_sharpe": 0.864,
+  "d_cagr": -0.01,
+  "d_mdd": 3.08,
+  "d_sharpe": 0.025,
+  "p_cagr_le0": 0.4395,
+  "p_sharpe_le0": 0.314,
+  "boot": {
+   "p_cagr_le0": 0.4395,
+   "p_sharpe_le0": 0.314,
+   "sd_cagr": 1.232,
+   "sd_sharpe": 0.0761,
+   "ci_cagr": [
+    -1.93,
+    2.04
+   ],
+   "ci_sharpe": [
+    -0.086,
+    0.163
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": 0.067,
+  "half_b_d_sharpe": 0.042,
+  "diag": {
+   "mean_stock": 0.824,
+   "mean_stock_c0": 0.993,
+   "share_zero": 0.176,
+   "share_levered": 0.0,
+   "activation_share": 0.0,
+   "f_mean": 0.032,
+   "f_sd": 0.091,
+   "months_changed": 67,
+   "turnover_yr": 0.706
+  },
+  "judge": {
+   "d_sharpe_ge_0.030": false,
+   "d_cagr_ge_0": false,
+   "d_mdd_gt_0": true,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": true
+  }
+ },
+ "c0": {
+  "cagr": 12.65,
+  "mdd": -19.21,
+  "vol": 13.24,
+  "sharpe": 0.864,
+  "calmar": 0.658,
+  "months": 136,
+  "start": "2004-01-31",
+  "end": "2015-04-30"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 8.44,
+   "mdd": -50.31,
+   "vol": 14.48,
+   "sharpe": 0.54,
+   "calmar": 0.168,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  },
+  "B1": {
+   "cagr": 7.39,
+   "mdd": -28.63,
+   "vol": 8.58,
+   "sharpe": 0.716,
+   "calmar": 0.258,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  },
+  "C0": {
+   "cagr": 12.65,
+   "mdd": -19.21,
+   "vol": 13.24,
+   "sharpe": 0.864,
+   "calmar": 0.658,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  }
+ }
+}

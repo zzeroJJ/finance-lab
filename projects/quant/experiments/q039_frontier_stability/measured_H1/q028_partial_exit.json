@@ -1,0 +1,110 @@
+{
+ "variant": "q028_partial_exit",
+ "judge_cell": "S_P50_K2",
+ "seconds": 0.3,
+ "window": [
+  "2004-01-31",
+  "2015-04-30"
+ ],
+ "patched_defaults": [],
+ "error": null,
+ "cell": {
+  "cagr": 9.19,
+  "mdd": -29.68,
+  "vol": 11.1,
+  "sharpe": 0.726,
+  "calmar": 0.31,
+  "months": 136,
+  "start": "2004-01-31",
+  "end": "2015-04-30",
+  "k": 0.9056,
+  "base_cagr": 11.62,
+  "base_mdd": -17.48,
+  "base_sharpe": 0.864,
+  "d_cagr": -2.43,
+  "d_mdd": -12.2,
+  "d_sharpe": -0.138,
+  "p_cagr_le0": 0.8595,
+  "p_sharpe_le0": 0.718,
+  "boot": {
+   "p_cagr_le0": 0.8595,
+   "p_sharpe_le0": 0.718,
+   "sd_cagr": 2.369,
+   "sd_sharpe": 0.216,
+   "ci_cagr": [
+    -6.65,
+    1.04
+   ],
+   "ci_sharpe": [
+    -0.52,
+    0.176
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": -0.237,
+  "half_b_d_sharpe": 0.06,
+  "diag": {
+   "mean_stock": 0.899,
+   "mean_stock_c0": 0.993,
+   "share_zero": 0.0,
+   "share_levered": 0.0,
+   "activation_share": 0.176,
+   "f_mean": 0.202,
+   "f_sd": 0.387,
+   "months_changed": 91,
+   "turnover_yr": 0.882
+  },
+  "judge": {
+   "d_sharpe_ge_0.030": false,
+   "d_cagr_ge_0": false,
+   "d_mdd_gt_0": false,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": false
+  }
+ },
+ "c0": {
+  "cagr": 12.65,
+  "mdd": -19.21,
+  "vol": 13.24,
+  "sharpe": 0.864,
+  "calmar": 0.658,
+  "months": 136,
+  "start": "2004-01-31",
+  "end": "2015-04-30"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 8.44,
+   "mdd": -50.31,
+   "vol": 14.48,
+   "sharpe": 0.54,
+   "calmar": 0.168,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  },
+  "B1": {
+   "cagr": 7.39,
+   "mdd": -28.63,
+   "vol": 8.58,
+   "sharpe": 0.716,
+   "calmar": 0.258,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  },
+  "C0": {
+   "cagr": 12.65,
+   "mdd": -19.21,
+   "vol": 13.24,
+   "sharpe": 0.864,
+   "calmar": 0.658,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  }
+ }
+}

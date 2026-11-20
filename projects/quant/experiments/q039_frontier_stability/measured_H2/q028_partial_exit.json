@@ -1,0 +1,110 @@
+{
+ "variant": "q028_partial_exit",
+ "judge_cell": "S_P50_K2",
+ "seconds": 0.3,
+ "window": [
+  "2015-05-31",
+  "2026-08-31"
+ ],
+ "patched_defaults": [],
+ "error": null,
+ "cell": {
+  "cagr": 12.36,
+  "mdd": -21.08,
+  "vol": 13.81,
+  "sharpe": 0.769,
+  "calmar": 0.587,
+  "months": 136,
+  "start": "2015-05-31",
+  "end": "2026-08-31",
+  "k": 0.8574,
+  "base_cagr": 11.79,
+  "base_mdd": -25.71,
+  "base_sharpe": 0.707,
+  "d_cagr": 0.57,
+  "d_mdd": 4.63,
+  "d_sharpe": 0.062,
+  "p_cagr_le0": 0.4605,
+  "p_sharpe_le0": 0.3635,
+  "boot": {
+   "p_cagr_le0": 0.4605,
+   "p_sharpe_le0": 0.3635,
+   "sd_cagr": 1.916,
+   "sd_sharpe": 0.1205,
+   "ci_cagr": [
+    -2.96,
+    3.46
+   ],
+   "ci_sharpe": [
+    -0.169,
+    0.229
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": 0.091,
+  "half_b_d_sharpe": -0.003,
+  "diag": {
+   "mean_stock": 0.917,
+   "mean_stock_c0": 1.07,
+   "share_zero": 0.0,
+   "share_levered": 0.0,
+   "activation_share": 0.14,
+   "f_mean": 0.165,
+   "f_sd": 0.355,
+   "months_changed": 97,
+   "turnover_yr": 1.059
+  },
+  "judge": {
+   "d_sharpe_ge_0.030": true,
+   "d_cagr_ge_0": true,
+   "d_mdd_gt_0": true,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": false
+  }
+ },
+ "c0": {
+  "cagr": 13.26,
+  "mdd": -29.69,
+  "vol": 16.81,
+  "sharpe": 0.707,
+  "calmar": 0.447,
+  "months": 136,
+  "start": "2015-05-31",
+  "end": "2026-08-31"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 13.87,
+   "mdd": -24.84,
+   "vol": 15.6,
+   "sharpe": 0.784,
+   "calmar": 0.558,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  },
+  "B1": {
+   "cagr": 8.66,
+   "mdd": -21.04,
+   "vol": 9.79,
+   "sharpe": 0.691,
+   "calmar": 0.412,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  },
+  "C0": {
+   "cagr": 13.26,
+   "mdd": -29.69,
+   "vol": 16.81,
+   "sharpe": 0.707,
+   "calmar": 0.447,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  }
+ }
+}

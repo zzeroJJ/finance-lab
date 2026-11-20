@@ -1,0 +1,99 @@
+{
+ "variant": "q023_daily_timing",
+ "judge_cell": "EXIT_0",
+ "seconds": 0.4,
+ "window": [
+  "2004-01-31",
+  "2015-04-30"
+ ],
+ "patched_defaults": [],
+ "error": null,
+ "cell": {
+  "cagr": 8.95,
+  "mdd": -18.53,
+  "vol": 13.89,
+  "sharpe": 0.59,
+  "calmar": 0.483,
+  "months": 136,
+  "start": "2004-01-31",
+  "end": "2015-04-30",
+  "c0_cagr": 12.65,
+  "c0_mdd": -19.21,
+  "c0_sharpe": 0.864,
+  "d_cagr": -3.7,
+  "d_mdd": 0.68,
+  "d_sharpe": -0.274,
+  "exits": 15,
+  "p_cagr_le0": 0.973,
+  "p_sharpe_le0": 0.974,
+  "boot": {
+   "p_cagr_le0": 0.973,
+   "p_sharpe_le0": 0.974,
+   "sd_cagr": 1.697,
+   "sd_sharpe": 0.1257,
+   "ci_cagr": [
+    -5.98,
+    -0.42
+   ],
+   "ci_sharpe": [
+    -0.446,
+    -0.034
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": -0.221,
+  "half_b_d_sharpe": -0.336,
+  "judge": {
+   "d_sharpe_ge_0.030": false,
+   "d_cagr_ge_0": false,
+   "d_mdd_gt_0": true,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": false
+  }
+ },
+ "c0": {
+  "cagr": 12.65,
+  "mdd": -19.21,
+  "vol": 13.24,
+  "sharpe": 0.864,
+  "calmar": 0.658,
+  "months": 136,
+  "start": "2004-01-31",
+  "end": "2015-04-30"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 8.44,
+   "mdd": -50.31,
+   "vol": 14.48,
+   "sharpe": 0.54,
+   "calmar": 0.168,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  },
+  "B1": {
+   "cagr": 7.39,
+   "mdd": -28.63,
+   "vol": 8.58,
+   "sharpe": 0.716,
+   "calmar": 0.258,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  },
+  "C0": {
+   "cagr": 12.65,
+   "mdd": -19.21,
+   "vol": 13.24,
+   "sharpe": 0.864,
+   "calmar": 0.658,
+   "months": 136,
+   "start": "2004-01-31",
+   "end": "2015-04-30"
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "variant": "q029_hysteresis",
+ "judge_cell": "H_S022",
+ "seconds": 0.3,
+ "window": [
+  "2015-05-31",
+  "2026-08-31"
+ ],
+ "patched_defaults": [],
+ "error": null,
+ "cell": {
+  "cagr": 8.97,
+  "mdd": -21.46,
+  "vol": 13.17,
+  "sharpe": 0.565,
+  "calmar": 0.418,
+  "months": 136,
+  "start": "2015-05-31",
+  "end": "2026-08-31",
+  "k": 0.756,
+  "base_cagr": 10.72,
+  "base_mdd": -22.82,
+  "base_sharpe": 0.707,
+  "d_cagr": -1.75,
+  "d_mdd": 1.36,
+  "d_sharpe": -0.142,
+  "p_cagr_le0": 0.951,
+  "p_sharpe_le0": 0.97,
+  "boot": {
+   "p_cagr_le0": 0.951,
+   "p_sharpe_le0": 0.97,
+   "sd_cagr": 1.365,
+   "sd_sharpe": 0.0963,
+   "ci_cagr": [
+    -4.45,
+    -0.02
+   ],
+   "ci_sharpe": [
+    -0.336,
+    -0.022
+   ],
+   "blocks": 24,
+   "reps": 2000,
+   "seed": 20261117
+  },
+  "half_a_d_sharpe": -0.15,
+  "half_b_d_sharpe": -0.165,
+  "diag": {
+   "mean_stock": 0.809,
+   "mean_stock_c0": 1.07,
+   "share_zero": 0.191,
+   "share_levered": 0.0,
+   "activation_share": 0.0,
+   "f_mean": 0.052,
+   "f_sd": 0.064,
+   "months_changed": 77,
+   "turnover_yr": 1.765
+  },
+  "judge": {
+   "d_sharpe_ge_0.030": false,
+   "d_cagr_ge_0": false,
+   "d_mdd_gt_0": true,
+   "p_sharpe_le0_lt_010": false,
+   "halves_both_positive": false
+  }
+ },
+ "c0": {
+  "cagr": 13.26,
+  "mdd": -29.69,
+  "vol": 16.81,
+  "sharpe": 0.707,
+  "calmar": 0.447,
+  "months": 136,
+  "start": "2015-05-31",
+  "end": "2026-08-31"
+ },
+ "c0l": null,
+ "books": {
+  "B0": {
+   "cagr": 13.87,
+   "mdd": -24.84,
+   "vol": 15.6,
+   "sharpe": 0.784,
+   "calmar": 0.558,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  },
+  "B1": {
+   "cagr": 8.66,
+   "mdd": -21.04,
+   "vol": 9.79,
+   "sharpe": 0.691,
+   "calmar": 0.412,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  },
+  "C0": {
+   "cagr": 13.26,
+   "mdd": -29.69,
+   "vol": 16.81,
+   "sharpe": 0.707,
+   "calmar": 0.447,
+   "months": 136,
+   "start": "2015-05-31",
+   "end": "2026-08-31"
+  }
+ }
+}
