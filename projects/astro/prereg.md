@@ -2124,7 +2124,9 @@ e356은 S&P 일 로그수익 하나로 잴 수 있는 21행만 쟀다. 남은 23
 
 `uv run --with numpy --with pandas --with ephem python driver.py selftest` 뒤 `python driver.py`.
 
-### 7. 실행 기록
+### 8. 실행 기록
+
+- 절 번호 정정: 이 절은 §8이다(§6 재현 다음). 사전등록 본문에서 §7로 적었고, 결과 뒤에 번호만 고쳤다. 문턱·N·발동 정의는 그대로다.
 
 - 사전등록 커밋: 51413a9 (2026-11-20 23:58 KST, 결과 계산 전). push 전 rebase로 82e9c43이 됐고 내용은 같다.
 - 코드 커밋: CODE_HASH_TBD (결과 전 수정 3회: 금리 차분 인덱스 off-by-one, 거래량 행 원 이름, e82 fam Y 선택 — 판정 규칙 불변)
