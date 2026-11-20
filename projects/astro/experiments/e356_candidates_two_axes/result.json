@@ -1,0 +1,465 @@
+{
+ "experiment": "e356_candidates_two_axes",
+ "end": "2026-10-22",
+ "sp_sha": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "n_days": 24819,
+ "n_rows": 44,
+ "n_calc": 21,
+ "n_reason": 23,
+ "reason_counts": {
+  "R1": 4,
+  "R2": 3,
+  "R3": 2,
+  "R4": 10,
+  "R5": 4
+ },
+ "issues": [],
+ "rows": [
+  {
+   "id": "e63",
+   "kind": "단일",
+   "mask": "ASP-Mars-Saturn-60",
+   "series": "S&P",
+   "n": 383,
+   "w": 1.543,
+   "mm": 0.414,
+   "mo": 2.479,
+   "f": -2.065,
+   "pm": 1.898,
+   "sd": 0.9934,
+   "e336_f": -2.065,
+   "agree": true,
+   "grade": "미확정"
+  },
+  {
+   "id": "e87",
+   "kind": "단일",
+   "mask": "ASP-Jupiter-Saturn-0",
+   "series": "S&P",
+   "n": 499,
+   "w": 2.011,
+   "mm": 1.045,
+   "mo": 2.476,
+   "f": -1.43,
+   "pm": -1.978,
+   "sd": 0.8103,
+   "e336_f": -1.43,
+   "agree": true,
+   "grade": "미확정"
+  },
+  {
+   "id": "e88",
+   "kind": "단일",
+   "mask": "MIDTERM",
+   "series": "S&P",
+   "n": 3174,
+   "w": 12.789,
+   "mm": -2.249,
+   "mo": 3.136,
+   "f": -5.385,
+   "pm": -1.461,
+   "sd": 1.0216
+  },
+  {
+   "id": "e95",
+   "kind": "단일",
+   "mask": "FOMC",
+   "series": "S&P (e353은 34시장)",
+   "n": 955,
+   "w": 3.848,
+   "mm": 8.054,
+   "mo": 2.222,
+   "f": 5.831,
+   "pm": 1.002,
+   "sd": 1.0443
+  },
+  {
+   "id": "e123",
+   "kind": "단일",
+   "mask": "DST_FALL",
+   "series": "S&P",
+   "n": 390,
+   "w": 1.571,
+   "mm": 1.547,
+   "mo": 2.461,
+   "f": -0.914,
+   "pm": 2.471,
+   "sd": 1.2454
+  },
+  {
+   "id": "e142",
+   "kind": "단일",
+   "mask": "LNY_PRE3",
+   "series": "원 실험은 아시아 6시장",
+   "n": 297,
+   "w": 1.197,
+   "mm": 3.883,
+   "mo": 2.429,
+   "f": 1.454,
+   "pm": -0.254,
+   "sd": 0.7635
+  },
+  {
+   "id": "e143",
+   "kind": "단일",
+   "mask": "PH_PRE",
+   "series": "S&P",
+   "n": 575,
+   "w": 2.317,
+   "mm": 25.25,
+   "mo": 1.906,
+   "f": 23.344,
+   "pm": 11.122,
+   "sd": 0.8257
+  },
+  {
+   "id": "e144",
+   "kind": "단일",
+   "mask": "SAD",
+   "series": "S&P",
+   "n": 12296,
+   "w": 49.543,
+   "mm": 2.396,
+   "mo": 2.497,
+   "f": -0.1,
+   "pm": -0.145,
+   "sd": 1.0812
+  },
+  {
+   "id": "e158",
+   "kind": "단일",
+   "mask": "MON",
+   "series": "S&P",
+   "n": 4773,
+   "w": 19.231,
+   "mm": -7.132,
+   "mo": 4.728,
+   "f": -11.859,
+   "pm": -3.838,
+   "sd": 1.2167
+  },
+  {
+   "id": "e166",
+   "kind": "단일",
+   "mask": "TUE",
+   "series": "원 실험은 닛케이",
+   "n": 5043,
+   "w": 20.319,
+   "mm": 3.878,
+   "mo": 2.082,
+   "f": 1.796,
+   "pm": -1.332,
+   "sd": 0.9593
+  },
+  {
+   "id": "e169",
+   "kind": "단일",
+   "mask": "QTR",
+   "series": "S&P",
+   "n": 3978,
+   "w": 16.028,
+   "mm": 9.033,
+   "mo": 1.19,
+   "f": 7.844,
+   "pm": 3.172,
+   "sd": 1.0324
+  },
+  {
+   "id": "e180",
+   "kind": "단일",
+   "mask": "TOM",
+   "series": "S&P",
+   "n": 3561,
+   "w": 14.348,
+   "mm": 12.42,
+   "mo": 0.776,
+   "f": 11.643,
+   "pm": 5.594,
+   "sd": 0.925
+  },
+  {
+   "id": "e305",
+   "kind": "단일",
+   "mask": "REBOUND",
+   "series": "S&P",
+   "n": 53,
+   "w": 0.214,
+   "mm": 46.159,
+   "mo": 2.353,
+   "f": 43.805,
+   "pm": 6.064,
+   "sd": 4.2875
+  },
+  {
+   "id": "e311",
+   "kind": "단일",
+   "mask": "MON",
+   "series": "원 실험은 금요일 β 통제판",
+   "n": 4773,
+   "w": 19.231,
+   "mm": -7.132,
+   "mo": 4.728,
+   "f": -11.859,
+   "pm": -3.838,
+   "sd": 1.2167
+  },
+  {
+   "id": "e333",
+   "kind": "단일",
+   "mask": "REBOUND",
+   "series": "원 실험은 시가→종가",
+   "n": 53,
+   "w": 0.214,
+   "mm": 46.159,
+   "mo": 2.353,
+   "f": 43.805,
+   "pm": 6.064,
+   "sd": 4.2875
+  },
+  {
+   "id": "e67",
+   "kind": "가족평균",
+   "mask": "DECAN-00+DECAN-01+DECAN-02+DECAN-03+DECAN-04+DECAN-05+DECAN-",
+   "series": "S&P",
+   "n": 689,
+   "w": 2.778,
+   "mm": 2.596,
+   "mo": 2.447,
+   "f": 0.149,
+   "pm": 0.067,
+   "sd": 0.9873,
+   "fam": 36
+  },
+  {
+   "id": "e74",
+   "kind": "가족평균",
+   "mask": "WOM1xDOWM+WOM2xDOWM+WOM3xDOWM+WOM4xDOWM+WOM5xDOWM+WOM1xDOWT+",
+   "series": "S&P",
+   "n": 992,
+   "w": 4.0,
+   "mm": 2.959,
+   "mo": 2.447,
+   "f": 0.512,
+   "pm": 0.05,
+   "sd": 0.9911,
+   "fam": 25
+  },
+  {
+   "id": "e99",
+   "kind": "가족평균",
+   "mask": "SIGN-Venus-01+SIGN-Venus-02+SIGN-Venus-03+SIGN-Venus-04+SIGN",
+   "series": "S&P",
+   "n": 2068,
+   "w": 8.333,
+   "mm": 2.387,
+   "mo": 2.446,
+   "f": -0.06,
+   "pm": -0.026,
+   "sd": 0.9956,
+   "fam": 24
+  },
+  {
+   "id": "e129",
+   "kind": "가족평균",
+   "mask": "ASP-Sun-Moon-0+ASP-Sun-Moon-60+ASP-Sun-Moon-90+ASP-Sun-Moon-",
+   "series": "S&P",
+   "n": 406,
+   "w": 1.639,
+   "mm": 3.853,
+   "mo": 2.427,
+   "f": 1.426,
+   "pm": 1.515,
+   "sd": 0.9848,
+   "fam": 5
+  },
+  {
+   "id": "e75",
+   "kind": "가족평균",
+   "mask": "PH_PRE+SANTA+TOM+HAL-11to4+WOM-1",
+   "series": "S&P",
+   "n": 4478,
+   "w": 18.044,
+   "mm": 14.187,
+   "mo": 1.339,
+   "f": 12.848,
+   "pm": 5.614,
+   "sd": 0.889,
+   "fam": 5
+  },
+  {
+   "id": "e334",
+   "kind": "가족평균",
+   "mask": "PH_PRE+SANTA",
+   "series": "S&P",
+   "n": 546,
+   "w": 2.2,
+   "mm": 23.068,
+   "mo": 1.981,
+   "f": 21.087,
+   "pm": 9.303,
+   "sd": 0.804,
+   "fam": 2
+  },
+  {
+   "id": "e249",
+   "kind": "사유",
+   "reason": "R1",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e253",
+   "kind": "사유",
+   "reason": "R1",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e264",
+   "kind": "사유",
+   "reason": "R1",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e267",
+   "kind": "사유",
+   "reason": "R1",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e82",
+   "kind": "사유",
+   "reason": "R2",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e320",
+   "kind": "사유",
+   "reason": "R2",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e330",
+   "kind": "사유",
+   "reason": "R2",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e77",
+   "kind": "사유",
+   "reason": "R3",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e78",
+   "kind": "사유",
+   "reason": "R3",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e65",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e72",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e83",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e91",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e93",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e110",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e111",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e134",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e147",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e182",
+   "kind": "사유",
+   "reason": "R4",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e76",
+   "kind": "사유",
+   "reason": "R5",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e79",
+   "kind": "사유",
+   "reason": "R5",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e80",
+   "kind": "사유",
+   "reason": "R5",
+   "mask": null,
+   "series": null
+  },
+  {
+   "id": "e81",
+   "kind": "사유",
+   "reason": "R5",
+   "mask": null,
+   "series": null
+  }
+ ]
+}

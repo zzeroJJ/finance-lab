@@ -23,6 +23,7 @@
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
+| — | 참고 | 44건을 f·σ비·승률차 같은 자로 잰 표: 21행 재계산, 23행 사유 | [e356](experiments/e356_candidates_two_axes/results.md) |
 | e63 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 화성–토성 각(SOFT·섹스타일) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e63_mars_saturn/) |
 | e65 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 수성 역행 정지·그림자 기간 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e65_retro_shadow/) |
 | e67 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 태양 데칸(10° 구간) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e67_sun_decans/) |
