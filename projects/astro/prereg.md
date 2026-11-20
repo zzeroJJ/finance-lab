@@ -28,7 +28,7 @@
 | [e353_fomc_extend](#e353_fomc_extend) | FOMC 결정일 표를 1936년까지 늘린 뒤 U16 재측정 | `069723b` (2026-11-19 22:31) | 완료 (WATCH 1) | [results.md](experiments/e353_fomc_extend/results.md) |
 | [e354_new_markets_units](#e354_new_markets_units) | 처음 쓰는 19개 시장에서 남은 11단위 교차 단면 재측정 | `7eb5a90` (2026-11-19 23:20) | 완료 (WATCH(강) 4) | [results.md](experiments/e354_new_markets_units/results.md) |
 | [e355_holm_dedup](#e355_holm_dedup) | 중복 마스크 병합 뒤 Holm m 재계산(e336 판정 유지 여부) | `a9b9558` (2026-11-20 16:31) | 완료 (등급 변경 0, m 488→466) | [results.md](experiments/e355_holm_dedup/results.md) |
-| [e356_candidates_two_axes](#e356_candidates_two_axes) | 후보 44건을 f·σ비·승률차 한 표로(21행 재계산, 23행 사유) | `PREREG_HASH_TBD` (2026-11-20 22:41) | 실행 전 | [results.md](experiments/e356_candidates_two_axes/results.md) |
+| [e356_candidates_two_axes](#e356_candidates_two_axes) | 후보 44건을 f·σ비·승률차 한 표로(21행 재계산, 23행 사유) | `4254af6` (2026-11-20 22:41) | 완료 (자기검정 4/4, 21+23=44) | [results.md](experiments/e356_candidates_two_axes/results.md) |
 
 ---
 
@@ -2036,6 +2036,7 @@ N : 44행 × 매핑표 1벌. 재계산 21행(단일 15, 가족평균 6). 판정�
 
 ### 7. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: 4254af6 (2026-11-20 22:41 KST, 결과 계산 전)
+- 코드 커밋: 644a0d5 (결과 전 수정 3회: e336 `obs` 키, C-HAL 마스크 이름, FOMC 확장표·REBOUND 입력 — 판정 규칙 불변)
+- 결과 커밋: d29b196 (2026-11-20 22:22 KST, rebase 뒤 해시. 644a0d5에서 d29b196으로 바뀌었고 커밋 내용은 같다)
+- push 결과: origin/main 반영 완료. 원격에 quant-bot 커밋이 먼저 있어 rebase 뒤 재푸시했다.
