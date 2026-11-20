@@ -56,6 +56,7 @@ def load_patched(name: str):
 def measure(name: str, lo: str, hi: str, sub_a: tuple, sub_b: tuple, out: Path) -> dict:
     t0 = time.time()
     M.CAP.clear()
+    M.LO_A, M.HI_A = lo, hi  # patch_defaults가 이 전역을 읽는다
     mod = None
     changed = []
     err = None
