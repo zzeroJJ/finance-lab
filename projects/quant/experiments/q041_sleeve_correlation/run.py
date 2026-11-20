@@ -63,6 +63,11 @@ def sleeves() -> dict[str, pd.Series]:
     return {k: (v - rf).dropna() for k, v in out.items()}
 
 
+def window(idx: pd.Index) -> pd.Index:
+    lo, hi = pd.Period(LO, "M"), pd.Period(HI, "M")
+    return idx[(idx >= lo) & (idx <= hi)]
+
+
 def rho(x: np.ndarray, y: np.ndarray) -> float:
     if len(x) < 12 or np.std(x) == 0 or np.std(y) == 0:
         return float("nan")
@@ -70,7 +75,7 @@ def rho(x: np.ndarray, y: np.ndarray) -> float:
 
 
 def pair_stats(x: pd.Series, y: pd.Series) -> dict:
-    j = x.index.intersection(y.index)
+    j = window(x.index.intersection(y.index))
     xv, yv = x.reindex(j).to_numpy(), y.reindex(j).to_numpy()
     down = xv < 0
     up = ~down
@@ -86,7 +91,7 @@ def pair_stats(x: pd.Series, y: pd.Series) -> dict:
 
 
 def boot_delta(x: pd.Series, y: pd.Series) -> dict:
-    j = x.index.intersection(y.index)
+    j = window(x.index.intersection(y.index))
     xv, yv = x.reindex(j).to_numpy(), y.reindex(j).to_numpy()
     n = len(xv)
     rng = np.random.default_rng(SEED)
@@ -134,6 +139,7 @@ def run() -> dict:
     j = sl[keys[0]].index
     for k in keys[1:]:
         j = j.intersection(sl[k].index)
+    j = window(j)
     M = pd.DataFrame({k: sl[k].reindex(j) for k in keys})
     out["corr_matrix_common"] = {"window": [str(j.min()), str(j.max())], "months": int(len(j)),
                                  "rows": {a: {b: round(float(M[a].corr(M[b])), 3) for b in keys} for a in keys}}
