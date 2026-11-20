@@ -29,7 +29,7 @@
 | [e354_new_markets_units](#e354_new_markets_units) | 처음 쓰는 19개 시장에서 남은 11단위 교차 단면 재측정 | `7eb5a90` (2026-11-19 23:20) | 완료 (WATCH(강) 4) | [results.md](experiments/e354_new_markets_units/results.md) |
 | [e355_holm_dedup](#e355_holm_dedup) | 중복 마스크 병합 뒤 Holm m 재계산(e336 판정 유지 여부) | `a9b9558` (2026-11-20 16:31) | 완료 (등급 변경 0, m 488→466) | [results.md](experiments/e355_holm_dedup/results.md) |
 | [e356_candidates_two_axes](#e356_candidates_two_axes) | 후보 44건을 f·σ비·승률차 한 표로(21행 재계산, 23행 사유) | `4254af6` (2026-11-20 22:41) | 완료 (자기검정 4/4, 21+23=44) | [results.md](experiments/e356_candidates_two_axes/results.md) |
-| [e357_candidates_rest23](#e357_candidates_rest23) | 남은 23행을 계열 그대로 재기(13행 재계산, 10행 사유) — 44건 완성 | `PREREG_HASH_TBD` (2026-11-20 23:58) | 실행 전 | [results.md](experiments/e357_candidates_rest23/results.md) |
+| [e357_candidates_rest23](#e357_candidates_rest23) | 남은 23행을 계열 그대로 재기(13행 재계산, 10행 사유) — 44건 완성 | `51413a9` (2026-11-20 23:58) | 완료 (재현 10, 불일치 1, 계열 다름 1) | [results.md](experiments/e357_candidates_rest23/results.md) |
 
 ---
 
@@ -2126,6 +2126,6 @@ e356은 S&P 일 로그수익 하나로 잴 수 있는 21행만 쟀다. 남은 23
 
 ### 7. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
+- 사전등록 커밋: 51413a9 (2026-11-20 23:58 KST, 결과 계산 전). push 전 rebase로 82e9c43이 됐고 내용은 같다.
+- 코드 커밋: CODE_HASH_TBD (결과 전 수정 3회: 금리 차분 인덱스 off-by-one, 거래량 행 원 이름, e82 fam Y 선택 — 판정 규칙 불변)
 - 결과 커밋: RESULT_HASH_TBD
