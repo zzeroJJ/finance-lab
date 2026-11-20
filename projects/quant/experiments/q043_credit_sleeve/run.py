@@ -49,18 +49,18 @@ def credit_sleeve(tb: pd.Series, baa: pd.Series) -> pd.Series:
     carry = y.shift(1) / 1200.0
     r = carry - DUR * dy + (CONV / 2.0) * dy ** 2
     r = r.dropna()
-    idx = pd.PeriodIndex(r.index, freq="M")
-    r.index = idx.to_timestamp("M")
+    r.index = pd.PeriodIndex(r.index, freq="M")
     # 총수익 지수
     tr = (1.0 + r).cumprod()
     # 12개월 초과수익
     tbm = tb.copy()
-    tbm.index = pd.PeriodIndex(tbm.index, freq="M").to_timestamp("M")
+    tbm.index = pd.PeriodIndex(tbm.index, freq="M")
     ex = tr / tr.shift(12) - 1.0 - (tbm / tbm.shift(12) - 1.0).reindex(tr.index)
     vol = r.rolling(36, min_periods=24).std() * np.sqrt(12)
     scale = (VOL_TGT / vol).clip(upper=LEV_CAP)
     w = scale.where(ex > 0, 0.0).fillna(0.0)
-    raw = w * r - (w - 1.0).clip(lower=0.0) * 0.0  # 현금 보유분 수익률 0(초과 기준)
+    cash = (1.0 - w).clip(lower=0.0) * tb.reindex(r.index).fillna(0.0)
+    raw = w * r + cash                      # 총수익: 미보유분은 t-bill
     turn = w.diff().abs().fillna(w.abs())
     return (raw - turn * BP / 1e4).dropna()
 
@@ -89,23 +89,37 @@ def blend(parts: dict[str, pd.Series], w: dict[str, float], tb: pd.Series) -> pd
     for k in w:
         idx = parts[k].index if idx is None else idx.intersection(parts[k].index)
     M = pd.DataFrame({k: parts[k].reindex(idx) for k in w})
-    port = (M * pd.Series(w)).sum(axis=1)
-    W = pd.DataFrame({k: pd.Series(w[k], index=idx) for k in w})
-    drift = (W.shift(1) * (1.0 + M) / (1.0 + port.shift(1).fillna(0.0).values.reshape(-1, 1)) - W.shift(1)).abs().sum(axis=1)
-    return port - drift.fillna(0.0) * BP / 1e4
+    wv = pd.Series(w)
+    gross = M.dot(wv)
+    held = (1.0 + M).mul(wv, axis=1)
+    drift = (held.div(1.0 + gross, axis=0) - wv).abs().sum(axis=1)
+    turn = drift.shift(1).fillna(0.0)
+    return (gross - turn * BP / 1e4).dropna()
 
 
 def main() -> dict:
     A.COST_BPS = BP
     tb = S.tb_month()
-    G = S.gold_card(tb, BP)
-    T = S.tsmom_card(tb, BP)
+    def total_with_cash(card) -> pd.Series:
+        """(ret, weights) 카드에 미보유분 t-bill 수익을 더해 총수익으로 만든다."""
+        ret, wts = card
+        if isinstance(wts, pd.Series):
+            gross = wts.abs()
+        else:
+            gross = wts.abs().sum(axis=1)
+        gross = gross.reindex(ret.index).fillna(0.0)
+        cash = (1.0 - gross).clip(lower=0.0) * tb.reindex(ret.index).fillna(0.0)
+        return ret + cash
+
+    G = total_with_cash(S.gold_card(tb, BP))
+    T = total_with_cash(S.tsmom_card(tb, BP))
     b = Q6B.monthly_books(0)
     D0 = pd.DatetimeIndex(b["m"]["D"])
-    c0 = S.mret_daily(A.simulate(ASSETS[["SPX", "B10"]], D0, {"SPX": 1.0, "B10": 1.0},
+    c0 = S.mret_daily(A.simulate(ASSETS[["SPX", "B10"]], b["C0"], fin_mode="tb")["r"])
+    b0 = S.mret_daily(A.simulate(ASSETS[["SPX"]], pd.DataFrame({"SPX": 1.0}, index=D0),
                                  fin_mode="tb")["r"])
-    b0 = S.mret_daily(A.simulate(ASSETS[["SPX"]], D0, {"SPX": 1.0}, fin_mode="tb")["r"])
-    b1 = S.mret_daily(A.simulate(ASSETS[["SPX", "B10"]], D0, {"SPX": 0.6, "B10": 0.4},
+    b1 = S.mret_daily(A.simulate(ASSETS[["SPX", "B10"]],
+                                 pd.DataFrame({"SPX": 0.6, "B10": 0.4}, index=D0),
                                  fin_mode="tb")["r"])
     C = credit_sleeve(tb, baa_month())
 
