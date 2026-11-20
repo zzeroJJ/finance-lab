@@ -1,0 +1,4950 @@
+{
+ "experiment": "e355_holm_dedup",
+ "data_sha": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "n_masks": 488,
+ "m_all": 488,
+ "m_uniq": 466,
+ "n_dup_groups": 7,
+ "dup_groups": {
+  "63116a41acefa19ad21147a472e0afeb8221cd7cba8489e5425e911e9ce05910": [
+   "TOM-2",
+   "EDGE-L3"
+  ],
+  "5d9b1b749efc93da9862c1b85d82437859760e779607f6f5699008ff56bfcdff": [
+   "TOM-1",
+   "EDGE-L2"
+  ],
+  "76aa31755c951ba70cebfc10bc4365e54844400f0675035b23104fc1d0264036": [
+   "TOM+0",
+   "EDGE-L1"
+  ],
+  "8819e26c6b1d578caec4ca158c5d99cc6a9f9f7c854bee8d0ea09a45b153007f": [
+   "TOM+1",
+   "EDGE-F1"
+  ],
+  "97edecf1762c9753a58eb6a7443b1af387a8f12c6b54d85a3789823a92a16362": [
+   "TOM+2",
+   "EDGE-F2"
+  ],
+  "a745c16e85a6f57f6082199a7ede1e677b138d8895df6074d3006f0dffd6e0ce": [
+   "TOM+3",
+   "EDGE-F3"
+  ],
+  "09b1500e24ccd7e2059bfe8db7cd6f16654234df0b6cc80799a45f62ac7a7f46": [
+   "SIGN-Neptune-02",
+   "SIGN-Neptune-03",
+   "SIGN-Neptune-04",
+   "ASP-Sun-Mercury-60",
+   "ASP-Sun-Mercury-90",
+   "ASP-Sun-Mercury-120",
+   "ASP-Sun-Mercury-180",
+   "ASP-Sun-Venus-60",
+   "ASP-Sun-Venus-90",
+   "ASP-Sun-Venus-120",
+   "ASP-Sun-Venus-180",
+   "ASP-Mercury-Venus-90",
+   "ASP-Mercury-Venus-120",
+   "ASP-Mercury-Venus-180",
+   "ASP-Uranus-Neptune-90",
+   "ASP-Uranus-Neptune-120",
+   "ASP-Uranus-Neptune-180"
+  ]
+ },
+ "holm_min_astro_all": 1.0,
+ "holm_min_astro_uniq": 0.9617038296170384,
+ "holm_min_cal_all": 0.048795120487951205,
+ "holm_min_cal_uniq": 0.04659534046595341,
+ "n_changed_holm": 10,
+ "n_grade_changes": 0,
+ "grade_changes": [],
+ "watch_old": [
+  "DOW-M",
+  "WOM-1"
+ ],
+ "watch_new": [
+  "DOW-M",
+  "WOM-1"
+ ],
+ "rows": [
+  {
+   "name": "MON-01",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.687010531425477
+  },
+  {
+   "name": "MON-02",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.929928224086762
+  },
+  {
+   "name": "MON-03",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.593802587985993
+  },
+  {
+   "name": "MON-04",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.720163006782532
+  },
+  {
+   "name": "MON-05",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.6609891271591195
+  },
+  {
+   "name": "MON-06",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.646692552566529
+  },
+  {
+   "name": "MON-07",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.666275689601899
+  },
+  {
+   "name": "MON-08",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.563275287151337
+  },
+  {
+   "name": "MON-09",
+   "fam": "C-MON",
+   "holm_all": 0.5279472052794721,
+   "holm_uniq": 0.5048495150484952,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0010998900109989002,
+   "mde": 6.7604987955093385
+  },
+  {
+   "name": "MON-10",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.590577220916749
+  },
+  {
+   "name": "MON-11",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.859133999347687
+  },
+  {
+   "name": "MON-12",
+   "fam": "C-MON",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.68901651620865
+  },
+  {
+   "name": "DOM-01",
+   "fam": "C-DOM",
+   "holm_all": 0.1454854514548545,
+   "holm_uniq": 0.13888611138886112,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.00029997000299970003,
+   "mde": 11.084543552398683
+  },
+  {
+   "name": "DOM-02",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.005099490050994901,
+   "mde": 10.765636496543886
+  },
+  {
+   "name": "DOM-03",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.742559657096864
+  },
+  {
+   "name": "DOM-04",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.132345237731935
+  },
+  {
+   "name": "DOM-05",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.765720796585084
+  },
+  {
+   "name": "DOM-06",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.628387718200685
+  },
+  {
+   "name": "DOM-07",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.644922399520874
+  },
+  {
+   "name": "DOM-08",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.573811159133912
+  },
+  {
+   "name": "DOM-09",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.589471969604492
+  },
+  {
+   "name": "DOM-10",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.561839365959168
+  },
+  {
+   "name": "DOM-11",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.663615636825563
+  },
+  {
+   "name": "DOM-12",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.82091832637787
+  },
+  {
+   "name": "DOM-13",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.597695379257203
+  },
+  {
+   "name": "DOM-14",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.58050054550171
+  },
+  {
+   "name": "DOM-15",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.65115110397339
+  },
+  {
+   "name": "DOM-16",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.627418861389161
+  },
+  {
+   "name": "DOM-17",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.580153846740723
+  },
+  {
+   "name": "DOM-18",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.592225375175477
+  },
+  {
+   "name": "DOM-19",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0047703252868363695,
+   "mde": 10.632993350028993
+  },
+  {
+   "name": "DOM-20",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.604391889572144
+  },
+  {
+   "name": "DOM-21",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.61752844810486
+  },
+  {
+   "name": "DOM-22",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.799479994773865
+  },
+  {
+   "name": "DOM-23",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.625517954826355
+  },
+  {
+   "name": "DOM-24",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.669711360931398
+  },
+  {
+   "name": "DOM-25",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.150348639488222
+  },
+  {
+   "name": "DOM-26",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.808891916275025
+  },
+  {
+   "name": "DOM-27",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.673209218978883
+  },
+  {
+   "name": "DOM-28",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.72912389278412
+  },
+  {
+   "name": "DOM-29",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.028189568519593
+  },
+  {
+   "name": "DOM-30",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.317500185966493
+  },
+  {
+   "name": "DOM-31",
+   "fam": "C-DOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.88258658885956
+  },
+  {
+   "name": "DOW-M",
+   "fam": "C-DOW",
+   "holm_all": 0.048795120487951205,
+   "holm_uniq": 0.04659534046595341,
+   "grade_old": "WATCH",
+   "grade_new": "WATCH",
+   "p_main": 9.999000099990002e-05,
+   "mde": 4.936410051584244
+  },
+  {
+   "name": "DOW-T",
+   "fam": "C-DOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.836183832883835
+  },
+  {
+   "name": "DOW-W",
+   "fam": "C-DOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.006999300069993001,
+   "mde": 4.827429392337799
+  },
+  {
+   "name": "DOW-R",
+   "fam": "C-DOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.858455369472504
+  },
+  {
+   "name": "DOW-F",
+   "fam": "C-DOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.8714470744133
+  },
+  {
+   "name": "WOM-1",
+   "fam": "C-WOM",
+   "holm_all": 0.048795120487951205,
+   "holm_uniq": 0.04659534046595341,
+   "grade_old": "WATCH",
+   "grade_new": "WATCH",
+   "p_main": 9.999000099990002e-05,
+   "mde": 4.66613076210022
+  },
+  {
+   "name": "WOM-2",
+   "fam": "C-WOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.606820933818818
+  },
+  {
+   "name": "WOM-3",
+   "fam": "C-WOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.60916263461113
+  },
+  {
+   "name": "WOM-4",
+   "fam": "C-WOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.65767137169838
+  },
+  {
+   "name": "WOM-5",
+   "fam": "C-WOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.079713368415833
+  },
+  {
+   "name": "WOM1xDOWM",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.566491563320161
+  },
+  {
+   "name": "WOM2xDOWM",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.122709431648255
+  },
+  {
+   "name": "WOM3xDOWM",
+   "fam": "C-WOMxDOW",
+   "holm_all": 0.1454854514548545,
+   "holm_uniq": 0.13888611138886112,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.00029997000299970003,
+   "mde": 9.298283858299255
+  },
+  {
+   "name": "WOM4xDOWM",
+   "fam": "C-WOMxDOW",
+   "holm_all": 0.048795120487951205,
+   "holm_uniq": 0.04659534046595341,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 9.999000099990002e-05,
+   "mde": 9.265162847042085
+  },
+  {
+   "name": "WOM5xDOWM",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.515162558555604
+  },
+  {
+   "name": "WOM1xDOWT",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.299566168785097
+  },
+  {
+   "name": "WOM2xDOWT",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.124062387943269
+  },
+  {
+   "name": "WOM3xDOWT",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.016611299514771
+  },
+  {
+   "name": "WOM4xDOWT",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.080143847465516
+  },
+  {
+   "name": "WOM5xDOWT",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.986236791610718
+  },
+  {
+   "name": "WOM1xDOWW",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0032996700329967,
+   "mde": 9.138329279422761
+  },
+  {
+   "name": "WOM2xDOWW",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.052049374580385
+  },
+  {
+   "name": "WOM3xDOWW",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.039723165035248
+  },
+  {
+   "name": "WOM4xDOWW",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.068810834884644
+  },
+  {
+   "name": "WOM5xDOWW",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.9312957239151
+  },
+  {
+   "name": "WOM1xDOWR",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.146153748035431
+  },
+  {
+   "name": "WOM2xDOWR",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.06284868478775
+  },
+  {
+   "name": "WOM3xDOWR",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.044781761169434
+  },
+  {
+   "name": "WOM4xDOWR",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.427949194908143
+  },
+  {
+   "name": "WOM5xDOWR",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.948443064689638
+  },
+  {
+   "name": "WOM1xDOWF",
+   "fam": "C-WOMxDOW",
+   "holm_all": 0.24147585241475852,
+   "holm_uniq": 0.23047695230476953,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0004999500049995,
+   "mde": 9.214086520671845
+  },
+  {
+   "name": "WOM2xDOWF",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.116344184875489
+  },
+  {
+   "name": "WOM3xDOWF",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.09930785894394
+  },
+  {
+   "name": "WOM4xDOWF",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.161929135322572
+  },
+  {
+   "name": "WOM5xDOWF",
+   "fam": "C-WOMxDOW",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.113807687759401
+  },
+  {
+   "name": "TOM-3",
+   "fam": "C-TOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.977872462272645
+  },
+  {
+   "name": "TOM-2",
+   "fam": "C-TOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.977811315059663
+  },
+  {
+   "name": "TOM-1",
+   "fam": "C-TOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.976365153789521
+  },
+  {
+   "name": "TOM+0",
+   "fam": "C-TOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.975947215557099
+  },
+  {
+   "name": "TOM+1",
+   "fam": "C-TOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0021997800219978004,
+   "mde": 8.976309943199158
+  },
+  {
+   "name": "TOM+2",
+   "fam": "C-TOM",
+   "holm_all": 0.24147585241475852,
+   "holm_uniq": 0.23047695230476953,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0004999500049995,
+   "mde": 8.975807704925538
+  },
+  {
+   "name": "TOM+3",
+   "fam": "C-TOM",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.004999500049995001,
+   "mde": 8.977049646377564
+  },
+  {
+   "name": "EDGE-F1",
+   "fam": "C-EDGE",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0021997800219978004,
+   "mde": 8.976309943199158
+  },
+  {
+   "name": "EDGE-L1",
+   "fam": "C-EDGE",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.975947215557099
+  },
+  {
+   "name": "EDGE-F2",
+   "fam": "C-EDGE",
+   "holm_all": 0.24147585241475852,
+   "holm_uniq": 0.23047695230476953,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0004999500049995,
+   "mde": 8.975807704925538
+  },
+  {
+   "name": "EDGE-L2",
+   "fam": "C-EDGE",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.976365153789521
+  },
+  {
+   "name": "EDGE-F3",
+   "fam": "C-EDGE",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.004999500049995001,
+   "mde": 8.977049646377564
+  },
+  {
+   "name": "EDGE-L3",
+   "fam": "C-EDGE",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.977811315059663
+  },
+  {
+   "name": "HAL-11to4",
+   "fam": "C-HAL",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 3.1245587646961215
+  },
+  {
+   "name": "DECAN-00",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.155126433372498
+  },
+  {
+   "name": "DECAN-01",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.147920560836793
+  },
+  {
+   "name": "DECAN-02",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.138990693092348
+  },
+  {
+   "name": "DECAN-03",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.918125772476197
+  },
+  {
+   "name": "DECAN-04",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.794394683837892
+  },
+  {
+   "name": "DECAN-05",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.011398860113988602,
+   "mde": 10.787726669311525
+  },
+  {
+   "name": "DECAN-06",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.478021712303162
+  },
+  {
+   "name": "DECAN-07",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.818331146240235
+  },
+  {
+   "name": "DECAN-08",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.776233367919923
+  },
+  {
+   "name": "DECAN-09",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.741515998840333
+  },
+  {
+   "name": "DECAN-10",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.008923798165892173,
+   "mde": 11.486451716423035
+  },
+  {
+   "name": "DECAN-11",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.750130038261414
+  },
+  {
+   "name": "DECAN-12",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.71411373615265
+  },
+  {
+   "name": "DECAN-13",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.755242657661439
+  },
+  {
+   "name": "DECAN-14",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.79359561443329
+  },
+  {
+   "name": "DECAN-15",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.947642660140993
+  },
+  {
+   "name": "DECAN-16",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.519269366264345
+  },
+  {
+   "name": "DECAN-17",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.914519867897035
+  },
+  {
+   "name": "DECAN-18",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.915748748779297
+  },
+  {
+   "name": "DECAN-19",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.07295051574707
+  },
+  {
+   "name": "DECAN-20",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.993229985237123
+  },
+  {
+   "name": "DECAN-21",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.11263683795929
+  },
+  {
+   "name": "DECAN-22",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.568786735534669
+  },
+  {
+   "name": "DECAN-23",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.104922790527345
+  },
+  {
+   "name": "DECAN-24",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.970084614753723
+  },
+  {
+   "name": "DECAN-25",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.12154058456421
+  },
+  {
+   "name": "DECAN-26",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.090247459411621
+  },
+  {
+   "name": "DECAN-27",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 0.9617038296170384,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.0020997900209979003,
+   "mde": 12.015388169288636
+  },
+  {
+   "name": "DECAN-28",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.858888111114503
+  },
+  {
+   "name": "DECAN-29",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.25501485824585
+  },
+  {
+   "name": "DECAN-30",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.174197239875795
+  },
+  {
+   "name": "DECAN-31",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.039089207649232
+  },
+  {
+   "name": "DECAN-32",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.48072762489319
+  },
+  {
+   "name": "DECAN-33",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.528650417327881
+  },
+  {
+   "name": "DECAN-34",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.034845709800722
+  },
+  {
+   "name": "DECAN-35",
+   "fam": "A-DECAN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.958442564010621
+  },
+  {
+   "name": "MOONPH-0",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.741973824501038
+  },
+  {
+   "name": "MOONPH-1",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.693071489334107
+  },
+  {
+   "name": "MOONPH-2",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.671003875732422
+  },
+  {
+   "name": "MOONPH-3",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.820992646217347
+  },
+  {
+   "name": "MOONPH-4",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.789152164459229
+  },
+  {
+   "name": "MOONPH-5",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.722489235401154
+  },
+  {
+   "name": "MOONPH-6",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.686106643676759
+  },
+  {
+   "name": "MOONPH-7",
+   "fam": "A-MOONPH",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.759035084247589
+  },
+  {
+   "name": "SIGN-Sun-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.709348855018616
+  },
+  {
+   "name": "SIGN-Sun-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.560976033210755
+  },
+  {
+   "name": "SIGN-Sun-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.6472410964965825
+  },
+  {
+   "name": "SIGN-Sun-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.636406166553498
+  },
+  {
+   "name": "SIGN-Sun-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.539917645454407
+  },
+  {
+   "name": "SIGN-Sun-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.678490290641785
+  },
+  {
+   "name": "SIGN-Sun-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.626947939395905
+  },
+  {
+   "name": "SIGN-Sun-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.756006553173066
+  },
+  {
+   "name": "SIGN-Sun-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.80606237411499
+  },
+  {
+   "name": "SIGN-Sun-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.010998900109989001,
+   "mde": 6.960000779628754
+  },
+  {
+   "name": "SIGN-Sun-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.73847808122635
+  },
+  {
+   "name": "SIGN-Sun-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.711987090110779
+  },
+  {
+   "name": "SIGN-Moon-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.693987843990326
+  },
+  {
+   "name": "SIGN-Moon-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.725454912185669
+  },
+  {
+   "name": "SIGN-Moon-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.706929681301117
+  },
+  {
+   "name": "SIGN-Moon-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.708249986171723
+  },
+  {
+   "name": "SIGN-Moon-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.729199140071869
+  },
+  {
+   "name": "SIGN-Moon-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.730238642692567
+  },
+  {
+   "name": "SIGN-Moon-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.827795162200928
+  },
+  {
+   "name": "SIGN-Moon-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.725962493419647
+  },
+  {
+   "name": "SIGN-Moon-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.727479894161225
+  },
+  {
+   "name": "SIGN-Moon-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.723359878063203
+  },
+  {
+   "name": "SIGN-Moon-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.726515192985535
+  },
+  {
+   "name": "SIGN-Moon-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.709167194366455
+  },
+  {
+   "name": "SIGN-Mercury-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.746216468811036
+  },
+  {
+   "name": "SIGN-Mercury-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.859995996952057
+  },
+  {
+   "name": "SIGN-Mercury-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.897925672531128
+  },
+  {
+   "name": "SIGN-Mercury-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.78834808588028
+  },
+  {
+   "name": "SIGN-Mercury-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.693927884101869
+  },
+  {
+   "name": "SIGN-Mercury-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.50551254272461
+  },
+  {
+   "name": "SIGN-Mercury-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.489886164665223
+  },
+  {
+   "name": "SIGN-Mercury-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.484283180236817
+  },
+  {
+   "name": "SIGN-Mercury-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.549900076389314
+  },
+  {
+   "name": "SIGN-Mercury-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.512963597774506
+  },
+  {
+   "name": "SIGN-Mercury-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.557852182388306
+  },
+  {
+   "name": "SIGN-Mercury-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.706634631156922
+  },
+  {
+   "name": "SIGN-Venus-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.494772598743439
+  },
+  {
+   "name": "SIGN-Venus-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.54535355091095
+  },
+  {
+   "name": "SIGN-Venus-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.74286049604416
+  },
+  {
+   "name": "SIGN-Venus-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.126371066570282
+  },
+  {
+   "name": "SIGN-Venus-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.088005642890931
+  },
+  {
+   "name": "SIGN-Venus-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.713370916843415
+  },
+  {
+   "name": "SIGN-Venus-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.733619883060456
+  },
+  {
+   "name": "SIGN-Venus-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.548728780746461
+  },
+  {
+   "name": "SIGN-Venus-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.678513777256013
+  },
+  {
+   "name": "SIGN-Venus-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.205180325508119
+  },
+  {
+   "name": "SIGN-Venus-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.918208143711091
+  },
+  {
+   "name": "SIGN-Venus-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.720171058177948
+  },
+  {
+   "name": "SIGN-Mars-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.201164793968201
+  },
+  {
+   "name": "SIGN-Mars-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.262890827655793
+  },
+  {
+   "name": "SIGN-Mars-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.680735521316529
+  },
+  {
+   "name": "SIGN-Mars-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.5512601566314705
+  },
+  {
+   "name": "SIGN-Mars-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.47520489692688
+  },
+  {
+   "name": "SIGN-Mars-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.520585033893585
+  },
+  {
+   "name": "SIGN-Mars-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.694994695186615
+  },
+  {
+   "name": "SIGN-Mars-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.094563829898835
+  },
+  {
+   "name": "SIGN-Mars-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.2890107798576365
+  },
+  {
+   "name": "SIGN-Mars-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.547784597873688
+  },
+  {
+   "name": "SIGN-Mars-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.594640579223634
+  },
+  {
+   "name": "SIGN-Mars-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.510839807987214
+  },
+  {
+   "name": "SIGN-Jupiter-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.165420055389405
+  },
+  {
+   "name": "SIGN-Jupiter-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.059915585517884
+  },
+  {
+   "name": "SIGN-Jupiter-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.180414183139802
+  },
+  {
+   "name": "SIGN-Jupiter-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.011644906997681
+  },
+  {
+   "name": "SIGN-Jupiter-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.198950693607331
+  },
+  {
+   "name": "SIGN-Jupiter-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.244085648059846
+  },
+  {
+   "name": "SIGN-Jupiter-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.218323080539704
+  },
+  {
+   "name": "SIGN-Jupiter-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.209341564178468
+  },
+  {
+   "name": "SIGN-Jupiter-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.317605969905854
+  },
+  {
+   "name": "SIGN-Jupiter-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.495362105369568
+  },
+  {
+   "name": "SIGN-Jupiter-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.468083918094636
+  },
+  {
+   "name": "SIGN-Jupiter-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.305257794857026
+  },
+  {
+   "name": "SIGN-Saturn-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.264363443851472
+  },
+  {
+   "name": "SIGN-Saturn-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.797827165126801
+  },
+  {
+   "name": "SIGN-Saturn-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.977797067165376
+  },
+  {
+   "name": "SIGN-Saturn-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 9.075591645240785
+  },
+  {
+   "name": "SIGN-Saturn-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.955491988658906
+  },
+  {
+   "name": "SIGN-Saturn-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.714718010425567
+  },
+  {
+   "name": "SIGN-Saturn-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.588939380645753
+  },
+  {
+   "name": "SIGN-Saturn-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.417480220794678
+  },
+  {
+   "name": "SIGN-Saturn-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.758492550849915
+  },
+  {
+   "name": "SIGN-Saturn-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.38461415052414
+  },
+  {
+   "name": "SIGN-Saturn-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.572316503524781
+  },
+  {
+   "name": "SIGN-Saturn-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.597281782627106
+  },
+  {
+   "name": "SIGN-Uranus-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 3.533070234060288
+  },
+  {
+   "name": "SIGN-Uranus-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 3.6105639374256135
+  },
+  {
+   "name": "SIGN-Uranus-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.242166337966919
+  },
+  {
+   "name": "SIGN-Uranus-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.65880860567093
+  },
+  {
+   "name": "SIGN-Uranus-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.992577996253968
+  },
+  {
+   "name": "SIGN-Uranus-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.058732156753541
+  },
+  {
+   "name": "SIGN-Uranus-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.922499134540558
+  },
+  {
+   "name": "SIGN-Uranus-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.880600826740266
+  },
+  {
+   "name": "SIGN-Uranus-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.603266158103944
+  },
+  {
+   "name": "SIGN-Uranus-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.46200600385666
+  },
+  {
+   "name": "SIGN-Uranus-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.317421934604646
+  },
+  {
+   "name": "SIGN-Uranus-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.313624277114869
+  },
+  {
+   "name": "SIGN-Neptune-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.049134788513186
+  },
+  {
+   "name": "SIGN-Neptune-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "SIGN-Neptune-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "SIGN-Neptune-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "SIGN-Neptune-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.679967432022096
+  },
+  {
+   "name": "SIGN-Neptune-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.010298970102989701,
+   "mde": 4.682830778360367
+  },
+  {
+   "name": "SIGN-Neptune-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.050820939540864
+  },
+  {
+   "name": "SIGN-Neptune-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.083421308994294
+  },
+  {
+   "name": "SIGN-Neptune-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.02758321762085
+  },
+  {
+   "name": "SIGN-Neptune-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.9129874038696295
+  },
+  {
+   "name": "SIGN-Neptune-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.105575003623962
+  },
+  {
+   "name": "SIGN-Neptune-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 5.022583394050598
+  },
+  {
+   "name": "SIGN-Node-01",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.644122588634492
+  },
+  {
+   "name": "SIGN-Node-02",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.68443759918213
+  },
+  {
+   "name": "SIGN-Node-03",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.064235405921937
+  },
+  {
+   "name": "SIGN-Node-04",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.281247458457948
+  },
+  {
+   "name": "SIGN-Node-05",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.218480141162873
+  },
+  {
+   "name": "SIGN-Node-06",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.228454260826111
+  },
+  {
+   "name": "SIGN-Node-07",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.289768886566163
+  },
+  {
+   "name": "SIGN-Node-08",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.287234542369843
+  },
+  {
+   "name": "SIGN-Node-09",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.241944642066956
+  },
+  {
+   "name": "SIGN-Node-10",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.175244312286377
+  },
+  {
+   "name": "SIGN-Node-11",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 7.236738817691804
+  },
+  {
+   "name": "SIGN-Node-12",
+   "fam": "A-SIGN",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.622622516155244
+  },
+  {
+   "name": "ASP-Sun-Moon-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.111476969718934
+  },
+  {
+   "name": "ASP-Sun-Moon-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.525905137062074
+  },
+  {
+   "name": "ASP-Sun-Moon-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.698907818794252
+  },
+  {
+   "name": "ASP-Sun-Moon-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.773033676147461
+  },
+  {
+   "name": "ASP-Sun-Moon-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.244204416275025
+  },
+  {
+   "name": "ASP-Sun-Mercury-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.412584807872773
+  },
+  {
+   "name": "ASP-Sun-Mercury-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Mercury-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Mercury-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Mercury-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Venus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.52777257680893
+  },
+  {
+   "name": "ASP-Sun-Venus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Venus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Venus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Venus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Sun-Mars-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.425679697990418
+  },
+  {
+   "name": "ASP-Sun-Mars-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 12.253586840629579
+  },
+  {
+   "name": "ASP-Sun-Mars-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.459157314300539
+  },
+  {
+   "name": "ASP-Sun-Mars-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 18.727761139869692
+  },
+  {
+   "name": "ASP-Sun-Mars-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 24.129561738967897
+  },
+  {
+   "name": "ASP-Sun-Jupiter-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.24184334754944
+  },
+  {
+   "name": "ASP-Sun-Jupiter-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.671195330619813
+  },
+  {
+   "name": "ASP-Sun-Jupiter-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.303256855010988
+  },
+  {
+   "name": "ASP-Sun-Jupiter-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.116418614387513
+  },
+  {
+   "name": "ASP-Sun-Jupiter-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.188224773406983
+  },
+  {
+   "name": "ASP-Sun-Saturn-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.259967856407167
+  },
+  {
+   "name": "ASP-Sun-Saturn-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.561047234535218
+  },
+  {
+   "name": "ASP-Sun-Saturn-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.965761046409607
+  },
+  {
+   "name": "ASP-Sun-Saturn-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 0.007799220077992201,
+   "mde": 14.308063144683839
+  },
+  {
+   "name": "ASP-Sun-Saturn-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.69292489051819
+  },
+  {
+   "name": "ASP-Sun-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.107334060668947
+  },
+  {
+   "name": "ASP-Sun-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.144016451835634
+  },
+  {
+   "name": "ASP-Sun-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.322723040580751
+  },
+  {
+   "name": "ASP-Sun-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.698038697242739
+  },
+  {
+   "name": "ASP-Sun-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.905038042068483
+  },
+  {
+   "name": "ASP-Sun-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.499667639732362
+  },
+  {
+   "name": "ASP-Sun-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.86023316383362
+  },
+  {
+   "name": "ASP-Sun-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.775940246582033
+  },
+  {
+   "name": "ASP-Sun-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.01407124042511
+  },
+  {
+   "name": "ASP-Sun-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.775166110992433
+  },
+  {
+   "name": "ASP-Sun-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.007795896530153
+  },
+  {
+   "name": "ASP-Sun-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.031744232177736
+  },
+  {
+   "name": "ASP-Sun-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.00962793827057
+  },
+  {
+   "name": "ASP-Sun-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.040364208221437
+  },
+  {
+   "name": "ASP-Sun-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.178349127769472
+  },
+  {
+   "name": "ASP-Moon-Mercury-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.955335483551027
+  },
+  {
+   "name": "ASP-Moon-Mercury-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.429290165901186
+  },
+  {
+   "name": "ASP-Moon-Mercury-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.913806433677674
+  },
+  {
+   "name": "ASP-Moon-Mercury-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.934058628082276
+  },
+  {
+   "name": "ASP-Moon-Mercury-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.224053144454958
+  },
+  {
+   "name": "ASP-Moon-Venus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.677639274597169
+  },
+  {
+   "name": "ASP-Moon-Venus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.711919708251955
+  },
+  {
+   "name": "ASP-Moon-Venus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.75813156604767
+  },
+  {
+   "name": "ASP-Moon-Venus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.205860624313356
+  },
+  {
+   "name": "ASP-Moon-Venus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.200793457031251
+  },
+  {
+   "name": "ASP-Moon-Mars-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.694901785850526
+  },
+  {
+   "name": "ASP-Moon-Mars-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.575351266860963
+  },
+  {
+   "name": "ASP-Moon-Mars-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.685694084167482
+  },
+  {
+   "name": "ASP-Moon-Mars-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.51146252155304
+  },
+  {
+   "name": "ASP-Moon-Mars-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.384737000465394
+  },
+  {
+   "name": "ASP-Moon-Jupiter-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.921823248863221
+  },
+  {
+   "name": "ASP-Moon-Jupiter-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.699331693649293
+  },
+  {
+   "name": "ASP-Moon-Jupiter-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.626586694717409
+  },
+  {
+   "name": "ASP-Moon-Jupiter-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.416129860877993
+  },
+  {
+   "name": "ASP-Moon-Jupiter-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.887327909469606
+  },
+  {
+   "name": "ASP-Moon-Saturn-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.672577710151673
+  },
+  {
+   "name": "ASP-Moon-Saturn-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.783195986747742
+  },
+  {
+   "name": "ASP-Moon-Saturn-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.62414911746979
+  },
+  {
+   "name": "ASP-Moon-Saturn-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.634654564857485
+  },
+  {
+   "name": "ASP-Moon-Saturn-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.892753982543947
+  },
+  {
+   "name": "ASP-Moon-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.260890741348268
+  },
+  {
+   "name": "ASP-Moon-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.654609928131105
+  },
+  {
+   "name": "ASP-Moon-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.762872552871706
+  },
+  {
+   "name": "ASP-Moon-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.74070520401001
+  },
+  {
+   "name": "ASP-Moon-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.706474637985231
+  },
+  {
+   "name": "ASP-Moon-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.752468028068543
+  },
+  {
+   "name": "ASP-Moon-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.914991383552552
+  },
+  {
+   "name": "ASP-Moon-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.652608098983766
+  },
+  {
+   "name": "ASP-Moon-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.439207887649538
+  },
+  {
+   "name": "ASP-Moon-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.473994121551515
+  },
+  {
+   "name": "ASP-Moon-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.780525693893434
+  },
+  {
+   "name": "ASP-Moon-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.812467098236086
+  },
+  {
+   "name": "ASP-Moon-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.978262720108033
+  },
+  {
+   "name": "ASP-Moon-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.777210683822632
+  },
+  {
+   "name": "ASP-Moon-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.658333377838137
+  },
+  {
+   "name": "ASP-Mercury-Venus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 8.259325625896455
+  },
+  {
+   "name": "ASP-Mercury-Venus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.911862635612488
+  },
+  {
+   "name": "ASP-Mercury-Venus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Mercury-Venus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Mercury-Venus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Mercury-Mars-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.181743874549866
+  },
+  {
+   "name": "ASP-Mercury-Mars-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 12.809577670097353
+  },
+  {
+   "name": "ASP-Mercury-Mars-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.826510438919069
+  },
+  {
+   "name": "ASP-Mercury-Mars-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 18.638024339675905
+  },
+  {
+   "name": "ASP-Mercury-Mars-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 24.407913351058962
+  },
+  {
+   "name": "ASP-Mercury-Jupiter-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.231157426834107
+  },
+  {
+   "name": "ASP-Mercury-Jupiter-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.04195284843445
+  },
+  {
+   "name": "ASP-Mercury-Jupiter-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.578530921936036
+  },
+  {
+   "name": "ASP-Mercury-Jupiter-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.672635035514833
+  },
+  {
+   "name": "ASP-Mercury-Jupiter-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.661608352661133
+  },
+  {
+   "name": "ASP-Mercury-Saturn-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.939363260269166
+  },
+  {
+   "name": "ASP-Mercury-Saturn-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.53092158317566
+  },
+  {
+   "name": "ASP-Mercury-Saturn-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.516848225593568
+  },
+  {
+   "name": "ASP-Mercury-Saturn-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.985968456268312
+  },
+  {
+   "name": "ASP-Mercury-Saturn-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.596796202659608
+  },
+  {
+   "name": "ASP-Mercury-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.310567212104798
+  },
+  {
+   "name": "ASP-Mercury-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.621780405044557
+  },
+  {
+   "name": "ASP-Mercury-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.433698701858521
+  },
+  {
+   "name": "ASP-Mercury-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.594731965065003
+  },
+  {
+   "name": "ASP-Mercury-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.731210169792176
+  },
+  {
+   "name": "ASP-Mercury-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.258355803489687
+  },
+  {
+   "name": "ASP-Mercury-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.007812852859498
+  },
+  {
+   "name": "ASP-Mercury-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.466460547447205
+  },
+  {
+   "name": "ASP-Mercury-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.002092323303224
+  },
+  {
+   "name": "ASP-Mercury-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.442454366683961
+  },
+  {
+   "name": "ASP-Mercury-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.800290231704713
+  },
+  {
+   "name": "ASP-Mercury-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.78494643688202
+  },
+  {
+   "name": "ASP-Mercury-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.069754905700684
+  },
+  {
+   "name": "ASP-Mercury-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.589718747138978
+  },
+  {
+   "name": "ASP-Mercury-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.175197634696962
+  },
+  {
+   "name": "ASP-Venus-Mars-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 10.654103980064393
+  },
+  {
+   "name": "ASP-Venus-Mars-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 12.409554977416994
+  },
+  {
+   "name": "ASP-Venus-Mars-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.291059803962709
+  },
+  {
+   "name": "ASP-Venus-Mars-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.800578751564027
+  },
+  {
+   "name": "ASP-Venus-Mars-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 24.479763107299807
+  },
+  {
+   "name": "ASP-Venus-Jupiter-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.161060161590576
+  },
+  {
+   "name": "ASP-Venus-Jupiter-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.95667326450348
+  },
+  {
+   "name": "ASP-Venus-Jupiter-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.383339185714723
+  },
+  {
+   "name": "ASP-Venus-Jupiter-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.32456458091736
+  },
+  {
+   "name": "ASP-Venus-Jupiter-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.967002468109133
+  },
+  {
+   "name": "ASP-Venus-Saturn-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.607327957153322
+  },
+  {
+   "name": "ASP-Venus-Saturn-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.640397653579713
+  },
+  {
+   "name": "ASP-Venus-Saturn-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.523125610351563
+  },
+  {
+   "name": "ASP-Venus-Saturn-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.041458067893982
+  },
+  {
+   "name": "ASP-Venus-Saturn-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.605206542015077
+  },
+  {
+   "name": "ASP-Venus-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.504294643402101
+  },
+  {
+   "name": "ASP-Venus-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.816227355003358
+  },
+  {
+   "name": "ASP-Venus-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.187517647743226
+  },
+  {
+   "name": "ASP-Venus-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.618956947326662
+  },
+  {
+   "name": "ASP-Venus-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.242783188819887
+  },
+  {
+   "name": "ASP-Venus-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.503556127548219
+  },
+  {
+   "name": "ASP-Venus-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.907216782569886
+  },
+  {
+   "name": "ASP-Venus-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.197541041374208
+  },
+  {
+   "name": "ASP-Venus-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.818704113960267
+  },
+  {
+   "name": "ASP-Venus-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.88064564704895
+  },
+  {
+   "name": "ASP-Venus-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.722493686676026
+  },
+  {
+   "name": "ASP-Venus-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.583112807273865
+  },
+  {
+   "name": "ASP-Venus-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.907832670211793
+  },
+  {
+   "name": "ASP-Venus-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.955331587791443
+  },
+  {
+   "name": "ASP-Venus-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.603518166542054
+  },
+  {
+   "name": "ASP-Mars-Jupiter-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.921300492286683
+  },
+  {
+   "name": "ASP-Mars-Jupiter-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.20302173137665
+  },
+  {
+   "name": "ASP-Mars-Jupiter-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.314430766105653
+  },
+  {
+   "name": "ASP-Mars-Jupiter-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.49344316482544
+  },
+  {
+   "name": "ASP-Mars-Jupiter-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.166570534706118
+  },
+  {
+   "name": "ASP-Mars-Saturn-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.111052761077882
+  },
+  {
+   "name": "ASP-Mars-Saturn-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.122090463638306
+  },
+  {
+   "name": "ASP-Mars-Saturn-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.263824954032899
+  },
+  {
+   "name": "ASP-Mars-Saturn-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.13635498046875
+  },
+  {
+   "name": "ASP-Mars-Saturn-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.367543354034424
+  },
+  {
+   "name": "ASP-Mars-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.287717151641846
+  },
+  {
+   "name": "ASP-Mars-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.175847434997559
+  },
+  {
+   "name": "ASP-Mars-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.107092180252076
+  },
+  {
+   "name": "ASP-Mars-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.431790671348573
+  },
+  {
+   "name": "ASP-Mars-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.844493989944459
+  },
+  {
+   "name": "ASP-Mars-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.622386274337769
+  },
+  {
+   "name": "ASP-Mars-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.523265194892886
+  },
+  {
+   "name": "ASP-Mars-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.636192150115969
+  },
+  {
+   "name": "ASP-Mars-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.345060510635378
+  },
+  {
+   "name": "ASP-Mars-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.31110896587372
+  },
+  {
+   "name": "ASP-Mars-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.877925152778626
+  },
+  {
+   "name": "ASP-Mars-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.1315882062912
+  },
+  {
+   "name": "ASP-Mars-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.078524818420412
+  },
+  {
+   "name": "ASP-Mars-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.685038347244264
+  },
+  {
+   "name": "ASP-Mars-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.207241482734682
+  },
+  {
+   "name": "ASP-Jupiter-Saturn-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.362736730575563
+  },
+  {
+   "name": "ASP-Jupiter-Saturn-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.78076638698578
+  },
+  {
+   "name": "ASP-Jupiter-Saturn-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.332956070899964
+  },
+  {
+   "name": "ASP-Jupiter-Saturn-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.712818512916567
+  },
+  {
+   "name": "ASP-Jupiter-Saturn-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.010425820350648
+  },
+  {
+   "name": "ASP-Jupiter-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 12.741818246841431
+  },
+  {
+   "name": "ASP-Jupiter-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.492253131866457
+  },
+  {
+   "name": "ASP-Jupiter-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.796430573463443
+  },
+  {
+   "name": "ASP-Jupiter-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.596649827957155
+  },
+  {
+   "name": "ASP-Jupiter-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.512831840515139
+  },
+  {
+   "name": "ASP-Jupiter-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.745711297988892
+  },
+  {
+   "name": "ASP-Jupiter-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.4606489276886
+  },
+  {
+   "name": "ASP-Jupiter-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.616731901168825
+  },
+  {
+   "name": "ASP-Jupiter-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.159782414436343
+  },
+  {
+   "name": "ASP-Jupiter-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.850797829627991
+  },
+  {
+   "name": "ASP-Jupiter-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.80551512718201
+  },
+  {
+   "name": "ASP-Jupiter-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.942750844955444
+  },
+  {
+   "name": "ASP-Jupiter-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 12.637427487373353
+  },
+  {
+   "name": "ASP-Jupiter-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.477820868492127
+  },
+  {
+   "name": "ASP-Jupiter-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.16298852443695
+  },
+  {
+   "name": "ASP-Saturn-Uranus-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.24261254787445
+  },
+  {
+   "name": "ASP-Saturn-Uranus-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.09766871929169
+  },
+  {
+   "name": "ASP-Saturn-Uranus-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.391993741989136
+  },
+  {
+   "name": "ASP-Saturn-Uranus-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.087856335639955
+  },
+  {
+   "name": "ASP-Saturn-Uranus-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.979466333389283
+  },
+  {
+   "name": "ASP-Saturn-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.362055206298828
+  },
+  {
+   "name": "ASP-Saturn-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 18.266853632926942
+  },
+  {
+   "name": "ASP-Saturn-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 18.178940563201905
+  },
+  {
+   "name": "ASP-Saturn-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.24107548236847
+  },
+  {
+   "name": "ASP-Saturn-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 16.61206163406372
+  },
+  {
+   "name": "ASP-Saturn-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 19.455909276008608
+  },
+  {
+   "name": "ASP-Saturn-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.850962867736818
+  },
+  {
+   "name": "ASP-Saturn-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.194226031303407
+  },
+  {
+   "name": "ASP-Saturn-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.47894374370575
+  },
+  {
+   "name": "ASP-Saturn-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.439000291824343
+  },
+  {
+   "name": "ASP-Uranus-Neptune-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 11.039023904800416
+  },
+  {
+   "name": "ASP-Uranus-Neptune-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 15.141439104080202
+  },
+  {
+   "name": "ASP-Uranus-Neptune-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Uranus-Neptune-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Uranus-Neptune-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 0.0
+  },
+  {
+   "name": "ASP-Uranus-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 17.219171533584596
+  },
+  {
+   "name": "ASP-Uranus-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 12.857482652664185
+  },
+  {
+   "name": "ASP-Uranus-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.551031298637392
+  },
+  {
+   "name": "ASP-Uranus-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 19.396284213066103
+  },
+  {
+   "name": "ASP-Uranus-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.22094168663025
+  },
+  {
+   "name": "ASP-Neptune-Node-0",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.247095217704775
+  },
+  {
+   "name": "ASP-Neptune-Node-60",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.852180728912355
+  },
+  {
+   "name": "ASP-Neptune-Node-90",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.542818241119386
+  },
+  {
+   "name": "ASP-Neptune-Node-120",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 14.314240794181824
+  },
+  {
+   "name": "ASP-Neptune-Node-180",
+   "fam": "A-ASPECT",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 13.093773293495179
+  },
+  {
+   "name": "RETRO-Mercury",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.6728750622272495
+  },
+  {
+   "name": "RETRO-Venus",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.7526933240890505
+  },
+  {
+   "name": "RETRO-Mars",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 6.737370901107789
+  },
+  {
+   "name": "RETRO-Jupiter",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 3.972508538961411
+  },
+  {
+   "name": "RETRO-Saturn",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 3.3838321495056154
+  },
+  {
+   "name": "RETRO-Uranus",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 3.76523521900177
+  },
+  {
+   "name": "RETRO-Neptune",
+   "fam": "A-RETRO",
+   "holm_all": 1.0,
+   "holm_uniq": 1.0,
+   "grade_old": "미확정",
+   "grade_new": "미확정",
+   "p_main": 1.0,
+   "mde": 4.985302591323853
+  }
+ ]
+}

@@ -27,7 +27,7 @@
 | [e352_unit_panel_b1](#e352_unit_panel_b1) | 교차 단면 신표본: S&P 전용이던 4개 단위(U10 U11 U16 U29)를 15지수 패널에서 다시 세기 | `430209e` (2026-11-19 21:44) | 완료 (WATCH 2, 미확정 2) | [results.md](experiments/e352_unit_panel_b1/results.md) |
 | [e353_fomc_extend](#e353_fomc_extend) | FOMC 결정일 표를 1936년까지 늘린 뒤 U16 재측정 | `069723b` (2026-11-19 22:31) | 완료 (WATCH 1) | [results.md](experiments/e353_fomc_extend/results.md) |
 | [e354_new_markets_units](#e354_new_markets_units) | 처음 쓰는 19개 시장에서 남은 11단위 교차 단면 재측정 | `7eb5a90` (2026-11-19 23:20) | 완료 (WATCH(강) 4) | [results.md](experiments/e354_new_markets_units/results.md) |
-| [e355_holm_dedup](#e355_holm_dedup) | 중복 마스크 병합 뒤 Holm m 재계산(e336 판정 유지 여부) | `PREREG_HASH_TBD` (2026-11-20 16:31) | 실행 전 | [results.md](experiments/e355_holm_dedup/results.md) |
+| [e355_holm_dedup](#e355_holm_dedup) | 중복 마스크 병합 뒤 Holm m 재계산(e336 판정 유지 여부) | `a9b9558` (2026-11-20 16:31) | 완료 (등급 변경 0, m 488→466) | [results.md](experiments/e355_holm_dedup/results.md) |
 
 ---
 
@@ -1939,6 +1939,8 @@ e336은 마스크 488개를 한 가족으로 Holm 보정했다. 그런데 달력
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
+- 사전등록 커밋: a9b9558 (2026-11-20 16:31 KST, 결과 계산 전)
+- 코드 커밋: CODE_HASH_TBD (결과 전 수정 1회: 대표 이름 매핑 `rep` 추가, 판정 규칙 불변)
 - 결과 커밋: RESULT_HASH_TBD
+- 실행: 2026-11-20 16:34 KST, 3초. 자기검정 4항 통과
+- 결과: m 488→466(진짜 중복 6 + 0일 16), Holm 최소 달력 .0488→.0466, 천문 1.0000→.9617, 등급 변경 0건. WATCH 2(DOW-M, WOM-1) 유지
