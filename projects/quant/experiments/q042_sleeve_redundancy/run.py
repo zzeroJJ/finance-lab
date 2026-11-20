@@ -121,12 +121,17 @@ def run() -> dict:
         print(name, books[name]["full"], flush=True)
 
     b = Q6B.monthly_books(0)
-    mm = b["monthly"]
-    for nm in ("B0", "B1", "C0"):
-        r = mm[nm]
-        books[nm] = {"weights": None, "full": metrics(r, tb, LO, HI),
+    D0 = pd.DatetimeIndex(b["m"]["D"])
+    for nm, w in (("B0", {"SPX": 1.0}), ("B1", {"SPX": 0.6, "B10": 0.4})):
+        r = S.mret_daily(A.simulate(ASSETS[list(w)],
+                                    pd.DataFrame([w] * len(D0), index=D0), fin_mode="tb")["r"])
+        books[nm] = {"weights": w, "full": metrics(r, tb, LO, HI),
                      "H1": metrics(r, tb, *H1), "H2": metrics(r, tb, *H2)}
         print(nm, books[nm]["full"], flush=True)
+    c0 = S.mret_daily(A.simulate(ASSETS[["SPX", "B10"]], b["C0"], fin_mode="tb")["r"])
+    books["C0"] = {"weights": None, "full": metrics(c0, tb, LO, HI),
+                   "H1": metrics(c0, tb, *H1), "H2": metrics(c0, tb, *H2)}
+    print("C0", books["C0"]["full"], flush=True)
 
     def dominance(win: str) -> dict:
         base = books["A3"][win]
