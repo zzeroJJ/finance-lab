@@ -28,6 +28,10 @@
   .card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
   .card .cap { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
   svg { display: block; width: 100%; height: auto; }
+  table.corr { border-collapse: collapse; font-size: 12.5px; }
+  table.corr th, table.corr td { border: 1px solid var(--border); padding: 6px 12px; text-align: right; }
+  table.corr th:first-child, table.corr td:first-child { text-align: left; color: var(--muted); }
+  table.corr td.diag { color: var(--muted); }
   .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
   .dot { display: inline-block; width: 9px; height: 9px; border-radius: 9px; margin-right: 6px; vertical-align: middle; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -89,6 +93,18 @@
     </table>
   </div>
 
+  <div class="card">
+    <h2>슬리브 상관 (q041, 2008-02~2026-08, 223개월)</h2>
+    <p class="note" style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      월별 초과수익 피어슨 상관. C0는 12개월 SMA 코어, G는 금 추세, T는 TSMOM 5자산, E는 ETF TSMOM.
+      슬리브끼리(0.32~0.59)가 C0와의 상관(0.05~0.30)보다 높다. 실질 독립 다리는 4개 중 2.80개.
+    </p>
+    <table class="corr">
+      <thead><tr><th></th><th class="num">C0</th><th class="num">G</th><th class="num">T</th><th class="num">E</th></tr></thead>
+      <tbody id="corr"></tbody>
+    </table>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -97,6 +113,7 @@
         <li>변형 12개는 낙폭을 −21%까지 줄였지만 CAGR을 2.2~3.1%p 내줬다. 하나도 C0를 이기지 못했다.</li>
         <li>q021 금리차가 가장 나쁘다(8.88/−57.31). 2008년에 레버리지가 물렸다.</li>
         <li>프론티어 기울기는 낙폭 1%p당 CAGR 3.8%p. C0 고정 배율 참조선과 거의 같다.</li>
+        <li>혼합의 위험은 상관이 아니라 중복이다. G와 T가 0.543, T와 E가 0.587이고 둘 다 금 또는 같은 TSMOM 규칙을 공유한다(q041).</li>
         <li>2022년을 빼면 프론티어 낙폭 우위가 사라진다. LB1 −0.81, EQ3T −4.58, R0430 −6.56 (2022 제외 ΔMDD). C4만 +3.73으로 남는다(q040).</li>
       </ul>
     </div>
@@ -116,7 +133,7 @@
   </div>
 
   <div class="foot">
-    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence. 2026-11-19~20 실행. 창 끝 2026-08-31.
+    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence. 2026-11-19~20 실행. 상관은 q041. 창 끝 2026-08-31.
   </div>
 </div>
 
@@ -239,6 +256,25 @@ const sy = c => PT + (1 - (c - Y0) / (Y1 - Y0)) * (H - PT - PB);
     }
   });
   el.innerHTML = p.join("");
+})();
+
+// ---------- 상관 행렬
+const CORR = {
+  C0: { C0: 1.000, G: 0.053, T: 0.303, E: 0.141 },
+  G:  { C0: 0.053, G: 1.000, T: 0.543, E: 0.323 },
+  T:  { C0: 0.303, G: 0.543, T: 1.000, E: 0.587 },
+  E:  { C0: 0.141, G: 0.323, T: 0.587, E: 1.000 },
+};
+(function () {
+  const keys = ["C0", "G", "T", "E"];
+  const el = document.getElementById("corr");
+  if (!el) return;
+  el.innerHTML = keys.map(a => `<tr><td>${a}</td>` + keys.map(b => {
+    const v = CORR[a][b];
+    const hot = b !== a && v >= 0.50;
+    const color = b === a ? "" : hot ? "color:var(--alt);font-weight:650" : "";
+    return `<td class="${b === a ? "diag" : "num"}" style="${color}">${v.toFixed(3)}</td>`;
+  }).join("") + "</tr>").join("");
 })();
 
 // ---------- table
