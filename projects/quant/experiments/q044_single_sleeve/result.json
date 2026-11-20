@@ -1,0 +1,253 @@
+{
+ "exp": "q044_single_sleeve",
+ "prereg": "758388d",
+ "window": [
+  "2004-01",
+  "2026-08"
+ ],
+ "bp": 5.0,
+ "tol": 0.05,
+ "lev": 2.086,
+ "ref": {
+  "EQ3T": {
+   "cagr": 18.08,
+   "mdd": -22.97,
+   "sharpe": 1.039,
+   "vol": 15.6,
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08"
+  },
+  "LB1": {
+   "cagr": 17.11,
+   "mdd": -26.19,
+   "sharpe": 1.03,
+   "vol": 14.75,
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08"
+  }
+ },
+ "rows": [
+  {
+   "sleeve": "G",
+   "w_c0": 0.1,
+   "cagr": 10.41,
+   "mdd": -24.26,
+   "sharpe": 0.669,
+   "vol": 13.69,
+   "f_full": -7.67,
+   "f_H1": -8.65,
+   "f_H2": -6.72,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.2,
+   "cagr": 10.81,
+   "mdd": -22.27,
+   "sharpe": 0.751,
+   "vol": 12.47,
+   "f_full": -7.27,
+   "f_H1": -8.24,
+   "f_H2": -6.33,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.3,
+   "cagr": 11.17,
+   "mdd": -20.27,
+   "sharpe": 0.836,
+   "vol": 11.46,
+   "f_full": -6.91,
+   "f_H1": -7.86,
+   "f_H2": -5.98,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.4,
+   "cagr": 11.5,
+   "mdd": -18.29,
+   "sharpe": 0.915,
+   "vol": 10.69,
+   "f_full": -6.58,
+   "f_H1": -7.53,
+   "f_H2": -5.66,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.5,
+   "cagr": 11.78,
+   "mdd": -16.93,
+   "sharpe": 0.976,
+   "vol": 10.22,
+   "f_full": -6.3,
+   "f_H1": -7.24,
+   "f_H2": -5.38,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.6,
+   "cagr": 12.03,
+   "mdd": -18.94,
+   "sharpe": 1.007,
+   "vol": 10.11,
+   "f_full": -6.05,
+   "f_H1": -6.99,
+   "f_H2": -5.13,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.7,
+   "cagr": 12.24,
+   "mdd": -20.93,
+   "sharpe": 1.002,
+   "vol": 10.36,
+   "f_full": -5.84,
+   "f_H1": -6.79,
+   "f_H2": -4.92,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.8,
+   "cagr": 12.41,
+   "mdd": -22.89,
+   "sharpe": 0.967,
+   "vol": 10.94,
+   "f_full": -5.67,
+   "f_H1": -6.63,
+   "f_H2": -4.74,
+   "robust": false
+  },
+  {
+   "sleeve": "G",
+   "w_c0": 0.9,
+   "cagr": 12.54,
+   "mdd": -24.82,
+   "sharpe": 0.913,
+   "vol": 11.81,
+   "f_full": -5.54,
+   "f_H1": -6.52,
+   "f_H2": -4.59,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.1,
+   "cagr": 6.59,
+   "mdd": -5.74,
+   "sharpe": 1.4,
+   "vol": 3.4,
+   "f_full": -11.49,
+   "f_H1": -13.13,
+   "f_H2": -9.89,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.2,
+   "cagr": 7.3,
+   "mdd": -6.54,
+   "sharpe": 1.333,
+   "vol": 4.07,
+   "f_full": -10.78,
+   "f_H1": -12.35,
+   "f_H2": -9.23,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.3,
+   "cagr": 8.01,
+   "mdd": -7.53,
+   "sharpe": 1.229,
+   "vol": 4.96,
+   "f_full": -10.07,
+   "f_H1": -11.58,
+   "f_H2": -8.59,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.4,
+   "cagr": 8.71,
+   "mdd": -8.75,
+   "sharpe": 1.136,
+   "vol": 5.98,
+   "f_full": -9.37,
+   "f_H1": -10.82,
+   "f_H2": -7.96,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.5,
+   "cagr": 9.39,
+   "mdd": -11.8,
+   "sharpe": 1.059,
+   "vol": 7.07,
+   "f_full": -8.69,
+   "f_H1": -10.06,
+   "f_H2": -7.34,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.6,
+   "cagr": 10.06,
+   "mdd": -14.96,
+   "sharpe": 0.998,
+   "vol": 8.19,
+   "f_full": -8.02,
+   "f_H1": -9.32,
+   "f_H2": -6.74,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.7,
+   "cagr": 10.72,
+   "mdd": -18.03,
+   "sharpe": 0.95,
+   "vol": 9.35,
+   "f_full": -7.36,
+   "f_H1": -8.58,
+   "f_H2": -6.16,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.8,
+   "cagr": 11.37,
+   "mdd": -21.01,
+   "sharpe": 0.911,
+   "vol": 10.52,
+   "f_full": -6.71,
+   "f_H1": -7.86,
+   "f_H2": -5.58,
+   "robust": false
+  },
+  {
+   "sleeve": "T",
+   "w_c0": 0.9,
+   "cagr": 12.01,
+   "mdd": -23.91,
+   "sharpe": 0.878,
+   "vol": 11.71,
+   "f_full": -6.07,
+   "f_H1": -7.15,
+   "f_H2": -5.02,
+   "robust": false
+  }
+ ],
+ "f_max": -5.54,
+ "robust_cells": [],
+ "n_cells": 18,
+ "verdict": "기각: 단순 2다리 책이 3다리 책을 못 이긴다"
+}
