@@ -1,0 +1,13 @@
+{
+ "false_positive_rate": 0.045,
+ "power_premium_4": 0.24,
+ "power_premium_8": 0.745,
+ "real": {
+  "corr_e_fwd_rv": 0.07992664339945939,
+  "corr_e_bwd_rv": -0.3267542820476915,
+  "corr_e_x": 0.049113462917942496,
+  "corr_e_K": 0.13138253892118923,
+  "n": 68,
+  "corr_e_lag1_x": 0.1775561324511567
+ }
+}
