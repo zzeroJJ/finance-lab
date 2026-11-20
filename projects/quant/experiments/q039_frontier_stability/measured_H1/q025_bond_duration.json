@@ -1,7 +1,7 @@
 {
  "variant": "q025_bond_duration",
  "judge_cell": "B_L10_EXP",
- "seconds": 0.4,
+ "seconds": 0.3,
  "window": [
   "2004-01-31",
   "2015-04-30"

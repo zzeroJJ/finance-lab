@@ -42,7 +42,7 @@
 | [q036_judge_power](#q036_judge_power) | 272개월 창에서 ΔSharpe +0.05를 잡을 수 있는 판정 통계량은 무엇인가 (N=6) | `b44bbc7` | 완료 (판정 불가: 최소 ΔSharpe 쌍평균 r 1.547) | [results.md](experiments/q036_judge_power/results.md) |
 | [q037_pareto_frontier](#q037_pareto_frontier) | CAGR·MDD 평면에서 지배되지 않는 책은 무엇인가 (측정, N=8) | `3de8ff9` | 완료 (측정: 프론티어 C0L·EQ3T·LB1) | [results.md](experiments/q037_pareto_frontier/results.md) |
 | [q038_variant_frontier](#q038_variant_frontier) | q019~q030 변형 12개를 같은 창에서 재계산해 CAGR·MDD 평면에 얹는다 (측정, N=12) | `4ab4dd9` | 완료 (측정: 자기 C0 지배 0개) | [results.md](experiments/q038_variant_frontier/results.md) |
-| [q039_frontier_stability](#q039_frontier_stability) | 전반에 뽑은 프론티어가 후반에도 남는가 (측정, N=20) | 이 커밋 | 진행 중 | TBD |
+| [q039_frontier_stability](#q039_frontier_stability) | 전반에 뽑은 프론티어가 후반에도 남는가 (측정, N=20) | `daa7dfb` | 완료 (측정: 유지율 3/3) | [results.md](experiments/q039_frontier_stability/results.md) |
 
 ---
 
@@ -3175,3 +3175,8 @@ N = 20 책(8 + 12). 반쪽 두 개를 쓰지만 주판정은 하나다. 반쪽 �
 비중 격자(제안 2번), 특정 해 의존(제안 3번), 1990~2003 구간, 거래 비용 민감도는 답하지 않는다.
 
 ### 8. 실행 기록 (D-0047)
+- 사전등록 커밋: `daa7dfb` (2026-11-20 14:20 KST). 측정기 `4f0e1d3`(`measure_halves.py` `5cd5c18395b419a6`), 집계 `run.py` `a5ceac74d9027a01`, 책 8종 `books_halves.py`.
+- 실행 일시: 2026-11-20 14:38~14:47 KST.
+- 결과: **안정 채택**. F1 = C0L·LB1·C4, F2 = C0L·EQ3T·LB1·C4, 유지 3/3, 유지율 1.000(문턱 0.60). 후반 신규 EQ3T(전반에는 LB1에 밀림). 전 구간 프론티어 네 점은 C0L·LB1·C4가 두 반쪽 모두, EQ3T는 후반만.
+- 부기: 전반에 C0를 지배한 책은 C4 하나, 후반에는 B0·R0430·EQ3T·LB1·q024·q028 여섯. 후반 B0 14.15/−23.87 대 C0 10.92/−26.84로 C0 우위가 후반에는 없다.
+- 자료 손질: 첫 실행에서 q020·q021·q022·q027이 반쪽 창을 무시하고 272개월을 냈다. patch_defaults가 읽는 전역을 반쪽 창으로 설정하지 않은 탓이고 고친 뒤 재실행했다(q036 §6과 같은 유형).

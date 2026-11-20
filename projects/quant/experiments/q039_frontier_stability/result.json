@@ -1,0 +1,555 @@
+{
+ "exp": "q039_frontier_stability",
+ "prereg": "daa7dfb",
+ "tol": 0.05,
+ "threshold": 0.6,
+ "rows": {
+  "H1": [
+   {
+    "name": "B0",
+    "family": "q037",
+    "cagr": 7.9,
+    "mdd": -50.95,
+    "sharpe": 0.515,
+    "months": 136
+   },
+   {
+    "name": "B1",
+    "family": "q037",
+    "cagr": 7.23,
+    "mdd": -29.07,
+    "sharpe": 0.733,
+    "months": 136
+   },
+   {
+    "name": "C0",
+    "family": "q037",
+    "cagr": 12.57,
+    "mdd": -13.23,
+    "sharpe": 0.967,
+    "months": 136
+   },
+   {
+    "name": "C0L",
+    "family": "q037",
+    "cagr": 23.66,
+    "mdd": -27.05,
+    "sharpe": 0.949,
+    "months": 136
+   },
+   {
+    "name": "R0430",
+    "family": "q037",
+    "cagr": 14.02,
+    "mdd": -22.44,
+    "sharpe": 0.989,
+    "months": 136
+   },
+   {
+    "name": "EQ3T",
+    "family": "q037",
+    "cagr": 14.74,
+    "mdd": -20.46,
+    "sharpe": 1.058,
+    "months": 136
+   },
+   {
+    "name": "LB1",
+    "family": "q037",
+    "cagr": 15.81,
+    "mdd": -15.36,
+    "sharpe": 1.061,
+    "months": 136
+   },
+   {
+    "name": "C4",
+    "family": "q037",
+    "cagr": 14.54,
+    "mdd": -10.59,
+    "sharpe": 1.217,
+    "months": 87
+   },
+   {
+    "name": "q019 라이브 오버레이",
+    "family": "변형",
+    "cagr": 11.89,
+    "mdd": -19.12,
+    "sharpe": null,
+    "months": 136
+   },
+   {
+    "name": "q020 연속 추세",
+    "family": "변형",
+    "cagr": 11.05,
+    "mdd": -14.97,
+    "sharpe": 0.923,
+    "months": 136
+   },
+   {
+    "name": "q021 금리차",
+    "family": "변형",
+    "cagr": 8.79,
+    "mdd": -57.31,
+    "sharpe": 0.476,
+    "months": 136
+   },
+   {
+    "name": "q022 금리차 곱셈",
+    "family": "변형",
+    "cagr": 12.1,
+    "mdd": -19.21,
+    "sharpe": 0.832,
+    "months": 136
+   },
+   {
+    "name": "q023 일별 집행",
+    "family": "변형",
+    "cagr": 8.95,
+    "mdd": -18.53,
+    "sharpe": 0.59,
+    "months": 136
+   },
+   {
+    "name": "q024 EY 연속 레버리지",
+    "family": "변형",
+    "cagr": 10.09,
+    "mdd": -13.0,
+    "sharpe": 0.869,
+    "months": 136
+   },
+   {
+    "name": "q025 채권 듀레이션",
+    "family": "변형",
+    "cagr": 12.63,
+    "mdd": -19.21,
+    "sharpe": 0.863,
+    "months": 136
+   },
+   {
+    "name": "q026 실질가격 추세",
+    "family": "변형",
+    "cagr": 10.53,
+    "mdd": -13.0,
+    "sharpe": 0.94,
+    "months": 136
+   },
+   {
+    "name": "q027 총수익 추세",
+    "family": "변형",
+    "cagr": 10.06,
+    "mdd": -12.35,
+    "sharpe": 0.932,
+    "months": 136
+   },
+   {
+    "name": "q028 부분 청산",
+    "family": "변형",
+    "cagr": 9.19,
+    "mdd": -29.68,
+    "sharpe": 0.726,
+    "months": 136
+   },
+   {
+    "name": "q029 히스테리시스",
+    "family": "변형",
+    "cagr": 10.77,
+    "mdd": -13.0,
+    "sharpe": 0.889,
+    "months": 136
+   },
+   {
+    "name": "q030 변동성 예산",
+    "family": "변형",
+    "cagr": 8.77,
+    "mdd": -49.9,
+    "sharpe": 0.53,
+    "months": 136
+   }
+  ],
+  "H2": [
+   {
+    "name": "B0",
+    "family": "q037",
+    "cagr": 14.15,
+    "mdd": -23.87,
+    "sharpe": 0.817,
+    "months": 136
+   },
+   {
+    "name": "B1",
+    "family": "q037",
+    "cagr": 8.92,
+    "mdd": -20.89,
+    "sharpe": 0.706,
+    "months": 136
+   },
+   {
+    "name": "C0",
+    "family": "q037",
+    "cagr": 10.92,
+    "mdd": -26.84,
+    "sharpe": 0.669,
+    "months": 136
+   },
+   {
+    "name": "C0L",
+    "family": "q037",
+    "cagr": 18.22,
+    "mdd": -50.06,
+    "sharpe": 0.654,
+    "months": 136
+   },
+   {
+    "name": "R0430",
+    "family": "q037",
+    "cagr": 13.94,
+    "mdd": -19.49,
+    "sharpe": 0.822,
+    "months": 136
+   },
+   {
+    "name": "EQ3T",
+    "family": "q037",
+    "cagr": 14.31,
+    "mdd": -18.36,
+    "sharpe": 0.865,
+    "months": 136
+   },
+   {
+    "name": "LB1",
+    "family": "q037",
+    "cagr": 11.57,
+    "mdd": -16.69,
+    "sharpe": 0.745,
+    "months": 136
+   },
+   {
+    "name": "C4",
+    "family": "q037",
+    "cagr": 10.35,
+    "mdd": -16.68,
+    "sharpe": 0.761,
+    "months": 136
+   },
+   {
+    "name": "q019 라이브 오버레이",
+    "family": "변형",
+    "cagr": 11.35,
+    "mdd": -29.02,
+    "sharpe": null,
+    "months": 136
+   },
+   {
+    "name": "q020 연속 추세",
+    "family": "변형",
+    "cagr": 9.13,
+    "mdd": -21.58,
+    "sharpe": 0.576,
+    "months": 136
+   },
+   {
+    "name": "q021 금리차",
+    "family": "변형",
+    "cagr": 8.98,
+    "mdd": -23.61,
+    "sharpe": 0.613,
+    "months": 136
+   },
+   {
+    "name": "q022 금리차 곱셈",
+    "family": "변형",
+    "cagr": 9.61,
+    "mdd": -23.06,
+    "sharpe": 0.644,
+    "months": 136
+   },
+   {
+    "name": "q023 일별 집행",
+    "family": "변형",
+    "cagr": 12.65,
+    "mdd": -32.19,
+    "sharpe": 0.707,
+    "months": 136
+   },
+   {
+    "name": "q024 EY 연속 레버리지",
+    "family": "변형",
+    "cagr": 11.28,
+    "mdd": -20.22,
+    "sharpe": 0.744,
+    "months": 136
+   },
+   {
+    "name": "q025 채권 듀레이션",
+    "family": "변형",
+    "cagr": 13.49,
+    "mdd": -29.79,
+    "sharpe": 0.725,
+    "months": 136
+   },
+   {
+    "name": "q026 실질가격 추세",
+    "family": "변형",
+    "cagr": 9.59,
+    "mdd": -21.51,
+    "sharpe": 0.636,
+    "months": 136
+   },
+   {
+    "name": "q027 총수익 추세",
+    "family": "변형",
+    "cagr": 10.34,
+    "mdd": -22.39,
+    "sharpe": 0.762,
+    "months": 136
+   },
+   {
+    "name": "q028 부분 청산",
+    "family": "변형",
+    "cagr": 12.36,
+    "mdd": -21.08,
+    "sharpe": 0.769,
+    "months": 136
+   },
+   {
+    "name": "q029 히스테리시스",
+    "family": "변형",
+    "cagr": 8.97,
+    "mdd": -21.46,
+    "sharpe": 0.565,
+    "months": 136
+   },
+   {
+    "name": "q030 변동성 예산",
+    "family": "변형",
+    "cagr": 11.43,
+    "mdd": -27.04,
+    "sharpe": 0.621,
+    "months": 136
+   }
+  ],
+  "FULL": [
+   {
+    "name": "B0",
+    "family": "q037",
+    "cagr": 10.98,
+    "mdd": -50.95,
+    "sharpe": 0.671,
+    "months": 272
+   },
+   {
+    "name": "B1",
+    "family": "q037",
+    "cagr": 8.07,
+    "mdd": -29.07,
+    "sharpe": 0.717,
+    "months": 272
+   },
+   {
+    "name": "C0",
+    "family": "q037",
+    "cagr": 11.75,
+    "mdd": -26.84,
+    "sharpe": 0.804,
+    "months": 272
+   },
+   {
+    "name": "C0L",
+    "family": "q037",
+    "cagr": 20.91,
+    "mdd": -50.05,
+    "sharpe": 0.787,
+    "months": 272
+   },
+   {
+    "name": "R0430",
+    "family": "q037",
+    "cagr": 13.98,
+    "mdd": -22.44,
+    "sharpe": 0.9,
+    "months": 272
+   },
+   {
+    "name": "EQ3T",
+    "family": "q037",
+    "cagr": 14.52,
+    "mdd": -20.46,
+    "sharpe": 0.955,
+    "months": 272
+   },
+   {
+    "name": "LB1",
+    "family": "q037",
+    "cagr": 13.67,
+    "mdd": -16.69,
+    "sharpe": 0.906,
+    "months": 272
+   },
+   {
+    "name": "C4",
+    "family": "q037",
+    "cagr": 11.97,
+    "mdd": -16.68,
+    "sharpe": 0.944,
+    "months": 223
+   },
+   {
+    "name": "q019 라이브 오버레이",
+    "family": "변형",
+    "cagr": 11.62,
+    "mdd": -29.02,
+    "sharpe": null,
+    "months": 272
+   },
+   {
+    "name": "q020 연속 추세",
+    "family": "변형",
+    "cagr": 10.09,
+    "mdd": -21.58,
+    "sharpe": 0.727,
+    "months": 272
+   },
+   {
+    "name": "q021 금리차",
+    "family": "변형",
+    "cagr": 8.88,
+    "mdd": -57.31,
+    "sharpe": 0.518,
+    "months": 272
+   },
+   {
+    "name": "q022 금리차 곱셈",
+    "family": "변형",
+    "cagr": 10.85,
+    "mdd": -23.06,
+    "sharpe": 0.742,
+    "months": 272
+   },
+   {
+    "name": "q023 일별 집행",
+    "family": "변형",
+    "cagr": 10.79,
+    "mdd": -32.19,
+    "sharpe": 0.652,
+    "months": 272
+   },
+   {
+    "name": "q024 EY 연속 레버리지",
+    "family": "변형",
+    "cagr": 10.68,
+    "mdd": -20.22,
+    "sharpe": 0.796,
+    "months": 272
+   },
+   {
+    "name": "q025 채권 듀레이션",
+    "family": "변형",
+    "cagr": 13.06,
+    "mdd": -29.79,
+    "sharpe": 0.783,
+    "months": 272
+   },
+   {
+    "name": "q026 실질가격 추세",
+    "family": "변형",
+    "cagr": 10.06,
+    "mdd": -21.51,
+    "sharpe": 0.766,
+    "months": 272
+   },
+   {
+    "name": "q027 총수익 추세",
+    "family": "변형",
+    "cagr": 10.2,
+    "mdd": -22.39,
+    "sharpe": 0.838,
+    "months": 272
+   },
+   {
+    "name": "q028 부분 청산",
+    "family": "변형",
+    "cagr": 10.76,
+    "mdd": -29.68,
+    "sharpe": 0.747,
+    "months": 272
+   },
+   {
+    "name": "q029 히스테리시스",
+    "family": "변형",
+    "cagr": 9.87,
+    "mdd": -21.46,
+    "sharpe": 0.708,
+    "months": 272
+   },
+   {
+    "name": "q030 변동성 예산",
+    "family": "변형",
+    "cagr": 10.09,
+    "mdd": -49.9,
+    "sharpe": 0.577,
+    "months": 272
+   }
+  ]
+ },
+ "frontier": {
+  "H1": [
+   "C0L",
+   "LB1",
+   "C4"
+  ],
+  "H2": [
+   "C0L",
+   "EQ3T",
+   "LB1",
+   "C4"
+  ],
+  "FULL": [
+   "C0L",
+   "EQ3T",
+   "LB1",
+   "C4"
+  ]
+ },
+ "kept": [
+  "C0L",
+  "LB1",
+  "C4"
+ ],
+ "lost": [],
+ "new_in_H2": [
+  "EQ3T"
+ ],
+ "keep_rate": 1.0,
+ "full_sample_frontier": {
+  "C0L": {
+   "H1": true,
+   "H2": true
+  },
+  "EQ3T": {
+   "H1": false,
+   "H2": true
+  },
+  "LB1": {
+   "H1": true,
+   "H2": true
+  },
+  "C4": {
+   "H1": true,
+   "H2": true
+  }
+ },
+ "beat_c0": {
+  "H1": [
+   "C4"
+  ],
+  "H2": [
+   "B0",
+   "R0430",
+   "EQ3T",
+   "LB1",
+   "q024 EY 연속 레버리지",
+   "q028 부분 청산"
+  ]
+ },
+ "verdict": "안정 채택"
+}
