@@ -2034,7 +2034,7 @@ N : 44행 × 매핑표 1벌. 재계산 21행(단일 15, 가족평균 6). 판정�
 
 `uv run --with numpy --with pandas --with ephem python driver.py selftest` 뒤 `python driver.py`.
 
-### 7. 실행 기록
+### 8. 실행 기록
 
 - 사전등록 커밋: 4254af6 (2026-11-20 22:41 KST, 결과 계산 전)
 - 코드 커밋: 644a0d5 (결과 전 수정 3회: e336 `obs` 키, C-HAL 마스크 이름, FOMC 확장표·REBOUND 입력 — 판정 규칙 불변)
