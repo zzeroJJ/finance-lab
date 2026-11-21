@@ -32,7 +32,7 @@
 | [e357_candidates_rest23](#e357_candidates_rest23) | 남은 23행을 계열 그대로 재기(13행 재계산, 10행 사유) — 44건 완성 | `51413a9` (2026-11-20 23:58) | 완료 (재현 10, 불일치 1, 계열 다름 1) | [results.md](experiments/e357_candidates_rest23/results.md) |
 | [e358_runnable10](#e358_runnable10) | 남은 10행 복원: 흑점·항공사고·미열람 지수·해외 거래량·북교점·MC/Bayer·달력 scan·군집 회귀·R²·LODO | `29f7c75` (2026-11-21 22:41) | 완료 (측정 7행, 자기검정 3/5) | [results.md](experiments/e358_runnable10/results.md) |
 | [e359_all44_figure](#e359_all44_figure) | 후보 44건 전부를 단위별 패널 한 장에(집계, 새 추정 없음) | `8082957` (2026-11-21 22:20) | 완료 (44/44행, 자기검정 4/4) | [results.md](experiments/e359_all44_figure/results.md) |
-| [e360_split_families](#e360_split_families) | 가족평균 6행(성분 97)을 쪼개 성분별 f·σ비·승률차로 다시 적기 | `PREREG_HASH_TBD` (2026-11-21 23:22) | 실행 전 | [results.md](experiments/e360_split_families/results.md) |
+| [e360_split_families](#e360_split_families) | 가족평균 6행(성분 97)을 쪼개 성분별 f·σ비·승률차로 다시 적기 | `ba9e472` (2026-11-21 23:22) | 완료 (성분 97, 분해 필요 2 = e74·e129, 자기검정 4/4) | [results.md](experiments/e360_split_families/results.md) |
 
 ---
 
@@ -2338,6 +2338,9 @@ e356 표의 6행은 성분 마스크의 f를 평균한 값이다. 평균은 성�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: `ba9e472` (결과 계산 전)
+- 코드 커밋: `a2de725`
+- 결과: [results.md](experiments/e360_split_families/results.md), [components.md](experiments/e360_split_families/components.md), [families.png](experiments/e360_split_families/families.png)
+- 자기검정 4/4 통과. 성분 97개(n≥30, 뺀 성분 0).
+- 판정: 분해 필요 2(e74 폭배수 69.78, e129 15.37), 평균 유지 2(e75 1.64, e334 0.21), 평균 0 근처 2(e67·e99).
+- 사후 수정 2회는 그림 라벨·제목 표기뿐이고 판정 규칙·문턱은 그대로다.

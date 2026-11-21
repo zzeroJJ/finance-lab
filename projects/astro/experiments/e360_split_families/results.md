@@ -1,7 +1,7 @@
 # e360 결과 — 가족평균 6행을 성분 97개로 쪼갬
 
 - 사전등록: [prereg.md](../../prereg.md#e360_split_families) `ba9e472` (2026-11-21 23:22 KST, 결과 계산 전)
-- 코드: [driver.py](driver.py) (결과 후 수정 2회: 그림 라벨 위치·제목 표기, 판정 규칙 불변)
+- 코드: [driver.py](driver.py) `a2de725` (결과 후 수정 2회: 그림 라벨 위치·제목 표기, 판정 규칙 불변)
 - 자료: `sp500_yahoo_1d_20261022.csv` `f682bf06…`, 천문 캐시 `/home/rakazo/tmp/eph21_e336.npz`
 - 표본: S&P 500 1928-01-03~**2026-10-22**, 수익일 24,819. 사고보유 432.9배(CAGR 6.30%)
 - 그림: [families.png](families.png) · 성분 표: [components.md](components.md)
