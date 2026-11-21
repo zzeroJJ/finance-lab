@@ -1,0 +1,15 @@
+{
+ "align_corr_min": 0.9607910723342479,
+ "align_corr_med": 0.9979738149940173,
+ "align_corr_max": 0.9994958481785927,
+ "spread_sd_med": 0.19040498654217863,
+ "corr_c006 coinbase_daily": 0.05440875547093891,
+ "corr_c006 coinbase_monthly": 0.22152943683695184,
+ "overlap_c006 coinbase": [
+  "2020-04-24",
+  "2026-10-31",
+  2380
+ ],
+ "corr_c005_daily": 0.1339414912200471,
+ "corr_c005_monthly": 0.21889295456704372
+}

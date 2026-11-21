@@ -61,6 +61,22 @@ datasets:
     period_end: 2026-11-12
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
+  - id: deribit_quarterly_btc_1d
+    source: "Deribit public get_tradingview_chart_data, BTC 분기물 25개 (BTC-25DEC20 ~ BTC-25DEC26)"
+    path: data/raw/deribit_quarterly/
+    sha256: "-"
+    period_start: 2020-04-24
+    period_end: 2026-11-21
+    timezone: UTC
+    notes: "계약별 CSV(date,close). 일봉 라벨 D의 종가는 현물 D+1 08:00 UTC와 같은 시각(정산 시계). 만기일까지만 절단. _contracts.csv에 만기·봉 수."
+  - id: btcusdt_spot_binance_1h
+    source: "Binance /api/v3/klines BTCUSDT 1h"
+    path: data/raw/btcusdt_spot_1h.csv
+    sha256: "c92b7f394f5be734737f1ef59666dd01ca5cfd9d6765b7c3005e194a86abb7e6"
+    period_start: 2020-01-01
+    period_end: 2026-11-21
+    timezone: UTC
+    notes: "08:00 UTC 종가를 C020 현물 다리로 쓴다(분기물과 같은 시계)."
   - id: dtb3_fred
     source: "FRED DTB3 (3개월 미국 T-bill 이자율, 연율 %)"
     path: data/raw/dtb3_fred.csv
