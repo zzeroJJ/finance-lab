@@ -17,7 +17,7 @@
 
 ## 1. 현재 후보
 
-44건 전부를 f·σ비·승률차 한 장에 그린 그림: [e359](experiments/e359_all44_figure/results.md) (`all44.png`, 수익 36·거래량 4·금리 3·메타 1, 고유 마스크 32개). 등급·숫자는 바뀌지 않았다.
+44건 전부를 f·σ비·승률차 한 장에 그린 그림: [e359](experiments/e359_all44_figure/results.md) (`all44.png`, 수익 36·거래량 4·금리 3·메타 1, 고유 마스크 32개). 첫 표는 [e356](experiments/e356_candidates_two_axes/results.md)(21행 재계산·23행 사유), 나머지는 [e357](experiments/e357_candidates_rest23/results.md)·[e358](experiments/e358_runnable10/results.md)이 쟀다. 등급·숫자는 바뀌지 않았다.
 
 원문 색인의 현재 게이트 52건에서 e334 PASS 철회·e98 후보 제외로 50건, 2026-11-16 e337 배치가 강등 5건과 목록 오기 3건을 §2로 옮겨 44건이다(e334·e98은 [감사 노트](notes/2026-11-12-e334-e98-reapply.md)). 등급은 모두 옛 등급이고 `이관(재검증 전)`이다. 새 양식으로 재검증하기 전에는 PASS로 쓰지 않는다.
 
@@ -27,7 +27,6 @@
 
 | id | 등급 | 한 줄 요지 | 근거 |
 |---|---|---|---|
-| — | 참고 | 44건을 f·σ비·승률차 같은 자로 잰 표: 21행 재계산, 23행 사유 | [e356](experiments/e356_candidates_two_axes/results.md) |
 | e63 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 화성–토성 각(SOFT·섹스타일) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e63_mars_saturn/) |
 | e65 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 수성 역행 정지·그림자 기간 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e65_retro_shadow/) |
 | e67 | WATCH · 이관(재검증 전) · 재적용 통과(2026-11-16) | 태양 데칸(10° 구간) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e67_sun_decans/) |
