@@ -125,7 +125,11 @@ def get(x: pd.Series, win) -> pd.Series:
 
 def main() -> dict:
     tb = S.tb_month()
-    Wc, Wg, Wt, R, chk = Q51.build(tb)
+    Wc, Wg, Wt, R0, chk = Q51.build(tb)
+    # 총수익 규약 B: 카드가 이미 T-bill을 포함한다(total_with_cash 이중 가산 제거, 2026-11-22 정정)
+    R = pd.DataFrame({"C0": R0["C0"],
+                      "G": Q51.month_idx(S.gold_card(tb, BP)[0]),
+                      "T": Q51.month_idx(S.tsmom_card(tb, BP)[0])}).reindex(R0.index).dropna()
     lo, hi = pd.Period(LO, "M"), pd.Period(HI, "M")
     m = (R.index >= lo) & (R.index <= hi)
     R = R[m]
@@ -137,8 +141,8 @@ def main() -> dict:
            "LB1": {"C0": 0.5, "G": 0.0, "T": 0.5}}
     out = {"diag": {"tsmom_check": chk.to_dict(), "window": [LO, HI],
                     "note": "k는 고정점 두 번 반복. 감속 판단은 월말 자기자본 낙폭."},
-           "baselines_q046": {"B0": "10.98/-50.95/0.671", "B1": "8.07/-29.07/0.717",
-                              "C0": "12.63/-26.73/0.852"},
+           "baselines": {"B0": "10.98/-50.95/0.671 (q046)", "B1": "8.07/-29.07/0.717 (q046)",
+                         "C0": "12.81/-26.36 (이 창 재계산, 규약 B)"},
            "books": {}}
 
     for nm, w in mix.items():
