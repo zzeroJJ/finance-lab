@@ -154,6 +154,31 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>하루짜리 과매도 오버레이 (q045, 1993-02~2026-08, 403개월)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      C0 자본의 20%를 신호일 다음 시가에 사서 당일 종가에 판다. 판정은 ΔCAGR ≥ 0 이고 ΔMDD ≥ +0.05%p.
+      셋 다 미달했다. 신호는 살아 있지만 알파가 밤사이 갭에만 있어 이 집행으로는 못 잡는다.
+    </p>
+    <table class="corr">
+      <thead><tr><th>책</th><th class="num">CAGR%</th><th class="num">MDD%</th><th class="num">ΔCAGR</th>
+      <th class="num">ΔMDD</th><th class="num">신호일</th><th class="num">갭 t</th><th class="num">장중 t</th></tr></thead>
+      <tbody>
+        <tr><td>C0</td><td class="num">13.78</td><td class="num">−26.73</td><td class="num">기준</td>
+          <td class="num">기준</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td>C0 + IBS 20%</td><td class="num">13.83</td><td class="num">−27.06</td><td class="num">+0.05</td>
+          <td class="num">−0.33</td><td class="num">1,081</td><td class="num">6.04</td><td class="num">0.94</td></tr>
+        <tr><td>C0 + RSI2 20%</td><td class="num">13.46</td><td class="num">−27.89</td><td class="num">−0.32</td>
+          <td class="num">−1.16</td><td class="num">1,372</td><td class="num">6.66</td><td class="num">−0.80</td></tr>
+        <tr><td>C0 + 3연속 하락 20%</td><td class="num">14.05</td><td class="num">−26.99</td><td class="num">+0.27</td>
+          <td class="num">−0.26</td><td class="num">451</td><td class="num">6.52</td><td class="num">0.67</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:11px;margin-top:8px">
+      갭 t는 신호일 종가→다음날 시가 수익의 t값, 장중 t는 다음날 시가→종가. 창 끝 2026-08-31.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -163,6 +188,7 @@
         <li>q021 금리차가 가장 나쁘다(8.88/−57.31). 2008년에 레버리지가 물렸다.</li>
         <li>프론티어 기울기는 낙폭 1%p당 CAGR 3.8%p. C0 고정 배율 참조선과 거의 같다.</li>
         <li>금 2/3와 TSMOM 2/3는 A3의 양 끝이고 A3는 그 사이를 채운다. 새 다리가 아니다(q042).</li>
+        <li>하루짜리 평균회귀는 장중에 알파가 없다(장중 t &lt; 1). 밤사이 갭에만 있어 다음 시가 집행으로 못 잡는다(q045).</li>
         <li>3다리 책이 2다리 책을 이기는 이유는 다리 수가 아니라 배율 2.086배다. 레버리지를 뺀 같은 혼합은 9~10%다(q044).</li>
         <li>혼합의 위험은 상관이 아니라 중복이다. G와 T가 0.543, T와 E가 0.587이고 둘 다 금 또는 같은 TSMOM 규칙을 공유한다(q041).</li>
         <li>2022년을 빼면 프론티어 낙폭 우위가 사라진다. LB1 −0.81, EQ3T −4.58, R0430 −6.56 (2022 제외 ΔMDD). C4만 +3.73으로 남는다(q040).</li>
