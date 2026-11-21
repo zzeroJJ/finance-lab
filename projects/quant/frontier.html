@@ -255,6 +255,42 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>후보 다리 스크린 (q049, 2004-01~2026-08) · 조건부 배율 (q050)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      왼쪽: 후보 8개의 기존 다리 최대 상관 f = max|ρ|. f ≤ 0.50 이고 프리미엄이 양수(p &lt; 0.05)여야 유지.
+      IEF를 음성 대조로 넣었다(f 0.991이어야 정상). 오른쪽: 상승장·저변동 조건에서만 배율을 올린 네 변형.
+    </p>
+    <table class="corr">
+      <thead><tr><th>후보</th><th class="num">초과 CAGR</th><th class="num">f</th><th class="num">가장 겹침</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>XLU 유틸리티</td><td class="num">7.62</td><td class="num">0.474</td><td class="num">SPX</td><td>유지</td></tr>
+        <tr><td>XLV 헬스케어</td><td class="num">7.85</td><td class="num">0.735</td><td class="num">SPX</td><td>탈락</td></tr>
+        <tr><td>XLE 에너지</td><td class="num">8.10</td><td class="num">0.592</td><td class="num">SPX</td><td>탈락</td></tr>
+        <tr><td>XLF 금융</td><td class="num">4.42</td><td class="num">0.838</td><td class="num">SPX</td><td>탈락</td></tr>
+        <tr><td>FNARX 천연자원</td><td class="num">7.53</td><td class="num">0.638</td><td class="num">SPX</td><td>탈락</td></tr>
+        <tr><td>FSUTX 유틸리티</td><td class="num">8.01</td><td class="num">0.572</td><td class="num">SPX</td><td>탈락</td></tr>
+        <tr><td>BWX 해외국채</td><td class="num">−1.01</td><td class="num">0.518</td><td class="num">B10</td><td>탈락</td></tr>
+        <tr><td>IEF (대조)</td><td class="num">1.39</td><td class="num">0.991</td><td class="num">B10</td><td>대조 통과</td></tr>
+      </tbody>
+    </table>
+    <table class="corr" style="margin-top:14px">
+      <thead><tr><th>조건부 배율</th><th class="num">CAGR</th><th class="num">MDD</th><th class="num">ΔCAGR</th>
+      <th class="num">ΔMDD</th><th class="num">p</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>고정 2.086</td><td class="num">16.10</td><td class="num">−24.63</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>기준선</td></tr>
+        <tr><td>① 추세만</td><td class="num">17.23</td><td class="num">−24.61</td><td class="num">+1.13</td><td class="num">+0.02</td><td class="num">0.117</td><td>기각</td></tr>
+        <tr><td>①∨②</td><td class="num">17.25</td><td class="num">−23.87</td><td class="num">+1.15</td><td class="num">+0.76</td><td class="num">0.084</td><td>기각</td></tr>
+        <tr><td>② 변동성만</td><td class="num">15.72</td><td class="num">−22.67</td><td class="num">−0.38</td><td class="num">+1.96</td><td class="num">0.583</td><td>기각</td></tr>
+        <tr><td>①∧②</td><td class="num">15.66</td><td class="num">−21.89</td><td class="num">−0.44</td><td class="num">+2.74</td><td class="num">0.595</td><td>기각</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin:10px 0 0">
+      섹터는 SPX의 부분집합이라 상관 0.57~0.84에 걸린다. 다리를 늘리는 일이 아니라 주식 다리를 쪼개는 일이다.
+      조건부 배율은 두 축에서 이긴 변형(①∨②)도 잠근 p 0.05를 못 넘어 기각.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -289,7 +325,7 @@
   </div>
 
   <div class="foot">
-    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin, q048_gap_stress. 2026-11-19~21 실행. 창 끝 2026-08-31.
+    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin, q048_gap_stress, q049_leg_screen, q050_conditional_leverage. 2026-11-19~21 실행. 창 끝 2026-08-31.
   </div>
 </div>
 
