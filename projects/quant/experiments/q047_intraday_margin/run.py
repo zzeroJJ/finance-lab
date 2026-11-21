@@ -144,7 +144,7 @@ def main() -> dict:
     tb_d = A.R_TB.reindex(idx).fillna(0.0)
 
     def path(r_unlev: pd.Series, L: float, s: float) -> pd.Series:
-        fin = (L - 1.0) * (tb_d + s / 12.0 / 21.0)
+        fin = (L - 1.0) * (tb_d.reindex(r_unlev.index).fillna(0.0) + s / 12.0 / 21.0)
         return L * r_unlev - fin
 
     def mdd(x: pd.Series) -> float:
@@ -153,8 +153,7 @@ def main() -> dict:
 
     def intra_mdd(r_close: pd.Series, r_low: pd.Series, L: float, s: float) -> float:
         """장중 저가로 만든 경로의 최대 하락. 저가는 전일 종가 기준."""
-        fin = (L - 1.0) * (tb_d + s / 12.0 / 21.0)
-        eq = [1.0]
+        fin = (L - 1.0) * (tb_d.reindex(r_close.index).fillna(0.0) + s / 12.0 / 21.0)
         worst = 0.0
         lev_c = L * r_close.to_numpy() - fin.to_numpy()
         lev_l = L * r_low.to_numpy() - fin.to_numpy()
@@ -193,6 +192,20 @@ def main() -> dict:
         d["f"] = round(d_star - unlev_intra, 2)
         d["verdict"] = ("채택: 여유 > 5%p" if d["f"] > 5.0
                         else "조건부: 문턱 안이나 여유 5%p 미만" if d["f"] > 0 else "기각: 문턱을 넘는다")
+        # 부기: 매일 리밸런스하지 않을 때의 증거금 비율(엄격한 쪽, 판정에 안 씀)
+        cap = []
+        P = LEV            # 진입 시 포지션 = L * 자본(자본 1)
+        D = LEV - 1.0      # 차입 잔고(고정)
+        ratio_min = 1.0
+        n_days = 0
+        for r_ in rc.to_numpy():
+            P *= (1.0 + r_)
+            D *= (1.0 + SPREAD / 12.0 / 21.0 + 0.0)
+            n_days += 1
+            ratio_min = min(ratio_min, (P - D) / P)
+            cap.append((P - D) / P)
+        d["margin_no_rebal_min"] = round(ratio_min * 100.0, 2)
+        d["margin_call_days"] = int(sum(1 for x in cap if x < MM))
         out["books"][nm] = d
         print(nm, json.dumps(d, ensure_ascii=False), flush=True)
 
