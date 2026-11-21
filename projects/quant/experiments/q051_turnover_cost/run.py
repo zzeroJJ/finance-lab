@@ -151,6 +151,7 @@ def main() -> dict:
            "books": {}, "c0_base": {}}
 
     fin = tb.reindex(R.index).fillna(0.0) + SPREAD / 12.0
+    judge_r = {}
     for nm, w in mix.items():
         Mc = (w["C0"] * R["C0"].fillna(0.0) + w["G"] * R["G"].fillna(0.0)
               + w["T"] * R["T"].fillna(0.0))
@@ -166,7 +167,7 @@ def main() -> dict:
                                  "H1": stats(r[(r.index >= H1[0]) & (r.index <= H1[1])], tb),
                                  "H2": stats(r[(r.index >= H2[0]) & (r.index <= H2[1])], tb)}
             if bp == JUDGE:
-                out["books"].setdefault(nm, {})["judge_r"] = r
+                judge_r[nm] = r
         out["books"].setdefault(nm, {})["levels"] = br
         out["books"][nm]["to_yr_mean"] = round(float(To.mean() * 12), 3)
         out["books"][nm]["to_yr_median"] = round(float(To.median() * 12), 3)
