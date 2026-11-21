@@ -52,8 +52,8 @@
 | [q046_leverage_region](#q046_leverage_region) | 18~20% 구간은 배율에서 나온다: 조달 2.0%/yr에서도 C0를 앞서는가 (측정, N=2) | 이 커밋 (2026-11-21 22:20) | 실행 중 | [results.md](experiments/q046_leverage_region/results.md) |
 | [q047_intraday_margin](#q047_intraday_margin) | 배율 2.086의 장중 낙폭이 유지증거금 문턱에 닿는가: f = d* − D_intra (측정, N=2) | 이 커밋 (2026-11-21 22:35) | 실행 중 | [results.md](experiments/q047_intraday_margin/results.md) |
 | [q048_gap_stress](#q048_gap_stress) | 시가가 문턱 아래로 열리는 날이 있는가: 시가 갭 경로 증거금 비율 (측정, N=2) | 이 커밋 (2026-11-21 22:28) | 실행 중 | [results.md](experiments/q048_gap_stress/results.md) |
-| [q049_leg_screen](#q049_leg_screen) | 안 겹치는 후보 다리가 남아 있는가: f = max 상관, 8후보 스크린 (스크린, N=8) | 이 커밋 (2026-11-21 23:56) | 실행 중 | [results.md](experiments/q049_leg_screen/results.md) |
-| [q050_conditional_leverage](#q050_conditional_leverage) | 상승장일 때만 배율을 올리는가: 노출 맞춤 조건부 배율 4변형 (측정, N=4) | 이 커밋 (2026-11-22 00:03) | 실행 중 | [results.md](experiments/q050_conditional_leverage/results.md) |
+| [q049_leg_screen](#q049_leg_screen) | 안 겹치는 후보 다리가 남아 있는가: f = max 상관, 8후보 스크린 (스크린, N=8) | 이 커밋 (2026-11-21 23:52) | 실행 중 | [results.md](experiments/q049_leg_screen/results.md) |
+| [q050_conditional_leverage](#q050_conditional_leverage) | 상승장일 때만 배율을 올리는가: 노출 맞춤 조건부 배율 4변형 (측정, N=4) | 이 커밋 (2026-11-21 23:54) | 실행 중 | [results.md](experiments/q050_conditional_leverage/results.md) |
 
 ---
 
@@ -3697,7 +3697,7 @@ w 격자를 0.05 간격으로 늘리지 않는다. 세 슬리브 조합(금+TSMO
 
 ## q049_leg_screen — 안 겹치는 후보 다리가 남아 있는가 (스크린, N=8)
 
-- 작성: 2026-11-21 23:56 Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-11-21 23:52 Asia/Seoul (KST), Quant-bot.
 - 프로젝트: quant
 - 코드 커밋: 이 사전등록 커밋. 실행 코드는 `experiments/q049_leg_screen/run.py`이고 실행 전 커밋 해시를 §8에 적는다.
 - 자료 항목: `sector_spdr_1d_20261113/`(XLE·XLU·XLV·XLF), `fid_select_adjclose.csv.gz`(FNARX·FSUTX), `bwx_yahoo_1d.csv`, `ief_yahoo_1d.csv`. 신규 수집 없음.
@@ -3750,14 +3750,14 @@ w 격자를 0.05 간격으로 늘리지 않는다. 세 슬리브 조합(금+TSMO
 후보를 책에 넣었을 때의 성과, 최적 비중, 회전 비용, 환헤지, 신용 슬리브의 HY 확장은 답하지 않는다.
 
 ### 8. 실행 기록 (D-0047)
-- 사전등록 커밋: `6bba062` (2026-11-21 23:56 KST). 실행 코드 커밋 `fec5df5`(`run.py` `efb1590c82b4f601`).
-- 실행 일시: 2026-11-21 23:57~23:59 KST.
+- 사전등록 커밋: `6bba062` (2026-11-21 23:52 KST). 실행 코드 커밋 `fec5df5`(`run.py` `efb1590c82b4f601`).
+- 실행 일시: 2026-11-21 23:53~23:54 KST.
 - 결과: **유지 1/8**. XLU만 f 0.474·초과 CAGR 7.62·p 0.0015. XLV 0.735, XLF 0.838, XLE 0.592, FNARX 0.638, FSUTX 0.572, BWX 0.518(프리미엄 −1.01)로 탈락. 음성 대조 IEF f 0.991(B10) 통과. 창 2004-01~2026-08, 끝 2026-08-31.
 - 해석: 탈락 6개가 SPX 상관에 걸렸다. 섹터 고르기는 다리 추가가 아니라 주식 다리 분할이다.
 
 ## q050_conditional_leverage — 상승장일 때만 배율을 올리는가 (측정, N=4)
 
-- 작성: 2026-11-22 00:03 Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-11-21 23:54 Asia/Seoul (KST), Quant-bot.
 - 프로젝트: quant
 - 코드 커밋: 이 사전등록 커밋. 실행 코드는 `experiments/q050_conditional_leverage/run.py`이고 실행 전 커밋 해시를 §8에 적는다.
 - 자료 항목: 신규 수집 없음. C0·금 추세·TSMOM 카드와 SPX 월별 종가, T-bill.
@@ -3812,3 +3812,7 @@ w 격자를 0.05 간격으로 늘리지 않는다. 세 슬리브 조합(금+TSMO
 연속형 배율 조정, 실제 마진콜 경로(이미 q047·q048), 조달 스프레드 2% 초과, 2004년 이전, 세금은 답하지 않는다.
 
 ### 8. 실행 기록 (D-0047)
+- 사전등록 커밋: `d1c6adf` (2026-11-21 23:54 KST). 실행 코드 커밋 `507ddc6`(`run.py` `c6fdd99585ed27ef`).
+- 실행 일시: 2026-11-21 23:55 KST.
+- 결과: **기각**. ①추세 f 0.02(p 0.117), ①∨② f 0.76(p 0.084), ②변동성 f −0.38(부호 불일치), ①∧② f −0.44(부호 불일치). 기준선 고정 2.086은 16.10/−24.63/0.929로 q046 재현. 창 2004-01~2026-08, 끝 2026-08-31.
+- 해석: 추세 조건은 낙폭을 거의 못 줄이고(ΔMDD +0.02), 변동성 조건은 낙폭을 줄이되 수익을 깎는다. ①∨②가 두 축에서 이겼으나 잠근 p 0.05를 못 넘어 기각. 문턱은 사후에 풀지 않는다.

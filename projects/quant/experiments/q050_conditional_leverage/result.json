@@ -1,0 +1,212 @@
+{
+ "baseline": {
+  "full": {
+   "cagr": 16.1,
+   "mdd": -24.63,
+   "sharpe": 0.929,
+   "vol": 15.58,
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08"
+  },
+  "H1": {
+   "cagr": 17.91,
+   "mdd": -23.87,
+   "sharpe": 1.009,
+   "vol": 16.39,
+   "months": 136,
+   "start": "2004-01",
+   "end": "2015-04"
+  },
+  "H2": {
+   "cagr": 14.33,
+   "mdd": -24.63,
+   "sharpe": 0.841,
+   "vol": 14.75,
+   "months": 136,
+   "start": "2015-05",
+   "end": "2026-08"
+  }
+ },
+ "books": {},
+ "variants": {
+  "trend": {
+   "full": {
+    "cagr": 17.23,
+    "mdd": -24.61,
+    "sharpe": 0.962,
+    "vol": 16.14,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 19.58,
+    "mdd": -12.2,
+    "sharpe": 1.127,
+    "vol": 15.85,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": 1.67,
+    "d_mdd": 11.67
+   },
+   "H2": {
+    "cagr": 14.92,
+    "mdd": -24.61,
+    "sharpe": 0.802,
+    "vol": 16.47,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 0.59,
+    "d_mdd": 0.02
+   },
+   "mean_L": 2.169,
+   "k": 0.962,
+   "mean_L_after_k": 2.086,
+   "share_high": 0.779,
+   "d_cagr": 1.13,
+   "d_mdd": 0.02,
+   "f": 0.02,
+   "sign_ok": true,
+   "p_dcagr_le0": 0.117,
+   "pass": false
+  },
+  "vol": {
+   "full": {
+    "cagr": 15.72,
+    "mdd": -22.67,
+    "sharpe": 0.923,
+    "vol": 15.28,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 14.71,
+    "mdd": -14.34,
+    "sharpe": 1.081,
+    "vol": 12.19,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": -3.2,
+    "d_mdd": 9.53
+   },
+   "H2": {
+    "cagr": 16.74,
+    "mdd": -22.13,
+    "sharpe": 0.841,
+    "vol": 17.89,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 2.41,
+    "d_mdd": 2.5
+   },
+   "mean_L": 1.629,
+   "k": 1.281,
+   "mean_L_after_k": 2.086,
+   "share_high": 0.419,
+   "d_cagr": -0.38,
+   "d_mdd": 1.96,
+   "f": -0.38,
+   "sign_ok": false,
+   "p_dcagr_le0": 0.583,
+   "pass": false
+  },
+  "and": {
+   "full": {
+    "cagr": 15.66,
+    "mdd": -21.89,
+    "sharpe": 0.905,
+    "vol": 15.58,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 15.1,
+    "mdd": -14.89,
+    "sharpe": 1.075,
+    "vol": 12.62,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": -2.81,
+    "d_mdd": 8.98
+   },
+   "H2": {
+    "cagr": 16.22,
+    "mdd": -21.89,
+    "sharpe": 0.808,
+    "vol": 18.12,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 1.89,
+    "d_mdd": 2.74
+   },
+   "mean_L": 1.574,
+   "k": 1.326,
+   "mean_L_after_k": 2.086,
+   "share_high": 0.382,
+   "d_cagr": -0.44,
+   "d_mdd": 2.74,
+   "f": -0.44,
+   "sign_ok": false,
+   "p_dcagr_le0": 0.5945,
+   "pass": false
+  },
+  "or": {
+   "full": {
+    "cagr": 17.25,
+    "mdd": -23.87,
+    "sharpe": 0.978,
+    "vol": 15.85,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 19.18,
+    "mdd": -11.89,
+    "sharpe": 1.13,
+    "vol": 15.45,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": 1.27,
+    "d_mdd": 11.98
+   },
+   "H2": {
+    "cagr": 15.34,
+    "mdd": -23.87,
+    "sharpe": 0.831,
+    "vol": 16.28,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 1.01,
+    "d_mdd": 0.76
+   },
+   "mean_L": 2.224,
+   "k": 0.938,
+   "mean_L_after_k": 2.086,
+   "share_high": 0.816,
+   "d_cagr": 1.15,
+   "d_mdd": 0.76,
+   "f": 0.76,
+   "sign_ok": true,
+   "p_dcagr_le0": 0.084,
+   "pass": false
+  }
+ },
+ "window": [
+  "2004-01",
+  "2026-08"
+ ],
+ "verdict": "기각: 네 변형 모두 f 문턱 미달 또는 부호 불일치",
+ "note_cagr_power": "272개월 dCAGR MDE 8~11%p (q036)"
+}
