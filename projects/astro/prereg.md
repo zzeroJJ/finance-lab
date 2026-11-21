@@ -33,7 +33,7 @@
 | [e358_runnable10](#e358_runnable10) | 남은 10행 복원: 흑점·항공사고·미열람 지수·해외 거래량·북교점·MC/Bayer·달력 scan·군집 회귀·R²·LODO | `29f7c75` (2026-11-21 22:41) | 완료 (측정 7행, 자기검정 3/5) | [results.md](experiments/e358_runnable10/results.md) |
 | [e359_all44_figure](#e359_all44_figure) | 후보 44건 전부를 단위별 패널 한 장에(집계, 새 추정 없음) | `8082957` (2026-11-21 22:20) | 완료 (44/44행, 자기검정 4/4) | [results.md](experiments/e359_all44_figure/results.md) |
 | [e360_split_families](#e360_split_families) | 가족평균 6행(성분 97)을 쪼개 성분별 f·σ비·승률차로 다시 적기 | `ba9e472` (2026-11-21 23:22) | 완료 (성분 97, 분해 필요 2 = e74·e129, 자기검정 4/4) | [results.md](experiments/e360_split_families/results.md) |
-| [e361_split_in_panel](#e361_split_in_panel) | 쪼갠 성분 30개(e74·e129)를 f×σ비 평면에 다시 넣어 72점으로 | `PREREG_HASH_TBD` (2026-11-21 23:26) | 실행 전 | [results.md](experiments/e361_split_in_panel/results.md) |
+| [e361_split_in_panel](#e361_split_in_panel) | 쪼갠 성분 30개(e74·e129)를 f×σ비 평면에 다시 넣어 72점으로 | `ac96657` (2026-11-21 23:26) | 완료 (72행, 자기검정 4/4, 최저점 e74:4째주월 −22.33) | [results.md](experiments/e361_split_in_panel/results.md) |
 
 ---
 
@@ -2399,6 +2399,7 @@ e360에서 가족 6개 중 "분해 필요"는 e74(폭 35.69bp, 평균배 69.8배
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: `ac96657` (2026-11-21 23:26 KST, 결과 계산 전)
+- 코드 커밋: `a6872c8` (결과 후 수정 4회: e80 f 없음, 배경 pm 누락, 축 상한, 라벨. 판정 규칙 불변)
+- 결과 커밋: `a6872c8`
+- 자기검정: 4/4 통과. 행 72·배경 67·bp 점 67, 성분 30값 e360 일치(최대 차 0.0), 신규 |f|>31.83 0개, dup 4쌍.
