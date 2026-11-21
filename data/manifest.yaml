@@ -864,3 +864,49 @@ datasets:
     unit: index_std
     frequency: weekly
     notes: "시카고 연준 NFCI의 신용 하위지수(주간). 2,914행, 값이 '.'인 행 0, 날짜 중복 0, 관측일이 전부 금요일. 표준화 지수라 0이 표본 평균, 양수가 긴축이다. 1971-01-08부터 있어 하이일드 OAS가 안 주는 2023-11 이전 구간의 신용 축으로 쓸 수 있다. NFCI 본계열(nfci_fred_w)과 같은 수집일(2026-11-16) 값이다. 계열이 매주 개정되므로 인용할 때 수집일을 함께 적는다. 요청서에 없던 계열이지만 요청 1번(하이일드 OAS 전 기간)이 FRED 제한으로 불가능해진 대체 축으로 함께 등록한다."
+  - id: e147_aviation_events_20261031
+    source: "위키백과 List of deadliest aircraft accidents and incidents 표 파싱. e147 run.py가 /tmp/e147/events.json으로 읽던 파일. 그 run.py가 수집일을 2026-10-31로 적었다. Finance-lab-Manager가 2026-11-21 22:16 KST에 /tmp에서 data/raw로 복사"
+    path: data/raw/e147_aviation_events_20261031.json
+    sha256: "3247e2943e52d078e62887c3a752e0bf7e3ece3e418a1089248a099ed771d75a"
+    period_start: 1923-12-21
+    period_end: 2026-03-23
+    timezone: UTC
+    notes: "JSON 배열 566건, 15,417 bytes. 각 원소는 [날짜, 이름, 유형] 세 칸이다. 이름 칸은 566건 전부 빈 문자열이라 위키 표 전문이 아니다. 유형은 COM 447, MIL 74, 공격 45. e147은 날짜와 유형만 쓴다. 같은 날 여러 사고는 run.py가 하루 1회로 접는다. SHA256SUMS는 D-0035로 폐기됐고 정본은 이 매니페스트다. 요청: exchange/requests/astro-bot/20261121-2225-astro-e358-data.md 1번."
+  - id: intl_ohlcv_e179_e264
+    source: "yfinance 일별 OHLCV. e358 driver.py가 /tmp/e179와 /tmp/e264에서 읽던 30파일. Finance-lab-Manager가 2026-11-21 22:16 KST에 data/raw/intl_ohlcv_e179_e264로 복사. 파일 시각은 2026-11-16 22:35~22:40"
+    path: data/raw/intl_ohlcv_e179_e264/
+    sha256: "5aa41038b3026eca0e987bc5138ef269e6354928862aca262f5292a560428240"
+    sha256_scope: "트리 해시. data/raw/intl_ohlcv_e179_e264 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 각 줄 뒤에 개행을 붙여 이은 문자열의 sha256. 파일 30개."
+    period_start: 1980-01-02
+    period_end: 2026-10-22
+    timezone: mixed
+    period_note: "구간은 30파일의 합집합이다. 가장 이른 시작은 GSPTSE 1980-01-02, 끝은 30파일 전부 2026-10-22."
+    notes: "30파일, 17,868,979 bytes. e179 17개, e264 13개. e179/BFX.csv와 e264/BFX.csv의 sha256은 둘 다 ab5f2f81045147bbb3c7dbb23718f34dda2289930aef5f7db6d7695059e74aa4라 내용 기준 시장은 29개다. e358 driver.py의 VOL 키도 29개이고 e179/BFX.csv는 그 사전에 없다. 다시 받으면 해시가 달라지므로 이 트리가 판본이다. 요청 1번."
+  - id: eph21_e336
+    source: "ephem 21:00 UT 천문 캐시. e358 driver.py가 /home/rakazo/tmp/eph21_e336.npz로 읽던 파일. Finance-lab-Manager가 2026-11-21 22:16 KST에 data/raw로 복사. 원 파일 시각 2026-11-14 01:31"
+    path: data/raw/eph21_e336.npz
+    sha256: "3cc27ddcc00cfd9562368fcd17176d36258ffef22a30b4aa7fae851df762d32c"
+    period_start: 1926-01-01
+    period_end: 2027-12-31
+    timezone: UTC
+    notes: "파생 캐시 2,982,848 bytes. 벤더 원본이 아니다. 키 10개(Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Node), 각 float64 37,255개. 1926-01-01부터 2027-12-31까지 하루 하나와 길이가 같다. 값은 황경이다. 파일을 만든 ephem 판은 파일에 없다. 지금 venv ephem은 4.2.1이고, 그 판으로 다시 만들어 이 해시와 맞는지 확인하지 않았다. 요청 1번."
+  - id: silso_sunspots_d_20261121
+    source: "SIDC SILSO 일별 흑점수 SN_d_tot_V2.0.csv, 2026-11-21 판. data/raw/silso_20261121/에 이미 있던 파일을 매니페스트에 올렸다. Finance-lab-Manager 2026-11-21 22:16 KST"
+    path: data/raw/silso_20261121/SN_d_tot_V2.0.csv
+    sha256: "28525cc0adeb43200dc8b5fd858d184cd56f669834a3701b6c34b588ae12fe51"
+    period_start: 1818-01-01
+    period_end: 2026-10-31
+    timezone: UTC
+    unit: sunspot_number_daily
+    frequency: daily
+    notes: "헤더 없음, 구분자는 세미콜론, 열 8개(연, 월, 일, 소수연도, 흑점수, 표준편차, 관측수, 확정플래그). 76,275행(1818-01-01~2026-10-31), 2,898,450 bytes. e358 driver와 같은 정의로 sp500_yahoo_1d_20261022 수익일에 얹으면 LOW 마스크가 2,512일이다(10% 분위 -55.4789). 원 결과 2,511일을 만드는 판본은 이 기계의 SN_d_tot_V2.0.csv 두 곳이 같은 해시라 없다. 월별 정본 silso_sunspots_m와 다른 파일이다. 요청 3번."
+  - id: e78_unseen_20261121
+    source: "e358이 쓴 미열람 9파일. data/raw/e78_unseen_20261121에 이미 있던 묶음. Finance-lab-Manager가 2026-11-21 22:16 KST에 매니페스트에 올렸다"
+    path: data/raw/e78_unseen_20261121/
+    sha256: "195d4ddd1007e0ea8eb9b6921fd168f1d863a4aa2f3d18b5069317f5f88504fb"
+    sha256_scope: "트리 해시. data/raw/e78_unseen_20261121 아래 파일을 상대경로 사전순으로 정렬해 sha256  상대경로 줄을 만들고 각 줄 뒤에 개행을 붙여 이은 문자열의 sha256. 파일 9개."
+    period_start: 1990-04-06
+    period_end: 2026-11-20
+    timezone: mixed
+    period_note: "8파일의 합집합은 1990-04-06(jkse)~2026-11-20이다. merv_yf.csv만 2026-10-16 하루다."
+    notes: "2열 Date,Close 9파일, 1,342,867 bytes. e358은 merv_yf.csv가 1행이라 빼고 8시장으로 쟀다. 2026-10-29 수집 9시장 원본은 이 기계에 없다. MERV로 찾은 파일은 이 1행과 e78_new9_20261113의 64행(2026-07-17~2026-10-16)뿐이다. ^MERV.BA와 MERV는 같은 계열로 인정하지 않는다. 그 티커로 다시 받는 실험은 새 사전등록이다. 요청 2번."
