@@ -1,0 +1,9 @@
+{
+  "reps": 40,
+  "boot_per_rep": 250,
+  "block": 36,
+  "false_positive_rate": 0.0,
+  "null_dsr_mean": 0.02712275175442157,
+  "null_dsr_sd": 0.10536368930862808,
+  "seed": 22001
+}
