@@ -35,12 +35,27 @@ BLOCK, NBOOT = 12, 2000
 THR = 0.05
 
 
+def month_idx(r: pd.Series) -> pd.Series:
+    r = r.copy()
+    r.index = pd.PeriodIndex(r.index, freq="M")
+    return r.groupby(level=0).last()
+
+
+def total_with_cash(card, tb: pd.Series) -> pd.Series:
+    """q046 규약: 카드 미보유분에 t-bill 수익을 더해 총수익으로 만든다."""
+    ret, wts = card
+    gross = wts.abs() if isinstance(wts, pd.Series) else wts.abs().sum(axis=1)
+    cash = (1.0 - gross).clip(lower=0.0) * tb.reindex(ret.index).fillna(0.0)
+    return ret + cash
+
+
 def mix_eq3t(tb: pd.Series) -> pd.Series:
+    """q046·q047과 같은 규약(EQ3T = 1/3 C0 + 1/3 G + 1/3 T, 카드 미보유분 t-bill)."""
     b = Q6B.monthly_books(0)
-    c0 = S.mret_daily(A.simulate(Q6B.ASSETS[["SPX", "B10"]], b["C0"], fin_mode="tb")["r"])
-    idx = c0.index
-    g = S.gold_card(tb, BP)[0].reindex(idx)
-    t = S.tsmom_card(tb, BP)[0].reindex(idx)
+    c0 = month_idx(S.mret_daily(A.simulate(Q6B.ASSETS[["SPX", "B10"]], b["C0"],
+                                           fin_mode="tb")["r"]))
+    g = month_idx(total_with_cash(S.gold_card(tb, BP), tb))
+    t = month_idx(total_with_cash(S.tsmom_card(tb, BP), tb))
     D = pd.DataFrame({"C0": c0, "G": g, "T": t}).dropna()
     return (D * (1.0 / 3.0)).sum(axis=1)
 
