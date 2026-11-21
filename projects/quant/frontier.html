@@ -291,6 +291,26 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>실측 회전율과 비용 (q051, 2004-01~2026-08, 272개월)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      무비용 수익을 뽑고 목표 비중 변화로 회전을 재서 비용을 따로 뗀다. 회전은 양방향 합계에 부과하므로
+      실거래량의 약 2배에 물리는 보수적 규약이다. 판정은 20bp에서 f = CAGR − C0 1배 ≥ 0.
+    </p>
+    <table class="corr">
+      <thead><tr><th>책</th><th class="num">연 회전</th><th class="num">편도</th>
+      <th class="num">5bp</th><th class="num">20bp</th><th class="num">50bp</th><th class="num">f</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>C0 1배</td><td class="num">3.56</td><td class="num">1.78</td><td class="num">12.60/−26.79</td><td class="num">−</td><td class="num">−</td><td class="num">기준</td><td>기준선</td></tr>
+        <tr><td>EQ3T-L ×2.086</td><td class="num">2.81</td><td class="num">1.41</td><td class="num">16.09/−24.64</td><td class="num">15.08/−26.65</td><td class="num">13.07/−30.53</td><td class="num pos">+2.48</td><td>유지</td></tr>
+        <tr><td>LB1-L ×2.086</td><td class="num">3.42</td><td class="num">1.71</td><td class="num">15.11/−27.75</td><td class="num">13.88/−29.45</td><td class="num">11.45/−32.74</td><td class="num pos">+1.28</td><td>유지</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin:8px 0 0">
+      비용 민감도 10bp당 CAGR 0.30~0.33%p. 위기 달 회전이 최대 13.7·20.5배까지 튀는 것이 남는 위험이다.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -325,7 +345,7 @@
   </div>
 
   <div class="foot">
-    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin, q048_gap_stress, q049_leg_screen, q050_conditional_leverage. 2026-11-19~21 실행. 창 끝 2026-08-31.
+    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin, q048_gap_stress, q049_leg_screen, q050_conditional_leverage, q051_turnover_cost. 2026-11-19~22 실행. 창 끝 2026-08-31.
   </div>
 </div>
 
