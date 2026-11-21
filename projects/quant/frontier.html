@@ -208,6 +208,31 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>장중 낙폭·유지증거금 (q047, 2004-01~2026-08, 배율 2.086, 조달 2.0%yr)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      월별 종가 대신 일별 장중저가로 만든 경로. SPY·TLT·GLD는 실제 저가, 원자재·달러는 종가 대체.
+      유지증거금 25%면 기초 혼합이 30.58% 빠질 때 문턱이다. 판정은 f = 30.58 − 장중 낙폭 &gt; +5%p.
+    </p>
+    <table class="corr">
+      <thead><tr><th>책</th><th class="num">기초 장중 낙폭</th><th class="num">×2.086 종가</th>
+      <th class="num">×2.086 장중</th><th class="num">증폭</th><th class="num">f</th>
+      <th class="num">증거금 비율 최저</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>EQ3T</td><td class="num neg">−11.41</td><td class="num neg">−21.77</td>
+        <td class="num neg">−24.84</td><td class="num">2.18</td><td class="num pos">+19.17</td>
+        <td class="num">45.67</td><td>채택</td></tr>
+        <tr><td>LB1</td><td class="num neg">−11.77</td><td class="num neg">−19.79</td>
+        <td class="num neg">−23.72</td><td class="num">2.02</td><td class="num pos">+18.81</td>
+        <td class="num">46.34</td><td>채택</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:11px;margin-top:8px">
+      단위 %·%p. 장중 낙폭은 종가 기준보다 3%p 안팎 깊다. 증거금 비율은 차입 잔고를 고정한
+      엄격한 경로의 최저값이고 문턱은 25다. 창 끝 2026-08-31.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -219,6 +244,7 @@
         <li>금 2/3와 TSMOM 2/3는 A3의 양 끝이고 A3는 그 사이를 채운다. 새 다리가 아니다(q042).</li>
         <li>하루짜리 평균회귀는 장중에 알파가 없다(장중 t &lt; 1). 밤사이 갭에만 있어 다음 시가 집행으로 못 잡는다(q045).</li>
         <li>18~20% 구간은 배율 2.086에서 나온다. 조달 2.0%/yr에서도 C0를 앞선다(q046).</li>
+        <li>그 배율의 장중 낙폭은 −24.8%이고 유지증거금 문턱까지 19%p 남는다(q047).</li>
         <li>3다리 책이 2다리 책을 이기는 이유는 다리 수가 아니라 배율 2.086배다. 레버리지를 뺀 같은 혼합은 9~10%다(q044).</li>
         <li>혼합의 위험은 상관이 아니라 중복이다. G와 T가 0.543, T와 E가 0.587이고 둘 다 금 또는 같은 TSMOM 규칙을 공유한다(q041).</li>
         <li>2022년을 빼면 프론티어 낙폭 우위가 사라진다. LB1 −0.81, EQ3T −4.58, R0430 −6.56 (2022 제외 ΔMDD). C4만 +3.73으로 남는다(q040).</li>
@@ -240,7 +266,7 @@
   </div>
 
   <div class="foot">
-    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region. 2026-11-19~21 실행. 창 끝 2026-08-31.
+    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin. 2026-11-19~21 실행. 창 끝 2026-08-31.
   </div>
 </div>
 
