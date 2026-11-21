@@ -116,7 +116,11 @@ def main() -> dict:
     df = load_ohlc()
     b = Q6B.monthly_books(0)
     D0 = pd.DatetimeIndex(b["m"]["D"])
-    c0 = S.mret_daily(A.simulate(Q6B.ASSETS[["SPX", "B10"]], b["C0"], fin_mode="tb")["r"])
+    # 일별 수익을 그대로 쓴다(mret_daily는 월별로 접는다)
+    c0 = A.simulate(Q6B.ASSETS[["SPX", "B10"]], b["C0"], fin_mode="tb")["r"]
+    if isinstance(c0.index, pd.PeriodIndex):
+        c0 = c0.copy()
+        c0.index = c0.index.to_timestamp()
     c0.index = pd.DatetimeIndex(c0.index)
 
     # SPX TR 일별(오버레이 수익): SPY 조정 종가가 배당 조정되어 있으므로 그대로 쓴다
