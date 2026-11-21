@@ -233,6 +233,28 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>시가 갭 스트레스 (q048, 2004-01~2026-08, 5,701거래일)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      시가 기준 증거금 비율 = (포지션 − 차입)/포지션. 배율을 진입 때 한 번만 맞추고 차입을 고정한 엄격한 조건.
+      판정은 문턱 25%까지 여유 &gt; +5%p.
+    </p>
+    <table class="corr">
+      <thead><tr><th>책</th><th class="num">최저 비율%</th><th class="num">25% 미만</th>
+      <th class="num">최악 시가 갭</th><th class="num">f</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>EQ3T ×2.086</td><td class="num">46.54</td><td class="num">0일</td>
+        <td class="num">−2.59</td><td class="num pos">+21.54</td><td>채택</td></tr>
+        <tr><td>LB1 ×2.086</td><td class="num">47.60</td><td class="num">0일</td>
+        <td class="num">−2.37</td><td class="num pos">+22.60</td><td>채택</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin:10px 0 0">
+      하루에 기초 혼합이 −30.5% 빠져야 문턱이다. 1987-10-19(−20.5%) 가정에서도 34.51로 문턱 위.
+      운용 규칙은 <code>knowledge/execution_spec.md</code>. 창 끝 2026-08-31.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -245,6 +267,7 @@
         <li>하루짜리 평균회귀는 장중에 알파가 없다(장중 t &lt; 1). 밤사이 갭에만 있어 다음 시가 집행으로 못 잡는다(q045).</li>
         <li>18~20% 구간은 배율 2.086에서 나온다. 조달 2.0%/yr에서도 C0를 앞선다(q046).</li>
         <li>그 배율의 장중 낙폭은 −24.8%이고 유지증거금 문턱까지 19%p 남는다(q047).</li>
+        <li>시가 갭으로도 문턱에 닿지 않는다. 최저 증거금 비율 46.5%이고 25% 미만 날은 0일이다(q048).</li>
         <li>3다리 책이 2다리 책을 이기는 이유는 다리 수가 아니라 배율 2.086배다. 레버리지를 뺀 같은 혼합은 9~10%다(q044).</li>
         <li>혼합의 위험은 상관이 아니라 중복이다. G와 T가 0.543, T와 E가 0.587이고 둘 다 금 또는 같은 TSMOM 규칙을 공유한다(q041).</li>
         <li>2022년을 빼면 프론티어 낙폭 우위가 사라진다. LB1 −0.81, EQ3T −4.58, R0430 −6.56 (2022 제외 ΔMDD). C4만 +3.73으로 남는다(q040).</li>
@@ -266,7 +289,7 @@
   </div>
 
   <div class="foot">
-    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin. 2026-11-19~21 실행. 창 끝 2026-08-31.
+    자료: finance-lab/projects/quant/experiments/q037_pareto_frontier, q038_variant_frontier, q039_frontier_stability, q040_year_dependence, q041_sleeve_correlation, q042_sleeve_redundancy, q043_credit_sleeve, q044_single_sleeve, q045_intraday_reversion, q046_leverage_region, q047_intraday_margin, q048_gap_stress. 2026-11-19~21 실행. 창 끝 2026-08-31.
   </div>
 </div>
 
