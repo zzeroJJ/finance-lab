@@ -105,3 +105,7 @@ python precheck.py       # 구조 통계만 (수익 평균 미계산)
 python selftest_C011.py  # 주입 회수 + 귀무 위양성률
 python pboot_fix.py      # p_boot 중심 정정
 ```
+
+## [사후 기록] p_boot 정의 정정 (2026-11-21)
+
+`p_boot`이 평균을 빼지 않은 블록 부트스트랩이라 구조적으로 0.5 근처가 됐고 `p_main`이 부풀었다. C005 §4 정의로 다시 계산한 `p_main`은 0.638(기존 0.640)이다. 문턱(.05)과 판정은 그대로 FAIL이다. 근거: `log/coin-bot/2026-11-21-pboot-correction.md`.

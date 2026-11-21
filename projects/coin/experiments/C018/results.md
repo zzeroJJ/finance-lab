@@ -74,3 +74,7 @@ cd projects/coin/experiments/C018
 python run.py          # result.json, book_daily.csv, selftest.txt
 python selftest_fix.py # 주입 검정 정정
 ```
+
+## [사후 기록] p_boot 정의 정정 (2026-11-21)
+
+`p_boot`이 평균을 빼지 않은 블록 부트스트랩이라 구조적으로 0.5 근처가 됐고 `p_main`이 부풀었다. C005 §4 정의로 다시 계산한 `p_main`은 0.369(기존 0.502)이다. 문턱(.05)과 판정은 그대로 FAIL이다. 근거: `log/coin-bot/2026-11-21-pboot-correction.md`.
