@@ -1,0 +1,42 @@
+{
+ "SOXL": {
+  "prem_mean_bp": 4.29,
+  "prem_sd_bp": 11.0,
+  "prem_min_bp": -28.6,
+  "prem_max_bp": 49.9,
+  "corr": 0.9999,
+  "n": 138
+ },
+ "SNDK": {
+  "prem_mean_bp": 0.6,
+  "prem_sd_bp": 17.2,
+  "prem_min_bp": -123.6,
+  "prem_max_bp": 32.2,
+  "corr": 0.9998,
+  "n": 164
+ },
+ "GOOGL": {
+  "prem_mean_bp": 5.24,
+  "prem_sd_bp": 6.8,
+  "prem_min_bp": -30.3,
+  "prem_max_bp": 17.1,
+  "corr": 0.9993,
+  "n": 138
+ },
+ "INTC": {
+  "prem_mean_bp": 2.79,
+  "prem_sd_bp": 18.8,
+  "prem_min_bp": -156.9,
+  "prem_max_bp": 27.8,
+  "corr": 0.9989,
+  "n": 152
+ },
+ "NVDA": {
+  "prem_mean_bp": 2.37,
+  "prem_sd_bp": 12.2,
+  "prem_min_bp": -105.2,
+  "prem_max_bp": 27.3,
+  "corr": 0.9985,
+  "n": 164
+ }
+}
