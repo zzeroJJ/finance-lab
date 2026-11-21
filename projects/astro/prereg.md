@@ -31,7 +31,7 @@
 | [e356_candidates_two_axes](#e356_candidates_two_axes) | 후보 44건을 f·σ비·승률차 한 표로(21행 재계산, 23행 사유) | `4254af6` (2026-11-20 22:41) | 완료 (자기검정 4/4, 21+23=44) | [results.md](experiments/e356_candidates_two_axes/results.md) |
 | [e357_candidates_rest23](#e357_candidates_rest23) | 남은 23행을 계열 그대로 재기(13행 재계산, 10행 사유) — 44건 완성 | `51413a9` (2026-11-20 23:58) | 완료 (재현 10, 불일치 1, 계열 다름 1) | [results.md](experiments/e357_candidates_rest23/results.md) |
 | [e358_runnable10](#e358_runnable10) | 남은 10행 복원: 흑점·항공사고·미열람 지수·해외 거래량·북교점·MC/Bayer·달력 scan·군집 회귀·R²·LODO | `29f7c75` (2026-11-21 22:41) | 완료 (측정 7행, 자기검정 3/5) | [results.md](experiments/e358_runnable10/results.md) |
-| [e359_all44_figure](#e359_all44_figure) | 후보 44건 전부를 단위별 패널 한 장에(집계, 새 추정 없음) | `PREREG_HASH_TBD` (2026-11-21 22:20) | 실행 전 | [results.md](experiments/e359_all44_figure/results.md) |
+| [e359_all44_figure](#e359_all44_figure) | 후보 44건 전부를 단위별 패널 한 장에(집계, 새 추정 없음) | `8082957` (2026-11-21 22:20) | 완료 (44/44행, 자기검정 4/4) | [results.md](experiments/e359_all44_figure/results.md) |
 
 ---
 
@@ -2266,6 +2266,6 @@ e356이 21행, e357이 13행, e358이 10행을 쟀다. 세 표는 서로 다른 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
+- 사전등록 커밋: 8082957 (2026-11-21 22:20 KST, 결과 계산 전)
 - 코드 커밋: CODE_HASH_TBD
 - 결과 커밋: RESULT_HASH_TBD
