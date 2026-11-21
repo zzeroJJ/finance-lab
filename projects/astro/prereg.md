@@ -30,7 +30,7 @@
 | [e355_holm_dedup](#e355_holm_dedup) | 중복 마스크 병합 뒤 Holm m 재계산(e336 판정 유지 여부) | `a9b9558` (2026-11-20 16:31) | 완료 (등급 변경 0, m 488→466) | [results.md](experiments/e355_holm_dedup/results.md) |
 | [e356_candidates_two_axes](#e356_candidates_two_axes) | 후보 44건을 f·σ비·승률차 한 표로(21행 재계산, 23행 사유) | `4254af6` (2026-11-20 22:41) | 완료 (자기검정 4/4, 21+23=44) | [results.md](experiments/e356_candidates_two_axes/results.md) |
 | [e357_candidates_rest23](#e357_candidates_rest23) | 남은 23행을 계열 그대로 재기(13행 재계산, 10행 사유) — 44건 완성 | `51413a9` (2026-11-20 23:58) | 완료 (재현 10, 불일치 1, 계열 다름 1) | [results.md](experiments/e357_candidates_rest23/results.md) |
-| [e358_runnable10](#e358_runnable10) | 남은 10행 복원: 흑점·항공사고·미열람 지수·해외 거래량·북교점·MC/Bayer·달력 scan·군집 회귀·R²·LODO | `PREREG_HASH_TBD` (2026-11-21 22:41) | 실행 전 | [results.md](experiments/e358_runnable10/results.md) |
+| [e358_runnable10](#e358_runnable10) | 남은 10행 복원: 흑점·항공사고·미열람 지수·해외 거래량·북교점·MC/Bayer·달력 scan·군집 회귀·R²·LODO | `29f7c75` (2026-11-21 22:41) | 완료 (측정 7행, 자기검정 3/5) | [results.md](experiments/e358_runnable10/results.md) |
 
 ---
 
@@ -2197,6 +2197,9 @@ e356은 44건 중 21행을 S&P 하나로 쟀고, e357이 13행을 더 쟀다. �
 
 ### 7. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
+- 사전등록 커밋: 29f7c75 (2026-11-21 22:41 KST, 결과 계산 전)
+- 코드 커밋: CODE_HASH_TBD (결과 전 수정 2회: ephem 날짜 변환, f 단위 중복 곱 제거 — 판정 규칙 불변)
 - 결과 커밋: RESULT_HASH_TBD
+- 실행: driver.py 63초, 자기검정 63초
+- 판정: 측정 7행(문턱 7 이상) → 성공. 자기검정은 (a) e72 LOW 2,512≠2,511, (e) e264 29≠30 두 건 불일치
+- 불일치 사유: (a) SILSO 2026-11-21 판본이 옛 판본과 1일 다르다. (e) 원 코드 INTL_VOL 키가 29개인데 사전등록에 docstring의 30을 적었다
