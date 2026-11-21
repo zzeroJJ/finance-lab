@@ -61,6 +61,22 @@ datasets:
     period_end: 2026-11-12
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
+  - id: aave_usdt_apy_1d
+    source: "DeFiLlama yields chart API, Aave v3 Ethereum USDT 공급 APY (pool f981a304)"
+    path: data/raw/aave_usdt_apy_1d.csv
+    sha256: "-"
+    period_start: 2023-02-13
+    period_end: 2026-11-21
+    timezone: UTC
+    notes: "연율 %. 일별. Binance Earn 이자 이력은 공개 API가 없어 대용으로 쓴다."
+  - id: binance_token_stocks_1d
+    source: "Binance spot klines, 토큰화 주식 10종(TSLABUSDT 등)"
+    path: data/raw/binance_token_stocks/
+    sha256: "-"
+    period_start: 2026-06-11
+    period_end: 2026-11-21
+    timezone: UTC
+    notes: "2026-06-11 상장. 81~164일. 델타중립 캐리 검토용. 일 거래대금 0.3~20.5M달러."
   - id: binance_quarterly_btcusdt_1d
     source: "Binance USDⓈ-M fapi klines, BTCUSDT 분기물 25계약 (210326~270326)"
     path: data/raw/binance_quarterly/
