@@ -2267,5 +2267,5 @@ e356이 21행, e357이 13행, e358이 10행을 쟀다. 세 표는 서로 다른 
 ### 8. 실행 기록
 
 - 사전등록 커밋: 8082957 (2026-11-21 22:20 KST, 결과 계산 전)
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 코드 커밋: cc81acb (driver.py, 결과 전 수정 5회: 중복 표시·눈금·라벨·캡션)
+- 결과 커밋: cc81acb (results.md·all44.png·table44_all.md·result.json)
