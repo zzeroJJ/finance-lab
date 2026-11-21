@@ -1,0 +1,41 @@
+{
+ "exp": "q048_gap_stress",
+ "prereg": "93c1ac2",
+ "lev": 2.086,
+ "spread": 0.02,
+ "mm": 0.25,
+ "d_star": 30.58,
+ "books": {
+  "EQ3T": {
+   "days": 5701,
+   "margin_min_pct": 46.54,
+   "margin_min_date": "2005-03-21",
+   "days_below_25": 0,
+   "days_below_30": 0,
+   "f": 21.54,
+   "worst_gap_pct": -2.59,
+   "worst_gap_date": "2009-11-27",
+   "gap_eq_10pct_days": 0,
+   "verdict": "채택: 여유 > 5%p",
+   "breach_single_drop_pct": 30.5
+  },
+  "LB1": {
+   "days": 5701,
+   "margin_min_pct": 47.6,
+   "margin_min_date": "2004-12-17",
+   "days_below_25": 0,
+   "days_below_30": 0,
+   "f": 22.6,
+   "worst_gap_pct": -2.37,
+   "worst_gap_date": "2009-11-27",
+   "gap_eq_10pct_days": 0,
+   "verdict": "채택: 여유 > 5%p",
+   "breach_single_drop_pct": 31.5
+  }
+ },
+ "named_stress": {
+  "1987-10-19": 34.51,
+  "2008-10-15": 42.79,
+  "2020-03-16": 40.84
+ }
+}
