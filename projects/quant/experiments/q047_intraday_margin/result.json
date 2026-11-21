@@ -1,0 +1,56 @@
+{
+ "d_star": 30.58,
+ "lev": 2.086,
+ "spread": 0.02,
+ "mm": 0.25,
+ "books": {
+  "EQ3T": {
+   "L1.000_s0.004": {
+    "close_mdd": -10.72,
+    "intra_mdd": -11.41
+   },
+   "L1.000_s0.02": {
+    "close_mdd": -10.72,
+    "intra_mdd": -11.41
+   },
+   "L2.086_s0.004": {
+    "close_mdd": -21.65,
+    "intra_mdd": -24.05
+   },
+   "L2.086_s0.02": {
+    "close_mdd": -21.77,
+    "intra_mdd": -24.84
+   },
+   "amplify_ratio": 2.177,
+   "underlying_intra_dd": 11.41,
+   "f": 19.17,
+   "verdict": "채택: 여유 > 5%p",
+   "margin_no_rebal_min": 45.67,
+   "margin_call_days": 0
+  },
+  "LB1": {
+   "L1.000_s0.004": {
+    "close_mdd": -9.68,
+    "intra_mdd": -11.77
+   },
+   "L1.000_s0.02": {
+    "close_mdd": -9.68,
+    "intra_mdd": -11.77
+   },
+   "L2.086_s0.004": {
+    "close_mdd": -19.68,
+    "intra_mdd": -23.6
+   },
+   "L2.086_s0.02": {
+    "close_mdd": -19.79,
+    "intra_mdd": -23.72
+   },
+   "amplify_ratio": 2.015,
+   "underlying_intra_dd": 11.77,
+   "f": 18.81,
+   "verdict": "채택: 여유 > 5%p",
+   "margin_no_rebal_min": 46.34,
+   "margin_call_days": 0
+  }
+ }
+}
