@@ -1,0 +1,60 @@
+{
+ "inject_0": {
+  "b_ann": 0.0,
+  "cagr": 0.0,
+  "mdd": 0.0,
+  "sr_m": NaN
+ },
+ "inject_5": {
+  "b_ann": 0.05,
+  "cagr": 0.0444,
+  "mdd": -0.0533,
+  "sr_m": 1.403
+ },
+ "inject_10": {
+  "b_ann": 0.1,
+  "cagr": 0.1743,
+  "mdd": -0.0835,
+  "sr_m": 2.577
+ },
+ "placebo": {
+  "reps": 60,
+  "fp_rate": 0.15
+ },
+ "vs_c020": {
+  "n": 2106,
+  "start": "2021-02-03",
+  "end": "2026-11-11",
+  "corr_daily": 0.405,
+  "corr_monthly": 0.801,
+  "binance_cagr": 0.062,
+  "deribit_cagr": 0.0602
+ },
+ "synthetic_recovery": {
+  "syn_0": {
+   "theory_sum": 0.0,
+   "got_cagr": 0.0,
+   "got_mean_daily_bp": 0.0,
+   "cost_ann": 0.0
+  },
+  "syn_5": {
+   "theory_sum": 0.144,
+   "got_cagr": 0.0252,
+   "got_mean_daily_bp": 0.68,
+   "cost_ann": 0.0001
+  },
+  "syn_10": {
+   "theory_sum": 0.5759,
+   "got_cagr": 0.1046,
+   "got_mean_daily_bp": 2.73,
+   "cost_ann": 0.0002
+  },
+  "syn_20": {
+   "theory_sum": 1.1518,
+   "got_cagr": 0.2204,
+   "got_mean_daily_bp": 5.46,
+   "cost_ann": 0.0002
+  }
+ },
+ "synthetic_note": "앞 inject_* 는 실제 자료 위에 주입해 실제 베이시스가 섞였다(해석 주의). 합성은 Fret = Sret - b/365 로 두어 이론 손익이 f·b/365 가 된다."
+}

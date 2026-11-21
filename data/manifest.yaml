@@ -61,6 +61,14 @@ datasets:
     period_end: 2026-11-12
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
+  - id: binance_quarterly_btcusdt_1d
+    source: "Binance USDⓈ-M fapi klines, BTCUSDT 분기물 25계약 (210326~270326)"
+    path: data/raw/binance_quarterly/
+    sha256: "-"
+    period_start: 2021-02-03
+    period_end: 2026-11-21
+    timezone: UTC
+    notes: "계약별 CSV(date,open,high,low,close,volume,qv). 라벨 D 종가가 현물 일봉과 같은 시각이라 시계 이동 없음. 만기일까지만 절단. _contracts.csv에 만기·봉 수."
   - id: deribit_quarterly_btc_1d
     source: "Deribit public get_tradingview_chart_data, BTC 분기물 25개 (BTC-25DEC20 ~ BTC-25DEC26)"
     path: data/raw/deribit_quarterly/
