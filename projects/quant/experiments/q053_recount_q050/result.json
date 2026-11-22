@@ -1,0 +1,207 @@
+{
+ "baseline": {
+  "full": {
+   "cagr": 15.55,
+   "mdd": -27.19,
+   "sharpe": 0.897,
+   "vol": 15.59,
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08"
+  },
+  "H1": {
+   "cagr": 17.62,
+   "mdd": -24.0,
+   "sharpe": 0.993,
+   "vol": 16.4,
+   "months": 136,
+   "start": "2004-01",
+   "end": "2015-04"
+  },
+  "H2": {
+   "cagr": 13.52,
+   "mdd": -27.19,
+   "sharpe": 0.792,
+   "vol": 14.77,
+   "months": 136,
+   "start": "2015-05",
+   "end": "2026-08"
+  }
+ },
+ "variants": {
+  "trend": {
+   "full": {
+    "cagr": 16.68,
+    "mdd": -26.38,
+    "sharpe": 0.932,
+    "vol": 16.15,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 19.24,
+    "mdd": -12.13,
+    "sharpe": 1.108,
+    "vol": 15.86,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": 1.62,
+    "d_mdd": 11.87
+   },
+   "H2": {
+    "cagr": 14.18,
+    "mdd": -26.38,
+    "sharpe": 0.762,
+    "vol": 16.46,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 0.66,
+    "d_mdd": 0.81
+   },
+   "mean_L": 2.169,
+   "k": 0.962,
+   "share_high": 0.779,
+   "d_cagr": 1.13,
+   "d_mdd": 0.81,
+   "sign_ok": true,
+   "p_dcagr_le0": 0.1115,
+   "p_dmdd_le0": 0.294,
+   "boot_median_dmdd": 2.66
+  },
+  "vol": {
+   "full": {
+    "cagr": 15.22,
+    "mdd": -22.91,
+    "sharpe": 0.894,
+    "vol": 15.28,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 14.59,
+    "mdd": -14.43,
+    "sharpe": 1.071,
+    "vol": 12.2,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": -3.03,
+    "d_mdd": 9.57
+   },
+   "H2": {
+    "cagr": 15.85,
+    "mdd": -22.91,
+    "sharpe": 0.797,
+    "vol": 17.89,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 2.33,
+    "d_mdd": 4.28
+   },
+   "mean_L": 1.629,
+   "k": 1.281,
+   "share_high": 0.419,
+   "d_cagr": -0.33,
+   "d_mdd": 4.28,
+   "sign_ok": false,
+   "p_dcagr_le0": 0.5765,
+   "p_dmdd_le0": 0.474,
+   "boot_median_dmdd": 0.55
+  },
+  "and": {
+   "full": {
+    "cagr": 15.15,
+    "mdd": -23.89,
+    "sharpe": 0.876,
+    "vol": 15.58,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 14.97,
+    "mdd": -14.98,
+    "sharpe": 1.065,
+    "vol": 12.63,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": -2.65,
+    "d_mdd": 9.02
+   },
+   "H2": {
+    "cagr": 15.34,
+    "mdd": -23.89,
+    "sharpe": 0.765,
+    "vol": 18.11,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 1.82,
+    "d_mdd": 3.3
+   },
+   "mean_L": 1.574,
+   "k": 1.326,
+   "share_high": 0.382,
+   "d_cagr": -0.4,
+   "d_mdd": 3.3,
+   "sign_ok": false,
+   "p_dcagr_le0": 0.5875,
+   "p_dmdd_le0": 0.478,
+   "boot_median_dmdd": 0.28
+  },
+  "or": {
+   "full": {
+    "cagr": 16.7,
+    "mdd": -25.62,
+    "sharpe": 0.948,
+    "vol": 15.86,
+    "months": 272,
+    "start": "2004-01",
+    "end": "2026-08"
+   },
+   "H1": {
+    "cagr": 18.86,
+    "mdd": -11.83,
+    "sharpe": 1.111,
+    "vol": 15.46,
+    "months": 136,
+    "start": "2004-01",
+    "end": "2015-04",
+    "d_cagr": 1.24,
+    "d_mdd": 12.17
+   },
+   "H2": {
+    "cagr": 14.59,
+    "mdd": -25.62,
+    "sharpe": 0.791,
+    "vol": 16.28,
+    "months": 136,
+    "start": "2015-05",
+    "end": "2026-08",
+    "d_cagr": 1.07,
+    "d_mdd": 1.57
+   },
+   "mean_L": 2.224,
+   "k": 0.938,
+   "share_high": 0.816,
+   "d_cagr": 1.15,
+   "d_mdd": 1.57,
+   "sign_ok": true,
+   "p_dcagr_le0": 0.0835,
+   "p_dmdd_le0": 0.282,
+   "boot_median_dmdd": 2.94
+  }
+ },
+ "window": [
+  "2004-01",
+  "2026-08"
+ ],
+ "note": "사후 재계산, 판정 불변",
+ "verdict": "사후 재계산. q050의 기각 유지. 새 판정 없음."
+}
