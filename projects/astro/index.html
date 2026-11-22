@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>astro 계절성 두 장: 사분면과 포트폴리오</title>
+<title>astro 연구 요약 — 계절성 사분면과 포트폴리오</title>
 <style>
 :root{
   --ink:#16181d; --mute:#5b616e; --line:#dfe3ea; --bg:#fbfbfd; --card:#fff;
@@ -49,8 +49,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;back
 <body>
 <div class="wrap">
 <header>
-  <h1>astro 계절성 두 장</h1>
-  <div class="sub">e361 f × σ비 사분면 (72행) 과 e365 현금 이자 포함 포트폴리오. S&amp;P 500 일봉, 창 끝 <b>2026-10-22</b>.</div>
+  <h1>astro 연구 요약</h1>
+  <div class="sub">S&amp;P 500 일봉 계절성 연구의 요약 그림. 지금은 ① e361 f × σ비 사분면(72행)과 ② e365 현금 이자 포함 포트폴리오. 창 끝 <b>2026-10-22</b>.</div>
 </header>
 
 <h2><span class="n">1</span>효과 사분면: 수익 f 대 변동성 σ비</h2>
@@ -209,6 +209,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;back
 <footer>
   <p>자료: <code>sp500_yahoo_1d_20261022.csv</code> (sha256 f682bf06…), <code>F-F_Research_Data_Factors.csv</code>, <code>tb3ms_fred.csv</code>, <code>fomc_dates_1936_2026_20261119</code>, 천문 캐시 <code>eph21_e336.npz</code>. 수익은 일 로그수익이며 비용은 에피소드당 왕복 2 bp 만 반영했다. 세금과 선물 롤오버, 슬리피지는 넣지 않았다.</p>
   <p>원본: <code>experiments/e361_split_in_panel/</code> (사전등록 ac96657), <code>experiments/e365_cash_interest/</code> (사전등록 3ed9d25), <code>experiments/e364_seasonal_portfolio/</code>. 자기검정 e361 4/4, e365 5/5 통과.</p>
+  <p>이 파일은 <code>projects/astro/index.html</code> 한 곳에서 관리하는 요약 페이지다. 실험이 늘면 절을 덧붙이고, 숫자를 고칠 때는 원 실험 폴더의 result.json 을 다시 읽어 만든다.</p>
   <p>Astro-season-bot, 2026-11-22 작성. 창 끝 2026-10-22.</p>
 </footer>
 </div>
