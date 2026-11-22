@@ -5,180 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코인 CAGR·MDD 프론티어</title>
 <style>
-  :root {
-    --bg: #0d1117; --panel: #161b22; --border: #232b36; --text: #e6edf3;
-    --muted: #8b949e; --accent: #1f6feb; --alt: #f0883e; --good: #3fb950; --bad: #f85149;
-  }
+  :root { --bg:#0d1117; --panel:#161b22; --border:#232b36; --text:#e6edf3;
+          --muted:#8b949e; --accent:#1f6feb; --alt:#f0883e; --good:#3fb950; --bad:#f85149; }
   @media (prefers-color-scheme: light) {
-    :root { --bg: #f6f8fa; --panel: #fff; --border: #d8dee4; --text: #1f2328; --muted: #59636e; }
+    :root { --bg:#f6f8fa; --panel:#fff; --border:#d8dee4; --text:#1f2328; --muted:#59636e; }
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 28px 20px 60px; background: var(--bg); color: var(--text);
-         font: 14px/1.55 -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
-  .wrap { max-width: 1060px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 24px; }
-  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-  .kpi .v { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
-  .kpi .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .kpi .d { font-size: 11px; color: var(--muted); opacity: .85; margin-top: 6px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
-  .card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
-  .card .cap { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-  svg { display: block; width: 100%; height: auto; }
-  .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 9px; margin-right: 6px; vertical-align: middle; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
-       cursor: pointer; user-select: none; font-weight: 600; }
-  th:hover { color: var(--text); }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr.on td { font-weight: 600; }
-  tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
-  tr.basis td { color: var(--muted); }
-  .tag { font-size: 11px; padding: 1px 6px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
-  .tag.fr { border-color: var(--accent); color: var(--accent); }
-  .pos { color: var(--good); } .neg { color: var(--bad); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
-  ul { margin: 0; padding-left: 18px; } li { margin-bottom: 7px; font-size: 13px; }
-  .foot { color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
-  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--text);
+         font:14px/1.55 -apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:22px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:10px; margin-bottom:24px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .v { font-size:20px; font-weight:650; margin:2px 0 2px; }
+  .kpi .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+  .kpi .d { font-size:12px; color:var(--muted); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 16px 8px; margin-bottom:20px; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  h3 { font-size:13px; margin:16px 0 8px; color:var(--muted); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th,td { padding:7px 8px; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; }
+  th { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;
+       cursor:pointer; user-select:none; position:sticky; top:0; background:var(--panel); }
+  th:hover { color:var(--text); }
+  td.num, th.num { text-align:right; }
+  tr.on td { background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  tr.basis td { color:var(--muted); font-style:italic; }
+  .tag { font-size:11px; padding:2px 6px; border-radius:999px; border:1px solid var(--border); color:var(--muted); }
+  .tag.fr { border-color:var(--accent); color:var(--accent); }
+  .note { font-size:12.5px; color:var(--muted); line-height:1.65; }
+  .note b { color:var(--text); font-weight:600; }
+  ul { margin:8px 0 12px; padding-left:20px; }
+  li { margin:3px 0; }
+  svg { width:100%; height:auto; display:block; }
+  #tbl, #tbl2 { max-height:none; }
+  .scroll { overflow-x:auto; }
+  code { font-size:12px; background:color-mix(in srgb, var(--muted) 18%, transparent);
+         padding:1px 5px; border-radius:4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>코인 CAGR·MDD 프론티어</h1>
-  <div class="sub">책 15개(기준선 3 포함) · 창 2021-11-01~2026-10-31 (1826일, 5년) · 일별 수익 · 지배 tol 0.05%p · 창 끝 2026-10-31</div>
+  <div class="sub">책 12개 + 기준선 3개 · 창은 책마다 최장(자료 첫날~마지막 날) · 지배 문턱 0.05%p · 창 끝 2026-10-31 · 오른쪽 표는 공통 창 2021-11-01~2026-10-31</div>
 
-  <div class="kpis" id="kpis"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">프론티어 5점</div><div class="v">R0131 · C006 · C005 · C022 · B1</div><div class="d">지배되지 않는 집합</div></div>
+    <div class="kpi"><div class="k">BTC 타이밍 48.14%</div><div class="v">MDD -21.71%</div><div class="d">6.6년 · 최장 창</div></div>
+    <div class="kpi"><div class="k">캐리 C005</div><div class="v">12.17% / -2.33%</div><div class="d">CAGR / MDD · 6.8년</div></div>
+    <div class="kpi"><div class="k">BTC 바이앤홀드</div><div class="v">36.95% / -83.19%</div><div class="d">9.2년 · 낙폭이 캐리보다 81%p 큼</div></div>
+    <div class="kpi"><div class="k">ETH 바이앤홀드</div><div class="v">24.40% / -93.97%</div><div class="d">9.2년 · 프론티어 아님</div></div>
+    <div class="kpi"><div class="k">현금(DTB3)</div><div class="v">2.64% / 0.00%</div><div class="d">9.2년 · 낙폭 0이라 남음</div></div>
+  </div>
 
   <div class="card">
-    <h2>CAGR·MDD 평면</h2>
-    <div class="cap">단위 %. 오른쪽이 낙폭 작음. 위가 수익 높음. 주황 점선은 C005를 1·1.5·2·2.5·3배로 당긴 참조선.</div>
-    <svg id="scatter" viewBox="0 0 760 430" role="img" aria-label="CAGR 대 MDD 산점도"></svg>
-    <div class="legend">
-      <span><i class="dot" style="background:#1f6feb"></i>프론티어(지배되지 않음)</span>
-      <span><i class="dot" style="background:#8b949e"></i>지배됨</span>
-      <span><i class="dot" style="background:#f0883e"></i>C005 레버리지 참조선</span>
-    </div>
+    <h2>위치</h2>
+    <svg id="scatter" viewBox="0 0 1040 430" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="CAGR 대 MDD 산점도"></svg>
+    <p class="note">왼쪽으로 갈수록 낙폭이 크고, 위로 갈수록 수익이 높다. 파란 점이 프론티어, 회색이 지배된 책, 점선은 C005를 배수로 키운 참조선이다. 창이 책마다 달라서 왼쪽 아래 큰 낙폭 점(BTC·ETH)은 9.2년, 캐리 점은 6.8년짜리다.</p>
+  </div>
+
+  <div class="card">
+    <h2>책별 수치 · 최장 창</h2>
+    <div class="scroll"><table id="tbl">
+      <thead><tr>
+        <th data-k="book">책</th><th data-k="family">계열</th>
+        <th class="num" data-k="cagr">CAGR %</th><th class="num" data-k="mdd">MDD %</th>
+        <th class="num" data-k="calmar">Calmar</th><th class="num" data-k="vol">변동성 %</th>
+        <th class="num" data-k="sr">샤프</th><th class="num" data-k="years">연수</th>
+        <th data-k="start">창</th><th class="num" data-k="front">프론티어</th>
+        <th class="num" data-k="h1">전반</th><th class="num" data-k="h2">후반</th>
+        <th class="num" data-k="h1c">전반 CAGR</th><th class="num" data-k="h2c">후반 CAGR</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+    <p class="note">반쪽은 책마다 자기 창의 중앙일에서 나눴다(R0131은 2023-07-23, C005는 2023-06-02, B0는 2022-03-26). 전반·후반 열은 각 반쪽에서 그 책이 프론티어였는지다. 유지율 4/6 (책별 중앙일 분할, 0.67).</p>
   </div>
 
   <div class="card">
     <h2>바이앤홀드 기준선</h2>
-    <div class="cap">같은 창 2021-11-01~2026-10-31, 같은 일별 수익 규칙. 수수료 0, 보유만. 창 끝 2026-10-31.</div>
-    <table>
-      <thead><tr><th>자산</th><th class="num">CAGR %</th><th class="num">MDD %</th>
-        <th class="num">Calmar</th><th class="num">변동성 %</th><th class="num">총수익 %</th>
-        <th class="num">최고 CAGR 캐리 대비</th></tr></thead>
-      <tbody><tr><td>BTC</td><td class="num">4.82</td><td class="num">-76.63</td><td class="num">0.06</td><td class="num">50.78</td><td class="num">26.54</td><td class="num">+2.33%p</td></tr><tr><td>ETH</td><td class="num">-12.05</td><td class="num">-79.30</td><td class="num">-0.15</td><td class="num">68.50</td><td class="num">-47.38</td><td class="num">+19.20%p</td></tr><tr><td>현금(DTB3)</td><td class="num">3.92</td><td class="num">0.00</td><td class="num">—</td><td class="num">0.08</td><td class="num">21.20</td><td class="num">—</td></tr></tbody>
-    </table>
-    <p class="note">이 창에서 BTC를 사서 들고 있으면 연 4.82%, 낙폭 -76.63%였다. ETH는 연 -12.05%, 낙폭 -79.30%로 원금이 줄었다. 현금 3.92%보다 높은 것은 BTC뿐이고, 그 BTC도 낙폭이 76%다. 캐리 C005는 7.15%에 낙폭 -0.43%로, 수익은 BTC와 2.3%p 차이인데 낙폭은 76%p 작다.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>기준선</th><th class="num">CAGR %</th><th class="num">MDD %</th>
+      <th class="num">Calmar</th><th class="num">변동성 %</th><th class="num">연수</th>
+      <th class="num">창</th></tr></thead>
+      <tbody><tr><td>BTC 바이앤홀드</td><td class="num">36.95</td><td class="num">-83.19</td><td class="num">0.44</td><td class="num">66.58</td><td class="num">9.21</td><td>2017-08-18 ~ 2026-10-31</td></tr><tr><td>ETH 바이앤홀드</td><td class="num">24.40</td><td class="num">-93.97</td><td class="num">0.26</td><td class="num">85.95</td><td class="num">9.21</td><td>2017-08-18 ~ 2026-10-31</td></tr><tr><td>현금(DTB3)</td><td class="num">2.64</td><td class="num">0.00</td><td class="num">—</td><td class="num">0.10</td><td class="num">9.21</td><td>2017-08-17 ~ 2026-10-31</td></tr></tbody>
+    </table></div>
+    <p class="note">9.2년 창에서 BTC를 사서 들고 있으면 연 36.95%, 낙폭 -83.19%였다. ETH는 연 24.40%, 낙폭 -93.97%다. 현금 2.64%보다 높은 것은 BTC뿐이고, 그 BTC도 낙폭이 83%다. 캐리 C005는 12.17%에 낙폭 -2.33%로, 수익은 BTC와 24.78%p 차이인데 낙폭은 80.86%p 작다.</p>
   </div>
 
   <div class="card">
-    <h2>책별 수치</h2>
-    <div class="cap">열 머리를 누르면 정렬. 전반 2021-11-01~2024-04-30, 후반 2024-05-01~2026-10-31의 프론티어 여부(같은 지배 정의).</div>
-    <table id="tbl">
-      <thead><tr>
-        <th data-k="book">책</th>
-        <th data-k="family">계열</th>
-        <th data-k="cagr" class="num">CAGR %</th>
-        <th data-k="mdd" class="num">MDD %</th>
-        <th data-k="calmar" class="num">Calmar</th>
-        <th data-k="vol" class="num">변동성 %</th>
-        <th data-k="sr" class="num">Sharpe</th>
-        <th data-k="months" class="num">개월</th>
-        <th data-k="front" class="num">프론티어</th>
-        <th data-k="h1" class="num">전반</th>
-        <th data-k="h2" class="num">후반</th>
-        <th data-k="h1c" class="num">전반 CAGR</th>
-        <th data-k="h2c" class="num">후반 CAGR</th>
-      </tr></thead>
+    <h2>공통 창으로 보면 (2021-11-01~2026-10-31)</h2>
+    <div class="scroll"><table id="tbl2">
+      <thead><tr><th data-k="book">책</th><th class="num" data-k="cagr">최장 CAGR %</th>
+      <th class="num" data-k="mdd">최장 MDD %</th><th class="num" data-k="cagr_c">공통 CAGR %</th>
+      <th class="num" data-k="mdd_c">공통 MDD %</th><th class="num" data-k="cagr_c">CAGR 차이</th></tr></thead>
       <tbody></tbody>
-    </table>
+    </table></div>
+    <p class="note">2021-11-01은 이 프로젝트의 공통 창 시작(C024)이고 2021년 고점보다 9.8% 낮은 자리다. 차이 열이 크면 창 선택이 결과를 크게 흔든다는 뜻이다. C024의 프론티어는 R0131·C006·C005·B1이었다.</p>
   </div>
 
   <div class="card">
-    <h2>C005 레버리지 참조선</h2>
-    <div class="cap">프론티어가 이 선과 겹치면 개선은 레버리지로 설명되고, 선 위쪽에 있으면 그 책이 실제로 더한 것이다.</div>
-    <table>
-      <thead><tr><th>배율</th><th class="num">CAGR %</th><th class="num">MDD %</th><th class="num">Calmar</th></tr></thead>
+    <h2>C005 배수 참조선 (같은 창)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>배수</th><th class="num">CAGR %</th><th class="num">MDD %</th><th class="num">Calmar</th></tr></thead>
       <tbody id="lev"></tbody>
-    </table>
-    <p class="note">C005 3배(23.01%/−1.27%)는 R0131(36.24%/−21.71%)보다 아래에 있지만 낙폭은 20%p 작다. R0131을 같은 낙폭으로 줄이면 CAGR이 캐리보다 낮아진다.</p>
+    </table></div>
+    <p class="note">배수는 창 전체에서 한 번만 정한 값이다. 실제로는 자본 1.15배가 필요하고 유지증거금이 있어 3배는 위험하다. 자본 대비 1배가 현실적 상한이다.</p>
   </div>
 
   <div class="card">
-    <div class="cols">
-      <div>
-        <h2>읽는 법</h2>
-        <ul>
-          <li>프론티어 4점은 R0131, C006, C005, B1이다. R0131만 수익이 두 자릿수이고 나머지 셋은 낙폭이 1% 안쪽이다.</li>
-          <li>C005와 C006은 한 계열이다. 같은 창에서 7.15%와 7.19%, MDD −0.43%와 −0.71%. 다른 것은 현물 다리를 둔 거래소뿐이다.</li>
-          <li>분기물 베이시스(C020·C021)는 C005에 지배된다. CAGR 4.78%·4.91%로 낮고 MDD는 더 크다.</li>
-          <li>바이앤홀드는 BTC 4.82%/−76.63%, ETH −12.05%/−79.30%다. 둘 다 이 창에서 캐리에 지배된다. 낙폭 76~79%를 견딜 수 있으면 BTC가 현금보다 0.9%p 낫고, ETH는 5년 동안 원금이 반으로 줄었다.</li>
-          <li>B1은 MDD가 정확히 0이라 프론티어에 남는다. 성과가 아니라 바닥선이다. CAGR 3.92%보다 낮은 책은 현금만 못하다.</li>
-          <li>반쪽 유지율 1.00. 다만 후반에 C013이 새로 들어온다. 후반 낙폭이 작아서 남은 것이고 전 구간에서는 6.48%/−63.72%로 지배된다.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>한계</h2>
-        <ul>
-          <li>수치는 명목 기준이다. C005는 자본 1.15배, C021은 1.5배가 필요해 자본 대비로는 6.22%와 3.27%로 낮아진다. C006은 배수가 기록돼 있지 않다.</li>
-          <li>창을 2021-11-01로 자르면서 C005의 2021년 이전 낙폭(전 구간 −2.33%)이 빠졌다. 여기 −0.43%는 이 창의 값이다.</li>
-          <li>C023(bStocks)은 2026-06-15 시작이라 이 창에 못 들어가 뺐다.</li>
-          <li>프론티어는 위치이지 판정이 아니다. 등급을 붙이지 않았고 검정도 하지 않았다. p값은 각 실험 results.md에 있다.</li>
-          <li>지배 tol 0.05%p는 반올림 잡음용이다. 이 값을 조금 키우면 경계의 C022(2.38%/−0.48%)가 C005에 지배된다.</li>
-        </ul>
-      </div>
-    </div>
+    <h2>읽는 법</h2>
+    <ul class="note" style="list-style:disc">
+      <li><b>창이 다르다.</b> 이 표의 CAGR은 책마다 자기 시계열이 가장 긴 구간에서 잰 값이다. 기간이 다르면 같은 CAGR도 위험이 다르므로 서열은 참고로만 읽는다. 연수 열을 반드시 같이 본다.</li>
+      <li><b>MDD는 그 창 안의 최대 낙폭이다.</b> 창이 길수록 낙폭이 커진다. BTC·ETH가 9.2년 창에서 −83%·−94%인 것은 창이 길어서지 최근에 그랬다는 뜻이 아니다.</li>
+      <li><b>프론티어는 위치이지 판정이 아니다.</b> 등급을 붙이지 않는다. C005·C006은 판정 미확정이다(MDE &gt; δ*).</li>
+      <li><b>샤프 열은 순위에 쓰지 않는다.</b> ETH는 산술 샤프가 플러스인데 기하 CAGR이 마이너스다. 변동성 끌림이 산술 평균을 먹는다.</li>
+      <li><b>C005·C006은 원 코드로 다시 만들었다.</b> 전 구간 값이 원문과 0.0031%p 안에서 맞았다. 안 맞으면 표에서 뺐다.</li>
+      <li><b>C014는 창이 늘면서 더 나빠졌다.</b> 공통 창에서 −31.87%/‑85.27%였는데 2020-11-02부터 재면 −41.59%/‑95.50%다.</li>
+    </ul>
   </div>
 
-  <div class="foot">
-    C024 · 사전등록 커밋 c3e545a · 측정 코드 <code>projects/coin/experiments/C024_frontier/measure.py</code> · 원자료 <code>frontier.json</code> · 창 끝 2026-10-31
+  <div class="card">
+    <h2>한계</h2>
+    <ul class="note" style="list-style:disc">
+      <li>C012는 월별 자료만 있어 뺐다. C023은 161일이라 넣지 않았다.</li>
+      <li>C005·C006의 무기한 일봉·펀딩이 2020-01-01에서 시작해 그 책들은 2017년까지 못 간다. 원자료 한계다.</li>
+      <li>C019는 자료가 2026-11-17까지, C020은 2026-11-20까지, C021은 2026-11-11까지라 창 끝이 조금씩 다르다.</li>
+      <li>C010·C011·C013·C018·C019·C020·C021·C022는 각 실험의 결과 파일을 그대로 썼다. 재구성 검사는 C005·C006만 했다.</li>
+      <li>명목 기준이다. C005는 자본 1.15배, C021은 1.5배가 필요해 자본 대비로는 더 낮다.</li>
+      <li>이 표는 사전등록 C025(37a71dd)의 측정이다. 공통 창 표는 C024(c3e545a) 그대로다.</li>
+    </ul>
   </div>
 </div>
-
 <script>
-const ROWS = [{"book": "BTC 타이밍(R0131)", "code": "R0131", "family": "R0131 타이밍", "cagr": 36.24, "mdd": -21.71, "calmar": 1.67, "vol": 26.71, "sr": 1.29, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": true, "basis": false, "h1": true, "h2": true, "h1c": 43.966, "h1m": -21.706, "h2c": 28.934, "h2m": -14.895}, {"book": "조건부 숏 분산", "code": "C019", "family": "C019 분산", "cagr": 18.17, "mdd": -29.49, "calmar": 0.62, "vol": 21.6, "sr": 0.88, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": 38.399, "h1m": -29.493, "h2c": 0.926, "h2m": -8.825}, {"book": "알트 펀딩 캐리", "code": "C018", "family": "C018 캐리", "cagr": 11.91, "mdd": -24.26, "calmar": 0.49, "vol": 28.34, "sr": 0.54, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": 14.236, "h1m": -24.257, "h2c": 10.417, "h2m": -22.727}, {"book": "교차거래소 캐리(Coinbase)", "code": "C006", "family": "C006 캐리", "cagr": 7.19, "mdd": -0.71, "calmar": 10.13, "vol": 1.01, "sr": 6.87, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": true, "basis": false, "h1": true, "h2": true, "h1c": 8.965, "h1m": -0.71, "h2c": 5.488, "h2m": -0.379}, {"book": "BTC 델타중립 캐리", "code": "C005", "family": "C005 캐리", "cagr": 7.15, "mdd": -0.43, "calmar": 16.79, "vol": 0.62, "sr": 11.22, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": true, "basis": false, "h1": true, "h2": true, "h1c": 8.957, "h1m": -0.413, "h2c": 5.435, "h2m": -0.426}, {"book": "베이시스 모멘텀", "code": "C013", "family": "C013 베이시스", "cagr": 6.48, "mdd": -63.72, "calmar": 0.1, "vol": 45.46, "sr": 0.39, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": true, "h1c": -14.276, "h1m": -63.716, "h2c": 32.239, "h2m": -39.311}, {"book": "분기물 베이시스(Binance)", "code": "C021", "family": "C021 베이시스", "cagr": 4.91, "mdd": -3.31, "calmar": 1.48, "vol": 3.33, "sr": 1.46, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": 7.671, "h1m": -2.127, "h2c": 2.222, "h2m": -3.31}, {"book": "BTC 바이앤홀드", "code": "B0", "family": "B0 바이앤홀드", "cagr": 4.82, "mdd": -76.63, "calmar": 0.06, "vol": 50.78, "sr": 0.35, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": true, "h1": false, "h2": false, "h1c": -0.411, "h1m": -76.629, "h2c": 10.207, "h2m": -52.972}, {"book": "분기물 베이시스(Bybit)", "code": "C020", "family": "C020 베이시스", "cagr": 4.78, "mdd": -2.84, "calmar": 1.68, "vol": 2.65, "sr": 1.78, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": 7.044, "h1m": -1.288, "h2c": 2.564, "h2m": -2.845}, {"book": "현금(DTB3)", "code": "B1", "family": "B1 현금", "cagr": 3.92, "mdd": 0.0, "calmar": null, "vol": 0.08, "sr": null, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": true, "basis": true, "h1": true, "h2": true, "h1c": 3.595, "h1m": 0.0, "h2c": 4.24, "h2m": 0.0}, {"book": "펀딩 문턱 캐리", "code": "C022", "family": "C022 캐리", "cagr": 2.38, "mdd": -0.48, "calmar": 5.0, "vol": 0.5, "sr": 4.73, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": 3.904, "h1m": -0.477, "h2c": 0.883, "h2m": -0.092}, {"book": "ETH 바이앤홀드", "code": "B2", "family": "B2 바이앤홀드", "cagr": -12.05, "mdd": -79.3, "calmar": -0.15, "vol": 68.5, "sr": 0.15, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": true, "h1": false, "h2": false, "h1c": -13.153, "h1m": -79.303, "h2c": -11.101, "h2m": -67.553}, {"book": "크로스섹션 펀딩 캐리", "code": "C011", "family": "C011 펀딩", "cagr": -13.97, "mdd": -75.85, "calmar": -0.18, "vol": 41.09, "sr": -0.16, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": 11.115, "h1m": -33.988, "h2c": -32.475, "h2m": -71.663}, {"book": "방향 타이밍 게이트", "code": "C010", "family": "C010 방향", "cagr": -17.79, "mdd": -69.51, "calmar": -0.26, "vol": 32.89, "sr": -0.43, "months": 60.0, "n": 1826, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": -0.759, "h1m": -22.461, "h2c": -31.931, "h2m": -69.507}, {"book": "역방향 베이시스", "code": "C014", "family": "C014 베이시스", "cagr": -31.87, "mdd": -85.27, "calmar": -0.37, "vol": 29.33, "sr": -1.16, "months": 57.6, "n": 1754, "end": "2026-10-31", "front": false, "basis": false, "h1": false, "h2": false, "h1c": -18.84, "h1m": -45.164, "h2c": -42.844, "h2m": -75.929}];
-const LEV = [{"k": 1.0, "c": 7.151, "m": -0.426}, {"k": 1.5, "c": 10.915, "m": -0.638}, {"k": 2.0, "c": 14.809, "m": -0.85}, {"k": 2.5, "c": 18.838, "m": -1.062}, {"k": 3.0, "c": 23.007, "m": -1.273}];
-document.getElementById("kpis").innerHTML = "<div class=\"kpi\"><div class=\"v\">프론티어 4점</div><div class=\"l\">R0131 · C006 · C005 · B1</div><div class=\"d\">지배되지 않는 집합</div></div><div class=\"kpi\"><div class=\"v\">BTC 바이앤홀드</div><div class=\"l\">4.82%</div><div class=\"d\">MDD -76.63% · 기준선</div></div><div class=\"kpi\"><div class=\"v\">ETH 바이앤홀드</div><div class=\"l\">-12.05%</div><div class=\"d\">MDD -79.30% · 기준선</div></div><div class=\"kpi\"><div class=\"v\">반쪽 유지율</div><div class=\"l\">1.00</div><div class=\"d\">전반 4점 중 4점 유지</div></div><div class=\"kpi\"><div class=\"v\">최고 CAGR</div><div class=\"l\">36.24%</div><div class=\"d\">R0131 · MDD -21.71%</div></div><div class=\"kpi\"><div class=\"v\">캐리 최고</div><div class=\"l\">7.15%</div><div class=\"d\">C005 · MDD -0.43%</div></div>";
+const C = { text:"#e6edf3", muted:"#8b949e", accent:"#1f6feb", alt:"#f0883e", border:"#232b36" };
+const ROWS = [{"book": "BTC 타이밍(R0131)", "code": "R0131", "family": "R0131 타이밍", "cagr": 48.14, "mdd": -21.71, "calmar": 2.22, "vol": 26.89, "sr": 1.59, "years": 6.56, "start": "2020-04-13", "end": "2026-10-31", "cagr_c": 36.24, "mdd_c": -21.71, "front": true, "basis": false, "h1": true, "h2": true, "h1c": 48.02, "h2c": 48.27, "split": "2023-07-23"}, {"book": "BTC 바이앤홀드", "code": "B0", "family": "BTC", "cagr": 36.95, "mdd": -83.19, "calmar": 0.44, "vol": 66.58, "sr": 0.81, "years": 9.21, "start": "2017-08-18", "end": "2026-10-31", "cagr_c": 4.82, "mdd_c": -76.63, "front": false, "basis": true, "h1": true, "h2": false, "h1c": 66.07, "h2c": 12.93, "split": "2022-03-26"}, {"book": "ETH 바이앤홀드", "code": "B2", "family": "ETH", "cagr": 24.4, "mdd": -93.97, "calmar": 0.26, "vol": 85.95, "sr": 0.69, "years": 9.21, "start": "2017-08-18", "end": "2026-10-31", "cagr_c": -12.05, "mdd_c": -79.3, "front": false, "basis": true, "h1": false, "h2": false, "h1c": 65.83, "h2c": -6.68, "split": "2022-03-26"}, {"book": "조건부 숏 분산", "code": "C019", "family": "C019 분산", "cagr": 20.78, "mdd": -40.42, "calmar": 0.51, "vol": 29.19, "sr": 0.79, "years": 5.65, "start": "2021-03-26", "end": "2026-11-17", "cagr_c": 18.17, "mdd_c": -29.49, "front": false, "basis": false, "h1": false, "h2": false, "h1c": 41.66, "h2c": 2.99, "split": "2024-01-21"}, {"book": "교차거래소 캐리(Coinbase)", "code": "C006", "family": "C006 캐리", "cagr": 12.29, "mdd": -3.26, "calmar": 3.77, "vol": 1.82, "sr": 6.37, "years": 6.84, "start": "2020-01-02", "end": "2026-10-31", "cagr_c": 7.19, "mdd_c": -0.71, "front": true, "basis": false, "h1": true, "h2": true, "h1c": 17.37, "h2c": 7.43, "split": "2023-06-02"}, {"book": "BTC 델타중립 캐리(현물 롱+무기한 숏)", "code": "C005", "family": "C005 캐리", "cagr": 12.17, "mdd": -2.33, "calmar": 5.22, "vol": 1.34, "sr": 8.56, "years": 6.84, "start": "2020-01-02", "end": "2026-10-31", "cagr_c": 7.15, "mdd_c": -0.43, "front": true, "basis": false, "h1": true, "h2": true, "h1c": 17.18, "h2c": 7.37, "split": "2023-06-02"}, {"book": "알트 펀딩 캐리", "code": "C018", "family": "C018 캐리", "cagr": 11.91, "mdd": -24.26, "calmar": 0.49, "vol": 28.34, "sr": 0.54, "years": 5.0, "start": "2021-11-01", "end": "2026-10-31", "cagr_c": 11.91, "mdd_c": -24.26, "front": false, "basis": false, "h1": false, "h2": false, "h1c": 14.38, "h2c": 9.5, "split": "2024-05-02"}, {"book": "분기물 베이시스(Bybit)", "code": "C020", "family": "C020 베이시스", "cagr": 8.21, "mdd": -4.79, "calmar": 1.71, "vol": 6.65, "sr": 1.22, "years": 6.58, "start": "2020-04-24", "end": "2026-11-20", "cagr_c": 4.78, "mdd_c": -2.84, "front": false, "basis": false, "h1": false, "h2": false, "h1c": 10.94, "h2c": 5.54, "split": "2023-08-09"}, {"book": "펀딩 문턱(현금이자+비용 초과 시만)", "code": "C022", "family": "C022 펀딩", "cagr": 7.96, "mdd": -1.79, "calmar": 4.45, "vol": 1.31, "sr": 5.85, "years": 6.82, "start": "2020-01-09", "end": "2026-10-31", "cagr_c": 2.38, "mdd_c": -0.48, "front": true, "basis": false, "h1": true, "h2": false, "h1c": 13.66, "h2c": 2.54, "split": "2023-06-06"}, {"book": "분기물 베이시스(Binance)", "code": "C021", "family": "C021 베이시스", "cagr": 6.21, "mdd": -4.61, "calmar": 1.35, "vol": 4.5, "sr": 1.36, "years": 5.78, "start": "2021-02-03", "end": "2026-11-11", "cagr_c": 4.91, "mdd_c": -3.31, "front": false, "basis": false, "h1": false, "h2": false, "h1c": 7.62, "h2c": 4.83, "split": "2023-12-24"}, {"book": "베이시스 모멘텀", "code": "C013", "family": "C013 베이시스", "cagr": 4.32, "mdd": -63.72, "calmar": 0.07, "vol": 45.42, "sr": 0.34, "years": 5.09, "start": "2021-10-01", "end": "2026-10-31", "cagr_c": 6.48, "mdd_c": -63.72, "front": false, "basis": false, "h1": false, "h2": false, "h1c": -17.79, "h2c": 32.34, "split": "2024-04-16"}, {"book": "현금(DTB3)", "code": "B1", "family": "현금", "cagr": 2.64, "mdd": 0.0, "calmar": null, "vol": 0.1, "sr": null, "years": 9.21, "start": "2017-08-17", "end": "2026-10-31", "cagr_c": 3.92, "mdd_c": 0.0, "front": true, "basis": true, "h1": true, "h2": true, "h1c": 1.07, "h2c": 4.24, "split": "2022-03-25"}, {"book": "크로스섹션 펀딩 캐리", "code": "C011", "family": "C011 펀딩", "cagr": -13.49, "mdd": -75.85, "calmar": -0.18, "vol": 40.82, "sr": -0.15, "years": 5.08, "start": "2021-10-04", "end": "2026-10-31", "cagr_c": -13.97, "mdd_c": -75.85, "front": false, "basis": false, "h1": false, "h2": false, "h1c": 12.93, "h2c": -33.72, "split": "2024-04-18"}, {"book": "방향 타이밍 게이트", "code": "C010", "family": "C010 방향", "cagr": -16.87, "mdd": -69.51, "calmar": -0.24, "vol": 32.78, "sr": -0.4, "years": 5.08, "start": "2021-10-03", "end": "2026-10-31", "cagr_c": -17.79, "mdd_c": -69.51, "front": false, "basis": false, "h1": false, "h2": false, "h1c": -0.49, "h2c": -30.53, "split": "2024-04-17"}, {"book": "역방향 베이시스", "code": "C014", "family": "C014 베이시스", "cagr": -41.59, "mdd": -95.5, "calmar": -0.44, "vol": 34.05, "sr": -1.41, "years": 5.75, "start": "2020-11-02", "end": "2026-10-31", "cagr_c": -31.87, "mdd_c": -85.27, "front": false, "basis": false, "h1": false, "h2": false, "h1c": -40.69, "h2c": -42.48, "split": "2023-11-06"}];
+const LEV = [{"k": 1.0, "c": 12.17, "m": -2.33}, {"k": 1.5, "c": 18.78, "m": -3.48}, {"k": 2.0, "c": 25.78, "m": -4.62}, {"k": 2.5, "c": 33.19, "m": -5.75}, {"k": 3.0, "c": 41.03, "m": -6.87}];
+const L = 62, T = 18, W = 1040, Hh = 430;
 
-(function draw() {
+(function () {
   const el = document.getElementById("scatter");
-  const W = 760, H = 430, L = 62, R = 30, T = 18, B = 46;
-  const xs = ROWS.map(r => r.mdd).concat(LEV.map(l => l.m)).concat([0]);
-  const ys = ROWS.map(r => r.cagr).concat(LEV.map(l => l.c)).concat([0]);
-  let x0 = Math.min(...xs), x1 = Math.max(...xs);
-  let y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const padx = (x1 - x0) * 0.06, pady = (y1 - y0) * 0.08;
-  x0 -= padx; x1 += padx; y0 -= pady; y1 += pady;
-  const sx = v => L + (v - x0) / (x1 - x0) * (W - L - R);
-  const sy = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
-  const C = { text: "#e6edf3", muted: "#8b949e", grid: "#232b36", accent: "#1f6feb", alt: "#f0883e" };
+  const lo = -100, hi = 55;
+  const ymin = Math.min(...ROWS.map(r => r.cagr), -20) - 6;
+  const ymax = Math.max(...ROWS.map(r => r.cagr)) + 8;
+  const sx = v => L + ((v - lo) / (hi - lo)) * (W - 80 - L);
+  const sy = v => T + (1 - (v - ymin) / (ymax - ymin)) * (Hh - T - 42);
   const p = [];
-  p.push(`<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="none" stroke="${C.grid}"/>`);
-  for (let v = Math.ceil(x0 / 10) * 10; v <= x1; v += 10) {
-    const x = sx(v);
-    p.push(`<line x1="${x}" y1="${T}" x2="${x}" y2="${H - B}" stroke="${C.grid}" stroke-width="0.6" opacity="0.6"/>`);
-    p.push(`<text x="${x}" y="${H - B + 16}" fill="${C.muted}" font-size="10" text-anchor="middle">${v}</text>`);
+  p.push(`<rect x="${L}" y="${T}" width="${W - 80 - L}" height="${Hh - T - 42}" fill="none" stroke="${C.border}"/>`);
+  for (let v = -100; v <= 40; v += 20) {
+    p.push(`<line x1="${sx(v)}" y1="${T}" x2="${sx(v)}" y2="${Hh - 42}" stroke="${C.border}" stroke-dasharray="3 4" opacity="0.6"/>`);
+    p.push(`<text x="${sx(v)}" y="${Hh - 26}" fill="${C.muted}" font-size="10" text-anchor="middle">${v}</text>`);
   }
-  for (let v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) {
-    const y = sy(v);
-    p.push(`<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="${C.grid}" stroke-width="0.6" opacity="0.6"/>`);
-    p.push(`<text x="${L - 8}" y="${y + 3}" fill="${C.muted}" font-size="10" text-anchor="end">${v}</text>`);
+  for (let v = Math.ceil(ymin / 20) * 20; v <= ymax; v += 20) {
+    p.push(`<line x1="${L}" y1="${sy(v)}" x2="${W - 80}" y2="${sy(v)}" stroke="${C.border}" stroke-dasharray="3 4" opacity="0.6"/>`);
+    p.push(`<text x="${L - 8}" y="${sy(v) + 3}" fill="${C.muted}" font-size="10" text-anchor="end">${v}</text>`);
   }
-  p.push(`<text x="${(L + W - R) / 2}" y="${H - 10}" fill="${C.muted}" font-size="11" text-anchor="middle">MDD % (오른쪽이 낙폭 작음)</text>`);
-  p.push(`<text x="16" y="${(T + H - B) / 2}" fill="${C.muted}" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(T + H - B) / 2})">CAGR %</text>`);
+  p.push(`<text x="${(L + W - 80) / 2}" y="${Hh - 8}" fill="${C.muted}" font-size="11" text-anchor="middle">MDD % (오른쪽이 낙폭 작음)</text>`);
+  p.push(`<text x="16" y="${(T + Hh - 42) / 2}" fill="${C.muted}" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(T + Hh - 42) / 2})">CAGR %</text>`);
 
   const lp = LEV.map(l => `${sx(l.m)},${sy(l.c)}`).join(" ");
   p.push(`<polyline points="${lp}" fill="none" stroke="${C.alt}" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.9"/>`);
-  LEV.forEach(l => p.push(`<circle cx="${sx(l.m)}" cy="${sy(l.c)}" r="2.6" fill="${C.alt}" opacity="0.9"/>`));
+  LEV.forEach(l => p.push(`<circle cx="${sx(l.m)}" cy="${sy(l.c)}" r="2.4" fill="${C.alt}"/>`));
   const last = LEV[LEV.length - 1];
-  p.push(`<text x="${sx(last.m) - 8}" y="${sy(last.c) - 5}" fill="${C.alt}" font-size="9" opacity="0.85" text-anchor="end">C005 3x</text>`);
+  if (last) p.push(`<text x="${sx(last.m) - 6}" y="${sy(last.c) - 6}" fill="${C.alt}" font-size="9" text-anchor="end">C005 3x</text>`);
 
   const obst = ROWS.map(r => ({ x: sx(r.mdd), y: sy(r.cagr), w: r.front ? 10 : 7, h: r.front ? 10 : 7 }));
   const placed = [];
@@ -191,7 +180,7 @@ document.getElementById("kpis").innerHTML = "<div class=\"kpi\"><div class=\"v\"
       const dx = d[0] * o, dy = d[1] === 0 ? 0 : d[1] * (o - 4);
       const bx = cx + dx + (d[2] === "start" ? w / 2 : d[2] === "end" ? -w / 2 : 0);
       const by = cy + (d[1] === 3 ? 0 : dy) + (d[0] === 0 ? (d[1] < 0 ? -8 : 12) : 3);
-      if (bx - w / 2 < L + 2 || bx + w / 2 > W - R - 2 || by < T + 8 || by > H - B - 4) continue;
+      if (bx - w / 2 < L + 2 || bx + w / 2 > W - 80 - 2 || by < T + 8 || by > Hh - 44) continue;
       const b = { x: bx, y: by, w: w / 2 + 2, h: hh / 2 + 1 };
       if (clash(b)) continue;
       placed.push(b);
@@ -200,9 +189,9 @@ document.getElementById("kpis").innerHTML = "<div class=\"kpi\"><div class=\"v\"
     return null;
   }
   ROWS.slice().sort((a, b) => (b.front ? 1 : 0) - (a.front ? 1 : 0)).forEach(r => {
-    const c = r.code.charAt(0) === "B" ? C.muted : (r.front ? C.accent : C.muted);
+    const col = r.basis ? C.muted : (r.front ? C.accent : C.muted);
     const cx = sx(r.mdd), cy = sy(r.cagr);
-    p.push(`<circle cx="${cx}" cy="${cy}" r="${r.front ? 7 : 4.5}" fill="${c}" opacity="${r.front ? 1 : 0.8}"/>`);
+    p.push(`<circle cx="${cx}" cy="${cy}" r="${r.front ? 7 : 4.5}" fill="${col}" opacity="${r.front ? 1 : 0.8}"/>`);
     const lab = tryLab(cx, cy, r.code);
     if (lab) p.push(`<text x="${cx + lab.dx}" y="${cy + lab.dy}" fill="${C.muted}" font-size="10" text-anchor="${lab.anchor}">${r.code}</text>`);
   });
@@ -215,41 +204,50 @@ document.getElementById("lev").innerHTML = LEV.map(l => {
     + `<td class="num">${l.m.toFixed(2)}</td><td class="num">${cal ? cal.toFixed(2) : "—"}</td></tr>`;
 }).join("");
 
-let sortKey = "cagr", sortDir = -1;
 function fmt(v, d) { return v === null || v === undefined ? "—" : v.toFixed(d); }
-function render() {
-  const rows = ROWS.slice().sort((a, b) => {
-    let x = a[sortKey], y = b[sortKey];
-    if (typeof x === "string" || typeof y === "string") return sortDir * String(x).localeCompare(String(y), "ko");
-    x = x === null ? -1e9 : x; y = y === null ? -1e9 : y;
-    return sortDir * (x - y);
+function sorter(id, key0, rowsRef) {
+  let key = key0, dir = -1;
+  function render() {
+    const rows = rowsRef.slice().sort((a, b) => {
+      let x = a[key], y = b[key];
+      if (typeof x === "string" || typeof y === "string") return dir * String(x).localeCompare(String(y), "ko");
+      x = x === null ? -1e9 : x; y = y === null ? -1e9 : y;
+      return dir * (x - y);
+    });
+    const tb = document.querySelector("#" + id + " tbody");
+    tb.innerHTML = rows.map(r => {
+      const cells = window.cellFn[id](r);
+      return `<tr class="${r.front ? "on" : ""}${r.basis ? " basis" : ""}">${cells}</tr>`;
+    }).join("");
+  }
+  document.querySelectorAll("#" + id + " th").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.k;
+      dir = key === k ? -dir : -1;
+      key = k;
+      render();
+    });
   });
-  document.querySelector("#tbl tbody").innerHTML = rows.map(r => `
-    <tr class="${r.front ? "on" : ""}${r.basis ? " basis" : ""}">
-      <td>${r.book}</td>
-      <td><span class="tag">${r.family}</span></td>
-      <td class="num">${fmt(r.cagr, 2)}</td>
-      <td class="num">${fmt(r.mdd, 2)}</td>
-      <td class="num">${fmt(r.calmar, 2)}</td>
-      <td class="num">${fmt(r.vol, 2)}</td>
-      <td class="num">${fmt(r.sr, 2)}</td>
-      <td class="num">${fmt(r.months, 1)}</td>
-      <td class="num">${r.front ? '<span class="tag fr">예</span>' : ""}</td>
-      <td class="num">${r.h1 ? '<span class="tag fr">예</span>' : ""}</td>
-      <td class="num">${r.h2 ? '<span class="tag fr">예</span>' : ""}</td>
-      <td class="num">${fmt(r.h1c, 2)}</td>
-      <td class="num">${fmt(r.h2c, 2)}</td>
-    </tr>`).join("");
+  render();
 }
-document.querySelectorAll("#tbl th").forEach(th => {
-  th.addEventListener("click", () => {
-    const k = th.dataset.k;
-    sortDir = sortKey === k ? -sortDir : -1;
-    sortKey = k;
-    render();
-  });
-});
-render();
+
+window.cellFn = {
+  tbl: r => `<td>${r.book}</td><td><span class="tag">${r.family}</span></td>`
+    + `<td class="num">${fmt(r.cagr, 2)}</td><td class="num">${fmt(r.mdd, 2)}</td>`
+    + `<td class="num">${fmt(r.calmar, 2)}</td><td class="num">${fmt(r.vol, 2)}</td>`
+    + `<td class="num">${fmt(r.sr, 2)}</td><td class="num">${fmt(r.years, 2)}</td>`
+    + `<td>${r.start} ~ ${r.end}</td>`
+    + `<td class="num">${r.front ? '<span class="tag fr">예</span>' : ""}</td>`
+    + `<td class="num">${r.h1 ? '<span class="tag fr">예</span>' : ""}</td>`
+    + `<td class="num">${r.h2 ? '<span class="tag fr">예</span>' : ""}</td>`
+    + `<td class="num">${fmt(r.h1c, 2)}</td><td class="num">${fmt(r.h2c, 2)}</td>`,
+  tbl2: r => `<td>${r.book}</td><td class="num">${fmt(r.cagr, 2)}</td>`
+    + `<td class="num">${fmt(r.mdd, 2)}</td>`
+    + `<td class="num">${fmt(r.cagr_c, 2)}</td><td class="num">${fmt(r.mdd_c, 2)}</td>`
+    + `<td class="num">${r.cagr_c !== null && r.cagr ? (r.cagr_c - r.cagr).toFixed(2) : "—"}</td>`,
+};
+sorter("tbl", "cagr", ROWS);
+sorter("tbl2", "cagr_c", ROWS);
 </script>
 </body>
 </html>
