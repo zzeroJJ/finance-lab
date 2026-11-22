@@ -89,6 +89,11 @@ def btc_bh():
     return s.pct_change()
 
 
+def eth_bh():
+    s = spot_binance('ethusdt')
+    return s.pct_change()
+
+
 def rebuild_checks():
     out = {}
     for name, spot, desc in [('C005', spot_binance('btcusdt'), 'Binance 현물'),
@@ -168,6 +173,12 @@ def main():
     p = perf(btc)
     series['B0'] = btc
     rows.append(dict(book='B0', n=p['n'], months=p['months'], cagr=p['cagr'], mdd=p['mdd'],
+                     calmar=p['calmar'], start=p['start'], end=p['end']))
+    eth = eth_bh()
+    eth = eth[(eth.index >= LO) & (eth.index <= HI)]
+    p = perf(eth)
+    series['B2'] = eth
+    rows.append(dict(book='B2', n=p['n'], months=p['months'], cagr=p['cagr'], mdd=p['mdd'],
                      calmar=p['calmar'], start=p['start'], end=p['end']))
     cs = cash[(cash.index >= LO) & (cash.index <= HI)]
     p = perf(cs)

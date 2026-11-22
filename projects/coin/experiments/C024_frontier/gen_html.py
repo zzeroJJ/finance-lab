@@ -25,6 +25,7 @@ NAMES = {
     'R0131': ('BTC 타이밍(R0131)', 'R0131 타이밍'),
     'B0': ('BTC 바이앤홀드', 'B0 바이앤홀드'),
     'B1': ('현금(DTB3)', 'B1 현금'),
+    'B2': ('ETH 바이앤홀드', 'B2 바이앤홀드'),
 }
 
 d = json.loads(J.read_text())
@@ -45,7 +46,8 @@ for b, r in rows.items():
         cagr=round(r['cagr'] * 100, 2), mdd=round(r['mdd'] * 100, 2),
         calmar=cal, vol=round(ex[b]['vol'] * 100, 2), sr=sr,
         months=r['months'], n=r['n'], end=r['end'],
-        front=b in fr, h1=b in h['f1'], h2=b in h['f2'],
+        front=b in fr, basis=b.startswith('B'),
+        h1=b in h['f1'], h2=b in h['f2'],
         h1c=half.get('h1', {}).get('cagr'), h1m=half.get('h1', {}).get('mdd'),
         h2c=half.get('h2', {}).get('cagr'), h2m=half.get('h2', {}).get('mdd'),
     ))
@@ -55,8 +57,12 @@ levpts = [dict(k=float(k), c=v['cagr'], m=v['mdd']) for k, v in lev.items()]
 best = recs[0]
 carry = next(r for r in recs if r['code'] == 'C005')
 c021 = next(r for r in recs if r['code'] == 'C021')
+bh_btc = next(r for r in recs if r['code'] == 'B0')
+bh_eth = next(r for r in recs if r['code'] == 'B2')
 kpi = [
     ('프론티어 4점', 'R0131 · C006 · C005 · B1', '지배되지 않는 집합'),
+    ('BTC 바이앤홀드', f"{bh_btc['cagr']:.2f}%", f"MDD {bh_btc['mdd']:.2f}% · 기준선"),
+    ('ETH 바이앤홀드', f"{bh_eth['cagr']:.2f}%", f"MDD {bh_eth['mdd']:.2f}% · 기준선"),
     ('반쪽 유지율', f"{h['keep_rate']:.2f}", f"전반 4점 중 {len(h['inter'])}점 유지"),
     ('최고 CAGR', f"{best['cagr']:.2f}%", f"{best['code']} · MDD {best['mdd']:.2f}%"),
     ('캐리 최고', f"{carry['cagr']:.2f}%", f"C005 · MDD {carry['mdd']:.2f}%"),
@@ -102,6 +108,7 @@ CSS = """
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr.on td { font-weight: 600; }
   tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  tr.basis td { color: var(--muted); }
   .tag { font-size: 11px; padding: 1px 6px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
   .tag.fr { border-color: var(--accent); color: var(--accent); }
   .pos { color: var(--good); } .neg { color: var(--bad); }
@@ -195,7 +202,7 @@ function render() {
     return sortDir * (x - y);
   });
   document.querySelector("#tbl tbody").innerHTML = rows.map(r => `
-    <tr class="${r.front ? "on" : ""}">
+    <tr class="${r.front ? "on" : ""}${r.basis ? " basis" : ""}">
       <td>${r.book}</td>
       <td><span class="tag">${r.family}</span></td>
       <td class="num">${fmt(r.cagr, 2)}</td>
@@ -221,6 +228,26 @@ document.querySelectorAll("#tbl th").forEach(th => {
 });
 render();
 """
+def bh_rows():
+    out = []
+    for code, label in (('B0', 'BTC'), ('B2', 'ETH'), ('B1', '현금(DTB3)')):
+        r = next(x for x in recs if x['code'] == code)
+        tot = ((1 + r['cagr'] / 100) ** (r['months'] / 12) - 1) * 100
+        cal = '—' if r['calmar'] is None else f"{r['calmar']:.2f}"
+        gap = '—' if code == 'B1' else f"{carry['cagr'] - r['cagr']:+.2f}%p"
+        out.append(f'<tr><td>{label}</td><td class="num">{r["cagr"]:.2f}</td>'
+                   f'<td class="num">{r["mdd"]:.2f}</td><td class="num">{cal}</td>'
+                   f'<td class="num">{r["vol"]:.2f}</td><td class="num">{tot:.2f}</td>'
+                   f'<td class="num">{gap}</td></tr>')
+    return ''.join(out)
+
+
+BASIS_HTML = bh_rows()
+BASIS_NOTE = (f"이 창에서 BTC를 사서 들고 있으면 연 {bh_btc['cagr']:.2f}%, 낙폭 {bh_btc['mdd']:.2f}%였다. "
+              f"ETH는 연 {bh_eth['cagr']:.2f}%, 낙폭 {bh_eth['mdd']:.2f}%로 원금이 줄었다. "
+              f"현금 3.92%보다 높은 것은 BTC뿐이고, 그 BTC도 낙폭이 76%다. "
+              f"캐리 C005는 {carry['cagr']:.2f}%에 낙폭 {carry['mdd']:.2f}%로, 수익은 BTC와 2.3%p 차이인데 낙폭은 76%p 작다.")
+
 JS_BODY = (JS_BODY.replace('__ROWS__', ROWS_JS)
            .replace('__LEV__', LEV_JS)
            .replace('__KPI__', KPI_JS))
@@ -236,7 +263,7 @@ HTML = """<!DOCTYPE html>
 <body>
 <div class="wrap">
   <h1>코인 CAGR·MDD 프론티어</h1>
-  <div class="sub">책 __N__개 · 창 __LO__~__HI__ (__DAYS__일, 5년) · 일별 수익 · 지배 tol __TOL__%p · 창 끝 __HI__</div>
+  <div class="sub">책 __N__개(기준선 __NB__ 포함) · 창 __LO__~__HI__ (__DAYS__일, 5년) · 일별 수익 · 지배 tol __TOL__%p · 창 끝 __HI__</div>
 
   <div class="kpis" id="kpis"></div>
 
@@ -249,6 +276,18 @@ HTML = """<!DOCTYPE html>
       <span><i class="dot" style="background:#8b949e"></i>지배됨</span>
       <span><i class="dot" style="background:#f0883e"></i>C005 레버리지 참조선</span>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>바이앤홀드 기준선</h2>
+    <div class="cap">같은 창 __LO__~__HI__, 같은 일별 수익 규칙. 수수료 0, 보유만. 창 끝 __HI__.</div>
+    <table>
+      <thead><tr><th>자산</th><th class="num">CAGR %</th><th class="num">MDD %</th>
+        <th class="num">Calmar</th><th class="num">변동성 %</th><th class="num">총수익 %</th>
+        <th class="num">최고 CAGR 캐리 대비</th></tr></thead>
+      <tbody>__BASIS__</tbody>
+    </table>
+    <p class="note">__BASIS_NOTE__</p>
   </div>
 
   <div class="card">
@@ -292,6 +331,7 @@ HTML = """<!DOCTYPE html>
           <li>프론티어 4점은 R0131, C006, C005, B1이다. R0131만 수익이 두 자릿수이고 나머지 셋은 낙폭이 1% 안쪽이다.</li>
           <li>C005와 C006은 한 계열이다. 같은 창에서 7.15%와 7.19%, MDD −0.43%와 −0.71%. 다른 것은 현물 다리를 둔 거래소뿐이다.</li>
           <li>분기물 베이시스(C020·C021)는 C005에 지배된다. CAGR 4.78%·4.91%로 낮고 MDD는 더 크다.</li>
+          <li>바이앤홀드는 BTC 4.82%/−76.63%, ETH −12.05%/−79.30%다. 둘 다 이 창에서 캐리에 지배된다. 낙폭 76~79%를 견딜 수 있으면 BTC가 현금보다 0.9%p 낫고, ETH는 5년 동안 원금이 반으로 줄었다.</li>
           <li>B1은 MDD가 정확히 0이라 프론티어에 남는다. 성과가 아니라 바닥선이다. CAGR 3.92%보다 낮은 책은 현금만 못하다.</li>
           <li>반쪽 유지율 1.00. 다만 후반에 C013이 새로 들어온다. 후반 낙폭이 작아서 남은 것이고 전 구간에서는 6.48%/−63.72%로 지배된다.</li>
         </ul>
@@ -322,13 +362,16 @@ HTML = """<!DOCTYPE html>
 html = (HTML.replace('__CSS__', CSS)
         .replace('__JS__', JS_BODY)
         .replace('__N__', str(len(recs)))
+        .replace('__NB__', str(sum(1 for r in recs if r['basis'])))
         .replace('__LO__', win['lo'])
         .replace('__HI__', win['hi'])
         .replace('__DAYS__', str(win['days']))
         .replace('__TOL__', str(win['tol']))
         .replace('__PREREG__', PREREG)
         .replace('__C005C__', f"{carry['cagr'] / 1.15:.2f}")
-        .replace('__C021C__', f"{c021['cagr'] / 1.5:.2f}"))
+        .replace('__C021C__', f"{c021['cagr'] / 1.5:.2f}")
+        .replace('__BASIS__', BASIS_HTML)
+        .replace('__BASIS_NOTE__', BASIS_NOTE))
 
 OUT.write_text(html, encoding='utf-8')
 print('wrote', OUT, len(html), 'bytes')
