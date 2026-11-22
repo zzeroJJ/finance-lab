@@ -37,7 +37,7 @@
 | [e362_ret6_annual](#e362_ret6_annual) [사후 기록] | N09 뺀 여섯 효과 합집합만 보유할 때 연 기대 수익 | 없음(사후) | 사후 기록 (연 672bp = 6.72%, 사고보유 615bp) | [results.md](experiments/e362_ret6_annual/results.md) |
 | [e363_tom_days](#e363_tom_days) | TOM 5일 구조를 위치 6개로 쪼개 몰림인지 고름인지 | `c23e170` (2026-11-22 00:12) | 완료 (판정 고름 — 첫 3거래일 +11~13, 마지막 거래일 +5.71, 자기검정 3/3) | [results.md](experiments/e363_tom_days/results.md) |
 | [e364_seasonal_portfolio](#e364_seasonal_portfolio) | 수익 f ≥ +10bp 계절성 9개를 전부 합친 포트폴리오의 CAGR·MDD | `7658fbf` (2026-11-22 13:31) | 완료 (B 기각: CAGR 12.82, MDD -89.1 / A 7.22, -29.6은 조건 충족) | [results.md](experiments/e364_seasonal_portfolio/results.md) |
-| [e365_cash_interest](#e365_cash_interest) | 현금형에 무위험 단기금리를 붙여 CAGR·MDD·Sharpe 다시 재기 | `PREREG_HASH_TBD` (2026-11-22 13:46) | 실행 전 | [results.md](experiments/e365_cash_interest/results.md) |
+| [e365_cash_interest](#e365_cash_interest) | 현금형에 무위험 단기금리를 붙여 CAGR·MDD·Sharpe 다시 재기 | `3ed9d25` (2026-11-22 13:46) | 완료 (A 9.79%/MDD -28.5% 채택, 단 전 표본에서만. B 기각 13.01%/-88.9%) | [results.md](experiments/e365_cash_interest/results.md) |
 
 ---
 
@@ -2691,6 +2691,6 @@ N : 계열 3개(사고보유·현금형·오버레이) × 1회, 기간 4개(전 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: `3ed9d25`
+- 코드 커밋: `520b55a`
+- 결과 커밋: `520b55a` (결과·§8 같은 커밋)
