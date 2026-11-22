@@ -30,8 +30,8 @@
 | [r022](#r022) | 이평선10 규칙의 1871~1929 재현 검사 (Shiller 배당 없음) | `78aa2b5` (2026-11-22 00:1x) | 완료 (정보 없음, A·C 통과 B 불통과) | [results.md](experiments/r022/results.md) |
 | [r023](#r023) | BAA-10Y 신용 스프레드 비례 노출 (1926~2026) | `78aa2b5` (2026-11-22 00:1x) | 완료 (정보 없음) | [results.md](experiments/r023/results.md) |
 | [r024](#r024) | CAPE 조건화 비례 노출 (1931~2026) | `78aa2b5` (2026-11-22 00:1x) | 완료 (정보 없음) | [results.md](experiments/r024/results.md) |
-| [r025](#r025) | HOPE 순서 가설의 O 칸 제외 판본 (H→P→E) | `c33fe7f` (2026-11-22 23:33) | 완료 (정보 없음) | [results.md](experiments/r025/results.md) |
-| [r026](#r026) | 이평선10 규칙 대 정적 노출 대조 (기계적 몫 검사) | `b7c0f35` (2026-11-23 00:5x) | 완료 (정보 없음) | [results.md](experiments/r026/results.md) |
+| [r025](#r025) | HOPE 순서 가설의 O 칸 제외 판본 (H→P→E) | `1376914` (2026-11-22 23:33) | 완료 (정보 없음) | [results.md](experiments/r025/results.md) |
+| [r026](#r026) | 이평선10 규칙 대 정적 노출 대조 (기계적 몫 검사) | `2e7b383` (2026-11-23 00:5x) | 완료 (정보 없음) | [results.md](experiments/r026/results.md) |
 
 ---
 
