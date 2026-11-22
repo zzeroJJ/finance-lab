@@ -1,0 +1,129 @@
+{
+ "diag": {
+  "start": "2004-01-02",
+  "end": "2026-08-31",
+  "days": 5701,
+  "legs_covering_start": [
+   "C0",
+   "G",
+   "T"
+  ]
+ },
+ "books": {
+  "EQ3T": {
+   "fixed": {
+    "cagr": 15.33,
+    "mdd": -29.98,
+    "sharpe": 0.814,
+    "vol": 17.18,
+    "days": 5701
+   },
+   "rule": {
+    "cagr": 12.65,
+    "mdd": -23.08,
+    "sharpe": 0.75,
+    "vol": 15.05,
+    "days": 5701
+   },
+   "mean_L": 1.82,
+   "k": 1.028,
+   "switches": 288,
+   "d_cagr": -2.68,
+   "d_mdd": 6.9,
+   "sign_ok": false,
+   "p_dmdd_le0": 0.0325,
+   "boot_median_dmdd": 3.43,
+   "H1": {
+    "fixed": {
+     "cagr": 17.49,
+     "mdd": -26.63,
+     "sharpe": 0.899,
+     "vol": 18.27,
+     "days": 2851
+    },
+    "rule": {
+     "cagr": 13.67,
+     "mdd": -21.84,
+     "sharpe": 0.793,
+     "vol": 16.06,
+     "days": 2851
+    }
+   },
+   "H2": {
+    "fixed": {
+     "cagr": 13.21,
+     "mdd": -29.98,
+     "sharpe": 0.722,
+     "vol": 16.01,
+     "days": 2850
+    },
+    "rule": {
+     "cagr": 11.63,
+     "mdd": -23.08,
+     "sharpe": 0.705,
+     "vol": 13.97,
+     "days": 2850
+    }
+   },
+   "pass": false
+  },
+  "LB1": {
+   "fixed": {
+    "cagr": 14.03,
+    "mdd": -29.82,
+    "sharpe": 0.744,
+    "vol": 17.32,
+    "days": 5701
+   },
+   "rule": {
+    "cagr": 11.48,
+    "mdd": -23.35,
+    "sharpe": 0.681,
+    "vol": 15.04,
+    "days": 5701
+   },
+   "mean_L": 1.831,
+   "k": 1.023,
+   "switches": 257,
+   "d_cagr": -2.55,
+   "d_mdd": 6.47,
+   "sign_ok": false,
+   "p_dmdd_le0": 0.0225,
+   "boot_median_dmdd": 4.0,
+   "H1": {
+    "fixed": {
+     "cagr": 15.77,
+     "mdd": -25.92,
+     "sharpe": 0.815,
+     "vol": 18.38,
+     "days": 2851
+    },
+    "rule": {
+     "cagr": 12.0,
+     "mdd": -21.12,
+     "sharpe": 0.699,
+     "vol": 16.13,
+     "days": 2851
+    }
+   },
+   "H2": {
+    "fixed": {
+     "cagr": 12.31,
+     "mdd": -29.82,
+     "sharpe": 0.666,
+     "vol": 16.18,
+     "days": 2850
+    },
+    "rule": {
+     "cagr": 10.96,
+     "mdd": -23.35,
+     "sharpe": 0.665,
+     "vol": 13.88,
+     "days": 2850
+    }
+   },
+   "pass": false
+  }
+ },
+ "verdict": "기각: 두 책 다 dMDD p 문턱 미달 또는 부호 불일치"
+}
