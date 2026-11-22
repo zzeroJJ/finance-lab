@@ -38,8 +38,8 @@
 | [e363_tom_days](#e363_tom_days) | TOM 5일 구조를 위치 6개로 쪼개 몰림인지 고름인지 | `c23e170` (2026-11-22 00:12) | 완료 (판정 고름 — 첫 3거래일 +11~13, 마지막 거래일 +5.71, 자기검정 3/3) | [results.md](experiments/e363_tom_days/results.md) |
 | [e364_seasonal_portfolio](#e364_seasonal_portfolio) | 수익 f ≥ +10bp 계절성 9개를 전부 합친 포트폴리오의 CAGR·MDD | `7658fbf` (2026-11-22 13:31) | 완료 (B 기각: CAGR 12.82, MDD -89.1 / A 7.22, -29.6은 조건 충족) | [results.md](experiments/e364_seasonal_portfolio/results.md) |
 | [e365_cash_interest](#e365_cash_interest) | 현금형에 무위험 단기금리를 붙여 CAGR·MDD·Sharpe 다시 재기 | `3ed9d25` (2026-11-22 13:46) | 완료 (A 9.79%/MDD -28.5% 채택, 단 전 표본에서만. B 기각 13.01%/-88.9%) | [results.md](experiments/e365_cash_interest/results.md) |
-| [e366_tom_excluded](#e366_tom_excluded) | TOM을 뺀 현금형을 구간별로 분해 (전 표본·1928~89·1990~·1960~) | `PREREG_HASH_TBD` (2026-11-22 20:34) | 실행 전 | [results.md](experiments/e366_tom_excluded/results.md) |
-| [e367_start1960](#e367_start1960) | 시작연도 1930~2015 격자로 B 오버레이와 사고보유 우열 재기 | `PREREG_HASH_TBD` (2026-11-22 20:34) | 실행 전 | [results.md](experiments/e367_start1960/results.md) |
+| [e366_tom_excluded](#e366_tom_excluded) | TOM을 뺀 현금형을 구간별로 분해 (전 표본·1928~89·1990~·1960~) | `b3b04cc` (2026-11-22 20:34) | 완료 (전 표본 통과 9.12%/-22.5%, 1990~는 8.97%로 오히려 +0.33%p, 가설 방향은 기각) | [results.md](experiments/e366_tom_excluded/results.md) |
+| [e367_start1960](#e367_start1960) | 시작연도 1930~2015 격자로 B 오버레이와 사고보유 우열 재기 | `b3b04cc` (2026-11-22 20:34) | 완료 (y*=1930, 86개 전부 B 우위. 1960 경계 없음. 1960 시작 B 12.90%/-62.2%) | [results.md](experiments/e367_start1960/results.md) |
 
 ---
 
@@ -2748,9 +2748,9 @@ YJK가 "TOM은 도움이 안 된다고 하지 않았나, 빼고 돌리면"이라
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: `b3b04cc`
+- 코드 커밋: `a696024`
+- 결과 커밋: `a696024` (결과·§8 같은 커밋)
 
 ## e367_start1960 — 시작연도를 옮겨 다시 잰 B 오버레이와 사고보유
 
@@ -2800,6 +2800,6 @@ N : 시작연도 86개 × 계열 4개 = 344칸. 격자 스캔이므로 p를 붙�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: `b3b04cc`
+- 코드 커밋: `a696024`
+- 결과 커밋: `a696024` (결과·§8 같은 커밋)
