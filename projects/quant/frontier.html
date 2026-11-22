@@ -335,6 +335,43 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>정정 규약 재계산 (q053) · 일별 낙폭 감속 (q054)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      위 표의 q050·q052는 카드 총수익의 T-bill 이중 가산을 고친 규약 B로 다시 계산했다.
+      q053은 q050 네 변형의 p를 다시 낸 것이고(판정 불변), q054는 낙폭 감속을 일별 종가로 판정한 판이다.
+      ΔMDD는 양수가 낙폭 개선이다.
+    </p>
+    <table class="corr">
+      <thead><tr><th>변형</th><th class="num">CAGR</th><th class="num">MDD</th>
+      <th class="num">ΔCAGR</th><th class="num">ΔMDD</th><th class="num">p(ΔCAGR)</th>
+      <th class="num">p(ΔMDD)</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>고정 2.086 (기준선)</td><td class="num">15.55</td><td class="num">-27.19</td>
+        <td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>기준선</td></tr>
+        <tr><td>q050 ① 추세</td><td class="num">16.68</td><td class="num">-26.38</td>
+        <td class="num pos">+1.13</td><td class="num pos">+0.81</td><td class="num">0.112</td>
+        <td class="num">0.294</td><td>기각</td></tr>
+        <tr><td>q050 ② 저변동</td><td class="num">15.22</td><td class="num">-22.91</td>
+        <td class="num neg">-0.33</td><td class="num pos">+4.28</td><td class="num">0.577</td>
+        <td class="num">0.474</td><td>기각</td></tr>
+        <tr><td>q050 ①∨②</td><td class="num">16.70</td><td class="num">-25.62</td>
+        <td class="num pos">+1.15</td><td class="num pos">+1.57</td><td class="num">0.084</td>
+        <td class="num">0.282</td><td>기각</td></tr>
+        <tr><td>q054 일별 감속 (EQ3T)</td><td class="num">12.65</td><td class="num">-23.08</td>
+        <td class="num neg">-2.68</td><td class="num pos">+6.90</td><td class="num">—</td>
+        <td class="num">0.033</td><td>기각(부호)</td></tr>
+        <tr><td>고정 1.5배 (참조)</td><td class="num">12.41</td><td class="num">-18.06</td>
+        <td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
+        <td>규칙보다 단순·우위</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin:8px 0 0">
+      q054는 EQ3T 12.65/-23.08 대 고정 15.33/-29.98(일별), LB1 11.48/-23.35 대 14.03/-29.82.
+      전환 288·257회, 5bp씩 물려 CAGR 2.6%p 손실.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
