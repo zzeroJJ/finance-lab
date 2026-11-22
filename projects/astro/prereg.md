@@ -36,7 +36,7 @@
 | [e361_split_in_panel](#e361_split_in_panel) | 쪼갠 성분 30개(e74·e129)를 f×σ비 평면에 다시 넣어 72점으로 | `ac96657` (2026-11-21 23:26) | 완료 (72행, 자기검정 4/4, 최저점 e74:4째주월 −22.33) | [results.md](experiments/e361_split_in_panel/results.md) |
 | [e362_ret6_annual](#e362_ret6_annual) [사후 기록] | N09 뺀 여섯 효과 합집합만 보유할 때 연 기대 수익 | 없음(사후) | 사후 기록 (연 672bp = 6.72%, 사고보유 615bp) | [results.md](experiments/e362_ret6_annual/results.md) |
 | [e363_tom_days](#e363_tom_days) | TOM 5일 구조를 위치 6개로 쪼개 몰림인지 고름인지 | `c23e170` (2026-11-22 00:12) | 완료 (판정 고름 — 첫 3거래일 +11~13, 마지막 거래일 +5.71, 자기검정 3/3) | [results.md](experiments/e363_tom_days/results.md) |
-| [e364_seasonal_portfolio](#e364_seasonal_portfolio) | 수익 f ≥ +10bp 계절성 9개를 전부 합친 포트폴리오의 CAGR·MDD | `PREREG_HASH_TBD` (2026-11-22 13:31) | 실행 전 | [results.md](experiments/e364_seasonal_portfolio/results.md) |
+| [e364_seasonal_portfolio](#e364_seasonal_portfolio) | 수익 f ≥ +10bp 계절성 9개를 전부 합친 포트폴리오의 CAGR·MDD | `7658fbf` (2026-11-22 13:31) | 완료 (B 기각: CAGR 12.82, MDD -89.1 / A 7.22, -29.6은 조건 충족) | [results.md](experiments/e364_seasonal_portfolio/results.md) |
 
 ---
 
