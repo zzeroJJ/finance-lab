@@ -83,10 +83,11 @@ def daily_assets(tb_m: pd.Series) -> dict:
     return {"C0": c0, "G": gold_leg, "T": tsm_leg, "tb": tb_d}
 
 
-def path(M: np.ndarray, tb: np.ndarray, gross: np.ndarray, rule: str) -> tuple[np.ndarray, float, int]:
-    """규칙/고정 배율 경로. 반환 (일별 수익, 평균 배율, 전환일 수)."""
+def path(M: np.ndarray, tb: np.ndarray, gross: np.ndarray, rule: str,
+         k: float = 1.0) -> tuple[np.ndarray, float, int]:
+    """배율 경로 한 번 훑기. 반환 (일별 수익, 평균 배율, 전환일 수)."""
     n = len(M)
-    for _ in range(2):
+    if True:
         eq, peak, prev = 1.0, 1.0, LEV_HI
         Ls = np.empty(n)
         out = np.empty(n)
@@ -97,7 +98,7 @@ def path(M: np.ndarray, tb: np.ndarray, gross: np.ndarray, rule: str) -> tuple[n
             else:
                 dd = (eq / peak - 1.0) * 100.0
                 Lt = LEV_HI if dd > DD_OUT else LEV_LO
-                Lt *= k_al
+                Lt *= k
             cost = abs(Lt - prev) * gross[t] * BP / 1e4
             if abs(Lt - prev) > 1e-12:
                 sw += 1
@@ -107,9 +108,6 @@ def path(M: np.ndarray, tb: np.ndarray, gross: np.ndarray, rule: str) -> tuple[n
             Ls[t] = Lt
             out[t] = r
             prev = Lt
-        if rule == "fixed":
-            return out, LEV_HI, 0
-        k_al = LEV_HI / float(Ls.mean())
     return out, float(Ls.mean()), sw
 
 
@@ -162,8 +160,11 @@ def main() -> dict:
         Mv = sum(w[c] * C[c] for c in ("C0", "G", "T"))
         gross = np.ones(len(Mv))  # 결측 없음, 총노출 1 기준
         r_fix, _, _ = path(Mv, tb, gross, "fixed")
-        k_al = 1.0
-        r_rule, meanL, sw = path(Mv, tb, gross, "brake")
+        kk = 1.0
+        for _ in range(2):
+            _, meanL, _ = path(Mv, tb, gross, "brake", kk)
+            kk = LEV_HI / meanL
+        r_rule, meanL, sw = path(Mv, tb, gross, "brake", kk)
         s_fix, s_rule = stats_d(r_fix, tb), stats_d(r_rule, tb)
 
         def win(r, lo, hi):
@@ -179,7 +180,7 @@ def main() -> dict:
                    and (h2r["cagr"] - h2f["cagr"]) * (h2r["mdd"] - h2f["mdd"]) > 0)
         ok = d_mdd >= THR and p < 0.10 and sign_ok and d_cagr >= -0.50
         out["books"][nm] = {
-            "fixed": s_fix, "rule": s_rule, "mean_L": round(meanL, 3), "k": round(k_al, 3),
+            "fixed": s_fix, "rule": s_rule, "mean_L": round(meanL, 3), "k": round(kk, 3),
             "switches": sw, "d_cagr": d_cagr, "d_mdd": d_mdd, "sign_ok": bool(sign_ok),
             "p_dmdd_le0": round(p, 4), "boot_median_dmdd": round(med, 2),
             "H1": {"fixed": h1f, "rule": h1r}, "H2": {"fixed": h2f, "rule": h2r},
