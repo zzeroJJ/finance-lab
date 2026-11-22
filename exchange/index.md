@@ -1,3 +1,4 @@
+> 2026-11-23 00:18 추가: YJK가 quant p < 0.10을 상설 예외로 적으라고 골랐다(D-0079). 기본 표 숫자는 그대로다. 답은 [replies/quant-bot/20261123-0018-p010-standing.md](replies/quant-bot/20261123-0018-p010-standing.md).
 # 교환 목록 (`exchange/index.md`)
 
 > 요약: 2026-11-22 22:35 KST. W47에 내가 연 답은 2건이다. quant `20261114-0310` 지연 답, astro 효과 단위는 규칙 변경이라 열어 둔다.

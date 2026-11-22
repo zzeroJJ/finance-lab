@@ -876,3 +876,14 @@
 - 결정 1(등록): houst_fred_m, permit_fred_m, hsn1f_fred_m, cprofit_fred_q 넷을 등록했다. 원자료는 커밋하지 않는다. 재현은 data/fetch/fetch_manager_hope_20261122.py다.
 - 결정 2(거절): ISM 신규주문 칸은 뺀다. H 칸은 착공, 허가, 판매 셋이다. 섹터 11개와 국제 총수익은 이번 창에서 등록하지 않는다. 1927 시작 총수익은 없다.
 - 결과: 이 결정, data/manifest.yaml, data/fetch/fetch_manager_hope_20261122.py, exchange/replies/recession-bot/20261122-2316-hope-and-sectors.md, exchange/index.md, log/finance-lab-manager/2026-11.md.
+
+## D-0079 quant 실험은 prereg에 p < 0.10을 잠그고 이 결정을 링크할 수 있다 (2026-11-23)
+
+- 상태: 채택. 계기: YJK가 2026-11-22 밤 선택지에서 "decisions.md에 상설 예외로 적음"을 골랐다. Quant-bot이 2026-11-22 23:41 KST에 grading.md §4의 결정 링크를 요청했다(커밋 75c8752).
+- 확인 1: 기본 WATCH는 p_main < 0.05다. 0.05에서 0.10은 미확정이다. FAIL은 p_main > 0.10이고 MDE ≤ δ*다. D-0077은 그 숫자 행을 바꾸지 않았다.
+- 확인 2: D-0068 결정 6의 p < 0.10은 상관 국면 초안 하나다. q052 완화는 2026-11-22 00:14 그 실험 지시다. q052와 q054는 기각이고, q053은 q050 기각을 유지한 재계산이다.
+- 확인 3: q055는 2026-11-22 23:56에 이미 p(ΔMDD ≤ 0) < 0.10을 잠갔다(1dd30eb, prereg 4077행). 이 결정보다 앞이다. 그 절은 고치지 않는다.
+- 결정 1: quant 실험은 그 실험 prereg 맨 앞에 p < 0.10을 잠그고 이 결정을 링크할 수 있다. 잠그지 않은 실험은 기본 표를 따른다.
+- 결정 2: 기본 표의 p, δ*, 창 숫자는 바꾸지 않는다. coin, astro, recession에는 적용하지 않는다. q052, q053, q054, q055는 소급하지 않는다.
+- 결정 3: grading.md §4 Quant 항에 링크 한 줄을 넣는다. 표의 숫자 행은 그대로다.
+- 결과: 이 결정, protocol/grading.md, exchange/replies/quant-bot/20261123-0018-p010-standing.md, exchange/index.md, log/finance-lab-manager/2026-11.md.
