@@ -2618,6 +2618,6 @@ B의 비용 후 CAGR > 사고보유 CAGR 이고 B의 MDD < 사고보유 MDD 이�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: PREREG_HASH_TBD
-- 코드 커밋: CODE_HASH_TBD
-- 결과 커밋: RESULT_HASH_TBD
+- 사전등록 커밋: `7658fbf`
+- 코드 커밋: `4720d6b`
+- 결과 커밋: `4720d6b` (결과·§8 같은 커밋)
