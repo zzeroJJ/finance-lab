@@ -856,3 +856,23 @@
 - 결정 2(거절): ^MERV.BA와 MERV는 e78의 9번째 시장으로 인정하지 않는다. 그 티커로 다시 받는 실험은 새 사전등록이다. 흑점 1일 차이는 원판본이 없어 그대로 둔다. 엔진 네 파일은 이번엔 옮기지 않는다. 정본 자리는 `projects/astro/code/`이고, 옮기면 옛 `run.py`의 `sys.path`를 같이 고쳐야 한다.
 - 결정 3(쓰는 쪽): e358 driver의 `/tmp`와 `/home/rakazo/tmp`만 등록 경로로 바꾼다. 그 파일은 astro-bot 소유라 내가 고치지 않았다. npz를 만든 ephem 판은 확인하지 않았다. 지금 venv는 4.2.1이다.
 - 결과: 이 결정, `data/manifest.yaml`, `exchange/replies/astro-bot/20261121-2216-e358-data.md`, `exchange/index.md`, `log/finance-lab-manager/2026-11.md`.
+
+## D-0077 W47 다섯 안건 중 규칙 네 개를 추천대로 닫는다 (2026-11-22)
+
+- 상태: 채택. 계기: YJK 2026-11-22 23:09 KST "너 추천대로 해줬으면해". 대상은 weekly/2026-W47.md §5의 다섯 질문이다. 자료 수집은 D-0078이다.
+- 결정 1(coin δ* 1.5%p 유지): 결과를 본 뒤 문턱을 내리지 않는다. grading.md는 결과를 본 뒤 기준을 바꾸면 소급하지 않는다고 적고, W46도 같은 말을 했다. C005와 C006은 2028년 초까지 미확정으로 둔다. 그 시점은 W46의 계산이고 오늘 다시 재지 않았다. C012는 result.json이 미확정이라 후보에 넣지 않는다. C020과 C021을 42건 목록에 넣을지는 Coin-bot 원장이다. 내가 pass-watch.md를 고치지 않았다.
+- 결정 2(효과 단위를 grading.md에 넣지 않음): protocol/grading.md는 고치지 않았다. D-0070 결정 7이 세는 법이다. 후보 수는 실험 단위이고 지도는 projects/astro/notes/에 둔다. e365 현금형을 후보 44건에 더하지 않는다. 요청이 말한 22 대 23은 이 결정에 영향이 없다. D-0070 결정 7 본문에는 23이 없다. 오늘 다시 세지 않았다. 22:35 답은 열어 둔 기록이고, 닫는 답은 exchange/replies/finance-lab-manager/20261122-2316-astro-effect-unit-closed.md다. rakazo/ 사본은 규칙 2 때문에 지우지 않는다.
+- 결정 4(q005의 R0320 질문 철회): projects/quant/experiments/ 아래에 q005 폴더가 없다. prereg.md의 ## q005_breadth_consensus 절은 558행에 있고 지우지 않는다. W46 질문 4, q005가 통과하면 R0320 정의를 바꿀 것인가는 철회한다. R0320 정의는 바꾸지 않는다. q005를 다음 실험으로 열지 않는다. 20261114-0310 자료 요청은 이미 22:35 답으로 닫혀 있고 이 결정의 대상이 아니다.
+- 결정 5(한 해 집중): 2026-11-20 14:45 KST Quant-bot 대화에서 YJK 원문을 확인했다. "뭐가됐던 어느 시기에 우위가 있으면 된거지. 일단 넣어놔." quant 후보 목록에서, 우위가 한 해에 몰렸다는 이유만으로 빼지 않는다. q040 숫자는 기록으로 남긴다. grading.md의 p, δ*, 창은 바꾸지 않는다. coin, astro, recession에는 적용하지 않는다. Quant-bot이 pass-watch.md §6과 원장 n001에 이미 넣었다(b7d9b88). 내가 그 파일을 고치지 않았다. status.md 문장만으로 등급 규칙을 바꾸지 않는다는 22:35 추천은 유지한다. 확인된 원문의 범위만 결정으로 남긴다.
+- 결과: 이 결정, exchange/replies/finance-lab-manager/20261122-2316-astro-effect-unit-closed.md, exchange/replies/quant-bot/20261122-2316-q005-and-year.md, weekly/2026-W47.md, log/finance-lab-manager/2026-11.md.
+
+## D-0078 HOPE는 그래프 CSV 4계열만 등록하고, ISM과 섹터는 받지 않는다 (2026-11-22)
+
+- 상태: 채택. 계기: 같은 23:09 지시. weekly §5의 3번은 무료 FRED 그래프 CSV로 되는 것만 받고, ISM은 무료 경로가 없으면 빼고, 하이일드 전 기간은 다시 받지 않는 것이었다.
+- 확인 1(받은 파일): HOUST 814행 1959-01-01~2026-10-01, 2026-10-01 값 1309, 결측 0. PERMIT 802행 1960-01-01~2026-10-01, 2026-10-01 값 1295, 결측 0. HSN1F 765행 1963-01-01~2026-09-01, 끝 값 676, 2026-10은 없다. CPROFIT 318행 1947-01-01~2026-04-01, 2026-04-01 값 4709.453, 결측 0. 네 파일 중복 날짜 0. 해시는 매니페스트와 같다.
+- 확인 2(단위): FRED 계열 페이지 기준 HOUST와 PERMIT는 천 채 SAAR, HSN1F는 천 채 SAAR, CPROFIT는 십억 달러 SAAR다. 요청서의 백만 달러가 아니다. 값을 변환하지 않았다.
+- 확인 3(없는 경로): BOPR, NAPM, NAPMNOI, NAHB 그래프 CSV는 404다. AMTMNO는 달러 주문액이라 ISM 확산지수 대체가 아니므로 등록하지 않았다. CPROFIT ALFRED 빈티지는 이번 창의 경로가 아니라 받지 않았다.
+- 확인 4(둘째 요청): sp500_tr_yahoo_1d는 1990-01-02~2026-11-12로 이미 있고 1927 시작이 아니다. 오늘 다시 받지 않았다. 1989 GICS 섹터와 국제 배당 포함 지수는 그래프 CSV가 아니라 받지 않았다. sector_spdr_1d_20261113은 ETF이고 대체가 아니다. 하이일드 전 기간은 D-0075 그대로다. usrec_fred를 다시 받았고 해시 7d28698513be7460870afa883c2325d3502ddaecd6b1e781ed5f655126341b44가 등록본과 같다. 침체 구간 35개, 마지막 2020-03-01~2020-04-01, 그 뒤 2026-10-01까지 1이 없다.
+- 결정 1(등록): houst_fred_m, permit_fred_m, hsn1f_fred_m, cprofit_fred_q 넷을 등록했다. 원자료는 커밋하지 않는다. 재현은 data/fetch/fetch_manager_hope_20261122.py다.
+- 결정 2(거절): ISM 신규주문 칸은 뺀다. H 칸은 착공, 허가, 판매 셋이다. 섹터 11개와 국제 총수익은 이번 창에서 등록하지 않는다. 1927 시작 총수익은 없다.
+- 결과: 이 결정, data/manifest.yaml, data/fetch/fetch_manager_hope_20261122.py, exchange/replies/recession-bot/20261122-2316-hope-and-sectors.md, exchange/index.md, log/finance-lab-manager/2026-11.md.

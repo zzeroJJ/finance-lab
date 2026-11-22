@@ -934,3 +934,36 @@ datasets:
     timezone: mixed
     period_note: "8파일의 합집합은 1990-04-06(jkse)~2026-11-20이다. merv_yf.csv만 2026-10-16 하루다."
     notes: "2열 Date,Close 9파일, 1,342,867 bytes. e358은 merv_yf.csv가 1행이라 빼고 8시장으로 쟀다. 2026-10-29 수집 9시장 원본은 이 기계에 없다. MERV로 찾은 파일은 이 1행과 e78_new9_20261113의 64행(2026-07-17~2026-10-16)뿐이다. ^MERV.BA와 MERV는 같은 계열로 인정하지 않는다. 그 티커로 다시 받는 실험은 새 사전등록이다. 요청 2번."
+
+  - id: houst_fred_m
+    source: "FRED graph CSV / HOUST (fredgraph.csv, API 키 없음). Finance-lab-Manager 2026-11-22 23:16 KST 수집. 요청 exchange/requests/recession-bot/20261117-1640-hope-cycle-data.md 1번"
+    path: data/raw/houst_fred_m.csv
+    sha256: "25cddb53a96d534c100693789b58842e29ac58da83520380e8aa346458b67457"
+    period_start: 1959-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "신규 민간 주택착공, 천 채, SAAR. 814행, 결측 0, 중복 날짜 0. 2026-10-01 값은 1309. 재현은 data/fetch/fetch_manager_hope_20261122.py. D-0078."
+  - id: permit_fred_m
+    source: "FRED graph CSV / PERMIT (fredgraph.csv, API 키 없음). Finance-lab-Manager 2026-11-22 23:16 KST 수집. 같은 요청 2번"
+    path: data/raw/permit_fred_m.csv
+    sha256: "017c1c392b9710d3886260a17b56bf48c1b2629a23e27fa1e112bcb47d7eb2a5"
+    period_start: 1960-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "건축 허가, 천 채, SAAR. 802행, 결측 0, 중복 날짜 0. 2026-10-01 값은 1295. 2005-02-16 발표부터 허가 지역 universe가 19,000에서 20,000으로 늘었다. 재현은 같은 스크립트. D-0078."
+  - id: hsn1f_fred_m
+    source: "FRED graph CSV / HSN1F (fredgraph.csv, API 키 없음). Finance-lab-Manager 2026-11-22 23:16 KST 수집. 같은 요청 3번"
+    path: data/raw/hsn1f_fred_m.csv
+    sha256: "0c01f8c2bc34d63fcd2e9a02674607288313957283cbaa4926c84d79715b4b76"
+    period_start: 1963-01-01
+    period_end: 2026-09-01
+    timezone: America/New_York
+    notes: "신규 단독주택 판매, 천 채, SAAR. 765행, 결측 0, 중복 날짜 0. 끝은 2026-09-01(676)이고 2026-10은 이 파일에 없다. 앞값으로 채우지 않는다. 재현은 같은 스크립트. D-0078."
+  - id: cprofit_fred_q
+    source: "FRED graph CSV / CPROFIT (fredgraph.csv, API 키 없음). Finance-lab-Manager 2026-11-22 23:16 KST 수집. 같은 요청 4번. 최종치만"
+    path: data/raw/cprofit_fred_q.csv
+    sha256: "fb69c1c09499fe62a93104740882092d03e9cacc63f78790387656a163ee6b3f"
+    period_start: 1947-01-01
+    period_end: 2026-04-01
+    timezone: America/New_York
+    notes: "기업이익(IVA와 CCAdj 포함), 십억 달러, SAAR, 분기 첫날 날짜. 318행, 결측 0, 중복 날짜 0. 2026-04-01 값은 4709.453. 요청서의 백만 달러가 아니다. ALFRED 빈티지는 이번 창에서 받지 않았다. 그래프 CSV는 최종치다. BOPR id는 그래프 CSV 404. 재현은 같은 스크립트. D-0078."
