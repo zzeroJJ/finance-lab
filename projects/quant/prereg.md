@@ -59,7 +59,7 @@
 | [q053_recount_q050](#q053_recount_q050) [사후 기록] | 규약 정정 후 q050 재계산 (판정 불변, p 재계산만) | 이 커밋 (2026-11-22 13:26) | 사후 | [results.md](experiments/q053_recount_q050/results.md) |
 | [q054_daily_brake](#q054_daily_brake) | 낙폭 감속을 일별로: ΔMDD ≥ +0.05%p, p < 0.10 (측정, N=2) | 이 커밋 (2026-11-22 13:26) | 실행 중 | [results.md](experiments/q054_daily_brake/results.md) |
 | [q055_walkforward_select](#q055_walkforward_select) | 과거 5년만 보고 매년 책을 다시 고르면 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12 (측정, N=2) | 이 커밋 (2026-11-22 23:57) | 기각 (f −2.22·−40.64) | [results.md](experiments/q055_walkforward_select/results.md) |
-| [q056_walkforward_2008](#q056_walkforward_2008) | 2008년을 표본에 넣어도 선택 절차가 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12, 측정 236개월 (측정, N=2) | 이 커밋 (2026-11-23 23:35) | 실행 중 | [results.md](experiments/q056_walkforward_2008/results.md) |
+| [q056_walkforward_2008](#q056_walkforward_2008) | 2008년을 표본에 넣어도 선택 절차가 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12, 측정 236개월 (측정, N=2) | 이 커밋 (2026-11-23 23:35) | 기각 (f −2.71·−40.64) | [results.md](experiments/q056_walkforward_2008/results.md) |
 
 ---
 
@@ -4166,4 +4166,11 @@ f = min[ΔCAGR, ΔMDD]. Δ = (선택 경로) − (C0 1배), 같은 측정 창.
 
 ### 8. 실행 기록 (D-0047)
 
-- (실행 뒤에 채운다)
+- 실행: 2026-11-24 00:08 KST. 코드 커밋 이 커밋(`run.py` `1bc0babdb59751d2`).
+- 인터프리터: `/home/rakazo/venv/bin/python` (Python 3.11.2, pandas 3.1.1), `OMP_NUM_THREADS=1`로 실행. 실행 2초.
+- 결과 파일: `experiments/q056_walkforward_2008/result.json`, `results.md`.
+- 창: 후보 자료 2001-01~2026-08(308개월), 측정 2007-01~2026-08(236개월, 끝 2026-08-31). 첫 선택 2006-12.
+- 후보 값 시작월: C0 계열 2001-01, EQ3T·LB1 계열 2001-09(금 일별 2000-08-30 시작). 금 제약 때문에 점수 창을 2006-12 이전에 못 만든다.
+- 판정: **기각**. 규칙 A 10.46/−12.18/1.104(ΔCAGR −2.71, ΔMDD +14.18, f −2.71, p(ΔMDD) 0.0065, p(ΔCAGR) 0.8685, 반쪽 +10.93·+14.18),
+  규칙 B 30.37/−67.00/0.844(ΔCAGR +17.20, ΔMDD −40.64, f −40.64, p(ΔMDD) 1.000) 대 C0 1배 13.17/−26.36/0.866.
+- 사전등록 대비 변경 없음. 문턱·후보·창·부트스트랩 설정 그대로. §3 접는 범위대로 워크포워드 선택 축을 접는다.
