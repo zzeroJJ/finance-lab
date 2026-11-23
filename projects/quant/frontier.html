@@ -372,6 +372,36 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>워크포워드 선택 (q055, 측정 2010-01~2026-08, 200개월)</h2>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0 10px">
+      매년 12월까지의 60개월 성과로 후보 12개 중 하나를 골라 다음 해를 쓴다. 후보는 전부 기존 사전등록
+      규칙이고 이 실험에서 새로 맞춘 파라미터는 없다. 규칙 A는 60개월 샤프 최대, B는 60개월 낙폭 최소.
+      판정식 f = min[ΔCAGR, ΔMDD] &gt; 0, p(ΔMDD) &lt; 0.10, 반쪽 부호 일치. 창이 위 표와 달라 표에 넣지 않았다.
+    </p>
+    <table class="corr">
+      <thead><tr><th>책</th><th class="num">CAGR</th><th class="num">MDD</th><th class="num">Sharpe</th>
+      <th class="num">ΔCAGR</th><th class="num">ΔMDD</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>C0 1배 (기준선)</td><td class="num">12.89</td><td class="num">−26.36</td>
+          <td class="num">0.841</td><td class="num">—</td><td class="num">—</td><td>기준</td></tr>
+        <tr><td>규칙 A (샤프 최대)</td><td class="num">10.67</td><td class="num">−12.18</td>
+          <td class="num">1.163</td><td class="num neg">−2.22</td><td class="num pos">+14.18</td><td>기각</td></tr>
+        <tr><td>규칙 B (낙폭 최소)</td><td class="num">31.11</td><td class="num">−67.00</td>
+          <td class="num">0.851</td><td class="num pos">+18.22</td><td class="num neg">−40.64</td><td>기각</td></tr>
+        <tr><td>참조 EQ3T 1배 (정적)</td><td class="num">8.73</td><td class="num">−10.76</td>
+          <td class="num">1.016</td><td class="num">—</td><td class="num">—</td><td>정적</td></tr>
+        <tr><td>참조 C0 3배 (정적)</td><td class="num">26.66</td><td class="num">−67.00</td>
+          <td class="num">0.745</td><td class="num">—</td><td class="num">—</td><td>정적</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin:8px 0 0">
+      A는 낙폭을 14%p 줄이고 샤프 1.163으로 이 연구 최고를 냈지만 CAGR을 2.2%p 내줬다(ΔMDD 부트스트랩 중앙값 +14.36, p 0.000).
+      B는 3배 책끼리 갈아타며 정적 C0 3배보다 CAGR 4.45%p를 더 냈고 낙폭은 −67%다. 판정식이 두 축을 요구해 둘 다 기각.
+      고른 책은 A가 LB1 1배 10회·EQ3T 1배 6회, B가 C0 3배 16회·EQ3T 3배 2회.
+    </p>
+  </div>
+
   <div class="cols">
     <div class="card">
       <h2>읽는 법</h2>
@@ -387,6 +417,7 @@
         <li>시가 갭으로도 문턱에 닿지 않는다. 최저 증거금 비율 46.5%이고 25% 미만 날은 0일이다(q048).</li>
         <li>3다리 책이 2다리 책을 이기는 이유는 다리 수가 아니라 배율 2.086배다. 레버리지를 뺀 같은 혼합은 9~10%다(q044).</li>
         <li>혼합의 위험은 상관이 아니라 중복이다. G와 T가 0.543, T와 E가 0.587이고 둘 다 금 또는 같은 TSMOM 규칙을 공유한다(q041).</li>
+        <li>과거 5년 성과로 매년 책을 고르면 낙폭은 14%p 줄고 샤프는 1.16까지 오르지만 CAGR을 2.2%p 내준다(q055).</li>
         <li>2022년을 빼면 프론티어 낙폭 우위가 사라진다. LB1 −0.81, EQ3T −4.58, R0430 −6.56 (2022 제외 ΔMDD). C4만 +3.73으로 남는다(q040).</li>
       </ul>
     </div>

@@ -58,7 +58,7 @@
 | [q052_drawdown_brake](#q052_drawdown_brake) | 낙폭이 깊어지면 배율을 스스로 줄이는가: DD −10% 감속·−5% 복원, 노출 맞춤 (측정, N=2) | 이 커밋 (2026-11-22 00:17) | 실행 중 | [results.md](experiments/q052_drawdown_brake/results.md) |
 | [q053_recount_q050](#q053_recount_q050) [사후 기록] | 규약 정정 후 q050 재계산 (판정 불변, p 재계산만) | 이 커밋 (2026-11-22 13:26) | 사후 | [results.md](experiments/q053_recount_q050/results.md) |
 | [q054_daily_brake](#q054_daily_brake) | 낙폭 감속을 일별로: ΔMDD ≥ +0.05%p, p < 0.10 (측정, N=2) | 이 커밋 (2026-11-22 13:26) | 실행 중 | [results.md](experiments/q054_daily_brake/results.md) |
-| [q055_walkforward_select](#q055_walkforward_select) | 과거 5년만 보고 매년 책을 다시 고르면 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12 (측정, N=2) | 이 커밋 (2026-11-22 23:57) | 실행 중 | [results.md](experiments/q055_walkforward_select/results.md) |
+| [q055_walkforward_select](#q055_walkforward_select) | 과거 5년만 보고 매년 책을 다시 고르면 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12 (측정, N=2) | 이 커밋 (2026-11-22 23:57) | 기각 (f −2.22·−40.64) | [results.md](experiments/q055_walkforward_select/results.md) |
 
 ---
 
@@ -4100,3 +4100,11 @@ f = min[ΔCAGR, ΔMDD]. Δ = (선택 경로) − (C0 1배), 같은 200개월 창
 없음.
 
 ### 8. 실행 기록 (D-0047)
+
+- 실행: 2026-11-23 21:35 KST. 코드 커밋 `1998a16`(`run.py` `c941110944cb303a`).
+- 인터프리터: `/home/rakazo/venv/bin/python` (Python 3.11.2, pandas 3.1.1). 실행 시간 45초.
+- 결과 파일: `experiments/q055_walkforward_select/result.json`, `results.md`, 부기 `aux_static.py`.
+- 창: 후보 자료 2004-01~2026-08, 측정 2010-01~2026-08(200개월, 끝 2026-08-31).
+- 판정: **기각**. 규칙 A 10.67/−12.18/1.163(ΔCAGR −2.22, ΔMDD +14.18, f −2.22, p(ΔMDD) 0.000),
+  규칙 B 31.11/−67.00/0.851(ΔCAGR +18.22, ΔMDD −40.64, f −40.64) 대 C0 1배 12.89/−26.36/0.841.
+- 사전등록 대비 변경 없음. 문턱·후보·창·부트스트랩 설정 그대로.
