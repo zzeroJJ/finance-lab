@@ -24,7 +24,10 @@ HALF = 0.5
 
 
 def chi2_sf(x, df):
-    """자유도 2, 4의 닫힌 형태(작은 표본 보정 없음)."""
+    """자유도 1, 2, 4의 닫힌 형태(작은 표본 보정 없음)."""
+    if df == 1:
+        import math
+        return float(math.erfc(math.sqrt(x / 2.0)))
     if df == 2:
         return float(np.exp(-x / 2.0))
     if df == 4:
