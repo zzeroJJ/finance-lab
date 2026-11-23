@@ -291,6 +291,27 @@ HTML = """<!DOCTYPE html>
   </div>
 
   <div class="card">
+    <h2>혼합 비중 · R0131 + C005 (C026, 2020-04-13~2026-10-31)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>w (R0131)</th><th class="num">CAGR %</th><th class="num">MDD %</th>
+      <th class="num">Calmar</th><th class="num">C005 대비 갭 %p</th>
+      <th class="num">문턱 통과</th></tr></thead>
+      <tbody>__MIX__</tbody>
+    </table></div>
+    <p class="note">__MIXNOTE__</p>
+  </div>
+
+  <div class="card">
+    <h2>펀딩 회피 노출 (C027, 2020-01-02~2026-10-31)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>계열</th><th class="num">CAGR %</th><th class="num">MDD %</th>
+      <th class="num">ΔCAGR %p</th><th class="num">ΔMDD %p</th></tr></thead>
+      <tbody>__REGIME__</tbody>
+    </table></div>
+    <p class="note">__REGIMENOTE__</p>
+  </div>
+
+  <div class="card">
     <h2>공통 창으로 보면 (2021-11-01~2026-10-31)</h2>
     <div class="scroll"><table id="tbl2">
       <thead><tr><th data-k="book">책</th><th class="num" data-k="cagr">최장 CAGR %</th>
@@ -359,6 +380,52 @@ bh_note = (f"9.2년 창에서 BTC를 사서 들고 있으면 연 {BTC['cagr']:.2
            f"{BTC['cagr'] - CARRY['cagr']:.2f}%p 차이인데 낙폭은 {abs(BTC['mdd']) - abs(CARRY['mdd']):.2f}%p 작다.")
 
 chk_txt = max(max(v['d_cagr'], v['d_mdd']) for v in chk.values()) * 100
+
+def mix_card():
+    import json as _j
+    q = Path(__file__).resolve().parents[1] / 'C026_mix' / 'result.json'
+    if not q.exists():
+        return '', 'C026 결과 파일이 아직 없다.'
+    d = _j.loads(q.read_text(encoding='utf-8'))
+    out = []
+    for r in d['rows']:
+        mark = []
+        if r['pass_mdd']:
+            mark.append('MDD')
+        if r['pass_cagr']:
+            mark.append('CAGR')
+        cal = r['cagr'] / abs(r['mdd']) if r['mdd'] else float('nan')
+        out.append(f"<tr><td>{r['w']:.1f}</td><td class=\"num\">{r['cagr']*100:.2f}</td>"
+                   f"<td class=\"num\">{r['mdd']*100:.2f}</td>"
+                   f"<td class=\"num\">{cal:.2f}</td>"
+                   f"<td class=\"num\">{r['cagr_gap_vs_c005']*100:+.2f}</td>"
+                   f"<td class=\"num\">{' '.join(mark) or '·'}</td></tr>")
+    v = d['verdict']
+    note = (f"문턱은 MDD ≥ −10% 이고 CAGR ≥ C005 + 5%p. 통과 {', '.join(str(x) for x in v['hit'])}. "
+            f"반쪽 유지 {v['keep_rate']:.2f}. 상관은 일별 {d['corr']['daily']:.3f}, "
+            f"월별 {d['corr']['monthly']:.3f}. 측정이며 등급이 아니다.")
+    return '\n'.join(out), note
+
+
+def regime_card():
+    import json as _j
+    q = Path(__file__).resolve().parents[1] / 'C027_regime' / 'result.json'
+    if not q.exists():
+        return '', 'C027 결과 파일이 아직 없다.'
+    d = _j.loads(q.read_text(encoding='utf-8'))
+    b, o, v = d['base'], d['overlay'], d['verdict']
+    out = [f"<tr><td>상시 보유(C005)</td><td class=\"num\">{b['cagr']*100:.2f}</td>"
+           f"<td class=\"num\">{b['mdd']*100:.2f}</td><td class=\"num\">·</td>"
+           f"<td class=\"num\">·</td></tr>",
+           f"<tr><td>펀딩 회피(e=clip(f/5%,0,1))</td><td class=\"num\">{o['cagr']*100:.2f}</td>"
+           f"<td class=\"num\">{o['mdd']*100:.2f}</td><td class=\"num\">{v['d_cagr']*100:+.2f}</td>"
+           f"<td class=\"num\">{v['d_mdd']*100:+.2f}</td></tr>"]
+    note = (f"노출 평균 {d['rule']['exposure_mean']:.3f}, e=0인 날 {d['rule']['zero_days']}일. "
+            f"블록 부트스트랩 p(ΔCAGR≤0) = {v['p_cagr']:.4f}, p(ΔMDD≤0) = {v['p_mdd']:.4f}. "
+            f"반쪽 ΔCAGR {d['halves']['h1']['d_cagr']*100:+.2f} / {d['halves']['h2']['d_cagr']*100:+.2f}.")
+    return '\n'.join(out), note
+
+
 js = (JS.replace('__L__', str(SVG_L)).replace('__T__', str(SVG_T))
       .replace('__WW__', str(SVG_W)).replace('__HH__', str(SVG_H)))
 js = js.replace('__TEXT__', '#e6edf3').replace('__MUTED__', '#8b949e')
@@ -382,6 +449,8 @@ html = (HTML.replace('__CSS__', CSS).replace('__JS__', js)
         .replace('__KC__', f"{CASH['cagr']:.2f}").replace('__KY__', f"{CASH['years']:.1f}")
         .replace('__KEEP__', f"{len(d['keep'])}/{len(f1)} (책별 중앙일 분할, {d['keep_rate']:.2f})")
         .replace('__BH__', bh_rows()).replace('__BHNOTE__', bh_note)
+        .replace('__MIX__', mix_card()[0]).replace('__MIXNOTE__', mix_card()[1])
+        .replace('__REGIME__', regime_card()[0]).replace('__REGIMENOTE__', regime_card()[1])
         .replace('__PREREG__', PREREG).replace('__C024__', C024_PREREG)
         .replace('__CHK__', f"{chk_txt:.4f}%p"))
 

@@ -94,6 +94,33 @@
   </div>
 
   <div class="card">
+    <h2>혼합 비중 · R0131 + C005 (C026, 2020-04-13~2026-10-31)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>w (R0131)</th><th class="num">CAGR %</th><th class="num">MDD %</th>
+      <th class="num">Calmar</th><th class="num">C005 대비 갭 %p</th>
+      <th class="num">문턱 통과</th></tr></thead>
+      <tbody><tr><td>0.0</td><td class="num">11.80</td><td class="num">-0.43</td><td class="num">27.49</td><td class="num">+0.00</td><td class="num">MDD</td></tr>
+<tr><td>0.1</td><td class="num">15.43</td><td class="num">-1.29</td><td class="num">11.94</td><td class="num">+3.64</td><td class="num">MDD</td></tr>
+<tr><td>0.2</td><td class="num">19.08</td><td class="num">-2.70</td><td class="num">7.06</td><td class="num">+7.28</td><td class="num">MDD CAGR</td></tr>
+<tr><td>0.3</td><td class="num">22.72</td><td class="num">-4.21</td><td class="num">5.40</td><td class="num">+10.92</td><td class="num">MDD CAGR</td></tr>
+<tr><td>0.5</td><td class="num">30.02</td><td class="num">-9.04</td><td class="num">3.32</td><td class="num">+18.22</td><td class="num">MDD CAGR</td></tr>
+<tr><td>1.0</td><td class="num">48.14</td><td class="num">-21.71</td><td class="num">2.22</td><td class="num">+36.34</td><td class="num">CAGR</td></tr></tbody>
+    </table></div>
+    <p class="note">문턱은 MDD ≥ −10% 이고 CAGR ≥ C005 + 5%p. 통과 0.2, 0.3, 0.5. 반쪽 유지 1.00. 상관은 일별 -0.059, 월별 0.191. 측정이며 등급이 아니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>펀딩 회피 노출 (C027, 2020-01-02~2026-10-31)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>계열</th><th class="num">CAGR %</th><th class="num">MDD %</th>
+      <th class="num">ΔCAGR %p</th><th class="num">ΔMDD %p</th></tr></thead>
+      <tbody><tr><td>상시 보유(C005)</td><td class="num">12.17</td><td class="num">-2.33</td><td class="num">·</td><td class="num">·</td></tr>
+<tr><td>펀딩 회피(e=clip(f/5%,0,1))</td><td class="num">12.75</td><td class="num">-1.15</td><td class="num">+0.58</td><td class="num">+1.18</td></tr></tbody>
+    </table></div>
+    <p class="note">노출 평균 0.893, e=0인 날 247일. 블록 부트스트랩 p(ΔCAGR≤0) = 0.0000, p(ΔMDD≤0) = 0.0260. 반쪽 ΔCAGR +0.56 / +0.60.</p>
+  </div>
+
+  <div class="card">
     <h2>공통 창으로 보면 (2021-11-01~2026-10-31)</h2>
     <div class="scroll"><table id="tbl2">
       <thead><tr><th data-k="book">책</th><th class="num" data-k="cagr">최장 CAGR %</th>
