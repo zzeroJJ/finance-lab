@@ -18,11 +18,11 @@
 - 나눈 것: 원자료의 Market microstructure 하나를 시장·실행(RQ6)으로 따로 뺐다. 11개 목표에서 26단계가 여기 걸려 있고, 47칸의 Ab2·Ac1과 맞닿는다. 원자료에서는 Quant finance 안에 섞여 있지만 연구봇 입장에서는 별개 작업이다.
 - 남긴 것: 몬테카를로(RQ8)와 데이터·코드(RQ9)는 단계가 7건과 5건으로 적다. 그래도 칸을 유지했다. 없는 척하면 simulation·fx·python-quant에서 길을 잃는다.
 
-개념 389개는 아래 9칸에 빠짐없이 들어간다. 합계가 389다. 목표 단계 322건 중 318건이 15개 묶음에 매핑되고, `Momentum (trading)` 4건은 개념 목록에 없어 매핑하지 못했다. 미매핑 4건은 숨기지 않고 표시한다.
+개념 389개는 아래 9칸에 빠짐없이 들어간다. 합계가 389다. 목표 단계 322건도 전부 15개 묶음에 매핑되고 미매핑은 0건이다. `Momentum (trading)`은 원자료 790행 Quant finance 묶음에 있다. 개념 목록에 없다고 판단한 앞선 서술은 틀렸고, 단계 건수를 손으로 세면서 생긴 오류였다. 이번에는 원자료에서 개념명과 별칭을 파싱해 단계를 자동 매핑했다.
 
 ## 2. 새 9칸 표
 
-칸 코드 RQ는 내가 붙인 것이다. 원자료에 RQ 코드는 없다. "원자료 묶음" 열은 hft.md의 15개 묶음 중 어디에서 왔는지 적는다. "단계" 열은 322단계 중 그 칸 개념이 등장한 횟수다. 한 단계가 여러 칸에 걸쳐 세어지므로 단계 합은 322가 아니다.
+칸 코드 RQ는 내가 붙인 것이다. 원자료에 RQ 코드는 없다. "원자료 묶음" 열은 hft.md의 15개 묶음 중 어디에서 왔는지 적는다. "단계" 열은 322단계를 개념명과 별칭으로 자동 매핑해 그 칸에 들어간 횟수다. 각 단계는 한 개념에만 대응하므로 단계 합은 322다. 앞선 표에서 RQ5를 100으로 쓰고 합을 318로 적은 것은 수작업 집계 오류였다.
 
 | 코드 | 작업 칸 | 원자료 묶음 | 개념 | 단계 | 단계가 몰린 목표(상위) |
 |---|---|---|---|---|---|
@@ -30,13 +30,13 @@
 | RQ2 | 확률·과정 | Probability 54, Stochastic processes 32 | 86 | 53 | volatility, mean-reversion, portfolio, risk, position-sizing, credit, simulation, interview |
 | RQ3 | 통계·검증 | Statistics 41, Econometrics 13 | 54 | 50 | mean-reversion, ml-alpha, forecasting, bayesian-trading, backtest-engine, signal-research, causal, python-quant |
 | RQ4 | 시계열·예측 | Time series 26 | 26 | 35 | stat-arb, volatility, mean-reversion, fx, forecasting, regimes |
-| RQ5 | 가격·파생 | Quant finance 52, Stochastic calculus 15 | 67 | 100 | stat-arb, options-pricing, options-hedging, volatility, momentum, factor-investing, portfolio, risk, crypto, fixed-income |
+| RQ5 | 가격·파생 | Quant finance 52, Stochastic calculus 15 | 67 | 104 | stat-arb, options-pricing, options-hedging, volatility, momentum, factor-investing, portfolio, risk, crypto, fixed-income |
 | RQ6 | 시장·실행 | Market microstructure 17 | 17 | 26 | market-making, execution, hft |
 | RQ7 | 기계학습 | Machine learning 32 | 32 | 26 | ml-alpha, deep-learning-trading, rl-trading, regimes |
 | RQ8 | 몬테카를로 | Monte Carlo & numerics 19 | 19 | 7 | options-pricing, risk, fixed-income, simulation |
 | RQ9 | 데이터·코드 | Programming & data 12 | 12 | 5 | python-quant |
 
-합: 9칸, 개념 389개. 원자료 묶음 15개가 9칸에 모두 들어간다. 누락·중복 없음.
+합: 9칸, 개념 389개, 단계 322건. 원자료 묶음 15개가 9칸에 모두 들어간다. 누락·중복 없음.
 
 ## 3. 칸별로research봇이 무엇을 얻는가
 
@@ -82,38 +82,38 @@
 
 | 목표 | 단계 | 주 칸(건수) |
 |---|---|---|
-| market-making | 11 | RQ6 9, RQ2 1, RQ1 1 |
-| stat-arb | 12 | RQ4 5, RQ5 4, RQ2 2 |
+| market-making | 11 | RQ1 1, RQ2 1, RQ6 9 |
+| stat-arb | 12 | RQ2 2, RQ3 1, RQ4 5, RQ5 4 |
 | options-pricing | 12 | RQ5 10, RQ8 2 |
-| options-hedging | 11 | RQ5 10, RQ4 1 |
-| volatility | 12 | RQ4 5, RQ2 4, RQ5 3 |
-| momentum | 10 | RQ5 8, RQ4 1 |
-| mean-reversion | 11 | RQ4 4, RQ3 3, RQ2 3 |
-| factor-investing | 11 | RQ5 8, RQ3 2 |
-| ml-alpha | 12 | RQ3 5, RQ7 5, RQ5 2 |
-| deep-learning-trading | 9 | RQ7 6, RQ1 2, RQ4 1 |
-| rl-trading | 12 | RQ7 8, RQ1 3, RQ6 1 |
-| execution | 9 | RQ6 6, RQ1 2, RQ5 1 |
-| hft | 10 | RQ6 8, RQ2 2 |
-| portfolio | 12 | RQ5 5, RQ2 4, RQ1 2 |
-| risk | 12 | RQ5 6, RQ2 5, RQ8 1 |
+| options-hedging | 11 | RQ4 1, RQ5 10 |
+| volatility | 12 | RQ2 4, RQ4 5, RQ5 3 |
+| momentum | 10 | RQ4 1, RQ5 9 |
+| mean-reversion | 11 | RQ2 3, RQ3 3, RQ4 4, RQ5 1 |
+| factor-investing | 11 | RQ3 2, RQ5 9 |
+| ml-alpha | 12 | RQ3 5, RQ5 2, RQ7 5 |
+| deep-learning-trading | 9 | RQ1 2, RQ4 1, RQ7 6 |
+| rl-trading | 12 | RQ1 3, RQ6 1, RQ7 8 |
+| execution | 9 | RQ1 2, RQ5 1, RQ6 6 |
+| hft | 10 | RQ2 2, RQ6 8 |
+| portfolio | 12 | RQ1 2, RQ2 4, RQ3 1, RQ5 5 |
+| risk | 12 | RQ2 5, RQ5 6, RQ8 1 |
 | position-sizing | 9 | RQ2 5, RQ5 4 |
-| crypto | 12 | RQ5 6, RQ6 2, RQ4 2 |
-| fx | 9 | RQ5 4, RQ4 4 |
-| fixed-income | 11 | RQ5 8, RQ3 2, RQ8 1 |
-| credit | 10 | RQ2 4, RQ5 4, RQ3 2 |
-| forecasting | 11 | RQ4 8, RQ3 3 |
-| regimes | 10 | RQ7 6, RQ4 3, RQ2 1 |
-| bayesian-trading | 10 | RQ3 7, RQ2 2, RQ4 1 |
-| backtest-engine | 12 | RQ5 8, RQ3 3, RQ7 1 |
+| crypto | 12 | RQ2 1, RQ4 2, RQ5 7, RQ6 2 |
+| fx | 9 | RQ4 4, RQ5 5 |
+| fixed-income | 11 | RQ3 2, RQ5 8, RQ8 1 |
+| credit | 10 | RQ2 4, RQ3 2, RQ5 4 |
+| forecasting | 11 | RQ3 3, RQ4 8 |
+| regimes | 10 | RQ2 1, RQ4 3, RQ7 6 |
+| bayesian-trading | 10 | RQ2 2, RQ3 7, RQ4 1 |
+| backtest-engine | 12 | RQ3 3, RQ5 8, RQ7 1 |
 | signal-research | 11 | RQ3 8, RQ5 3 |
 | simulation | 8 | RQ2 4, RQ5 2, RQ8 2 |
 | causal | 8 | RQ3 8 |
-| interview | 12 | RQ2 8, RQ1 4 |
-| foundations | 12 | RQ2 7, RQ3 2, RQ1 2 |
-| python-quant | 11 | RQ9 5, RQ3 3, RQ5 2 |
+| interview | 12 | RQ1 4, RQ2 8 |
+| foundations | 12 | RQ1 2, RQ2 7, RQ3 2, RQ5 1 |
+| python-quant | 11 | RQ3 3, RQ5 2, RQ8 1, RQ9 5 |
 
-합 322단계. 이 중 318단계가 개념 묶음에 매핑되고 `Momentum (trading)` 4단계는 미매핑이다. 위 표의 건수 합은 318이다.
+합 322단계. 전부 개념 묶음에 매핑되고 미매핑은 0건이다. 위 표의 칸 건수 합도 322다. 앞선 표에서 9개 목표의 배분을 잘못 세어 합이 312였고, 2절과 6건 어긋났다. 이번에는 원자료 단계를 개념명·별칭으로 자동 매핑해 두 절을 같은 숫자로 맞췄다.
 
 ## 5. 이 표로 하지 말 것
 
