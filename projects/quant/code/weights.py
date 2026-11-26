@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""목표 비중 장부 — C0·EQ3T·LB1 의 월별 목표 가중치와 마지막 결정일 표.
+
+run.py 를 돌린 뒤 같은 폴더에서 `python weights.py` 로 실행한다.
+새로 받지 않고 cache/raw 만 읽는다. 계산식은 projects/quant/knowledge/execution_spec.md §3.
+
+  C0   = c0_books.monthly_books(0)["C0"]  (S, B; EY 켤 때 S 1.5)
+  G    = 금 추세 카드: 12개월 초과수익 > 0 이면 금 1, 아니면 0
+  T    = TSMOM: f=(1[1m>0]+1[3m>0]+1[12m>0])/3 x 역변동성 정규화
+  EQ3T = 1/3 C0 + 1/3 G + 1/3 T,  LB1 = 1/2 C0 + 1/2 T
+  배율 = 2.086 고정, 조달 2.0%/yr 가정 -> CASH 가 음수면 차입
+
+출력
+  results/weights_monthly.csv   결정일 x 책 전체 이력
+  results/weights_latest.csv    마지막 월말 결정일 한 장
+  results/weights_latest.txt    표와 신호 상태
+"""
+from __future__ import annotations
+
+import re
+import sys
+import types
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+RAW = HERE / "cache" / "raw"
+OUT = HERE / "results"
+LEV = 2.086
+COLS = ["SPX", "B10", "GOLD", "COM", "USD"]
+TICK = {"SPX": "SPY", "B10": "TLT", "GOLD": "GLD", "COM": "DBC", "USD": "UUP"}
+
+
+def data_end() -> str:
+    """자료의 마지막 날. run.py 와 같은 기준(sp500_tr)을 쓴다."""
+    p = RAW / "sp500_tr_yahoo_1d.csv"
+    if not p.exists():
+        raise SystemExit("자료가 없다: " + str(p) + "  먼저 python run.py 를 돌린다.")
+    d = pd.read_csv(p)
+    col = "date" if "date" in d.columns else "observation_date"
+    return str(pd.to_datetime(d[col]).max().date())
+
+
+def load_lib(end: str):
+    """c0_lib.py 의 RAW·END 만 바꿔 c0_lib 이라는 이름으로 올린다.
+
+    대체 문자열을 lambda 로 넘긴다. 문자열을 바로 주면 백슬래시가 한 번 더
+    해석돼 윈도우 경로가 \\f \\r 로 깨진다.
+    """
+    lib = HERE / "c0_lib.py"
+    src = lib.read_text(encoding="utf-8")
+    patched = re.sub(r"^RAW = .*$", lambda m: "RAW = Path(" + repr(str(RAW)) + ")", src, count=1, flags=re.M)
+    patched = re.sub(r'^END = ".*"$', lambda m: 'END = "' + end + '"', patched, count=1, flags=re.M)
+    if patched == src or ('END = "' + end + '"') not in patched:
+        raise SystemExit(str(lib) + " 의 RAW·END 줄을 찾지 못했다.")
+    mod = types.ModuleType("c0_lib")
+    mod.__file__ = str(lib)
+    sys.modules["c0_lib"] = mod
+    exec(compile(patched, str(lib), "exec"), mod.__dict__)
+    return mod
+
+
+def main() -> int:
+    end = data_end()
+    A = load_lib(end)
+    import c0_books as Q6B
+    import sleeves as S
+
+    tb = S.tb_month()
+    PIDX = S.PIDX
+
+    b = Q6B.monthly_books(0)
+    w_c0 = b["C0"].copy()
+    w_c0.index = pd.DatetimeIndex(w_c0.index)
+
+    gp = S.month_px(A.gold_d)
+    exc12 = gp / gp.shift(12) - (1.0 + tb).cumprod() / (1.0 + tb).cumprod().shift(12)
+    Wg = pd.Series(np.where(exc12 > 0, 1.0, 0.0), index=PIDX).where(exc12.notna()).fillna(0.0)
+
+    cols = {
+        "SPX": S.mret_daily(A.R_SPX),
+        "B10": S.mret_daily(A.R_B10),
+        "GOLD": S.month_ret(A.gold_d),
+        "COM": S.month_ret(S.price("spgsci_yahoo_1d.csv")),
+        "USD": S.month_ret(S.price("dxy_yahoo_1d.csv")),
+    }
+    EX = pd.DataFrame({k: v.reindex(PIDX) for k, v in cols.items()})
+    for k in ("SPX", "B10", "GOLD"):
+        EX[k] = EX[k] - tb.reindex(PIDX)
+    EX = EX.dropna()
+    f = pd.DataFrame(0.0, index=EX.index, columns=EX.columns)
+    for h in (1, 3, 12):
+        f += ((1.0 + EX).rolling(h, min_periods=h).apply(np.prod, raw=True) - 1.0 > 0).astype(float) / 3.0
+    good = ((1.0 + EX).rolling(12, min_periods=12).apply(np.prod, raw=True)).notna().all(axis=1)
+    iv = 1.0 / EX.rolling(12, min_periods=12).std()
+    Wt = (f * iv.div(iv.sum(axis=1), axis=0))[good]
+
+    rows = []
+    for d in pd.DatetimeIndex(w_c0.index):
+        pm = pd.Period(d, freq="M")
+        if pm not in Wt.index:
+            continue
+        c0 = {"SPX": float(w_c0.loc[d, "SPX"]), "B10": float(w_c0.loc[d, "B10"]),
+              "GOLD": 0.0, "COM": 0.0, "USD": 0.0}
+        g = {"SPX": 0.0, "B10": 0.0, "GOLD": float(Wg.get(pm, 0.0)), "COM": 0.0, "USD": 0.0}
+        t = {k: float(Wt.loc[pm, k]) for k in COLS}
+        eq3t = {k: (c0[k] + g[k] + t[k]) / 3.0 for k in COLS}
+        lb1 = {k: 0.5 * c0[k] + 0.5 * t[k] for k in COLS}
+        complete = d.day >= 25
+        for bk, bw, lev in (("C0", c0, 1.0), ("EQ3T", eq3t, LEV), ("LB1", lb1, LEV)):
+            gm = sum(bw.values())
+            out = {k: bw[k] * lev for k in COLS}
+            out["CASH"] = 1.0 - gm * lev
+            rows.append({"decision_date": d.strftime("%Y-%m-%d"),
+                         "applies_from": (pm + 1).strftime("%Y-%m"),
+                         "book": bk, "leverage": lev, "gross_mix": round(gm, 6),
+                         "complete_month_end": complete,
+                         **{k: round(v, 6) for k, v in out.items()}})
+
+    tbl = pd.DataFrame(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    tbl.to_csv(OUT / "weights_monthly.csv", index=False)
+
+    full = tbl[tbl["complete_month_end"]].reset_index(drop=True)
+    last_date = full["decision_date"].max()
+    last = full[full["decision_date"] == last_date].copy()
+    last.to_csv(OUT / "weights_latest.csv", index=False)
+
+    sh = ["SPX", "B10", "GOLD", "COM", "USD", "CASH"]
+    L = []
+    L.append("목표 비중 장부  결정일 " + last_date + "  다음 달(" + str(last["applies_from"].iloc[0]) + ") 적용")
+    L.append("배율 2.086 고정, 조달 2.0%/yr 가정. 티커 근사: " +
+             "  ".join(f"{k}={v}" for k, v in TICK.items()) + "  CASH=SGOV/3개월물")
+    L.append("")
+    L.append("책        " + "".join(f"{c:>9s}" for c in sh) + "   총노출")
+    for _, r in last.iterrows():
+        gross = sum(abs(r[c]) for c in COLS)
+        L.append(f"{r['book']:9s} " + "".join(f"{r[c] * 100:8.2f}%" for c in sh) + f"   {gross * 100:6.1f}%")
+    L.append("")
+    pmL = pd.Period(pd.Timestamp(last_date), freq="M")
+    L.append("신호 상태")
+    L.append("C0 분기: SPX %.2f / B10 %.2f" % (float(w_c0.loc[pd.Timestamp(last_date), "SPX"]),
+                                              float(w_c0.loc[pd.Timestamp(last_date), "B10"])))
+    L.append("금 추세: %s (12개월 초과수익 %+.2f%%)" % ("켜짐" if Wg.get(pmL, 0.0) > 0 else "꺼짐",
+                                                 float(exc12.get(pmL, np.nan)) * 100))
+    L.append("TSMOM 부호 f: " + " ".join("%s %.2f" % (k, float(f.loc[pmL, k])) for k in f.columns))
+    L.append("TSMOM 가중:  " + " ".join("%s %.3f" % (k, float(Wt.loc[pmL, k])) for k in Wt.columns))
+    L.append("")
+    L.append("최근 6개 결정일 (EQ3T, %)")
+    for d in sorted(full["decision_date"].unique())[-6:]:
+        r = full[(full["decision_date"] == d) & (full["book"] == "EQ3T")].iloc[0]
+        L.append(f"{d}  " + "  ".join(f"{c} {r[c] * 100:6.2f}" for c in sh))
+    L.append("")
+    res = OUT / "results.json"
+    if res.exists():
+        import json
+        try:
+            lc = json.loads(res.read_text(encoding="utf-8"))["operational"]["last_c0"]
+            L.append("run.py 결과와 대조: run.py 결정일 " + lc["date"] +
+                     " SPX %.2f B10 %.2f, 이 장부 SPX %.2f B10 %.2f"
+                     % (lc["S"], lc["B"],
+                        float(w_c0.loc[pd.Timestamp(last_date), "SPX"]),
+                        float(w_c0.loc[pd.Timestamp(last_date), "B10"])))
+        except Exception:  # noqa: BLE001
+            pass
+    L.append("C0 만 사전등록 판정을 통과한 실전 책이다. EQ3T 와 LB1 은 후보이고 낙폭 우위가 2022년에 몰려 있다.")
+    L.append("배율 2.086 은 Sharpe 최대(1.00)가 아니라 CAGR 을 사는 선택이다.")
+
+    (OUT / "weights_latest.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+    print("")
+    print("저장 " + str(OUT / "weights_monthly.csv") + "  행 %d" % len(tbl))
+    print("저장 " + str(OUT / "weights_latest.csv") + "  행 %d" % len(last))
+    print("저장 " + str(OUT / "weights_latest.txt"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
