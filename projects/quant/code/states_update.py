@@ -182,8 +182,8 @@ def load_analyze(raw: Path, end: str):
     """c0_latest.py 와 같은 방식으로 c0_lib 를 RAW·END 만 바꿔 실행한다."""
     src = LIB.read_text(encoding="utf-8")
     import re
-    patched = re.sub(r"^RAW = .*$", "RAW = Path(" + repr(str(raw)) + ")", src, count=1, flags=re.M)
-    patched = re.sub(r'^END = ".*"$', 'END = "' + end + '"', patched, count=1, flags=re.M)
+    patched = re.sub(r"^RAW = .*$", lambda m: "RAW = Path(" + repr(str(raw)) + ")", src, count=1, flags=re.M)
+    patched = re.sub(r'^END = ".*"$', lambda m: 'END = "' + end + '"', patched, count=1, flags=re.M)
     if patched == src:
         raise SystemExit(str(LIB) + " 의 RAW·END 줄을 찾지 못했다")
     mod = types.ModuleType("c0_lib_statesupd")

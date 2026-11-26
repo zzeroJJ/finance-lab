@@ -339,8 +339,8 @@ def prepare(raw: Path, fast: bool, refresh: bool, proxy: bool = False,
 def load_analyze(raw: Path, end: str):
     """projects/quant/code/c0_lib.py 를 RAW·END 만 바꿔 실행해 모듈로 돌려준다."""
     src = LIB.read_text(encoding="utf-8")
-    patched = re.sub(r"^RAW = .*$", "RAW = Path(" + repr(str(raw)) + ")", src, count=1, flags=re.M)
-    patched = re.sub(r'^END = ".*"$', 'END = "' + end + '"', patched, count=1, flags=re.M)
+    patched = re.sub(r"^RAW = .*$", lambda m: "RAW = Path(" + repr(str(raw)) + ")", src, count=1, flags=re.M)
+    patched = re.sub(r'^END = ".*"$', lambda m: 'END = "' + end + '"', patched, count=1, flags=re.M)
     if patched == src or ('END = "' + end + '"') not in patched:
         raise SystemExit(str(LIB) + " 의 RAW·END 줄을 찾지 못했다. 스크립트를 고쳐야 한다.")
     mod = types.ModuleType("c0_lib_live")
