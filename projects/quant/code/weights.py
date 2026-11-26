@@ -8,7 +8,12 @@ run.py 를 돌린 뒤 같은 폴더에서 `python weights.py` 로 실행한다.
   G    = 금 추세 카드: 12개월 초과수익 > 0 이면 금 1, 아니면 0
   T    = TSMOM: f=(1[1m>0]+1[3m>0]+1[12m>0])/3 x 역변동성 정규화
   EQ3T = 1/3 C0 + 1/3 G + 1/3 T,  LB1 = 1/2 C0 + 1/2 T
-  배율 = 2.086 고정, 조달 2.0%/yr 가정 -> CASH 가 음수면 차입
+  배율 = 2.086 고정, 조달 2.0%/yr 가정 -> SGOV 가 음수면 차입
+
+표와 파일의 칸 이름은 전부 티커다.
+  SPY  미국 대형주(S&P500)   TLT  미국 10년 국채
+  GLD  금                     DBC  원자재(S&P GSCI 근사)
+  UUP  달러                   SGOV 현금(3개월물, 음수면 차입)
 
 출력
   results/weights_monthly.csv   결정일 x 책 전체 이력
@@ -30,7 +35,10 @@ RAW = HERE / "cache" / "raw"
 OUT = HERE / "results"
 LEV = 2.086
 COLS = ["SPX", "B10", "GOLD", "COM", "USD"]
-TICK = {"SPX": "SPY", "B10": "TLT", "GOLD": "GLD", "COM": "DBC", "USD": "UUP"}
+TICK = {"SPX": "SPY", "B10": "TLT", "GOLD": "GLD", "COM": "DBC", "USD": "UUP", "CASH": "SGOV"}
+SH = [TICK[c] for c in COLS] + [TICK["CASH"]]
+KOR = {"SPY": "미국 대형주", "TLT": "미국 10년 국채", "GLD": "금",
+       "DBC": "원자재", "UUP": "달러", "SGOV": "현금(음수면 차입)"}
 
 
 def data_end() -> str:
@@ -111,8 +119,8 @@ def main() -> int:
         complete = d.day >= 25
         for bk, bw, lev in (("C0", c0, 1.0), ("EQ3T", eq3t, LEV), ("LB1", lb1, LEV)):
             gm = sum(bw.values())
-            out = {k: bw[k] * lev for k in COLS}
-            out["CASH"] = 1.0 - gm * lev
+            out = {TICK[k]: bw[k] * lev for k in COLS}
+            out[TICK["CASH"]] = 1.0 - gm * lev
             rows.append({"decision_date": d.strftime("%Y-%m-%d"),
                          "applies_from": (pm + 1).strftime("%Y-%m"),
                          "book": bk, "leverage": lev, "gross_mix": round(gm, 6),
@@ -128,30 +136,30 @@ def main() -> int:
     last = full[full["decision_date"] == last_date].copy()
     last.to_csv(OUT / "weights_latest.csv", index=False)
 
-    sh = ["SPX", "B10", "GOLD", "COM", "USD", "CASH"]
     L = []
     L.append("목표 비중 장부  결정일 " + last_date + "  다음 달(" + str(last["applies_from"].iloc[0]) + ") 적용")
-    L.append("배율 2.086 고정, 조달 2.0%/yr 가정. 티커 근사: " +
-             "  ".join(f"{k}={v}" for k, v in TICK.items()) + "  CASH=SGOV/3개월물")
+    L.append("배율 2.086 고정, 조달 2.0%/yr 가정")
     L.append("")
-    L.append("책        " + "".join(f"{c:>9s}" for c in sh) + "   총노출")
+    L.append("책        " + "".join(f"{c:>9s}" for c in SH) + "   총노출")
     for _, r in last.iterrows():
-        gross = sum(abs(r[c]) for c in COLS)
-        L.append(f"{r['book']:9s} " + "".join(f"{r[c] * 100:8.2f}%" for c in sh) + f"   {gross * 100:6.1f}%")
+        gross = sum(abs(r[c]) for c in SH[:-1])
+        L.append(f"{r['book']:9s} " + "".join(f"{r[c] * 100:8.2f}%" for c in SH) + f"   {gross * 100:6.1f}%")
+    L.append("")
+    L.append("  ".join(f"{k} {KOR[k]}" for k in SH))
     L.append("")
     pmL = pd.Period(pd.Timestamp(last_date), freq="M")
     L.append("신호 상태")
-    L.append("C0 분기: SPX %.2f / B10 %.2f" % (float(w_c0.loc[pd.Timestamp(last_date), "SPX"]),
+    L.append("C0 분기: SPY %.2f / TLT %.2f" % (float(w_c0.loc[pd.Timestamp(last_date), "SPX"]),
                                               float(w_c0.loc[pd.Timestamp(last_date), "B10"])))
     L.append("금 추세: %s (12개월 초과수익 %+.2f%%)" % ("켜짐" if Wg.get(pmL, 0.0) > 0 else "꺼짐",
                                                  float(exc12.get(pmL, np.nan)) * 100))
-    L.append("TSMOM 부호 f: " + " ".join("%s %.2f" % (k, float(f.loc[pmL, k])) for k in f.columns))
-    L.append("TSMOM 가중:  " + " ".join("%s %.3f" % (k, float(Wt.loc[pmL, k])) for k in Wt.columns))
+    L.append("TSMOM 부호 f: " + " ".join("%s %.2f" % (TICK[k], float(f.loc[pmL, k])) for k in f.columns))
+    L.append("TSMOM 가중:  " + " ".join("%s %.3f" % (TICK[k], float(Wt.loc[pmL, k])) for k in Wt.columns))
     L.append("")
     L.append("최근 6개 결정일 (EQ3T, %)")
     for d in sorted(full["decision_date"].unique())[-6:]:
         r = full[(full["decision_date"] == d) & (full["book"] == "EQ3T")].iloc[0]
-        L.append(f"{d}  " + "  ".join(f"{c} {r[c] * 100:6.2f}" for c in sh))
+        L.append(f"{d}  " + "  ".join(f"{c} {r[c] * 100:6.2f}" for c in SH))
     L.append("")
     res = OUT / "results.json"
     if res.exists():
@@ -159,7 +167,7 @@ def main() -> int:
         try:
             lc = json.loads(res.read_text(encoding="utf-8"))["operational"]["last_c0"]
             L.append("run.py 결과와 대조: run.py 결정일 " + lc["date"] +
-                     " SPX %.2f B10 %.2f, 이 장부 SPX %.2f B10 %.2f"
+                     " SPY %.2f TLT %.2f, 이 장부 SPY %.2f TLT %.2f"
                      % (lc["S"], lc["B"],
                         float(w_c0.loc[pd.Timestamp(last_date), "SPX"]),
                         float(w_c0.loc[pd.Timestamp(last_date), "B10"])))

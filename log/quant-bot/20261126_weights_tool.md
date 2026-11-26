@@ -6,9 +6,21 @@ D:\finance-lab\quant-frontier 에 run.py 를 돌린 뒤 같은 폴더에서 한 
 
 새로 받지 않는다. cache\raw 만 읽고 5초 안에 끝난다.
 
+## 칸 이름은 티커다
+
+    SPY   미국 대형주(S&P500)
+    TLT   미국 10년 국채
+    GLD   금
+    DBC   원자재(S&P GSCI 근사)
+    UUP   달러
+    SGOV  현금(3개월물). 음수면 차입
+
+예전 판은 계산식 이름(SPX·B10·GOLD·COM·USD·CASH)을 그대로 찍었다.
+2026-11-26 부로 표·txt·csv 칸 이름을 전부 티커로 바꿨다. 값은 그대로다.
+
 ## 나오는 것
 
-터미널에 마지막 월말 결정일 표(책 x SPX·B10·GOLD·COM·USD·CASH·총노출), 신호 상태,
+터미널에 마지막 월말 결정일 표(책 x 6칸 + 총노출), 티커 뜻 한 줄, 신호 상태,
 최근 6개 결정일의 EQ3T 비중, run.py 결과와의 대조 한 줄.
 
 파일 셋.
@@ -17,18 +29,12 @@ D:\finance-lab\quant-frontier 에 run.py 를 돌린 뒤 같은 폴더에서 한 
     results\weights_latest.csv    마지막 결정일 한 장(3행)
     results\weights_latest.txt    위 표와 신호 상태
 
-## 값이 run.py 와 다른 이유
-
-run.py 는 C0 의 주식·채권 비율만 찍는다. 이 스크립트는 같은 C0 카드에 금 추세 카드와
-TSMOM 카드를 붙여 EQ3T(1/3씩)와 LB1(절반씩)까지 계산하고 배율 2.086 과 조달 2.0%/yr 를
-적용해 다섯 자산과 현금 칸으로 편다. 그래서 C0 줄은 run.py 와 같아야 하고, 다르면
-자료나 결정일이 어긋난 것이다. 대조 줄이 그 검사다.
-
 ## 계산식
 
-C0 는 c0_books.monthly_books(0)["C0"], 금 카드는 12개월 초과수익 > 0, TSMOM 은
-f=(1[1m>0]+1[3m>0]+1[12m>0])/3 에 역변동성 정규화, 혼합은 EQ3T 1/3·LB1 1/2.
-execution_spec.md §3 과 같다.
+C0 는 c0_books.monthly_books(0)["C0"] (SPX, B10), 금 카드는 12개월 초과수익 > 0,
+TSMOM 은 f=(1[1m>0]+1[3m>0]+1[12m>0])/3 에 역변동성 정규화, 혼합은 EQ3T 1/3·LB1 1/2,
+배율 2.086 고정, 조달 2.0%/yr. execution_spec.md §3 과 같다.
+현금 칸은 1 − 총노출×배율 이므로 레버리지 책에서 음수가 된다.
 
 ## 주의
 
