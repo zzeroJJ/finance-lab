@@ -1,0 +1,138 @@
+{
+ "experiment": "C030_sleeve_breadth_odd",
+ "grade": null,
+ "window": [
+  "2020-04-13",
+  "2026-10-31"
+ ],
+ "n_days": 2393,
+ "grid": [
+  7,
+  9,
+  8,
+  10
+ ],
+ "test": [
+  7,
+  9
+ ],
+ "ref": [
+  8,
+  10
+ ],
+ "base": 10,
+ "w_sleeve": 0.2,
+ "check": {
+  "rebuilt": [
+   0.431829,
+   -0.473161
+  ],
+  "frozen": [
+   0.431829,
+   -0.473161
+  ],
+  "ok": true
+ },
+ "rows": [
+  {
+   "n": 7,
+   "cagr": 0.529198,
+   "mdd": -0.202702,
+   "calmar": 2.6107,
+   "n_days": 2393,
+   "sleeve_cagr": 0.673974,
+   "sleeve_mdd": -0.433989,
+   "sleeve_calmar": 1.553,
+   "avg_gross": 1.1827,
+   "ann_turn": 62.65,
+   "rebalances": 343
+  },
+  {
+   "n": 9,
+   "cagr": 0.502336,
+   "mdd": -0.200463,
+   "calmar": 2.5059,
+   "n_days": 2393,
+   "sleeve_cagr": 0.53496,
+   "sleeve_mdd": -0.414935,
+   "sleeve_calmar": 1.2893,
+   "avg_gross": 1.3559,
+   "ann_turn": 67.96,
+   "rebalances": 342
+  },
+  {
+   "n": 8,
+   "cagr": 0.519404,
+   "mdd": -0.205923,
+   "calmar": 2.5223,
+   "n_days": 2393,
+   "sleeve_cagr": 0.622059,
+   "sleeve_mdd": -0.433492,
+   "sleeve_calmar": 1.435,
+   "avg_gross": 1.2727,
+   "ann_turn": 65.82,
+   "rebalances": 342
+  },
+  {
+   "n": 10,
+   "cagr": 0.481417,
+   "mdd": -0.217062,
+   "calmar": 2.2179,
+   "n_days": 2393,
+   "sleeve_cagr": 0.431829,
+   "sleeve_mdd": -0.473161,
+   "sleeve_calmar": 0.9126,
+   "avg_gross": 1.4402,
+   "ann_turn": 70.07,
+   "rebalances": 342
+  }
+ ],
+ "tests": {
+  "7": {
+   "d_calmar": 0.3928,
+   "p_boot": 0.0895,
+   "halves": {
+    "h1": 0.3773,
+    "h2": 0.2566
+   },
+   "sign_same": true,
+   "ci": [
+    -0.132,
+    0.84
+   ],
+   "adopt": true
+  },
+  "9": {
+   "d_calmar": 0.288,
+   "p_boot": 0.17,
+   "halves": {
+    "h1": 0.3708,
+    "h2": 0.1089
+   },
+   "sign_same": true,
+   "ci": [
+    -0.118,
+    0.423
+   ],
+   "adopt": false
+  }
+ },
+ "base_calmar": 2.2179,
+ "adopt": [
+  7
+ ],
+ "cagr_max": {
+  "n": 7,
+  "cagr": 0.529198,
+  "mdd": -0.202702,
+  "calmar": 2.6107
+ },
+ "boot": {
+  "reps": 2000,
+  "block": 20,
+  "seed": 20261127
+ },
+ "verdict": "N=7·9 중 조건 통과 [7]",
+ "purge": "등급 없음, 누적 시행 311 유지(슬리브 패밀리 변형 6)",
+ "note": "8 채택 뒤 격자를 6칸으로 넓혔다. p는 보정 없이 보고한다. 상폐 부재 편향은 모든 N에 공통이다."
+}
