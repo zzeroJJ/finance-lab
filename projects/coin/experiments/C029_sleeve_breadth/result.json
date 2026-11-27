@@ -1,0 +1,167 @@
+{
+ "experiment": "C029_sleeve_breadth",
+ "grade": null,
+ "window": [
+  "2020-04-13",
+  "2026-10-31"
+ ],
+ "n_days": 2393,
+ "grid": [
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "base": 10,
+ "w_sleeve": 0.2,
+ "check": {
+  "rebuilt": [
+   0.431829,
+   -0.473161
+  ],
+  "frozen": [
+   0.431829,
+   -0.473161
+  ],
+  "ok": true
+ },
+ "rows": [
+  {
+   "n": 2,
+   "cagr": 0.483817,
+   "mdd": -0.265118,
+   "calmar": 1.8249,
+   "n_days": 2393,
+   "sleeve_cagr": 0.413977,
+   "sleeve_mdd": -0.762758,
+   "sleeve_calmar": 0.5427,
+   "avg_gross": 0.5849,
+   "ann_turn": 38.42,
+   "rebalances": 347
+  },
+  {
+   "n": 4,
+   "cagr": 0.500111,
+   "mdd": -0.205205,
+   "calmar": 2.4371,
+   "n_days": 2393,
+   "sleeve_cagr": 0.509101,
+   "sleeve_mdd": -0.684414,
+   "sleeve_calmar": 0.7438,
+   "avg_gross": 0.8331,
+   "ann_turn": 50.15,
+   "rebalances": 346
+  },
+  {
+   "n": 6,
+   "cagr": 0.513712,
+   "mdd": -0.211507,
+   "calmar": 2.4288,
+   "n_days": 2393,
+   "sleeve_cagr": 0.589014,
+   "sleeve_mdd": -0.476929,
+   "sleeve_calmar": 1.235,
+   "avg_gross": 1.0716,
+   "ann_turn": 59.17,
+   "rebalances": 343
+  },
+  {
+   "n": 8,
+   "cagr": 0.519404,
+   "mdd": -0.205923,
+   "calmar": 2.5223,
+   "n_days": 2393,
+   "sleeve_cagr": 0.622059,
+   "sleeve_mdd": -0.433492,
+   "sleeve_calmar": 1.435,
+   "avg_gross": 1.2727,
+   "ann_turn": 65.82,
+   "rebalances": 342
+  },
+  {
+   "n": 10,
+   "cagr": 0.481417,
+   "mdd": -0.217062,
+   "calmar": 2.2179,
+   "n_days": 2393,
+   "sleeve_cagr": 0.431829,
+   "sleeve_mdd": -0.473161,
+   "sleeve_calmar": 0.9126,
+   "avg_gross": 1.4402,
+   "ann_turn": 70.07,
+   "rebalances": 342
+  }
+ ],
+ "tests": {
+  "2": {
+   "d_calmar": -0.393,
+   "p_boot": 0.4875,
+   "halves": {
+    "h1": -0.6354,
+    "h2": 1.0219
+   },
+   "sign_same": false,
+   "ci": [
+    -0.842,
+    0.855
+   ],
+   "adopt": false
+  },
+  "4": {
+   "d_calmar": 0.2193,
+   "p_boot": 0.4165,
+   "halves": {
+    "h1": 0.266,
+    "h2": 0.0499
+   },
+   "sign_same": true,
+   "ci": [
+    -0.628,
+    0.779
+   ],
+   "adopt": false
+  },
+  "6": {
+   "d_calmar": 0.2109,
+   "p_boot": 0.263,
+   "halves": {
+    "h1": 0.1379,
+    "h2": 0.1014
+   },
+   "sign_same": true,
+   "ci": [
+    -0.366,
+    0.733
+   ],
+   "adopt": false
+  },
+  "8": {
+   "d_calmar": 0.3044,
+   "p_boot": 0.075,
+   "halves": {
+    "h1": 0.2948,
+    "h2": 0.2689
+   },
+   "sign_same": true,
+   "ci": [
+    -0.091,
+    0.634
+   ],
+   "adopt": true
+  }
+ },
+ "base_calmar": 2.2179,
+ "adopt": [
+  8
+ ],
+ "pick": 8,
+ "boot": {
+  "reps": 2000,
+  "block": 20,
+  "seed": 20261127
+ },
+ "verdict": "N=8 채택",
+ "purge": "등급 없음, 누적 시행 311 유지(슬리브 패밀리 변형 4)",
+ "note": "상폐 종목 부재 편향은 모든 N에 공통이라 N 사이 비교에는 상쇄된다. N이 작을수록 종목 고유 리스크가 크다."
+}
