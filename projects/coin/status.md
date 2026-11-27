@@ -1,7 +1,7 @@
 ---
 status: active
 owner_bot: Rakazo
-updated: 2026-11-22
+updated: 2026-11-27
 ---
 # 코인 전략 리서치 — 상태
 
@@ -134,6 +134,7 @@ updated: 2026-11-22
 - YJK 지시로 `D:\finance-lab\coin-frontier` 실행본을 만들었다. 정본은 저장소 `projects/coin/experiments/C025_frontier/`이고 배포본은 경로만 바꾼 사본이다. 창 규칙·지배 판정(0.05%p)·반쪽 분할·CAGR·MDD 공식은 그대로다.
 - v2가 최종이다. Quant-bot 규약(2026-11-27)에 맞춰 `python run.py` 하나, 옵션 `--doctor` `--no-fetch` `--check`, 자료 `cache/raw/` 16개, 산출물 `results/results.json`·`results/coin-frontier.html`, 요구 패키지 `pandas==3.1.1` `numpy==2.4.6` 고정. v1의 `build.py`·`run.bat`·`data/`·`output/`은 폐기.
 - 검증(12:22~12:26 KST): zip을 새 폴더에 풀어 돌린 `results.json` md5 `d0e8675c...`가 저장소 `frontier.json`과 같고, `coin-frontier.html` md5 `f064397b...`가 `projects/coin/frontier.html`과 같다. `--check` 차이 0건. 자료를 둘 지우면 계산 전에 파일 이름을 찍고 종료코드 2로 멈춘다.
+- 2026-11-27 12:47 v3. YJK 지시로 quant-frontier 의 run.py·weights.py 결과 구조에 맞췄다. `weights.py`(책별 목표 비중 표·신호 상태, `results/weights_daily.csv`·`weights_latest.csv`·`weights_latest.txt`), `charts.py`(png 3장), `btc_difficulty.csv` 추가, run.py 순서 measure→weights→charts→gen_html. 결정일 2026-10-31, R0131 코어 복제 46.13%/−22.34%(공표 48.14%/−21.71%와의 차이는 알트 슬리브 20%). zip 재생성 뒤 새 폴더에서 `results.json` md5 `d0e8675c...`·html md5 `f064397b...` 그대로, `--check` 0건. 파일 목록 `exchange/requests/coin-bot/20261127-1245-coin-frontier-v3.md`, 경위 `log/coin-bot/2026-11-27-coin-frontier-v3.md`. 시행 수 311, 후보 44건 불변.
 - 프론티어는 C025 그대로다. R0131 48.14%/−21.71%, C006 12.29%/−3.26%, C005 12.17%/−2.33%, C022 7.96%/−1.79%, B1 2.64%. 반쪽 유지 4/6.
 - 파일 목록과 출처는 `exchange/requests/coin-bot/20261127-1225-coin-frontier-package-files.md`, 경위는 `log/coin-bot/2026-11-27-coin-frontier-package.md`. 시행 수 311, 후보 44건 불변.
 
