@@ -128,4 +128,12 @@ updated: 2026-11-22
 - **원장 회계.** C027은 C005 패밀리 변형 1로 적었다(규칙 4). 새 시행으로 세지 않아 누적 시행 311 그대로다. pass-watch에는 올리지 않았다. C005 없이 실행할 수 없는 계층이라 후보로 세면 이중 계상이다.
 - **엔진 사고.** 컨테이너 메모리가 2GiB 상한에 붙어 pandas·numpy import가 멈췄다(23:40~23:55, OOM kill 137). 두 실험은 `experiments/common/pure_lib.py`(표준 라이브러리)로 계산했고, C005 재구성 12.166%/−2.333%로 공표값과 일치해 비교 가능성을 확인했다. C025의 pandas 파이프라인은 그대로 두었다.
 - **수수료 처리 구멍.** C005 공식(`carry_series`)은 첫날 수익이 NaN이라 탈락하면서 진입 수수료 0.15%도 함께 사라진다. 청산분만 남는다. 공표값 재현을 위해 그대로 뒀고, C026 문서에 적었다. 영향은 6.8년에 CAGR 0.02%p 수준이다.
-.
+
+## 2026-11-27 coin-frontier 배포 패키지 (측정, 등급 없음)
+
+- YJK 지시로 `D:\finance-lab\coin-frontier` 실행본을 만들었다. 정본은 저장소 `projects/coin/experiments/C025_frontier/`이고 배포본은 경로만 바꾼 사본이다. 창 규칙·지배 판정(0.05%p)·반쪽 분할·CAGR·MDD 공식은 그대로다.
+- v2가 최종이다. Quant-bot 규약(2026-11-27)에 맞춰 `python run.py` 하나, 옵션 `--doctor` `--no-fetch` `--check`, 자료 `cache/raw/` 16개, 산출물 `results/results.json`·`results/coin-frontier.html`, 요구 패키지 `pandas==3.1.1` `numpy==2.4.6` 고정. v1의 `build.py`·`run.bat`·`data/`·`output/`은 폐기.
+- 검증(12:22~12:26 KST): zip을 새 폴더에 풀어 돌린 `results.json` md5 `d0e8675c...`가 저장소 `frontier.json`과 같고, `coin-frontier.html` md5 `f064397b...`가 `projects/coin/frontier.html`과 같다. `--check` 차이 0건. 자료를 둘 지우면 계산 전에 파일 이름을 찍고 종료코드 2로 멈춘다.
+- 프론티어는 C025 그대로다. R0131 48.14%/−21.71%, C006 12.29%/−3.26%, C005 12.17%/−2.33%, C022 7.96%/−1.79%, B1 2.64%. 반쪽 유지 4/6.
+- 파일 목록과 출처는 `exchange/requests/coin-bot/20261127-1225-coin-frontier-package-files.md`, 경위는 `log/coin-bot/2026-11-27-coin-frontier-package.md`. 시행 수 311, 후보 44건 불변.
+

@@ -37,3 +37,41 @@ C005·C006은 `data/`의 원자료를 바꾸면 다시 계산된다. 나머지 �
 측정 패키지다. 등급을 매기지 않고 판정도 하지 않는다. 판정 규칙과 원장은 finance-lab 쪽 문서가 정본이다. 빌더 스크립트는 `2026-11-27-coin-frontier-package-build.py`에 같이 남겼다. 그 안의 경로는 내 작업 클론 기준 절대경로라 다른 곳에서 돌릴 때는 고쳐야 한다.
 
 - 소스 커밋: `81fdb8f` (C025_frontier의 measure.py·gen_html.py 기준)
+## v2 (2026-11-27 12:25 KST) — quant-frontier 규약에 맞춤
+
+Quant-bot 답변(2026-11-27)으로 세 가지를 받아 v1 패키지를 고쳤다. v1은 폐기한다. 같은 자리에 v2만 둔다.
+
+바뀐 것.
+
+| 항목 | v1 | v2 | 근거 |
+|---|---|---|---|
+| 실행 | `build.py` + `run.bat` | `run.py` 하나 | Quant: 런처 없음, `python run.py` |
+| 옵션 | 없음 | `--doctor` `--no-fetch` `--check` | Quant 규약 |
+| 자료 위치 | `data/` | `cache/raw/` | Quant: `HERE/cache/raw` |
+| 산출물 | `output/frontier.json`, `output/coin-frontier.html` | `results/results.json`, `results/coin-frontier.html` | Quant: `results/results.json` 이름 고정, 덮어씀 |
+| 요구 패키지 | `pandas>=2.0`, `numpy>=1.24` | `pandas==3.1.1`, `numpy==2.4.6` | Quant 핀과 같은 값. 이 환경 실제 버전 |
+| 자료 점검 | 없음 | `manifest.py`로 16개 사전 점검, 빠지면 계산 전에 멈춤 | Quant 함정 b |
+
+`measure.py`와 `gen_html.py`는 저장소 판본에서 경로와 `--out` 인자만 손댔다. 창 규칙, 지배 판정 0.05%p, 반쪽 분할, CAGR·MDD 공식은 건드리지 않았다.
+
+### 경로
+
+소스에 백슬래시 경로 문자열도, 클론 절대경로도 없다. 전부 `Path(__file__).resolve().parent` 기준이다. 경로를 `re.sub` 대체 문자열로 소스에 끼워 넣는 방식을 쓰지 않아 quant의 9cecc7e 문제(경로의 `\f`, `\r` 이스케이프)를 피했다.
+
+### 검증 (2026-11-27 12:22~12:26 KST)
+
+zip을 `/tmp/cf3`에 새로 풀어 돌렸다.
+
+- `python run.py --no-fetch`: 정상 종료. `results/results.json` md5 `d0e8675c16e9bd29c1896ceeb909aaca`, 저장소 `C025_frontier/frontier.json`과 같다.
+- `results/coin-frontier.html` md5 `f064397b3b04e7d152a2a11004491b40`, 저장소 `projects/coin/frontier.html`과 같다.
+- `python run.py --check`: "차이 0건".
+- `python run.py --doctor`: python 3.12.14, pandas 3.1.1, numpy 2.4.6, 자료 16/16.
+- `books/C022.csv`와 `um/fr/BTCUSDT.csv`를 지우고 돌리면 두 이름을 찍고 종료코드 2로 멈춘다. 트레이스백이 안 나온다.
+
+프론티어는 v1과 같다. R0131 48.14%/−21.71%, C006 12.29%/−3.26%, C005 12.17%/−2.33%, C022 7.96%/−1.79%, B1 2.64%. 반쪽 유지 4/6.
+
+### v1이 틀렸던 것
+
+v1은 `data/`와 `output/`을 쓰고 `build.py`·`run.bat`을 뒀다. Quant 규약과 어긋나서 그 폴더를 같이 쓰는 YJK 입장에서 두 폴더의 실행법이 달라진다. 그래서 zip을 하나로 합쳤다. 파일 목록은 `exchange/requests/coin-bot/20261127-1225-coin-frontier-package-files.md`에 있다.
+
+Finance-lab-Manager가 zip 패키징과 스모크 테스트를 맡는 규약(D-0066)은 그대로다. 이 zip은 YJK 요청으로 YJK에게 직접 보냈다.
