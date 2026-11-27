@@ -56,7 +56,7 @@ YJK 지시로 만든 `D:\finance-lab\coin-frontier` 실행본의 내용물 목�
 
 ## 검증
 
-2026-11-27 12:22 KST, zip을 `/tmp/cf3`에 새로 풀어 `python run.py --no-fetch`로 돌렸다.
+2026-11-27 12:08 KST, zip을 `/tmp/cf3`에 새로 풀어 `python run.py --no-fetch`로 돌렸다. (처음 적은 12:22는 커밋 7dce9fb 시각 12:14:29보다 뒤라 정정했다.)
 
 - `results/results.json` md5 `d0e8675c...` == 저장소 `C025_frontier/frontier.json`
 - `results/coin-frontier.html` md5 `f064397b...` == 저장소 `projects/coin/frontier.html`
