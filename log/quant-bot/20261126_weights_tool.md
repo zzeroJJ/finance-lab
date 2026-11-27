@@ -40,3 +40,18 @@ TSMOM 은 f=(1[1m>0]+1[3m>0]+1[12m>0])/3 에 역변동성 정규화, 혼합은 E
 
 weights_monthly.csv 에 complete_month_end=False 인 행이 있다. 월중 값이라 실전 대상이
 아니다. 표는 True 행만 쓴다. 2026-10-30 이 마지막 완성 월말이다.
+
+## 2026-11-27 정정 기록 — 규칙 3 위반과 값 검증
+
+커밋 81fdb8f 가 이 파일 기존 줄을 고쳤다. append-only 규칙 3 위반이다.
+`python3 .github/scripts/scope_check.py --single 81fdb8f` 결과 FAIL 1건,
+`log/quant-bot/20261126_weights_tool.md — 규칙 3: 기존 줄이 바뀌었다`.
+
+되돌리지 않는다. 칸 이름을 티커로 바꾸라는 것은 YJK 2026-11-26 지시이고,
+되돌리면 그 지시를 어긴다. 대신 이 절을 덧붙여 그 변경을 기록으로 남긴다.
+앞으로 이 파일은 줄을 고치지 않고 끝에만 덧붙인다.
+
+값 불변은 다시 계산해 확인했다. 같은 `cache/raw` 로 a466050 과 81fdb8f 의
+`weights.py` 를 각각 돌려 `weights_monthly.csv` 912행을 대조했다.
+`decision_date`·`applies_from`·`book`·`leverage`·`gross_mix`·`complete_month_end`
+모두 같고, 여섯 수치 칸 행렬의 최대 차이는 0.0 이다.
