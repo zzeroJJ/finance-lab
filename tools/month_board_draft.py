@@ -75,6 +75,15 @@ def load_quant_12m() -> list[dict]:
     return rows
 
 
+def load_c032_lines() -> list[str]:
+    lines = (REPO / "log/coin-bot/2026-11-28-weights-latest.txt").read_text().splitlines()
+    start = next(i for i, ln in enumerate(lines) if ln.startswith("C032 최근 30일"))
+    pos = [ln for ln in lines[start + 1 :] if ln.startswith("2026-11-")]
+    if len(pos) != 27:
+        raise SystemExit(f"c032 november rows {len(pos)}")
+    return pos
+
+
 def load_coin_lines() -> list[str]:
     lines = (REPO / "log/coin-bot/2026-11-28-weights-latest.txt").read_text().splitlines()
     start = next(i for i, ln in enumerate(lines) if ln.startswith("R0131 최근 30일"))
@@ -154,6 +163,7 @@ def main() -> None:
     axes = load_axes()
     monthly = load_quant_12m()
     coin_lines = load_coin_lines()
+    c032_lines = load_c032_lines()
     current = [r for r in monthly if r["decision_date"] == "2026-10-30"]
     if [r["book"] for r in current] != list(BOOKS):
         raise SystemExit("current books")
@@ -193,12 +203,27 @@ def main() -> None:
         raise SystemExit(latest_coin[0])
     _, btc, long_leg, short_leg = latest_coin
 
-    hist_rows = []
-    for row in monthly:
-        cls = " class='now'" if row["decision_date"] == "2026-10-30" else ""
-        hist_rows.append(
-            f"<tr{cls}><td>{esc(row['decision_date'])}</td><td>{esc(row['applies_from'])}</td>"
-            f"<td>{esc(row['book'])}</td>{ticker_cells(row)}<td class='num'>{esc(row['gross'])}</td></tr>"
+    def book_rows(book: str) -> str:
+        bits = []
+        for row in monthly:
+            if row["book"] != book:
+                continue
+            cls = " class='now'" if row["decision_date"] == "2026-10-30" else ""
+            bits.append(
+                f"<tr{cls}><td>{esc(row['decision_date'])}</td><td>{esc(row['applies_from'])}</td>"
+                f"{ticker_cells(row)}<td class='num'>{esc(row['gross'])}</td></tr>"
+            )
+        if len(bits) != 12:
+            raise SystemExit(f"{book} rows {len(bits)}")
+        return "".join(bits)
+
+    quant_menus = []
+    for book in ("EQ3T", "LB1"):
+        quant_menus.append(
+            "<details><summary>" + esc(book) + "</summary><table>"
+            "<thead><tr><th>결정일</th><th>적용</th>" + ticker_head()
+            + "<th class='num'>총노출</th></tr></thead><tbody>"
+            + book_rows(book) + "</tbody></table></details>"
         )
 
     coin_rows = []
@@ -208,6 +233,17 @@ def main() -> None:
         coin_rows.append(
             f"<tr{cls}><td>{esc(date)}</td><td class='num'>{esc(row_btc)}</td>"
             f"<td>{esc(row_long)}</td><td>{esc(row_short)}</td></tr>"
+        )
+    c032_rows = []
+    for ln in c032_lines:
+        parts = ln.split()
+        if len(parts) != 5:
+            raise SystemExit(f"c032 line {ln!r}")
+        date, btc_w, cash_w = parts[0], parts[3], parts[4]
+        cls = " class='now'" if date == "2026-11-27" else ""
+        c032_rows.append(
+            f"<tr{cls}><td>{esc(date)}</td><td class='num'>{esc(btc_w)}</td>"
+            f"<td class='num'>{esc(cash_w)}</td></tr>"
         )
 
     weeks = calendar.Calendar(firstweekday=6).monthdayscalendar(YEAR, MONTH)
@@ -276,6 +312,9 @@ def main() -> None:
   .cal td.day {{ width:14.2%; font-size:11px; }}
   .cal td.off {{ opacity:.72; }}
   .cal td.today {{ outline:1px solid #f0883e; }}
+  details {{ margin:0 0 8px; border-top:1px solid var(--border); }}
+  summary {{ cursor:pointer; padding:8px 2px; font-weight:600; }}
+  details table {{ margin:0 0 8px; }}
 </style>
 </head>
 <body>
@@ -289,24 +328,32 @@ def main() -> None:
       </table>
       <table>
         <thead><tr><th>책</th><th class="num">BTC</th><th>롱</th><th>숏</th></tr></thead>
-        <tbody><tr class="now"><td>R0131</td><td class="num">{esc(btc)}</td><td>{esc(long_leg)}</td><td>{esc(short_leg)}</td></tr></tbody>
+        <tbody>
+          <tr class="now"><td>R0131</td><td class="num">{esc(btc)}</td><td>{esc(long_leg)}</td><td>{esc(short_leg)}</td></tr>
+          <tr class="now"><td>B0</td><td class="num">100.0</td><td></td><td></td></tr>
+        </tbody>
       </table>
     </section>
     <section class="card">
       <h2>Quant</h2>
       {q_svg}
-      <table>
-        <thead><tr><th>결정일</th><th>적용</th><th>책</th>{ticker_head()}<th class="num">총노출</th></tr></thead>
-        <tbody>{''.join(hist_rows)}</tbody>
-      </table>
+      {''.join(quant_menus)}
     </section>
     <section class="card">
       <h2>Coin</h2>
       {c_svg}
-      <table>
-        <thead><tr><th>날짜</th><th class="num">BTC</th><th>롱</th><th>숏</th></tr></thead>
-        <tbody>{''.join(coin_rows)}</tbody>
-      </table>
+      <details><summary>R0131</summary>
+        <table>
+          <thead><tr><th>날짜</th><th class="num">BTC</th><th>롱</th><th>숏</th></tr></thead>
+          <tbody>{''.join(coin_rows)}</tbody>
+        </table>
+      </details>
+      <details><summary>C032</summary>
+        <table>
+          <thead><tr><th>날짜</th><th class="num">BTC</th><th class="num">현금</th></tr></thead>
+          <tbody>{''.join(c032_rows)}</tbody>
+        </table>
+      </details>
     </section>
     <section class="card">
       <h2>Astro</h2>
