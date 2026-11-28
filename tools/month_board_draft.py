@@ -247,6 +247,15 @@ def main() -> None:
         )
 
     weeks = calendar.Calendar(firstweekday=6).monthdayscalendar(YEAR, MONTH)
+    notes = {
+        2: ["종가 매도"],
+        3: ["종가 매도"],
+        24: ["종가 매수"],
+        25: ["종가 매도"],
+        26: ["휴장"],
+        27: ["13:00 조기 마감", "종가 매수"],
+        30: ["종가 매도"],
+    }
     head_cells = "".join(f"<th>{d}</th>" for d in ["일", "월", "화", "수", "목", "금", "토"])
     body = []
     for week in weeks:
@@ -255,29 +264,20 @@ def main() -> None:
             if day == 0:
                 tds.append("<td class='empty'></td>")
                 continue
-            wd = calendar.weekday(YEAR, MONTH, day)
-            dom = axes[f"DOM-{day:02d}"]
             bits = [f"<b>{day}</b>"]
-            if wd >= 5:
-                bits.append("<span>휴장</span>")
-            else:
-                dow = axes[DOW_KEY[wd]]
-                bits.append(f"<span>{DOW_KO[wd]} {dow['f']:+.2f}</span>")
-                bits.append(f"<span>{dow['sd']:.3f} {esc(dow['grade'])}</span>")
-            bits.append(f"<span>{dom['f']:+.2f}</span>")
-            bits.append(f"<span>{dom['sd']:.3f}</span>")
+            for note in notes.get(day, []):
+                bits.append(f"<span>{esc(note)}</span>")
             cls = "day today" if day == TODAY else "day"
-            if wd >= 5:
+            if day == 26:
                 cls += " off"
             tds.append(f"<td class='{cls}'>{''.join(bits)}</td>")
         body.append("<tr>" + "".join(tds) + "</tr>")
-
-    month_strip = []
-    for r in months:
-        cls = "m now" if r["name"] == "MON-11" else "m"
-        month_strip.append(
-            f"<div class='{cls}'><b>{int(r['name'][-2:])}월</b><span>{r['f']:+.2f}</span><span>{r['sd']:.3f}</span></div>"
-        )
+    windows = """
+      <p>휴장 전일 f +23.34, 시그마비 0.826. 11월 26일 휴장. 24일 종가 매수, 25일 종가 매도.</p>
+      <p>산타 f +18.83, 시그마비 0.782. 12월 24일부터 1월 2일. 이번 달 없음.</p>
+      <p>월말월초 f +11.64, 시그마비 0.925. 10월 30일 종가 매수, 11월 2일 종가 매도. 11월 2일 종가 매수, 3일 종가 매도. 11월 27일 종가 매수, 30일 종가 매도.</p>
+      <p>분기 초 f +7.84, 시그마비 1.032. 1월, 4월, 7월, 10월의 15일까지. 이번 달 없음.</p>
+"""
 
     page = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -286,7 +286,7 @@ def main() -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026년 11월 보드</title>
 <style>
-  :root {{ --bg:#0d1117; --panel:#161b22; --border:#232b36; --text:#e6edf3; }}
+  :root {{ --bg:#0d1117; --panel:#161b22; --border:#232b36; --text:#ffffff; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; padding:20px 16px 48px; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }}
   h1 {{ font-size:22px; margin:0 0 12px; }}
@@ -295,16 +295,16 @@ def main() -> None:
   h2 {{ font-size:15px; margin:0 0 10px; }}
   svg {{ width:100%; height:auto; display:block; margin-bottom:8px; }}
   .axis {{ stroke:#30363d; }}
-  .ax {{ fill:#8b949e; font-size:11px; }}
+  .ax {{ fill:#ffffff; font-size:11px; }}
   .dot {{ fill:#8b949e; }}
   .dot.fr {{ fill:#1f6feb; }}
   .hi {{ fill:none; stroke:#f0883e; stroke-width:2; }}
-  .lab {{ fill:#f0883e; font-size:11px; }}
+  .lab {{ fill:#ffffff; font-size:11px; }}
   table {{ width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; margin:0 0 12px; }}
   th,td {{ padding:5px 6px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }}
   th {{ font-size:11px; font-weight:600; }}
   td.num, th.num {{ text-align:right; }}
-  tr.now td {{ color:#f0883e; }}
+  tr.now td {{ color:#ffffff; }}
   .months {{ display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin:8px 0 12px; }}
   .m {{ border:1px solid var(--border); border-radius:8px; padding:6px 4px; text-align:center; font-size:11px; }}
   .m b,.m span,.cal td.day b,.cal td.day span {{ display:block; }}
@@ -358,7 +358,7 @@ def main() -> None:
     <section class="card">
       <h2>Astro</h2>
       {a_svg}
-      <div class="months">{''.join(month_strip)}</div>
+      {windows}
       <table class="cal">
         <thead><tr>{head_cells}</tr></thead>
         <tbody>{''.join(body)}</tbody>
