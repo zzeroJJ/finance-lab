@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import calendar
-import csv
 import html
 import json
 import re
@@ -46,58 +45,34 @@ def load_axes() -> dict[str, dict]:
     return {r["name"]: r for r in rows}
 
 
-def pct(raw: str) -> str:
-    return f"{float(raw) * 100:.2f}"
-
-
 def load_quant_12m() -> list[dict]:
-    path = REPO / "projects/quant/knowledge/weights/weights_monthly.csv"
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
-    dates: list[str] = []
-    seen: set[str] = set()
-    for row in rows:
-        if row["complete_month_end"] != "True":
-            continue
-        if row["decision_date"] in seen:
-            continue
-        seen.add(row["decision_date"])
-        dates.append(row["decision_date"])
-    last = dates[-12:]
-    if last != [
-        "2025-11-28",
-        "2025-12-31",
-        "2026-01-30",
-        "2026-02-27",
-        "2026-03-31",
-        "2026-04-30",
-        "2026-05-29",
-        "2026-06-30",
-        "2026-07-31",
-        "2026-08-31",
-        "2026-09-30",
-        "2026-10-30",
-    ]:
-        raise SystemExit(f"quant 12m dates {last}")
-    out = []
-    for day in last:
-        for book in BOOKS:
-            hit = [r for r in rows if r["decision_date"] == day and r["book"] == book]
-            if len(hit) != 1 or hit[0]["complete_month_end"] != "True":
-                raise SystemExit(f"quant row {day} {book}")
-            out.append(hit[0])
-    return out
-
-
-def load_quant_gross() -> dict[str, str]:
-    text = (REPO / "projects/quant/knowledge/weights/weights_latest.txt").read_text()
-    found = {}
-    for ln in text.splitlines():
+    path = REPO / "log/quant-bot/2026-11-28-weights-12m.txt"
+    rows = []
+    for ln in path.read_text(encoding="utf-8").splitlines():
         parts = ln.split()
-        if parts and parts[0] in BOOKS and parts[-1].endswith("%"):
-            found[parts[0]] = parts[-1]
-    if set(found) != set(BOOKS):
-        raise SystemExit(f"quant gross {found}")
-    return found
+        if len(parts) != 10 or parts[2] not in BOOKS:
+            continue
+        if not parts[0][:4].isdigit():
+            continue
+        rows.append({
+            "decision_date": parts[0],
+            "applies_from": parts[1],
+            "book": parts[2],
+            "SPY": parts[3],
+            "TLT": parts[4],
+            "GLD": parts[5],
+            "DBC": parts[6],
+            "UUP": parts[7],
+            "SGOV": parts[8],
+            "gross": parts[9],
+        })
+    if len(rows) != 36:
+        raise SystemExit(f"quant 12m rows {len(rows)}")
+    if rows[0]["decision_date"] != "2025-11-28" or rows[-1]["decision_date"] != "2026-10-30":
+        raise SystemExit("quant 12m ends")
+    if [r["book"] for r in rows[-3:]] != list(BOOKS):
+        raise SystemExit("quant 12m books")
+    return rows
 
 
 def load_coin_lines() -> list[str]:
@@ -169,7 +144,8 @@ def ticker_head() -> str:
 
 
 def ticker_cells(row: dict) -> str:
-    return "".join(f"<td class='num'>{pct(row[src])}</td>" for src, _ in TICKERS)
+    names = [name for _, name in TICKERS]
+    return "".join(f"<td class='num'>{esc(row[name])}</td>" for name in names)
 
 
 def main() -> None:
@@ -177,7 +153,6 @@ def main() -> None:
     coin = parse_js_rows((REPO / "projects/coin/frontier.html").read_text())
     axes = load_axes()
     monthly = load_quant_12m()
-    gross = load_quant_gross()
     coin_lines = load_coin_lines()
     current = [r for r in monthly if r["decision_date"] == "2026-10-30"]
     if [r["book"] for r in current] != list(BOOKS):
@@ -211,7 +186,7 @@ def main() -> None:
     for row in current:
         now_rows.append(
             f"<tr class='now'><td>{esc(row['book'])}</td>{ticker_cells(row)}"
-            f"<td class='num'>{esc(gross[row['book']])}</td></tr>"
+            f"<td class='num'>{esc(row['gross'])}</td></tr>"
         )
     latest_coin = split_coin(coin_lines[-1])
     if latest_coin[0] != "2026-11-27":
@@ -223,7 +198,7 @@ def main() -> None:
         cls = " class='now'" if row["decision_date"] == "2026-10-30" else ""
         hist_rows.append(
             f"<tr{cls}><td>{esc(row['decision_date'])}</td><td>{esc(row['applies_from'])}</td>"
-            f"<td>{esc(row['book'])}</td>{ticker_cells(row)}</tr>"
+            f"<td>{esc(row['book'])}</td>{ticker_cells(row)}<td class='num'>{esc(row['gross'])}</td></tr>"
         )
 
     coin_rows = []
@@ -321,7 +296,7 @@ def main() -> None:
       <h2>Quant</h2>
       {q_svg}
       <table>
-        <thead><tr><th>결정일</th><th>적용</th><th>책</th>{ticker_head()}</tr></thead>
+        <thead><tr><th>결정일</th><th>적용</th><th>책</th>{ticker_head()}<th class="num">총노출</th></tr></thead>
         <tbody>{''.join(hist_rows)}</tbody>
       </table>
     </section>
