@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2026-11 월 보드 HTML을 원 파일에서 읽어 만든다. 성과를 다시 계산하지 않는다."""
+"""월 보드 HTML을 오늘 날짜와 원 파일에서 읽어 만든다. 성과는 다시 계산하지 않는다."""
 
 from __future__ import annotations
 
@@ -8,6 +8,8 @@ import html
 import json
 import re
 from pathlib import Path
+
+from month_board_live import astro_month, load_coin, load_quant, today
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "knowledge" / "cross" / "month-board.html"
@@ -161,14 +163,15 @@ def main() -> None:
     quant = parse_js_rows((REPO / "projects/quant/frontier.html").read_text())
     coin = parse_js_rows((REPO / "projects/coin/frontier.html").read_text())
     axes = load_axes()
-    monthly = load_quant_12m()
-    coin_lines = load_coin_lines()
-    c032_lines = load_c032_lines()
-    current = [r for r in monthly if r["decision_date"] == "2026-10-30"]
+    global YEAR, MONTH, TODAY
+    as_of = today()
+    YEAR, MONTH, TODAY = as_of.year, as_of.month, as_of.day
+    monthly, quant_src = load_quant(as_of)
+    coin_lines, c032_lines, b0_weight, coin_src = load_coin()
+    current_date = monthly[-1]["decision_date"]
+    current = [r for r in monthly if r["decision_date"] == current_date]
     if [r["book"] for r in current] != list(BOOKS):
         raise SystemExit("current books")
-    if current[0]["applies_from"] != "2026-11":
-        raise SystemExit("applies")
 
     need = [f"MON-{m:02d}" for m in range(1, 13)]
     need += ["HAL-11to4", "DOW-M", "DOW-T", "DOW-W", "DOW-R", "DOW-F"]
@@ -187,7 +190,7 @@ def main() -> None:
     c_svg = svg_scatter(coin, "mdd", "cagr", "Coin", "MDD %", "CAGR %", {"R0131", "C032", "C005", "B0"})
     months = [axes[f"MON-{m:02d}"] for m in range(1, 13)]
     a_pts = [
-        {"code": r["name"], "f": r["f"], "sd": r["sd"], "front": r["name"] == "MON-11"}
+        {"code": r["name"], "f": r["f"], "sd": r["sd"], "front": r["name"] == f"MON-{MONTH:02d}"}
         for r in months
     ]
     a_svg = svg_scatter(a_pts, "sd", "f", "Astro", "σ비", "f bp/일", {"MON-11"})
@@ -199,16 +202,15 @@ def main() -> None:
             f"<td class='num'>{esc(row['gross'])}</td></tr>"
         )
     latest_coin = split_coin(coin_lines[-1])
-    if latest_coin[0] != "2026-11-27":
-        raise SystemExit(latest_coin[0])
     _, btc, long_leg, short_leg = latest_coin
+    coin_now = latest_coin[0]
 
     def book_rows(book: str) -> str:
         bits = []
         for row in monthly:
             if row["book"] != book:
                 continue
-            cls = " class='now'" if row["decision_date"] == "2026-10-30" else ""
+            cls = " class='now'" if row["decision_date"] == current_date else ""
             bits.append(
                 f"<tr{cls}><td>{esc(row['decision_date'])}</td><td>{esc(row['applies_from'])}</td>"
                 f"{ticker_cells(row)}<td class='num'>{esc(row['gross'])}</td></tr>"
@@ -229,7 +231,7 @@ def main() -> None:
     coin_rows = []
     for ln in coin_lines:
         date, row_btc, row_long, row_short = split_coin(ln)
-        cls = " class='now'" if date == "2026-11-27" else ""
+        cls = " class='now'" if date == coin_now else ""
         coin_rows.append(
             f"<tr{cls}><td>{esc(date)}</td><td class='num'>{esc(row_btc)}</td>"
             f"<td>{esc(row_long)}</td><td>{esc(row_short)}</td></tr>"
@@ -240,22 +242,14 @@ def main() -> None:
         if len(parts) != 5:
             raise SystemExit(f"c032 line {ln!r}")
         date, btc_w, cash_w = parts[0], parts[3], parts[4]
-        cls = " class='now'" if date == "2026-11-27" else ""
+        cls = " class='now'" if date == coin_now else ""
         c032_rows.append(
             f"<tr{cls}><td>{esc(date)}</td><td class='num'>{esc(btc_w)}</td>"
             f"<td class='num'>{esc(cash_w)}</td></tr>"
         )
 
     weeks = calendar.Calendar(firstweekday=6).monthdayscalendar(YEAR, MONTH)
-    notes = {
-        3: ["월말월초 종가 매도", "1째주 수 종가 매수"],
-        4: ["1째주 수 종가 매도"],
-        5: ["1째주 금 종가 매수"],
-        6: ["1째주 금 종가 매도"],
-        26: ["휴장"],
-        27: ["13:00 조기 마감", "월말월초 종가 매수"],
-        30: ["월말월초 종가 매도"],
-    }
+    notes, window_lines = astro_month(YEAR, MONTH)
     head_cells = "".join(f"<th>{d}</th>" for d in ["일", "월", "화", "수", "목", "금", "토"])
     body = []
     for week in weeks:
@@ -268,29 +262,18 @@ def main() -> None:
             for note in notes.get(day, []):
                 bits.append(f"<span>{esc(note)}</span>")
             cls = "day today" if day == TODAY else "day"
-            if day == 26:
+            if "휴장" in notes.get(day, []):
                 cls += " off"
             tds.append(f"<td class='{cls}'>{''.join(bits)}</td>")
         body.append("<tr>" + "".join(tds) + "</tr>")
-    windows = """
-      <p>e364의 9개다. 이번 달 달력에 걸리는 것은 3개다.</p>
-      <p>휴장 전일 f +23.34, 시그마비 0.826. 직전 거래일과 간격이 4일 이상인 날의 앞 거래일이다. 11월 26일 휴장은 간격이 2일이라 이번 달 없음.</p>
-      <p>7월 초 f +25.94. 7월 1일부터 5일. 이번 달 없음.</p>
-      <p>산타 f +18.83, 시그마비 0.782. 12월 24일부터 1월 2일. 이번 달 없음.</p>
-      <p>월말월초 f +11.64, 시그마비 0.925. 그 달 마지막 거래일 또는 달력일 1일부터 3일. 10월 30일 종가 매수, 11월 3일 종가 매도. 11월 27일 종가 매수, 30일 종가 매도.</p>
-      <p>1째주 금 f +13.36, 시그마비 0.936. 11월 6일. 5일 종가 매수, 6일 종가 매도.</p>
-      <p>1째주 수 f +10.90, 시그마비 1.037. 11월 4일. 3일 종가 매수, 4일 종가 매도.</p>
-      <p>5째주 수 f +10.19, 시그마비 0.964. 이번 달 29일과 30일이 5째주고 수요일이 없다.</p>
-      <p>대폭락 다음 날 f +43.81, 시그마비 4.29. 전날 수익이 60일 표준편차의 4배보다 작을 때만 켜진다. 날짜로 미리 정하지 못한다.</p>
-      <p>FOMC f +5.83. 일정표의 2026년 근처 결정은 10월 28일과 12월 9일이다. 이번 달 없음.</p>
-"""
+    windows = "".join(f"<p>{esc(ln)}</p>" for ln in window_lines)
 
     page = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026년 11월 보드</title>
+<title>{YEAR}년 {MONTH}월 {TODAY}일 보드</title>
 <style>
   :root {{ --bg:#0d1117; --panel:#161b22; --border:#232b36; --text:#ffffff; }}
   * {{ box-sizing:border-box; }}
@@ -324,7 +307,7 @@ def main() -> None:
 </style>
 </head>
 <body>
-  <h1>2026년 11월 보드</h1>
+  <h1>{YEAR}년 {MONTH}월 {TODAY}일 보드</h1>
   <div class="stack">
     <section class="card">
       <h2>현재 비중</h2>
