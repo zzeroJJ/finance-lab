@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026년 11월 29일 보드</title>
+<title>월 보드</title>
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --border:#232b36; --text:#ffffff; }
   * { box-sizing:border-box; }
@@ -24,147 +24,287 @@
   th { font-size:11px; font-weight:600; }
   td.num, th.num { text-align:right; }
   tr.now td { color:#ffffff; }
-  .months { display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin:8px 0 12px; }
-  .m { border:1px solid var(--border); border-radius:8px; padding:6px 4px; text-align:center; font-size:11px; }
-  .m b,.m span,.cal td.day b,.cal td.day span { display:block; }
-  .m.now { border-color:#f0883e; }
   .cal td.day { width:14.2%; font-size:11px; }
+  .cal td.day b,.cal td.day span { display:block; }
   .cal td.off { opacity:.72; }
   .cal td.today { outline:1px solid #f0883e; }
   details { margin:0 0 8px; border-top:1px solid var(--border); }
   summary { cursor:pointer; padding:8px 2px; font-weight:600; }
   details table { margin:0 0 8px; }
+  .err { color:#ffffff; }
 </style>
 </head>
 <body>
-  <h1>2026년 11월 29일 보드</h1>
-  <div class="stack">
-    <section class="card">
-      <h2>현재 비중</h2>
-      <table>
-        <thead><tr><th>책</th><th class="num">SPY</th><th class="num">TLT</th><th class="num">GLD</th><th class="num">DBC</th><th class="num">UUP</th><th class="num">SGOV</th><th class="num">총노출</th></tr></thead>
-        <tbody><tr class='now'><td>C0</td><td class='num'>100.00%</td><td class='num'>0.00%</td><td class='num'>0.00%</td><td class='num'>0.00%</td><td class='num'>0.00%</td><td class='num'>0.00%</td><td class='num'>100.00%</td></tr><tr class='now'><td>EQ3T</td><td class='num'>76.76%</td><td class='num'>7.01%</td><td class='num'>0.00%</td><td class='num'>4.77%</td><td class='num'>27.66%</td><td class='num'>-16.20%</td><td class='num'>116.20%</td></tr><tr class='now'><td>LB1</td><td class='num'>115.15%</td><td class='num'>10.52%</td><td class='num'>0.00%</td><td class='num'>7.15%</td><td class='num'>41.49%</td><td class='num'>-74.30%</td><td class='num'>174.30%</td></tr></tbody>
-      </table>
-      <table>
-        <thead><tr><th>책</th><th class="num">BTC</th><th>롱</th><th>숏</th></tr></thead>
-        <tbody>
-          <tr class="now"><td>R0131</td><td class="num">0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr>
-          <tr class="now"><td>B0</td><td class="num">100.0</td><td></td><td></td></tr>
-        </tbody>
-      </table>
-    </section>
-    <section class="card">
-      <h2>Quant</h2>
-      <svg viewBox="0 0 920 280" role="img" aria-label="Quant">
-<text x="36" y="18" class="ax">Quant</text>
-<line x1="36" y1="244" x2="884" y2="244" class="axis"/>
-<line x1="36" y1="36" x2="36" y2="244" class="axis"/>
-<text x="460" y="272" text-anchor="middle" class="ax">MDD %</text>
-<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)" class="ax">CAGR %</text>
-<circle cx="213.5" cy="53.6" r="3.2" class="dot fr"/>
-<circle cx="755.3" cy="141.4" r="3.2" class="dot fr"/>
-<circle cx="824.3" cy="153.0" r="3.2" class="dot fr"/>
-<circle cx="719.0" cy="148.8" r="3.2" class="dot"/>
-<circle cx="824.5" cy="176.4" r="3.2" class="dot fr"/>
-<circle cx="638.5" cy="179.4" r="3.2" class="dot"/>
-<circle cx="197.1" cy="189.9" r="3.2" class="dot"/>
-<circle cx="597.7" cy="229.9" r="3.2" class="dot"/>
-<circle cx="598.6" cy="181.2" r="3.2" class="dot"/>
-<circle cx="584.5" cy="161.4" r="3.2" class="dot"/>
-<circle cx="707.7" cy="191.7" r="3.2" class="dot"/>
-<circle cx="540.5" cy="192.6" r="3.2" class="dot"/>
-<circle cx="586.5" cy="193.0" r="3.2" class="dot"/>
-<circle cx="759.7" cy="194.1" r="3.2" class="dot"/>
-<circle cx="720.0" cy="200.7" r="3.2" class="dot"/>
-<circle cx="734.8" cy="202.2" r="3.2" class="dot"/>
-<circle cx="216.3" cy="202.2" r="3.2" class="dot"/>
-<circle cx="736.1" cy="202.6" r="3.2" class="dot"/>
-<circle cx="737.0" cy="205.2" r="3.2" class="dot"/>
-<circle cx="80.6" cy="218.8" r="3.2" class="dot"/>
-<circle cx="755.3" cy="141.4" r="5.5" class="hi"/>
-<text x="762.3" y="135.4" class="lab">EQ3T</text>
-<circle cx="824.3" cy="153.0" r="5.5" class="hi"/>
-<text x="831.3" y="147.0" class="lab">LB1</text>
-<circle cx="638.5" cy="179.4" r="5.5" class="hi"/>
-<text x="645.5" y="173.4" class="lab">C0</text>
-</svg>
-      <details><summary>EQ3T</summary><table><thead><tr><th>결정일</th><th>적용</th><th class="num">SPY</th><th class="num">TLT</th><th class="num">GLD</th><th class="num">DBC</th><th class="num">UUP</th><th class="num">SGOV</th><th class='num'>총노출</th></tr></thead><tbody><tr><td>2025-11-28</td><td>2025-12</td><td class='num'>76.76%</td><td class='num'>23.25%</td><td class='num'>78.50%</td><td class='num'>7.42%</td><td class='num'>5.12%</td><td class='num'>-91.04%</td><td class='num'>191.04%</td></tr><tr><td>2025-12-31</td><td>2026-01</td><td class='num'>76.35%</td><td class='num'>8.57%</td><td class='num'>77.99%</td><td class='num'>0.00%</td><td class='num'>5.01%</td><td class='num'>-67.92%</td><td class='num'>167.92%</td></tr><tr><td>2026-01-30</td><td>2026-02</td><td class='num'>80.32%</td><td class='num'>8.79%</td><td class='num'>77.88%</td><td class='num'>8.25%</td><td class='num'>0.00%</td><td class='num'>-75.24%</td><td class='num'>175.24%</td></tr><tr><td>2026-02-27</td><td>2026-03</td><td class='num'>73.14%</td><td class='num'>27.35%</td><td class='num'>77.38%</td><td class='num'>8.23%</td><td class='num'>5.10%</td><td class='num'>-91.20%</td><td class='num'>191.20%</td></tr><tr><td>2026-03-31</td><td>2026-04</td><td class='num'>73.98%</td><td class='num'>0.00%</td><td class='num'>73.77%</td><td class='num'>5.38%</td><td class='num'>11.77%</td><td class='num'>-64.90%</td><td class='num'>164.90%</td></tr><tr><td>2026-04-30</td><td>2026-05</td><td class='num'>79.62%</td><td class='num'>0.00%</td><td class='num'>71.61%</td><td class='num'>6.07%</td><td class='num'>6.91%</td><td class='num'>-64.22%</td><td class='num'>164.22%</td></tr><tr><td>2026-05-29</td><td>2026-06</td><td class='num'>79.65%</td><td class='num'>9.33%</td><td class='num'>71.58%</td><td class='num'>3.43%</td><td class='num'>13.43%</td><td class='num'>-77.42%</td><td class='num'>177.42%</td></tr><tr><td>2026-06-30</td><td>2026-07</td><td class='num'>76.25%</td><td class='num'>9.75%</td><td class='num'>71.20%</td><td class='num'>1.51%</td><td class='num'>20.67%</td><td class='num'>-79.38%</td><td class='num'>179.38%</td></tr><tr><td>2026-07-31</td><td>2026-08</td><td class='num'>76.27%</td><td class='num'>0.00%</td><td class='num'>72.93%</td><td class='num'>2.91%</td><td class='num'>7.73%</td><td class='num'>-59.85%</td><td class='num'>159.85%</td></tr><tr><td>2026-08-31</td><td>2026-09</td><td class='num'>79.15%</td><td class='num'>8.88%</td><td class='num'>72.71%</td><td class='num'>4.19%</td><td class='num'>16.23%</td><td class='num'>-81.15%</td><td class='num'>181.15%</td></tr><tr><td>2026-09-30</td><td>2026-10</td><td class='num'>76.65%</td><td class='num'>0.00%</td><td class='num'>73.05%</td><td class='num'>4.64%</td><td class='num'>25.35%</td><td class='num'>-79.69%</td><td class='num'>179.69%</td></tr><tr class='now'><td>2026-10-30</td><td>2026-11</td><td class='num'>76.76%</td><td class='num'>7.01%</td><td class='num'>0.00%</td><td class='num'>4.77%</td><td class='num'>27.66%</td><td class='num'>-16.20%</td><td class='num'>116.20%</td></tr></tbody></table></details><details><summary>LB1</summary><table><thead><tr><th>결정일</th><th>적용</th><th class="num">SPY</th><th class="num">TLT</th><th class="num">GLD</th><th class="num">DBC</th><th class="num">UUP</th><th class="num">SGOV</th><th class='num'>총노출</th></tr></thead><tbody><tr><td>2025-11-28</td><td>2025-12</td><td class='num'>115.14%</td><td class='num'>34.87%</td><td class='num'>13.44%</td><td class='num'>11.12%</td><td class='num'>7.68%</td><td class='num'>-82.26%</td><td class='num'>182.26%</td></tr><tr><td>2025-12-31</td><td>2026-01</td><td class='num'>114.52%</td><td class='num'>12.85%</td><td class='num'>12.69%</td><td class='num'>0.00%</td><td class='num'>7.52%</td><td class='num'>-47.58%</td><td class='num'>147.58%</td></tr><tr><td>2026-01-30</td><td>2026-02</td><td class='num'>120.48%</td><td class='num'>13.19%</td><td class='num'>12.52%</td><td class='num'>12.38%</td><td class='num'>0.00%</td><td class='num'>-58.56%</td><td class='num'>158.56%</td></tr><tr><td>2026-02-27</td><td>2026-03</td><td class='num'>109.71%</td><td class='num'>41.03%</td><td class='num'>11.77%</td><td class='num'>12.35%</td><td class='num'>7.64%</td><td class='num'>-82.50%</td><td class='num'>182.50%</td></tr><tr><td>2026-03-31</td><td>2026-04</td><td class='num'>110.97%</td><td class='num'>0.00%</td><td class='num'>6.35%</td><td class='num'>8.07%</td><td class='num'>17.66%</td><td class='num'>-43.05%</td><td class='num'>143.05%</td></tr><tr><td>2026-04-30</td><td>2026-05</td><td class='num'>119.44%</td><td class='num'>0.00%</td><td class='num'>3.12%</td><td class='num'>9.11%</td><td class='num'>10.36%</td><td class='num'>-42.03%</td><td class='num'>142.03%</td></tr><tr><td>2026-05-29</td><td>2026-06</td><td class='num'>119.48%</td><td class='num'>13.99%</td><td class='num'>3.07%</td><td class='num'>5.14%</td><td class='num'>20.15%</td><td class='num'>-61.83%</td><td class='num'>161.83%</td></tr><tr><td>2026-06-30</td><td>2026-07</td><td class='num'>114.37%</td><td class='num'>14.62%</td><td class='num'>2.50%</td><td class='num'>2.27%</td><td class='num'>31.01%</td><td class='num'>-64.78%</td><td class='num'>164.78%</td></tr><tr><td>2026-07-31</td><td>2026-08</td><td class='num'>114.41%</td><td class='num'>0.00%</td><td class='num'>5.09%</td><td class='num'>4.37%</td><td class='num'>11.60%</td><td class='num'>-35.47%</td><td class='num'>135.47%</td></tr><tr><td>2026-08-31</td><td>2026-09</td><td class='num'>118.72%</td><td class='num'>13.31%</td><td class='num'>4.76%</td><td class='num'>6.28%</td><td class='num'>24.35%</td><td class='num'>-67.42%</td><td class='num'>167.42%</td></tr><tr><td>2026-09-30</td><td>2026-10</td><td class='num'>114.97%</td><td class='num'>0.00%</td><td class='num'>5.28%</td><td class='num'>6.96%</td><td class='num'>38.02%</td><td class='num'>-65.23%</td><td class='num'>165.23%</td></tr><tr class='now'><td>2026-10-30</td><td>2026-11</td><td class='num'>115.15%</td><td class='num'>10.52%</td><td class='num'>0.00%</td><td class='num'>7.15%</td><td class='num'>41.49%</td><td class='num'>-74.30%</td><td class='num'>174.30%</td></tr></tbody></table></details>
-    </section>
-    <section class="card">
-      <h2>Coin</h2>
-      <svg viewBox="0 0 920 280" role="img" aria-label="Coin">
-<text x="36" y="18" class="ax">Coin</text>
-<line x1="36" y1="244" x2="884" y2="244" class="axis"/>
-<line x1="36" y1="36" x2="36" y2="244" class="axis"/>
-<text x="460" y="272" text-anchor="middle" class="ax">MDD %</text>
-<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)" class="ax">CAGR %</text>
-<circle cx="655.4" cy="53.6" r="3.2" class="dot fr"/>
-<circle cx="652.6" cy="59.2" r="3.2" class="dot"/>
-<circle cx="176.5" cy="75.6" r="3.2" class="dot"/>
-<circle cx="92.5" cy="100.3" r="3.2" class="dot"/>
-<circle cx="509.7" cy="107.4" r="3.2" class="dot"/>
-<circle cx="799.1" cy="124.1" r="3.2" class="dot fr"/>
-<circle cx="806.3" cy="124.3" r="3.2" class="dot fr"/>
-<circle cx="635.5" cy="124.8" r="3.2" class="dot"/>
-<circle cx="787.2" cy="132.1" r="3.2" class="dot"/>
-<circle cx="810.5" cy="132.6" r="3.2" class="dot fr"/>
-<circle cx="788.6" cy="136.0" r="3.2" class="dot"/>
-<circle cx="328.2" cy="139.7" r="3.2" class="dot"/>
-<circle cx="824.5" cy="143.0" r="3.2" class="dot fr"/>
-<circle cx="233.7" cy="174.7" r="3.2" class="dot"/>
-<circle cx="283.1" cy="181.3" r="3.2" class="dot"/>
-<circle cx="80.6" cy="229.9" r="3.2" class="dot"/>
-<circle cx="655.4" cy="53.6" r="5.5" class="hi"/>
-<text x="662.4" y="47.6" class="lab">R0131</text>
-<circle cx="652.6" cy="59.2" r="5.5" class="hi"/>
-<text x="659.6" y="53.2" class="lab">C032</text>
-<circle cx="176.5" cy="75.6" r="5.5" class="hi"/>
-<text x="183.5" y="69.6" class="lab">B0</text>
-<circle cx="806.3" cy="124.3" r="5.5" class="hi"/>
-<text x="813.3" y="118.3" class="lab">C005</text>
-</svg>
-      <details><summary>R0131</summary>
-        <table>
-          <thead><tr><th>날짜</th><th class="num">BTC</th><th>롱</th><th>숏</th></tr></thead>
-          <tbody><tr><td>2026-10-29</td><td class='num'>55.5</td><td>SOXS 3.3 RLC 1.4 Q 1.0 IRYS 0.7</td><td>龙虾 0.4 SNXX 1.9 KORU 2.1 SOXL 2.1</td></tr><tr><td>2026-10-30</td><td class='num'>55.5</td><td>SOXS 3.3 RLC 1.4 Q 1.0 IRYS 0.7</td><td>龙虾 0.4 SNXX 1.9 KORU 2.1 SOXL 2.1</td></tr><tr><td>2026-10-31</td><td class='num'>55.5</td><td>SOXS 3.3 RLC 1.4 Q 1.0 IRYS 0.7</td><td>龙虾 0.4 SNXX 1.9 KORU 2.1 SOXL 2.1</td></tr><tr><td>2026-11-01</td><td class='num'>55.5</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-02</td><td class='num'>55.5</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-03</td><td class='num'>110.9</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-04</td><td class='num'>110.9</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-05</td><td class='num'>110.9</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-06</td><td class='num'>110.9</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-07</td><td class='num'>110.9</td><td>SOXS 3.1 AIN 0.9 JCT 0.7 Q 0.5</td><td>SNXX 1.1 SOXL 1.2 KORU 1.3 INTC 1.6</td></tr><tr><td>2026-11-08</td><td class='num'>110.9</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-09</td><td class='num'>110.9</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-10</td><td class='num'>55.5</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-11</td><td class='num'>41.7</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-12</td><td class='num'>41.7</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-13</td><td class='num'>0.0</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-14</td><td class='num'>0.0</td><td>SOXS 1.7 AGT 0.6 IRYS 0.6 JCT 0.4</td><td>AKE 0.5 SNXX 0.8 SOXL 1.0 STRK 1.0</td></tr><tr><td>2026-11-15</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-16</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-17</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-18</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-19</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-20</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-21</td><td class='num'>0.0</td><td>TSLA 1.9 SOXS 0.6 IRYS 0.2 JCT 0.2</td><td>Q 0.5 AKE 0.5 AGT 0.6 SNXX 1.3</td></tr><tr><td>2026-11-22</td><td class='num'>0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr><tr><td>2026-11-23</td><td class='num'>0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr><tr><td>2026-11-24</td><td class='num'>0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr><tr><td>2026-11-25</td><td class='num'>0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr><tr><td>2026-11-26</td><td class='num'>0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr><tr class='now'><td>2026-11-27</td><td class='num'>0.0</td><td>SOXS 1.2 IDOL 0.6 AIN 0.5 EVAA 0.5</td><td>SNDK 0.5 AKE 0.5 JCT 0.5 SNXX 1.3</td></tr></tbody>
-        </table>
-      </details>
-      <details><summary>C032</summary>
-        <table>
-          <thead><tr><th>날짜</th><th class="num">BTC</th><th class="num">현금</th></tr></thead>
-          <tbody><tr><td>2026-10-29</td><td class='num'>69.3</td><td class='num'>30.7</td></tr><tr><td>2026-10-30</td><td class='num'>69.3</td><td class='num'>30.7</td></tr><tr><td>2026-10-31</td><td class='num'>69.3</td><td class='num'>30.7</td></tr><tr><td>2026-11-01</td><td class='num'>69.3</td><td class='num'>30.7</td></tr><tr><td>2026-11-02</td><td class='num'>69.3</td><td class='num'>30.7</td></tr><tr><td>2026-11-03</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-04</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-05</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-06</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-07</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-08</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-09</td><td class='num'>138.6</td><td class='num'>-38.6</td></tr><tr><td>2026-11-10</td><td class='num'>69.3</td><td class='num'>30.7</td></tr><tr><td>2026-11-11</td><td class='num'>52.1</td><td class='num'>47.9</td></tr><tr><td>2026-11-12</td><td class='num'>52.1</td><td class='num'>47.9</td></tr><tr><td>2026-11-13</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-14</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-15</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-16</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-17</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-18</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-19</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-20</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-21</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-22</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-23</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-24</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-25</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr><td>2026-11-26</td><td class='num'>0.0</td><td class='num'>100.0</td></tr><tr class='now'><td>2026-11-27</td><td class='num'>0.0</td><td class='num'>100.0</td></tr></tbody>
-        </table>
-      </details>
-    </section>
-    <section class="card">
-      <h2>Astro</h2>
-      <svg viewBox="0 0 920 280" role="img" aria-label="Astro">
-<text x="36" y="18" class="ax">Astro</text>
-<line x1="36" y1="244" x2="884" y2="244" class="axis"/>
-<line x1="36" y1="36" x2="36" y2="244" class="axis"/>
-<text x="460" y="272" text-anchor="middle" class="ax">σ비</text>
-<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)" class="ax">f bp/일</text>
-<circle cx="120.6" cy="78.9" r="3.2" class="dot"/>
-<circle cx="82.0" cy="160.4" r="3.2" class="dot"/>
-<circle cx="343.7" cy="130.0" r="3.2" class="dot"/>
-<circle cx="262.5" cy="73.1" r="3.2" class="dot"/>
-<circle cx="192.2" cy="150.0" r="3.2" class="dot"/>
-<circle cx="219.8" cy="107.1" r="3.2" class="dot"/>
-<circle cx="109.6" cy="53.6" r="3.2" class="dot"/>
-<circle cx="178.4" cy="115.7" r="3.2" class="dot"/>
-<circle cx="425.0" cy="229.9" r="3.2" class="dot"/>
-<circle cx="824.5" cy="125.9" r="3.2" class="dot"/>
-<circle cx="376.8" cy="89.7" r="3.2" class="dot fr"/>
-<circle cx="80.6" cy="73.6" r="3.2" class="dot"/>
-<circle cx="376.8" cy="89.7" r="5.5" class="hi"/>
-<text x="383.8" y="83.7" class="lab">MON-11</text>
-</svg>
-      <p>e364의 9개다. 달력은 오늘 날짜의 달이다.</p><p>휴장 전일은 직전 거래일과 간격이 4일 이상인 날의 앞 거래일이다.</p><p>월말월초는 그 달 마지막 거래일 또는 달력일 1일부터 3일이다. 10월 29일 종가 매수, 11월 3일 종가 매도. 11월 27일 종가 매수, 12월 3일 종가 매도.</p><p>1째주 금 구간은 11월 5일 종가 매수, 11월 6일 종가 매도.</p><p>1째주 수 구간은 11월 3일 종가 매수, 11월 4일 종가 매도.</p><p>5째주 수 구간은 이번 달 없다.</p><p>7월 초는 이번 달 없다.</p><p>산타는 이번 달 없다.</p><p>휴장 전일은 이번 달 없다.</p><p>FOMC는 이번 달 없다. 근처 일정은 2026-10-28, 2026-12-09이다.</p><p>대폭락 다음 날은 전날 수익으로만 켜진다. 날짜로 미리 정하지 못한다.</p>
-      <table class="cal">
-        <thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
-        <tbody><tr><td class='day'><b>1</b></td><td class='day'><b>2</b><span>월말월초 보유</span></td><td class='day'><b>3</b><span>월말월초 종가 매도</span><span>1째주 수 종가 매수</span></td><td class='day'><b>4</b><span>1째주 수 종가 매도</span></td><td class='day'><b>5</b><span>1째주 금 종가 매수</span></td><td class='day'><b>6</b><span>1째주 금 종가 매도</span></td><td class='day'><b>7</b></td></tr><tr><td class='day'><b>8</b></td><td class='day'><b>9</b></td><td class='day'><b>10</b></td><td class='day off'><b>11</b><span>휴장</span></td><td class='day'><b>12</b></td><td class='day'><b>13</b></td><td class='day'><b>14</b></td></tr><tr><td class='day'><b>15</b></td><td class='day'><b>16</b></td><td class='day'><b>17</b></td><td class='day'><b>18</b></td><td class='day'><b>19</b></td><td class='day'><b>20</b></td><td class='day'><b>21</b></td></tr><tr><td class='day'><b>22</b></td><td class='day'><b>23</b></td><td class='day'><b>24</b></td><td class='day'><b>25</b></td><td class='day off'><b>26</b><span>휴장</span></td><td class='day'><b>27</b><span>13:00 ET 조기 마감</span><span>월말월초 종가 매수</span></td><td class='day'><b>28</b></td></tr><tr><td class='day today'><b>29</b></td><td class='day'><b>30</b><span>월말월초 보유</span></td><td class='empty'></td><td class='empty'></td><td class='empty'></td><td class='empty'></td><td class='empty'></td></tr></tbody>
-      </table>
-    </section>
-  </div>
+  <h1 id="title">월 보드</h1>
+  <p id="status" class="err">원 파일을 읽는 중</p>
+  <div id="board" class="stack"></div>
+<script>
+const REPO = "zzeroJJ/finance-lab";
+const REF = "main";
+const RAW = "https://raw.githubusercontent.com/" + REPO + "/" + REF + "/";
+const API = "https://api.github.com/repos/" + REPO + "/contents/";
+
+const AXES = [
+  ["PH_PRE", 23.34, 0.826], ["T7", 25.94, 0.944], ["SANTA", 18.83, 0.782],
+  ["TOM", 11.64, 0.925], ["WOM1xDOWF", 13.36, 0.929], ["WOM1xDOWW", 10.90, 0.934],
+  ["WOM5xDOWW", 10.19, 0.929], ["REBOUND", 43.81, 4.294], ["FOMC", 5.83, 1.156]
+];
+const BOOKS = ["C0", "EQ3T", "LB1"];
+const TICKERS = ["SPY", "TLT", "GLD", "DBC", "UUP", "SGOV"];
+const SRC = ["SPX", "B10", "GOLD", "COM", "USD", "CASH"];
+const EARLY = { "2026-11-27": "13:00 ET 조기 마감" };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function gh(path) {
+  const url = API + path + "?ref=" + REF;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(path + " " + res.status);
+  const data = await res.json();
+  if (Array.isArray(data)) return data;
+  const bin = atob(data.content.replace(/\n/g, ""));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function parseCsv(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const head = lines[0].split(",");
+  return lines.slice(1).filter(Boolean).map(line => {
+    const cells = line.split(",");
+    return Object.fromEntries(head.map((k, i) => [k, cells[i]]));
+  });
+}
+
+function pct(raw) {
+  return (Number(raw) * 100).toFixed(2) + "%";
+}
+
+function grossOf(row) {
+  return SRC.slice(0, 5).reduce((sum, key) => sum + Number(row[key]), 0);
+}
+
+function seoulToday() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const get = t => parts.find(p => p.type === t).value;
+  return new Date(Number(get("year")), Number(get("month")) - 1, Number(get("day")));
+}
+
+function nthWeekday(year, month, weekday, nth) {
+  const first = new Date(year, month - 1, 1);
+  const offset = (weekday - first.getDay() + 7) % 7;
+  return new Date(year, month - 1, 1 + offset + 7 * (nth - 1));
+}
+
+function holidays(year) {
+  const fixed = [[0, 1], [5, 19], [6, 4], [11, 25]];
+  const out = new Set();
+  function observe(d) {
+    const day = d.getDay();
+    if (day === 6) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    if (day === 0) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    out.add(iso(d));
+  }
+  for (const y of [year - 1, year, year + 1]) {
+    fixed.forEach(([m, d]) => observe(new Date(y, m, d)));
+    observe(nthWeekday(y, 1, 1, 3));
+    observe(nthWeekday(y, 2, 1, 3));
+    observe(lastWeekday(y, 5, 1));
+    observe(nthWeekday(y, 9, 1, 1));
+    observe(nthWeekday(y, 11, 4, 4));
+  }
+  return out;
+}
+
+function lastWeekday(year, month, weekday) {
+  const d = new Date(year, month, 0);
+  while (d.getDay() !== weekday) d.setDate(d.getDate() - 1);
+  return d;
+}
+
+function iso(d) {
+  const z = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+}
+
+function tradingDays(start, end, hol) {
+  const out = [];
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    if (d.getDay() % 6 !== 0 && !hol.has(iso(d))) out.push(new Date(d));
+  }
+  return out;
+}
+
+function prevTrading(day, tdays) {
+  return [...tdays].reverse().find(d => d < day);
+}
+
+function nextTrading(day, tdays) {
+  return tdays.find(d => d > day);
+}
+
+function runs(days) {
+  const out = [];
+  days.forEach(d => {
+    const last = out[out.length - 1];
+    if (!last || (d - last[1]) / 86400000 !== 1) out.push([d, d]);
+    else last[1] = d;
+  });
+  return out;
+}
+
+function add(notes, day, text) {
+  if (!notes[day]) notes[day] = [];
+  notes[day].push(text);
+}
+
+function calendarNotes(today, fomc) {
+  const year = today.getFullYear();
+  const month = today.getMonth() + 1;
+  const hol = holidays(year);
+  const tdays = tradingDays(new Date(year - 1, 11, 1), new Date(year + 1, 0, 31), hol);
+  const monthDays = tdays.filter(d => d.getFullYear() === year && d.getMonth() + 1 === month);
+  const notes = {};
+  monthDays.forEach(d => {
+    const key = iso(d);
+    if (EARLY[key]) add(notes, d.getDate(), EARLY[key]);
+  });
+  for (let d = new Date(year, month - 1, 1); d.getMonth() === month - 1; d.setDate(d.getDate() + 1)) {
+    if (d.getDay() % 6 === 0 || hol.has(iso(d))) add(notes, d.getDate(), "휴장");
+  }
+  const tom = tdays.filter(d => {
+    const last = tdays.filter(x => x.getFullYear() === d.getFullYear() && x.getMonth() === d.getMonth()).at(-1);
+    return iso(d) === iso(last) || d.getDate() <= 3;
+  });
+  runs(tom).forEach(([start, end]) => {
+    const buy = prevTrading(start, tdays);
+    const sell = end;
+    [buy, start, end, sell].forEach(d => {
+      if (!d || d.getFullYear() !== year || d.getMonth() + 1 !== month) return;
+      if (iso(d) === iso(buy)) add(notes, d.getDate(), "월말월초 종가 매수");
+      else if (iso(d) === iso(sell)) add(notes, d.getDate(), "월말월초 종가 매도");
+      else if (d >= start && d <= end) add(notes, d.getDate(), "월말월초 보유");
+    });
+  });
+  const firstWed = nthWeekday(year, month, 3, 1);
+  const firstFri = nthWeekday(year, month, 5, 1);
+  [[firstWed, "1째주 수"], [firstFri, "1째주 금"]].forEach(([d, label]) => {
+    if (hol.has(iso(d)) || d.getDay() % 6 === 0) return;
+    const buy = prevTrading(d, tdays);
+    if (buy && buy.getMonth() + 1 === month) add(notes, buy.getDate(), label + " 종가 매수");
+    add(notes, d.getDate(), label + " 종가 매도");
+  });
+  return { notes, hol, tdays, monthDays };
+}
+
+function table(head, rows) {
+  return "<table><thead><tr>" + head.map(esc).join("") .replace(/^/, "").replace(/.*/, m => head.map(h => "<th>" + esc(h) + "</th>").join("")) + "</tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+}
+
+function quantTable(rows) {
+  const head = ["책", ...TICKERS, "총노출"].map(h => "<th>" + h + "</th>").join("");
+  const body = rows.map(row => {
+    const cells = TICKERS.map((_, i) => "<td class='num'>" + esc(pct(row[SRC[i]]).replace("%", "")) + "</td>").join("");
+    return "<tr><td>" + esc(row.book) + "</td>" + cells + "<td class='num'>" + (grossOf(row) * 100).toFixed(2) + "</td></tr>";
+  }).join("");
+  return "<table><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table>";
+}
+
+function history(rows, book) {
+  const head = ["결정일", "적용", ...TICKERS, "총노출"].map(h => "<th>" + h + "</th>").join("");
+  const body = rows.filter(r => r.book === book).map(row => {
+    const cells = TICKERS.map((_, i) => "<td class='num'>" + esc(pct(row[SRC[i]]).replace("%", "")) + "</td>").join("");
+    return "<tr><td>" + esc(row.decision_date) + "</td><td>" + esc(row.applies_from) + "</td>" + cells + "<td class='num'>" + (grossOf(row) * 100).toFixed(2) + "</td></tr>";
+  }).join("");
+  return "<details><summary>" + esc(book) + "</summary><table><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table></details>";
+}
+
+function coinCurrent(text) {
+  const lines = text.split(/\r?\n/);
+  const row = lines.find(ln => ln.startsWith("R0131"));
+  const b0 = lines.find(ln => ln.trim().startsWith("B0"));
+  if (!row || !b0) throw new Error("coin row missing");
+  const cells = row.trim().split(/\s+/);
+  const btc = cells[1].replace("%", "");
+  const longs = lines.find(ln => ln.includes("롱"));
+  return { btc, b0: b0.trim().split(/\s+/)[1].replace("%", ""), raw: row };
+}
+
+function coinHistory(text, title) {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex(ln => ln.startsWith(title));
+  const rows = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    if (!/^\d{4}-\d{2}-\d{2}/.test(lines[i])) break;
+    rows.push("<tr><td>" + esc(lines[i]) + "</td></tr>");
+  }
+  return "<details><summary>" + esc(title.split(" ")[0]) + "</summary><table><tbody>" + rows.join("") + "</tbody></table></details>";
+}
+
+function scatter() {
+  const w = 760, h = 280, pad = 36;
+  const xs = AXES.map(p => p[1]), ys = AXES.map(p => p[2]);
+  const xmin = Math.min(...xs) - 4, xmax = Math.max(...xs) + 4;
+  const ymin = 0.6, ymax = 4.6;
+  const X = v => pad + (v - xmin) / (xmax - xmin) * (w - 2 * pad);
+  const Y = v => h - pad - (v - ymin) / (ymax - ymin) * (h - 2 * pad);
+  const dots = AXES.map(p => "<circle cx='" + X(p[1]).toFixed(1) + "' cy='" + Y(p[2]).toFixed(1) + "' r='4' class='dot'/><text x='" + (X(p[1]) + 6).toFixed(1) + "' y='" + (Y(p[2]) - 6).toFixed(1) + "' class='lab'>" + esc(p[0]) + "</text>").join("");
+  return "<svg viewBox='0 0 " + w + " " + h + "'><line x1='" + pad + "' y1='" + (h - pad) + "' x2='" + (w - pad) + "' y2='" + (h - pad) + "' class='axis'/><line x1='" + pad + "' y1='" + pad + "' x2='" + pad + "' y2='" + (h - pad) + "' class='axis'/><text x='" + (w / 2) + "' y='" + (h - 8) + "' text-anchor='middle' class='ax'>f bp/일</text><text x='14' y='" + (h / 2) + "' text-anchor='middle' class='ax' transform='rotate(-90 14 " + (h / 2) + ")'>시그마비</text>" + dots + "</svg>";
+}
+
+function monthCalendar(today, notes) {
+  const year = today.getFullYear(), month = today.getMonth();
+  const first = new Date(year, month, 1);
+  const lead = first.getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  let cells = "";
+  for (let i = 0; i < lead; i++) cells += "<td></td>";
+  for (let day = 1; day <= days; day++) {
+    const cls = day === today.getDate() ? "day today" : "day";
+    const bits = (notes[day] || []).map(x => "<span>" + esc(x) + "</span>").join("");
+    cells += "<td class='" + cls + "'><b>" + day + "</b>" + bits + "</td>";
+    if ((lead + day) % 7 === 0) cells += "</tr><tr>";
+  }
+  return "<table class='cal'><thead><tr>" + ["일", "월", "화", "수", "목", "금", "토"].map(d => "<th>" + d + "</th>").join("") + "</tr></thead><tbody><tr>" + cells + "</tr></tbody></table>";
+}
+
+async function latestLog(prefix) {
+  const files = await gh("log/" + prefix);
+  const names = files.map(f => f.name).filter(name => name.includes("weights")).sort();
+  if (!names.length) throw new Error(prefix + " weights log missing");
+  return "log/" + prefix + "/" + names.at(-1);
+}
+
+async function main() {
+  const status = document.getElementById("status");
+  const today = seoulToday();
+  document.getElementById("title").textContent = iso(today) + " 보드";
+  const quantText = await gh("projects/quant/knowledge/weights/weights_monthly.csv");
+  const rows = parseCsv(quantText).filter(r => r.complete_month_end === "True");
+  const dates = [...new Set(rows.map(r => r.decision_date))].sort().slice(-12);
+  const chosen = rows.filter(r => dates.includes(r.decision_date) && BOOKS.includes(r.book));
+  const latestDate = dates.at(-1);
+  const current = chosen.filter(r => r.decision_date === latestDate);
+  const coinPath = await latestLog("coin-bot");
+  const coinText = await gh(coinPath);
+  const coin = coinCurrent(coinText);
+  const fomc = await gh("data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv");
+  const notes = calendarNotes(today, fomc).notes;
+  status.textContent = "원 파일 " + latestDate + ", " + coinPath;
+  document.getElementById("board").innerHTML = [
+    "<section class='card'><h2>Quant</h2>" + quantTable(current) + history(chosen, "EQ3T") + history(chosen, "LB1") + "</section>",
+    "<section class='card'><h2>Coin</h2><table><tr><td>R0131 BTC</td><td class='num'>" + esc(coin.btc) + "</td></tr><tr><td>B0 BTC</td><td class='num'>" + esc(coin.b0) + "</td></tr></table>" + coinHistory(coinText, "R0131 최근 30일") + coinHistory(coinText, "C032 최근 30일") + "</section>",
+    "<section class='card'><h2>Astro</h2>" + scatter() + monthCalendar(today, notes) + "</section>"
+  ].join("");
+}
+
+main().catch(err => {
+  document.getElementById("status").textContent = "원 파일을 읽지 못했다. " + err.message;
+});
+</script>
 </body>
 </html>
