@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 11월 보드 초안</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --border:#232b36; --text:#e6edf3; --muted:#8b949e; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 18px 64px; background:var(--bg); color:var(--text); font:14px/1.5 "Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub,.cap { color:var(--muted); font-size:12.5px; }
+  .sub { margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 14px 10px; }
+  .card.wide { grid-column:1 / -1; }
+  h2 { font-size:15px; margin:0 0 4px; }
+  .cap { margin:0 0 10px; }
+  svg { width:100%; height:auto; }
+  .axis { stroke:#30363d; }
+  .ax { fill:var(--muted); font-size:11px; }
+  .dot { fill:#8b949e; }
+  .dot.fr { fill:#1f6feb; }
+  .hi { fill:none; stroke:#f0883e; stroke-width:2; }
+  .lab { fill:#f0883e; font-size:11px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  th,td { padding:5px 6px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-size:11px; font-weight:600; }
+  td.num { text-align:right; }
+  tr.now td { color:#f0883e; }
+  .months { display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin:8px 0 12px; }
+  .m { border:1px solid var(--border); border-radius:8px; padding:6px 4px; text-align:center; font-size:11px; }
+  .m b,.m span { display:block; }
+  .m.now { border-color:#f0883e; }
+  .cal td.day { width:14.2%; font-size:11px; }
+  .cal td.day b,.cal td.day span { display:block; }
+  .cal td.off { opacity:.72; }
+  .cal td.today { outline:1px solid #f0883e; }
+  .mute,.closed { color:var(--muted); }
+  code { font-size:12px; }
+  ul { margin:8px 0; padding-left:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>2026년 11월 보드</h1>
+  <p class="sub">초안. 2026-11-28. Quant와 Coin은 CAGR 대 MDD, Astro는 f 대 σ비. 이 페이지의 숫자는 아래 원 파일을 읽어 옮긴 것이고, 여기서 다시 계산하지 않았다. 포지션 날짜와 성과 창 끝은 같지 않다.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>Quant, 2026년 11월 포지션</h2>
+      <p class="cap">결정일 2026-10-30, 적용 달 2026-11. 평면은 projects/quant/frontier.html, 창 2004-01~2026-08, 창 끝 2026-08-31. 파란 점은 그 파일이 front true로 적은 책. 주황 고리는 이번 달 장부의 C0, EQ3T, LB1.</p>
+      <svg viewBox="0 0 460 280" role="img" aria-label="Quant CAGR 대 MDD">
+<text x="36" y="18" class="ax">Quant CAGR 대 MDD</text>
+<line x1="36" y1="244" x2="424" y2="244" class="axis"/>
+<line x1="36" y1="36" x2="36" y2="244" class="axis"/>
+<text x="230" y="272" text-anchor="middle" class="ax">MDD %</text>
+<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)" class="ax">CAGR %</text>
+<circle cx="119.6" cy="53.6" r="3.2" class="dot fr"/>
+<circle cx="355.1" cy="141.4" r="3.2" class="dot fr"/>
+<circle cx="385.1" cy="153.0" r="3.2" class="dot fr"/>
+<circle cx="339.4" cy="148.8" r="3.2" class="dot"/>
+<circle cx="385.2" cy="176.4" r="3.2" class="dot fr"/>
+<circle cx="304.3" cy="179.4" r="3.2" class="dot"/>
+<circle cx="112.5" cy="189.9" r="3.2" class="dot"/>
+<circle cx="286.6" cy="229.9" r="3.2" class="dot"/>
+<circle cx="287.0" cy="181.2" r="3.2" class="dot"/>
+<circle cx="280.9" cy="161.4" r="3.2" class="dot"/>
+<circle cx="334.4" cy="191.7" r="3.2" class="dot"/>
+<circle cx="261.8" cy="192.6" r="3.2" class="dot"/>
+<circle cx="281.7" cy="193.0" r="3.2" class="dot"/>
+<circle cx="357.0" cy="194.1" r="3.2" class="dot"/>
+<circle cx="339.8" cy="200.7" r="3.2" class="dot"/>
+<circle cx="346.2" cy="202.2" r="3.2" class="dot"/>
+<circle cx="120.8" cy="202.2" r="3.2" class="dot"/>
+<circle cx="346.8" cy="202.6" r="3.2" class="dot"/>
+<circle cx="347.2" cy="205.2" r="3.2" class="dot"/>
+<circle cx="61.9" cy="218.8" r="3.2" class="dot"/>
+<circle cx="355.1" cy="141.4" r="5.5" class="hi"/>
+<text x="362.1" y="135.4" class="lab">EQ3T</text>
+<circle cx="385.1" cy="153.0" r="5.5" class="hi"/>
+<text x="392.1" y="147.0" class="lab">LB1</text>
+<circle cx="304.3" cy="179.4" r="5.5" class="hi"/>
+<text x="311.3" y="173.4" class="lab">C0</text>
+</svg>
+      <table>
+        <thead><tr><th>책</th><th class="num">SPX</th><th class="num">B10</th><th class="num">GOLD</th><th class="num">COM</th><th class="num">USD</th><th class="num">CASH</th><th class="num">총노출</th></tr></thead>
+        <tbody><tr><td>C0</td><td class='num'>100.00</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>100.0%</td></tr><tr><td>EQ3T</td><td class='num'>76.76</td><td class='num'>7.01</td><td class='num'>0.00</td><td class='num'>4.77</td><td class='num'>27.66</td><td class='num'>-16.20</td><td class='num'>116.2%</td></tr><tr><td>LB1</td><td class='num'>115.15</td><td class='num'>10.52</td><td class='num'>0.00</td><td class='num'>7.15</td><td class='num'>41.49</td><td class='num'>-74.30</td><td class='num'>174.3%</td></tr></tbody>
+      </table>
+      <p class="cap">여섯 비중은 projects/quant/knowledge/weights/weights_latest.csv를 소수 둘째 자리로 반올림한 값이다. 총노출 칸은 같은 폴더 weights_latest.txt의 마지막 칸을 그대로 옮겼다. csv의 gross_mix는 총노출이 아니라 여기 쓰지 않았다. C0만 사전등록을 통과한 실전 책이다. EQ3T와 LB1은 후보. 이 장부는 성과 주장에 창 끝 2026-08-31 뒤의 자료를 넣지 않는다.</p>
+    </section>
+    <section class="card">
+      <h2>Coin, 2026-11-27 결정</h2>
+      <p class="cap">다음 날부터 적용이므로 2026-11-28에 이 비중이 유효하다. 평면은 projects/coin/frontier.html, 창 끝 2026-10-31. 포지션은 그 창보다 뒤다.</p>
+      <svg viewBox="0 0 460 280" role="img" aria-label="Coin CAGR 대 MDD">
+<text x="36" y="18" class="ax">Coin CAGR 대 MDD</text>
+<line x1="36" y1="244" x2="424" y2="244" class="axis"/>
+<line x1="36" y1="36" x2="36" y2="244" class="axis"/>
+<text x="230" y="272" text-anchor="middle" class="ax">MDD %</text>
+<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)" class="ax">CAGR %</text>
+<circle cx="311.7" cy="53.6" r="3.2" class="dot fr"/>
+<circle cx="310.5" cy="59.2" r="3.2" class="dot"/>
+<circle cx="103.5" cy="75.6" r="3.2" class="dot"/>
+<circle cx="67.0" cy="100.3" r="3.2" class="dot"/>
+<circle cx="248.4" cy="107.4" r="3.2" class="dot"/>
+<circle cx="374.2" cy="124.1" r="3.2" class="dot fr"/>
+<circle cx="377.3" cy="124.3" r="3.2" class="dot fr"/>
+<circle cx="303.1" cy="124.8" r="3.2" class="dot"/>
+<circle cx="369.0" cy="132.1" r="3.2" class="dot"/>
+<circle cx="379.1" cy="132.6" r="3.2" class="dot fr"/>
+<circle cx="369.6" cy="136.0" r="3.2" class="dot"/>
+<circle cx="169.5" cy="139.7" r="3.2" class="dot"/>
+<circle cx="385.2" cy="143.0" r="3.2" class="dot fr"/>
+<circle cx="128.4" cy="174.7" r="3.2" class="dot"/>
+<circle cx="149.9" cy="181.3" r="3.2" class="dot"/>
+<circle cx="61.9" cy="229.9" r="3.2" class="dot"/>
+<circle cx="311.7" cy="53.6" r="5.5" class="hi"/>
+<text x="318.7" y="47.6" class="lab">R0131</text>
+<circle cx="310.5" cy="59.2" r="5.5" class="hi"/>
+<text x="317.5" y="53.2" class="lab">C032</text>
+<circle cx="103.5" cy="75.6" r="5.5" class="hi"/>
+<text x="110.5" y="69.6" class="lab">B0</text>
+<circle cx="377.3" cy="124.3" r="5.5" class="hi"/>
+<text x="384.3" y="118.3" class="lab">C005</text>
+</svg>
+      <ul><li><code>R0131       0.0%      0.0%     0.0%       5.7%    94.3%    5.7%    5.7%</code></li><li><code>C032        0.0%      0.0%     0.0%       0.0%   100.0%    0.0%    0.0%</code></li><li><code>C005      100.0%   -100.0%     0.0%       0.0%  -100.0%  200.0%    0.0%</code></li><li><code>B0        100.0%      0.0%     0.0%       0.0%     0.0%  100.0%  100.0%</code></li></ul>
+      <p class="cap">위 네 줄은 log/coin-bot/2026-11-28-weights-latest.txt 6~9행 그대로다. 화면 책은 R0131, C032, C005, B0. 전체 8책 csv는 그 로그가 가리키지만 이 저장소에는 없다.</p>
+      <table>
+        <thead><tr><th>날짜</th><th class="num">R0131 BTC</th><th class="num">알트</th></tr></thead>
+        <tbody><tr><td>2026-11-01</td><td class='num'>55.5</td><td class='num'>10.4</td></tr><tr><td>2026-11-02</td><td class='num'>55.5</td><td class='num'>10.4</td></tr><tr><td>2026-11-03</td><td class='num'>110.9</td><td class='num'>10.4</td></tr><tr><td>2026-11-04</td><td class='num'>110.9</td><td class='num'>10.4</td></tr><tr><td>2026-11-05</td><td class='num'>110.9</td><td class='num'>10.4</td></tr><tr><td>2026-11-06</td><td class='num'>110.9</td><td class='num'>10.4</td></tr><tr><td>2026-11-07</td><td class='num'>110.9</td><td class='num'>10.4</td></tr><tr><td>2026-11-08</td><td class='num'>110.9</td><td class='num'>6.5</td></tr><tr><td>2026-11-09</td><td class='num'>110.9</td><td class='num'>6.5</td></tr><tr><td>2026-11-10</td><td class='num'>55.5</td><td class='num'>6.5</td></tr><tr><td>2026-11-11</td><td class='num'>41.7</td><td class='num'>6.5</td></tr><tr><td>2026-11-12</td><td class='num'>41.7</td><td class='num'>6.5</td></tr><tr><td>2026-11-13</td><td class='num'>0.0</td><td class='num'>6.5</td></tr><tr><td>2026-11-14</td><td class='num'>0.0</td><td class='num'>6.5</td></tr><tr><td>2026-11-15</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-16</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-17</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-18</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-19</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-20</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-21</td><td class='num'>0.0</td><td class='num'>5.8</td></tr><tr><td>2026-11-22</td><td class='num'>0.0</td><td class='num'>5.7</td></tr><tr><td>2026-11-23</td><td class='num'>0.0</td><td class='num'>5.7</td></tr><tr><td>2026-11-24</td><td class='num'>0.0</td><td class='num'>5.7</td></tr><tr><td>2026-11-25</td><td class='num'>0.0</td><td class='num'>5.7</td></tr><tr><td>2026-11-26</td><td class='num'>0.0</td><td class='num'>5.7</td></tr><tr><td>2026-11-27</td><td class='num'>0.0</td><td class='num'>5.7</td></tr></tbody>
+      </table>
+      <p class="cap">11월 R0131의 BTC와 알트만 같은 로그의 최근 30일 표에서 옮겼다. 슬리브 종목은 그 표에 있고 여기 다시 적지 않았다.</p>
+    </section>
+    <section class="card wide">
+      <h2>Astro, 1년 계절성과 2026년 11월 달력</h2>
+      <p class="cap">점은 projects/astro/charts/data_axes.json의 MON-01부터 MON-12. 가로 σ비, 세로 f(bp/일). 11월만 고리. 72행 사분면은 projects/astro/index.html에 있고 이 초안은 그 그림을 다시 그리지 않는다.</p>
+      <svg viewBox="0 0 460 280" role="img" aria-label="Astro 월 효과 f 대 σ비">
+<text x="36" y="18" class="ax">Astro 월 효과 f 대 σ비</text>
+<line x1="36" y1="244" x2="424" y2="244" class="axis"/>
+<line x1="36" y1="36" x2="36" y2="244" class="axis"/>
+<text x="230" y="272" text-anchor="middle" class="ax">σ비</text>
+<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)" class="ax">f bp/일</text>
+<circle cx="79.2" cy="78.9" r="3.2" class="dot"/>
+<circle cx="62.5" cy="160.4" r="3.2" class="dot"/>
+<circle cx="176.2" cy="130.0" r="3.2" class="dot"/>
+<circle cx="140.9" cy="73.1" r="3.2" class="dot"/>
+<circle cx="110.4" cy="150.0" r="3.2" class="dot"/>
+<circle cx="122.3" cy="107.1" r="3.2" class="dot"/>
+<circle cx="74.4" cy="53.6" r="3.2" class="dot"/>
+<circle cx="104.4" cy="115.7" r="3.2" class="dot"/>
+<circle cx="211.6" cy="229.9" r="3.2" class="dot"/>
+<circle cx="385.2" cy="125.9" r="3.2" class="dot"/>
+<circle cx="190.6" cy="89.7" r="3.2" class="dot fr"/>
+<circle cx="61.9" cy="73.6" r="3.2" class="dot"/>
+<circle cx="190.6" cy="89.7" r="5.5" class="hi"/>
+<text x="197.6" y="83.7" class="lab">MON-11</text>
+</svg>
+      <div class="months"><div class='m'><b>1월</b><span>+3.05</span><span class='mute'>0.885</span></div><div class='m'><b>2월</b><span>-3.77</span><span class='mute'>0.857</span></div><div class='m'><b>3월</b><span>-1.23</span><span class='mute'>1.047</span></div><div class='m'><b>4월</b><span>+3.53</span><span class='mute'>0.988</span></div><div class='m'><b>5월</b><span>-2.90</span><span class='mute'>0.937</span></div><div class='m'><b>6월</b><span>+0.69</span><span class='mute'>0.957</span></div><div class='m'><b>7월</b><span>+5.16</span><span class='mute'>0.877</span></div><div class='m'><b>8월</b><span>-0.03</span><span class='mute'>0.927</span></div><div class='m'><b>9월</b><span>-9.58</span><span class='mute'>1.106</span></div><div class='m'><b>10월</b><span>-0.88</span><span class='mute'>1.396</span></div><div class='m now'><b>11월</b><span>+2.14</span><span class='mute'>1.071</span></div><div class='m'><b>12월</b><span>+3.49</span><span class='mute'>0.856</span></div></div>
+      <p class="cap">11월 전체: MON-11 f +2.14 bp/일, σ비 1.071, 미확정. HAL-11to4 f +2.24, σ비 0.922, 미확정. 둘은 별개 마스크다. 더하지 않는다.</p>
+      <table class="cal">
+        <thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
+        <tbody><tr><td class='day off'><b>1</b><span class='closed'>휴장</span><span>날짜 +17.04</span><span class='mute'>σ비 0.968</span></td><td class='day'><b>2</b><span>요일 월 -11.86</span><span class='mute'>σ비 1.217 WATCH</span><span>날짜 +12.25</span><span class='mute'>σ비 0.892</span></td><td class='day'><b>3</b><span>요일 화 +1.80</span><span class='mute'>σ비 0.959 미확정</span><span>날짜 +8.92</span><span class='mute'>σ비 1.013</span></td><td class='day'><b>4</b><span>요일 수 +5.74</span><span class='mute'>σ비 0.987 미확정</span><span>날짜 +4.22</span><span class='mute'>σ비 0.989</span></td><td class='day'><b>5</b><span>요일 목 +1.04</span><span class='mute'>σ비 0.921 미확정</span><span>날짜 +5.19</span><span class='mute'>σ비 1.047</span></td><td class='day'><b>6</b><span>요일 금 +2.83</span><span class='mute'>σ비 0.915 미확정</span><span>날짜 +8.57</span><span class='mute'>σ비 1.078</span></td><td class='day off'><b>7</b><span class='closed'>휴장</span><span>날짜 -9.66</span><span class='mute'>σ비 0.930</span></td></tr><tr><td class='day off'><b>8</b><span class='closed'>휴장</span><span>날짜 +2.62</span><span class='mute'>σ비 1.018</span></td><td class='day'><b>9</b><span>요일 월 -11.86</span><span class='mute'>σ비 1.217 WATCH</span><span>날짜 -9.05</span><span class='mute'>σ비 1.017</span></td><td class='day'><b>10</b><span>요일 화 +1.80</span><span class='mute'>σ비 0.959 미확정</span><span>날짜 +1.62</span><span class='mute'>σ비 1.057</span></td><td class='day'><b>11</b><span>요일 수 +5.74</span><span class='mute'>σ비 0.987 미확정</span><span>날짜 +0.45</span><span class='mute'>σ비 0.982</span></td><td class='day'><b>12</b><span>요일 목 +1.04</span><span class='mute'>σ비 0.921 미확정</span><span>날짜 -3.85</span><span class='mute'>σ비 0.945</span></td><td class='day'><b>13</b><span>요일 금 +2.83</span><span class='mute'>σ비 0.915 미확정</span><span>날짜 -3.75</span><span class='mute'>σ비 1.009</span></td><td class='day off'><b>14</b><span class='closed'>휴장</span><span>날짜 -2.38</span><span class='mute'>σ비 0.961</span></td></tr><tr><td class='day off'><b>15</b><span class='closed'>휴장</span><span>날짜 +5.57</span><span class='mute'>σ비 1.058</span></td><td class='day'><b>16</b><span>요일 월 -11.86</span><span class='mute'>σ비 1.217 WATCH</span><span>날짜 -0.92</span><span class='mute'>σ비 1.097</span></td><td class='day'><b>17</b><span>요일 화 +1.80</span><span class='mute'>σ비 0.959 미확정</span><span>날짜 +3.87</span><span class='mute'>σ비 1.009</span></td><td class='day'><b>18</b><span>요일 수 +5.74</span><span class='mute'>σ비 0.987 미확정</span><span>날짜 -5.64</span><span class='mute'>σ비 0.982</span></td><td class='day'><b>19</b><span>요일 목 +1.04</span><span class='mute'>σ비 0.921 미확정</span><span>날짜 -12.16</span><span class='mute'>σ비 1.164</span></td><td class='day'><b>20</b><span>요일 금 +2.83</span><span class='mute'>σ비 0.915 미확정</span><span>날짜 -5.00</span><span class='mute'>σ비 1.031</span></td><td class='day off'><b>21</b><span class='closed'>휴장</span><span>날짜 -3.06</span><span class='mute'>σ비 1.053</span></td></tr><tr><td class='day off'><b>22</b><span class='closed'>휴장</span><span>날짜 -6.86</span><span class='mute'>σ비 0.930</span></td><td class='day'><b>23</b><span>요일 월 -11.86</span><span class='mute'>σ비 1.217 WATCH</span><span>날짜 -5.15</span><span class='mute'>σ비 0.960</span></td><td class='day'><b>24</b><span>요일 화 +1.80</span><span class='mute'>σ비 0.959 미확정</span><span>날짜 +0.94</span><span class='mute'>σ비 1.020</span></td><td class='day'><b>25</b><span>요일 수 +5.74</span><span class='mute'>σ비 0.987 미확정</span><span>날짜 -6.32</span><span class='mute'>σ비 0.812</span></td><td class='day'><b>26</b><span>요일 목 +1.04</span><span class='mute'>σ비 0.921 미확정</span><span>날짜 -3.20</span><span class='mute'>σ비 0.973</span></td><td class='day'><b>27</b><span>요일 금 +2.83</span><span class='mute'>σ비 0.915 미확정</span><span>날짜 -4.54</span><span class='mute'>σ비 0.945</span></td><td class='day today off'><b>28</b><span class='closed'>휴장</span><span>날짜 +0.64</span><span class='mute'>σ비 1.016</span></td></tr><tr><td class='day off'><b>29</b><span class='closed'>휴장</span><span>날짜 +3.31</span><span class='mute'>σ비 1.002</span></td><td class='day'><b>30</b><span>요일 월 -11.86</span><span class='mute'>σ비 1.217 WATCH</span><span>날짜 +7.06</span><span class='mute'>σ비 0.968</span></td><td class='empty'></td><td class='empty'></td><td class='empty'></td><td class='empty'></td><td class='empty'></td></tr></tbody>
+      </table>
+      <p class="cap">칸의 요일 값은 DOW-M부터 DOW-F, 날짜 값은 DOM-01부터 DOM-30이다. 같은 파일. 요일 f와 날짜 f도 더하지 않는다. 주말은 휴장이다. DOM은 그 날짜 번호의 거래일 효과라 주말 칸에도 적되, 그날 수익으로 읽지 않는다. 28일은 이 초안을 쓴 날이다. WOM, TOM, FOMC 결정일은 켜지는 날을 이 페이지가 다시 세지 않으므로 찍지 않았다.</p>
+    </section>
+  </div>
+  <p class="sub">원본: projects/quant/frontier.html, projects/quant/knowledge/weights/weights_latest.csv, projects/quant/knowledge/weights/weights_latest.txt, projects/coin/frontier.html, log/coin-bot/2026-11-28-weights-latest.txt, projects/astro/charts/data_axes.json, projects/astro/index.html. 생성: tools/month_board_draft.py. Recession은 frontier.html이 없어 이 보드에 없다.</p>
+</div>
+</body>
+</html>
