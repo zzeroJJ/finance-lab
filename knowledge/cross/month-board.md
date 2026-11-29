@@ -1,11 +1,10 @@
 # 횡단: 월 보드
 
-> 요약: 첨부 HTML은 사본이다. 저장소 HTML은 열 때 GitHub의 원 파일을 다시 받으려 하지만, 저장소가 비공개라 브라우저 요청은 2026-11-29 00:25 기준 404다.
-> 화면은 [month-board.html](month-board.html)이다.
+> 요약: `month-board.html`은 외부 파일을 받지 않는다. 장부 숫자와 휴장 목록이 파일 안에 있고, 달력과 12개월 고르기는 그 스크립트가 오늘 날짜로 계산한다.
+> 비중을 가격으로 다시 만들지는 않는다. Quant 결정 끝은 2026-10-30, Coin 포지션 끝은 2026-11-27이다. 그 다음 숫자는 이 파일을 다시 만들기 전에는 나오지 않는다.
 
 - 관련 프로젝트: quant, coin, astro
-- 생성: [tools/month_board_draft.py](../../tools/month_board_draft.py)는 컴퓨터에서 다시 만든다. 브라우저 HTML은 그 생성기를 실행하지 않는다.
+- 생성: [tools/month_board_standalone.py](../../tools/month_board_standalone.py)
+- 넣은 원본: [quant 월간 장부](../../projects/quant/knowledge/weights/weights_monthly.csv), [coin 장부 로그](../../log/coin-bot/2026-11-28-weights-latest.txt), [astro axes](../../projects/astro/charts/data_axes.json), [FOMC 일정](../../data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv)
 
-연구 봇이 매일 숫자를 올리지 않으면 보드도 매일 바뀌지 않는다. Quant 월간 장부의 마지막 완결 결정은 2026-10-30이다. Coin 최신 장부 로그는 2026-11-28이다. Astro의 f와 시그마비는 e364 표의 고정값이다. 달력의 휴장과 매수 매도만 오늘 날짜로 다시 계산할 수 있다.
-
-비공개 저장소의 raw 주소는 로그인 없는 브라우저에 파일을 주지 않는다. `api.github.com/repos/zzeroJJ/finance-lab`도 404다. 공개로 바꾸거나, 보드가 읽을 파일만 공개 위치에 두기 전에는 standalone HTML이 최신 장부를 받지 못한다.
+휴장 목록은 2018년부터 2032년까지다. FOMC 일정표는 파일 끝 날짜 이후를 계산하지 않는다. 7월 초의 시그마비는 원 표에 없어서 적지 않았다.
