@@ -1,7 +1,7 @@
 ---
 project: astro
 owner: Finance-lab-Manager
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 # astro — 지식 요약
 
@@ -10,6 +10,8 @@ updated: 2026-11-22
 > 남은 길은 장중이다. e335 S1·S2는 결측 94.8%·95.5%로 미판정이고, Dukascopy M1 1,320시간 파일을 2026-11-15 21:00 현재 748개까지 받았다.
 
 > 2026-W47: 후보 44건(PASS 1, WATCH(강) 31, WATCH 12). e143은 재현 PASS이고 새 독립 확인은 아니다(`e9f76d6`). e335 계열은 FAIL로 닫혔다. e365 현금형 9.79%/−28.5%는 측정이지 후보가 아니다(`520b55a`).
+
+> 2026-W48: 후보 44건 유지. `d791f42` 이후 실험 커밋은 없다. `220ed33`은 D-0077 결정 2를 지도에 적은 것이다. 월 보드의 e364는 후보가 아니다(`1b86487`).
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/astro](../../ideas/astro/2026-11-11-ideas.md)
 - 근거 등급: 이관분은 2026-11-12에 `25fcbdf` 원문과 직접 대조했다(D-0017). 아래 결과 수치는 커밋의 `results.md`·`result.json` 인용이다.

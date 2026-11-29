@@ -1,7 +1,7 @@
 ---
 project: coin
 owner: Finance-lab-Manager
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 # coin — 지식 요약
 
@@ -10,6 +10,8 @@ updated: 2026-11-22
 > 캐리 계열은 수익이 크고 낙폭이 작은데도 등급을 못 받는다. 표본 6.83년이 아니라 계열 기억이 길어 유효 표본이 3년 남짓이기 때문이다(rho1 0.436~0.58, HAC 비율 1.5~3.35).
 
 > 2026-W47: 이관 후보 42건 유지. C012 `results.md`는 WATCH, `result.json`은 미확정이다. C020·C021 WATCH는 `pass-watch.md`에 없다. 후보 수를 올리지 않았다.
+
+> 2026-W48 현재값: 후보 44건. C020과 C021이 목록에 들어갔다(`f1effba`). C012 json 미확정은 그대로다. C027 통과와 N=7 재구성은 등급이 아니다. 위 42건 문장은 2026-11-22 이전 요약이다.
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`), [ideas/coin](../../ideas/coin/2026-11-11-ideas.md), [ideas/coin 2026-11-15](../../ideas/coin/2026-11-15-carry-family-accounting.md)
 - 근거 등급: 이관 42건은 2026-11-12에 `25fcbdf` 원문과 직접 대조했다(D-0017). C004·C005·C006·RV001 수치는 아래 커밋의 결과 문서 인용이다.

@@ -1,7 +1,7 @@
 ---
 project: quant
 owner: Finance-lab-Manager
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 # quant — 지식 요약
 
@@ -10,6 +10,8 @@ updated: 2026-11-22
 > 남은 구멍은 셋이다. 비용 20bp에서 R0468 우위가 사라지고, 폭 패널 여섯 개가 서로를 대표하지 못하며, 합의 발동(q005)은 사전등록만 있고 안 돌았다.
 
 > 2026-W47: 후보 11건 유지. q005 실험 폴더는 없다. 배율 2.086 책은 20bp에서도 C0를 앞선다(`a900eaa`). 낙폭 감속과 조건부 배율은 기각(`43726dd`, `f530316`, `aee2fd5`).
+
+> 2026-W48: 후보 11건 유지. q055, q056 워크포워드 선택 기각(`b1f5b85`, `9ecea46`). 비중 장부 결정일 2026-10-30(`dca0708`). 등급 변화 0.
 
 - 근거 기준: `exchange/requests/grok-bot/20261111-2220-migration-list.md`(ai-memory 스냅숏 `25fcbdf`, `zzeroJJ/0001_quant` 카탈로그 2026-10-19 대조), [ideas/quant](../../ideas/quant/2026-11-11-ideas.md), [ideas/quant 2026-11-15](../../ideas/quant/2026-11-15-benchmark-and-cost-ledger.md)
 - 근거 등급: 이관분은 2026-11-12에 스냅숏 `25fcbdf` 원문과 **직접 대조했다**(D-0017). 이번 주 실험 수치는 아래 표에 적은 커밋의 `results.md`·`result.json` 인용이며, 내가 다시 돌린 값이 아니다.

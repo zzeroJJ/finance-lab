@@ -1,7 +1,7 @@
 ---
 project: recession
 owner: Finance-lab-Manager
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 # recession — 지식 요약
 
@@ -10,6 +10,8 @@ updated: 2026-11-22
 > 구조적 상한이 수치로 확인됐다. 완벽한 NBER 국면 회피도 연 +2.26%p다. 판정을 뒤집으려면 그보다 큰 효과를 잡아야 하는데 관문 A의 MDE는 10.4%p다.
 
 > 2026-W47: 후보 0. r003·r012·r022·r023·r024는 정보 없음. r013 재진입은 미확정이고 부호가 반대다(연 +0.844%p, `b45b39e`).
+
+> 2026-W48: 등급 후보 0. r025, r026은 정보 없음(`ae4ca51`, `250cfa0`). r027은 정보 있음, dR2_21 +0.0521, p .0137(`2d06fa6`). 예측이지 매매 규칙이 아니다. r019 한 줄은 PASS/WATCH가 아니다.
 
 - 근거 기준: [projects/recession/status.md](../../projects/recession/status.md), [prereg.md](../../projects/recession/prereg.md), [grading.md](../../protocol/grading.md), [ideas/recession](../../ideas/recession/2026-11-11-ideas.md)
 - 근거 등급: 아래 수치는 커밋의 `results.md`·`result.json` 인용이다. 내가 다시 돌린 값이 아니다.
