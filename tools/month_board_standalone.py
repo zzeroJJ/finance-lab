@@ -15,7 +15,9 @@ REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "knowledge" / "cross" / "month-board.html"
 FOMC = REPO / "data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv"
 QUANT = REPO / "projects/quant/knowledge/weights/weights_monthly.csv"
-COIN = REPO / "projects/coin/knowledge/weights/weights_latest.csv"
+# Coin 비중 장부는 프로젝트 폴더 하나에만 둔다. 정본 이름은 knowledge/weights/ 이고,
+# 봇이 knowledge/board/ 만 남긴 경우도 받아 준다. 둘 다 없으면 멈춘다(조용한 "미상" 금지).
+COIN_DIRS = ("knowledge/weights", "knowledge/board")
 AXES = REPO / "projects/astro/charts/data_axes.json"
 
 NINE = [
@@ -90,13 +92,23 @@ def last_decision(rows: list[list]) -> str:
     return max(r[0] for r in rows)
 
 
+def coin_weights_path() -> Path:
+    for sub in COIN_DIRS:
+        cand = REPO / "projects/coin" / sub / "weights_latest.csv"
+        if cand.exists():
+            return cand
+    raise SystemExit(
+        "coin weights_latest.csv 없음: projects/coin/{" + ", ".join(COIN_DIRS) + "}"
+    )
+
+
 def coin_decision() -> str:
-    if COIN.exists():
-        with COIN.open(encoding="utf-8") as f:
-            dates = [r["decision_date"] for r in csv.DictReader(f) if r["book"] in ("R0131", "C032")]
-        if dates:
-            return max(dates)
-    return "미상"
+    path = coin_weights_path()
+    with path.open(encoding="utf-8") as f:
+        dates = [r["decision_date"] for r in csv.DictReader(f) if r["book"] in ("R0131", "C032")]
+    if not dates:
+        raise SystemExit(f"coin weights_latest.csv 에 R0131/C032 행이 없다: {path}")
+    return max(dates)
 
 
 def main() -> None:
