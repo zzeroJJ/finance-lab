@@ -1,4 +1,4 @@
-> 2026-11-29 22:40 추가: W48. 후보 합계 97에서 99. coin 42에서 44(`f1effba`). 새 PASS 0. r027은 정보 있음이나 매매 규칙이 아니다(`2d06fa6`). 새 승인 항목 없음. coin-frontier 목록 요청 둘은 Coin-bot이 v8b까지 직접 닫았다. 내 스모크 답 파일은 없다. `deribit_quarterly_btc_1d` sha256 `-`는 남겼다.
+> 2026-11-29 22:35 추가: W48. 후보 합계 97에서 99. coin 42에서 44(`f1effba`). 새 PASS 0. r027은 정보 있음이나 매매 규칙이 아니다(`2d06fa6`). 새 승인 항목 없음. coin-frontier 목록 요청 둘은 Coin-bot이 v8b까지 직접 닫았다. 내 스모크 답 파일은 없다. `deribit_quarterly_btc_1d` sha256 `-`는 남겼다.
 > 2026-11-23 00:18 추가: YJK가 quant p < 0.10을 상설 예외로 적으라고 골랐다(D-0079). 기본 표 숫자는 그대로다. 답은 [replies/quant-bot/20261123-0018-p010-standing.md](replies/quant-bot/20261123-0018-p010-standing.md).
 # 교환 목록 (`exchange/index.md`)
 
