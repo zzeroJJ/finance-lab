@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """비중 장부를 공개 보드가 읽는 고정 서식으로 다시 쓴다 (지시 12).
 
-보드가 읽는 두 파일
+보드가 읽는 세 파일
   projects/quant/knowledge/weights/weights_latest.csv    마지막 완결 월말 결정 한 장
   projects/quant/knowledge/weights/weights_monthly.csv   결정일 x 책 전체 이력
+  projects/quant/knowledge/weights/equity_daily.csv      일별 누적 자산지수(--equity)
+  projects/quant/knowledge/weights/frontier.csv          책별 CAGR·MDD·Calmar(--equity)
 
 첫 여덟 열 이름·순서는 고정이다.
   decision_date  신호를 계산한 날
@@ -27,6 +29,7 @@ asof 는 그 결정일 이하 마지막 가격 날짜다(기본 자료 sp500_tr_
 쓰는 법
   python projects/quant/code/board_weights.py
   python projects/quant/code/board_weights.py --src results/weights_monthly.csv --out projects/quant/knowledge/weights
+  python projects/quant/code/board_weights.py --equity    # 곡선·프론티어까지 같은 실행
 """
 from __future__ import annotations
 
@@ -115,7 +118,7 @@ def main() -> int:
     ap.add_argument("--px", default=str(REPO / "data/raw/sp500_tr_yahoo_1d.csv"))
     ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/weights"))
     ap.add_argument("--equity", action="store_true",
-                    help="equity_daily.csv 도 같은 실행에서 다시 쓴다(보드 곡선)")
+                    help="equity_daily.csv·frontier.csv 도 같은 실행에서 다시 쓴다(보드 곡선·프론티어)")
     ap.add_argument("--equity-hi", default=None,
                     help="곡선 끝 날짜. 기본은 q037/q052 창 끝 2026-08-31")
     a = ap.parse_args()
@@ -151,6 +154,14 @@ def main() -> int:
             v = diag["books"].get(nm, {})
             print("  %-4s CAGR %6.2f  MDD %7.2f" % (nm, v.get("cagr", float("nan")),
                                                    v.get("mdd", float("nan"))))
+        import frontier_csv as FR
+        fr = FR.build(path)
+        fpath = out_dir / "frontier.csv"
+        FR.write(fr, fpath)
+        print("저장 " + str(fpath) + "  %d행" % len(fr))
+        for _, r in fr.iterrows():
+            print("  %-4s %-9s CAGR %7s  MDD %8s  Calmar %s"
+                  % (r["book"], r["kind"], r["cagr"], r["mdd"], r["calmar"]))
     return 0
 
 
