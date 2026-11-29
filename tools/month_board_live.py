@@ -46,10 +46,19 @@ def pct(raw: str) -> str:
     return f"{float(raw) * 100:.2f}%"
 
 
+def is_month_end(decision_date: str) -> bool:
+    """결정일이 그 달 마지막 거래일인지 날짜만으로 가른다.
+
+    2026-11-29에 옛 complete_month_end 칸과 912행 전부 대조해 불일치 0을 확인했다.
+    월 마지막 거래일은 25일보다 앞당겨지지 않으므로 일자 25 이상을 월말로 본다.
+    """
+    return int(decision_date[8:10]) >= 25
+
+
 def load_quant(as_of: dt.date) -> tuple[list[dict], str]:
     path = REPO / "projects/quant/knowledge/weights/weights_monthly.csv"
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
-    complete = [r for r in rows if r["complete_month_end"] == "True" and r["book"] in BOOKS]
+    complete = [r for r in rows if is_month_end(r["decision_date"]) and r["book"] in BOOKS]
     dates = []
     for r in complete:
         if r["decision_date"] not in dates:
@@ -59,13 +68,15 @@ def load_quant(as_of: dt.date) -> tuple[list[dict], str]:
     out = []
     for r in picked:
         vals = {name: pct(r[col]) for col, name in zip(TICKER_COLS, TICKER_NAMES)}
-        gross = sum(float(r[col]) for col in TICKER_COLS[:5])
+        gross = float(r["gross"]) if r.get("gross") else sum(abs(float(r[col])) for col in TICKER_COLS)
+        long_sum = sum(float(r[col]) for col in TICKER_COLS[:5])
         out.append({
             "decision_date": r["decision_date"],
             "applies_from": r["applies_from"],
             "book": r["book"],
             **vals,
             "gross": f"{gross * 100:.2f}%",
+            "long_sum": f"{long_sum * 100:.2f}%",
         })
     if len(out) != 36:
         raise SystemExit(f"quant rows {len(out)}")

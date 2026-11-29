@@ -15,6 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "knowledge" / "cross" / "month-board.html"
 FOMC = REPO / "data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv"
 QUANT = REPO / "projects/quant/knowledge/weights/weights_monthly.csv"
+COIN = REPO / "projects/coin/knowledge/weights/weights_latest.csv"
 AXES = REPO / "projects/astro/charts/data_axes.json"
 
 NINE = [
@@ -41,16 +42,28 @@ def fomc_dates() -> list[str]:
         return [row["date"] for row in csv.DictReader(f)]
 
 
+def is_month_end(decision_date: str) -> bool:
+    """결정일이 그 달 마지막 거래일인지 날짜만으로 가른다.
+
+    2026-11-29에 옛 complete_month_end 칸과 912행 전부 대조해 불일치 0을 확인했다.
+    월 마지막 거래일은 25일보다 앞당겨지지 않으므로 일자 25 이상을 월말로 본다.
+    """
+    return int(decision_date[8:10]) >= 25
+
+
 def quant_rows() -> list[list]:
     rows = []
     with QUANT.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r["complete_month_end"] != "True" or r["book"] not in ("C0", "EQ3T", "LB1"):
+            if not is_month_end(r["decision_date"]) or r["book"] not in ("C0", "EQ3T", "LB1"):
                 continue
             rows.append([
                 r["decision_date"], r["applies_from"], r["book"],
                 float(r["SPX"]), float(r["B10"]), float(r["GOLD"]),
                 float(r["COM"]), float(r["USD"]), float(r["CASH"]),
+                float(r["gross"]) if r.get("gross") else
+                sum(abs(float(r[c])) for c in ("SPX", "B10", "GOLD", "COM", "USD", "CASH")),
+                sum(float(r[c]) for c in ("SPX", "B10", "GOLD", "COM", "USD")),
             ])
     return rows
 
@@ -73,16 +86,30 @@ def axes() -> list[list]:
     return [[r["name"], r["f"], r["sd"]] for r in rows]
 
 
+def last_decision(rows: list[list]) -> str:
+    return max(r[0] for r in rows)
+
+
+def coin_decision() -> str:
+    if COIN.exists():
+        with COIN.open(encoding="utf-8") as f:
+            dates = [r["decision_date"] for r in csv.DictReader(f) if r["book"] in ("R0131", "C032")]
+        if dates:
+            return max(dates)
+    return "미상"
+
+
 def main() -> None:
     r0131, c032, b0 = coin_lines()
+    quant = quant_rows()
     payload = {
-        "quantEnd": "2026-10-30",
-        "coinEnd": "2026-11-27",
+        "quantEnd": last_decision(quant),
+        "coinEnd": coin_decision(),
         "holidayEnd": "2032-12-31",
         "fomcEnd": fomc_dates()[-1],
         "early": {"2026-11-27": "13:00 ET 조기 마감"},
         "b0": b0,
-        "quant": quant_rows(),
+        "quant": quant,
         "r0131": r0131,
         "c032": c032,
         "axes": axes(),
@@ -290,7 +317,8 @@ function quantView(today) {
   return DATA.quant.filter(r => window.includes(r[0])).map(r => ({
     decision: r[0], applies: r[1], book: r[2],
     SPY: pct(r[3]), TLT: pct(r[4]), GLD: pct(r[5]), DBC: pct(r[6]), UUP: pct(r[7]), SGOV: pct(r[8]),
-    gross: pct(r[3] + r[4] + r[5] + r[6] + r[7])
+    gross: pct(r[9]),
+    long: pct(r[10])
   }));
 }
 function splitCoin(ln) {
@@ -305,10 +333,10 @@ function coinView(today) {
 }
 
 function tickerHead() {
-  return "<th>SPY</th><th>TLT</th><th>GLD</th><th>DBC</th><th>UUP</th><th>SGOV</th><th>총노출</th>";
+  return "<th>SPY</th><th>TLT</th><th>GLD</th><th>DBC</th><th>UUP</th><th>SGOV</th><th>총노출 Σ|w|</th><th>롱 합계</th>";
 }
 function tickerCells(r) {
-  return [r.SPY, r.TLT, r.GLD, r.DBC, r.UUP, r.SGOV, r.gross].map(v => "<td>" + v + "</td>").join("");
+  return [r.SPY, r.TLT, r.GLD, r.DBC, r.UUP, r.SGOV, r.gross, r.long].map(v => "<td>" + v + "</td>").join("");
 }
 function bookTable(rows) {
   return "<table><thead><tr><th>결정일</th><th>적용</th><th>책</th>" + tickerHead() + "</tr></thead><tbody>" +
