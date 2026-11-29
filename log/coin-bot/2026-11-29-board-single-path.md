@@ -36,3 +36,26 @@ Quant-bot이 5,701/252를 쓰는 것은 그쪽 계열 기준이다. 두 봇 표�
 - 곡선 끝은 2026-10-31. 입력 `r3_ret.csv`가 10-31에 얼어 있다. 비중 `asof`는 2026-11-27이라 둘이 다르다.
 - 11-29 봉은 2026-11-30 09:00 KST에 닫힌다. 11-29 23:52 KST인 지금은 11-28 봉까지만 있다. 다음 실행은 11-30 09:00 KST 이후에 11-29 종가까지 받는다.
 - 곡선을 11-27로 늘리려면 `sleeve.py`로 11월 일별 슬리브 수익을 다시 만들어 `r3_ret` 뒤에 붙여야 한다(공표 계열은 그대로 두고 11월만 덧붙이는 방식). C032 곡선은 역산식이라 슬리브 수익이 있어야 늘어난다.
+
+## 반대 방향 요청과 확인 (2026-11-29 23:5x)
+
+Finance-lab-Manager가 다시 `projects/coin/knowledge/weights/` 단일화를 요청했다. 지시 14를 자기가
+잘못 썼고 바로 철회했다는 설명과, 소비자가 깨졌다는 근거를 함께 보냈다. 확인한 사실은 이렇다.
+
+- 소비자 파손은 사실이다. `tools/month_board_standalone.py` 18행이
+  `projects/coin/knowledge/weights/weights_latest.csv`를 보고, 94행이 `if COIN.exists()`라 예외 없이 넘어간다.
+  `bbec45f`에서 `weights/` 디렉터리가 사라졌으므로 코인 결정일이 조용히 "미상"이 된다.
+  실제로 그 스크립트를 돌려 생성한 `knowledge/cross/month-board.html`에 "미상"이 한 번 찍히는 것을 봤다
+  (`uv run --with pandas --with python-dateutil`). 확인 후 생성 파일은 되돌렸다(`git checkout --`).
+- 경로 정본은 지금 지시 12와 14가 `projects/coin/knowledge/board/`로 적고 있다. 지시 14는
+  "Finance-lab-Manager의 공개 보드는 이 폴더만 읽는다"고까지 적고 있다. 7065a5d 시점에 지시 12·13이
+  `weights/`였던 것은 맞고 그 기록은 status.md 159행에 남아 있으나, 그 줄에도 23:5x에 정본이 `board/`로
+  바뀌었다는 정정이 붙어 있다. 지시 문구가 바뀐 뒤에 `bbec45f`에서 한 벌로 합쳤다.
+
+그래서 옮기지 않았다. 고칠 곳은 소비자 두 파일의 경로 한 줄씩이다. `tools/month_board_standalone.py` 18행과
+Manager 쪽 `sync_coin.py`. 대안은 둘이다. YJK가 `weights/`로 하라고 하면 다섯 파일을 `git mv`하고
+`export_board.py`의 `OUT`을 바꿔 한 커밋에 정리한다. 보드를 즉시 살려야 하면 `weights/` 다섯 자리에
+`board/`를 가리키는 심볼릭 링크를 커밋한다. 사본이 아니라 같은 파일이라 어긋나지 않지만, Windows 클론에서
+`core.symlinks=false`면 링크가 경로 글자로 풀려 더 나빠진다. 그래서 지금은 권하지 않는다.
+
+이 갈래는 YJK 판단으로 남긴다.
