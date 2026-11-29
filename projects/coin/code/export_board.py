@@ -1,20 +1,18 @@
 """공개 보드용 비중·곡선·슬리브·프론티어 파일 내보내기. 새 백테스트 없음.
 
-finance-lab-board 가 읽는 다섯 파일을 한 번에 만든다.
-  projects/coin/knowledge/weights/weights_latest.csv   (지시 12 고정 경로)
-  projects/coin/knowledge/weights/weights_monthly.csv  (지시 12 고정 경로)
-  projects/coin/knowledge/weights/equity_daily.csv     (지시 13)
-  projects/coin/knowledge/weights/sleeve_latest.csv    (지시 13)
-  projects/coin/knowledge/weights/frontier.csv         (보드 프론티어 표)
-같은 실행에서 위 다섯을 projects/coin/knowledge/board/ 에도 그대로 복사한다.
-보드 폴더는 읽기용 사본이고, 정본은 지시 12·13 이 정한 weights/ 경로다.
+finance-lab-board 가 읽는 다섯 파일을 한 번에 만든다. 쓰는 곳은 한 폴더뿐이다.
+  projects/coin/knowledge/board/weights_latest.csv   (지시 12)
+  projects/coin/knowledge/board/weights_monthly.csv  (지시 12)
+  projects/coin/knowledge/board/equity_daily.csv     (지시 13)
+  projects/coin/knowledge/board/sleeve_latest.csv    (지시 13)
+  projects/coin/knowledge/board/frontier.csv         (지시 14)
+knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 갱신돼 어긋난다.
 
 쓰는 법:
   python projects/coin/code/export_board.py --results <coin-frontier/results 폴더>
   옵션 --decision-date YYYY-MM-DD (없으면 weights 의 asof 최댓값)
        --books R0131,C032 (기본값. 보드에 올릴 책만)
        --no-monthly (월별 장부는 건드리지 않는다)
-       --no-board (knowledge/board 사본을 쓰지 않는다)
 
 재계산은 하지 않는다. 패키지가 낸 결과를 옮겨 적되 gross·net 만 다시 센다.
   gross = |BTC_spot| + |BTC_perp| + |ETH_spot| + |alt_sleeve|   (현금은 빼고 센다)
@@ -25,11 +23,12 @@ finance-lab-board 가 읽는 다섯 파일을 한 번에 만든다.
 곡선은 열마다 첫날 하루 전에 1.0 을 둬서 (1+r).cumprod 와 맞춘다.
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
+  연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
+  곡선이 주 7일 연속(코인)이라 252 로 나누면 연수가 1.4배 부풀어 CAGR 이 낮게 나온다.
   start 는 각 열의 1.0 기준행 날짜, n_days 는 그 열의 값이 있는 행 수.
   calmar = cagr / |mdd|. 낙폭이 0 인 열(B1)은 빈칸으로 둔다.
 """
 import argparse
-import shutil
 import sys
 from pathlib import Path
 
@@ -37,8 +36,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'projects' / 'coin' / 'knowledge' / 'weights'
-BOARD = ROOT / 'projects' / 'coin' / 'knowledge' / 'board'
+OUT = ROOT / 'projects' / 'coin' / 'knowledge' / 'board'
 COLS = ['decision_date', 'asof', 'applies_from', 'book', 'name', 'leverage',
         'gross', 'net', 'BTC_spot', 'BTC_perp', 'ETH_spot', 'alt_sleeve', 'cash']
 FCOLS = ['book', 'name', 'kind', 'cagr', 'mdd', 'calmar', 'start', 'end', 'n_days']
@@ -129,6 +127,7 @@ def build_frontier(eq):
             continue
         base, last = float(s.iloc[0]), float(s.iloc[-1])
         start, end = s.index[0], s.index[-1]
+        # 연수는 달력일 기준. 코인 곡선은 주 7일이라 252 거래일 기준은 쓰지 않는다
         years = ((end - start).days + 1) / 365.25
         cagr = (last / base) ** (1.0 / years) - 1.0 if years > 0 else float('nan')
         dd = s / s.cummax() - 1.0
@@ -145,20 +144,12 @@ def build_frontier(eq):
     return pd.DataFrame(rows)[FCOLS]
 
 
-def mirror_to_board(files):
-    BOARD.mkdir(parents=True, exist_ok=True)
-    for f in files:
-        shutil.copyfile(OUT / f, BOARD / f)
-    print('knowledge/board 사본', len(files), '개')
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', required=True)
     ap.add_argument('--decision-date', default=None)
     ap.add_argument('--books', default='R0131,C032')
     ap.add_argument('--no-monthly', action='store_true')
-    ap.add_argument('--no-board', action='store_true')
     a = ap.parse_args()
     res = Path(a.results).resolve()
     books = [b.strip() for b in a.books.split(',') if b.strip()]
@@ -210,8 +201,7 @@ def main():
               f'{r.start}~{r.end} {r.n_days}일')
     files.append('frontier.csv')
 
-    if not a.no_board:
-        mirror_to_board(files)
+    print('CAGR 연수 기준: 달력일 / 365.25  (252 거래일 아님)')
     return 0
 
 

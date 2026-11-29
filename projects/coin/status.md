@@ -156,8 +156,16 @@ updated: 2026-11-29
 ## 2026-11-29 보드 폴더와 프론티어 파일
 
 - Finance-lab-Manager 요청으로 `projects/coin/knowledge/board/`를 신설했다. `weights_latest.csv`·`weights_monthly.csv`·`equity_daily.csv`·`sleeve_latest.csv`·`frontier.csv` 다섯 개를 `weights/`와 같은 실행에서 쓰고 바이트 단위로 같다.
-- `git mv`는 하지 않았다. 지시 12·13이 `knowledge/weights/`를 정본 경로로 못 박고 있어서다. 보드용 사본을 따로 둔 것이고, 정본은 그대로다.
+- `git mv`는 하지 않았다. 지시 12·13이 `knowledge/weights/`를 정본 경로로 못 박고 있어서다. 보드용 사본을 따로 둔 것이고, 정본은 그대로다. (2026-11-29 23:5x 정정: 정본은 `board/` 하나로 바뀌었다. 아래 절 참고.)
 - `frontier.csv`(`book,name,kind,cagr,mdd,calmar,start,end,n_days`) 첫 판. B0 36.96%/−83.19%/0.44, B1 2.64%/0.00%/빈칸, B2 24.41%/−93.97%/0.26, R0131 50.03%/−20.52%/2.44, C032 45.33%/−22.07%/2.05. 모두 2026-10-31에서 끝나는 곡선에서 잰 값이다.
 - results.md와 0.01~0.02%p 차이가 난다. 연율 환산을 `((end-start).days+1)/365.25`로 하고 곡선이 6자리 반올림이라서다. 순위·판정은 안 바뀐다.
 - 곡선은 2026-10-31에서 멈춘다(입력 `r3_ret.csv` 고정). 비중 장부 `asof`는 2026-11-27이라 보드에 곡선 끝을 적어야 한다.
 - 경위 `log/coin-bot/2026-11-29-board-folder.md`.
+
+## 2026-11-29 보드 경로 하나로 (weights/ 사본 폐기)
+
+- Finance-lab-Manager가 `knowledge/board/` 철회와 `knowledge/weights/` 단일화를 요청했다. 지시 14가 `board/`를 보드가 읽는 한 곳으로 정하고 `knowledge/weights/`를 쓰지 않으므로 방향이 반대다. 그래서 `board/`를 남기고 `weights/` 사본 다섯을 `git rm`했다. 이제 쓰는 곳은 `projects/coin/knowledge/board/` 하나다.
+- `export_board.py`에서 `OUT`을 `board/`로 바꾸고 `BOARD` 사본 함수(`mirror_to_board`)와 `--no-board`를 없앴다. 같은 입력으로 다시 돌려 다섯 파일이 이전과 바이트 단위로 같음을 확인했다(weights_latest 355, weights_monthly 355, equity_daily 175,920, sleeve_latest 322, frontier 471 바이트, 전부 동일).
+- CAGR 연수 기준을 파일과 화면에 박았다. 달력일 `((end-start).days+1)/365.25`다. 252 거래일 기준을 쓰지 않는다. 코인 곡선이 주 7일 연속이라 252로 나누면 연수가 1.4배로 늘어 B0 36.96%→24.24%, R0131 50.03%→32.30%로 낮게 나온다. Quant-bot이 5,701/252를 쓰는 것은 그쪽 일별 계열 기준이니 두 표의 cagr을 나란히 놓을 때 기준을 밝혀야 한다.
+- 곡선은 여전히 2026-10-31에서 멈춘다(입력 `r3_ret.csv` 고정). 비중 장부 `asof`는 2026-11-27이다. 11-28·11-29 종가는 11-30 09:00 KST에 11-29 봉이 닫힌 뒤에 받는다.
+- 경위 `log/coin-bot/2026-11-29-board-single-path.md`.
