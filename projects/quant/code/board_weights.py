@@ -114,6 +114,10 @@ def main() -> int:
     ap.add_argument("--src", default=str(REPO / "projects/quant/knowledge/weights/weights_monthly.csv"))
     ap.add_argument("--px", default=str(REPO / "data/raw/sp500_tr_yahoo_1d.csv"))
     ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/weights"))
+    ap.add_argument("--equity", action="store_true",
+                    help="equity_daily.csv 도 같은 실행에서 다시 쓴다(보드 곡선)")
+    ap.add_argument("--equity-hi", default=None,
+                    help="곡선 끝 날짜. 기본은 q037/q052 창 끝 2026-08-31")
     a = ap.parse_args()
 
     src = Path(a.src)
@@ -134,6 +138,19 @@ def main() -> int:
         print("  %-4s gross %s net %s  SPX %s B10 %s GOLD %s COM %s USD %s CASH %s"
               % (r["book"], r["gross"], r["net"], r["SPX"], r["B10"], r["GOLD"],
                  r["COM"], r["USD"], r["CASH"]))
+
+    if a.equity:
+        import equity_daily as ED
+        kw = {"hi": a.equity_hi} if a.equity_hi else {}
+        frame, diag = ED.build(ED.LO, kw.get("hi", ED.HI))
+        path = out_dir / "equity_daily.csv"
+        ED.write(frame, path)
+        print("저장 " + str(path) + "  %s~%s  %d행"
+              % (diag["window"][0], diag["window"][1], diag["days"]))
+        for nm in ("B0", "B1", "C0", "EQ3T", "LB1"):
+            v = diag["books"].get(nm, {})
+            print("  %-4s CAGR %6.2f  MDD %7.2f" % (nm, v.get("cagr", float("nan")),
+                                                   v.get("mdd", float("nan"))))
     return 0
 
 
