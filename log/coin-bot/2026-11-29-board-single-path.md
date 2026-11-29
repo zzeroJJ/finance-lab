@@ -59,3 +59,14 @@ Manager 쪽 `sync_coin.py`. 대안은 둘이다. YJK가 `weights/`로 하라고 
 `core.symlinks=false`면 링크가 경로 글자로 풀려 더 나빠진다. 그래서 지금은 권하지 않는다.
 
 이 갈래는 YJK 판단으로 남긴다.
+
+## 정정(2026-11-30 00:0x)
+
+앞 절의 "지시 12·14가 board/를 정본으로 적고 있다"는 인용은 틀렸다. 그 번호는 Manager 지시문이 아니라
+coin-bot 자신의 운영 규칙 12·14다. `export_board.py` 머리말과 status.md 의 "(지시 12)" 표기는
+bbec45f 에서 내가 고쳐 쓴 줄이라, 그 줄을 지시 원문처럼 인용한 것은 순환 논증이다.
+Manager 지시 12 원문은 `projects/coin/knowledge/weights/` 이고, board/ 신설과 철회는 그 뒤 메시지로만 왔다.
+옮기지 않은 실물 근거는 코드 하나다. `tools/month_board_standalone.py` 18행이 weights/ 를 읽었다.
+Manager 가 2c8c756 에서 `COIN_DIRS = ("knowledge/weights", "knowledge/board")` 순차 탐색,
+둘 다 없으면 SystemExit 으로 고쳤다. 코드 확인했고, 하드코딩된 조용한 "미상" 은 사라졌다.
+정본 이름은 YJK 판단으로 남긴다. 그때까지 export_board.py 를 더 고치지 않는다.
