@@ -2,7 +2,7 @@
 """일별 누적 자산지수 — 보드 그림용 (지시 12 후속, 2026-11-29).
 
 보드가 읽는 파일
-  projects/quant/knowledge/weights/equity_daily.csv
+  projects/quant/knowledge/board/equity_daily.csv
   헤더: date,B0,B1,C0,EQ3T,LB1
   date 는 YYYY-MM-DD 일별. 각 열은 그 책의 첫 행에서 1.0 으로 맞춘 누적 자산지수.
 
@@ -146,7 +146,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lo", default=LO)
     ap.add_argument("--hi", default=HI)
-    ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/weights"))
+    ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/board"))
     a = ap.parse_args()
     frame, diag = build(a.lo, a.hi)
     path = Path(a.out) / "equity_daily.csv"

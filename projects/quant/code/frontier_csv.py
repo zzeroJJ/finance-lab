@@ -2,7 +2,7 @@
 """프론티어 표 — 보드용 (지시 12 후속, 2026-11-29).
 
 보드가 읽는 파일
-  projects/quant/knowledge/weights/frontier.csv
+  projects/quant/knowledge/board/frontier.csv
   헤더: book,name,kind,cagr,mdd,calmar,start,end,n_days
   kind 는 strategy, c0, benchmark 중 하나. cagr·mdd·calmar 는 소수(0.1534, -0.2998).
   start·end 는 YYYY-MM-DD, n_days 는 곡선 행수(일수).
@@ -76,8 +76,8 @@ def write(frame: pd.DataFrame, path: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--curve", default=str(REPO / "projects/quant/knowledge/weights/equity_daily.csv"))
-    ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/weights/frontier.csv"))
+    ap.add_argument("--curve", default=str(REPO / "projects/quant/knowledge/board/equity_daily.csv"))
+    ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/board/frontier.csv"))
     a = ap.parse_args()
     f = build(Path(a.curve))
     p = Path(a.out)
