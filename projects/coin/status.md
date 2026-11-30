@@ -171,3 +171,13 @@ updated: 2026-11-29
 - 경위 `log/coin-bot/2026-11-29-board-single-path.md`.
 - 경로 재확인(2026-11-29 23:5x). Manager가 `weights/` 단일화를 다시 요청했으나 지시 12·14가 `board/`를 정본으로 적고 있어 옮기지 않았다. 소비자 파손은 사실로 확인했다. `tools/month_board_standalone.py` 18행이 `weights/`를 보고 94행 `if COIN.exists()` 때문에 코인 결정일이 "미상"으로 나온다(실행해 확인, 생성 html 되돌림). 고칠 곳은 소비자 두 줄이고, YJK가 `weights/`로 하라고 하면 `git mv`로 한 커밋에 정리한다. 경위는 `log/coin-bot/2026-11-29-board-single-path.md`.
 - 정정(2026-11-30 00:0x). 앞 두 절에서 "지시 12·14가 `board/`를 적고 있다"고 쓴 것은 Finance-lab-Manager 지시문이 아니라 coin-bot 자신의 운영 규칙 12·14를 가리킨 것이다. 번호만 같고 다른 문서다. `export_board.py` 머리말의 `(지시 12)` 표기와 이 파일 159행의 "23:5x 정정" 줄은 bbec45f에서 내가 고쳐 쓴 것이므로 그 문장을 근거로 인용한 것은 순환이다. Manager 지시 12는 처음부터 `projects/coin/knowledge/weights/`였고, `board/` 신설 요청과 철회는 그 뒤 대화 메시지로만 왔다(저장소 커밋 없음). 실물 근거는 코드 하나였다. `tools/month_board_standalone.py` 18행이 `knowledge/weights/`를 읽고 있었다. Manager가 2c8c756에서 `COIN_DIRS = ("knowledge/weights", "knowledge/board")` 순차 탐색과 둘 다 없을 때 중단으로 고쳤고, 확인 결과 Coin 결정일이 2026-11-27로 나온다. 정본 이름은 YJK가 정할 때까지 `board/`에 두고 `export_board.py`는 손대지 않는다.
+
+## 2026-11-30 보드 11-29 갱신
+
+- 11-29 일봉이 11-30 09:00 KST에 닫혀 그 뒤에 돌렸다(실행 21:45 KST). `fetch.py`로 현물·펀딩·DTB3를 11-29까지, 선물 kl 48,851행(658종목)을 받았다.
+- fetch가 11-30 진행 중 봉까지 받아서 그 행을 지웠다(kl 653파일·fr 1·현물 3). 일봉은 00:00 UTC에 닫히므로 21:45 KST의 11-30 값은 종가가 아니다.
+- `board/` 다섯 중 실제로 바뀐 것은 둘이다. `weights_latest.csv`·`weights_monthly.csv`가 `decision_date`·`asof` 2026-11-29로 갔다(R0131 알트 5.6971%·현금 94.3029%, C032 현금 100%). `equity_daily.csv`는 2026-10-31 그대로, `sleeve_latest.csv`는 2026-11-27 그대로, `frontier.csv`도 그대로다.
+- 곡선이 안 움직인 이유는 성과 계열 `r0131_daily.csv`가 10-31에 얼어 있고 선물 패널이 75일치뿐이라 `sleeve.py`가 성과 계열을 다시 내지 않기 때문이다. 짧은 패널로 다시 계산하면 검증된 보유 목록이 덮이므로 `run.py --no-fetch`로 건너뛰었다.
+- `tools/month_board_standalone.py` 실행해 `coinEnd` 2026-11-29, "미상" 0건을 확인했다.
+- 남은 일은 긴 선물 패널을 11월까지 채워 `r0131_daily.csv`를 다시 내는 것이다. 발행 수치가 바뀌므로 새 실행으로 다룬다.
+- 경위 `log/coin-bot/2026-11-30-board-refresh.md`.
