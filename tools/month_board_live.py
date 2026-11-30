@@ -11,6 +11,20 @@ from dateutil.easter import easter
 from pandas.tseries.holiday import USFederalHolidayCalendar
 
 REPO = Path(__file__).resolve().parents[1]
+# 보드용 장부 정본 폴더는 knowledge/board/ 다(YJK 2026-11-30 결정). 봇이 아직 옮기지 않아
+# knowledge/weights/ 에만 있는 동안은 그쪽도 받아 준다. 둘 다 없으면 멈춘다(조용한 "미상" 금지).
+QUANT_DIRS = ("knowledge/board", "knowledge/weights")
+
+
+def book_dir(project: str, filename: str, dirs: tuple[str, ...]) -> Path:
+    for sub in dirs:
+        cand = REPO / "projects" / project / sub / filename
+        if cand.exists():
+            return cand
+    raise SystemExit(
+        f"{project} {filename} 없음: projects/{project}/{{{', '.join(dirs)}}}"
+    )
+
 KST = ZoneInfo("Asia/Seoul")
 TICKER_COLS = ("SPX", "B10", "GOLD", "COM", "USD", "CASH")
 TICKER_NAMES = ("SPY", "TLT", "GLD", "DBC", "UUP", "SGOV")
@@ -56,7 +70,7 @@ def is_month_end(decision_date: str) -> bool:
 
 
 def load_quant(as_of: dt.date) -> tuple[list[dict], str]:
-    path = REPO / "projects/quant/knowledge/weights/weights_monthly.csv"
+    path = book_dir("quant", "weights_monthly.csv", QUANT_DIRS)
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
     complete = [r for r in rows if is_month_end(r["decision_date"]) and r["book"] in BOOKS]
     dates = []
