@@ -33,6 +33,7 @@ from dateutil.easter import easter
 REPO = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO / "knowledge" / "seasonality"
 FOMC = REPO / "data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv"
+FOMC_FORWARD = REPO / "projects/astro/knowledge/forward"  # 2027 확정 전 일정
 
 CAL_START = dt.date(2026, 11, 1)   # 매수일이 걸칠 수 있어 조금 앞에서 시작한다
 CAL_END = dt.date(2027, 12, 31)
@@ -73,16 +74,32 @@ def observed(d: dt.date) -> dt.date:
     return d
 
 
+def new_year_holiday(y: int) -> dt.date | None:
+    """신정 휴장일. 토요일이면 NYSE는 앞 금요일에 열었다(1999·2004·2010·2021-12-31 거래일).
+
+    그래서 토요일 신정은 휴장이 없다. 일요일이면 월요일로 옮긴다.
+    """
+    d = dt.date(y, 1, 1)
+    if d.weekday() == 5:
+        return None
+    if d.weekday() == 6:
+        return d + dt.timedelta(days=1)
+    return d
+
+
 def nyse_holidays(y0: int, y1: int) -> set[dt.date]:
     """뉴욕증권거래소 휴장일(정규 휴장 10일)."""
     out: set[dt.date] = set()
     for y in range(y0, y1 + 1):
-        out.add(observed(dt.date(y, 1, 1)))          # 신정
+        ny = new_year_holiday(y)
+        if ny is not None:
+            out.add(ny)                              # 신정(토요일은 휴장 없음)
         out.add(nth_weekday(y, 1, 0, 3))             # 마틴 루서 킹
         out.add(nth_weekday(y, 2, 0, 3))             # 대통령의 날
         out.add(easter(y) - dt.timedelta(days=2))    # 성금요일
         out.add(last_weekday(y, 5, 0))               # 메모리얼
-        out.add(observed(dt.date(y, 6, 19)))         # 준틴스
+        if y >= 2022:
+            out.add(observed(dt.date(y, 6, 19)))     # 준틴스(2022년부터)
         out.add(observed(dt.date(y, 7, 4)))          # 독립기념일
         out.add(nth_weekday(y, 9, 0, 1))             # 노동절
         out.add(nth_weekday(y, 11, 3, 4))            # 추수감사절
@@ -102,8 +119,17 @@ def trading_days() -> list[dt.date]:
 
 
 def fomc_dates() -> set[dt.date]:
-    with FOMC.open(encoding="utf-8") as f:
-        return {dt.date.fromisoformat(r["date"]) for r in csv.DictReader(f)}
+    """과거분은 원자료 CSV, 앞으로분은 저장소 안 astro forward 파일에서 읽는다."""
+    out: set[dt.date] = set()
+    if FOMC.exists():
+        with FOMC.open(encoding="utf-8") as f:
+            out |= {dt.date.fromisoformat(r["date"]) for r in csv.DictReader(f)}
+    for p in sorted(FOMC_FORWARD.glob("fomc_decisions_*.csv")):
+        with p.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("kind", "").startswith("tentative"):
+                    out.add(dt.date.fromisoformat(r["date"]))
+    return out
 
 
 def masks(days: list[dt.date], fomc: set[dt.date]) -> dict[str, list[bool]]:
@@ -204,7 +230,9 @@ def main() -> None:
 
     print(f"episodes {len(rows)}건, {rows[0]['entry_date']}~{rows[-1]['exit_date']}")
     fomc_last = max(fomc)
-    print(f"FOMC 확정일 마지막: {fomc_last}")
+    print(f"FOMC 일정 마지막: {fomc_last}")
+    n27 = sum(1 for d in fomc if d.year >= 2027)
+    print(f"  그중 2027년 이후(잠정): {n27}일")
     print("REBOUND는 전일 급락에 따라 발동하므로 달력에 미리 박지 않았다.")
 
 
