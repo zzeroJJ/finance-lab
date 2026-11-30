@@ -14,10 +14,24 @@ from pandas.tseries.holiday import USFederalHolidayCalendar
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "knowledge" / "cross" / "month-board.html"
 FOMC = REPO / "data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv"
-QUANT = REPO / "projects/quant/knowledge/weights/weights_monthly.csv"
-# Coin 비중 장부는 프로젝트 폴더 하나에만 둔다. 정본 이름은 knowledge/weights/ 이고,
-# 봇이 knowledge/board/ 만 남긴 경우도 받아 준다. 둘 다 없으면 멈춘다(조용한 "미상" 금지).
-COIN_DIRS = ("knowledge/weights", "knowledge/board")
+# 보드용 장부 정본 폴더는 knowledge/board/ 다(YJK 2026-11-30 결정). 봇이 아직 옮기지 않아
+# knowledge/weights/ 에만 있는 동안은 그쪽도 받아 준다. 둘 다 없으면 멈춘다(조용한 "미상" 금지).
+COIN_DIRS = ("knowledge/board", "knowledge/weights")
+QUANT_DIRS = ("knowledge/board", "knowledge/weights")
+BOOK_DIRS = {"coin": COIN_DIRS, "quant": QUANT_DIRS}
+
+
+def book_dir(project: str, filename: str, dirs: tuple[str, ...]) -> Path:
+    for sub in dirs:
+        cand = REPO / "projects" / project / sub / filename
+        if cand.exists():
+            return cand
+    raise SystemExit(
+        f"{project} {filename} 없음: projects/{project}/{{{', '.join(dirs)}}}"
+    )
+
+
+QUANT = None  # 실행 시 book_dir("quant", ...) 로 정한다
 AXES = REPO / "projects/astro/charts/data_axes.json"
 
 NINE = [
@@ -55,7 +69,8 @@ def is_month_end(decision_date: str) -> bool:
 
 def quant_rows() -> list[list]:
     rows = []
-    with QUANT.open(encoding="utf-8") as f:
+    quant = book_dir("quant", "weights_monthly.csv", QUANT_DIRS)
+    with quant.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if not is_month_end(r["decision_date"]) or r["book"] not in ("C0", "EQ3T", "LB1"):
                 continue
@@ -93,13 +108,7 @@ def last_decision(rows: list[list]) -> str:
 
 
 def coin_weights_path() -> Path:
-    for sub in COIN_DIRS:
-        cand = REPO / "projects/coin" / sub / "weights_latest.csv"
-        if cand.exists():
-            return cand
-    raise SystemExit(
-        "coin weights_latest.csv 없음: projects/coin/{" + ", ".join(COIN_DIRS) + "}"
-    )
+    return book_dir("coin", "weights_latest.csv", COIN_DIRS)
 
 
 def coin_decision() -> str:
