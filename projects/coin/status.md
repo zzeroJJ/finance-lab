@@ -181,3 +181,11 @@ updated: 2026-11-29
 - `tools/month_board_standalone.py` 실행해 `coinEnd` 2026-11-29, "미상" 0건을 확인했다.
 - 남은 일은 긴 선물 패널을 11월까지 채워 `r0131_daily.csv`를 다시 내는 것이다. 발행 수치가 바뀌므로 새 실행으로 다룬다.
 - 경위 `log/coin-bot/2026-11-30-board-refresh.md`.
+
+## 2026-11-30 롤오버 시각 측정 준비
+
+- 11-29 봉이 09:00 몇 초 뒤에 확정됐는지는 사후에 알 수 없다. klines의 `closeTime`은 `openTime + 86,399,999` 고정값이고 확정 관측 시각 필드가 없다. 표본도 없었다. 확정 종가 60,013.02만 안다.
+- 12-01 08:59:50~09:03 5초 간격 표본기를 백그라운드로 걸었다. `projects/coin/code/rollover_probe.py`, 출력 `log/coin-bot/2026-12-01-rollover/`. 접는 스크립트는 `rollover_summary.py`.
+- 시험 표본에서 로컬 시계가 참시각보다 1.49초 느린 것을 확인했다(두 거래소 `/time` 왕복 중간값 일치). 결론은 서버 시각으로 낸다.
+- 진짜 위험은 시각이 아니라 필터였다. v8 `fetch.py`는 진행 중 봉을 그대로 append 한다. `projects/coin/code/trim_open_candle.py`를 넣어 fetch 뒤에 당일(UTC) 봉을 걷게 했다. dry로 656파일, 복사본 실측으로 1행씩 감소 확인.
+- 09:05 루틴(`cmx39vagm03x807o5qrizi8xd`)에 trim 단계와 표본 접기 단계를 넣었다. 경위 `log/coin-bot/2026-11-30-rollover-probe.md`.
