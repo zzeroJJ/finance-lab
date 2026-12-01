@@ -10,7 +10,8 @@ knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 �
 
 쓰는 법:
   python projects/coin/code/export_board.py --results <coin-frontier/results 폴더>
-  옵션 --decision-date YYYY-MM-DD (없으면 weights 의 asof 최댓값)
+  옵션 --raw <coin-frontier/cache/raw>  (주면 곡선을 원자료 끝까지 잇는다)
+       --decision-date YYYY-MM-DD (없으면 weights 의 asof 최댓값)
        --books R0131,C032 (기본값. 보드에 올릴 책만)
        --no-monthly (월별 장부는 건드리지 않는다)
 
@@ -21,6 +22,9 @@ knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 �
 그래서 net 에 더하지 않는다. 방향이 있는 슬리브를 넣으려면 SLEEVE_NET 를 손본다.
 현금은 1 - gross 여야 한다. 어긋나면 경고만 남긴다.
 곡선은 열마다 첫날 하루 전에 1.0 을 둬서 (1+r).cumprod 와 맞춘다.
+results/equity_daily.csv 는 책 공통 끝(HI)에서 잘린다. --raw 를 주면 보드 네 계열
+(B0·B1·B2·R0131)만 원자료 끝까지 잇는다. 붙이기 전에 겹치는 구간에서 출판 곡선을
+소수 여섯 자리까지 재현하는지 보고, 어긋나면 아무것도 쓰지 않고 멈춘다.
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
   연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
@@ -107,6 +111,77 @@ def build_equity(src):
     return df
 
 
+def _spot_returns(raw, fname):
+    d = pd.read_csv(raw / fname, parse_dates=['date'], index_col='date')
+    return d['close'].astype(float).sort_index().pct_change()
+
+
+def _cash_returns(raw):
+    """measure.py cash_series 와 같은 식. DTB3 는 연율이라 365 로 나눈다."""
+    d = pd.read_csv(raw / 'cash_DTB3.csv')
+    d.columns = ['date', 'dtb3']
+    d['date'] = pd.to_datetime(d['date'])
+    t = d.set_index('date')['dtb3'].astype(float) / 100.0
+    t = t.reindex(pd.date_range(t.index.min(), d['date'].max(), freq='D')).ffill()
+    return t / 365.0
+
+
+def _r0131_returns(raw):
+    comp = raw.parent / 'computed' / 'r0131_daily.csv'
+    src = comp if comp.is_file() else raw / 'r0131_daily.csv'
+    d = pd.read_csv(src, index_col=0, parse_dates=True)
+    return d.iloc[:, 0].astype(float).sort_index()
+
+
+def extend_equity(eq, raw, tol=1e-5):
+    """공통 끝에서 잘린 곡선을 원자료 끝까지 잇는다. C032 는 붙이지 않는다.
+
+    HI(measure.py)는 '모든 책이 겹치는 마지막 날'이라 여섯 책이 10-31 에서 끝나면
+    곡선 전체가 거기서 잘린다. 보드가 그리는 B0·B1·B2·R0131 은 원자료가 그 뒤까지
+    있으므로, 잘린 지점 앞 구간에서 같은 식으로 다시 만들어 출판 곡선을 재현하는지
+    먼저 확인하고 맞을 때만 뒤를 붙인다. 재현이 안 되면 정의가 바뀐 것이므로 멈춘다.
+    C032 는 슬리브 계열(r3_ret.csv)이 10-31 에서 끝나 그대로 둔다.
+    tol 은 같은 날 일별 수익의 허용 차이다. 곡선이 소수 여섯 자리라 1e-6 규모다.
+    """
+    rets = {'B0': _spot_returns(raw, 'spot_btcusdt_binance_1d.csv'),
+            'B2': _spot_returns(raw, 'spot_ethusdt_binance_1d.csv'),
+            'B1': _cash_returns(raw),
+            'R0131': _r0131_returns(raw)}
+    out = eq.copy()
+    ext_cols = {}
+    for name in ('B0', 'B1', 'B2', 'R0131'):
+        pub = out[name].dropna()
+        if pub.empty:
+            continue
+        r = rets[name].dropna()
+        # 기준행(1.0)에 걸린 날짜 차이를 피하려고 수익률끼리 맞춘다. 같은 날의
+        # 일별 수익이 같아야 하고, 그게 아니면 정의가 바뀐 것이다.
+        pr = pub.pct_change()
+        both = pd.concat([pr.rename('pub'), r.rename('raw')], axis=1,
+                         sort=True).dropna()
+        if len(both) < 30:
+            print(f'  {name} 연장 건너뜀: 겹치는 구간 {len(both)}행')
+            continue
+        gap = float((both['pub'] - both['raw']).abs().max())
+        if gap > tol:
+            raise SystemExit(f'{name} 재현 실패(일별 수익 최대 차이 {gap:.2e}, 허용 {tol:.0e}). '
+                             f'원자료 정의가 바뀐 것이라 곡선을 쓰지 않는다')
+        tail = r.loc[r.index > pub.index[-1]]
+        if tail.empty:
+            print(f'  {name} 곡선 끝 {pub.index[-1].date()} (원자료도 여기까지)')
+            continue
+        ext = pub.iloc[-1] * (1 + tail).cumprod()
+        ext_cols[name] = pd.concat([pub, ext])
+        print(f'  {name} 곡선 {pub.index[-1].date()} -> {ext.index[-1].date()}'
+              f'  수익 차이 {gap:.1e}  붙인 행 {len(ext)}')
+    if ext_cols:
+        # 열에 Series 를 그냥 대입하면 기존 index 에 맞춰 잘리므로 join 으로 붙인다
+        out = out.drop(columns=list(ext_cols)).join(pd.DataFrame(ext_cols), how='outer')
+    out = out.sort_index()
+    out.index.name = 'date'
+    return out[['B0', 'B1', 'B2', 'R0131', 'C032']]
+
+
 def build_sleeve(src):
     sl = pd.read_csv(src)
     for c in ('date', 'ticker', 'w', 'book_w'):
@@ -147,6 +222,8 @@ def build_frontier(eq):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', required=True)
+    ap.add_argument('--raw', default=None,
+                    help='엔진 cache/raw 폴더. 주면 보드 네 계열을 원자료 끝까지 잇는다')
     ap.add_argument('--decision-date', default=None)
     ap.add_argument('--books', default='R0131,C032')
     ap.add_argument('--no-monthly', action='store_true')
@@ -183,8 +260,16 @@ def main():
         files.append('weights_monthly.csv')
 
     eq = build_equity(res / 'equity_daily.csv')
+    if a.raw:
+        print('곡선 연장, 원자료', Path(a.raw).resolve())
+        eq = extend_equity(eq, Path(a.raw).resolve())
+    else:
+        print('  --raw 없음: results 곡선 끝에서 그대로 쓴다')
     eq.to_csv(OUT / 'equity_daily.csv', float_format='%.6f')
     print('equity_daily.csv', eq.index.min().date(), '~', eq.index.max().date(), len(eq), '행')
+    for c in eq.columns:
+        s_ = eq[c].dropna()
+        print(f'   {c:6s} {s_.index[0].date()} ~ {s_.index[-1].date()}  {len(s_)}행')
     files.append('equity_daily.csv')
 
     sl = build_sleeve(res / 'sleeve_latest.csv')
