@@ -15,7 +15,7 @@
   5 frontier 책 목록 == equity_daily 열
   6 frontier CAGR·MDD 를 equity_daily 에서 다시 계산해 비교 (허용 2e-4)
   7 equity_daily 끝 날짜와 frontier end 가 같은지
-  8 equity_daily 끝이 결정일보다 이르면 STALE 로 적는다 (오류 아님, 지연)
+  8 equity_daily 열마다 끝을 보고 결정일보다 이르면 STALE 로 적는다 (오류 아님, 지연)
   9 books.csv: 곡선 열·frontier 행·비중 장부가 그 목록과 같은지, 보드 사본이 정본과 같은지
 """
 from __future__ import annotations
@@ -243,11 +243,26 @@ def check(proj: str) -> None:
 
     check_books(bd, proj, eq, fr, wl)
 
-    eqend = str(eq.index[-1])[:10]
+    # 열별 곡선 끝. 파일 마지막 index 만 보면 늦은 열(BTC 코어 처럼 원자료가
+    # 따로 도는 책)이 file 끝에 가려 안 드러난다.
     dec = dlat[:10]
-    if eqend < dec:
+    eqend = str(eq.index[-1])[:10]
+    lag = []
+    for c in eqcols:
+        s = pd.to_numeric(eq[c], errors="coerce").dropna()
+        if s.empty:
+            continue
+        e = str(s.index[-1])[:10]
+        if e < dec:
+            lag.append((c, e, (pd.Timestamp(dec) - pd.Timestamp(e)).days))
+    if not lag:
+        ok(f"모든 곡선 열이 결정일 {dec} 까지 옴 ({len(eqcols)}열)")
+    elif len(lag) == len(eqcols):
         gap = (pd.Timestamp(dec) - pd.Timestamp(eqend)).days
-        note(f"곡선 끝 {eqend} 가 결정일 {dec} 보다 {gap}일 이르다 (STALE)")
+        note(f"곡선 전체가 {eqend} 에서 끝난다, 결정일 {dec} 보다 {gap}일 이르다 (STALE)")
+    else:
+        for c, e, g in lag:
+            note(f"{c} 곡선 끝 {e} 가 결정일 {dec} 보다 {g}일 이르다 (STALE)")
 
 
 def main() -> int:
