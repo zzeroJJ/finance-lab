@@ -34,6 +34,10 @@ knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 �
 그래서 net 에 더하지 않는다. 방향이 있는 슬리브를 넣으려면 SLEEVE_NET 를 손본다.
 현금은 1 - gross 여야 한다. 어긋나면 경고만 남긴다.
 곡선은 열마다 첫날 하루 전에 1.0 을 둬서 (1+r).cumprod 와 맞춘다.
+results/equity_daily.csv 는 책 공통 끝(HI)에서 잘린다. --raw 를 주면 곡선을 원자료 끝까지
+잇는다. 붙이기 전에 겹치는 구간에서 출판 곡선을 소수 여섯 자리까지 재현하는지 보고,
+어긋나면 아무것도 쓰지 않고 멈춘다. 잇는 계산은 B0·B1·B2·R0131 넷만 있고, books.csv 에
+그 밖의 책을 넣으면 그 열은 자르지 않고 그대로 두되 연장하지는 않는다(연장식을 추가할 것).
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
   연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
@@ -219,7 +223,9 @@ def extend_equity(eq, raw, tol=1e-5):
         out = out.drop(columns=list(ext_cols)).join(pd.DataFrame(ext_cols), how='outer')
     out = out.sort_index()
     out.index.name = 'date'
-    return out[['B0', 'B1', 'B2', 'R0131', 'C032']]
+    # 열 순서는 build_equity 가 books.csv 차례로 정한 것을 그대로 둔다.
+    # 고정 목록으로 자르면 books.csv 에 늘린 책이 --raw 경로에서 조용히 사라진다.
+    return out[[c for c in eq.columns if c in out.columns]]
 
 
 def build_sleeve(src):
