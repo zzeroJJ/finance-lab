@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -23,7 +24,8 @@ COST_BPS = 5.0
 KS = tuple(range(-5, 6))
 MAIN_START = "2004-01-02"
 REPRO_START = "1990-01-02"
-END = "2026-11-12"
+END = os.environ.get("C0_END", "2026-11-12")   # 실험 기본값은 고정. 보드 곡선만 늘린다
+LIVE_TAIL = os.environ.get("C0_LIVE_TAIL") == "1"
 TB = 0.0040          # 조달 스프레드: T-bill + 0.4%
 TB_ALT = 0.0050      # 대조: 10년물 + 0.5%
 MAX_GROSS = 2.0
@@ -65,6 +67,26 @@ ief = _col("ief_yahoo_1d.csv", "adjclose")
 
 dgs10 = _col("fred_dgs10_20261113.csv", "dgs10")
 dtb3 = _col("dtb3_fred_20261113.csv", "dtb3")
+
+
+def _tail(base: pd.Series, live_fn: str, col: str) -> pd.Series:
+    """고정본 뒤에만 최신 파일의 새 날짜를 잇는다. 겹치는 구간은 고정본 값을 지킨다."""
+    live = _col(live_fn, col)
+    if base.empty or live.empty or live.index.max() <= base.index.max():
+        return base
+    return pd.concat([base, live[live.index > base.index.max()]]).sort_index()
+
+
+# 보드 곡선만 C0_END 로 패널을 늘린다. 실험은 기본값(2026-11-12) 그대로다.
+if LIVE_TAIL and not dgs10.empty and dgs10.index.max() < pd.Timestamp(END):
+    dgs10 = _tail(dgs10, "DGS10.csv", "dgs10")
+    dtb3 = _tail(dtb3, "dtb3_fred.csv", "dtb3")
+    # 마지막 달 금리가 없으면 그 달 채권 수익이 0 으로 조용히 채워진다. 먼저 멈춘다.
+    lag = (pd.Timestamp(END) - dgs10.index.max()).days
+    if lag > 10:
+        raise SystemExit("DGS10 최신 %s, 패널 끝 %s (%d일). 원자료를 먼저 갱신하라"
+                         % (dgs10.index.max().date(), END, lag))
+
 dtb3 = dtb3.where(dtb3 > 0)  # R4: 0 이하 결측
 
 _FID = RAW / "fid_select_adjclose_20261113.csv.gz"

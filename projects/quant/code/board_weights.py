@@ -120,7 +120,7 @@ def main() -> int:
     ap.add_argument("--equity", action="store_true",
                     help="equity_daily.csv·frontier.csv 도 같은 실행에서 다시 쓴다(보드 곡선·프론티어)")
     ap.add_argument("--equity-hi", default=None,
-                    help="곡선 끝 날짜. 기본은 q037/q052 창 끝 2026-08-31")
+                    help="곡선 끝 날짜. 기본은 지난달 마지막 거래일")
     a = ap.parse_args()
 
     src = Path(a.src)
@@ -144,8 +144,7 @@ def main() -> int:
 
     if a.equity:
         import equity_daily as ED
-        kw = {"hi": a.equity_hi} if a.equity_hi else {}
-        frame, diag = ED.build(ED.LO, kw.get("hi", ED.HI))
+        frame, diag = ED.build(ED.LO, a.equity_hi)
         path = out_dir / "equity_daily.csv"
         ED.write(frame, path)
         print("저장 " + str(path) + "  %s~%s  %d행"

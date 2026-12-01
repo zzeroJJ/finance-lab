@@ -7,8 +7,8 @@
   date 는 YYYY-MM-DD 일별. 각 열은 그 책의 첫 행에서 1.0 으로 맞춘 누적 자산지수.
 
 무엇을 계산하나
-  새 백테스트가 아니다. q037/q052 와 같은 창(2004-01~2026-08), 같은 엔진으로
-  곡선만 내보낸다. 일별 경로는 q054 가 쓴 그 기계를 그대로 재사용한다.
+  새 백테스트가 아니다. q037/q052 와 같은 엔진, 같은 비용 규약으로 곡선만
+  내보낸다. 일별 경로는 q054 가 쓴 그 기계를 그대로 재사용한다.
     B0   SPX TR 바이앤홀드          A.simulate, 월 목표 SPX 1.0
     B1   60/40 (SPX 0.6 + B10 0.4)  A.simulate, 월 리밸런스
     C0   c0_books(0) C0 카드        A.simulate 그대로(배율 1.0)
@@ -20,17 +20,24 @@
   TSMOM 월 비중 x 일별 자산). 배율 고정이라 전환 비용은 0 이고, 조달은
   t-bill + 2.0%/년 x (L-1) 이다. q052/q054 의 "고정 2.086" 과 같은 규약.
 
+창
+  곡선 끝은 기본으로 지난달 마지막 거래일이다(2026-12-01 계약). c0_lib 의 일별
+  패널 끝(2026-11-12)도 그 실행에만 환경변수로 늘린다. 실험 기본값은 그대로라
+  q037/q052 를 다시 돌려도 값이 안 바뀐다.
+
 검산
-  만든 곡선의 CAGR·MDD 가 q054 발표값과 0.02%p 안쪽인지 스스로 확인하고
-  어긋나면 SystemExit 으로 멈춘다. 엔진이 바뀌면 조용히 다른 곡선을 내지 않는다.
+  창을 늘려도 q054 창 끝(2026-08-31)까지 잘라 낸 CAGR·MDD 가 q054 발표값과
+  0.02%p 안쪽이어야 한다. 어긋나면 SystemExit 으로 멈춘다. 공표 곡선이 검증
+  없이 길어지지 않게 하는 잠금장치다.
 
 쓰는 법
   python projects/quant/code/equity_daily.py
-  python projects/quant/code/equity_daily.py --lo 2004-01-01 --hi 2026-08-31
+  python projects/quant/code/equity_daily.py --hi 2026-08-31     # 검증 창 그대로
 """
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -43,17 +50,39 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "projects/quant/lib"))
 sys.path.insert(0, str(REPO / "projects/quant/experiments/q051_turnover_cost"))
 
-import c0_lib as A  # noqa: E402
-import c0_books as Q6B  # noqa: E402
-import sleeves as S  # noqa: E402
-
 BP = 5.0
-LO, HI = "2004-01-01", "2026-08-31"
+LO = "2004-01-01"
 LEV = 2.086
 HEAD = ["date", "B0", "B1", "C0", "EQ3T", "LB1"]
 # q054 결과 §1 의 고정 배율 값. 곡선이 이 값에서 벗어나면 멈춘다.
 CHECK = {"EQ3T": (15.33, -29.98), "LB1": (14.03, -29.82)}
 TOL = 0.02
+# q054 가 검증한 창 끝. 창을 늘려도 이 날까지의 구간은 같은 값을 내야 한다.
+ANCHOR = "2026-08-31"
+RAW = REPO / "data/raw"
+
+
+def _prev_month_end(px: Path) -> str:
+    """한국 날짜 기준 지난달 마지막 거래일. 자료가 거기까지 없으면 있는 마지막 날."""
+    if not px.exists():
+        return ANCHOR
+    s = pd.to_datetime(pd.read_csv(px, usecols=["date"])["date"]).dropna().sort_values()
+    today = pd.Timestamp.now(tz="Asia/Seoul").tz_localize(None).normalize()
+    cut = today.replace(day=1) - pd.Timedelta(days=1)
+    s = s[s <= cut]
+    return ANCHOR if s.empty else str(s.iloc[-1].date())
+
+
+# 곡선 끝은 지난달 마지막 거래일로 자동으로 잡는다(2026-12-01 보드 계약).
+# c0_lib 의 일별 패널도 같은 날까지 늘리되, 실험 기본값(2026-11-12)은 건드리지 않고
+# 이 실행에만 환경변수로 연장한다.
+HI = os.environ.get("C0_END") or _prev_month_end(RAW / "sp500_tr_yahoo_1d.csv")
+os.environ["C0_END"] = HI
+os.environ.setdefault("C0_LIVE_TAIL", "1")
+
+import c0_lib as A  # noqa: E402
+import c0_books as Q6B  # noqa: E402
+import sleeves as S  # noqa: E402
 
 
 def load_q54():
@@ -75,7 +104,10 @@ def metrics(r: np.ndarray, tb: np.ndarray) -> tuple[float, float]:
     return round(cagr, 2), round(mdd, 2)
 
 
-def build(lo: str = LO, hi: str = HI) -> tuple[pd.DataFrame, dict]:
+def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
+    hi = HI if hi is None else str(hi)
+    if hi > HI:
+        raise SystemExit("곡선 끝 " + hi + " 이 일별 패널 끝 " + HI + " 보다 뒤다")
     Q54 = load_q54()  # q054 의 일별 기계(검증된 것). 폴더를 sys.path 에 넣지 않는다.
 
     b0 = Q6B.monthly_books(0)
@@ -101,7 +133,6 @@ def build(lo: str = LO, hi: str = HI) -> tuple[pd.DataFrame, dict]:
     tb = D["tb"].reindex(idx).fillna(0.0).to_numpy(float)
     C = {c: D[c].reindex(idx).ffill().fillna(0.0).to_numpy(float) for c in ("C0", "G", "T")}
 
-    strict = (str(idx[0].date())[:7] == LO[:7] and str(idx[-1].date())[:7] == HI[:7])
     legs = {"B0": b0r.reindex(idx).fillna(0.0).to_numpy(float),
             "B1": b1r.reindex(idx).fillna(0.0).to_numpy(float),
             "C0": c0.reindex(idx).ffill().fillna(0.0).to_numpy(float)}
@@ -113,10 +144,25 @@ def build(lo: str = LO, hi: str = HI) -> tuple[pd.DataFrame, dict]:
         r, _, _ = Q54.path(M, tb, np.ones(len(M)), "fixed")
         legs[nm] = r
         cagr, mdd = metrics(r, tb)
-        diag["books"][nm] = {"cagr": cagr, "mdd": mdd, "lev": LEV}
-        ref = CHECK.get(nm) if strict else None
-        if ref and (abs(cagr - ref[0]) > TOL or abs(mdd - ref[1]) > TOL):
-            raise SystemExit(f"{nm} 검산 실패: {cagr}/{mdd} 대 q054 {ref[0]}/{ref[1]}")
+        diag["books"][nm] = {"cagr": cagr, "mdd": mdd, "lev": LEV, "days": int(len(r))}
+
+    # 검산: q054 창 끝(2026-08-31)까지 잘라 낸 값이 발표값과 같아야 한다. 창을 늘려도
+    # 이 구간은 그대로다. 어긋나면 여기서 멈춘다.
+    k = int(idx.searchsorted(pd.Timestamp(ANCHOR), side="right")) - 1
+    diag["anchor"] = {"date": ANCHOR, "checked": False, "max_abs_diff": None, "books": {}}
+    if k >= 0:
+        worst = 0.0
+        for nm, ref in CHECK.items():
+            cagr, mdd = metrics(legs[nm][:k + 1], tb[:k + 1])
+            d = max(abs(cagr - ref[0]), abs(mdd - ref[1]))
+            worst = max(worst, d)
+            diag["anchor"]["books"][nm] = {"cagr": cagr, "mdd": mdd,
+                                           "ref": list(ref), "diff": round(d, 2)}
+            if d > TOL:
+                raise SystemExit(f"{nm} 기준 구간 검산 실패: {cagr}/{mdd} 대 q054"
+                                 f" {ref[0]}/{ref[1]}")
+        diag["anchor"]["checked"] = True
+        diag["anchor"]["max_abs_diff"] = round(worst, 2)
 
     # 각 열의 첫 행을 1.0 으로 맞춘 누적 자산지수
     out = pd.DataFrame(index=idx)
@@ -145,13 +191,22 @@ def write(frame: pd.DataFrame, path: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lo", default=LO)
-    ap.add_argument("--hi", default=HI)
+    ap.add_argument("--hi", default=None, help="곡선 끝. 기본은 지난달 마지막 거래일")
     ap.add_argument("--out", default=str(REPO / "projects/quant/knowledge/board"))
     a = ap.parse_args()
     frame, diag = build(a.lo, a.hi)
     path = Path(a.out) / "equity_daily.csv"
     write(frame, path)
     print("곡선", diag["window"][0], "~", diag["window"][1], diag["days"], "행")
+    an = diag.get("anchor", {})
+    if an.get("checked"):
+        print("검산 %s 까지 q054 대조: 최대 차이 %s%%p (허용 %s)"
+              % (an["date"], an["max_abs_diff"], TOL))
+        for nm, v in an["books"].items():
+            print("  %-4s %6.2f / %7.2f  대 q054 %6.2f / %7.2f  차이 %s"
+                  % (nm, v["cagr"], v["mdd"], v["ref"][0], v["ref"][1], v["diff"]))
+    else:
+        print("검산 건너뜀: 곡선이 " + ANCHOR + " 에 못 미친다")
     for nm, v in diag["books"].items():
         print("  %-4s CAGR %6.2f  MDD %7.2f  배율 %s" % (nm, v.get("cagr", float("nan")),
                                                          v.get("mdd", float("nan")), v.get("lev", 1.0)))
