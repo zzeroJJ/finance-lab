@@ -191,17 +191,46 @@ def fmt(val, like: str) -> str:
     return str(val)
 
 
+YAHOO_COLS = ["date", "open", "high", "low", "close", "adjclose", "volume"]
+
+
+def align_row(row, header, sample):
+    """새 행을 기존 머리글 폭에 맞춘다. 이름이 같으면 이름으로 고른다.
+
+    Yahoo 7칸 행을 date,close 2칸 파일에 그대로 붙여 파일을 깨뜨린 일이 있어
+    (2026-12-01, gold_gcf·si_f) 폭이 다르면 이름으로 맞추고, 이름을 못 찾으면
+    자르거나 빈 칸으로 채운다. 기존 표기를 깨지 않는 쪽이 우선이다.
+    """
+    if len(row) == len(header):
+        return [str(v) for v in row]
+    if len(row) == len(YAHOO_COLS):
+        by_name = dict(zip(YAHOO_COLS, row))
+        if all(h in by_name for h in header):
+            return [str(by_name[h]) for h in header]
+    out = []
+    for i, h in enumerate(header):
+        if i == 0:
+            out.append(str(row[0]))
+        elif i < len(row):
+            out.append(fmt(row[i], sample[i] if i < len(sample) else ""))
+        else:
+            out.append("")
+    return out
+
+
 def append_new(path: Path, new_rows, dry: bool):
     header, old = read_rows(path)
     if not old:
         return 0, "", "빈 파일"
     last = old[-1][0]
     sample = old[-1]
-    fresh = sorted([r for r in new_rows if r[0] > last], key=lambda r: r[0])
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    fresh = sorted([r for r in new_rows
+                    if r[0] > last and not (len(r[0]) == 10 and r[0] >= today)],
+                   key=lambda r: r[0])
     if not fresh:
         return 0, last, "새 행 없음"
-    shaped = [[r[0]] + [fmt(v, sample[i + 1] if i + 1 < len(sample) else "")
-                        for i, v in enumerate(r[1:])] for r in fresh]
+    shaped = [align_row(r, header, sample) for r in fresh]
     if not dry:
         SNAP.mkdir(exist_ok=True)
         shutil.copy2(path, SNAP / f"{path.stem}_{last}{path.suffix}")
