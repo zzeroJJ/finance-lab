@@ -3,7 +3,7 @@
 
 보드가 읽는 파일
   projects/quant/knowledge/board/equity_daily.csv
-  헤더: date,B0,B1,C0,EQ3T,LB1
+  헤더: date + books.csv 의 book 을 order 순으로 (2026-12-01 정리, 고정 목록 없앰)
   date 는 YYYY-MM-DD 일별. 각 열은 그 책의 첫 행에서 1.0 으로 맞춘 누적 자산지수.
 
 무엇을 계산하나
@@ -53,7 +53,56 @@ sys.path.insert(0, str(REPO / "projects/quant/experiments/q051_turnover_cost"))
 BP = 5.0
 LO = "2004-01-01"
 LEV = 2.086
-HEAD = ["date", "B0", "B1", "C0", "EQ3T", "LB1"]
+BOOKS = REPO / "projects/quant/knowledge/board/books.csv"
+BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart",
+         "frontier", "source", "spec"]
+# 곡선을 만드는 다리. books.csv 의 mix spec 은 이 이름들을 가리킨다.
+LEGS = ["B0", "B1", "C0"]
+_CACHE = None
+
+
+def books() -> pd.DataFrame:
+    """books.csv 를 order 순으로. 보드·프론티어와 같은 파일을 본다(2026-12-01 정리)."""
+    global _CACHE
+    if _CACHE is not None:
+        return _CACHE
+    if not BOOKS.is_file():
+        raise SystemExit("책 목록이 없습니다: " + str(BOOKS))
+    b = pd.read_csv(BOOKS, dtype=str).fillna("")
+    miss = [c for c in BCOLS if c not in b.columns]
+    if miss:
+        raise SystemExit("books.csv 에 %s 가 없습니다" % miss)
+    b = b[BCOLS].copy()
+    b["order"] = pd.to_numeric(b["order"])
+    b = b.sort_values("order").reset_index(drop=True)
+    for c in ("book", "name", "kind", "color", "source", "spec"):
+        b[c] = b[c].astype(str).str.strip()
+    _CACHE = b
+    return b
+
+
+def head() -> list:
+    return ["date"] + list(books()["book"])
+
+
+def mix_spec(spec: str, book: str) -> dict:
+    """'C0=1/3;G=1/3;T=1/3' 를 {다리: 비중} 으로. 1/3 같은 분수를 그대로 쓴다."""
+    from fractions import Fraction
+    out = {}
+    for part in str(spec).split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        if "=" not in part:
+            raise SystemExit("%s: mix spec 을 못 읽겠습니다 %r" % (book, spec))
+        k, v = part.split("=", 1)
+        k = k.strip()
+        if k not in LEGS + ["G", "T"]:
+            raise SystemExit("%s: 모르는 다리 %s" % (book, k))
+        out[k] = float(Fraction(v.strip()))
+    if not out:
+        raise SystemExit("%s: mix spec 이 비었습니다" % book)
+    return out
 # q054 결과 §1 의 고정 배율 값. 곡선이 이 값에서 벗어나면 멈춘다.
 CHECK = {"EQ3T": (15.33, -29.98), "LB1": (14.03, -29.82)}
 TOL = 0.02
@@ -136,11 +185,15 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     legs = {"B0": b0r.reindex(idx).fillna(0.0).to_numpy(float),
             "B1": b1r.reindex(idx).fillna(0.0).to_numpy(float),
             "C0": c0.reindex(idx).ffill().fillna(0.0).to_numpy(float)}
-    mixes = {"EQ3T": {"C0": 1 / 3, "G": 1 / 3, "T": 1 / 3},
-             "LB1": {"C0": 0.5, "G": 0.0, "T": 0.5}}
+    b = books()
+    mixes = {r.book: mix_spec(r.spec, r.book)
+             for r in b.itertuples() if r.source == "mix"}
+    for bk in b.loc[b["source"] == "curve", "book"]:
+        if bk not in legs:
+            raise SystemExit("books.csv 의 %s 를 만드는 코드가 없습니다" % bk)
     diag: dict = {"window": [str(idx[0].date()), str(idx[-1].date())], "days": int(len(idx)), "books": {}}
     for nm, w in mixes.items():
-        M = sum(w[c] * C[c] for c in ("C0", "G", "T"))
+        M = sum(w[c] * C[c] for c in w)
         r, _, _ = Q54.path(M, tb, np.ones(len(M)), "fixed")
         legs[nm] = r
         cagr, mdd = metrics(r, tb)
@@ -166,25 +219,26 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
 
     # 각 열의 첫 행을 1.0 으로 맞춘 누적 자산지수
     out = pd.DataFrame(index=idx)
-    for nm in ("B0", "B1", "C0", "EQ3T", "LB1"):
+    for nm in b["book"]:
         r = legs[nm]
         eq = np.empty(len(r))
         eq[0] = 1.0
         eq[1:] = np.cumprod(1.0 + r[1:])
         out[nm] = eq
-    for nm in ("B0", "B1", "C0"):
+    for nm in b.loc[b["source"] == "curve", "book"]:
         diag["books"].setdefault(nm, {}).update(dict(zip(("cagr", "mdd"), metrics(legs[nm], tb))))
     return out, diag
 
 
 def write(frame: pd.DataFrame, path: Path) -> None:
     d = frame.copy()
+    h = head()
     d.insert(0, "date", d.index.strftime("%Y-%m-%d"))
-    for c in HEAD[1:]:
+    for c in h[1:]:
         d[c] = d[c].map(lambda v: ("%.6f" % float(v)))
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(d[HEAD].to_csv(index=False), encoding="utf-8")
+    tmp.write_text(d[h].to_csv(index=False), encoding="utf-8")
     tmp.replace(path)
 
 

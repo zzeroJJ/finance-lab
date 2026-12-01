@@ -16,6 +16,7 @@
   6 frontier CAGR·MDD 를 equity_daily 에서 다시 계산해 비교 (허용 2e-4)
   7 equity_daily 끝 날짜와 frontier end 가 같은지
   8 equity_daily 끝이 결정일보다 이르면 STALE 로 적는다 (오류 아님, 지연)
+  9 books.csv: 곡선 열·frontier 행·비중 장부가 그 목록과 같은지, 보드 사본이 정본과 같은지
 """
 from __future__ import annotations
 
@@ -92,6 +93,56 @@ def check_weights(df: pd.DataFrame, assets: list[str], proj: str, tag: str) -> N
             fail(f"{tag} net {net[bad_n].tolist()} != Σ자산 {n[bad_n].round(6).tolist()}")
         if not (bad.any() or bad_n.any()):
             ok(f"{tag} gross·net 규칙")
+
+
+BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart",
+         "frontier", "source", "spec"]
+BOARD = Path("/home/rakazo/finance-lab-board/meta")
+
+
+def check_books(d: Path, proj: str, eq: pd.DataFrame, fr: pd.DataFrame, w: pd.DataFrame) -> None:
+    """books.csv 한 장이 곡선·프론티어·비중 장부를 다 덮는지. 2026-12-01 정리 이후 규약."""
+    bp = d / "books.csv"
+    if not bp.is_file():
+        fail(proj + ": books.csv 가 없다 (책 목록 정본)")
+        return
+    b = pd.read_csv(bp, dtype=str).fillna("")
+    miss = [c for c in BCOLS if c not in b.columns]
+    if miss:
+        fail(proj + ": books.csv 에 %s 없음" % miss)
+        return
+    b["order"] = pd.to_numeric(b["order"])
+    b = b.sort_values("order").reset_index(drop=True)
+    for c in ("book", "name", "kind", "color", "source", "spec"):
+        b[c] = b[c].astype(str).str.strip()
+    names = [c for c in b["book"]]
+    if len(set(names)) != len(names):
+        fail(proj + ": books.csv 에 같은 book 이 두 번 있다 " + str(names))
+
+    cols = [c for c in eq.columns if c != "date"]
+    if cols != names:
+        fail(proj + ": 곡선 열이 books.csv 차례와 다르다 %s 대 %s" % (cols, names))
+    fb = list(fr["book"].astype(str))
+    if fb != names:
+        fail(proj + ": frontier 행이 books.csv 와 다르다 %s 대 %s" % (fb, names))
+    stray = [x for x in w["book"].astype(str) if x not in names]
+    if stray:
+        fail(proj + ": weights_latest 에 books.csv 에 없는 책 %s" % stray)
+    if b["color"].str.match(r"^#[0-9a-fA-F]{6}$").sum() != len(b):
+        fail(proj + ": books.csv color 칸에 #rrggbb 가 아닌 값이 있다")
+    if not set(b["kind"]).issubset({"strategy", "c0", "benchmark"}):
+        fail(proj + ": books.csv kind 는 strategy/c0/benchmark 만 " + str(set(b["kind"])))
+    if not set(b["source"]).issubset({"curve", "mix", "derived"}):
+        fail(proj + ": books.csv source 는 curve/mix/derived 만 " + str(set(b["source"])))
+
+    # 보드 사본이 정본과 같은지. 다르면 09:10 취합에서 복사를 빠뜨린 것이다.
+    cp = BOARD / ("books_" + proj + ".csv")
+    if BOARD.parent.is_dir():
+        if not cp.is_file():
+            fail(proj + ": 보드 사본이 없다 " + str(cp))
+        elif cp.read_text(encoding="utf-8") != bp.read_text(encoding="utf-8"):
+            fail(proj + ": 보드 사본이 정본과 다르다. 09:10 취합에서 복사가 빠졌다")
+    ok(proj + ": books.csv %d권, 곡선·프론티어·비중 장부와 일치" % len(names))
 
 
 def check(proj: str) -> None:
@@ -189,6 +240,8 @@ def check(proj: str) -> None:
             fail(f"{r.book} frontier end {r.end} != 곡선 끝 {s.index[-1]}")
     if not mism:
         ok("frontier CAGR·MDD·끝날짜가 곡선과 일치")
+
+    check_books(bd, proj, eq, fr, wl)
 
     eqend = str(eq.index[-1])[:10]
     dec = dlat[:10]

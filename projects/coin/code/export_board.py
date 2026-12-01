@@ -1,6 +1,7 @@
 """공개 보드용 비중·곡선·슬리브·프론티어 파일 내보내기. 새 백테스트 없음.
 
-finance-lab-board 가 읽는 다섯 파일을 한 번에 만든다. 쓰는 곳은 한 폴더뿐이다.
+finance-lab-board 가 읽는 다섯 파일과 책 목록을 한 번에 만든다. 쓰는 곳은 한 폴더뿐이다.
+  projects/coin/knowledge/board/books.csv             책 목록(보드도 이 파일을 읽는다)
   projects/coin/knowledge/board/weights_latest.csv   (지시 12)
   projects/coin/knowledge/board/weights_monthly.csv  (지시 12)
   projects/coin/knowledge/board/equity_daily.csv     (지시 13)
@@ -8,11 +9,22 @@ finance-lab-board 가 읽는 다섯 파일을 한 번에 만든다. 쓰는 곳�
   projects/coin/knowledge/board/frontier.csv         (지시 14)
 knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 갱신돼 어긋난다.
 
+책을 늘리거나 이름·색을 바꿀 때는 books.csv 만 고친다 (2026-12-01 정리).
+  order   보드에 그리는 차례
+  book    계열 이름. 곡선 파일의 열 이름과 같아야 한다
+  name    보드에 보이는 이름
+  kind    strategy · c0 · benchmark
+  color   보드 선 색
+  weights 1 이면 비중 표에 올린다
+  chart   1 이면 곡선·낙폭 그림에 그린다
+  source  curve(엔진 곡선 열) · derived(이 스크립트가 계산)
+  spec    curve 는 열 이름, derived 는 계산 이름(c032)
+이 파일 하나로 곡선 열 순서, 프론티어 행 순서, 보드 그림과 비중 표가 같이 정해진다.
+
 쓰는 법:
   python projects/coin/code/export_board.py --results <coin-frontier/results 폴더>
   옵션 --raw <coin-frontier/cache/raw>  (주면 곡선을 원자료 끝까지 잇는다)
        --decision-date YYYY-MM-DD (없으면 weights 의 asof 최댓값)
-       --books R0131,C032 (기본값. 보드에 올릴 책만)
        --no-monthly (월별 장부는 건드리지 않는다)
 
 재계산은 하지 않는다. 패키지가 낸 결과를 옮겨 적되 gross·net 만 다시 센다.
@@ -22,9 +34,6 @@ knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 �
 그래서 net 에 더하지 않는다. 방향이 있는 슬리브를 넣으려면 SLEEVE_NET 를 손본다.
 현금은 1 - gross 여야 한다. 어긋나면 경고만 남긴다.
 곡선은 열마다 첫날 하루 전에 1.0 을 둬서 (1+r).cumprod 와 맞춘다.
-results/equity_daily.csv 는 책 공통 끝(HI)에서 잘린다. --raw 를 주면 보드 네 계열
-(B0·B1·B2·R0131)만 원자료 끝까지 잇는다. 붙이기 전에 겹치는 구간에서 출판 곡선을
-소수 여섯 자리까지 재현하는지 보고, 어긋나면 아무것도 쓰지 않고 멈춘다.
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
   연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
@@ -41,6 +50,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'projects' / 'coin' / 'knowledge' / 'board'
+BOOKS = OUT / 'books.csv'
+BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart",
+         "frontier", "source", "spec"]
 COLS = ['decision_date', 'asof', 'applies_from', 'book', 'name', 'leverage',
         'gross', 'net', 'BTC_spot', 'BTC_perp', 'ETH_spot', 'alt_sleeve', 'cash']
 FCOLS = ['book', 'name', 'kind', 'cagr', 'mdd', 'calmar', 'start', 'end', 'n_days']
@@ -49,11 +61,34 @@ DIRECTIONAL = ['BTC_spot', 'BTC_perp', 'ETH_spot']
 NUM = COLS[5:]
 W0 = 0.20
 SLEEVE_NET = 0.0          # 알트 칸의 순노출. 달러중립 슬리브라 0
-NAMES = {'B0': ('BTC 바이앤홀드', 'benchmark'),
-         'B1': ('현금(DTB3)', 'benchmark'),
-         'B2': ('ETH 바이앤홀드', 'benchmark'),
-         'R0131': ('BTC 코어 추세', 'strategy'),
-         'C032': ('BTC 코어 단독', 'strategy')}
+
+_CACHE = None
+
+
+def books():
+    """books.csv 를 읽어 order 순으로 돌려준다. 보드와 같은 파일을 쓴다."""
+    global _CACHE
+    if _CACHE is not None:
+        return _CACHE
+    if not BOOKS.is_file():
+        raise SystemExit('책 목록이 없습니다: ' + str(BOOKS))
+    b = pd.read_csv(BOOKS, dtype=str).fillna('')
+    miss = [c for c in BCOLS if c not in b.columns]
+    if miss:
+        raise SystemExit('books.csv 에 %s 가 없습니다' % miss)
+    b = b[BCOLS].copy()
+    b['order'] = pd.to_numeric(b['order'])
+    b = b.sort_values('order').reset_index(drop=True)
+    for c in ('source', 'spec', 'name', 'kind', 'color', 'book'):
+        b[c] = b[c].astype(str).str.strip()
+    _CACHE = b
+    return b
+
+
+def board_books():
+    """비중 표에 올릴 책. 예전 --books 기본값 R0131,C032 자리."""
+    b = books()
+    return list(b.loc[b['weights'].astype(str).str.strip() == '1', 'book'])
 
 
 def load_weights(src, books):
@@ -79,8 +114,8 @@ def stamp(w, decision_date):
     w['asof'] = w['asof'].astype(str).str[:10]
     w = w[COLS]
     for c in NUM:
-        w[c] = pd.to_numeric(w[c], errors='coerce')
-    return w.reset_index(drop=True)
+        w[c] = pd.to_numeric(w[c]).round(6)
+    return w
 
 
 def c032_returns():
@@ -93,20 +128,25 @@ def c032_returns():
 
 
 def build_equity(src):
+    """books.csv 차례대로 곡선을 모은다. source 가 curve 면 엔진 열, derived 면 여기서 계산."""
     eq = pd.read_csv(src, index_col='date', parse_dates=True)
-    need = ['B0', 'B1', 'B2', 'R0131']
-    miss = [c for c in need if c not in eq.columns]
-    if miss:
-        raise SystemExit(f'equity_daily.csv 에 {miss} 가 없습니다')
-    cols = {c: eq[c].dropna() for c in need}
-    cols['C032'] = (1 + c032_returns()).cumprod()
-    out = {}
-    for name, s in cols.items():
+    out, order = {}, []
+    for r in books().itertuples():
+        if r.source == 'curve':
+            col = r.spec or r.book
+            if col not in eq.columns:
+                raise SystemExit(f'equity_daily.csv 에 {col} 가 없습니다')
+            s = eq[col].dropna()
+        elif r.source == 'derived' and r.spec == 'c032':
+            s = (1 + c032_returns()).cumprod()
+        else:
+            raise SystemExit(f'{r.book}: source/spec 를 모르겠습니다 {r.source}/{r.spec}')
         if s.empty:
-            raise SystemExit(f'{name} 곡선이 비었습니다')
+            raise SystemExit(f'{r.book} 곡선이 비었습니다')
         base = pd.Series([1.0], index=[s.index[0] - pd.Timedelta(days=1)])
-        out[name] = pd.concat([base, s])
-    df = pd.DataFrame(out)[['B0', 'B1', 'B2', 'R0131', 'C032']]
+        out[r.book] = pd.concat([base, s])
+        order.append(r.book)
+    df = pd.DataFrame(out)[order]
     df.index.name = 'date'
     return df
 
@@ -196,7 +236,8 @@ def build_sleeve(src):
 
 def build_frontier(eq):
     rows = []
-    for col in ['B0', 'B1', 'B2', 'R0131', 'C032']:
+    for r in books().itertuples():
+        col = r.book
         s = eq[col].dropna()
         if s.empty:
             continue
@@ -209,8 +250,7 @@ def build_frontier(eq):
         mdd = float(dd.min())
         if abs(mdd) < 1e-5:          # 곡선 반올림으로 생긴 잔여 낙폭은 0 으로 본다
             mdd = 0.0
-        name, kind = NAMES.get(col, (col, 'strategy'))
-        rows.append({'book': col, 'name': name, 'kind': kind,
+        rows.append({'book': col, 'name': r.name, 'kind': r.kind,
                      'cagr': round(cagr, 4), 'mdd': round(mdd, 4),
                      'calmar': round(cagr / abs(mdd), 4) if mdd < -1e-5 else np.nan,
                      'start': start.strftime('%Y-%m-%d'),
@@ -222,16 +262,18 @@ def build_frontier(eq):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', required=True)
-    ap.add_argument('--raw', default=None,
-                    help='엔진 cache/raw 폴더. 주면 보드 네 계열을 원자료 끝까지 잇는다')
     ap.add_argument('--decision-date', default=None)
-    ap.add_argument('--books', default='R0131,C032')
-    ap.add_argument('--no-monthly', action='store_true')
+    ap.add_argument('--books', default=None,
+                    help='비중 장부에 올릴 책. 기본은 books.csv 의 weights=1')
+    ap.add_argument('--no-monthly', action='store_true',
+                    help='weights_monthly.csv 는 건드리지 않는다')
+    ap.add_argument('--raw', default=None,
+                    help='엔진 cache/raw 폴더. 주면 보드 계열을 원자료 끝까지 잇는다')
     a = ap.parse_args()
     res = Path(a.results).resolve()
-    books = [b.strip() for b in a.books.split(',') if b.strip()]
+    books_list = [b.strip() for b in a.books.split(',')] if a.books else board_books()
 
-    w0 = load_weights(res / 'weights_latest.csv', books)
+    w0 = load_weights(res / 'weights_latest.csv', books_list)
     if w0.empty:
         raise SystemExit('고른 책이 weights_latest.csv 에 없습니다')
     dd = a.decision_date or str(w0['asof'].astype(str).max())[:10]
@@ -239,7 +281,7 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     w.to_csv(OUT / 'weights_latest.csv', index=False, float_format='%.6f')
-    print('weights_latest.csv', len(w), '행  decision_date', dd)
+    print('weights_latest.csv', len(w), '행  decision_date', dd, ' 책', books_list)
 
     files = ['weights_latest.csv']
 
@@ -266,7 +308,8 @@ def main():
     else:
         print('  --raw 없음: results 곡선 끝에서 그대로 쓴다')
     eq.to_csv(OUT / 'equity_daily.csv', float_format='%.6f')
-    print('equity_daily.csv', eq.index.min().date(), '~', eq.index.max().date(), len(eq), '행')
+    print('equity_daily.csv', eq.index.min().date(), '~', eq.index.max().date(),
+          len(eq), '행  열', list(eq.columns))
     for c in eq.columns:
         s_ = eq[c].dropna()
         print(f'   {c:6s} {s_.index[0].date()} ~ {s_.index[-1].date()}  {len(s_)}행')

@@ -1,0 +1,6 @@
+order,book,name,kind,color,weights,chart,frontier,source,spec
+1,B0,SPY 바이앤홀드,benchmark,#aab4c0,1,1,1,curve,B0
+2,B1,60/40,benchmark,#606b78,1,1,1,curve,B1
+3,C0,C0 카드,c0,#8f9bb0,0,0,0,curve,C0
+4,EQ3T,EQ3T 혼합,strategy,#5aa9ff,1,1,1,mix,C0=1/3;G=1/3;T=1/3
+5,LB1,LB1 혼합,strategy,#f0a35e,1,1,1,mix,C0=1/2;T=1/2

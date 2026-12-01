@@ -11,11 +11,7 @@
   새로 백테스트하지 않는다. equity_daily.csv 를 읽어 그 곡선에서 CAGR·MDD 를
   다시 잰다. 보드가 그림에서 직접 재는 값과 표가 어긋나지 않게 하려는 것이다.
   연수는 equity_daily.metrics 와 같이 행수/252 다.
-    B0   SPX TR 바이앤홀드        kind=benchmark
-    B1   60/40 (SPX 0.6 B10 0.4)  kind=benchmark
-    C0   c0_books(0) 카드, 배율 1   kind=c0
-    EQ3T 고정 2.086 혼합          kind=strategy
-    LB1  고정 2.086 혼합          kind=strategy
+  책 목록·이름·구분(kind)은 books.csv 에서 읽는다. 여기에 목록을 따로 두지 않는다.
   calmar = cagr/|mdd|.
 
 쓰는 법
@@ -33,9 +29,24 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 HEAD = ["book", "name", "kind", "cagr", "mdd", "calmar", "start", "end", "n_days"]
-ORDER = ["B0", "B1", "C0", "EQ3T", "LB1"]
-KIND = {"B0": "benchmark", "B1": "benchmark", "C0": "c0",
-        "EQ3T": "strategy", "LB1": "strategy"}
+BOOKS = REPO / "projects/quant/knowledge/board/books.csv"
+BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart", "source", "spec"]
+
+
+def books() -> pd.DataFrame:
+    """책 목록·이름·구분은 books.csv 하나에서 온다(2026-12-01 정리)."""
+    if not BOOKS.is_file():
+        raise SystemExit("책 목록이 없습니다: " + str(BOOKS))
+    b = pd.read_csv(BOOKS, dtype=str).fillna("")
+    miss = [c for c in BCOLS if c not in b.columns]
+    if miss:
+        raise SystemExit("books.csv 에 %s 가 없습니다" % miss)
+    b = b[BCOLS].copy()
+    b["order"] = pd.to_numeric(b["order"])
+    b = b.sort_values("order").reset_index(drop=True)
+    for c in ("book", "name", "kind"):
+        b[c] = b[c].astype(str).str.strip()
+    return b
 
 
 def stats(eq: np.ndarray) -> tuple[float, float, float]:
@@ -50,7 +61,8 @@ def build(curve: Path) -> pd.DataFrame:
     if len(d) == 0 or d.columns[0] != "date":
         raise SystemExit("곡선 첫 칸이 date 가 아니다: " + str(curve))
     rows = []
-    for book in ORDER:
+    for r in books().itertuples():
+        book = r.book
         if book not in d.columns:
             raise SystemExit("곡선에 열이 없다: " + book)
         eq = d[book].to_numpy(float)
@@ -59,7 +71,7 @@ def build(curve: Path) -> pd.DataFrame:
         if abs(eq[0] - 1.0) > 1e-9:
             raise SystemExit(book + " 곡선 첫 행이 1.0 이 아니다")
         cagr, mdd, calmar = stats(eq)
-        rows.append({"book": book, "name": "", "kind": KIND[book],
+        rows.append({"book": book, "name": r.name, "kind": r.kind,
                      "cagr": "%.4f" % cagr, "mdd": "%.4f" % mdd,
                      "calmar": "%.4f" % calmar,
                      "start": str(d["date"].iloc[0]), "end": str(d["date"].iloc[-1]),

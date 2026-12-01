@@ -1,0 +1,6 @@
+order,book,name,kind,color,weights,chart,frontier,source,spec
+1,B0,BTC 바이앤홀드,benchmark,#aab4c0,0,1,1,curve,B0
+2,B1,현금(DTB3),benchmark,#606b78,0,0,1,curve,B1
+3,B2,ETH 바이앤홀드,benchmark,#8892a0,0,1,1,curve,B2
+4,R0131,BTC 코어 추세,strategy,#5aa9ff,1,1,1,curve,R0131
+5,C032,BTC 코어 단독,strategy,#f0a35e,1,1,1,derived,c032
