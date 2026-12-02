@@ -1,0 +1,93 @@
+{
+  "experiment": "C036",
+  "kind": "측정, 등급 없음",
+  "prereg": "b11e12e",
+  "window": {
+    "lo": "2017-09-26",
+    "hi": "2026-12-01",
+    "n": 3354
+  },
+  "premium": {
+    "median": 0.011455,
+    "mean": 0.019279,
+    "min": -0.061255,
+    "max": 0.587793
+  },
+  "hac_lag": 20,
+  "ks": {
+    "1": {
+      "beta": -0.000112,
+      "hac_t": -0.1935,
+      "n": 3234,
+      "strategy": {
+        "cagr": -0.13829,
+        "mdd": -0.910333,
+        "calmar": -0.1519
+      },
+      "halves": {
+        "b1": -0.000177,
+        "b2": -3.9e-05,
+        "same_sign": true
+      }
+    },
+    "5": {
+      "beta": 0.000709,
+      "hac_t": 0.2809,
+      "n": 3230,
+      "strategy": {
+        "cagr": -0.13829,
+        "mdd": -0.910333,
+        "calmar": -0.1519
+      },
+      "halves": {
+        "b1": 0.001242,
+        "b2": 0.000222,
+        "same_sign": true
+      }
+    },
+    "20": {
+      "beta": 0.005006,
+      "hac_t": 0.7099,
+      "n": 3215,
+      "strategy": {
+        "cagr": -0.13829,
+        "mdd": -0.910333,
+        "calmar": -0.1519
+      },
+      "halves": {
+        "b1": 0.011457,
+        "b2": -0.001286,
+        "same_sign": false
+      }
+    }
+  },
+  "strategy": {
+    "cagr": -0.13829,
+    "mdd": -0.910333,
+    "calmar": -0.1519,
+    "n": 3354
+  },
+  "b0": {
+    "cagr": 0.345187,
+    "mdd": -0.831871,
+    "calmar": 0.415
+  },
+  "exposure": {
+    "mean": 0.1268,
+    "share_nonzero": 0.9645,
+    "share_long": 0.6029,
+    "share_short": 0.3617,
+    "turnover_per_year": 74.11
+  },
+  "gate": {
+    "a_t": -2.0,
+    "p": 0.05,
+    "calmar_min": 1.0
+  },
+  "pass": {
+    "a": false,
+    "b": false,
+    "c": true
+  },
+  "verdict": "접음"
+}
