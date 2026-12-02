@@ -40,7 +40,7 @@
 | [e365_cash_interest](#e365_cash_interest) | 현금형에 무위험 단기금리를 붙여 CAGR·MDD·Sharpe 다시 재기 | `3ed9d25` (2026-11-22 13:46) | 완료 (A 9.79%/MDD -28.5% 채택, 단 전 표본에서만. B 기각 13.01%/-88.9%) | [results.md](experiments/e365_cash_interest/results.md) |
 | [e366_tom_excluded](#e366_tom_excluded) | TOM을 뺀 현금형을 구간별로 분해 (전 표본·1928~89·1990~·1960~) | `b3b04cc` (2026-11-22 20:34) | 완료 (전 표본 통과 9.12%/-22.5%, 1990~는 8.97%로 오히려 +0.33%p, 가설 방향은 기각) | [results.md](experiments/e366_tom_excluded/results.md) |
 | [e367_start1960](#e367_start1960) | 시작연도 1930~2015 격자로 B 오버레이와 사고보유 우열 재기 | `b3b04cc` (2026-11-22 20:34) | 완료 (y*=1930, 86개 전부 B 우위. 1960 경계 없음. 1960 시작 B 12.90%/-62.2%) | [results.md](experiments/e367_start1960/results.md) |
-| [e369_cash_total_return](#e369_cash_total_return) | 계절성 현금형을 S&P 총수익으로 다시 재기 | `PREREG` (2026-12-02) | 진행 중 | [results.md](experiments/e369_cash_total_return/results.md) |
+| [e369_cash_total_return](#e369_cash_total_return) | 계절성 현금형을 S&P 총수익으로 다시 재기 | `6df5d79` (2026-12-02 23:14) | 완료 (판정 불가: MDE 5.62%p > δ* 0.5, f −1.23%p/년 p .712) | [results.md](experiments/e369_cash_total_return/results.md) |
 
 ---
 
@@ -2882,6 +2882,7 @@ e365 표에서 1990~2026 현금형 8.64%가 가격지수 사고보유 8.72%에 �
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `PREREG` (2026-12-02)
-- 코드 커밋: `CODE`
-- 결과 커밋: `RESULT`
+- 사전등록 커밋: `6df5d79` (2026-12-02 23:14 KST)
+- 코드·결과 커밋: `a99ebd1`
+- 창이 사전등록의 2026-10-22가 아니라 2026-09-30에서 끝났다. 무위험 일별 파일(`ff_factors_daily`)이 2026-09-30에서 끝나 교집합이 짧아졌고, §2의 "교집합만 쓴다"에 따른 것이다. 마스크·판정 규칙은 안 바꿨다.
+- 자기검정 5/5 통과. 판정은 사전등록 §4의 검정력 조건(MDE ≤ δ*)에서 걸려 판정 불가다. 문턱을 사후에 낮추지 않았다.
