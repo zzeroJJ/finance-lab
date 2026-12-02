@@ -1,0 +1,48 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "days": 5764,
+  "lev": 2.086,
+  "base": {
+    "cagr": 14.44,
+    "mdd": -29.98,
+    "sharpe": 0.87
+  },
+  "variants": {
+    "X1_4등분": {
+      "cagr": 15.26,
+      "mdd": -32.09,
+      "sharpe": 0.869,
+      "f_dmdd": -2.11,
+      "dcagr": 0.82,
+      "p_dmdd_le0": 0.7055,
+      "h1_f": -5.46,
+      "h2_f": -1.54,
+      "half_same_sign": true
+    },
+    "X2_금대체": {
+      "cagr": 14.61,
+      "mdd": -32.91,
+      "sharpe": 0.777,
+      "f_dmdd": -2.93,
+      "dcagr": 0.16,
+      "p_dmdd_le0": 0.7965,
+      "h1_f": -6.28,
+      "h2_f": -0.49,
+      "half_same_sign": true
+    },
+    "X3_1/6": {
+      "cagr": 15.1,
+      "mdd": -30.86,
+      "sharpe": 0.896,
+      "f_dmdd": -0.87,
+      "dcagr": 0.65,
+      "p_dmdd_le0": 0.539,
+      "h1_f": -3.01,
+      "h2_f": -0.87,
+      "half_same_sign": true
+    }
+  }
+}

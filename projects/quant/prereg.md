@@ -61,7 +61,7 @@
 | [q055_walkforward_select](#q055_walkforward_select) | 과거 5년만 보고 매년 책을 다시 고르면 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12 (측정, N=2) | 이 커밋 (2026-11-22 23:57) | 기각 (f −2.22·−40.64) | [results.md](experiments/q055_walkforward_select/results.md) |
 | [q056_walkforward_2008](#q056_walkforward_2008) | 2008년을 표본에 넣어도 선택 절차가 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12, 측정 236개월 (측정, N=2) | 이 커밋 (2026-11-23 23:35) | 기각 (f −2.71·−40.64) | [results.md](experiments/q056_walkforward_2008/results.md) |
 | [q057_execution_timing](#q057_execution_timing) | 세 다리의 집행 시점을 통일하면 곡선이 바뀌는가: f = CAGR(통일) − CAGR(현행), 6칸 (측정, N=6) | `e7097bb` (2026-12-02 22:40) | 완료 (문턱 통과·교체 보류) | [results.md](experiments/q057_execution_timing/results.md) |
-| [q058_xlu_fourth_leg](#q058_xlu_fourth_leg) | XLU를 네 번째 다리로 넣으면 낙폭이 줄어드는가: f = ΔMDD, 변형 3 (측정, N=3) | 이 커밋 (2026-12-02 23:20) | 진행 중 | TBD |
+| [q058_xlu_fourth_leg](#q058_xlu_fourth_leg) | XLU를 네 번째 다리로 넣으면 낙폭이 줄어드는가: f = ΔMDD, 변형 3 (측정, N=3) | `a11b57b` (2026-12-02 23:20) | 완료 (기각·다리 축 접음) | [results.md](experiments/q058_xlu_fourth_leg/results.md) |
 
 ---
 
@@ -4305,4 +4305,10 @@ XLU 비중을 연속으로 훑지 않는다(1/4·1/3·1/6 세 칸만). 추세 �
 
 ### 8. 실행 기록 (D-0047)
 
-- 실행: TBD
+- 실행: 2026-12-02 23:31~23:33 KST. 코드 커밋 이 커밋(`experiments/q058_xlu_fourth_leg/run.py`).
+- 인터프리터: `/home/rakazo/venv/bin/python` (pandas 3.1.1), `OMP_NUM_THREADS=1`, 실행 2분.
+- 결과 파일: `experiments/q058_xlu_fourth_leg/result.json`, `results.md`.
+- 창: 2004-01-02~2026-11-30 (5,764행). 기준 EQ3T 14.44/−29.98.
+- 판정: **기각**. X1 4등분 15.26/−32.09(f −2.11, ΔCAGR +0.82, p 0.706), X2 금 대체 14.61/−32.91(f −2.93, +0.16, p 0.796),
+  X3 1/6 15.10/−30.86(f −0.87, +0.65, p 0.539). 세 칸 다 반쪽 부호 일치(나쁜 쪽).
+- 사전등록 대비 변경 없음. §3 접는 범위대로 XLU 다리 축을 접는다.
