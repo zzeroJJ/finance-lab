@@ -60,7 +60,7 @@
 | [q054_daily_brake](#q054_daily_brake) | 낙폭 감속을 일별로: ΔMDD ≥ +0.05%p, p < 0.10 (측정, N=2) | 이 커밋 (2026-11-22 13:26) | 실행 중 | [results.md](experiments/q054_daily_brake/results.md) |
 | [q055_walkforward_select](#q055_walkforward_select) | 과거 5년만 보고 매년 책을 다시 고르면 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12 (측정, N=2) | 이 커밋 (2026-11-22 23:57) | 기각 (f −2.22·−40.64) | [results.md](experiments/q055_walkforward_select/results.md) |
 | [q056_walkforward_2008](#q056_walkforward_2008) | 2008년을 표본에 넣어도 선택 절차가 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12, 측정 236개월 (측정, N=2) | 이 커밋 (2026-11-23 23:35) | 기각 (f −2.71·−40.64) | [results.md](experiments/q056_walkforward_2008/results.md) |
-| [q057_execution_timing](#q057_execution_timing) | 세 다리의 집행 시점을 통일하면 곡선이 바뀌는가: f = CAGR(통일) − CAGR(현행), 6칸 (측정, N=6) | 이 커밋 (2026-12-02 22:40) | 진행 중 | TBD |
+| [q057_execution_timing](#q057_execution_timing) | 세 다리의 집행 시점을 통일하면 곡선이 바뀌는가: f = CAGR(통일) − CAGR(현행), 6칸 (측정, N=6) | `e7097bb` (2026-12-02 22:40) | 완료 (문턱 통과·교체 보류) | [results.md](experiments/q057_execution_timing/results.md) |
 
 ---
 
@@ -4235,4 +4235,11 @@ f = CAGR(통일안) − CAGR(현행). 같은 창(2004-01-02~2026-11-30), 같은 
 
 ### 8. 실행 기록 (D-0047)
 
-- 실행: TBD
+- 실행: 2026-12-02 23:05~23:07 KST. 코드 커밋 이 커밋(`experiments/q057_execution_timing/run.py`).
+- 인터프리터: `/home/rakazo/venv/bin/python` (pandas 3.1.1), `OMP_NUM_THREADS=1`, 실행 2분.
+- 결과 파일: `experiments/q057_execution_timing/result.json`, `results.md`.
+- 창: 2004-01-02~2026-11-30 (5,764행). 검산 최대 차이 0.02%p(허용 0.05). C0 12.48/−27.10, EQ3T 14.44/−29.98, LB1 13.55/−29.82 가 커밋 곡선과 일치.
+- 판정: **문턱 통과**. A(전부 당일 종가) C0 +0.55, EQ3T +0.39, LB1 +0.57, dMDD +0.71·+1.34·+1.54, 반쪽 부호 일치, p(f≤0) 0.103.
+  B(전부 익일 종가) EQ3T −0.06, LB1 −0.19 로 문턱 안쪽.
+- 사전등록 대비 변경: §3 의 "정본 교체" 집행을 미뤘다. A 가 MOC 집행을 전제해 YJK 실행 조건이 확인되지 않았고, 그 상태로 곡선을 갈면 보드가 연 0.4~0.6%p 부풀 수 있다.
+  결과 문턱은 그대로 두고 집행만 조건부로 남겼다. 근거는 results.md §4.
