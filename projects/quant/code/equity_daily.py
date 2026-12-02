@@ -103,8 +103,13 @@ def mix_spec(spec: str, book: str) -> dict:
     if not out:
         raise SystemExit("%s: mix spec 이 비었습니다" % book)
     return out
-# q054 결과 §1 의 고정 배율 값. 곡선이 이 값에서 벗어나면 멈춘다.
-CHECK = {"EQ3T": (15.33, -29.98), "LB1": (14.03, -29.82)}
+# 기준 구간(2026-08-31) 값. 집행 규약마다 다르다.
+#   1 = 결정일 다음 거래일 종가 (q054 발표값, 2026-12-02 이전 정본)
+#   0 = 결정일 종가 (MOC, 2026-12-02 이후 정본)
+CHECK = {
+    1: {"EQ3T": (15.33, -29.98), "LB1": (14.03, -29.82)},
+    0: {"EQ3T": (15.72, -28.64), "LB1": (14.61, -28.27)},
+}
 TOL = 0.02
 # q054 가 검증한 창 끝. 창을 늘려도 이 날까지의 구간은 같은 값을 내야 한다.
 ANCHOR = "2026-08-31"
@@ -128,6 +133,10 @@ def _prev_month_end(px: Path) -> str:
 HI = os.environ.get("C0_END") or _prev_month_end(RAW / "sp500_tr_yahoo_1d.csv")
 os.environ["C0_END"] = HI
 os.environ.setdefault("C0_LIVE_TAIL", "1")
+# 집행 시점. q057 이 다리별 불일치를 확인했고, YJK 가 MOC 집행 가능을 확인해
+# 2026-12-02 부터 C0 도 결정일 종가 체결로 통일한다. 기존 규약은 C0_EXE_LAG=1.
+os.environ.setdefault("C0_EXE_LAG", "0")
+EXE_LAG = int(os.environ["C0_EXE_LAG"])
 
 import c0_lib as A  # noqa: E402
 import c0_books as Q6B  # noqa: E402
@@ -163,6 +172,9 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     D0 = pd.DatetimeIndex(b0["m"]["D"])
 
     # B0 · B1 — q037 과 같은 방식(월 목표, 일별 수익, 편도 5bp)
+    # 벤치마크는 기존 규약(결정일 다음 거래일 종가)을 유지한다. 60/40 의 월 리밸런싱
+    # 시점을 하루 옮기면 B1 이 8.11 → 7.82 로 움직여 비교 기준이 바뀐다.
+    os.environ["C0_EXE_LAG"] = "1"
     A.COST_BPS = 0.0
     b0r = A.simulate(Q6B.ASSETS[["SPX"]], pd.DataFrame([{"SPX": 1.0}] * len(D0), index=D0),
                      fin_mode="tb")["r"]
@@ -171,6 +183,8 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
                      fin_mode="tb")["r"]
 
     # C0 · 슬리브 다리 — q054 규약(비용 0, 배율 경로에서 조달)
+    # 여기서부터는 당일 종가 집행(q057 A안, MOC).
+    os.environ["C0_EXE_LAG"] = str(EXE_LAG)
     A.COST_BPS = 0.0
     D = Q54.daily_assets(S.tb_month())
     idx = D["tb"].index
@@ -205,7 +219,7 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     diag["anchor"] = {"date": ANCHOR, "checked": False, "max_abs_diff": None, "books": {}}
     if k >= 0:
         worst = 0.0
-        for nm, ref in CHECK.items():
+        for nm, ref in CHECK.get(EXE_LAG, {}).items():
             cagr, mdd = metrics(legs[nm][:k + 1], tb[:k + 1])
             d = max(abs(cagr - ref[0]), abs(mdd - ref[1]))
             worst = max(worst, d)
@@ -214,8 +228,9 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
             if d > TOL:
                 raise SystemExit(f"{nm} 기준 구간 검산 실패: {cagr}/{mdd} 대 q054"
                                  f" {ref[0]}/{ref[1]}")
-        diag["anchor"]["checked"] = True
-        diag["anchor"]["max_abs_diff"] = round(worst, 2)
+        diag["anchor"]["checked"] = bool(CHECK.get(EXE_LAG))
+        diag["anchor"]["exe_lag"] = EXE_LAG
+        diag["anchor"]["max_abs_diff"] = round(worst, 2) if CHECK.get(EXE_LAG) else None
 
     # 각 열의 첫 행을 1.0 으로 맞춘 누적 자산지수
     out = pd.DataFrame(index=idx)

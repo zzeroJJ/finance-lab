@@ -311,12 +311,15 @@ def simulate(assets: pd.DataFrame, tgt: pd.DataFrame, fin_mode: str = "tb") -> d
     if (pos < 0).any():
         raise ValueError("결정일이 달력에 없다")
     exe = {}
+    # 집행 지연(거래일). 1 = 결정일 다음 거래일 종가(기존 규약), 0 = 결정일 종가.
+    # 보드 곡선은 YJK 가 MOC 집행을 확인한 2026-12-02 부터 0 을 쓴다(q057).
+    exe_lag = int(os.environ.get("C0_EXE_LAG", "1"))
     for p, row in zip(pos, tgt.to_numpy(float)):
         gross = row.sum()
         if gross > MAX_GROSS + 1e-12 or row.min() < -1e-12:
             raise ValueError(f"gross/long 위반 {gross}")
-        if p + 1 < len(idx):
-            exe[p + 1] = row
+        if 0 <= p + exe_lag < len(idx):
+            exe[p + exe_lag] = row
     n, k = A.shape
     h = np.zeros(k)
     r = np.zeros(n)
