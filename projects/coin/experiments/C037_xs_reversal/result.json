@@ -1,0 +1,66 @@
+{
+  "experiment": "C037",
+  "kind": "측정, 등급 없음",
+  "prereg": "9fdf5e8",
+  "panel": {
+    "symbols": 1022,
+    "days": 2526,
+    "lo": "2020-01-02",
+    "hi": "2026-12-01"
+  },
+  "params": {
+    "lookback": 5,
+    "liq_win": 20,
+    "cost": 0.0005,
+    "hac": 20
+  },
+  "ks": {
+    "30": {
+      "cagr": -1.0,
+      "mdd": -1.068494,
+      "calmar": -0.9359,
+      "n": 2500,
+      "mean_daily": -7.9577,
+      "hac_t": -0.9134,
+      "halves": {
+        "mu1_bp": -16.12,
+        "mu2_bp": 0.2046,
+        "same_sign": false
+      },
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false
+      },
+      "all_pass": false,
+      "window": {
+        "lo": "2020-01-28",
+        "hi": "2026-12-01"
+      }
+    },
+    "50": {
+      "cagr": -0.364496,
+      "mdd": -0.991291,
+      "calmar": -0.3677,
+      "n": 2500,
+      "mean_daily": -0.6677,
+      "hac_t": -0.0978,
+      "halves": {
+        "mu1_bp": -5.5335,
+        "mu2_bp": 4.1981,
+        "same_sign": false
+      },
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false
+      },
+      "all_pass": false,
+      "window": {
+        "lo": "2020-01-28",
+        "hi": "2026-12-01"
+      }
+    }
+  },
+  "verdict": "접음"
+}
