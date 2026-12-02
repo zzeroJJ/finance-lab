@@ -1,6 +1,6 @@
 # C036 — 김치 프리미엄 확장이 BTC 다음 구간 수익을 낮추는가
 
-- 사전등록: `projects/coin/prereg.md` §C036, 커밋 `8367f38`
+- 사전등록: `projects/coin/prereg.md` §C036, 커밋 `9acc038`
 - 코드: `download.py`, `measure.py`, 결과 `result.json`
 - 창: 2017-09-25 ~ 2026-12-01, 3,355일 (세 계열 겹침, 창 끝 2026-12-01)
 - 성격: 측정, 등급 없음
