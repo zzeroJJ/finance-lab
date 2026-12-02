@@ -1,0 +1,20 @@
+자료를 새로 받는다 (창 75일)
+선물 종목 658개, 파일 있는 종목 1052개, 처리 1052개
+  100/1052  klines 170행 funding 0행 실패 1 36초
+  200/1052  klines 398행 funding 0행 실패 3 72초
+  300/1052  klines 542행 funding 0행 실패 3 109초
+  400/1052  klines 770행 funding 0행 실패 3 145초
+  500/1052  klines 950행 funding 0행 실패 3 181초
+  600/1052  klines 1126행 funding 0행 실패 3 218초
+  700/1052  klines 1312행 funding 0행 실패 3 254초
+  800/1052  klines 1506행 funding 0행 실패 3 291초
+  900/1052  klines 1724행 funding 0행 실패 4 327초
+  1000/1052  klines 1912행 funding 0행 실패 4 363초
+  klines 2002행, funding 0행, 실패 9회
+  현물 BTC 2행
+  현물 ETH 2행
+  Coinbase BTC 2행
+  난이도 0행
+  ! 재무부 응답 없음. DTB3 는 그대로 둔다(현금 이자만 조금 낡는다)
+  DTB3 0행
+끝 (385초). python run.py --no-fetch 로 이어서 계산한다.
