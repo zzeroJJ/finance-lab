@@ -15,7 +15,8 @@
   5 frontier 책 목록 == equity_daily 열
   6 frontier CAGR·MDD 를 equity_daily 에서 다시 계산해 비교 (허용 2e-4)
   7 equity_daily 끝 날짜와 frontier end 가 같은지
-  8 equity_daily 열마다 끝을 보고 결정일보다 이르면 STALE 로 적는다 (오류 아님, 지연)
+  8 equity_daily 열마다 끝을 보고 결정일보다 이르면 STALE 로 적는다 (오류 아님, 지연).
+    1일 지연은 공표 지연으로 보고 ok 로 남긴다 (DTB3 는 하루 늦게 나온다)
   9 books.csv: 곡선 열·frontier 행·비중 장부가 그 목록과 같은지, 보드 사본이 정본과 같은지
 """
 from __future__ import annotations
@@ -255,14 +256,24 @@ def check(proj: str) -> None:
         e = str(s.index[-1])[:10]
         if e < dec:
             lag.append((c, e, (pd.Timestamp(dec) - pd.Timestamp(e)).days))
-    if not lag:
+    # 1일 지연은 오류가 아니다. 현금 계열(DTB3)은 미 재무부 공표가 하루 늦어 09:05
+    # 실행 시각에 그날 값이 아직 없다. 이걸 NOTE 로 세면 매일 NOTE 하나가 쌓여
+    # 진짜 지연(R0131 4일, C032 31일)이 묻힌다. 1일은 ok 줄로만 남긴다.
+    minor = [x for x in lag if x[2] <= 1]
+    lag = [x for x in lag if x[2] > 1]
+    if not lag and not minor:
         ok(f"모든 곡선 열이 결정일 {dec} 까지 옴 ({len(eqcols)}열)")
-    elif len(lag) == len(eqcols):
+    elif not lag:
+        for c, e, g in minor:
+            ok(f"{c} 곡선 끝 {e}, 결정일 {dec} 보다 {g}일 이르다 (공표 지연 범위, 오류 아님)")
+    elif len(lag) + len(minor) == len(eqcols):
         gap = (pd.Timestamp(dec) - pd.Timestamp(eqend)).days
         note(f"곡선 전체가 {eqend} 에서 끝난다, 결정일 {dec} 보다 {gap}일 이르다 (STALE)")
     else:
         for c, e, g in lag:
             note(f"{c} 곡선 끝 {e} 가 결정일 {dec} 보다 {g}일 이르다 (STALE)")
+        for c, e, g in minor:
+            ok(f"{c} 곡선 끝 {e}, 결정일 {dec} 보다 {g}일 이르다 (공표 지연 범위, 오류 아님)")
 
 
 def main() -> int:
