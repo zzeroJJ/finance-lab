@@ -1,0 +1,130 @@
+{
+  "experiment": "C035",
+  "kind": "측정, 등급 없음",
+  "prereg": "e0800a1",
+  "window": {
+    "lo": "2020-04-24",
+    "hi": "2026-11-20",
+    "n": 2400
+  },
+  "rebal": "월말 목표 복원, 월중 표류",
+  "corr": {
+    "daily": -0.0865,
+    "monthly": 0.076
+  },
+  "base": {
+    "r0131": {
+      "cagr": 0.49585,
+      "mdd": -0.205205,
+      "calmar": 2.4164
+    },
+    "c020": {
+      "cagr": 0.082118,
+      "mdd": -0.047943,
+      "calmar": 1.7128
+    }
+  },
+  "gate": {
+    "delta_min": 0.3,
+    "p_max": 0.1,
+    "mdd_min": -0.15,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261202
+  },
+  "rows": [
+    {
+      "w": 0.1,
+      "cagr": 0.453888,
+      "mdd": -0.178266,
+      "calmar": 2.5461,
+      "delta_calmar": 0.1298,
+      "p_delta_le_0": 0.1402,
+      "half_delta": {
+        "h1": 0.0642,
+        "h2": 0.1216
+      },
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false,
+      "vol": 0.241517
+    },
+    {
+      "w": 0.2,
+      "cagr": 0.411969,
+      "mdd": -0.156866,
+      "calmar": 2.6263,
+      "delta_calmar": 0.2099,
+      "p_delta_le_0": 0.1066,
+      "half_delta": {
+        "h1": 0.1551,
+        "h2": 0.2952
+      },
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false,
+      "vol": 0.215221
+    },
+    {
+      "w": 0.3,
+      "cagr": 0.370129,
+      "mdd": -0.135148,
+      "calmar": 2.7387,
+      "delta_calmar": 0.3223,
+      "p_delta_le_0": 0.082,
+      "half_delta": {
+        "h1": 0.2868,
+        "h2": 0.5526
+      },
+      "pass_": {
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": true
+      },
+      "all_pass": true,
+      "vol": 0.189062
+    },
+    {
+      "w": 0.5,
+      "cagr": 0.286818,
+      "mdd": -0.090319,
+      "calmar": 3.1756,
+      "delta_calmar": 0.7592,
+      "p_delta_le_0": 0.0348,
+      "half_delta": {
+        "h1": 0.8004,
+        "h2": 0.9964
+      },
+      "pass_": {
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": true
+      },
+      "all_pass": true,
+      "vol": 0.137838
+    }
+  ],
+  "hit": [
+    0.3,
+    0.5
+  ],
+  "any_delta_min": [
+    0.3,
+    0.5
+  ],
+  "best": {
+    "w": 0.5,
+    "calmar": 3.1756
+  },
+  "verdict": "채택"
+}
