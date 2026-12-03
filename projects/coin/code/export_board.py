@@ -41,6 +41,8 @@ results/equity_daily.csv 는 책 공통 끝(HI)에서 잘린다. --raw 를 주�
 R0131 은 예외다(2026-12-03). 패널이 커지면 과거 슬리브 구성이 달라져 공표 계열을 다시
 재현하지 못한다(실측 일별 최대 1.6e-3, 누적 2.2%). 그래서 R0131 은 재현이 안 되면 멈추지
 않고, 공표본은 그대로 두고 공표 끝 뒤만 새 계열 수익으로 잇는다. 차이는 경고로 인쇄한다.
+R0131 의 기준점은 OUT/equity_daily.csv 에 이미 나간 그 열의 끝이다. 그 파일이 없으면
+결과 곡선 끝(책 공통 끝)부터 이어 보드에 나간 값을 덮어쓰므로 멈춘다(--allow-reanchor 로만 허용).
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
   연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
@@ -244,7 +246,7 @@ def _check_regression(eq, path):
 SPLICE = ('R0131',)
 
 
-def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
+def extend_equity(eq, raw, tol=1e-5, cash_alt=None, allow_reanchor=False):
     """공통 끝에서 잘린 곡선을 원자료 끝까지 잇는다. C032 는 붙이지 않는다.
 
     HI(measure.py)는 '모든 책이 겹치는 마지막 날'이라 여섯 책이 10-31 에서 끝나면
@@ -270,9 +272,22 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
         pub = out[name].dropna()
         if pub.empty:
             continue
-        if name in SPLICE and prev is not None and name in prev.columns:
-            base = prev[name].dropna()
-            if not base.empty and base.index[-1] > pub.index[-1]:
+        if name in SPLICE:
+            base = (prev[name].dropna()
+                    if (prev is not None and name in prev.columns) else None)
+            if base is None or base.empty:
+                # 기준을 잃으면 결과 곡선 끝(책 공통 끝)부터 새 계열로 이어, 보드에 이미
+                # 나간 값을 조용히 덮어쓴다(실측 11-27 레벨 -0.109%, 일별 최대 16bp).
+                # 로그만 봐서는 정상 경로와 구분되지 않으므로 멈춘다.
+                if not allow_reanchor:
+                    raise SystemExit(
+                        f'{name} 기준이 될 보드 equity_daily.csv 가 없습니다({OUT}). '
+                        f'이대로 잇으면 결과 곡선 끝 {pub.index[-1].date()} 부터 새 계열로 '
+                        f'이어 보드에 이미 나간 값을 덮어쓴다. 보드 파일을 되살리거나, '
+                        f'처음부터 다시 낼 때만 --allow-reanchor 를 준다')
+                print(f'  경고 {name}: 기준 보드본이 없다. 결과 곡선 끝 '
+                      f'{pub.index[-1].date()} 부터 새 계열로 잇는다(공표 이력 덮어씀)')
+            elif base.index[-1] > pub.index[-1]:
                 print(f'  {name} 공표 보드본 {base.index[-1].date()} 기준으로 잇는다'
                       f'(결과 곡선 끝 {pub.index[-1].date()})')
                 pub = base
@@ -296,7 +311,14 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
                                  f'원자료 정의가 바뀐 것이라 곡선을 쓰지 않는다')
         tail = r.loc[r.index > pub.index[-1]]
         if tail.empty:
-            print(f'  {name} 곡선 끝 {pub.index[-1].date()} (원자료도 여기까지)')
+            if name in SPLICE and base is not None and not base.empty:
+                # 새 계열이 보드본보다 앞서지 못한 날(같은 날 두 번 돌림, --series 누락).
+                # 보드에 나간 값을 그대로 두고 역행 경고에 기대지 않는다.
+                print(f'  {name} 새 계열도 {pub.index[-1].date()} 까지라 붙일 행이 없다. '
+                      f'보드본 그대로 둔다')
+                ext_cols[name] = pub
+            else:
+                print(f'  {name} 곡선 끝 {pub.index[-1].date()} (원자료도 여기까지)')
             continue
         ext = pub.iloc[-1] * (1 + tail).cumprod()
         ext_cols[name] = pd.concat([pub, ext])
@@ -361,9 +383,17 @@ def main():
                     help='엔진 cache/raw 폴더. 주면 보드 계열을 원자료 끝까지 잇는다')
     ap.add_argument('--cash-alt', default=None,
                     help='재무부가 빈 날 B1 현금 계열 뒤를 채울 FRED DTB3 추출(겹침 값이 같을 때만)')
+    ap.add_argument('--allow-reanchor', action='store_true',
+                    help='R0131 기준 보드본이 없어도 결과 곡선 끝부터 잇는다(공표 이력 덮어씀)')
     a = ap.parse_args()
     res = Path(a.results).resolve()
     books_list = [b.strip() for b in a.books.split(',')] if a.books else board_books()
+
+    # 쓰기 전에 본다. SPLICE 계열은 보드에 나간 곡선을 기준점으로 쓰므로, 그 파일이
+    # 없으면 절반만 갱신된 보드를 남기지 않고 여기서 멈춘다.
+    if a.raw and not a.allow_reanchor and not (OUT / 'equity_daily.csv').is_file():
+        raise SystemExit(f'{OUT / "equity_daily.csv"} 가 없습니다. R0131 은 이 파일의 끝을 '
+                         f'기준으로만 잇는다. 보드 파일을 되살리거나 --allow-reanchor.')
 
     w0 = load_weights(res / 'weights_latest.csv', books_list)
     if w0.empty:
@@ -396,7 +426,8 @@ def main():
     eq = build_equity(res / 'equity_daily.csv')
     if a.raw:
         print('곡선 연장, 원자료', Path(a.raw).resolve())
-        eq = extend_equity(eq, Path(a.raw).resolve(), cash_alt=a.cash_alt)
+        eq = extend_equity(eq, Path(a.raw).resolve(), cash_alt=a.cash_alt,
+                          allow_reanchor=a.allow_reanchor)
     else:
         print('  --raw 없음: results 곡선 끝에서 그대로 쓴다')
     eq = _check_regression(eq, OUT / 'equity_daily.csv')
