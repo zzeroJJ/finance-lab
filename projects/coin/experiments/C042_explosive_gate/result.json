@@ -1,0 +1,99 @@
+{
+  "experiment": "C042",
+  "kind": "측정, 등급 없음",
+  "window": {
+    "lo": "2020-04-13",
+    "hi": "2026-11-27",
+    "n": 2420
+  },
+  "base": {
+    "r0131": {
+      "cagr": 0.49118840797458874,
+      "mdd": -0.20520463958907176,
+      "n": 2420,
+      "years": 6.626,
+      "calmar": 2.3936515712227937
+    }
+  },
+  "minw": 60,
+  "ramp": 0.5,
+  "thetas": [
+    1.0,
+    1.5,
+    2.0
+  ],
+  "primary": 1.5,
+  "gate": {
+    "delta_min": 0.3,
+    "p_max": 0.1,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261203
+  },
+  "rows": [
+    {
+      "theta": 1.0,
+      "cagr": 0.511089,
+      "mdd": -0.196128,
+      "calmar": 2.6059,
+      "delta_calmar": 0.2122,
+      "p_delta_le_0": 0.2262,
+      "half": {
+        "d1": -0.0054,
+        "d2": 0.6083
+      },
+      "mean_f": 0.0523,
+      "full_days": 73,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false,
+        "d": true
+      },
+      "all_pass": false
+    },
+    {
+      "theta": 1.5,
+      "cagr": 0.496554,
+      "mdd": -0.198544,
+      "calmar": 2.501,
+      "delta_calmar": 0.1073,
+      "p_delta_le_0": 0.3172,
+      "half": {
+        "d1": -0.0548,
+        "d2": 0.4432
+      },
+      "mean_f": 0.0197,
+      "full_days": 23,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false,
+        "d": true
+      },
+      "all_pass": false
+    },
+    {
+      "theta": 2.0,
+      "cagr": 0.490352,
+      "mdd": -0.205205,
+      "calmar": 2.3896,
+      "delta_calmar": -0.0041,
+      "p_delta_le_0": 0.4906,
+      "half": {
+        "d1": -0.0131,
+        "d2": 0.0046
+      },
+      "mean_f": 0.0064,
+      "full_days": 11,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false,
+        "d": false
+      },
+      "all_pass": false
+    }
+  ],
+  "verdict": "미확정"
+}
