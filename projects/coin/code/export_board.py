@@ -201,15 +201,17 @@ def _r0131_returns(raw):
 
 
 def _check_regression(eq, path):
-    """이전에 내보낸 곡선과 비교해 역행과 값 변경을 알린다(쓰기를 막지는 않는다).
+    """이전에 내보낸 곡선과 비교해 역행을 되돌리고 값 변경을 알린다.
 
-    --cash-alt 는 재무부 계열 뒤에만 덧붙이므로 원칙적으로 끝이 줄지 않는다. 다만
-    재무부가 늦게 행을 채우면 겹침 값이 FRED 와 달라 보충이 거부되고, 그날부터
-    보드 값이 다시 계산된다. 그 경우를 놓치지 않으려고 내보내기 전에 확인한다.
+    보드에 한 번 나간 점은 줄이지 않는다. 곡선 끝이 뒤로 가면(자료 수신 실패,
+    --cash-alt 누락 등) 그 열은 이전 파일의 값을 그대로 살려 두고 경고만 남긴다.
+    값이 바뀌는 것(재무부가 늦게 행을 채워 FRED 보충이 거부되는 경우 등)은
+    막지 않고 경고한다. 되돌리면 보정 자체가 사라지기 때문이다.
     """
     if not Path(path).is_file():
-        return
+        return eq
     old = pd.read_csv(path, index_col=0, parse_dates=True)
+    fixed = []
     for c in eq.columns:
         if c not in old.columns:
             continue
@@ -217,12 +219,22 @@ def _check_regression(eq, path):
         if not len(a_) or not len(b_):
             continue
         if b_.index[-1] < a_.index[-1]:
-            print(f'  경고 {c}: 곡선 끝이 뒤로 갔다 {a_.index[-1].date()} -> {b_.index[-1].date()}')
+            keep = a_.loc[a_.index > b_.index[-1]]
+            print(f'  경고 {c}: 곡선 끝이 뒤로 갔다 {a_.index[-1].date()} -> {b_.index[-1].date()}. '
+                  f'이전 값 {len(keep)}행을 살린다(줄이지 않는다)')
+            eq[c] = eq[c].reindex(eq.index.union(keep.index))
+            eq.loc[keep.index, c] = keep.values
+            fixed.append(c)
+            b_ = eq[c].dropna()
         both = a_.index.intersection(b_.index)
         if len(both):
             gap = float((a_.loc[both] - b_.loc[both]).abs().max())
             if gap > 1e-6:
                 print(f'  경고 {c}: 겹치는 {len(both)}행 값이 바뀐다(최대 {gap:.3g})')
+    if fixed:
+        eq = eq.sort_index()
+        eq.index.name = 'date'
+    return eq
 
 
 def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
@@ -363,7 +375,7 @@ def main():
         eq = extend_equity(eq, Path(a.raw).resolve(), cash_alt=a.cash_alt)
     else:
         print('  --raw 없음: results 곡선 끝에서 그대로 쓴다')
-    _check_regression(eq, OUT / 'equity_daily.csv')
+    eq = _check_regression(eq, OUT / 'equity_daily.csv')
     eq.to_csv(OUT / 'equity_daily.csv', float_format='%.6f')
     print('equity_daily.csv', eq.index.min().date(), '~', eq.index.max().date(),
           len(eq), '행  열', list(eq.columns))
