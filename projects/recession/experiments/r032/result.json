@@ -1,0 +1,49 @@
+{
+  "experiment": "r032",
+  "tau": 0.9,
+  "origin_start": "1993-01",
+  "origin_end": "2024-09",
+  "n_origins": 381,
+  "n_origins_planned": 381,
+  "train_min": 240,
+  "train_max": 620,
+  "sample_start": "1973-01",
+  "sample_end": "2025-09",
+  "window_end_target": "2026-09",
+  "y_mean_eval": 10.452253982405976,
+  "y_q90_eval": 22.302839002655094,
+  "pinball_M0": 2.0361695200450707,
+  "pinball_M1": 1.99625620428309,
+  "pinball_M2": 1.9531238467125633,
+  "pinball_M3": 1.7717315045454658,
+  "f": 0.09287293402945818,
+  "f0": 0.12987033392669167,
+  "f2": 0.040785245292675354,
+  "boot": {
+    "block": 18,
+    "reps": 2000,
+    "seed": 303203,
+    "p": 0.1215,
+    "q05": -0.036915410271331855,
+    "q50": 0.09762397190991161
+  },
+  "halves_f": [
+    0.11294929670574061,
+    0.05558451507275597
+  ],
+  "halves_f0": [
+    0.11472047776276728,
+    0.1550941443290068
+  ],
+  "half_split_month": "2008-11",
+  "coverage_M1": 0.8740157480314961,
+  "coverage_M2": 0.8713910761154856,
+  "coverage_M3": 0.8398950131233596,
+  "conditions": {
+    "f_positive": true,
+    "boot_p_below_05": false,
+    "halves_positive": true,
+    "f0_positive": true
+  },
+  "verdict": "미확정"
+}
