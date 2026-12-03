@@ -160,13 +160,36 @@ def _spot_returns(raw, fname):
     return d['close'].astype(float).sort_index().pct_change()
 
 
-def _cash_returns(raw):
-    """measure.py cash_series 와 같은 식. DTB3 는 연율이라 365 로 나눈다."""
+def _cash_returns(raw, alt=None):
+    """measure.py cash_series 와 같은 식. DTB3 는 연율이라 365 로 나눈다.
+
+    재무부 CSV(cash_DTB3.csv)는 fetch.py 의 sync_dtb3 하나로만 늘어나서, 재무부가
+    응답하지 않은 날은 현금 이자가 하루 이틀 낡는다. alt(FRED DTB3 추출)가 있으면
+    뒤에 빈 날만 그 계열로 채운다. 같은 계열인지 겹치는 날 값을 그대로 비교해
+    확인하고(1e-9), 하나라도 다르면 채우지 않는다.
+    """
     d = pd.read_csv(raw / 'cash_DTB3.csv')
     d.columns = ['date', 'dtb3']
     d['date'] = pd.to_datetime(d['date'])
     t = d.set_index('date')['dtb3'].astype(float) / 100.0
-    t = t.reindex(pd.date_range(t.index.min(), d['date'].max(), freq='D')).ffill()
+    if alt is not None and Path(alt).is_file():
+        a = pd.read_csv(alt)
+        a.columns = ['date', 'dtb3']
+        a['date'] = pd.to_datetime(a['date'])
+        a = a.set_index('date')['dtb3'].astype(float) / 100.0
+        both = t.index.intersection(a.index)
+        gap = float((t.loc[both] - a.loc[both]).abs().max()) if len(both) else None
+        if gap is None or gap > 1e-9:
+            print(f'  B1 보충 안 함: {Path(alt).name} 값이 겹침에서 다르다(최대 {gap})')
+        else:
+            add = a.loc[a.index > t.index.max()]
+            if len(add):
+                print(f'  B1 현금 계열 {t.index.max().date()} -> {add.index.max().date()}'
+                      f'  {Path(alt).name} {len(add)}행 보충(겹침 {len(both)}행 값 차이 {gap:.0e})')
+                t = pd.concat([t, add])
+            else:
+                print(f'  B1 현금 계열 {t.index.max().date()} (보충할 날 없음)')
+    t = t.reindex(pd.date_range(t.index.min(), t.index.max(), freq='D')).ffill()
     return t / 365.0
 
 
@@ -177,7 +200,7 @@ def _r0131_returns(raw):
     return d.iloc[:, 0].astype(float).sort_index()
 
 
-def extend_equity(eq, raw, tol=1e-5):
+def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
     """공통 끝에서 잘린 곡선을 원자료 끝까지 잇는다. C032 는 붙이지 않는다.
 
     HI(measure.py)는 '모든 책이 겹치는 마지막 날'이라 여섯 책이 10-31 에서 끝나면
@@ -189,7 +212,7 @@ def extend_equity(eq, raw, tol=1e-5):
     """
     rets = {'B0': _spot_returns(raw, 'spot_btcusdt_binance_1d.csv'),
             'B2': _spot_returns(raw, 'spot_ethusdt_binance_1d.csv'),
-            'B1': _cash_returns(raw),
+            'B1': _cash_returns(raw, cash_alt),
             'R0131': _r0131_returns(raw)}
     out = eq.copy()
     ext_cols = {}
@@ -275,6 +298,8 @@ def main():
                     help='weights_monthly.csv 는 건드리지 않는다')
     ap.add_argument('--raw', default=None,
                     help='엔진 cache/raw 폴더. 주면 보드 계열을 원자료 끝까지 잇는다')
+    ap.add_argument('--cash-alt', default=None,
+                    help='재무부가 빈 날 B1 현금 계열 뒤를 채울 FRED DTB3 추출(겹침 값이 같을 때만)')
     a = ap.parse_args()
     res = Path(a.results).resolve()
     books_list = [b.strip() for b in a.books.split(',')] if a.books else board_books()
@@ -310,7 +335,7 @@ def main():
     eq = build_equity(res / 'equity_daily.csv')
     if a.raw:
         print('곡선 연장, 원자료', Path(a.raw).resolve())
-        eq = extend_equity(eq, Path(a.raw).resolve())
+        eq = extend_equity(eq, Path(a.raw).resolve(), cash_alt=a.cash_alt)
     else:
         print('  --raw 없음: results 곡선 끝에서 그대로 쓴다')
     eq.to_csv(OUT / 'equity_daily.csv', float_format='%.6f')
