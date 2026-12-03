@@ -66,7 +66,7 @@
 | [q060_ey_branch](#q060_ey_branch) | EY 1.5배 분기는 낙폭을 1.0%p 이상 얕게 만드는가: EY 끔·1.25·1.75 세 판 (측정, N=3) | 이 커밋 (2026-12-03 22:3x) | 실행 중 | [results.md](experiments/q060_ey_branch/results.md) |
 | [q061_phase_audit](#q061_phase_audit) | 월말 결정일은 다른 위상보다 우월한가: 거래일 오프셋 11개 격자 (측정, N=11) | 이 커밋 (2026-12-03 22:5x) | 실행 중 | [results.md](experiments/q061_phase_audit/results.md) |
 | [q062_leg_invvol](#q062_leg_invvol) | EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가: 36·12개월·상한판 (측정, N=3) | 이 커밋 (2026-12-03 22:5x) | 기각 | [results.md](experiments/q062_leg_invvol/results.md) |
-| [q063_tsmom_gross](#q063_tsmom_gross) | T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가: k=2·동적 k·변동성목표 (측정, N=3) | 이 커밋 (2026-12-03 23:2x) | 실행 중 | [results.md](experiments/q063_tsmom_gross/results.md) |
+| [q063_tsmom_gross](#q063_tsmom_gross) | T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가: k=2·동적 k·변동성목표 (측정, N=3) | 이 커밋 (2026-12-03 23:2x) | 기각 | [results.md](experiments/q063_tsmom_gross/results.md) |
 
 ---
 
@@ -4549,5 +4549,5 @@ N = 3. k=2 고정, 동적 k(36개월), 변동성 목표 8%.
 
 ### 7. 결과 기록 칸
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-03 q063_tsmom_gross 커밋.
+- 채택/기각: 기각. 기준 EQ3T 14.83/−28.64 대 k=2 16.80/−31.30(f +1.97, ΔMDD −2.66), 동적 k 16.22/−31.11(+1.39, −2.47), 변동성 목표 8% 17.87/−33.76(+3.04, −5.12). CAGR 문턱(+1.0%p)은 셋 다 통과하고 p(f*<=0) 0.000·반쪽 부호 일치이나, 낙폭 문턱(−2.0%p)에서 셋 다 미달. Calmar 0.518 → 0.537·0.521·0.529. T 노출 축 닫음.
