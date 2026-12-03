@@ -71,9 +71,9 @@
 | [q065_lev_oos](#q065_lev_oos) | 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가: 양방향 검증 (측정, N=6) | 이 커밋 (2026-12-04 00:0x) | 채택 | [results.md](experiments/q065_lev_oos/results.md) |
 | [q066_mix_grid](#q066_mix_grid) | 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가: 5% 격자 231개 (측정, N=231) | 이 커밋 (2026-12-04 00:3x) | 지배 없음 | [results.md](experiments/q066_mix_grid/results.md) |
 | [q067_mix_riskmatched](#q067_mix_riskmatched) | 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가: 231 조합 × 배율 격자 (측정, N=231) | 이 커밋 (2026-12-04 00:5x) | 우월 조합 있음 | [results.md](experiments/q067_mix_riskmatched/results.md) |
-| [q068_gold_continuous](#q068_gold_continuous) | 금 다리를 연속 노출로 바꾸면 Calmar가 오르는가: 변동성목표·평활·히스테리시스 (측정, N=3) | 이 커밋 (2026-12-04 01:1x) | 실행 중 | [results.md](experiments/q068_gold_continuous/results.md) |
-| [q069_c0_sma](#q069_c0_sma) | C0의 추세 기간을 바꾸면 Calmar가 오르는가: 6·9·15·18·24개월 (측정, N=5) | 이 커밋 (2026-12-04 01:2x) | 실행 중 | [results.md](experiments/q069_c0_sma/results.md) |
-| [q070_top_mix](#q070_top_mix) | 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3은 무엇인가: 231 조합 (측정, N=231) | 이 커밋 (2026-12-04 01:3x) | 실행 중 | [results.md](experiments/q070_top_mix/results.md) |
+| [q068_gold_continuous](#q068_gold_continuous) | 금 다리를 연속 노출로 바꾸면 Calmar가 오르는가: 변동성목표·평활·히스테리시스 (측정, N=3) | 이 커밋 (2026-12-04 01:1x) | 채택 G1 | [results.md](experiments/q068_gold_continuous/results.md) |
+| [q069_c0_sma](#q069_c0_sma) | C0의 추세 기간을 바꾸면 Calmar가 오르는가: 6·9·15·18·24개월 (측정, N=5) | 이 커밋 (2026-12-04 01:2x) | 기각 | [results.md](experiments/q069_c0_sma/results.md) |
+| [q070_top_mix](#q070_top_mix) | 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3은 무엇인가: 231 조합 (측정, N=231) | 이 커밋 (2026-12-04 01:3x) | 측정 | [results.md](experiments/q070_top_mix/results.md) |
 
 ---
 
@@ -4814,8 +4814,8 @@ N = 3(G1·G2·G3). 셋이 서로 닮아 유효 시험 수는 1로 본다. 다중
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-04 q068_gold_continuous 커밋.
+- 채택/기각: 채택 G1. G0 8.98/−34.29(Calmar 0.262) 대 G1 7.01/−20.48(0.342, f +0.080, p 0.074, 반쪽 +0.019·+0.088). G2·G3 미달.
 
 ## q069_c0_sma — C0의 추세 기간을 바꾸면 Calmar가 오르는가 (측정, N=5)
 
@@ -4862,8 +4862,8 @@ N = 5. 다섯 기간이 서로 닮아 유효 시험 수는 1로 본다. 다중�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-04 q069_c0_sma 커밋.
+- 채택/기각: 기각. L12 13.02/−26.39(0.493) 유지. L9 만 f +0.026 이나 p 0.169·반쪽 갈림, 나머지 음수.
 
 ## q070_top_mix — 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3은 무엇인가 (측정, N=231)
 
@@ -4909,5 +4909,5 @@ N = 231. 판정이 아니라 순위 기록이므로 다중검정 보정을 하�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-04 q070_top_mix 커밋.
+- 채택/기각: 측정. CAGR 상위 3은 C0 몰빵(20.93/−50.10 등), Calmar 상위 3은 T 0.65~0.75(9.80~10.66, Calmar 0.636).

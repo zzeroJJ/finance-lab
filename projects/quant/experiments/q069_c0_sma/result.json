@@ -1,0 +1,72 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "days": 5764,
+  "thr": 0.02,
+  "alpha": 0.1,
+  "base": {
+    "cagr": 13.02,
+    "mdd": -26.39,
+    "calmar": 0.493
+  },
+  "bands": {
+    "L6": {
+      "cagr": 12.31,
+      "mdd": -27.03,
+      "calmar": 0.455,
+      "f": -0.0379,
+      "p_f_le0": 0.458,
+      "h1_f": 0.3838,
+      "h2_f": -0.0765,
+      "half_same_sign": false,
+      "pass": false
+    },
+    "L9": {
+      "cagr": 13.7,
+      "mdd": -26.39,
+      "calmar": 0.519,
+      "f": 0.0259,
+      "p_f_le0": 0.169,
+      "h1_f": 0.4295,
+      "h2_f": -0.0407,
+      "half_same_sign": false,
+      "pass": false
+    },
+    "L15": {
+      "cagr": 12.1,
+      "mdd": -33.79,
+      "calmar": 0.358,
+      "f": -0.1352,
+      "p_f_le0": 0.819,
+      "h1_f": -0.045,
+      "h2_f": -0.1271,
+      "half_same_sign": true,
+      "pass": false
+    },
+    "L18": {
+      "cagr": 12.76,
+      "mdd": -33.79,
+      "calmar": 0.378,
+      "f": -0.1158,
+      "p_f_le0": 0.775,
+      "h1_f": 0.0364,
+      "h2_f": -0.1258,
+      "half_same_sign": false,
+      "pass": false
+    },
+    "L24": {
+      "cagr": 11.32,
+      "mdd": -33.79,
+      "calmar": 0.335,
+      "f": -0.1583,
+      "p_f_le0": 0.949,
+      "h1_f": 0.0074,
+      "h2_f": -0.1915,
+      "half_same_sign": false,
+      "pass": false
+    }
+  },
+  "verdict": "기각"
+}
