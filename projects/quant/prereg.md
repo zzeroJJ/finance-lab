@@ -62,7 +62,7 @@
 | [q056_walkforward_2008](#q056_walkforward_2008) | 2008년을 표본에 넣어도 선택 절차가 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12, 측정 236개월 (측정, N=2) | 이 커밋 (2026-11-23 23:35) | 기각 (f −2.71·−40.64) | [results.md](experiments/q056_walkforward_2008/results.md) |
 | [q057_execution_timing](#q057_execution_timing) | 세 다리의 집행 시점을 통일하면 곡선이 바뀌는가: f = CAGR(통일) − CAGR(현행), 6칸 (측정, N=6) | `e7097bb` (2026-12-02 22:40) | 완료 (문턱 통과·교체 보류) | [results.md](experiments/q057_execution_timing/results.md) |
 | [q058_xlu_fourth_leg](#q058_xlu_fourth_leg) | XLU를 네 번째 다리로 넣으면 낙폭이 줄어드는가: f = ΔMDD, 변형 3 (측정, N=3) | `a11b57b` (2026-12-02 23:20) | 완료 (기각·다리 축 접음) | [results.md](experiments/q058_xlu_fourth_leg/results.md) |
-| [q059_sector_rotation](#q059_sector_rotation) | 섹터 로테이션을 C0의 주식 다리에 넣으면 낙폭이 2.0%p 이상 얕아지는가: f = ΔMDD, 변형 3 (측정, N=3) | 이 커밋 (2026-12-03 00:3x) | 진행 중 | - |
+| [q059_sector_rotation](#q059_sector_rotation) | 섹터 로테이션을 C0의 주식 다리에 넣으면 낙폭이 2.0%p 이상 얕아지는가: f = ΔMDD, 변형 3 (측정, N=3) | `ba11cee` (2026-12-03 00:3x) | 완료 (기각·Aa2 축 접음) | [results.md](experiments/q059_sector_rotation/results.md) |
 
 ---
 
