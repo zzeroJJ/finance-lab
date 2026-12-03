@@ -23,42 +23,42 @@ datasets:
   - id: btcusdt_binance_spot_1d
     source: "Binance 현물 BTCUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/btcusdt_binance_1d.csv
-    sha256: "dfb55fd590d69756f3e8a1f2588e254ed8a76a5c373bf48071c9cfd2ecee4d71"
+    sha256: "2c88ea60de290c4496551632a86b1cb87fb1ce96871ab4ff47901bd2661fbfae"
     period_start: 2017-08-17
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: UTC
     notes: "OHLCV, UTC 00:00 마감 봉, 종가는 조정 없음(현물). 2026-11-12 수집."
   - id: ethusdt_binance_spot_1d
     source: "Binance 현물 ETHUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/ethusdt_binance_1d.csv
-    sha256: "a9e029a21cff865e55a8f97bf67837ce3bc3625eb4c7d1d61a610f05e00fc702"
+    sha256: "07597e82041bc007b087c176c6e3543e0dbbf3750f2e86e3f09f478202e2d149"
     period_start: 2017-08-17
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: UTC
     notes: "OHLCV, UTC 00:00 마감 봉, 조정 없음."
   - id: gold_gcf_yahoo_1d
     source: "Yahoo Finance GC=F (COMEX 금 선물 연속) 일별 종가"
     path: data/raw/gold_gcf_yahoo_1d.csv
-    sha256: "99a3dd8cc5a5707781e5c73d918c0da65e6e4deb7ee92bcc361c992970c4d46f"
+    sha256: "62118a801aac166999b14eab3e4aeeb259f38d38cbb8e1a701af550b02dc8385"
     period_start: 2016-01-04
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     canonical: true
     notes: "종가만 저장. 거래일만 있음. 선물 연속물이라 롤 조정 없음. 2016-01-04 이전 구간은 gold_gcf_yahoo_1d_20261027(2000-08-30~2015-12-31, 소수 1자리)을 쓴다(D-0042 결정 2)."
   - id: btcusdt_funding_binance_um
     source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/btcusdt_funding.csv
-    sha256: "7eca57748cd451eae8e1d1a4dee7f5c011d370ee735f8521883031ea43410634"
+    sha256: "abe659190a5e0b04e6b73975c8e4119c3bd5a43c1f6b45b1bbe1e56c16a414d9"
     period_start: 2019-09-10
-    period_end: 2026-12-02 00:00:00.000
+    period_end: 2026-12-03 00:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: ethusdt_funding_binance_um
     source: "Binance UM ETHUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/ethusdt_funding.csv
-    sha256: "7b090d45473e355f4db00614a2a800e44790c5edaba168cd7ed0f2d1b2a613f7"
+    sha256: "a6843cb74e9faa5e790a5b8df9fb7bb803d95cf3972cd258d566fc7b5512f221"
     period_start: 2019-11-27
-    period_end: 2026-12-02 00:00:00.000
+    period_end: 2026-12-03 00:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: aave_usdt_apy_1d
@@ -104,17 +104,17 @@ datasets:
   - id: dtb3_fred
     source: "FRED DTB3 (3개월 미국 T-bill 이자율, 연율 %)"
     path: data/raw/dtb3_fred.csv
-    sha256: "48f07e4924504a6d67bcf0cbe25f7ab9ebcbf9fbeff785b1a6799a1d8110e88d"
+    sha256: "befc93aeb1b0a9080eebf3fadfed71cf3091c5090eef81499e4aae467fdcafe4"
     period_start: 1954-01-04
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     notes: "관측일 기준. 결측은 빈 칸. 엔진은 일 단위 ffill 후 /100/365."
   - id: dfii10_fred
     source: "FRED DFII10 (10년물 실질금리, TIPS, 연율 %)"
     path: data/raw/dfii10_fred.csv
-    sha256: "65c6fbd6f265f9b75f57ab7ad2dadf151e7c955f8fd8ec8e127baae1b3c45908"
+    sha256: "7bc6fe2911d25fa0bbc754cb7f9dcf31c4ffc4daf4a047f705876b0272be41c4"
     period_start: 2003-01-02
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     notes: "관측일 기준, 결측은 빈 칸. R0266/R0279의 실질금리 21일선 조건에 쓰인다. 2026-11-14 fredgraph.csv로 수집."
   - id: btc_difficulty_blockchain
@@ -146,9 +146,9 @@ datasets:
   - id: fred_dgs10
     source: "FRED / 10-Year Treasury Constant Maturity Rate (DGS10)"
     path: data/raw/DGS10.csv
-    sha256: "ac093c3820099b3a11c1cc5a0ea732331fe4abddd66d73add7afccff085fec0b"
+    sha256: "2a420ab10e9defd8d6f1be60a5bb74fabaaa243acb416d78feedde393fdecc83"
     period_start: 1962-01-02
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     notes: "일별, 퍼센트, 결측은 '.'. 시장 금리라 개정 없음. 2026-11-12 FRED 그래프 CSV(API 키 없음)로 받음"
   - id: dtb3_fred_graphcsv
@@ -239,18 +239,18 @@ datasets:
   - id: t10y2y_fred
     source: "FRED / T10Y2Y (fredgraph.csv, API 키 없음)"
     path: data/raw/t10y2y_fred.csv
-    sha256: "6f28ab883c03aa2f216bd786c116348a7d07b273e7b75cf4e63b6cd57fcd89c8"
+    sha256: "fa180641e603c5a71f16b61b0e43484af88c87ee6e9043a5cafc9cf9487a4481"
     period_start: 1976-06-01
-    period_end: 2026-11-30
+    period_end: 2026-12-02
     timezone: America/New_York
     notes: "10년-2년 국채 스프레드. 2026-11-12 수집."
 
   - id: baa10y_fred
     source: "FRED / BAA10Y (fredgraph.csv, API 키 없음)"
     path: data/raw/baa10y_fred.csv
-    sha256: "77a0b2e3917eef4d47325539d34d1e3a9cf79b133fab2c78aaa45701278847bb"
+    sha256: "7aee184685dfb7c52a8e4e231451acd42a8aaa49c3d1b64cc2ed76a75df1ec8c"
     period_start: 1986-01-02
-    period_end: 2026-11-27
+    period_end: 2026-12-01
     timezone: America/New_York
     notes: "무디스 Baa 회사채 - 10년 국채 스프레드. 2026-11-12 수집."
 
@@ -274,9 +274,9 @@ datasets:
   - id: hy_oas_fred
     source: "FRED / BAMLH0A0HYM2 (fredgraph.csv, API 키 없음)"
     path: data/raw/hy_oas_fred.csv
-    sha256: "3374f32c62def18e78093e5e5d3c2e88ab76470b1900c8eab65560ea403bbdb0"
+    sha256: "5429086697f37be48eed4ce9a47695357cc55a429a590eb95c5ed063c1cb31ea"
     period_start: 2023-11-13
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     notes: "미국 하이일드 OAS (ICE BofA). FRED가 2026-04부터 이 계열 관측을 최근 3년으로 제한한다. ALFRED 빈티지도 2023-11-14 이후만 남아 있어 관측 시작을 그 앞으로 지정하면 폼이 거부된다(2026-11-16 확인). 그래서 API 키를 받아도 전 기간은 못 받는다. 2023-11-14 이전 신용 축은 baa10y_fred(1986-01-02~) 또는 nfcicredit_fred_w(1971-01-08~)를 쓴다. 2026-11-12 수집."
 
@@ -292,18 +292,18 @@ datasets:
   - id: dgs2_fred
     source: "FRED / DGS2 (fredgraph.csv, API 키 없음)"
     path: data/raw/dgs2_fred.csv
-    sha256: "a618334e815f26dc001a827c0ed3ebea2ef771be00bdd1662082eedec42e5616"
+    sha256: "a438d875982ae43796163de5a29c115bedc86bcabdddd146ccbb8c81e468eaa8"
     period_start: 1976-06-01
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     notes: "2년 국채 금리. 2026-11-12 수집."
 
   - id: sp500_yahoo_1d
     source: "Yahoo Finance chart API / ^GSPC (interval=1d, 조정 없음 close + adjclose)"
     path: data/raw/sp500_yahoo_1d.csv
-    sha256: "5814ffddf879779579d92be214c7c7e8108eec91cefdd301fd2665226a603d8c"
+    sha256: "d7197d2aedce2d19567369bb429ebef076f24eae8c0324d0a7bb8ba64fc35b1f"
     period_start: 1970-01-02
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     canonical: true
     notes: "S&P 500 지수 일별 OHLC. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 14,339행 전부 close와 같은 값). 그래서 이 파일에는 배당 정보가 없고 총수익률을 낼 수 없다. 필요하면 S&P 총수익 지수를 따로 받는다. 2026-11-12 수집."
@@ -311,27 +311,27 @@ datasets:
   - id: nasdaq_comp_yahoo_1d
     source: "Yahoo Finance chart API / ^IXIC (interval=1d, 조정 없음 close + adjclose)"
     path: data/raw/nasdaq_comp_yahoo_1d.csv
-    sha256: "afa5ec2e3b36dcc0e4ab320adfc9a688ee5ac375e5f2fffc07e1b588bddd2761"
+    sha256: "f54332e50f59ec517da07f550bd8708b3166a692bc7d92438c86c54d729e02cf"
     period_start: 1971-02-05
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     notes: "NASDAQ 종합 지수 일별 OHLC. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 14,061행 전부 close와 같은 값). 배당 정보 없음. 2026-11-12 수집."
 
   - id: vix_yahoo_1d
     source: "Yahoo Finance chart API / ^VIX (interval=1d, 조정 없음 close + adjclose)"
     path: data/raw/vix_yahoo_1d.csv
-    sha256: "25102ac6bee809e11da65fdf52a5968912d3825006082ea70ba8cc57ae1e964f"
+    sha256: "7fecf25b85bb3f60ea4eae0a7526b012f3d75954ef3d4ebf22d5795fce06e45f"
     period_start: 1990-01-02
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     notes: "CBOE 변동성 지수 일별 종가. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 9,287행 전부 close와 같은 값). 배당 정보 없음. 2026-11-12 수집."
 
   - id: russell2000_yahoo_1d
     source: "Yahoo Finance chart API / ^RUT (interval=1d, 조정 없음 close + adjclose)"
     path: data/raw/russell2000_yahoo_1d.csv
-    sha256: "3d87d7881e66db92eb51897466e5897c9b474a6a7d59e659d830bbd9267eec12"
+    sha256: "49da8eadb5f06ca05677be937ab49a77903564aa10591087413baa1cc8412d1c"
     period_start: 1987-09-10
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     notes: "Russell 2000 지수 일별 OHLC. 거래일만. adjclose는 close의 복제다(지수라 배당 조정이 없다. 9,869행 전부 close와 같은 값). 배당 정보 없음. 2026-11-12 수집."
 
@@ -472,45 +472,45 @@ datasets:
   - id: spy_yahoo_1d
     source: "Yahoo Finance SPY 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
     path: data/raw/spy_yahoo_1d.csv
-    sha256: "5c8ac6c2b6c099593829dfa8d3c9641d24310409b4b6b245ad428f34fbec3142"
+    sha256: "36244a23c1626e2812d42ca448a73ab798726aeb8635e80bd61fd72c5e9edb90"
     period_start: 1993-01-29
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     canonical: true
     notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 8,506(1993-01-29~2026-11-12), 중복 날짜 0, 빈 값 0. 배당·분할 조정은 adjclose 열에만 있고 close는 미조정이다. Yahoo adjclose는 마지막 종가를 close와 같게 두는 후방조정이라 마지막 분배 이후 40행(2026-09-18~2026-11-12)만 adjclose == close다. SPY는 ETF 가격이라 ^GSPC 지수(sp500_yahoo_1d)와 다른 계열이고 수준도 다르다. 지수는 가격지수이고 SPY 조정본은 배당을 재투자한 값이라 두 파일의 수익률을 같은 계열로 섞으면 안 된다. 2026-11-13 수집. 옛 /tmp 원본과 같은 파일이 아니므로 재현이 아니라 새 빈티지다."
   - id: gld_yahoo_1d
     source: "Yahoo Finance GLD 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
     path: data/raw/gld_yahoo_1d.csv
-    sha256: "f55eef415e10f6ef0a9a5668d302c031a81c10482bec14ac5ade52086011807b"
+    sha256: "c1d74257052ddb1e69da75c31a82f2dd6c6184f34648d98befabf9b382f40ff2"
     period_start: 2004-11-18
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     canonical: true
     notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 5,531(2004-11-18~2026-11-12), 중복 날짜 0, 빈 값 0. adjclose가 전 행 close와 같다(5,531행). 조정 계수가 22년 구간 내내 1이라는 뜻이고, 분배가 있었다면 뒤쪽 행에서 adjclose가 close보다 작아졌어야 한다. 그래서 이 파일의 수익률에는 따로 더할 배당이 없다. 2026-11-13 수집. 새 빈티지(옛 /tmp 원본과 다른 파일)."
   - id: tlt_yahoo_1d
     source: "Yahoo Finance TLT 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
     path: data/raw/tlt_yahoo_1d.csv
-    sha256: "f883506724359491962a7b658efc99f236934100432b0c084bcd9b0c636b3346"
+    sha256: "0c344869625d596132a67824a193d82b2c293964e4a5c55de9cabc5f4763f64a"
     period_start: 2002-07-30
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     canonical: true
     notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 6,113(2002-07-30~2026-11-12), 중복 날짜 0, 빈 값 0. 월분배 조정은 adjclose 열에만 있고 close는 미조정이다. 후방조정이라 마지막 분배 이후 9행(2026-11-02~2026-11-12)만 adjclose == close이고 나머지 6,104행은 adjclose가 더 작다. 2026-11-13 수집. 새 빈티지."
   - id: ief_yahoo_1d
     source: "Yahoo Finance IEF 일별 OHLCV (chart API v8, period1=0, interval=1d, includeAdjustedClose=true)"
     path: data/raw/ief_yahoo_1d.csv
-    sha256: "3d7f649e44f229de1b75ba19858212f123b842f3a571cebb84db52e9a985c05c"
+    sha256: "1c2ab00607e2e54d348a127d65c8d941838fea6dfa70ffaeccce58fd4a48e255"
     period_start: 2002-07-30
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     canonical: true
     notes: "헤더 date,open,high,low,close,adjclose,volume, 데이터행 6,113(2002-07-30~2026-11-12), 중복 날짜 0, 빈 값 0. 월분배 조정은 adjclose 열에만 있고 close는 미조정이다. 후방조정이라 마지막 분배 이후 9행(2026-11-02~2026-11-12)만 adjclose == close이고 나머지 6,104행은 adjclose가 더 작다. tlt_yahoo_1d와 기간·행수가 같지만 다른 종목이다(7~10년 만기, TLT는 20년 초과). 2026-11-13 수집. 새 빈티지."
   - id: dgs30_fred
     source: "FRED / DGS30 30-Year Treasury Constant Maturity Rate (fredgraph.csv, API 키 없음)"
     path: data/raw/dgs30_fred.csv
-    sha256: "1faf696c926d586c08d33a77167706ae2ea2863e2c2684018c8d32db03664524"
+    sha256: "9e7028d9ef34082e50eae08e7c375326de773eef6549c431860e061aecf60f21"
     period_start: 1977-02-15
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     canonical: true
     notes: "헤더 observation_date,DGS30, 데이터행 12,976(1977-02-15~2026-11-10), 중복 날짜 0, 빈 값 546행. 빈 값 546행은 전부 평일 휴장일이고 주말 행은 한 행도 없다(FRED가 휴장일을 빈칸으로 둔 그대로, '.' 표기는 0행). 값은 연율 퍼센트다. 2026-11-13 수집. dgs2_fred와 같은 방식(FRED 원본 그대로, 재가공 없음)이다."
@@ -583,9 +583,9 @@ datasets:
   - id: slv_yahoo_1d
     source: "Yahoo Finance chart API / SLV (iShares Silver Trust, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-13 수집"
     path: data/raw/slv_yahoo_1d.csv
-    sha256: "ef3a7a9d4e75cde6591f41ef8d7a3687c39d4e1788aba52c16562ecc9df3af66"
+    sha256: "136d9abce2c597a016daa39b809d273f2fedd1dd9ceaff1d80f613e96ebc53ca"
     period_start: 2006-04-28
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     unit: usd
     frequency: daily
@@ -594,9 +594,9 @@ datasets:
   - id: si_f_yahoo_1d
     source: "Yahoo Finance chart API / SI=F (COMEX 은 선물 연속, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-13 수집"
     path: data/raw/si_f_yahoo_1d.csv
-    sha256: "720e0f61603bdfbbefaed8b7d070866053728da0c8a4b48127d3bdbf650c8fdb"
+    sha256: "e9f1bd5d19e21905632f3aba1016281ef3723d9fb20b655e66f40dfb3564eca4"
     period_start: 2000-08-30
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/New_York
     unit: usd_per_oz
     frequency: daily
@@ -605,9 +605,9 @@ datasets:
   - id: sp500_tr_yahoo_1d
     source: "Yahoo Finance chart API v8 / ^SP500TR (S&P500 총수익 지수, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
     path: data/raw/sp500_tr_yahoo_1d.csv
-    sha256: "44b086c0b2157e64e61a03bb4a80eb0d0a956b0a868e9bd2081240ed732dd030"
+    sha256: "a9077522277a9e6973f33d90309c6d8e0b29fbb42228ce1f3ba35c7295c43487"
     period_start: 1988-01-04
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     unit: index_points
     frequency: daily
@@ -723,9 +723,9 @@ datasets:
   - id: btcusd_coinbase_1d
     source: "Coinbase Exchange BTC-USD 일봉 (api.exchange.coinbase.com /products/BTC-USD/candles, granularity=86400). Finance-lab-Manager가 2026-11-14 01:20 KST 수집"
     path: data/raw/btcusd_coinbase_1d.csv
-    sha256: "050d3d6986607685b9773718330742506fb0735daf53978cee2cf93801ff29c3"
+    sha256: "6710a9d17758eda92bada3615da85970e26155d75d9f438d91aac818ef87992d"
     period_start: 2015-07-20
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: UTC
     frequency: daily
     canonical: true
@@ -744,9 +744,9 @@ datasets:
   - id: dxy_yahoo_1d
     source: "Yahoo Finance chart API v8 / DX-Y.NYB (미 달러지수, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
     path: data/raw/dxy_yahoo_1d.csv
-    sha256: "da0caa422a931b36c637763e3852c7832784614d2c7bcd21fd15d584233ed6fc"
+    sha256: "6efb6799eab2ce5201f1c6aae435a0a8ef1981b84804aa5ac2e496d32b3a0688"
     period_start: 1971-01-04
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     unit: index_points
     frequency: daily
@@ -755,9 +755,9 @@ datasets:
   - id: dbc_yahoo_1d
     source: "Yahoo Finance chart API v8 / DBC (Invesco DB Commodity Index Tracking Fund, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
     path: data/raw/dbc_yahoo_1d.csv
-    sha256: "216716b406b48d3f03124e2b134262f67fa982aee91eebf107395cdb71c1f2df"
+    sha256: "68012423b74eb81b2cf363567e267f446d3e6c61b9a890cea4535f2c1820ad53"
     period_start: 2006-02-06
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     unit: usd_per_share
     frequency: daily
@@ -766,9 +766,9 @@ datasets:
   - id: bwx_yahoo_1d
     source: "Yahoo Finance chart API v8 / BWX (SPDR Bloomberg International Treasury Bond ETF, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
     path: data/raw/bwx_yahoo_1d.csv
-    sha256: "57a578ebd860a71f229b5c0c64d6990f63300e96161dc2c59c9439122330bbea"
+    sha256: "48b77c8f4bc8e15fd461a6a59b2dc28f35c9675b586380c2bc41c4e2126e0a56"
     period_start: 2007-10-11
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     unit: usd_per_share
     frequency: daily
@@ -777,9 +777,9 @@ datasets:
   - id: uso_yahoo_1d
     source: "Yahoo Finance chart API v8 / USO (United States Oil Fund, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
     path: data/raw/uso_yahoo_1d.csv
-    sha256: "eb72e183038343cdcd9970c57757587d4d7c9cbad632af78c5fbc0ff4bc7fc11"
+    sha256: "2c4a580d117a4d6f50469077c5066ab51f3baed9a3c35cf07a27a37ed02adc9a"
     period_start: 2006-04-10
-    period_end: 2026-12-01
+    period_end: 2026-12-02
     timezone: America/New_York
     unit: usd_per_share
     frequency: daily
@@ -830,9 +830,9 @@ datasets:
   - id: vxvcls_fred_1d
     source: "FRED / VXVCLS (fredgraph.csv, API 키 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
     path: data/raw/vxvcls_fred_1d.csv
-    sha256: "04ba8d125536eaa3eb4be7f2cd9a305c4da784648bb0424edbd919e64206c30f"
+    sha256: "df53adf9f686ffc3e4b62cef1ce152ec22d4b85b988497217c2de8cbc30d27de"
     period_start: 2007-12-04
-    period_end: 2026-11-30
+    period_end: 2026-12-01
     timezone: America/Chicago
     unit: index_annualized_vol
     frequency: daily
