@@ -1,0 +1,51 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "days": 5764,
+  "thr": 0.5,
+  "alpha": 0.1,
+  "mdd_target": -28.64,
+  "base": {
+    "cagr": 14.83,
+    "mdd": -28.64,
+    "lev": 2.086
+  },
+  "bands": {
+    "k2": {
+      "L_star": 1.92,
+      "cagr": 15.87,
+      "mdd": -28.66,
+      "f": 1.04,
+      "p_f_le0": 0.002,
+      "h1_f": 1.39,
+      "h2_f": 0.72,
+      "half_same_sign": true,
+      "pass": true
+    },
+    "kdyn": {
+      "L_star": 1.94,
+      "cagr": 15.44,
+      "mdd": -28.79,
+      "f": 0.61,
+      "p_f_le0": 0.009,
+      "h1_f": 0.83,
+      "h2_f": 0.4,
+      "half_same_sign": true,
+      "pass": true
+    },
+    "kvol8": {
+      "L_star": 1.78,
+      "cagr": 16.0,
+      "mdd": -28.58,
+      "f": 1.17,
+      "p_f_le0": 0.015,
+      "h1_f": 1.1,
+      "h2_f": 1.24,
+      "half_same_sign": true,
+      "pass": true
+    }
+  },
+  "verdict": "채택 k2,kdyn,kvol8"
+}

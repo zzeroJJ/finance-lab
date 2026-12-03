@@ -67,7 +67,7 @@
 | [q061_phase_audit](#q061_phase_audit) | 월말 결정일은 다른 위상보다 우월한가: 거래일 오프셋 11개 격자 (측정, N=11) | 이 커밋 (2026-12-03 22:5x) | 실행 중 | [results.md](experiments/q061_phase_audit/results.md) |
 | [q062_leg_invvol](#q062_leg_invvol) | EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가: 36·12개월·상한판 (측정, N=3) | 이 커밋 (2026-12-03 22:5x) | 기각 | [results.md](experiments/q062_leg_invvol/results.md) |
 | [q063_tsmom_gross](#q063_tsmom_gross) | T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가: k=2·동적 k·변동성목표 (측정, N=3) | 이 커밋 (2026-12-03 23:2x) | 기각 | [results.md](experiments/q063_tsmom_gross/results.md) |
-| [q064_risk_matched](#q064_risk_matched) | T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가: k 세 판 × L 격자 (측정, N=3) | 이 커밋 (2026-12-03 23:4x) | 실행 중 | [results.md](experiments/q064_risk_matched/results.md) |
+| [q064_risk_matched](#q064_risk_matched) | T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가: k 세 판 × L 격자 (측정, N=3) | 이 커밋 (2026-12-03 23:4x) | 채택 | [results.md](experiments/q064_risk_matched/results.md) |
 
 ---
 
@@ -4602,5 +4602,5 @@ N = 3. k=2, 동적 k, 변동성 목표 8% 각각에서 L* 을 고른다.
 
 ### 7. 결과 기록 칸
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-03 q064_risk_matched 커밋.
+- 채택/기각: 채택. 기준 EQ3T 14.83/−28.64(L 2.086) 대 k=2 15.87/−28.66(L* 1.92, f +1.04, p 0.002), 동적 k 15.44/−28.79(L* 1.94, +0.61, 0.009), 변동성 목표 8% 16.00/−28.58(L* 1.78, +1.17, 0.015). 반쪽 두 창 부호 셋 다 일치. L* 를 표본 안에서 골라 낙관 편향이 있다. 등급 없음(측정), 사양 변경은 YJK 결정.
