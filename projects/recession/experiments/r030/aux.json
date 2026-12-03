@@ -1,0 +1,17 @@
+{
+  "appendix": "r030 판정 밖 분해",
+  "mean_q1": 19.2616504165241,
+  "mean_q2": 19.56535518704948,
+  "coverage_M1": 0.8645357686453576,
+  "coverage_M2": 0.893455098934551,
+  "pinball_M1": 1.9744895711355888,
+  "pinball_M2": 1.8290684740431438,
+  "f_level_held": 0.07042021000982301,
+  "pinball_M2_level_held": 1.8354456008740152,
+  "recenter_target_coverage": 0.893455098934551,
+  "f_recentered": 0.06401478850536757,
+  "pinball_M1_recentered": 1.9546240095617105,
+  "pinball_M2_recentered": 1.829499166982104,
+  "mean_q1_recentered": 20.17527221241721,
+  "mean_q2_recentered": 19.499549312422303
+}
