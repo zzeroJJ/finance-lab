@@ -1,0 +1,96 @@
+{
+  "experiment": "C040",
+  "kind": "측정, 등급 없음",
+  "window": {
+    "lo": "2021-02-03",
+    "hi": "2026-11-21",
+    "n": 2118
+  },
+  "base": {
+    "always_on": {
+      "cagr": 0.06193059629260844,
+      "mdd": -0.04606617143192937,
+      "n": 2118,
+      "years": 5.803,
+      "calmar": 1.3443834025608459
+    }
+  },
+  "theta_grid": [
+    0.06,
+    0.08,
+    0.1
+  ],
+  "ramp": 0.02,
+  "gate": {
+    "delta_min": 0.02,
+    "p_max": 0.1,
+    "mdd_slack": 0.01,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261203
+  },
+  "rows": [
+    {
+      "theta": 0.06,
+      "cagr": 0.059048,
+      "mdd": -0.04353,
+      "calmar": 1.3565,
+      "delta_cagr": -0.002882,
+      "p_delta_le_0": 0.79,
+      "half": {
+        "d1": -0.001387,
+        "d2": -0.003027
+      },
+      "on_days": 973,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": true
+      },
+      "all_pass": false
+    },
+    {
+      "theta": 0.08,
+      "cagr": 0.057973,
+      "mdd": -0.04353,
+      "calmar": 1.3318,
+      "delta_cagr": -0.003958,
+      "p_delta_le_0": 0.673,
+      "half": {
+        "d1": -0.011773,
+        "d2": 0.005036
+      },
+      "on_days": 728,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false,
+        "d": true
+      },
+      "all_pass": false
+    },
+    {
+      "theta": 0.1,
+      "cagr": 0.052299,
+      "mdd": -0.04353,
+      "calmar": 1.2014,
+      "delta_cagr": -0.009632,
+      "p_delta_le_0": 0.8008,
+      "half": {
+        "d1": -0.015968,
+        "d2": -0.002116
+      },
+      "on_days": 518,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": true
+      },
+      "all_pass": false
+    }
+  ],
+  "primary": 0.08,
+  "verdict": "미확정"
+}
