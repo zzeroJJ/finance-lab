@@ -1,0 +1,95 @@
+{
+  "experiment": "C039",
+  "kind": "측정, 등급 없음",
+  "prereg": "TBD",
+  "window": {
+    "lo": "2020-08-12",
+    "hi": "2026-11-30",
+    "n": 2301
+  },
+  "cash": {
+    "cagr": 0.021534
+  },
+  "spread": {
+    "daily_mean": 4.393e-05,
+    "daily_sd": 0.00026942,
+    "annual_mean": 0.016044,
+    "pos_days": 1046
+  },
+  "gate": {
+    "delta_min": 0.02,
+    "p_max": 0.1,
+    "mdd_min": -0.05,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261203,
+    "cost_flip": 0.0008
+  },
+  "rows": [
+    {
+      "L": 1,
+      "cagr": -0.084634,
+      "mdd": -0.427132,
+      "calmar": -0.1981,
+      "delta_cagr": -0.106168,
+      "p_delta_le_0": 1.0,
+      "half": {
+        "d1": -0.095169,
+        "d2": -0.117471
+      },
+      "flips": 828,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false,
+      "vol": 0.009041
+    },
+    {
+      "L": 3,
+      "cagr": -0.037603,
+      "mdd": -0.21613,
+      "calmar": -0.174,
+      "delta_cagr": -0.059137,
+      "p_delta_le_0": 1.0,
+      "half": {
+        "d1": -0.040692,
+        "d2": -0.077551
+      },
+      "flips": 411,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false,
+      "vol": 0.007856
+    },
+    {
+      "L": 7,
+      "cagr": -0.015306,
+      "mdd": -0.110649,
+      "calmar": -0.1383,
+      "delta_cagr": -0.03684,
+      "p_delta_le_0": 1.0,
+      "half": {
+        "d1": -0.013751,
+        "d2": -0.059784
+      },
+      "flips": 209,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false,
+      "vol": 0.006883
+    }
+  ],
+  "primary": 3,
+  "verdict": "미확정"
+}
