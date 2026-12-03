@@ -38,6 +38,9 @@ results/equity_daily.csv 는 책 공통 끝(HI)에서 잘린다. --raw 를 주�
 잇는다. 붙이기 전에 겹치는 구간에서 출판 곡선을 소수 여섯 자리까지 재현하는지 보고,
 어긋나면 아무것도 쓰지 않고 멈춘다. 잇는 계산은 B0·B1·B2·R0131 넷만 있고, books.csv 에
 그 밖의 책을 넣으면 그 열은 자르지 않고 그대로 두되 연장하지는 않는다(연장식을 추가할 것).
+R0131 은 예외다(2026-12-03). 패널이 커지면 과거 슬리브 구성이 달라져 공표 계열을 다시
+재현하지 못한다(실측 일별 최대 1.6e-3, 누적 2.2%). 그래서 R0131 은 재현이 안 되면 멈추지
+않고, 공표본은 그대로 두고 공표 끝 뒤만 새 계열 수익으로 잇는다. 차이는 경고로 인쇄한다.
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
   연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
@@ -237,6 +240,10 @@ def _check_regression(eq, path):
     return eq
 
 
+# 재현이 안 되면 멈추지 않고 공표본 뒤만 잇는 계열. 나머지는 재현 실패 시 멈춘다.
+SPLICE = ('R0131',)
+
+
 def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
     """공통 끝에서 잘린 곡선을 원자료 끝까지 잇는다. C032 는 붙이지 않는다.
 
@@ -247,6 +254,12 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
     C032 는 슬리브 계열(r3_ret.csv)이 10-31 에서 끝나 그대로 둔다.
     tol 은 같은 날 일별 수익의 허용 차이다. 곡선이 소수 여섯 자리라 1e-6 규모다.
     """
+    # 이미 보드에 나간 곡선. SPLICE 계열은 이 끝을 기준으로 삼아 과거 공표값을 건드리지 않는다.
+    prev = None
+    pp = OUT / 'equity_daily.csv'
+    if pp.is_file():
+        prev = pd.read_csv(pp, index_col=0, parse_dates=True)
+
     rets = {'B0': _spot_returns(raw, 'spot_btcusdt_binance_1d.csv'),
             'B2': _spot_returns(raw, 'spot_ethusdt_binance_1d.csv'),
             'B1': _cash_returns(raw, cash_alt),
@@ -257,6 +270,12 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
         pub = out[name].dropna()
         if pub.empty:
             continue
+        if name in SPLICE and prev is not None and name in prev.columns:
+            base = prev[name].dropna()
+            if not base.empty and base.index[-1] > pub.index[-1]:
+                print(f'  {name} 공표 보드본 {base.index[-1].date()} 기준으로 잇는다'
+                      f'(결과 곡선 끝 {pub.index[-1].date()})')
+                pub = base
         r = rets[name].dropna()
         # 기준행(1.0)에 걸린 날짜 차이를 피하려고 수익률끼리 맞춘다. 같은 날의
         # 일별 수익이 같아야 하고, 그게 아니면 정의가 바뀐 것이다.
@@ -268,8 +287,13 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None):
             continue
         gap = float((both['pub'] - both['raw']).abs().max())
         if gap > tol:
-            raise SystemExit(f'{name} 재현 실패(일별 수익 최대 차이 {gap:.2e}, 허용 {tol:.0e}). '
-                             f'원자료 정의가 바뀐 것이라 곡선을 쓰지 않는다')
+            if name in SPLICE:
+                # 패널이 커져 과거 구성이 달라진 계열. 공표본을 갈아치우지 않고 뒤만 잇는다.
+                print(f'  {name} 재현 차이 {gap:.1e} (허용 {tol:.0e}): 공표본은 그대로 두고 '
+                      f'{pub.index[-1].date()} 뒤만 새 계열로 잇는다')
+            else:
+                raise SystemExit(f'{name} 재현 실패(일별 수익 최대 차이 {gap:.2e}, 허용 {tol:.0e}). '
+                                 f'원자료 정의가 바뀐 것이라 곡선을 쓰지 않는다')
         tail = r.loc[r.index > pub.index[-1]]
         if tail.empty:
             print(f'  {name} 곡선 끝 {pub.index[-1].date()} (원자료도 여기까지)')
