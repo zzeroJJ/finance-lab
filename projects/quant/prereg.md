@@ -69,7 +69,7 @@
 | [q063_tsmom_gross](#q063_tsmom_gross) | T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가: k=2·동적 k·변동성목표 (측정, N=3) | 이 커밋 (2026-12-03 23:2x) | 기각 | [results.md](experiments/q063_tsmom_gross/results.md) |
 | [q064_risk_matched](#q064_risk_matched) | T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가: k 세 판 × L 격자 (측정, N=3) | 이 커밋 (2026-12-03 23:4x) | 채택 | [results.md](experiments/q064_risk_matched/results.md) |
 | [q065_lev_oos](#q065_lev_oos) | 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가: 양방향 검증 (측정, N=6) | 이 커밋 (2026-12-04 00:0x) | 채택 | [results.md](experiments/q065_lev_oos/results.md) |
-| [q066_mix_grid](#q066_mix_grid) | 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가: 5% 격자 231개 (측정, N=231) | 이 커밋 (2026-12-04 00:3x) | 실행 중 | [results.md](experiments/q066_mix_grid/results.md) |
+| [q066_mix_grid](#q066_mix_grid) | 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가: 5% 격자 231개 (측정, N=231) | 이 커밋 (2026-12-04 00:3x) | 지배 없음 | [results.md](experiments/q066_mix_grid/results.md) |
 
 ---
 
@@ -4706,5 +4706,5 @@ N = 231. 세 다리 비중의 자유도는 2 이므로 유효 시험 수는 격�
 
 ### 7. 결과 기록 칸
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-04 q066_mix_grid 커밋.
+- 채택/기각: 우월 조합 0개(전체 창 0, 반쪽 두 창 0). EQ3T 14.83/−28.64, LB1 14.13/−28.27. Calmar 상위는 C0 .25/G .05/T .70 (10.64/−16.92, Calmar 0.629 대 0.518) 이나 CAGR 이 4.2%p 낮다. 배율 2.086 고정 비교이므로 같은 위험 비교가 아니다. 비중 축은 열어 둔다(같은 위험 격자가 남음).
