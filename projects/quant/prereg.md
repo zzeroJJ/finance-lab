@@ -36,10 +36,10 @@
 | [q027_total_return_trend](#q027_total_return_trend) | 총수익 기준 신호: 배당 넣은 지수에 SMA12 (λ 2.0·4.0 × z창 2, N=4) | `7a6307d` (2026-11-17 23:40) | 미입증 (1/5) | [results.md](experiments/q027_total_return_trend/results.md) |
 | [q031_r0496_eq3t_reverification](#q031_r0496_eq3t_reverification) | R0496 EQ3T 재검증: C0·금 추세·TSMOM 3분할에 변동성 목표 13%를 씌운 책이 R0430을 앞서는가 (N=1) | `7844df1` (2026-11-19 16:10) | 완료 (재현·우위, 등급 없음: MDE 0.98%p > δ* 0.70%p) | [results.md](experiments/q031_r0496_eq3t_reverification/results.md) |
 | [q032_r0329_c4_reverification](#q032_r0329_c4_reverification) | C4 R0329 재검증: C0 + ETF TSMOM 슬리브 10/30%가 위험조정에서 C0를 앞서는가 (N=1) | `7844df1` (2026-11-19 16:10) | 완료 (재현·우위 미달: ΔCAGR −0.70%p) | [results.md](experiments/q032_r0329_c4_reverification/results.md) |
-| [q033_r0496_eq3t_longwindow](#q033_r0496_eq3t_longwindow) | 금 계열을 1990년까지 늘리면 EQ3T가 이관 창 전체에서 R0430을 앞서는가 (N=1) | `cee4e0e` | 완료 (판정 불가: World Bank 월평균이 월말 종가가 아님, 1.50%p) | [results.md](experiments/q033_eq3t_longwindow/results.md) |
+| [q033_r0496_eq3t_longwindow](#q033_r0496_eq3t_longwindow) | 금 계열을 1990년까지 늘리면 EQ3T가 이관 창 전체에서 R0430을 앞서는가 (N=1) | `df91388` | 완료 (판정 불가: World Bank 월평균이 월말 종가가 아님, 1.50%p) | [results.md](experiments/q033_eq3t_longwindow/results.md) |
 | [q034_eq3t_lbma_longwindow](#q034_eq3t_lbma_longwindow) | 금을 LBMA 고시로 세운 장기 창에서 EQ3T 우위가 유지되는가 [재측정] (N=1) | `53d5f49` | 완료 (판정 불가: 현물·선물 차이 0.35%p > 문턱 0.30%p) | [results.md](experiments/q034_eq3t_lbma/results.md) |
 | [q035_lb1_r0362_reverify](#q035_lb1_r0362_reverify) | C0 절반 + TSMOM 절반에 레버리지 3배 상한을 씌운 LB1이 노출 맞춤 C0L을 앞서는가 (N=1) | `cf4dc0f` | 완료 (미입증: ΔSharpe +0.118, ΔCAGR −6.06%p) | [results.md](experiments/q035_lb1_r0362/results.md) |
-| [q036_judge_power](#q036_judge_power) | 272개월 창에서 ΔSharpe +0.05를 잡을 수 있는 판정 통계량은 무엇인가 (N=6) | `b44bbc7` | 완료 (판정 불가: 최소 ΔSharpe 쌍평균 r 1.547) | [results.md](experiments/q036_judge_power/results.md) |
+| [q036_judge_power](#q036_judge_power) | 272개월 창에서 ΔSharpe +0.05를 잡을 수 있는 판정 통계량은 무엇인가 (N=6) | `bd5851a` | 완료 (판정 불가: 최소 ΔSharpe 쌍평균 r 1.547) | [results.md](experiments/q036_judge_power/results.md) |
 | [q037_pareto_frontier](#q037_pareto_frontier) | CAGR·MDD 평면에서 지배되지 않는 책은 무엇인가 (측정, N=8) | `3de8ff9` | 완료 (측정: 프론티어 C0L·EQ3T·LB1) | [results.md](experiments/q037_pareto_frontier/results.md) |
 | [q038_variant_frontier](#q038_variant_frontier) | q019~q030 변형 12개를 같은 창에서 재계산해 CAGR·MDD 평면에 얹는다 (측정, N=12) | `4ab4dd9` | 완료 (측정: 자기 C0 지배 0개) | [results.md](experiments/q038_variant_frontier/results.md) |
 | [q039_frontier_stability](#q039_frontier_stability) | 전반에 뽑은 프론티어가 후반에도 남는가 (측정, N=20) | `daa7dfb` | 완료 (측정: 유지율 3/3) | [results.md](experiments/q039_frontier_stability/results.md) |
@@ -62,18 +62,18 @@
 | [q056_walkforward_2008](#q056_walkforward_2008) | 2008년을 표본에 넣어도 선택 절차가 C0 1배를 이기는가: f = min[ΔCAGR, ΔMDD], 후보 12, 측정 236개월 (측정, N=2) | 이 커밋 (2026-11-23 23:35) | 기각 (f −2.71·−40.64) | [results.md](experiments/q056_walkforward_2008/results.md) |
 | [q057_execution_timing](#q057_execution_timing) | 세 다리의 집행 시점을 통일하면 곡선이 바뀌는가: f = CAGR(통일) − CAGR(현행), 6칸 (측정, N=6) | `e7097bb` (2026-12-02 22:40) | 완료 (문턱 통과·교체 보류) | [results.md](experiments/q057_execution_timing/results.md) |
 | [q058_xlu_fourth_leg](#q058_xlu_fourth_leg) | XLU를 네 번째 다리로 넣으면 낙폭이 줄어드는가: f = ΔMDD, 변형 3 (측정, N=3) | `a11b57b` (2026-12-02 23:20) | 완료 (기각·다리 축 접음) | [results.md](experiments/q058_xlu_fourth_leg/results.md) |
-| [q059_sector_rotation](#q059_sector_rotation) | 섹터 로테이션을 C0의 주식 다리에 넣으면 낙폭이 2.0%p 이상 얕아지는가: f = ΔMDD, 변형 3 (측정, N=3) | `ba11cee` (2026-12-03 00:3x) | 완료 (기각·Aa2 축 접음) | [results.md](experiments/q059_sector_rotation/results.md) |
-| [q060_ey_branch](#q060_ey_branch) | EY 1.5배 분기는 낙폭을 1.0%p 이상 얕게 만드는가: EY 끔·1.25·1.75 세 판 (측정, N=3) | 이 커밋 (2026-12-03 22:3x) | 실행 중 | [results.md](experiments/q060_ey_branch/results.md) |
-| [q061_phase_audit](#q061_phase_audit) | 월말 결정일은 다른 위상보다 우월한가: 거래일 오프셋 11개 격자 (측정, N=11) | 이 커밋 (2026-12-03 22:5x) | 실행 중 | [results.md](experiments/q061_phase_audit/results.md) |
-| [q062_leg_invvol](#q062_leg_invvol) | EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가: 36·12개월·상한판 (측정, N=3) | 이 커밋 (2026-12-03 22:5x) | 기각 | [results.md](experiments/q062_leg_invvol/results.md) |
-| [q063_tsmom_gross](#q063_tsmom_gross) | T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가: k=2·동적 k·변동성목표 (측정, N=3) | 이 커밋 (2026-12-03 23:2x) | 기각 | [results.md](experiments/q063_tsmom_gross/results.md) |
-| [q064_risk_matched](#q064_risk_matched) | T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가: k 세 판 × L 격자 (측정, N=3) | 이 커밋 (2026-12-03 23:4x) | 채택 | [results.md](experiments/q064_risk_matched/results.md) |
-| [q065_lev_oos](#q065_lev_oos) | 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가: 양방향 검증 (측정, N=6) | 이 커밋 (2026-12-04 00:0x) | 채택 | [results.md](experiments/q065_lev_oos/results.md) |
-| [q066_mix_grid](#q066_mix_grid) | 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가: 5% 격자 231개 (측정, N=231) | 이 커밋 (2026-12-04 00:3x) | 지배 없음 | [results.md](experiments/q066_mix_grid/results.md) |
-| [q067_mix_riskmatched](#q067_mix_riskmatched) | 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가: 231 조합 × 배율 격자 (측정, N=231) | 이 커밋 (2026-12-04 00:5x) | 우월 조합 있음 | [results.md](experiments/q067_mix_riskmatched/results.md) |
-| [q068_gold_continuous](#q068_gold_continuous) | 금 다리를 연속 노출로 바꾸면 Calmar가 오르는가: 변동성목표·평활·히스테리시스 (측정, N=3) | 이 커밋 (2026-12-04 01:1x) | 채택 G1 | [results.md](experiments/q068_gold_continuous/results.md) |
-| [q069_c0_sma](#q069_c0_sma) | C0의 추세 기간을 바꾸면 Calmar가 오르는가: 6·9·15·18·24개월 (측정, N=5) | 이 커밋 (2026-12-04 01:2x) | 기각 | [results.md](experiments/q069_c0_sma/results.md) |
-| [q070_top_mix](#q070_top_mix) | 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3은 무엇인가: 231 조합 (측정, N=231) | 이 커밋 (2026-12-04 01:3x) | 측정 | [results.md](experiments/q070_top_mix/results.md) |
+| [q059_sector_rotation](#q059_sector_rotation) | 섹터 로테이션을 C0의 주식 다리에 넣으면 낙폭이 2.0%p 이상 얕아지는가: f = ΔMDD, 변형 3 (측정, N=3) | `29a0d85` (2026-12-03 21:31) | 완료 (기각·Aa2 축 접음) | [results.md](experiments/q059_sector_rotation/results.md) |
+| [q060_ey_branch](#q060_ey_branch) | EY 1.5배 분기는 낙폭을 1.0%p 이상 얕게 만드는가: EY 끔·1.25·1.75 세 판 (측정, N=3) | 이 커밋 (2026-12-03 22:18) | 실행 중 | [results.md](experiments/q060_ey_branch/results.md) |
+| [q061_phase_audit](#q061_phase_audit) | 월말 결정일은 다른 위상보다 우월한가: 거래일 오프셋 11개 격자 (측정, N=11) | 이 커밋 (2026-12-03 22:20) | 실행 중 | [results.md](experiments/q061_phase_audit/results.md) |
+| [q062_leg_invvol](#q062_leg_invvol) | EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가: 36·12개월·상한판 (측정, N=3) | 이 커밋 (2026-12-03 22:37) | 기각 | [results.md](experiments/q062_leg_invvol/results.md) |
+| [q063_tsmom_gross](#q063_tsmom_gross) | T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가: k=2·동적 k·변동성목표 (측정, N=3) | 이 커밋 (2026-12-03 22:40) | 기각 | [results.md](experiments/q063_tsmom_gross/results.md) |
+| [q064_risk_matched](#q064_risk_matched) | T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가: k 세 판 × L 격자 (측정, N=3) | 이 커밋 (2026-12-03 22:42) | 채택 | [results.md](experiments/q064_risk_matched/results.md) |
+| [q065_lev_oos](#q065_lev_oos) | 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가: 양방향 검증 (측정, N=6) | 이 커밋 (2026-12-03 22:43) | 채택 | [results.md](experiments/q065_lev_oos/results.md) |
+| [q066_mix_grid](#q066_mix_grid) | 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가: 5% 격자 231개 (측정, N=231) | 이 커밋 (2026-12-03 23:13) | 지배 없음 | [results.md](experiments/q066_mix_grid/results.md) |
+| [q067_mix_riskmatched](#q067_mix_riskmatched) | 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가: 231 조합 × 배율 격자 (측정, N=231) | 이 커밋 (2026-12-03 23:14) | 우월 조합 있음 | [results.md](experiments/q067_mix_riskmatched/results.md) |
+| [q068_gold_continuous](#q068_gold_continuous) | 금 다리를 연속 노출로 바꾸면 Calmar가 오르는가: 변동성목표·평활·히스테리시스 (측정, N=3) | 이 커밋 (2026-12-03 23:22) | 채택 G1 | [results.md](experiments/q068_gold_continuous/results.md) |
+| [q069_c0_sma](#q069_c0_sma) | C0의 추세 기간을 바꾸면 Calmar가 오르는가: 6·9·15·18·24개월 (측정, N=5) | 이 커밋 (2026-12-03 23:23) | 기각 | [results.md](experiments/q069_c0_sma/results.md) |
+| [q070_top_mix](#q070_top_mix) | 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3은 무엇인가: 231 조합 (측정, N=231) | 이 커밋 (2026-12-03 23:24) | 측정 | [results.md](experiments/q070_top_mix/results.md) |
 
 ---
 
@@ -3041,7 +3041,7 @@ N : 6. 후보 통계량 여섯이다. 창 길이(60·120·272)와 쌍(P1·P2)은
 ### 8. 실행 기록 (D-0047)
 ### 8. 실행 기록 (D-0047)
 
-- 사전등록 커밋: `b44bbc7` (2026-11-19 22:00 KST). 실행 코드 커밋 `0d082c5`(`run.py` `0e3b2a5d70fa4dc6`).
+- 사전등록 커밋: `bd5851a` (2026-11-19 22:00 KST). 실행 코드 커밋 `065d46e`(`run.py` `0e3b2a5d70fa4dc6`).
 - 실행 일시: 2026-11-19 22:01~22:02 KST.
 - 결과: **판정 불가**. 272개월 창(끝 2026-08-31)에서 최소 r은 ΔSharpe의 쌍평균 1.547(P1 C0L 대 LB1 0.837, P2 C0L 대 EQ3T 2.257)로, 두 쌍 동시 r ≤ 1.0 조건에서 P2가 떨어졌다. ΔSharpe는 60·120·272개월 모두 최소였다(조건 b 충족). MDE(Sharpe) 0.145(P1)·0.391(P2), MDE(ΔCAGR) 8.14·11.46%p, MDE(ΔCalmar) 0.298·0.553, MDE(ΔMDD) 17.81·20.28%p. 오프셋 평균 효과는 P1 0.949, P2 1.016으로 사실상 없다. §6에 따라 통계량 축 종결.
 ## q037_pareto_frontier — CAGR·MDD 평면에서 지배되지 않는 책은 무엇인가 (측정, N=8)
@@ -4329,7 +4329,7 @@ XLU 비중을 연속으로 훑지 않는다(1/4·1/3·1/6 세 칸만). 추세 �
 
 ## q059_sector_rotation — 섹터 로테이션을 C0의 주식 다리에 넣으면 낙폭이 2.0%p 이상 얕아지는가 (측정, N=3)
 
-- 작성: 2026-12-03 00:3x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 21:31 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-03 00:3x 는 오기, 커밋 29a0d85 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q059_sector_rotation/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: `sector_spdr_1d_20261113`(XLB·XLE·XLF·XLI·XLK·XLP·XLU·XLV·XLY), `sp500_tr_yahoo_1d`, `tlt_yahoo_1d`, `dtb3_fred`. 신규 수집 없음.
@@ -4368,7 +4368,7 @@ XLU 비중을 연속으로 훑지 않는다(1/4·1/3·1/6 세 칸만). 추세 �
 
 ## q060_ey_branch — EY 1.5배 분기는 낙폭을 1.0%p 이상 얕게 만드는가 (측정, N=3)
 
-- 작성: 2026-12-03 22:3x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 22:18 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-03 22:3x 는 오기, 커밋 d19dea2 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q060_ey_branch/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: `sp500_tr_yahoo_1d`, `tlt_yahoo_1d`, `dtb3_fred`, `cpiaucsl_alfred_vintages`, `sp500_shiller`(CAPE·GS10). 신규 수집 없음.
@@ -4413,7 +4413,7 @@ XLU 비중을 연속으로 훑지 않는다(1/4·1/3·1/6 세 칸만). 추세 �
 
 ## q061_phase_audit — 월말 결정일은 다른 위상보다 우월한가 (측정, N=11)
 
-- 작성: 2026-12-03 22:5x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 22:20 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-03 22:5x 는 오기, 커밋 1c9360a 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q061_phase_audit/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: `sp500_tr_yahoo_1d`, `tlt_yahoo_1d`, `dtb3_fred`, `cpiaucsl_alfred_vintages`, `sp500_shiller`. 신규 수집 없음.
@@ -4455,7 +4455,7 @@ XLU 비중을 연속으로 훑지 않는다(1/4·1/3·1/6 세 칸만). 추세 �
 
 ## q062_leg_invvol — EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가 (측정, N=3)
 
-- 작성: 2026-12-03 22:5x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 22:37 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-03 22:5x 는 오기, 커밋 17f0885 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q062_leg_invvol/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다(SPX TR, 10년물, 금, DBC, DXY, T-bill). 새로 받지 않는다.
@@ -4510,7 +4510,7 @@ N = 3. 36개월 역변동성, 12개월 역변동성, 36개월 + 상한 0.55.
 
 ## q063_tsmom_gross — T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가 (측정, N=3)
 
-- 작성: 2026-12-03 23:2x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 22:40 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-03 23:2x 는 오기, 커밋 a9a62ec 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q063_tsmom_gross/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다. 새로 받지 않는다.
@@ -4561,7 +4561,7 @@ N = 3. k=2 고정, 동적 k(36개월), 변동성 목표 8%.
 
 ## q064_risk_matched — T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가 (측정, N=3)
 
-- 작성: 2026-12-03 23:4x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 22:42 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-03 23:4x 는 오기, 커밋 9f9ab67 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q064_risk_matched/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다. 새로 받지 않는다.
@@ -4613,7 +4613,7 @@ N = 3. k=2, 동적 k, 변동성 목표 8% 각각에서 L* 을 고른다.
 
 ## q065_lev_oos — 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가 (측정, N=6)
 
-- 작성: 2026-12-04 00:0x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 22:43 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-04 00:0x 는 오기, 커밋 e1bec99 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q065_lev_oos/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다.
@@ -4660,12 +4660,12 @@ N = 6. k 세 판 × 방향 둘.
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: 2026-12-04 q065_lev_oos 커밋.
+- 실행 커밋: 2026-12-03 22:44 fd44da6 (q065_lev_oos).
 - 채택/기각: 채택. 여섯 칸 전부 f +0.70~+1.96%p, p(f*<=0) 0.002~0.076. 앞→뒤 k=2 13.43/−29.94(+1.03), 동적 k 13.09/−30.07(+0.70), 변동성 8% 14.35/−31.33(+1.96); 뒤→앞 18.68/−25.60(+1.39), 18.12/−25.65(+0.83), 18.40/−24.47(+1.10) 대 기준선 앞 17.30/−26.61·뒤 12.39/−28.64. q064 값이 표본내 최적화 산물이 아니다. 여섯 칸이 서로 다른 L*(1.78~2.02)을 냈다. 등급 없음, 사양 변경은 YJK 결정.
 
 ## q066_mix_grid — 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가 (측정, N=231)
 
-- 작성: 2026-12-04 00:3x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 23:13 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-04 00:3x 는 오기, 커밋 4db5f2b 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q066_mix_grid/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다.
@@ -4710,12 +4710,12 @@ N = 231. 세 다리 비중의 자유도는 2 이므로 유효 시험 수는 격�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: 2026-12-04 q066_mix_grid 커밋.
+- 실행 커밋: 2026-12-03 23:14 3a8211e (q066_mix_grid).
 - 채택/기각: 우월 조합 0개(전체 창 0, 반쪽 두 창 0). EQ3T 14.83/−28.64, LB1 14.13/−28.27. Calmar 상위는 C0 .25/G .05/T .70 (10.64/−16.92, Calmar 0.629 대 0.518) 이나 CAGR 이 4.2%p 낮다. 배율 2.086 고정 비교이므로 같은 위험 비교가 아니다. 비중 축은 열어 둔다(같은 위험 격자가 남음).
 
 ## q067_mix_riskmatched — 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가 (측정, N=231)
 
-- 작성: 2026-12-04 00:5x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 23:14 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-04 00:5x 는 오기, 커밋 9d0c8fd 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q067_mix_riskmatched/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다.
@@ -4763,12 +4763,12 @@ N = 231 조합 × 111 배율. 조합 쪽 자유도는 2 이므로 유효 시험 
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: 2026-12-04 q067_mix_riskmatched 커밋.
+- 실행 커밋: 2026-12-03 23:15 019844e (q067_mix_riskmatched).
 - 채택/기각: 우월 조합 15개(사전등록 문턱 12개 이상). 최고 C0 .55/G .35/T .10, L* 1.62 → 15.60/−28.63 (f +0.77, 앞 +0.25·뒤 +1.27) 대 기준 EQ3T 14.83/−28.64. 전부 배율 2.086 이내. T 비중 0.6~0.7 조합은 같은 낙폭에 배율 3 이상이 필요해 이기지 못한다. 이득 폭이 +0.64~+0.77%p 이고 앞 절반이 얇아(최소 +0.07) 독립 발견으로 보지 않는다. 비중 축 닫음.
 
 ## q068_gold_continuous — 금 다리를 연속 노출로 바꾸면 Calmar가 오르는가 (측정, N=3)
 
-- 작성: 2026-12-04 01:1x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 23:22 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-04 01:1x 는 오기, 커밋 9dbe66f 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q068_gold_continuous/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료(gold_gcf, T-bill)만 쓴다.
@@ -4814,12 +4814,12 @@ N = 3(G1·G2·G3). 셋이 서로 닮아 유효 시험 수는 1로 본다. 다중
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: 2026-12-04 q068_gold_continuous 커밋.
+- 실행 커밋: 2026-12-03 23:25 f80cb0d (q068_gold_continuous).
 - 채택/기각: 채택 G1. G0 8.98/−34.29(Calmar 0.262) 대 G1 7.01/−20.48(0.342, f +0.080, p 0.074, 반쪽 +0.019·+0.088). G2·G3 미달.
 
 ## q069_c0_sma — C0의 추세 기간을 바꾸면 Calmar가 오르는가 (측정, N=5)
 
-- 작성: 2026-12-04 01:2x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 23:23 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-04 01:2x 는 오기, 커밋 576a220 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q069_c0_sma/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다.
@@ -4862,12 +4862,12 @@ N = 5. 다섯 기간이 서로 닮아 유효 시험 수는 1로 본다. 다중�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: 2026-12-04 q069_c0_sma 커밋.
+- 실행 커밋: 2026-12-03 23:25 f80cb0d (q069_c0_sma).
 - 채택/기각: 기각. L12 13.02/−26.39(0.493) 유지. L9 만 f +0.026 이나 p 0.169·반쪽 갈림, 나머지 음수.
 
 ## q070_top_mix — 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3은 무엇인가 (측정, N=231)
 
-- 작성: 2026-12-04 01:3x Asia/Seoul (KST), Quant-bot.
+- 작성: 2026-12-03 23:24 Asia/Seoul (KST), Quant-bot. (시각 표기 정정: 최초 기재 2026-12-04 01:3x 는 오기, 커밋 6fd876b 실측 기준)
 - 프로젝트: quant
 - 코드 커밋: 사전등록 커밋 다음 코드 커밋. 코드는 `experiments/q070_top_mix/run.py`, 실행 커밋 해시를 §8에 적는다.
 - 자료 항목: 기존 원자료만 쓴다.
@@ -4909,5 +4909,5 @@ N = 231. 판정이 아니라 순위 기록이므로 다중검정 보정을 하�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 실행 커밋: 2026-12-04 q070_top_mix 커밋.
+- 실행 커밋: 2026-12-03 23:25 f80cb0d (q070_top_mix).
 - 채택/기각: 측정. CAGR 상위 3은 C0 몰빵(20.93/−50.10 등), Calmar 상위 3은 T 0.65~0.75(9.80~10.66, Calmar 0.636).

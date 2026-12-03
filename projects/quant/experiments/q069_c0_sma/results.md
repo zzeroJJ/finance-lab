@@ -1,7 +1,7 @@
 # q069 — C0의 추세 기간을 바꾸면 Calmar가 오르는가
 
 - 판정: **기각** (12개월 유지, 추세 기간 축 닫음)
-- 사전등록: `576a220` (2026-12-04 01:2x KST), `projects/quant/prereg.md` §q069_c0_sma
+- 사전등록: `576a220` (2026-12-03 23:23 KST), `projects/quant/prereg.md` §q069_c0_sma
 - 실행: `projects/quant/experiments/q069_c0_sma/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 배율 1.0, 결정일 종가(MOC), 비용 0.
 

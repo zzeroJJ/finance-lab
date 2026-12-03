@@ -1,7 +1,7 @@
 # q066 — 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가
 
 - 판정: **현행 두 책이 지배되지 않는다** (우월 조합 0개)
-- 사전등록: `4db5f2b` (2026-12-04 00:3x KST), `projects/quant/prereg.md` §q066_mix_grid
+- 사전등록: `4db5f2b` (2026-12-03 23:13 KST), `projects/quant/prereg.md` §q066_mix_grid
 - 실행: `projects/quant/experiments/q066_mix_grid/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 배율 2.086 고정, 결정일 종가(MOC), 비용 0.
 

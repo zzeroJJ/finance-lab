@@ -1,7 +1,7 @@
 # q070 — 세 다리 비중 격자에서 CAGR 상위 3과 Calmar 상위 3
 
 - 판정: **측정** (순위 기록, 등급 없음)
-- 사전등록: `6fd876b` (2026-12-04 01:3x KST), `projects/quant/prereg.md` §q070_top_mix
+- 사전등록: `6fd876b` (2026-12-03 23:24 KST), `projects/quant/prereg.md` §q070_top_mix
 - 실행: `projects/quant/experiments/q070_top_mix/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 배율 2.086 고정, 결정일 종가(MOC), 비용 0.
 - 다리: C0(12개월 SMA 현행), G1(q068 채택), T(TSMOM 5자산).

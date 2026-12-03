@@ -1,7 +1,7 @@
 # q062 — EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가
 
 - 판정: **기각** (CAGR 문턱 미달, B3 다리 가중 축 닫음)
-- 사전등록: `17f0885` (2026-12-03 22:5x KST), `projects/quant/prereg.md` §q062_leg_invvol
+- 사전등록: `17f0885` (2026-12-03 22:37 KST), `projects/quant/prereg.md` §q062_leg_invvol
 - 실행: `projects/quant/experiments/q062_leg_invvol/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행(끝 2026-11-30). 배율 2.086, 조달 T-bill, 결정일 종가(MOC), 비용 0.
 

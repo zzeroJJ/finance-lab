@@ -1,7 +1,7 @@
 # q067 — 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가
 
 - 판정: **우월 조합 있음** (15개, 전부 배율 2.086 이내)
-- 사전등록: `9d0c8fd` (2026-12-04 00:5x KST), `projects/quant/prereg.md` §q067_mix_riskmatched
+- 사전등록: `9d0c8fd` (2026-12-03 23:14 KST), `projects/quant/prereg.md` §q067_mix_riskmatched
 - 실행: `projects/quant/experiments/q067_mix_riskmatched/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 결정일 종가(MOC), 비용 0.
 

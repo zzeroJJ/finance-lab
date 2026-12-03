@@ -1,7 +1,7 @@
 # q065 — 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가
 
 - 판정: **채택** (여섯 칸 전부 통과, 등급 없음·측정)
-- 사전등록: `e1bec99` (2026-12-04 00:0x KST), `projects/quant/prereg.md` §q065_lev_oos
+- 사전등록: `e1bec99` (2026-12-03 22:43 KST), `projects/quant/prereg.md` §q065_lev_oos
 - 실행: `projects/quant/experiments/q065_lev_oos/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 결정일 종가(MOC), 비용 0.
 

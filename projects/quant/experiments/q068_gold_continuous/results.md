@@ -1,7 +1,7 @@
 # q068 — 금 다리를 연속 노출로 바꾸면 Calmar가 오르는가
 
 - 판정: **채택 G1** (변동성 목표 10%, 상한 2)
-- 사전등록: `9dbe66f` (2026-12-04 01:1x KST), `projects/quant/prereg.md` §q068_gold_continuous
+- 사전등록: `9dbe66f` (2026-12-03 23:22 KST), `projects/quant/prereg.md` §q068_gold_continuous
 - 실행: `projects/quant/experiments/q068_gold_continuous/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 다리 수익 배율 1.0, 결정일 종가(MOC), 비용 0.
 

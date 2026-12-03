@@ -1,7 +1,7 @@
 # q061 — 월말 결정일은 다른 위상보다 우월한가
 
 - 판정: **날짜 운 아님** (사양 유지, 등급 없음)
-- 사전등록: `1c9360a` (2026-12-03 22:5x KST), `projects/quant/prereg.md` §q061_phase_audit
+- 사전등록: `1c9360a` (2026-12-03 22:20 KST), `projects/quant/prereg.md` §q061_phase_audit
 - 실행: `projects/quant/experiments/q061_phase_audit/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행(11개 위상 교집합). 배율 1.0, 5bp, 결정일 종가.
 

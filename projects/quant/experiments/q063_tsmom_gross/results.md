@@ -1,7 +1,7 @@
 # q063 — T 다리 총노출을 1.0으로 올리면 EQ3T가 좋아지는가
 
 - 판정: **기각** (CAGR 문턱은 넘고 낙폭 문턱에서 걸림, T 노출 축 닫음)
-- 사전등록: `a9a62ec` (2026-12-03 23:2x KST), `projects/quant/prereg.md` §q063_tsmom_gross
+- 사전등록: `a9a62ec` (2026-12-03 22:40 KST), `projects/quant/prereg.md` §q063_tsmom_gross
 - 실행: `projects/quant/experiments/q063_tsmom_gross/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 배율 2.086, 결정일 종가(MOC), 비용 0.
 

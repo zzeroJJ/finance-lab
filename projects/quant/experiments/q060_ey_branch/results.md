@@ -1,7 +1,7 @@
 # q060 — EY 1.5배 분기는 낙폭을 1.0%p 이상 얕게 만드는가
 
 - 판정: **측정만** (사양 유지, 등급 없음)
-- 사전등록: `d19dea2` (2026-12-03 22:3x KST), `projects/quant/prereg.md` §q060_ey_branch
+- 사전등록: `d19dea2` (2026-12-03 22:18 KST), `projects/quant/prereg.md` §q060_ey_branch
 - 실행: `projects/quant/experiments/q060_ey_branch/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 배율 1.0, 결정일 종가(MOC), 편도 5bp, 조달 `tb`.
 - 기전 격리: 책은 C0 하나. EQ3T·LB1 은 배율 경로가 겹쳐 이 실험에서 보지 않는다.

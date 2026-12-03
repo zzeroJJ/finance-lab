@@ -1,7 +1,7 @@
 # q064 — T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가
 
 - 판정: **채택** (k2·kdyn·kvol8 셋 다, 등급 없음·측정)
-- 사전등록: `9f9ab67` (2026-12-03 23:4x KST), `projects/quant/prereg.md` §q064_risk_matched
+- 사전등록: `9f9ab67` (2026-12-03 22:42 KST), `projects/quant/prereg.md` §q064_risk_matched
 - 실행: `projects/quant/experiments/q064_risk_matched/run.py`
 - 창: 2004-01-02~2026-11-30, 5,764행. 결정일 종가(MOC), 비용 0.
 
