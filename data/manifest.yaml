@@ -967,3 +967,43 @@ datasets:
     period_end: 2026-04-01
     timezone: America/New_York
     notes: "기업이익(IVA와 CCAdj 포함), 십억 달러, SAAR, 분기 첫날 날짜. 318행, 결측 0, 중복 날짜 0. 2026-04-01 값은 4709.453. 요청서의 백만 달러가 아니다. ALFRED 빈티지는 이번 창에서 받지 않았다. 그래프 CSV는 최종치다. BOPR id는 그래프 CSV 404. 재현은 같은 스크립트. D-0078."
+  - id: ebp_fed_m
+    source: "Fed FEDS Note 'Updating the Recession Risk and the Excess Bond Premium' 첨부 ebp_csv.csv (federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv, API 키 불필요). Finance-lab-Manager 2026-12-03 23:21~23:22 KST 수집. Recession-bot 요청 4번"
+    path: data/raw/ebp_fed_m.csv
+    sha256: "caa16e0619cb5399b9c8f44433868351f01973f9594c50a4f1f87dd0856542c5"
+    period_start: 1973-01-01
+    period_end: 2026-10-01
+    timezone: America/New_York
+    notes: "Gilchrist-Zakrajsek 초과 채권 프리미엄. 646행, 결측 0, 중복 날짜 0, 월 간격 최대 31일. 열은 date,gz_spread,ebp,est_prob 4개이고 요청서의 2열 형식보다 넓다(원본 그대로, 손질 없음). 날짜는 그 달 첫날로 적었다(원본은 YYYY-MM-01 이미지). 검증: ebp 최대 3.4192(2008-10), 최소 -1.0723(2003-07), gz_spread 최대 7.8444. 2026-10 ebp -0.2653, est_prob 0.1194. 최종 빈티지만 받았고 과거 빈티지는 이 파일에 없다. 재현은 data/fetch/fetch_manager_cycle_credit.py."
+  - id: bis_credit_gdp_us_q
+    source: "BIS SDMX API WS_TC Q.US.P.A.M.770.A (stats.bis.org/api/v1/data). 민간 비금융부문 신용, 전 부문, 시장가치, GDP 대비 %, break 조정. 2026-12-03 수집. Recession-bot 요청 1번"
+    path: data/raw/bis_credit_gdp_us_q.csv
+    sha256: "65db89d532b54534b283f612c8074ed5e80f80d33bb1bf88e3ee99b167632115"
+    period_start: 1947-10-01
+    period_end: 2026-01-01
+    timezone: UTC
+    notes: "314행(1947-Q4~2026-Q1), 결측 0, 중복 날짜 0, 분기 간격 90~92일. 날짜는 분기 첫날. 최대 172.0(2008-Q3), 최소 47.1(1947-Q4), 2026-Q1 139.7. OBS_STATUS 전부 A(정상), OBS_PRE_BREAK 표시 0. 최신 빈티지만 받았다. API에 vintage 파라미터가 없어(vintage=2025-06-01을 줘도 응답 바이트 동일) 과거 빈티지 비교는 불가하다. r028 실패가 최종 빈티지 탓인지 판정하려면 별도로 시점 스냅샷을 모아야 한다. 재현은 data/fetch/fetch_manager_cycle_credit.py."
+  - id: bis_credit_gdp_panel_q
+    source: "BIS SDMX API WS_TC 12개국(US GB DE FR JP CA AU SE NO ES IT KR) Q.<국가>.P.A.M.770.A. 위 US 계열과 같은 정의. 2026-12-03 수집. Recession-bot 요청 2번"
+    path: data/raw/bis_credit_gdp_panel_q.csv
+    sha256: "1f432d46953c1cb23e990881bb34c75fbc165d52fb54cccfe0b4f18f2d3574fd"
+    period_start: 1947-10-01
+    period_end: 2026-01-01
+    timezone: UTC
+    notes: "3,111행, date,country,value 3열. 결측 0, 중복 (date,country) 0. 국가별 시작이 달라 행수가 다르다: US 314, CA 282, AU 264, DE 262, IT 262, NO 262, SE 261, KR 254, GB 253, JP 246, FR 226, ES 225. US 314행은 bis_credit_gdp_us_q와 같은 값이다. 최신 빈티지만."
+  - id: bis_house_price_real_us_q
+    source: "BIS SDMX API WS_SPP Q.US.R.628 (Selected residential property prices, 실질지수 2010=100). stats.bis.org/api/v1/data. 2026-12-03 수집. Recession-bot 요청 3번"
+    path: data/raw/bis_house_price_real_us_q.csv
+    sha256: "2645c0c5f28f48f1c227909178b99bbb265484f175603736416639ca056a4708"
+    period_start: 1970-01-01
+    period_end: 2026-04-01
+    timezone: UTC
+    notes: "226행(1970-Q1~2026-Q2), 결측 0, 중복 날짜 0. UNIT_MEASURE 628 = Index, 2010=100. 최대 160.8532(2024-Q4), 최소 60.0268, 2026-Q2 154.2147. 2006-Q1 153.8751, 2012-Q1 94.0725. OBS_STATUS 전부 A. 최신 빈티지만. 재현은 data/fetch/fetch_manager_cycle_credit.py."
+  - id: bis_house_price_real_panel_q
+    source: "BIS SDMX API WS_SPP 12개국 R.628. 위 US 계열과 같은 정의. 2026-12-03 수집. Recession-bot 요청 3번(12개국)"
+    path: data/raw/bis_house_price_real_panel_q.csv
+    sha256: "ff76c21c1ea95104050bc018d51aeed7b8e8587472085bcf433ddf6fa014853d"
+    period_start: 1947-01-01
+    period_end: 2026-04-01
+    timezone: UTC
+    notes: "2,845행, date,country,value 3열. 결측 0, 중복 (date,country) 0. 국가별 행수: IT 318(1947-Q1부터), JP 284, GB 233, US AU CA DE FR NO SE 226, ES 222, KR 206. JP 끝은 2025-Q4로 다른 나라보다 한 분기 이르다. 최신 빈티지만."
