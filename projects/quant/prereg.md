@@ -70,7 +70,7 @@
 | [q064_risk_matched](#q064_risk_matched) | T 노출 1.0에 배율을 낮춰 낙폭을 맞추면 CAGR이 남는가: k 세 판 × L 격자 (측정, N=3) | 이 커밋 (2026-12-03 23:4x) | 채택 | [results.md](experiments/q064_risk_matched/results.md) |
 | [q065_lev_oos](#q065_lev_oos) | 앞 절반에서 고른 배율을 뒤 절반에 쓰면 수익이 남는가: 양방향 검증 (측정, N=6) | 이 커밋 (2026-12-04 00:0x) | 채택 | [results.md](experiments/q065_lev_oos/results.md) |
 | [q066_mix_grid](#q066_mix_grid) | 세 다리 비중 격자에서 EQ3T·LB1을 동시에 이기는 조합이 있는가: 5% 격자 231개 (측정, N=231) | 이 커밋 (2026-12-04 00:3x) | 지배 없음 | [results.md](experiments/q066_mix_grid/results.md) |
-| [q067_mix_riskmatched](#q067_mix_riskmatched) | 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가: 231 조합 × 배율 격자 (측정, N=231) | 이 커밋 (2026-12-04 00:5x) | 실행 중 | [results.md](experiments/q067_mix_riskmatched/results.md) |
+| [q067_mix_riskmatched](#q067_mix_riskmatched) | 같은 낙폭으로 배율을 맞추면 T 비중 큰 조합이 이기는가: 231 조합 × 배율 격자 (측정, N=231) | 이 커밋 (2026-12-04 00:5x) | 우월 조합 있음 | [results.md](experiments/q067_mix_riskmatched/results.md) |
 
 ---
 
@@ -4760,5 +4760,5 @@ N = 231 조합 × 111 배율. 조합 쪽 자유도는 2 이므로 유효 시험 
 
 ### 7. 결과 기록 칸
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-04 q067_mix_riskmatched 커밋.
+- 채택/기각: 우월 조합 15개(사전등록 문턱 12개 이상). 최고 C0 .55/G .35/T .10, L* 1.62 → 15.60/−28.63 (f +0.77, 앞 +0.25·뒤 +1.27) 대 기준 EQ3T 14.83/−28.64. 전부 배율 2.086 이내. T 비중 0.6~0.7 조합은 같은 낙폭에 배율 3 이상이 필요해 이기지 못한다. 이득 폭이 +0.64~+0.77%p 이고 앞 절반이 얇아(최소 +0.07) 독립 발견으로 보지 않는다. 비중 축 닫음.
