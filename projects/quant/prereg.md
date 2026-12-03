@@ -65,7 +65,7 @@
 | [q059_sector_rotation](#q059_sector_rotation) | 섹터 로테이션을 C0의 주식 다리에 넣으면 낙폭이 2.0%p 이상 얕아지는가: f = ΔMDD, 변형 3 (측정, N=3) | `ba11cee` (2026-12-03 00:3x) | 완료 (기각·Aa2 축 접음) | [results.md](experiments/q059_sector_rotation/results.md) |
 | [q060_ey_branch](#q060_ey_branch) | EY 1.5배 분기는 낙폭을 1.0%p 이상 얕게 만드는가: EY 끔·1.25·1.75 세 판 (측정, N=3) | 이 커밋 (2026-12-03 22:3x) | 실행 중 | [results.md](experiments/q060_ey_branch/results.md) |
 | [q061_phase_audit](#q061_phase_audit) | 월말 결정일은 다른 위상보다 우월한가: 거래일 오프셋 11개 격자 (측정, N=11) | 이 커밋 (2026-12-03 22:5x) | 실행 중 | [results.md](experiments/q061_phase_audit/results.md) |
-| [q062_leg_invvol](#q062_leg_invvol) | EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가: 36·12개월·상한판 (측정, N=3) | 이 커밋 (2026-12-03 22:5x) | 실행 중 | [results.md](experiments/q062_leg_invvol/results.md) |
+| [q062_leg_invvol](#q062_leg_invvol) | EQ3T 다리 가중을 역변동성으로 바꾸면 낙폭이 얕아지는가: 36·12개월·상한판 (측정, N=3) | 이 커밋 (2026-12-03 22:5x) | 기각 | [results.md](experiments/q062_leg_invvol/results.md) |
 
 ---
 
@@ -4497,5 +4497,5 @@ N = 3. 36개월 역변동성, 12개월 역변동성, 36개월 + 상한 0.55.
 
 ### 7. 결과 기록 칸
 
-- 실행 커밋: (실행 뒤 기입)
-- 채택/기각: (실행 뒤 기입)
+- 실행 커밋: 2026-12-03 q062_leg_invvol 커밋.
+- 채택/기각: 기각. 등가중 14.83/−28.64 대 ivw36 10.27/−17.30(f +11.34, ΔCAGR −4.56), ivw12 9.50/−20.15(+8.49, −5.33), ivw36cap 11.37/−21.92(+6.72, −3.46). p(f*<=0) 0.000·0.017·0.000, 반쪽 부호 셋 다 일치. 낙폭은 얕아지지만 CAGR 문턱(-1.0%p)을 못 넘어 기각. 사전등록 §1 의 'T 가 가장 변동성이 크다'는 가정은 틀렸다(T 연 2.57%, C0 12.37%). B3 다리 가중 축 닫음.
