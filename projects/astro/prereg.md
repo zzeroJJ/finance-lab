@@ -44,6 +44,7 @@
 | [e368_preholiday_decades](#e368_preholiday_decades) | 휴장 전일 10년 칸과 1990년 절단 | `PREREG` (2026-12-02) | 진행 중 | [results.md](experiments/e368_preholiday_decades/results.md) |
 | [e370_calendar_randomization](#e370_calendar_randomization) | 달력 노출 대 무작위 노출 판정 | `PREREG` (2026-12-02) | 진행 중 | [results.md](experiments/e370_calendar_randomization/results.md) |
 | [e371_vol_matched_leverage](#e371_vol_matched_leverage) | 계절성 현금형 변동성 일치 레버리지 | `PREREG` (2026-12-04) | 진행 중 | [results.md](experiments/e371_vol_matched_leverage/results.md) |
+| [e372_negative_season_short](#e372_negative_season_short) | 음의 계절성 숏 레그(9월·월말 직전 월요일) | `PREREG` (2026-12-04) | 진행 중 | [results.md](experiments/e372_negative_season_short/results.md) |
 
 ---
 
@@ -3115,3 +3116,18 @@ e369에서 같은 창 A 10.10%/MDD −20.0%/Sharpe 0.75, 총수익 사고보유 
 - 결과 커밋: `d3ec664` (2026-12-04)
 - 판정: 채택. 17.26%/−41.71% 대 사고보유 11.47%/−55.25%, 반쪽 둘 다 성립.
 - 실행 중 고친 것: 총수익 파일 판독의 하루 밀림(수익을 시작일이 아니라 도착일에 붙임)과 소문자 열 이름. 처음 판독으로 A1이 3.73%로 나왔고, 고친 뒤 10.13%로 e369를 재현했다. 판정 문턱은 고치지 않았다.
+
+## e372_negative_season_short — 음의 계절성 숏 레그(9월, 월말 직전 월요일)
+
+- 작성: 2026-12-04 22:45 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드: `experiments/e372_negative_season_short/driver.py` 단일 파일
+- 이 
+… [2767 characters not kept] …
+- 9월 숏을 여름휴가 등 다른 이야기로 다시 정의하지 않는다.
+- 두 레그의 가중을 1배에서 바꾸지 않는다.
+- e364 마스크 9개를 더하거나 빼지 않는다.
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `PREREG` (2026-12-04)
