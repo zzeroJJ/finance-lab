@@ -1,0 +1,320 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "mm": 0.25,
+  "spread": 0.02,
+  "lev_new": 1.88,
+  "books": {
+    "LB1_new": {
+      "days": 5764,
+      "min_pct": 26.06,
+      "min_date": "2014-12-12",
+      "days_below_25": 0,
+      "days_below_30": 271,
+      "worst_gap_pct": -2.3,
+      "worst_gap_date": "2024-08-05",
+      "gross_mean": 1.319,
+      "gross_max": 1.998,
+      "lev_eff_mean": 2.48,
+      "lev_eff_max": 3.756,
+      "eff_lev_at_min": 3.708,
+      "f": 1.06,
+      "drop_to_25_pct": 2.62,
+      "verdict": "미달"
+    },
+    "LB1_old": {
+      "days": 5764,
+      "min_pct": 38.77,
+      "min_date": "2016-07-06",
+      "days_below_25": 0,
+      "days_below_30": 0,
+      "worst_gap_pct": -3.03,
+      "worst_gap_date": "2024-08-05",
+      "gross_mean": 0.859,
+      "gross_max": 1.236,
+      "lev_eff_mean": 1.792,
+      "lev_eff_max": 2.578,
+      "eff_lev_at_min": 2.578,
+      "f": 13.77,
+      "drop_to_25_pct": 18.39,
+      "verdict": "미달"
+    },
+    "EQ3T": {
+      "days": 5764,
+      "min_pct": 41.08,
+      "min_date": "2016-07-25",
+      "days_below_25": 0,
+      "days_below_30": 0,
+      "worst_gap_pct": -2.94,
+      "worst_gap_date": "2026-01-30",
+      "gross_mean": 0.807,
+      "gross_max": 1.157,
+      "lev_eff_mean": 1.683,
+      "lev_eff_max": 2.414,
+      "eff_lev_at_min": 2.414,
+      "f": 16.08,
+      "drop_to_25_pct": 21.9,
+      "verdict": "채택"
+    }
+  },
+  "cap_grid": [
+    {
+      "lev": 1.2,
+      "min_pct": 41.54,
+      "days_below_30": 0,
+      "cagr": 12.83,
+      "mdd": -18.53
+    },
+    {
+      "lev": 1.22,
+      "min_pct": 40.84,
+      "days_below_30": 0,
+      "cagr": 12.98,
+      "mdd": -18.83
+    },
+    {
+      "lev": 1.24,
+      "min_pct": 40.16,
+      "days_below_30": 0,
+      "cagr": 13.12,
+      "mdd": -19.13
+    },
+    {
+      "lev": 1.26,
+      "min_pct": 39.5,
+      "days_below_30": 0,
+      "cagr": 13.26,
+      "mdd": -19.42
+    },
+    {
+      "lev": 1.28,
+      "min_pct": 38.86,
+      "days_below_30": 0,
+      "cagr": 13.4,
+      "mdd": -19.72
+    },
+    {
+      "lev": 1.3,
+      "min_pct": 38.25,
+      "days_below_30": 0,
+      "cagr": 13.54,
+      "mdd": -20.01
+    },
+    {
+      "lev": 1.32,
+      "min_pct": 37.65,
+      "days_below_30": 0,
+      "cagr": 13.68,
+      "mdd": -20.31
+    },
+    {
+      "lev": 1.34,
+      "min_pct": 37.07,
+      "days_below_30": 0,
+      "cagr": 13.82,
+      "mdd": -20.6
+    },
+    {
+      "lev": 1.36,
+      "min_pct": 36.5,
+      "days_below_30": 0,
+      "cagr": 13.96,
+      "mdd": -20.89
+    },
+    {
+      "lev": 1.38,
+      "min_pct": 35.96,
+      "days_below_30": 0,
+      "cagr": 14.09,
+      "mdd": -21.18
+    },
+    {
+      "lev": 1.4,
+      "min_pct": 35.43,
+      "days_below_30": 0,
+      "cagr": 14.23,
+      "mdd": -21.47
+    },
+    {
+      "lev": 1.42,
+      "min_pct": 34.91,
+      "days_below_30": 0,
+      "cagr": 14.37,
+      "mdd": -21.76
+    },
+    {
+      "lev": 1.44,
+      "min_pct": 34.41,
+      "days_below_30": 0,
+      "cagr": 14.51,
+      "mdd": -22.05
+    },
+    {
+      "lev": 1.46,
+      "min_pct": 33.92,
+      "days_below_30": 0,
+      "cagr": 14.64,
+      "mdd": -22.34
+    },
+    {
+      "lev": 1.48,
+      "min_pct": 33.44,
+      "days_below_30": 0,
+      "cagr": 14.78,
+      "mdd": -22.63
+    },
+    {
+      "lev": 1.5,
+      "min_pct": 32.98,
+      "days_below_30": 0,
+      "cagr": 14.92,
+      "mdd": -22.92
+    },
+    {
+      "lev": 1.52,
+      "min_pct": 32.53,
+      "days_below_30": 0,
+      "cagr": 15.05,
+      "mdd": -23.2
+    },
+    {
+      "lev": 1.54,
+      "min_pct": 32.09,
+      "days_below_30": 0,
+      "cagr": 15.19,
+      "mdd": -23.49
+    },
+    {
+      "lev": 1.56,
+      "min_pct": 31.67,
+      "days_below_30": 0,
+      "cagr": 15.33,
+      "mdd": -23.77
+    },
+    {
+      "lev": 1.58,
+      "min_pct": 31.25,
+      "days_below_30": 0,
+      "cagr": 15.46,
+      "mdd": -24.06
+    },
+    {
+      "lev": 1.6,
+      "min_pct": 30.84,
+      "days_below_30": 0,
+      "cagr": 15.6,
+      "mdd": -24.34
+    },
+    {
+      "lev": 1.62,
+      "min_pct": 30.45,
+      "days_below_30": 0,
+      "cagr": 15.73,
+      "mdd": -24.62
+    },
+    {
+      "lev": 1.64,
+      "min_pct": 30.06,
+      "days_below_30": 0,
+      "cagr": 15.86,
+      "mdd": -24.9
+    },
+    {
+      "lev": 1.66,
+      "min_pct": 29.68,
+      "days_below_30": 7,
+      "cagr": 16.0,
+      "mdd": -25.18
+    },
+    {
+      "lev": 1.68,
+      "min_pct": 29.31,
+      "days_below_30": 36,
+      "cagr": 16.13,
+      "mdd": -25.46
+    },
+    {
+      "lev": 1.7,
+      "min_pct": 28.96,
+      "days_below_30": 60,
+      "cagr": 16.26,
+      "mdd": -25.74
+    },
+    {
+      "lev": 1.72,
+      "min_pct": 28.6,
+      "days_below_30": 63,
+      "cagr": 16.4,
+      "mdd": -26.02
+    },
+    {
+      "lev": 1.74,
+      "min_pct": 28.26,
+      "days_below_30": 70,
+      "cagr": 16.53,
+      "mdd": -26.3
+    },
+    {
+      "lev": 1.76,
+      "min_pct": 27.93,
+      "days_below_30": 80,
+      "cagr": 16.66,
+      "mdd": -26.58
+    },
+    {
+      "lev": 1.78,
+      "min_pct": 27.6,
+      "days_below_30": 106,
+      "cagr": 16.79,
+      "mdd": -26.85
+    },
+    {
+      "lev": 1.8,
+      "min_pct": 27.28,
+      "days_below_30": 130,
+      "cagr": 16.92,
+      "mdd": -27.13
+    },
+    {
+      "lev": 1.82,
+      "min_pct": 26.96,
+      "days_below_30": 145,
+      "cagr": 17.06,
+      "mdd": -27.4
+    },
+    {
+      "lev": 1.84,
+      "min_pct": 26.66,
+      "days_below_30": 169,
+      "cagr": 17.19,
+      "mdd": -27.68
+    },
+    {
+      "lev": 1.86,
+      "min_pct": 26.36,
+      "days_below_30": 207,
+      "cagr": 17.32,
+      "mdd": -27.95
+    },
+    {
+      "lev": 1.88,
+      "min_pct": 26.06,
+      "days_below_30": 271,
+      "cagr": 17.45,
+      "mdd": -28.22
+    }
+  ],
+  "lev_cap": {
+    "lev": 1.64,
+    "min_pct": 30.06,
+    "days_below_30": 0,
+    "cagr": 15.86,
+    "mdd": -24.9
+  },
+  "base_lb1": {
+    "cagr": 14.13,
+    "mdd": -28.27
+  }
+}
