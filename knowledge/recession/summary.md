@@ -11,6 +11,7 @@ updated: 2026-11-29
 
 > 2026-W47: 후보 0. r003·r012·r022·r023·r024는 정보 없음. r013 재진입은 미확정이고 부호가 반대다(연 +0.844%p, `b45b39e`).
 
+> 2026-W49(12-05): 방어 업종 교체 배치 10건. r041(XLP·XLV) `정보 있음` ΔSR +0.0343 p .0135, r042(상한 .50) `정보 있음` +0.0220/.0170, r035 다리 Holm 전멸(0.1424), r036·r037·r040·r038·r039 `정보 없음`, r043 프리미엄 예측 `정보 없음`(t 1.00, R² .0024), r044 세 블록 모두 양수(+0.0048/+0.0352/+0.0429).
 > 2026-W48: 등급 후보 0. r025, r026은 정보 없음(`ae4ca51`, `250cfa0`). r027은 정보 있음, dR2_21 +0.0521, p .0137(`2d06fa6`). 예측이지 매매 규칙이 아니다. r019 한 줄은 PASS/WATCH가 아니다.
 
 - 근거 기준: [projects/recession/status.md](../../projects/recession/status.md), [prereg.md](../../projects/recession/prereg.md), [grading.md](../../protocol/grading.md), [ideas/recession](../../ideas/recession/2026-11-11-ideas.md)
@@ -29,6 +30,8 @@ updated: 2026-11-29
 | 관문 A는 구조적으로 검정력이 작다. 확인 표본을 미국으로 한정하면 더 작다 | 국면 16개, MDE 10.4%p, 관문 B 월 1,203개·플라시보 눈금 1.5~1.6%p | [d004](../../projects/recession/notes/d004_power_and_sample.md) |
 | 공식 SAHM 정의로 2024-07 0.50을 돌파했지만 침체는 없었다 | 2026-10 실업률 4.1% | [d002](../../projects/recession/notes/d002_predictor_survey.md) |
 | 흑점과 월수익 상관은 없다 | −0.021 (n=1,863) | [d002](../../projects/recession/notes/d002_predictor_survey.md) |
+| 낙폭 90분위 예측으로 방어 업종을 바꾸면 샤프가 오른다 | ΔSR +0.0343(XLP·XLV), p .0135, 1999-01~2026-09 | r041 `0596d7c` |
+| 그 값은 방어 프리미엄의 평균 예측에서 오지 않는다 | 기울기 +1.151, t 1.00, R² .0024 | r043 `0596d7c` |
 
 ## 기각된 것
 

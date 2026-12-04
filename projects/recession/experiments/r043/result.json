@@ -1,0 +1,25 @@
+{
+  "experiment": "r043",
+  "window_start": "1999-01",
+  "window_end": "2026-09",
+  "n_months": 332,
+  "dep": "XLP - SPY 월수익 (%p)",
+  "slope": 1.1509874048468856,
+  "intercept": -1.058032287380457,
+  "hac_lag": 6,
+  "t_hac": 1.0002635967895497,
+  "r2": 0.002396719850053075,
+  "halves_slope": [
+    0.8610194695594648,
+    -0.03656658682570095
+  ],
+  "half_split_month": "2012-10",
+  "premium_mean": -0.19597010634453774,
+  "conditions": {
+    "slope_positive": true,
+    "t_above_1_645": false,
+    "halves_both_positive": false
+  },
+  "verdict": "정보 없음",
+  "grade": "없음 (기제 진단)"
+}
