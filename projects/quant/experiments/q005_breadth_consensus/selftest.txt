@@ -1,0 +1,10 @@
+false_positive_rate: 0.0
+fp_pass_le_0.05: True
+power_debug: {'verdict': '부분 지지', 'delta': 3.005, 'p_boot': 0.9815, 'p_boot_ep': 0.448, 'p_null': 0.0, 'p_main': 0.9815, 'p_main_ep': 0.448, 'q95': 12.475}
+bootstrap_bias: {'boot_median_cons': 25.646, 'boot_median_panel_max': 31.309}
+power_at_8pp: 0.0
+power_pass_ge_0.80: False
+future_block_diff_months: 0
+future_block_pass: True
+deterministic: True
+seeds: [20261114, 7, 11, 13, 42, 1009, 2026]

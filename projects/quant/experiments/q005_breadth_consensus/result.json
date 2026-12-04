@@ -1,0 +1,198 @@
+{
+ "prereg": "q005_breadth_consensus",
+ "prereg_commit": "ca20710",
+ "window": [
+  "2003-03",
+  "2026-09"
+ ],
+ "n_months": 283,
+ "verdict": "기각",
+ "delta_vs_best_panel": -4.995,
+ "best_panel": "P33",
+ "p_boot_paired_L12": 0.9745,
+ "p_boot_unpaired": 0.7935,
+ "p_null_random_months": 0.0155,
+ "p_main": 0.9745,
+ "p_main_unpaired": 0.7935,
+ "q95_random_median": 13.029,
+ "episode_months": 14,
+ "delta_star": 2.0,
+ "m1": {
+  "n_months": 283,
+  "start": "2003-03",
+  "end": "2026-09",
+  "panels": {
+   "months": 283,
+   "start": "2003-03",
+   "end": "2026-09",
+   "P33": {
+    "months": 21,
+    "per_year": 0.89
+   },
+   "P49": {
+    "months": 16,
+    "per_year": 0.678
+   },
+   "P11": {
+    "months": 20,
+    "per_year": 0.848
+   },
+   "cons2": {
+    "months": 18,
+    "per_year": 0.763
+   },
+   "cons3": {
+    "months": 7,
+    "per_year": 0.297
+   }
+  }
+ },
+ "m2": {
+  "consensus": {
+   "n": 9,
+   "median": 15.312,
+   "mean": 13.228,
+   "pos_ratio": 0.778
+  },
+  "cons3": {
+   "n": 4,
+   "median": 15.099,
+   "mean": 7.851,
+   "pos_ratio": 0.75
+  },
+  "P33": {
+   "n": 8,
+   "median": 20.307,
+   "mean": 16.739,
+   "pos_ratio": 0.875
+  },
+  "P49": {
+   "n": 7,
+   "median": 15.312,
+   "mean": 12.202,
+   "pos_ratio": 0.714
+  },
+  "P11": {
+   "n": 10,
+   "median": 11.38,
+   "mean": 7.542,
+   "pos_ratio": 0.8
+  }
+ },
+ "m3": {
+  "consensus": {
+   "cagr": 5.577,
+   "mdd": -3.3,
+   "vol": 5.55,
+   "sharpe": 217.144,
+   "exposure": 0.064,
+   "turn_per_year": 0.98
+  },
+  "cons3": {
+   "cagr": 3.495,
+   "mdd": -0.04,
+   "vol": 3.82,
+   "sharpe": 314.764,
+   "exposure": 0.025,
+   "turn_per_year": 0.34
+  },
+  "P33": {
+   "cagr": 6.152,
+   "mdd": -0.27,
+   "vol": 5.71,
+   "sharpe": 211.218,
+   "exposure": 0.074,
+   "turn_per_year": 0.72
+  },
+  "P49": {
+   "cagr": 4.747,
+   "mdd": -3.3,
+   "vol": 4.9,
+   "sharpe": 245.798,
+   "exposure": 0.057,
+   "turn_per_year": 0.81
+  },
+  "P11": {
+   "cagr": 6.643,
+   "mdd": -3.3,
+   "vol": 6.22,
+   "sharpe": 193.914,
+   "exposure": 0.071,
+   "turn_per_year": 1.19
+  },
+  "buyhold": {
+   "cagr": 1.72,
+   "mdd": -0.0,
+   "vol": 0.52,
+   "sharpe": 2308.947,
+   "exposure": 0.0,
+   "turn_per_year": 0.0
+  }
+ },
+ "m6": {
+  "jaccard": {
+   "P33": 0.625,
+   "P49": 0.789,
+   "P11": 0.52
+  },
+  "cons3_vs_cons2": 0.389,
+  "spx_below_200dma": 0.611,
+  "spx_below_share_W2": 0.205
+ },
+ "seeds": [
+  20261114,
+  7,
+  11,
+  13,
+  42,
+  1009,
+  2026
+ ],
+ "B": 2000,
+ "env": {
+  "python": "3.11",
+  "pandas": "3.1.1",
+  "numpy": "2.4.6",
+  "engine": "/home/rakazo/venv/bin/python"
+ },
+ "data": {
+  "fid": "fid_select_adjclose_20261113",
+  "french": "french_49_industry_daily",
+  "sectors": "sector_spdr_1d_20261113",
+  "tr": "sp500_tr_yahoo_1d",
+  "spx": "sp500_yahoo_1d",
+  "dtb": "dtb3_fred_20261113"
+ },
+ "selftest": {
+  "false_positive_rate": 0.0,
+  "fp_pass_le_0.05": true,
+  "power_debug": {
+   "verdict": "부분 지지",
+   "delta": 3.005,
+   "p_boot": 0.9815,
+   "p_boot_ep": 0.448,
+   "p_null": 0.0,
+   "p_main": 0.9815,
+   "p_main_ep": 0.448,
+   "q95": 12.475
+  },
+  "bootstrap_bias": {
+   "boot_median_cons": 25.646,
+   "boot_median_panel_max": 31.309
+  },
+  "power_at_8pp": 0.0,
+  "power_pass_ge_0.80": false,
+  "future_block_diff_months": 0,
+  "future_block_pass": true,
+  "deterministic": true,
+  "seeds": [
+   20261114,
+   7,
+   11,
+   13,
+   42,
+   1009,
+   2026
+  ]
+ }
+}

@@ -10,7 +10,7 @@
 | [q002_c0_input_sensitivity](#q002_c0_input_sensitivity) | C0의 A2 조건 해소: 입력 리비전·생존 편향의 영향 측정 | `49adf2f` (2026-11-12 23:57) | 완료 (영향 있음) | [results.md](experiments/q002_c0_input_sensitivity/results.md) |
 | [q003_c0_universe_rebuild](#q003_c0_universe_rebuild) | C0 유니버스 재구성: 폭 패널 3종과 보유 유니버스 9종 | `479a887` (2026-11-14 00:42) | 완료 (유니버스 의존) | [results.md](experiments/q003_c0_universe_rebuild/results.md) |
 | [q004_breadth_panel_selection](#q004_breadth_panel_selection) | 폭 패널 선택 근거: 분해능 맞춤 발동 규칙과 96년 표본 | `693d687` (2026-11-14 01:00) | 완료 (유니버스 의존 유지) | [results.md](experiments/q004_breadth_panel_selection/results.md) |
-| [q005_breadth_consensus](#q005_breadth_consensus) | 합의 발동: 섹터 패널 3종 중 2개 이상 동시 발동 | `ca20710` (2026-11-14 01:28) | 진행 중 | TBD |
+| [q005_breadth_consensus](#q005_breadth_consensus) | 합의 발동: 섹터 패널 3종 중 2개 이상 동시 발동 | `ca20710` (2026-11-14 01:28) | 완료 (기각: 합의 중앙값 15.31 < P33 20.31, Δ −4.995) | [results.md](experiments/q005_breadth_consensus/results.md) |
 | [q006_candidate_reverification](#q006_candidate_reverification) | 후보 11건 재검증: 자체 하네스로 다시 계산하고 바이앤홀드를 기준선에 넣는다 | `ec8f5ee` (2026-11-14 01:34) | 완료 (C0 재현 성공) | [results.md](experiments/q006_candidate_reverification/results.md) |
 | [q007_r0468_clock_revalidation](#q007_r0468_clock_revalidation) | R0468 9D CUT50 재검증: 3x3 성장·물가 시계가 C0를 개선하는가 | `2337922` (2026-11-14 01:49) | 완료 (재현) | [results.md](experiments/q007_r0468_clock_revalidation/results.md) |
 | [q008_asof_splice_repair](#q008_asof_splice_repair) | as-of 접합 규칙 이행: CPI 빈티지 절단 수리와 R0468 수치 재계산 | `a3dad95` (2026-11-15 22:40) | 완료 (수리 성공) | [results.md](experiments/q008_asof_splice_repair/results.md) |
@@ -705,11 +705,11 @@ q003의 R1~R9와 q004의 R10~R14를 그대로 쓴다. 이 실험에서 새로 �
 > 결과를 낸 뒤에 이 칸을 채우는 것은 기준 변경이 아니다. 점검기도 §8 안에서 항목 이름을 그대로 두고 값만 채우거나 고친 수정은 규칙 5 위반으로 세지 않는다(D-0047).
 > 항목 이름을 바꾸거나 이 칸의 기존 줄을 지우거나 §1~§7을 함께 고치면 예외가 아니다.
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `ca20710` (2026-11-14 01:35 KST). 2026-12-04 실행.
+- `code_commit`: `CODE_HASH` (analyze.py, 커밋 뒤 확정. `bench.py`는 B0·B1·C0 표용)
+- `data_hashes` (`manifest.yaml`과 일치): `fid_select_adjclose_20261113` fc6d36dc, `french_49_industry_daily` b9d36d57, `sector_spdr_1d_20261113` 874b8fb5(트리), `sp500_tr_yahoo_1d`, `sp500_yahoo_1d`, `dtb3_fred_20261113` 등록본 그대로. 재수집 없음.
+- 시드 확인(사전등록과 양방향 일치): 20261114, 7, 11, 13, 42, 1009, 2026. 일곱 개 전부 코드 상수와 일치.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11, pandas 3.1.1, numpy 2.4.6, `/home/rakazo/venv/bin/python`, OMP_NUM_THREADS=1. LLM 미사용.
 
 ---
 
