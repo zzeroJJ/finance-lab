@@ -167,14 +167,42 @@ def window(month, p, rm_all, rd_all, lag=1, start_k=START_K, need=None):
     return idx, ym, rm, rds
 
 
-def evaluate(idx, ym, rm, rds, p, wfn, cost=COST, block=BLOCK, reps=REPS, seed=341204):
-    lag = 1
-    w = wfn(p[idx - lag])
-    rd = np.mean(np.vstack(rds), axis=0)
+def weights(idx, p, wfn, lag=1, rebal=None):
+    """가중치 계열. rebal=k 이면 k개월마다만 갱신하고 사이는 고정."""
+    w = np.asarray(wfn(p[idx - lag]), dtype=float)
+    if rebal:
+        out = w.copy()
+        for t in range(1, len(w)):
+            if t % rebal != 0:
+                out[t] = out[t - 1]
+        w = out
+    return w
+
+
+def accounts(w, rm, rd, cost=COST):
     prev = np.concatenate(([w[0]], w[:-1]))
     r_rule = w * rd + (1.0 - w) * rm - cost * np.abs(w - prev)
     wbar = float(w.mean())
     r_cs = wbar * rd + (1.0 - wbar) * rm
+    return r_rule, r_cs, wbar
+
+
+def block_p(diff, n, block, reps, seed):
+    rng = np.random.default_rng(seed)
+    nb = int(np.ceil(n / block))
+    bs = np.empty(reps)
+    for k in range(reps):
+        st = rng.integers(0, n - block + 1, nb)
+        ii = np.concatenate([np.arange(a, a + block) for a in st])[:n]
+        bs[k] = diff[ii].mean()
+    return float((1 + int((bs <= 0).sum())) / (reps + 1)), bs
+
+
+def evaluate(idx, ym, rm, rds, p, wfn, cost=COST, block=BLOCK, reps=REPS, seed=341204,
+             lag=1, rebal=None):
+    rd = np.mean(np.vstack(rds), axis=0)
+    w = weights(idx, p, wfn, lag=lag, rebal=rebal)
+    r_rule, r_cs, wbar = accounts(w, rm, rd, cost)
     n = len(r_rule)
     mdd_rule = D.mdd(r_rule)
 
