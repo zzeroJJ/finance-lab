@@ -1,0 +1,108 @@
+{
+  "experiment": "C045",
+  "kind": "측정, 등급 없음",
+  "prereg": "cf65c7a",
+  "window": {
+    "lo": "2018-01-01",
+    "hi": "2026-11-27",
+    "n": 3253
+  },
+  "cost_bp": 5,
+  "control": "같은 평균 노출 상수배율",
+  "cash": "DTB3 일별",
+  "grid": [
+    30,
+    60,
+    90
+  ],
+  "primary_L": 60,
+  "gate": {
+    "delta_min": 0.03,
+    "p_max": 0.1,
+    "mdd_gap": 0.01,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261205
+  },
+  "rows": [
+    {
+      "L": 30,
+      "cagr": -0.0966,
+      "mdd": -0.763712,
+      "calmar": -0.1265,
+      "delta_cagr": -0.140402,
+      "p_delta_le_0": 0.978,
+      "half": {
+        "d1": -0.151799,
+        "d2": -0.13501
+      },
+      "mean_w": 0.5137,
+      "control": {
+        "cagr": 0.043802,
+        "mdd": -0.60779,
+        "calmar": 0.0721
+      },
+      "turnover_y": 10.19,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false
+    },
+    {
+      "L": 60,
+      "cagr": 0.027713,
+      "mdd": -0.740878,
+      "calmar": 0.0374,
+      "delta_cagr": -0.014764,
+      "p_delta_le_0": 0.6224,
+      "half": {
+        "d1": 0.044507,
+        "d2": -0.084397
+      },
+      "mean_w": 0.5289,
+      "control": {
+        "cagr": 0.042477,
+        "mdd": -0.619691,
+        "calmar": 0.0685
+      },
+      "turnover_y": 7.42,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false,
+        "d": false
+      },
+      "all_pass": false
+    },
+    {
+      "L": 90,
+      "cagr": 0.078268,
+      "mdd": -0.728752,
+      "calmar": 0.1074,
+      "delta_cagr": 0.03768,
+      "p_delta_le_0": 0.3344,
+      "half": {
+        "d1": 0.086887,
+        "d2": -0.022651
+      },
+      "mean_w": 0.5487,
+      "control": {
+        "cagr": 0.040588,
+        "mdd": -0.634779,
+        "calmar": 0.0639
+      },
+      "turnover_y": 6.32,
+      "pass_": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false
+      },
+      "all_pass": false
+    }
+  ],
+  "verdict": "미달"
+}
