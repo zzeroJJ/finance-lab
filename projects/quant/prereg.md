@@ -706,9 +706,10 @@ q003의 R1~R9와 q004의 R10~R14를 그대로 쓴다. 이 실험에서 새로 �
 > 항목 이름을 바꾸거나 이 칸의 기존 줄을 지우거나 §1~§7을 함께 고치면 예외가 아니다.
 
 - 사전등록 커밋: `ca20710` (2026-11-14 01:35 KST). 2026-12-04 실행.
-- `code_commit`: `CODE_HASH` (analyze.py, 커밋 뒤 확정. `bench.py`는 B0·B1·C0 표용)
+- `code_commit`: `ec94efe` (`analyze.py` sha256 c28a6116…). `bench.py`는 B0·B1·C0 같은 창 표용
 - `data_hashes` (`manifest.yaml`과 일치): `fid_select_adjclose_20261113` fc6d36dc, `french_49_industry_daily` b9d36d57, `sector_spdr_1d_20261113` 874b8fb5(트리), `sp500_tr_yahoo_1d`, `sp500_yahoo_1d`, `dtb3_fred_20261113` 등록본 그대로. 재수집 없음.
 - 시드 확인(사전등록과 양방향 일치): 20261114, 7, 11, 13, 42, 1009, 2026. 일곱 개 전부 코드 상수와 일치.
+- 채택/기각: 기각. 합의 15.312 대 P33 20.307(Δ −4.995, p 0.9745, 우연 95분위 13.029). §7 검정력 +8%p에서 0.0% 미달. 합의 축 닫음.
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11, pandas 3.1.1, numpy 2.4.6, `/home/rakazo/venv/bin/python`, OMP_NUM_THREADS=1. LLM 미사용.
 
 ---
