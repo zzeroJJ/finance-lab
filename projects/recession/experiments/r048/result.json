@@ -1,0 +1,28 @@
+{
+  "experiment": "r048",
+  "window_start": "2019-01",
+  "window_end": "2026-08",
+  "n_months": 91,
+  "dep": "r_SPY - mean(r_XLP, r_XLV)",
+  "pinball_const": 0.6126855615637166,
+  "pinball_model": 0.6108361612712392,
+  "f": 0.003018514566847763,
+  "boot": {
+    "block": 60,
+    "reps": 2000,
+    "seed": 480048,
+    "p": 0.3073463268365817,
+    "q05": -0.005757876061518314
+  },
+  "halves_f": [
+    -0.014974497575476864,
+    0.012673987903965012
+  ],
+  "conditions": {
+    "f_positive": true,
+    "boot_p_below_05": false,
+    "halves_positive": false
+  },
+  "verdict": "정보 없음",
+  "grade": "없음 (기제 진단)"
+}

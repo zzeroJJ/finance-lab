@@ -1,0 +1,16 @@
+{
+  "experiment": "r046",
+  "window_start": "1999-01",
+  "window_end": "2026-09",
+  "n_months": 332,
+  "observed_dsr": 0.03429218140910406,
+  "reps_self": 300,
+  "reps_boot_each": 500,
+  "power": 0.19666666666666666,
+  "fake_dsr_mean": 0.027186304689195896,
+  "conditions": {
+    "power_ge_80": false
+  },
+  "verdict": "배제하지 못한다",
+  "grade": "없음 (자기검정)"
+}

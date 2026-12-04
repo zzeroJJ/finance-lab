@@ -1,0 +1,19 @@
+{
+  "experiment": "r045",
+  "window_start": "1999-01",
+  "window_end": "2026-09",
+  "n_months": 332,
+  "observed_dsr": 0.03429218140910406,
+  "reps_self": 300,
+  "reps_boot_each": 500,
+  "shuffle_block": 12,
+  "false_positive_rate": 0.06333333333333334,
+  "fake_dsr_mean": -0.0053674173414188725,
+  "fake_dsr_q95": 0.032101797181421414,
+  "fake_dsr_q99": 0.039326101353259826,
+  "conditions": {
+    "rate_02_08": true
+  },
+  "verdict": "통과",
+  "grade": "없음 (자기검정)"
+}
