@@ -1,0 +1,109 @@
+{
+  "experiment": "C048",
+  "kind": "측정, 등급 없음",
+  "prereg": "59c0fd9",
+  "window": {
+    "lo": "2017-08-17",
+    "hi": "2026-12-03",
+    "n": 3396
+  },
+  "cost_bp": 5,
+  "win": 60,
+  "control": "평균 w 상수",
+  "cash": "DTB3 일별",
+  "grid": [
+    10,
+    20,
+    40
+  ],
+  "primary_buckets": 20,
+  "gate": {
+    "delta_min": 0.03,
+    "p_max": 0.1,
+    "mdd_gap": 0.01,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261205
+  },
+  "rows": [
+    {
+      "buckets": 10,
+      "cagr": -0.166384,
+      "mdd": -0.900512,
+      "calmar": -0.1848,
+      "delta_cagr": -0.260213,
+      "p_delta_le_0": 0.998,
+      "half": {
+        "d1": -0.406248,
+        "d2": -0.113555
+      },
+      "mean_w": 0.4483,
+      "warmup_days": 60,
+      "control": {
+        "cagr": 0.093829,
+        "mdd": -0.579635
+      },
+      "turnover_y": 32.02,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false
+    },
+    {
+      "buckets": 20,
+      "cagr": -0.177624,
+      "mdd": -0.901209,
+      "calmar": -0.1971,
+      "delta_cagr": -0.271236,
+      "p_delta_le_0": 0.9982,
+      "half": {
+        "d1": -0.436456,
+        "d2": -0.100809
+      },
+      "mean_w": 0.4432,
+      "warmup_days": 60,
+      "control": {
+        "cagr": 0.093611,
+        "mdd": -0.574972
+      },
+      "turnover_y": 34.13,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false
+    },
+    {
+      "buckets": 40,
+      "cagr": -0.173983,
+      "mdd": -0.907152,
+      "calmar": -0.1918,
+      "delta_cagr": -0.267585,
+      "p_delta_le_0": 0.998,
+      "half": {
+        "d1": -0.41109,
+        "d2": -0.123578
+      },
+      "mean_w": 0.443,
+      "warmup_days": 60,
+      "control": {
+        "cagr": 0.093602,
+        "mdd": -0.574777
+      },
+      "turnover_y": 33.48,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": false
+      },
+      "all_pass": false
+    }
+  ],
+  "verdict": "미달"
+}

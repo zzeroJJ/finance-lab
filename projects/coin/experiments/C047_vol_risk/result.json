@@ -1,0 +1,83 @@
+{
+  "experiment": "C047",
+  "kind": "측정, 등급 없음",
+  "prereg": "59c0fd9",
+  "window": {
+    "lo": "2017-08-17",
+    "hi": "2026-12-03",
+    "n": 3396
+  },
+  "cost_bp": 5,
+  "control": "평균 w 상수",
+  "cash": "DTB3 일별",
+  "grid": [
+    60,
+    120
+  ],
+  "primary_W": 60,
+  "gate": {
+    "delta_min": 0.3,
+    "p_max": 0.1,
+    "mdd_gap": 0.01,
+    "boot": 5000,
+    "block": 20,
+    "seed": 20261205
+  },
+  "rows": [
+    {
+      "W": 60,
+      "cagr": 0.082886,
+      "mdd": -0.560462,
+      "calmar": 0.1479,
+      "delta_calmar": -0.0145,
+      "p_delta_le_0": 0.646,
+      "half": {
+        "d1": -0.0464,
+        "d2": 0.0281
+      },
+      "mean_w": 0.4455,
+      "min_w": 0.25,
+      "control": {
+        "cagr": 0.09371,
+        "mdd": -0.577054,
+        "calmar": 0.1624
+      },
+      "turnover_y": 15.8,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": false,
+        "d": true
+      },
+      "all_pass": false
+    },
+    {
+      "W": 120,
+      "cagr": 0.113079,
+      "mdd": -0.529709,
+      "calmar": 0.2135,
+      "delta_calmar": 0.0513,
+      "p_delta_le_0": 0.1288,
+      "half": {
+        "d1": 0.0797,
+        "d2": 0.0497
+      },
+      "mean_w": 0.4468,
+      "min_w": 0.25,
+      "control": {
+        "cagr": 0.093764,
+        "mdd": -0.578217,
+        "calmar": 0.1622
+      },
+      "turnover_y": 14.35,
+      "pass_": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "d": true
+      },
+      "all_pass": false
+    }
+  ],
+  "verdict": "미달"
+}
