@@ -1,0 +1,41 @@
+{
+ "diagnostic": "oneff",
+ "variants": [
+  "XLP(r034/r035)",
+  "XLV(r035)",
+  "XLU(r035)",
+  "XLB(r035)",
+  "step(r036)",
+  "cost2x(r037)",
+  "russell(r038)",
+  "vix(r039)",
+  "h3(r040)",
+  "XLP+XLV(r041)",
+  "cap50(r042)"
+ ],
+ "note": "판정 미사용. Framework Eb1 819/815 대응 서술값.",
+ "with_vix_window": {
+  "window_start": "2010-03",
+  "window_end": "2026-09",
+  "n_months": 198,
+  "n_variants": 11,
+  "rho_mean": 0.8904242527933611,
+  "rho_min": 0.6645913077051989,
+  "rho_max": 0.9999998019009924,
+  "eig_max": 9.93776386164394,
+  "n_eff_participation": 1.2213084885646657,
+  "n_eff_avg_corr": 2.0957574720663885
+ },
+ "ex_vix_window": {
+  "window_start": "1999-01",
+  "window_end": "2026-09",
+  "n_months": 332,
+  "n_variants": 10,
+  "rho_mean": 0.8411499784668378,
+  "rho_min": 0.6249517558654728,
+  "rho_max": 0.9999998142283477,
+  "eig_max": 8.622645525570363,
+  "n_eff_participation": 1.3342783516082846,
+  "n_eff_avg_corr": 2.4296501937984596
+ }
+}
