@@ -22,6 +22,7 @@ run.py 를 돌린 뒤 같은 폴더에서 `python weights.py` 로 실행한다.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 import types
@@ -34,6 +35,9 @@ HERE = Path(__file__).resolve().parent
 RAW = HERE / "cache" / "raw"
 OUT = HERE / "results"
 LEV = 2.086
+# 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
+LEV_BOOK = {"EQ3T": 2.086, "LB1": 1.64}
+VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 COLS = ["SPX", "B10", "GOLD", "COM", "USD"]
 TICK = {"SPX": "SPY", "B10": "TLT", "GOLD": "GLD", "COM": "DBC", "USD": "UUP", "CASH": "SGOV"}
 SH = [TICK[c] for c in COLS] + [TICK["CASH"]]
@@ -52,17 +56,18 @@ def data_end() -> str:
 
 
 def load_lib(end: str):
-    """c0_lib.py 의 RAW·END 만 바꿔 c0_lib 이라는 이름으로 올린다.
+    """c0_lib.py 의 RAW 를 바꾸고 END 는 환경변수로 넘겨 c0_lib 이라는 이름으로 올린다.
 
     대체 문자열을 lambda 로 넘긴다. 문자열을 바로 주면 백슬래시가 한 번 더
     해석돼 윈도우 경로가 \\f \\r 로 깨진다.
+    c0_lib 이 END 를 os.environ 에서 읽도록 바뀌어(2026-12-02 q057) END 줄 치환은 없앴다.
     """
+    os.environ["C0_END"] = end
     lib = HERE / "c0_lib.py"
     src = lib.read_text(encoding="utf-8")
     patched = re.sub(r"^RAW = .*$", lambda m: "RAW = Path(" + repr(str(RAW)) + ")", src, count=1, flags=re.M)
-    patched = re.sub(r'^END = ".*"$', lambda m: 'END = "' + end + '"', patched, count=1, flags=re.M)
-    if patched == src or ('END = "' + end + '"') not in patched:
-        raise SystemExit(str(lib) + " 의 RAW·END 줄을 찾지 못했다.")
+    if patched == src:
+        raise SystemExit(str(lib) + " 의 RAW 줄을 찾지 못했다.")
     mod = types.ModuleType("c0_lib")
     mod.__file__ = str(lib)
     sys.modules["c0_lib"] = mod
@@ -105,6 +110,15 @@ def main() -> int:
     iv = 1.0 / EX.rolling(12, min_periods=12).std()
     Wt = (f * iv.div(iv.sum(axis=1), axis=0))[good]
 
+    # T′ 배율 k: T 다리 월 초과수익의 36개월 변동성 역수 x 목표 8%, 상한 3.
+    # 결정일(월말)까지의 값만 쓰고 다음 달에 적용한다(지연 1개월).
+    ex_all = EX.copy()
+    for h in ("COM", "USD"):
+        ex_all[h] = ex_all[h] - tb.reindex(EX.index)
+    tex_m = (Wt * ex_all.loc[Wt.index]).sum(axis=1)
+    vol36 = tex_m.rolling(36, min_periods=24).std() * np.sqrt(12.0)
+    kser = (VOL_K_TGT / vol36).clip(upper=VOL_K_CAP).fillna(1.0)
+
     rows = []
     for d in pd.DatetimeIndex(w_c0.index):
         pm = pd.Period(d, freq="M")
@@ -114,10 +128,12 @@ def main() -> int:
               "GOLD": 0.0, "COM": 0.0, "USD": 0.0}
         g = {"SPX": 0.0, "B10": 0.0, "GOLD": float(Wg.get(pm, 0.0)), "COM": 0.0, "USD": 0.0}
         t = {k: float(Wt.loc[pm, k]) for k in COLS}
+        kv = float(kser.get(pm, 1.0))
         eq3t = {k: (c0[k] + g[k] + t[k]) / 3.0 for k in COLS}
-        lb1 = {k: 0.5 * c0[k] + 0.5 * t[k] for k in COLS}
+        lb1 = {k: 0.5 * c0[k] + 0.5 * kv * t[k] for k in COLS}
         complete = d.day >= 25
-        for bk, bw, lev in (("C0", c0, 1.0), ("EQ3T", eq3t, LEV), ("LB1", lb1, LEV)):
+        for bk, bw, lev in (("C0", c0, 1.0), ("EQ3T", eq3t, LEV_BOOK["EQ3T"]),
+                            ("LB1", lb1, LEV_BOOK["LB1"])):
             gm = sum(bw.values())
             out = {TICK[k]: bw[k] * lev for k in COLS}
             out[TICK["CASH"]] = 1.0 - gm * lev
@@ -138,7 +154,7 @@ def main() -> int:
 
     L = []
     L.append("목표 비중 장부  결정일 " + last_date + "  다음 달(" + str(last["applies_from"].iloc[0]) + ") 적용")
-    L.append("배율 2.086 고정, 조달 2.0%/yr 가정")
+    L.append("배율 EQ3T 2.086 · LB1 1.64 (LB1 은 T′ k = 0.08/36개월 변동성, 상한 3), 조달 2.0%/yr 가정")
     L.append("")
     L.append("책        " + "".join(f"{c:>9s}" for c in SH) + "   총노출")
     for _, r in last.iterrows():

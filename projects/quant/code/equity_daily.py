@@ -13,7 +13,10 @@
     B1   60/40 (SPX 0.6 + B10 0.4)  A.simulate, 월 리밸런스
     C0   c0_books(0) C0 카드        A.simulate 그대로(배율 1.0)
     EQ3T (1/3 C0 + 1/3 금 + 1/3 TSMOM) x 고정 2.086
-    LB1  (1/2 C0 + 1/2 TSMOM)          x 고정 2.086
+    LB1  (1/2 C0 + 1/2 TSMOM x k)      x 고정 1.64
+         k = 0.08 / T 다리 36개월 변동성, 상한 3 (q074 채택, YJK 2026-12-05).
+         q075 에서 배율 1.88 은 시가 증거금 최저 26.06% 로 미달, 30% 를 지키는
+         최대가 1.64 였다.
   회전 비용은 다섯 열 모두 0 이다(q054 규약). 월별 표는 5bp 를 물리는데 그 차이는
   CAGR 0.03%p 안쪽이다. 조달만 배율에 붙인다.
   EQ3T·LB1 의 일별 다리는 q054.daily_assets 가 만든다(금 월 gross x 일별 금,
@@ -53,6 +56,9 @@ sys.path.insert(0, str(REPO / "projects/quant/experiments/q051_turnover_cost"))
 BP = 5.0
 LO = "2004-01-01"
 LEV = 2.086
+# 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
+LEV_BY_BOOK = {"EQ3T": 2.086, "LB1": 1.64}
+VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 BOOKS = REPO / "projects/quant/knowledge/board/books.csv"
 BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart",
          "frontier", "source", "spec"]
@@ -97,7 +103,7 @@ def mix_spec(spec: str, book: str) -> dict:
             raise SystemExit("%s: mix spec 을 못 읽겠습니다 %r" % (book, spec))
         k, v = part.split("=", 1)
         k = k.strip()
-        if k not in LEGS + ["G", "T"]:
+        if k not in LEGS + ["G", "T", "T_k"]:
             raise SystemExit("%s: 모르는 다리 %s" % (book, k))
         out[k] = float(Fraction(v.strip()))
     if not out:
@@ -108,7 +114,7 @@ def mix_spec(spec: str, book: str) -> dict:
 #   0 = 결정일 종가 (MOC, 2026-12-02 이후 정본)
 CHECK = {
     1: {"EQ3T": (15.33, -29.98), "LB1": (14.03, -29.82)},
-    0: {"EQ3T": (15.72, -28.64), "LB1": (14.61, -28.27)},
+    0: {"EQ3T": (15.72, -28.64), "LB1": (16.39, -24.90)},  # LB1 은 2026-12-05 새 사양
 }
 TOL = 0.02
 # q054 가 검증한 창 끝. 창을 늘려도 이 날까지의 구간은 같은 값을 내야 한다.
@@ -194,7 +200,20 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     sel = (idx >= lo) & (idx <= hi)
     idx = idx[sel]
     tb = D["tb"].reindex(idx).fillna(0.0).to_numpy(float)
-    C = {c: D[c].reindex(idx).ffill().fillna(0.0).to_numpy(float) for c in ("C0", "G", "T")}
+    # T′ 다리: T 노출에 k 를 곱한다(k = 0.08 / 36개월 변동성, 상한 3, 한 달 지연).
+    full = pd.DatetimeIndex(D["tb"].index)
+    tb_f = D["tb"].reindex(full).fillna(0.0)
+    tex_f = D["T"].reindex(full).ffill().fillna(0.0) - tb_f
+    per_f = pd.PeriodIndex(full, freq="M")
+    texm = tex_f.groupby(per_f).apply(lambda x: (1.0 + x).prod() - 1.0)
+    vol36 = texm.rolling(36, min_periods=24).std() * np.sqrt(12.0)
+    kk = (VOL_K_TGT / vol36).clip(upper=VOL_K_CAP)
+    kk.index = pd.PeriodIndex(kk.index, freq="M")
+    kd = kk.shift(1).reindex(per_f).ffill().fillna(1.0)
+    Kv = pd.Series(np.asarray(kd, dtype=float), index=full)
+    D["T_k"] = tb_f + Kv * tex_f
+
+    C = {c: D[c].reindex(idx).ffill().fillna(0.0).to_numpy(float) for c in ("C0", "G", "T", "T_k")}
 
     legs = {"B0": b0r.reindex(idx).fillna(0.0).to_numpy(float),
             "B1": b1r.reindex(idx).fillna(0.0).to_numpy(float),
@@ -208,10 +227,14 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     diag: dict = {"window": [str(idx[0].date()), str(idx[-1].date())], "days": int(len(idx)), "books": {}}
     for nm, w in mixes.items():
         M = sum(w[c] * C[c] for c in w)
+        lev = LEV_BY_BOOK.get(nm, LEV)
+        saved = Q54.LEV_HI
+        Q54.LEV_HI = lev
         r, _, _ = Q54.path(M, tb, np.ones(len(M)), "fixed")
+        Q54.LEV_HI = saved
         legs[nm] = r
         cagr, mdd = metrics(r, tb)
-        diag["books"][nm] = {"cagr": cagr, "mdd": mdd, "lev": LEV, "days": int(len(r))}
+        diag["books"][nm] = {"cagr": cagr, "mdd": mdd, "lev": lev, "days": int(len(r))}
 
     # 검산: q054 창 끝(2026-08-31)까지 잘라 낸 값이 발표값과 같아야 한다. 창을 늘려도
     # 이 구간은 그대로다. 어긋나면 여기서 멈춘다.
