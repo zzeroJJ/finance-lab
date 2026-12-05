@@ -83,21 +83,32 @@ def fit_logit(Xtr, ytr, xi):
 
 
 def fit_probit(Xtr, ytr, xi):
+    """프로빗 MLE: 표준화 계수 리지 lam=1.0, L-BFGS-B. (IRLS는 준분리에서 발산해 교체)"""
+    from scipy.optimize import minimize
     if len(np.unique(ytr)) < 2:
         return float(ytr.mean())
     Xs, xs, _, _ = standardize(Xtr, xi)
     Z = np.column_stack([np.ones(len(Xs)), Xs])
     z1 = np.concatenate(([1.0], xs))
-    b = np.zeros(Z.shape[1])
-    b[0] = math.log(max(ytr.mean(), 1e-3) / max(1 - ytr.mean(), 1e-3))
-    for _ in range(8):
-        eta = Z @ b
-        p = np.clip(ncdf(eta), 1e-6, 1 - 1e-6)
-        w = np.maximum(p * (1 - p), 1e-6)
-        z = eta + (ytr - p) / w
-        W = np.sqrt(w)
-        b = np.linalg.lstsq(Z * W[:, None], z * W, rcond=None)[0]
-    return float(ncdf(z1 @ b))
+    lam = 1.0
+
+    def nll(b):
+        eta = np.clip(Z @ b, -20.0, 20.0)
+        p = np.clip(0.5 * (1.0 + erf(eta / math.sqrt(2.0))), 1e-12, 1 - 1e-12)
+        return -float(np.sum(ytr * np.log(p) + (1 - ytr) * np.log(1 - p))) + 0.5 * lam * float(np.sum(b[1:] ** 2))
+
+    def grad(b):
+        eta = np.clip(Z @ b, -20.0, 20.0)
+        p = 0.5 * (1.0 + erf(eta / math.sqrt(2.0)))
+        s = (p - ytr) / np.maximum(p * (1 - p), 1e-12)
+        g = Z.T @ s
+        g[1:] += lam * b[1:]
+        return g
+
+    b0 = np.zeros(Z.shape[1])
+    b0[0] = math.log(max(ytr.mean(), 1e-3) / max(1 - ytr.mean(), 1e-3))
+    r = minimize(nll, b0, jac=grad, method="L-BFGS-B", options={"maxiter": 500, "ftol": 1e-12})
+    return float(0.5 * (1.0 + erf(np.clip(z1 @ r.x, -20.0, 20.0) / math.sqrt(2.0))))
 
 
 def fit_l1(Xtr, ytr, xi):

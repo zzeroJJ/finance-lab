@@ -151,7 +151,7 @@ def window(month, p, rm_all, rd_all, lag=1, start_k=START_K, need=None):
     idx = []
     for i, m in enumerate(month):
         j = i - lag
-        if j < 0 or not np.isfinite(p[j]) or m < start_k:
+        if j < 0 or j >= len(month) or not np.isfinite(p[j]) or m < start_k:
             continue
         if m not in rm_all:
             continue
