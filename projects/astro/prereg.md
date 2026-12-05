@@ -51,11 +51,11 @@
 | [e376_midterm_q4](#e376_midterm_q4) | 중간선거해 4분기 계절성 | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e376_midterm_q4/results.md) |
 | [e377_aug_third_last](#e377_aug_third_last) | 8월 뒤에서 3번째 거래일 | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e377_aug_third_last/results.md) |
 | [e378_fixed_periodicity](#e378_fixed_periodicity) | 고정 주기 사인파(40주 등) | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e378_fixed_periodicity/results.md) |
-| [e379_midterm_portfolio](#e379_midterm_portfolio) | 중간선거 4분기 포트폴리오 편입 | `PREREG` (2026-12-06) | 진행 중 | [results.md](experiments/e379_midterm_portfolio/results.md) |
-| [e380_pre2_portfolio](#e380_pre2_portfolio) | FOMC 이틀 전 편입 | `PREREG` (2026-12-06) | 진행 중 | [results.md](experiments/e380_pre2_portfolio/results.md) |
-| [e381_mask_decades](#e381_mask_decades) | 9개 마스크 10년 칸 | `PREREG` (2026-12-06) | 진행 중 | [results.md](experiments/e381_mask_decades/results.md) |
-| [e382_conditional_trend](#e382_conditional_trend) | 200일선 위아래 조건부 계절성 | `PREREG` (2026-12-06) | 진행 중 | [results.md](experiments/e382_conditional_trend/results.md) |
-| [e383_exposure_half](#e383_exposure_half) | 노출 절반 조합 찾기 | `PREREG` (2026-12-06) | 진행 중 | [results.md](experiments/e383_exposure_half/results.md) |
+| [e379_midterm_portfolio](#e379_midterm_portfolio) | 중간선거 4분기 포트폴리오 편입 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e379_midterm_portfolio/results.md) |
+| [e380_pre2_portfolio](#e380_pre2_portfolio) | FOMC 이틀 전 편입 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e380_pre2_portfolio/results.md) |
+| [e381_mask_decades](#e381_mask_decades) | 9개 마스크 10년 칸 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e381_mask_decades/results.md) |
+| [e382_conditional_trend](#e382_conditional_trend) | 200일선 위아래 조건부 계절성 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e382_conditional_trend/results.md) |
+| [e383_exposure_half](#e383_exposure_half) | 노출 절반 조합 찾기 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e383_exposure_half/results.md) |
 
 ---
 
@@ -3616,6 +3616,13 @@ e376이 M1에서 +7.99bp(Holm .0111)를 냈고 겹치지 않는 날도 +3.85bp�
 - 비용 상수를 바꿔 채택을 만들지 않는다.
 
 
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `6605cfe` (2026-12-06 00:10 KST)
+- 코드·결과 커밋: `COMMITHASH`
+- 판정: 기각. 전체 +0.31%p, 1928~1976 −2.47%p, 1977~2026 +0.68%p. 노출 26.58%→30.84%, MDD −89.1%→−91.1%. 반쪽 규칙을 못 채웠다. M1은 마스크로 남기고 2배 오버레이는 안 쓴다.
+
 ## e380_pre2_portfolio — e380 pre2 portfolio
 
 ### 0. 다섯 줄
@@ -3663,6 +3670,13 @@ e375에서 PRE2가 +9.03bp(Holm .0016)였다. 결정일은 이미 포트폴리�
 - PRE1(하루 전)이나 POST1을 함께 넣지 않는다.
 - 비용을 면제해 채택을 만들지 않는다.
 
+
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `6605cfe` (2026-12-06 00:10 KST)
+- 코드·결과 커밋: `COMMITHASH`
+- 판정: 채택. 전체 +0.23%p, 1928~1976 +0.13%p, 1977~2026 +0.24%p, MDD −89.1% 동일. 노출 26.58%→29.14%, 에피소드 3,084→3,629. 폭이 작아 반쪽 부호 일치 이상으로 읽지 않는다.
 
 ## e381_mask_decades — e381 mask decades
 
@@ -3714,6 +3728,13 @@ e368이 휴장 전일만 10년 칸으로 갈랐다. 나머지 8개는 전 표본
 - 폐기 후보를 이 실험에서 바로 빼지 않는다.
 
 
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `6605cfe` (2026-12-06 00:10 KST)
+- 코드·결과 커밋: `COMMITHASH`
+- 판정: 2010~2026 현존 3개(PH_PRE +14.12, T7 +29.27, WOM1xDOWW +23.17), 폐기 후보 6개. 폐기 후보 중 다섯은 f가 양수이고 MDE가 f보다 커서 효과 없음이 아니라 증거 없음이다. REBOUND n 15는 검정 불가. 실행 중 블록 길이를 min(63, n/10)으로 고쳤다(63일 고정이면 n 115에서 p가 퇴화). 문턱과 Holm 분모는 그대로.
+
 ## e382_conditional_trend — e382 conditional trend
 
 ### 0. 다섯 줄
@@ -3764,6 +3785,13 @@ N : 국면 2개 각 1회, Holm m=2.
 - 국면 필터를 이 실험에서 포트폴리오에 넣지 않는다.
 
 
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `6605cfe` (2026-12-06 00:10 KST)
+- 코드·결과 커밋: `COMMITHASH`
+- 판정: 추세 무관 채택. 200일선 위 +12.02bp(t 8.92, n 4,468), 아래 +9.78bp(t 2.72, n 2,086). 하락 국면에서도 플러스라 국면 필터를 넣을 근거가 없다.
+
 ## e383_exposure_half — e383 exposure half
 
 ### 0. 다섯 줄
@@ -3811,3 +3839,10 @@ N : 부분집합 511개를 훑는다. 선택 편향이 있으므로 p를 만들�
 
 - 노출 상한을 결과 본 뒤 올리지 않는다.
 - 반쪽에서 고른 부분집합을 다시 전체에 적용해 p를 만들지 않는다.
+
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `6605cfe` (2026-12-06 00:10 KST)
+- 코드·결과 커밋: `COMMITHASH`
+- 판정: 기각. 상한 13.30% 안 최고 조합(노출 13.07%)이 CAGR 11.19%인데 1928~1976에서 3.38% 대 A 10.84%로 진다. 1977~2026은 12.13% 대 6.81%로 이긴다. 절반 노출은 표본 후반의 성질이다.
