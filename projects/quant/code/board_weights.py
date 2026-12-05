@@ -3,7 +3,7 @@
 
 보드가 읽는 세 파일
   projects/quant/knowledge/board/weights_latest.csv     마지막 완결 월말 결정 한 장
-  projects/quant/knowledge/board/weights_monthly.csv    결정일 x 책 전체 이력
+  projects/quant/knowledge/board/weights_monthly.csv    완결 월말 결정일 x 책 전체 이력
   projects/quant/knowledge/board/equity_daily.csv       일별 누적 자산지수(--equity)
   projects/quant/knowledge/board/frontier.csv           책별 CAGR·MDD·Calmar(--equity)
 
@@ -106,10 +106,13 @@ def build(src: Path, px_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     out.attrs["complete"] = complete
     out.attrs["dd"] = dd
 
-    full = out[pd.Series(complete, index=out.index)]
+    # 보드에는 완결 월말 결정만 남긴다. 자료가 월중까지 늘어나면 weights.py 가
+    # 그날(예: 2026-12-03) 행을 만들고 applies_from 이 다음 달(2027-01)로 붙는데,
+    # 그건 월말 결정이 아니라 월간 장부의 결정일 격자에 없는 행이다.
+    full = out[pd.Series(complete, index=out.index)].reset_index(drop=True)
     last = full["decision_date"].max()
     latest = full[full["decision_date"] == last].copy()
-    return out, latest
+    return full, latest
 
 
 def main() -> int:
