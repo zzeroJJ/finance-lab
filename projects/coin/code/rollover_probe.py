@@ -88,13 +88,23 @@ def main():
             time.sleep(max(0.0, target - time.time()))
             tick = iso(target)
             for src, fn in (('binance', sample_binance), ('coinbase', sample_coinbase)):
-                try:
-                    server, skew, t0, t1, bars = fn()
-                    row = dict(i=i, tick_utc=tick, src=src, t_req_utc=iso(t0), t_resp_utc=iso(t1),
-                               server_utc=iso(server), skew_s=f'{skew:+.3f}', bars=json.dumps(bars))
-                except Exception as e:  # noqa: BLE001
-                    row = dict(i=i, tick_utc=tick, src=src, t_req_utc=iso(time.time()), t_resp_utc='',
-                               server_utc='', skew_s='', bars=f'ERR {type(e).__name__}: {e}')
+                # 표본을 비우지 않도록 실패는 같은 시각 안에서 한 번만 다시 시도한다.
+                # 재시도가 성공하면 관측 시각은 재시도 때의 값이라 지연이 과소평가되지 않는다.
+                row = None
+                for attempt in (1, 2):
+                    try:
+                        server, skew, t0, t1, bars = fn()
+                        row = dict(i=i, tick_utc=tick, src=src, t_req_utc=iso(t0), t_resp_utc=iso(t1),
+                                   server_utc=iso(server), skew_s=f'{skew:+.3f}', bars=json.dumps(bars))
+                        break
+                    except Exception as e:  # noqa: BLE001
+                        err = f'{type(e).__name__}: {e}'
+                        if attempt == 1:
+                            print(f'  재시도 {tick} {src}: {err}', flush=True)
+                            time.sleep(0.4)
+                            continue
+                        row = dict(i=i, tick_utc=tick, src=src, t_req_utc=iso(time.time()), t_resp_utc='',
+                                   server_utc='', skew_s='', bars=f'ERR {err}')
                 w.writerow(row)
                 f.flush()
             print(f'  {i + 1}/{n} {tick}', flush=True)
