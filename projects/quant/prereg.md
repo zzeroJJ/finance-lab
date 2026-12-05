@@ -81,8 +81,8 @@
 | [q075_margin_newlb1](#q075_margin_newlb1) | LB1 새 사양(배율 1.88, T′ k≤3)에서 시가 증거금 여유가 남는가 (N=1) | `0d1d730` (2026-12-05 01:12) | 완료 (미달: 최저 26.06%, 30% 미만 271일) | [results.md](experiments/q075_margin_newlb1/results.md) |
 | [q076_infl_branch](#q076_infl_branch) | 인플레 분기를 켜면 C0의 낙폭이 얕아지는가 (현금·원자재, N=2) | `9f1c3f4` (2026-12-05 23:31) | 완료 (기각: 현금 f +3.68 전부 2022년) | [results.md](experiments/q076_infl_branch/results.md) |
 | [q077_bond_carry](#q077_bond_carry) | C0의 채권 다리를 커브로 넓히면 같은 낙폭에서 CAGR이 오르는가 (만기 선택·바벨, N=2) | `9ae028f` (2026-12-06 00:31) | 완료 (기각: 커브 확장이 수익·낙폭 둘 다 악화) | [results.md](experiments/q077_bond_carry/results.md) |
-| [q078_credit_throttle](#q078_credit_throttle) | 신용경로 침체확률로 C0 노출 줄이기 (N=1) | `<사전등록>` (2026-12-06 00:20) | 진행 중 | TBD |
-| [q079_put_overlay](#q079_put_overlay) | 주식 다리에 10% 외가격 풋 오버레이 (N=1) | `<사전등록>` (2026-12-06 00:20) | 진행 중 | TBD |
+| [q078_credit_throttle](#q078_credit_throttle) | 신용경로 침체확률로 C0 노출 줄이기 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f +3.68이나 ΔCAGR −2.79·p 0.253, 2022 제외 +0.00) | [results.md](experiments/q078_credit_throttle/results.md) |
+| [q079_put_overlay](#q079_put_overlay) | 주식 다리에 10% 외가격 풋 오버레이 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f −0.28, ΔCAGR −0.68, p 0.889) | [results.md](experiments/q079_put_overlay/results.md) |
 
 ---
 
@@ -5344,8 +5344,8 @@ N = 1 (신용경로 프로빗 스로틀).
 
 ### 8. 실행 기록 칸
 
-- 실행 커밋: TBD
-- 채택/기각: TBD
+- 실행 커밋: 2026-12-06 `q078_credit_throttle/run.py` 실행, 결과 `experiments/q078_credit_throttle/result.json`.
+- 채택/기각: 기각. 기준 C0 13.70/−26.66 대 후보 10.91/−22.98(f +3.68, ΔCAGR −2.79, p 0.253, 앞 +0.44 뒤 +3.68, 2022 제외 +0.00). 노출 배수는 만장 297개월·0 46개월·부분 122개월, 평균 0.785. 개선분이 전부 2022년이라 q076과 같은 자리다.
 
 ## q079_put_overlay — 주식 다리에 풋을 사면 낙폭이 얕아지는가 (측정, N=1)
 
@@ -5395,5 +5395,5 @@ N = 1 (풋 오버레이).
 
 ### 8. 실행 기록 칸
 
-- 실행 커밋: TBD
-- 채택/기각: TBD
+- 실행 커밋: 2026-12-06 `q079_put_overlay/run.py` 실행, 결과 `experiments/q079_put_overlay/result.json`.
+- 채택/기각: 기각. 기준 C0 13.47/−26.66 대 후보 12.79/−26.95(f −0.28, ΔCAGR −0.68, p 0.889, 앞 +3.70 뒤 −0.28). 프리미엄 연 1.61%. Holm 가족 3개(q077 p 0.748, q078 0.253, q079 0.889)에서 가장 작은 0.253이 0.0333을 못 넘어 셋 다 유의하지 않다.
