@@ -85,7 +85,7 @@
 | [q079_put_overlay](#q079_put_overlay) | 주식 다리에 10% 외가격 풋 오버레이 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f −0.28, ΔCAGR −0.68, p 0.889) | [results.md](experiments/q079_put_overlay/results.md) |
 | [q080_crash_precursor](#q080_crash_precursor) | 급락 전조(VIX/VIX3M)로 C0 노출 줄이기 (N=1) | `08b85ef` (2026-12-06 13:10) | 완료 (기각: f +0.30, ΔCAGR −0.47, p 0.198, 2022년 내내 m=1) | [results.md](experiments/q080_crash_precursor/results.md) |
 | [q081_rebal_band](#q081_rebal_band) | 월간 고정 리밸런싱을 밴드로 (5·10·15%p, N=3) | `2842236` (2026-12-06 22:20) | 완료 (기각: f +0.005/−0.020/−0.038, p 0.353/0.758/0.720, 회전 2.77→2.76) | [results.md](experiments/q081_rebal_band/results.md) |
-| [q082_cross_asset_mom](#q082_cross_asset_mom) | 자산군 상대 모멘텀 로테이션 (신규 책, k=1·2, N=2) | `<사전등록>` (2026-12-06 23:15) | 진행 중 | TBD |
+| [q082_cross_asset_mom](#q082_cross_asset_mom) | 자산군 상대 모멘텀 로테이션 (신규 책, k=1·2, N=2) | `cc459d7` (2026-12-06 23:15) | 완료 (기각: k=1 7.15/−52.22, k=2 7.42/−42.44) | [results.md](experiments/q082_cross_asset_mom/results.md) |
 
 ---
 
@@ -5546,5 +5546,5 @@ N = 2 (k=1, k=2). 셋 중 하나라도 넷을 다 넘으면 채택. Holm 가족 
 
 ### 8. 실행 기록 칸
 
-- 실행 커밋: TBD
-- 채택/기각: TBD
+- 실행 커밋: 2026-12-06 `q082_cross_asset_mom/run.py` 실행, 결과 `experiments/q082_cross_asset_mom/result.json`.
+- 채택/기각: 기각. 기준 C0 13.70/−26.66. k=1 7.15/−52.22(f −6.56, ΔMDD −25.55, p 0.971, 회전 4.70), k=2 7.42/−42.44(−6.29, −15.78, 0.994, 3.32). 현금월 0, 평균보유 1.00·1.98. 집중이 낙폭을 만들고 절대 필터(모멘텀>0)가 한 달도 작동하지 않았다.
