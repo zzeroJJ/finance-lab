@@ -56,7 +56,7 @@
 | [e381_mask_decades](#e381_mask_decades) | 9개 마스크 10년 칸 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (마스크 등급표 — 2010~2026 현존 3, 폐기 후보 6. 다섯은 f 양수이나 MDE 초과로 증거 없음) | [results.md](experiments/e381_mask_decades/results.md) |
 | [e382_conditional_trend](#e382_conditional_trend) | 200일선 위아래 조건부 계절성 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (두 국면 다 양수 — 위 +12.02bp, 아래 +9.78bp. 국면 필터 근거 없음) | [results.md](experiments/e382_conditional_trend/results.md) |
 | [e383_exposure_half](#e383_exposure_half) | 노출 절반 조합 찾기 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (기각 — 최고 조합이 1928~1976에서 3.38% 대 A 10.84%) | [results.md](experiments/e383_exposure_half/results.md) |
-| [e384_rf_funding](#e384_rf_funding) | 조달 4% 고정 대신 실제 무위험금리로 다시 재기 | `PREREG` (2026-12-06 23:05 KST) | 진행 중 | [results.md](experiments/e384_rf_funding/results.md) |
+| [e384_rf_funding](#e384_rf_funding) | 조달 4% 고정 대신 실제 무위험금리로 다시 재기 | `eabb730` (2026-12-06 23:05 KST) | 완료 (등급 변경 없음 — 1928~1976 B 2.50→3.15%, ΔMDD −2.164%p 유지) | [results.md](experiments/e384_rf_funding/results.md) |
 
 ---
 
@@ -3902,5 +3902,6 @@ e379, e380, e383이 모두 "조달 4%가 앞 반쪽에 불리"를 한계로 적�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `PREREG`
+- 사전등록 커밋: `eabb730` (2026-12-06 23:05 KST)
 - 코드·결과 커밋: `RESULT`
+- 판정: 등급 변경 없음. 조달을 rf로 바꾸면 1928~1976 B가 2.50→3.15%(+0.66%p), 전체 12.82→13.01%, 1977~2026 B2 ΔMDD −2.164%p로 한도 초과 유지. 조달 상수는 격차의 일부이고, 앞 반쪽 B가 A(11.99%)에 8.84%p 지는 것은 신호 세기 문제다. 자기검정 5/5.
