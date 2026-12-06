@@ -86,7 +86,7 @@
 | [q080_crash_precursor](#q080_crash_precursor) | 급락 전조(VIX/VIX3M)로 C0 노출 줄이기 (N=1) | `08b85ef` (2026-12-06 13:10) | 완료 (기각: f +0.30, ΔCAGR −0.47, p 0.198, 2022년 내내 m=1) | [results.md](experiments/q080_crash_precursor/results.md) |
 | [q081_rebal_band](#q081_rebal_band) | 월간 고정 리밸런싱을 밴드로 (5·10·15%p, N=3) | `2842236` (2026-12-06 22:20) | 완료 (기각: f +0.005/−0.020/−0.038, p 0.353/0.758/0.720, 회전 2.77→2.76) | [results.md](experiments/q081_rebal_band/results.md) |
 | [q082_cross_asset_mom](#q082_cross_asset_mom) | 자산군 상대 모멘텀 로테이션 (신규 책, k=1·2, N=2) | `cc459d7` (2026-12-06 23:15) | 완료 (기각: k=1 7.15/−52.22, k=2 7.42/−42.44) | [results.md](experiments/q082_cross_asset_mom/results.md) |
-| [q083_fomc_drift](#q083_fomc_drift) | FOMC 발표일 하루 롱, 레버리지 맞춤 (신규 책, N=1) | `<사전등록>` (2026-12-06 23:45) | 진행 중 | TBD |
+| [q083_fomc_drift](#q083_fomc_drift) | FOMC 발표일 하루 롱, 레버리지 맞춤 (신규 책, N=1) | `a95e70b` (2026-12-06 23:45) | 완료 (기각: L*=3 6.60/−18.20, f −7.81, p 0.993) | [results.md](experiments/q083_fomc_drift/results.md) |
 
 ---
 
@@ -5596,5 +5596,5 @@ N = 1 (발표일 하루 롱). 레버리지는 판정 격자가 아니라 결정 
 
 ### 8. 실행 기록 칸
 
-- 실행 커밋: TBD
-- 채택/기각: TBD
+- 실행 커밋: 2026-12-06 `q083_fomc_drift/run.py` 실행, 결과 `experiments/q083_fomc_drift/result.json`.
+- 채택/기각: 기각. 같은 창 C0 14.42/−23.06(Calmar 0.625). L*=3 6.60/−18.20(f −7.81, p 0.993, 앞 −7.83 뒤 −7.80, 회전 46.8). L=1은 3.85/−4.13(Calmar 0.932)로 드리프트 자체는 있으나 레버리지로 C0의 CAGR에 닿으려면 L이 15 근처여야 하고 MDD가 −70% 아래가 된다.
