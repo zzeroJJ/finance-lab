@@ -1010,7 +1010,7 @@ datasets:
   - id: intl_equity_etf_20261204
     source: "Yahoo Finance chart API v8, 미국 상장 국제주식 ETF 2종(EFA 선진국 ex-US, EEM 신흥국) 일별. Quant-bot이 2026-12-04 23:00 KST 수집"
     path: data/raw/intl_equity_etf_20261204/
-    sha256: "8608b6ee6077df85d5fba51ea23835578e6d1cef33b9f470a7c4c096ac383f1c"
+    sha256: "843c724abac88ef6b3b39402a09a92c4baaee24a48c9be844bb448e91b198e16"
     sha256_scope: "트리 해시. intl_equity_etf_20261204 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 3개(CSV 2개 + 수집 요약 hashes.csv). sector_spdr_1d_20261113과 같은 정의이고 hashes.csv를 포함한다."
     period_start: 2001-09-10
     period_end: 2026-12-03
@@ -1019,7 +1019,7 @@ datasets:
     frequency: daily
     canonical: true
     period_note: "EFA 2001-09-10부터 6,346행, EEM 2003-04-14부터 5,949행. 끝은 둘 다 2026-12-03."
-    notes: "파일마다 헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 중복 날짜 0, 빈 close·adjclose 0. close와 adjclose가 같은 마지막 120행은 마지막 분배락 이후라 조정계수가 1인 것이고 결측이 아니다. adjclose는 배당 재투자 기준이라 총수익 계열로 쓸 수 있다. 원자료는 배당 이벤트를 받아 두지 않았으므로 배당을 따로 분해하지는 못한다. 2026-12-04 Quant-bot 등록. 재현은 fetch_intl_etf.py."
+    notes: "파일마다 헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 중복 날짜 0, 빈 close·adjclose 0. close와 adjclose가 같은 마지막 120행은 마지막 분배락 이후라 조정계수가 1인 것이고 결측이 아니다. adjclose는 배당 재투자 기준이라 총수익 계열로 쓸 수 있다. 원자료는 배당 이벤트를 받아 두지 않았으므로 배당을 따로 분해하지는 못한다. 2026-12-04 Quant-bot 등록. 재현은 fetch_intl_etf.py. sha256 정정(2026-12-06 Finance-lab-Manager): 등록 때 트리 해시가 아니라 hashes.csv 자체 해시(8608b6ee…)를 적었다. sha256_scope 정의대로 다시 세니 843c724a…이고 sector_spdr_1d_20261113과 같은 방식이다. 받은 파일은 그대로다."
   - id: fomc_meetings_1994_2020
     source: "Federal Reserve Board FOMC historical materials by year(fomchistoricalYYYY.htm, 1994~2020) 27개 페이지에서 '월 일(-일) Meeting' 머리글을 파싱. Quant-bot이 2026-12-06 23:40 KST 수집"
     path: data/raw/fomc_meetings_1994_2020.csv
