@@ -1,0 +1,144 @@
+{
+ "verdict": "판정 불가(계열 오차)",
+ "m1": {
+  "d_cagr_abs": 0.35,
+  "d_sharpe_abs": 0.021,
+  "sign_agree": 0.9945,
+  "ok_d_cagr": false,
+  "ok_d_sharpe": true,
+  "ok_sign": true,
+  "pass": false
+ },
+ "m2": {
+  "EQ3T_5bp": {
+   "cagr": 14.64,
+   "mdd": -20.46,
+   "sharpe": 0.874,
+   "vol": 13.64,
+   "months": 440,
+   "start": "1990-01",
+   "end": "2026-08"
+  },
+  "ok_cagr": true,
+  "ok_mdd": true,
+  "first_month": "1989-03"
+ },
+ "m3": {
+  "d_cagr_all_bp": true,
+  "d_cagr": 0.71,
+  "d_mdd": 1.98,
+  "d_sharpe": 0.066,
+  "ok_dcagr": true,
+  "ok_dmdd": true,
+  "ok_dsharpe": true,
+  "ok_p": true,
+  "ok_halves": true,
+  "ok_kwins": true,
+  "pass": true
+ },
+ "boot": {
+  "p_cagr_le0": 0.053,
+  "p_sharpe_le0": 0.0095,
+  "sd_cagr": 0.283,
+  "sd_sharpe": 0.0194,
+  "ci_cagr": [
+   -0.01,
+   0.92
+  ],
+  "ci_sharpe": [
+   0.014,
+   0.079
+  ],
+  "blocks": 24,
+  "reps": 2000,
+  "seed": 20261121
+ },
+ "mde": 0.792,
+ "EQ3T_5bp": {
+  "cagr": 14.64,
+  "mdd": -20.46,
+  "sharpe": 0.874,
+  "vol": 13.64,
+  "months": 440,
+  "start": "1990-01",
+  "end": "2026-08"
+ },
+ "R0430_5bp": {
+  "cagr": 13.93,
+  "mdd": -22.44,
+  "sharpe": 0.808,
+  "vol": 14.07,
+  "months": 440,
+  "start": "1990-01",
+  "end": "2026-08"
+ },
+ "halves": {
+  "h1_1992-01_2008-06": {
+   "EQ3T": {
+    "cagr": 16.77,
+    "mdd": -13.66,
+    "sharpe": 0.944,
+    "vol": 13.52,
+    "months": 198,
+    "start": "1992-01",
+    "end": "2008-06"
+   },
+   "R0430": {
+    "cagr": 16.55,
+    "mdd": -16.36,
+    "sharpe": 0.914,
+    "vol": 13.8,
+    "months": 198,
+    "start": "1992-01",
+    "end": "2008-06"
+   },
+   "d_sharpe": 0.03,
+   "d_cagr": 0.22,
+   "d_mdd": 2.7
+  },
+  "h2_2008-07_2026-08": {
+   "EQ3T": {
+    "cagr": 13.88,
+    "mdd": -18.36,
+    "sharpe": 0.932,
+    "vol": 13.52,
+    "months": 218,
+    "start": "2008-07",
+    "end": "2026-08"
+   },
+   "R0430": {
+    "cagr": 13.29,
+    "mdd": -19.49,
+    "sharpe": 0.876,
+    "vol": 13.85,
+    "months": 218,
+    "start": "2008-07",
+    "end": "2026-08"
+   },
+   "d_sharpe": 0.056,
+   "d_cagr": 0.59,
+   "d_mdd": 1.13
+  }
+ },
+ "segments": {
+  "1990~2003": {
+   "cagr": 14.84,
+   "mdd": -13.66,
+   "sharpe": 0.752,
+   "vol": 13.99,
+   "months": 168,
+   "start": "1990-01",
+   "end": "2003-12"
+  },
+  "2004~2026": {
+   "cagr": 14.51,
+   "mdd": -20.46,
+   "sharpe": 0.952,
+   "vol": 13.45,
+   "months": 272,
+   "start": "2004-01",
+   "end": "2026-08"
+  }
+ },
+ "kwins": 11
+}

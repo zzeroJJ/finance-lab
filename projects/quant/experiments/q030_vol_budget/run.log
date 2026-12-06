@@ -1,0 +1,9 @@
+{
+  "verdict": "미입증",
+  "checks_passed": "1/5",
+  "judge_cell": "V_C15_W12"
+}
+V_C15_W12 {'cagr': 11.04, 'mdd': -54.45, 'sharpe': 0.524, 'k': 1.197, 'd_cagr': -4.06, 'd_mdd': 11.79, 'd_sharpe': -0.119, 'half_a_d_sharpe': -0.043, 'half_b_d_sharpe': -0.214} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': True, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+V_C10_W12 {'cagr': 9.9, 'mdd': -54.45, 'sharpe': 0.508, 'k': 0.9943, 'd_cagr': -3.53, 'd_mdd': 3.43, 'd_sharpe': -0.139, 'half_a_d_sharpe': -0.07, 'half_b_d_sharpe': -0.23} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': True, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+V_C15_W36 {'cagr': 10.06, 'mdd': -63.64, 'sharpe': 0.479, 'k': 1.1304, 'd_cagr': -4.51, 'd_mdd': 0.0, 'd_sharpe': -0.165, 'half_a_d_sharpe': -0.178, 'half_b_d_sharpe': -0.172} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+V_C10_W36 {'cagr': 9.33, 'mdd': -63.55, 'sharpe': 0.471, 'k': 0.9833, 'd_cagr': -4.0, 'd_mdd': -6.15, 'd_sharpe': -0.176, 'half_a_d_sharpe': -0.209, 'half_b_d_sharpe': -0.161} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}

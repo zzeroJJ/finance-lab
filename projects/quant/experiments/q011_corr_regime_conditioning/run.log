@@ -1,0 +1,101 @@
+W= 12 dCAGR=+0.54 dMDD=+0.17 dSR=+0.068 rot= 459 ctrl=+0.05
+W= 24 dCAGR=+0.73 dMDD=+2.95 dSR=+0.095 rot= 680 ctrl=-0.13
+W= 36 dCAGR=+0.66 dMDD=+4.41 dSR=+0.092 rot= 766 ctrl=-0.07
+W= 48 dCAGR=+0.51 dMDD=+4.41 dSR=+0.080 rot= 779 ctrl=-0.03
+W= 60 dCAGR=+0.50 dMDD=+4.41 dSR=+0.080 rot= 796 ctrl=-0.02
+{
+  "base": {
+    "c0": {
+      "cagr": 12.51,
+      "mdd": -27.89,
+      "sharpe": 0.799,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31"
+    },
+    "cut": {
+      "cagr": 13.11,
+      "mdd": -23.48,
+      "sharpe": 0.891,
+      "n_days": 9233,
+      "start": "1990-01-02",
+      "end": "2026-08-31"
+    },
+    "d_cut": {
+      "cagr": 0.6,
+      "mdd": 4.41,
+      "sharpe": 0.09
+    }
+  },
+  "best": {
+    "W": 24,
+    "n_trials": 5,
+    "cagr": 13.24,
+    "mdd": -24.94,
+    "sharpe": 0.894,
+    "n_days": 9233,
+    "start": "1990-01-02",
+    "end": "2026-08-31",
+    "d_cagr": 0.73,
+    "d_mdd": 2.95,
+    "d_sharpe": 0.095,
+    "rot_months": 680,
+    "blocked_bad_months": 193,
+    "bad_months": 873,
+    "blocked_share": 0.221,
+    "control_pos": {
+      "d_cagr": -0.13,
+      "d_mdd": 0.0,
+      "d_sharpe": -0.001,
+      "rot_months": 226
+    }
+  },
+  "verdict_conditions": {
+    "c1_d_cagr_pos": true,
+    "c2_p_lt_010": false,
+    "c3_dsr_ge_095": true,
+    "c4_both_halves_pos": true,
+    "c5_neighbors_pos": true
+  },
+  "verdict": "미입증",
+  "halves": {
+    "first_cagr": 12.58,
+    "first_c0_cagr": 12.03,
+    "second_cagr": 13.96,
+    "second_c0_cagr": 13.03,
+    "d_first": 0.55,
+    "d_second": 0.93
+  },
+  "neighbors": {
+    "12": 0.54,
+    "36": 0.66
+  },
+  "robustness": {
+    "cost_5bp": 0.73,
+    "cost_10bp": 0.52,
+    "cost_20bp": 0.12,
+    "thr_-0.1": 0.44,
+    "thr_+0.1": 0.73,
+    "ratio_0.25": 0.37,
+    "ratio_1.00": 1.37,
+    "warmup_closed": 0.73
+  },
+  "dsr": {
+    "trial_sharpe_ann": [
+      1.018,
+      1.05,
+      1.045,
+      1.033,
+      1.033
+    ],
+    "trial_sr_sd_daily": 0.0008,
+    "sr_best_ann": 1.05,
+    "skew": -0.468,
+    "kurt": 8.853,
+    "by_N": {
+      "N1": 1.0,
+      "N5": 1.0
+    },
+    "note": "N은 창 격자에서 실제로 계산한 개수(확장 포함). sr은 일별 단위."
+  }
+}

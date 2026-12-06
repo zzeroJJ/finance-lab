@@ -126,7 +126,7 @@ def build_books(cal: pd.DatetimeIndex) -> pd.DataFrame:
                       "USD": usd.reindex(cal)}).reindex(cal).fillna(0.0)
     mret = (1.0 + U).groupby(pd.PeriodIndex(cal, freq="M")).prod() - 1.0
     iv = 1.0 / mret.rolling(36, min_periods=36).std()
-    W = iv.div(iv.sum(axis=1), axis=0).dropna(how="all")
+    W = iv.div(iv.sum(axis=1), axis=0).dropna(how="all").shift(1).dropna(how="all")  # 다음 달 적용
     rp = pd.Series(0.0, index=cal)
     for m, w in W.iterrows():
         mask = pd.PeriodIndex(cal, freq="M") == m
@@ -138,6 +138,7 @@ def build_books(cal: pd.DatetimeIndex) -> pd.DataFrame:
     eqc = (1.0 + rets["C0"]).cumprod()
     dd = (eqc / eqc.cummax() - 1.0).to_numpy()
     m = np.clip((0.25 + dd) / 0.15, 0.0, 1.0)
+    m = np.concatenate([[0.0], m[:-1]])  # 하루 밀기
     ddb = tb + m * (rets["C0"].to_numpy() - tb.to_numpy())
     ddb = pd.Series(ddb, index=cal)
 
@@ -145,6 +146,7 @@ def build_books(cal: pd.DatetimeIndex) -> pd.DataFrame:
     gp = (1.0 + gold.reindex(cal).fillna(0.0)).cumprod()
     g12 = (gp / gp.shift(252) - 1.0)
     wg = np.nan_to_num(np.clip((g12 / 0.10).to_numpy(), 0.0, 1.0), nan=0.0)
+    wg = np.concatenate([[0.0], wg[:-1]])  # 하루 밀기
     gm = tb + wg * (gold.reindex(cal).fillna(0.0).to_numpy() - tb.to_numpy())
     gm = pd.Series(gm, index=cal)
 

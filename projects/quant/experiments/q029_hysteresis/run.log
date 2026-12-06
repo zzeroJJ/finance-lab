@@ -1,0 +1,10 @@
+{
+  "verdict": "미입증",
+  "checks_passed": "1/5",
+  "judge_cell": "H_S022"
+}
+H_S022 {'cagr': 10.85, 'mdd': -45.89, 'sharpe': 0.615, 'k': 0.7816, 'd_cagr': -0.72, 'd_mdd': 1.8, 'd_sharpe': -0.04, 'half_a_d_sharpe': -0.056, 'half_b_d_sharpe': -0.041} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': True, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+H_S010 {'cagr': 11.09, 'mdd': -45.89, 'sharpe': 0.636, 'k': 0.7742, 'd_cagr': -0.4, 'd_mdd': 1.42, 'd_sharpe': -0.019, 'half_a_d_sharpe': -0.039, 'half_b_d_sharpe': -0.015} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': True, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+H_A010_030 {'cagr': 10.77, 'mdd': -45.89, 'sharpe': 0.606, 'k': 0.8074, 'd_cagr': -1.04, 'd_mdd': 3.13, 'd_sharpe': -0.049, 'half_a_d_sharpe': -0.068, 'half_b_d_sharpe': -0.048} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': True, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+H_A030_010 {'cagr': 10.5, 'mdd': -45.89, 'sharpe': 0.599, 'k': 0.7429, 'd_cagr': -0.69, 'd_mdd': -0.24, 'd_sharpe': -0.056, 'half_a_d_sharpe': -0.077, 'half_b_d_sharpe': -0.051} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+transitions {'C0': {'exit': 53, 'reenter': 53}, 'H_S022': {'exit': 35, 'reenter': 35}, 'H_S010': {'exit': 40, 'reenter': 40}, 'H_A010_030': {'exit': 33, 'reenter': 33}, 'H_A030_010': {'exit': 38, 'reenter': 39}}

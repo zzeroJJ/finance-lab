@@ -1030,3 +1030,14 @@ datasets:
     frequency: event
     canonical: true
     notes: "212행, date,source 2열. date는 회의 마지막 날(발표일). 1994~2020년 페이지만 서버 렌더링이 남아 있어 파싱했고 2021년 이후 페이지는 템플릿만 와서 빠졌다(창 끝 2020-12-16). 연도별 회의 수 8이 표준이고 2003년 9, 2012년 7. 긴급회의·콘퍼런스콜 포함. 재현은 같은 URL 목록에서 정규식 '(월) (일)(-(일))? Meeting'."
+  - id: dff_fred_1d
+    source: "FRED series DFF (Federal Funds Effective Rate, daily). 2026-12-07 00:00 KST Quant-bot 수집, API 관측값 그대로"
+    path: data/raw/dff_fred_1d.csv
+    sha256: "15cdf3b92b9d56b21eef713c278db42719ad63940935b6d0b4516b0419fb97ae"
+    period_start: 1990-01-01
+    period_end: 2026-12-03
+    timezone: America/New_York
+    frequency: daily
+    unit: percent
+    canonical: true
+    notes: "13,486행, date,dff 2열. 결측 '.' 행 제외. 값은 연율 %, 소수 둘째 자리. 주말·휴일 없음(영업일만). q108·q113의 연준 정책금리 12개월 변화 신호에 쓴다."

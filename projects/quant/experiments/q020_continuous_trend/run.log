@@ -1,0 +1,293 @@
+{
+  "books": {
+    "B0": {
+      "cagr": 10.36,
+      "mdd": -83.65,
+      "vol": 18.32,
+      "sharpe": 0.454,
+      "calmar": 0.124,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30"
+    },
+    "B1": {
+      "cagr": 8.44,
+      "mdd": -62.94,
+      "vol": 11.38,
+      "sharpe": 0.484,
+      "calmar": 0.134,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30"
+    },
+    "C0": {
+      "cagr": 13.62,
+      "mdd": -58.13,
+      "vol": 16.82,
+      "sharpe": 0.655,
+      "calmar": 0.234,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30"
+    }
+  },
+  "cells": {
+    "T_L10_R120": {
+      "cagr": 11.05,
+      "mdd": -52.9,
+      "vol": 13.77,
+      "sharpe": 0.597,
+      "calmar": 0.209,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "k": 0.8957,
+      "c0l_cagr": 12.66,
+      "c0l_mdd": -53.36,
+      "c0l_sharpe": 0.655,
+      "d_cagr": -1.61,
+      "d_mdd": 0.46,
+      "d_sharpe": -0.058,
+      "half_a_d_sharpe": -0.074,
+      "half_b_d_sharpe": -0.053,
+      "c0l_metrics": {
+        "cagr": 12.66,
+        "mdd": -53.36,
+        "vol": 15.06,
+        "sharpe": 0.655,
+        "calmar": 0.237,
+        "months": 1203,
+        "start": "1926-07-31",
+        "end": "2026-09-30"
+      }
+    },
+    "T_L10_EXP": {
+      "cagr": 10.76,
+      "mdd": -50.93,
+      "vol": 13.65,
+      "sharpe": 0.582,
+      "calmar": 0.211,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "k": 0.9046,
+      "c0l_cagr": 12.74,
+      "c0l_mdd": -53.79,
+      "c0l_sharpe": 0.655,
+      "d_cagr": -1.98,
+      "d_mdd": 2.86,
+      "d_sharpe": -0.073,
+      "half_a_d_sharpe": -0.081,
+      "half_b_d_sharpe": -0.08,
+      "c0l_metrics": {
+        "cagr": 12.74,
+        "mdd": -53.79,
+        "vol": 15.21,
+        "sharpe": 0.655,
+        "calmar": 0.237,
+        "months": 1203,
+        "start": "1926-07-31",
+        "end": "2026-09-30"
+      }
+    },
+    "T_L20_R120": {
+      "cagr": 10.9,
+      "mdd": -47.44,
+      "vol": 13.27,
+      "sharpe": 0.605,
+      "calmar": 0.23,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "k": 0.8384,
+      "c0l_cagr": 12.11,
+      "c0l_mdd": -50.58,
+      "c0l_sharpe": 0.655,
+      "d_cagr": -1.21,
+      "d_mdd": 3.14,
+      "d_sharpe": -0.05,
+      "half_a_d_sharpe": -0.073,
+      "half_b_d_sharpe": -0.04,
+      "c0l_metrics": {
+        "cagr": 12.11,
+        "mdd": -50.58,
+        "vol": 14.1,
+        "sharpe": 0.655,
+        "calmar": 0.239,
+        "months": 1203,
+        "start": "1926-07-31",
+        "end": "2026-09-30"
+      }
+    },
+    "T_L20_EXP": {
+      "cagr": 10.77,
+      "mdd": -46.08,
+      "vol": 13.13,
+      "sharpe": 0.601,
+      "calmar": 0.234,
+      "months": 1203,
+      "start": "1926-07-31",
+      "end": "2026-09-30",
+      "k": 0.8421,
+      "c0l_cagr": 12.15,
+      "c0l_mdd": -50.76,
+      "c0l_sharpe": 0.655,
+      "d_cagr": -1.38,
+      "d_mdd": 4.68,
+      "d_sharpe": -0.054,
+      "half_a_d_sharpe": -0.073,
+      "half_b_d_sharpe": -0.051,
+      "c0l_metrics": {
+        "cagr": 12.15,
+        "mdd": -50.76,
+        "vol": 14.16,
+        "sharpe": 0.655,
+        "calmar": 0.239,
+        "months": 1203,
+        "start": "1926-07-31",
+        "end": "2026-09-30"
+      }
+    }
+  },
+  "judge": {
+    "cell": "T_L20_EXP",
+    "boot": {
+      "p_cagr_le0": 0.995,
+      "p_sharpe_le0": 0.9285,
+      "sd_cagr": 0.558,
+      "sd_sharpe": 0.0394,
+      "ci_cagr": [
+        -2.29,
+        -0.49
+      ],
+      "ci_sharpe": [
+        -0.122,
+        0.006
+      ],
+      "blocks": 24,
+      "reps": 2000,
+      "seed": 20261117
+    },
+    "selftest": {
+      "threshold": 0.05,
+      "reps": 60,
+      "detect": {
+        "0.0": 0.017,
+        "0.025": 1.0,
+        "0.05": 1.0,
+        "0.1": 1.0
+      }
+    },
+    "persist_cand": {
+      "rho1": 0.0539,
+      "se_iid": 0.001093,
+      "se_nw": 0.001172,
+      "nw_over_iid": 1.073,
+      "lag": 24
+    },
+    "persist_c0l": {
+      "rho1": 0.0253,
+      "se_iid": 0.001179,
+      "se_nw": 0.001278,
+      "nw_over_iid": 1.084,
+      "lag": 24
+    },
+    "d_return_persist": {
+      "rho1": 0.0177,
+      "se_iid": 0.000367,
+      "se_nw": 0.000422,
+      "nw_over_iid": 1.149,
+      "lag": 24
+    },
+    "worst": {
+      "peak": "1929-08-31",
+      "trough": "1933-02-28",
+      "v_window": -46.08,
+      "c0_window": -54.6,
+      "c0l_window": -47.23,
+      "cand_stock": 0.21,
+      "c0_stock": 0.174
+    },
+    "reentry": {
+      "2008-09-30_2009-02-28": {
+        "cand": 9.8,
+        "c0": 9.8,
+        "c0l": 8.31,
+        "cand_stock": 0.0,
+        "c0_stock": 0.0,
+        "months": 6
+      },
+      "2009-01-31_2009-02-28": {
+        "cand": -3.51,
+        "c0": -3.51,
+        "c0l": -2.96,
+        "cand_stock": 0.0,
+        "c0_stock": 0.0,
+        "months": 2
+      }
+    }
+  },
+  "verdict": {
+    "conditions": {
+      "c1_d_sharpe_ge_0050": false,
+      "c2_d_cagr_ge_0": false,
+      "c3_d_mdd_gt_0": true,
+      "c4_boot_p_lt_010": false,
+      "c5_halves_d_sharpe_gt_0": false
+    },
+    "pass": false
+  },
+  "validation": {
+    "q013_C0L_pre": {
+      "target": {
+        "cagr": 13.46,
+        "mdd": -58.11
+      },
+      "mine_C0": {
+        "cagr": 13.8,
+        "mdd": -58.13,
+        "vol": 18.24,
+        "sharpe": 0.609,
+        "calmar": 0.237,
+        "months": 762,
+        "start": "1926-07-31",
+        "end": "1989-12-31"
+      }
+    },
+    "q013_C0L_post": {
+      "target": {
+        "cagr": 13.45,
+        "mdd": -29.65
+      },
+      "mine_C0": {
+        "cagr": 13.38,
+        "mdd": -29.69,
+        "vol": 14.05,
+        "sharpe": 0.775,
+        "calmar": 0.451,
+        "months": 440,
+        "start": "1990-01-31",
+        "end": "2026-08-31"
+      }
+    },
+    "q019_C0": {
+      "target": {
+        "cagr": 12.69,
+        "mdd": -29.69,
+        "vol": 14.42,
+        "months": 321
+      },
+      "mine_C0": {
+        "cagr": 12.69,
+        "mdd": -29.69,
+        "vol": 14.42,
+        "sharpe": 0.771,
+        "calmar": 0.427,
+        "months": 321,
+        "start": "2000-01-31",
+        "end": "2026-09-30"
+      }
+    },
+    "note": "q013 C0L과 q019 C0는 같은 EY 북이다. 수익 계열은 q013 캐시를 그대로 쓰고, 차이는 비용·조달 규칙과 채권 계열 캐시 판본에서 온다."
+  }
+}

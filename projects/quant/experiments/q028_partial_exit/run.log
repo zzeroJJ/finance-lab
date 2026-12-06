@@ -1,0 +1,10 @@
+{
+  "verdict": "미입증",
+  "checks_passed": "0/5",
+  "judge_cell": "S_P50_K2"
+}
+S_P50_K2 {'cagr': 10.94, 'mdd': -63.93, 'sharpe': 0.571, 'k': 0.9509, 'd_cagr': -2.23, 'd_mdd': -7.99, 'd_sharpe': -0.084, 'half_a_d_sharpe': -0.098, 'half_b_d_sharpe': -0.077} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+S_P50_K3 {'cagr': 10.98, 'mdd': -63.56, 'sharpe': 0.567, 'k': 0.9614, 'd_cagr': -2.29, 'd_mdd': -7.14, 'd_sharpe': -0.088, 'half_a_d_sharpe': -0.1, 'half_b_d_sharpe': -0.083} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+S_P75_K2 {'cagr': 11.06, 'mdd': -55.6, 'sharpe': 0.617, 'k': 0.872, 'd_cagr': -1.37, 'd_mdd': -3.37, 'd_sharpe': -0.038, 'half_a_d_sharpe': -0.039, 'half_b_d_sharpe': -0.051} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+S_P25_K2 {'cagr': 10.71, 'mdd': -75.35, 'sharpe': 0.512, 'k': 1.0298, 'd_cagr': -3.17, 'd_mdd': -15.9, 'd_sharpe': -0.142, 'half_a_d_sharpe': -0.164, 'half_b_d_sharpe': -0.115} {'d_sharpe_ge_0.030': False, 'd_cagr_ge_0': False, 'd_mdd_gt_0': False, 'p_sharpe_le0_lt_010': False, 'halves_both_positive': False}
+transitions {'trend_state': {'C0': {'exit': 53, 'reenter': 53}, 'S_P50_K2': {'exit': 53, 'reenter': 53}, 'S_P50_K3': {'exit': 53, 'reenter': 53}, 'S_P75_K2': {'exit': 53, 'reenter': 53}, 'S_P25_K2': {'exit': 53, 'reenter': 53}}, 'months_below_sma': 369, 'share_at_level': {'S_P50_K2': {'0.00': 0.0, '0.25': 0.0, '0.38': 0.0, '0.50': 0.263, '0.62': 0.0, '0.75': 0.044, '1.00': 0.693}, 'S_P50_K3': {'0.00': 0.0, '0.25': 0.0, '0.38': 0.0, '0.50': 0.228, '0.62': 0.0, '0.75': 0.0, '1.00': 0.693}, 'S_P75_K2': {'0.00': 0.0, '0.25': 0.263, '0.38': 0.0, '0.50': 0.0, '0.62': 0.044, '0.75': 0.0, '1.00': 0.693}, 'S_P25_K2': {'0.00': 0.0, '0.25': 0.0, '0.38': 0.0, '0.50': 0.0, '0.62': 0.0, '0.75': 0.263, '1.00': 0.693}}}
