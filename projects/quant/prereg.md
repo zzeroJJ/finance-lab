@@ -87,16 +87,16 @@
 | [q081_rebal_band](#q081_rebal_band) | 월간 고정 리밸런싱을 밴드로 (5·10·15%p, N=3) | `2842236` (2026-12-06 22:20) | 완료 (기각: f +0.005/−0.020/−0.038, p 0.353/0.758/0.720, 회전 2.77→2.76) | [results.md](experiments/q081_rebal_band/results.md) |
 | [q082_cross_asset_mom](#q082_cross_asset_mom) | 자산군 상대 모멘텀 로테이션 (신규 책, k=1·2, N=2) | `cc459d7` (2026-12-06 23:15) | 완료 (기각: k=1 7.15/−52.22, k=2 7.42/−42.44) | [results.md](experiments/q082_cross_asset_mom/results.md) |
 | [q083_fomc_drift](#q083_fomc_drift) | FOMC 발표일 하루 롱, 레버리지 맞춤 (신규 책, N=1) | `a95e70b` (2026-12-06 23:45) | 완료 (기각: L*=3 6.60/−18.20, f −7.81, p 0.993) | [results.md](experiments/q083_fomc_drift/results.md) |
-| [q084_gold_real](#q084_gold_real) | 금 실질가격 추세만으로 금을 드는 책 (Dd2) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q085_cape_throttle](#q085_cape_throttle) | CAPE 확장창 분위로 C0 노출 줄이기 (Bc1) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q086_st_reversal](#q086_st_reversal) | 5일 반전만으로 SPX를 드는 책 (Ab1) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q087_put_sell](#q087_put_sell) | 5% 외가격 1개월 풋 매도 책 (Dc1) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q088_mom_crash](#q088_mom_crash) | 12개월 급등 뒤 C0 노출 줄이기 (Ab3) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q089_val_timing](#q089_val_timing) | CAPE 분위로 주식 비중 정하는 책 (Ba2) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q090_risk_parity](#q090_risk_parity) | 5자산 역변동성 배분 책 (Db2) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q091_turn_month](#q091_turn_month) | 월말·월초 며칠만 드는 책 (Cd2) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q092_dd_brake](#q092_dd_brake) | 고점 대비 낙폭으로 노출 줄이기 (Da3) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
-| [q093_vol_target](#q093_vol_target) | C0를 13% 변동성 목표로 (Da2) | `<사전등록>` (2026-12-07 00:20) | 진행 중 | TBD |
+| [q084_gold_real](#q084_gold_real) | 금 실질가격 추세만으로 금을 드는 책 (Dd2) | `050920e` (2026-12-07 00:20) | 완료 (기각: 7.92/-36.41, f -9.75, p 0.578) | [results.md](experiments/q084_gold_real/results.md) |
+| [q085_cape_throttle](#q085_cape_throttle) | CAPE 확장창 분위로 C0 노출 줄이기 (Bc1) | `050920e` (2026-12-07 00:20) | 완료 (기각: 10.88/-22.98, f +3.68, p 0.185) | [results.md](experiments/q085_cape_throttle/results.md) |
+| [q086_st_reversal](#q086_st_reversal) | 5일 반전만으로 SPX를 드는 책 (Ab1) | `050920e` (2026-12-07 00:20) | 완료 (기각: 6.53/-40.94, f -14.28, p 0.620) | [results.md](experiments/q086_st_reversal/results.md) |
+| [q087_put_sell](#q087_put_sell) | 5% 외가격 1개월 풋 매도 책 (Dc1) | `050920e` (2026-12-07 00:20) | 완료 (기각: 6.07/-9.92, f +16.74, p 0.001) | [results.md](experiments/q087_put_sell/results.md) |
+| [q088_mom_crash](#q088_mom_crash) | 12개월 급등 뒤 C0 노출 줄이기 (Ab3) | `050920e` (2026-12-07 00:20) | 완료 (기각: 11.65/-23.18, f +3.48, p 0.019) | [results.md](experiments/q088_mom_crash/results.md) |
+| [q089_val_timing](#q089_val_timing) | CAPE 분위로 주식 비중 정하는 책 (Ba2) | `050920e` (2026-12-07 00:20) | 완료 (기각: 7.98/-52.35, f -25.69, p 0.723) | [results.md](experiments/q089_val_timing/results.md) |
+| [q090_risk_parity](#q090_risk_parity) | 5자산 역변동성 배분 책 (Db2) | `050920e` (2026-12-07 00:20) | 완료 (기각: 4.99/-8.49, f +18.17, p 0.000) | [results.md](experiments/q090_risk_parity/results.md) |
+| [q091_turn_month](#q091_turn_month) | 월말·월초 며칠만 드는 책 (Cd2) | `050920e` (2026-12-07 00:20) | 완료 (기각: 5.19/-29.21, f -2.55, p 0.536) | [results.md](experiments/q091_turn_month/results.md) |
+| [q092_dd_brake](#q092_dd_brake) | 고점 대비 낙폭으로 노출 줄이기 (Da3) | `050920e` (2026-12-07 00:20) | 완료 (기각: 13.01/-23.62, f +3.04, p 0.098) | [results.md](experiments/q092_dd_brake/results.md) |
+| [q093_vol_target](#q093_vol_target) | C0를 13% 변동성 목표로 (Da2) | `050920e` (2026-12-07 00:20) | 완료 (기각: 12.87/-28.72, f -2.06, p 0.673) | [results.md](experiments/q093_vol_target/results.md) |
 
 ---
 
@@ -5666,6 +5666,11 @@ N = 1 (발표일 하루 롱). 레버리지는 판정 격자가 아니라 결정 
 - 가설: 실현변동성으로 노출을 맞춘 C0는 낙폭이 1%p 이상 얕아진다.
 - 발동 정의: 매월 말 60일 실현변동성 σ_t. m = clip(0.13 / σ_t, 0.30, 1.50). C0 목표에 m을 곱한다(gross ≤ 2.0).
 - N: 1.
+
+### 실행 기록 (공통)
+
+- 실행 커밋: 2026-12-07 `experiments/q084_q093_batch/run.py` 실행, 결과 `experiments/q084_q093_batch/result.json`과 실험별 `result.json`.
+- 채택/기각: **열 건 모두 기각**. q087 풋 매도 6.07/−9.92(f +16.74, p 0.001), q090 역변동성 4.99/−8.49(+18.17, 0.000)는 낙폭이 C0의 3분의 1인데 무레버리지 기준 ΔCAGR 하한을 못 넘었다. q092 낙폭 브레이크 13.01/−23.62(+3.04, −0.69, p 0.098)는 앞 창 부호가 −0.89다. 정리는 `knowledge/q084_q093_summary.md`.
 
 ### 공통 특이사항
 - 10건은 서로 다른 칸이고 가족이 아니다. 각각 단독 p로 판정하고 Holm은 쓰지 않는다(사전에 선언).
