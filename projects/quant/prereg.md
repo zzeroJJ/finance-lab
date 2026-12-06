@@ -84,7 +84,7 @@
 | [q078_credit_throttle](#q078_credit_throttle) | 신용경로 침체확률로 C0 노출 줄이기 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f +3.68이나 ΔCAGR −2.79·p 0.253, 2022 제외 +0.00) | [results.md](experiments/q078_credit_throttle/results.md) |
 | [q079_put_overlay](#q079_put_overlay) | 주식 다리에 10% 외가격 풋 오버레이 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f −0.28, ΔCAGR −0.68, p 0.889) | [results.md](experiments/q079_put_overlay/results.md) |
 | [q080_crash_precursor](#q080_crash_precursor) | 급락 전조(VIX/VIX3M)로 C0 노출 줄이기 (N=1) | `08b85ef` (2026-12-06 13:10) | 완료 (기각: f +0.30, ΔCAGR −0.47, p 0.198, 2022년 내내 m=1) | [results.md](experiments/q080_crash_precursor/results.md) |
-| [q081_rebal_band](#q081_rebal_band) | 월간 고정 리밸런싱을 밴드로 (5·10·15%p, N=3) | `<사전등록>` (2026-12-06 22:20) | 진행 중 | TBD |
+| [q081_rebal_band](#q081_rebal_band) | 월간 고정 리밸런싱을 밴드로 (5·10·15%p, N=3) | `2842236` (2026-12-06 22:20) | 완료 (기각: f +0.005/−0.020/−0.038, p 0.353/0.758/0.720, 회전 2.77→2.76) | [results.md](experiments/q081_rebal_band/results.md) |
 
 ---
 
@@ -5494,5 +5494,5 @@ N = 3 (밴드 5%p, 10%p, 15%p). 셋 중 하나라도 넷을 다 넘으면 채택
 
 ### 8. 실행 기록 칸
 
-- 실행 커밋: TBD
-- 채택/기각: TBD
+- 실행 커밋: 2026-12-06 `q081_rebal_band/run.py` 실행, 결과 `experiments/q081_rebal_band/result.json`.
+- 채택/기각: 기각. 기준 C0 13.70/−26.66(회전 2.77). 밴드 5%p 13.71/−26.66(f +0.005, p 0.353, 회전 2.76, 거래일 264→133), 10%p 13.68/−26.66(−0.020, 0.758, 2.74, 118), 15%p 13.67/−26.66(−0.038, 0.720, 2.73, 115). 회전은 신호 전환에서 나오고 전환은 한 번에 100%p가 넘어 밴드로 못 피한다.
