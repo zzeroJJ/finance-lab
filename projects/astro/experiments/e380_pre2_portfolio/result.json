@@ -103,5 +103,21 @@
   },
   "all_ok": true
  },
- "judge": "채택"
+ "judge": "조건부 채택",
+ "judge_note": {
+  "rule": "창마다 CAGR(B2) > CAGR(B) 이고 MDD(B2) >= MDD(B) + (-2.00)%p",
+  "delta_mdd_pp": {
+   "전체": 0.0,
+   "1928~1976": 0.0,
+   "1977~2026": -2.1640273465055704
+  },
+  "mdd_limit_pp": -2.0,
+  "windows_over_limit": [
+   "1977~2026"
+  ],
+  "exceeds_limit_by_pp": {
+   "1977~2026": 0.164
+  },
+  "cagr_all_positive": true
+ }
 }

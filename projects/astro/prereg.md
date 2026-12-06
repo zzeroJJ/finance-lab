@@ -52,7 +52,7 @@
 | [e377_aug_third_last](#e377_aug_third_last) | 8월 뒤에서 3번째 거래일 | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e377_aug_third_last/results.md) |
 | [e378_fixed_periodicity](#e378_fixed_periodicity) | 고정 주기 사인파(40주 등) | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e378_fixed_periodicity/results.md) |
 | [e379_midterm_portfolio](#e379_midterm_portfolio) | 중간선거 4분기 포트폴리오 편입 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e379_midterm_portfolio/results.md) |
-| [e380_pre2_portfolio](#e380_pre2_portfolio) | FOMC 이틀 전 편입 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e380_pre2_portfolio/results.md) |
+| [e380_pre2_portfolio](#e380_pre2_portfolio) | FOMC 이틀 전 편입 | `6605cfe` (2026-12-06 00:10 KST) | 조건부 채택 | [results.md](experiments/e380_pre2_portfolio/results.md) |
 | [e381_mask_decades](#e381_mask_decades) | 9개 마스크 10년 칸 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e381_mask_decades/results.md) |
 | [e382_conditional_trend](#e382_conditional_trend) | 200일선 위아래 조건부 계절성 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e382_conditional_trend/results.md) |
 | [e383_exposure_half](#e383_exposure_half) | 노출 절반 조합 찾기 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e383_exposure_half/results.md) |
@@ -3677,7 +3677,7 @@ e375에서 PRE2가 +9.03bp(Holm .0016)였다. 결정일은 이미 포트폴리�
 - 사전등록 커밋: `6605cfe` (2026-12-06 00:10 KST)
 - 코드·결과 커밋: `9defb9d`
 - 판정: 채택. 전체 +0.23%p, 1928~1976 +0.13%p, 1977~2026 +0.24%p, MDD −89.1% 동일. 노출 26.58%→29.14%, 에피소드 3,084→3,629. 폭이 작아 반쪽 부호 일치 이상으로 읽지 않는다.
-- [사후 기록] 2026-12-06 22:40 KST 정정: 등급을 **조건부 채택**으로 내렸다. 실행 코드가 §4의 MDD 조건을 전체 창에만 걸었는데, §0 문면("전 표본과 반쪽 둘 다 CAGR(B2) > CAGR(B)이고 MDD가 2.00%p 넘게 나빠지지 않으면")은 창마다 두 조건을 요구하는 쪽으로 읽힌다. 그 읽기로 1977~2026 반쪽 MDD가 −62.30%→−64.46%(−2.16%p)로 2.00%p 한도를 0.16%p 넘는다. 문턱과 §0 문구는 고치지 않았다. 보드 표기도 "조건부"로 바꿨다.
+- [사후 기록] 2026-12-06 22:15 KST(커밋 fb40aba) 정정: 등급을 **조건부 채택**으로 내렸다. 실행 코드가 §4의 MDD 조건을 전체 창에만 걸었는데, §0 문면("전 표본과 반쪽 둘 다 CAGR(B2) > CAGR(B)이고 MDD가 2.00%p 넘게 나빠지지 않으면")은 창마다 두 조건을 요구하는 쪽으로 읽힌다. 그 읽기로 1977~2026 반쪽 MDD가 −62.30%→−64.46%(−2.16%p)로 2.00%p 한도를 0.16%p 넘는다. 문턱과 §0 문구는 고치지 않았다. 보드 표기도 "조건부"로 바꿨다. 같은 정정에서 driver.py의 판정을 창마다 MDD 조건을 걸도록 고쳐 재실행했고, result.json judge를 `조건부 채택`으로, judge_note에 창별 ΔMDD와 초과 창(1977~2026, 0.164%p)을 남겼다. 수치 필드는 이전 실행과 같다.
 
 ## e381_mask_decades — e381 mask decades
 

@@ -76,14 +76,24 @@ def main():
         return int(np.sum(z[1:] & ~z[:-1]) + z[0])
     epB, epB2 = ep(U), ep(U2)
     d = {k: (res[k]["B2"]["cagr"] - res[k]["B"]["cagr"]) * 100 for k in segs}
-    ok = bool(d["전체"] > 0 and d["1928~1976"] > 0 and d["1977~2026"] > 0
-              and (res["전체"]["B2"]["mdd"] - res["전체"]["B"]["mdd"]) * 100 >= -2.00)
+    # §0/§4: 창마다 CAGR(B2) > CAGR(B) 그리고 MDD(B2) >= MDD(B) - 2.00%p
+    LIM = -2.00
+    dm = {k: (res[k]["B2"]["mdd"] - res[k]["B"]["mdd"]) * 100 for k in segs}
+    cagr_ok = all(d[k] > 0 for k in segs)
+    over = [k for k in segs if dm[k] < LIM]
+    ok = bool(cagr_ok and not over)
+    judge = "채택" if ok else ("조건부 채택" if cagr_ok else "기각")
     chk["all_ok"] = bool(all(v.get("ok", True) for v in chk.values() if isinstance(v, dict)))
 
     out = dict(prereg="6605cfe", pre2_n=int(P2.sum()), episodes={"B": epB, "B2": epB2},
                exposure={"U": float((E.equity(r, U, "B")[2] - 1).mean()),
                          "U2": float((E.equity(r, U2, "B")[2] - 1).mean())},
-               segs=res, delta_cagr_pp=d, selftest=chk, judge="채택" if ok else "기각")
+               segs=res, delta_cagr_pp=d, selftest=chk, judge=judge,
+               judge_note={"rule": "창마다 CAGR(B2) > CAGR(B) 이고 MDD(B2) >= MDD(B) + (%.2f)%%p" % LIM,
+                           "delta_mdd_pp": dm, "mdd_limit_pp": LIM,
+                           "windows_over_limit": over,
+                           "exceeds_limit_by_pp": {k: round(LIM - dm[k], 4) for k in over},
+                           "cagr_all_positive": cagr_ok})
     for k in segs:
         print("%-12s B %.2f%%/%.1f%%  B2 %.2f%%/%.1f%%  ΔCAGR %+.2f%%p" % (
             k, res[k]["B"]["cagr"] * 100, res[k]["B"]["mdd"] * 100,
