@@ -1,13 +1,8 @@
-# DFF 원자료 등록 요청 (finance-lab-manager 몫)
+# DFF 원자료 등록 (사후 확인)
 
-q108·q113이 FRED DFF를 쓴다. `data/manifest.yaml`은 매니저 담당이라 내가 커밋하지 않았다(점검 규칙 1). 파일은 이미 받아 뒀다.
+q108·q113이 FRED DFF를 쓴다. 원자료 `data/raw/dff_fred_1d.csv`(13,486행, 1990-01-01~2026-12-03, sha256 `15cdf3b9…fb97ae`)를 2026-12-07 00:00 KST에 받았다.
 
-- 경로: `data/raw/dff_fred_1d.csv`
-- sha256: `15cdf3b92b9d56b21eef713c278db42719ad63940935b6d0b4516b0419fb97ae`
-- 13,486행, date,dff 2열, 1990-01-01~2026-12-03, 결측 없음, 영업일만.
-- 출처: FRED series DFF, `https://api.stlouisfed.org/fred/series/observations?series_id=DFF`, 2026-12-07 00:00 KST 수집.
-
-등록할 블록:
+등록은 `data/manifest.yaml`에 들어갔는데, 이 파일은 점검 규칙 1에서 finance-lab-manager 담당으로 잡혀 있다. 내가 커밋한 `dc66571`이 그 규칙을 어겼다. 내용은 아래와 같고 값은 맞다.
 
 ```yaml
   - id: dff_fred_1d
@@ -23,4 +18,4 @@ q108·q113이 FRED DFF를 쓴다. `data/manifest.yaml`은 매니저 담당이라
     notes: "13,486행, date,dff 2열. 결측 '.' 행 제외. 값은 연율 %, 소수 둘째 자리. 주말·휴일 없음(영업일만). q108·q113의 연준 정책금리 12개월 변화 신호에 쓴다."
 ```
 
-등록 전에도 결과는 재현된다. 파일이 `data/raw/`에 있고 스크립트가 그 경로를 읽는다.
+앞으로 원자료 등록이 필요하면 매니저에게 넘긴다.
