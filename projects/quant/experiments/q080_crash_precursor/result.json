@@ -1,0 +1,50 @@
+{
+  "window": [
+    "2009-09-18",
+    "2026-11-30"
+  ],
+  "days": 4326,
+  "cost_bps": 5.0,
+  "thr": 1.0,
+  "cagr_floor": -0.3,
+  "alpha": 0.1,
+  "s_lo": 1.0,
+  "s_hi": 1.2,
+  "n_boot": 2000,
+  "block": 12,
+  "seed": 20261206,
+  "n": 1,
+  "base": {
+    "cagr": 12.18,
+    "mdd": -26.66,
+    "calmar": 0.457,
+    "turnover": 3.89
+  },
+  "cand": {
+    "label": "기간구조 스로틀",
+    "cagr": 11.71,
+    "mdd": -26.36,
+    "calmar": 0.444,
+    "f": 0.3,
+    "dcagr": -0.47,
+    "p": 0.198,
+    "h1": 0.08,
+    "h2": 0.3,
+    "pass": false,
+    "turnover": 3.98,
+    "months_full": 189,
+    "months_zero": 1,
+    "months_partial": 17,
+    "mean_m": 0.977,
+    "s_max": 1.344
+  },
+  "diag_mdd": {
+    "peak": "2022-01-03",
+    "trough": "2022-12-28",
+    "depth": -26.66,
+    "m_at_peak": 1.0,
+    "s_at_peak": 0.787,
+    "m_at_trough": 1.0,
+    "s_at_trough": 0.875
+  }
+}

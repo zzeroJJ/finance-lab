@@ -83,7 +83,7 @@
 | [q077_bond_carry](#q077_bond_carry) | C0의 채권 다리를 커브로 넓히면 같은 낙폭에서 CAGR이 오르는가 (만기 선택·바벨, N=2) | `9ae028f` (2026-12-06 00:31) | 완료 (기각: 커브 확장이 수익·낙폭 둘 다 악화) | [results.md](experiments/q077_bond_carry/results.md) |
 | [q078_credit_throttle](#q078_credit_throttle) | 신용경로 침체확률로 C0 노출 줄이기 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f +3.68이나 ΔCAGR −2.79·p 0.253, 2022 제외 +0.00) | [results.md](experiments/q078_credit_throttle/results.md) |
 | [q079_put_overlay](#q079_put_overlay) | 주식 다리에 10% 외가격 풋 오버레이 (N=1) | `fed7672` (2026-12-06 00:20) | 완료 (기각: f −0.28, ΔCAGR −0.68, p 0.889) | [results.md](experiments/q079_put_overlay/results.md) |
-| [q080_crash_precursor](#q080_crash_precursor) | 급락 전조(VIX/VIX3M)로 C0 노출 줄이기 (N=1) | `<사전등록>` (2026-12-06 13:10) | 진행 중 | TBD |
+| [q080_crash_precursor](#q080_crash_precursor) | 급락 전조(VIX/VIX3M)로 C0 노출 줄이기 (N=1) | `08b85ef` (2026-12-06 13:10) | 완료 (기각: f +0.30, ΔCAGR −0.47, p 0.198, 2022년 내내 m=1) | [results.md](experiments/q080_crash_precursor/results.md) |
 
 ---
 
@@ -5445,5 +5445,5 @@ N = 1 (기간구조 역전 스로틀).
 
 ### 8. 실행 기록 칸
 
-- 실행 커밋: TBD
-- 채택/기각: TBD
+- 실행 커밋: 2026-12-06 `q080_crash_precursor/run.py` 실행, 결과 `experiments/q080_crash_precursor/result.json`.
+- 채택/기각: 기각. 기준 C0 12.18/−26.66 대 후보 11.71/−26.36(f +0.30, ΔCAGR −0.47, p 0.198, 앞 +0.08 뒤 +0.30). 창 최대 낙폭(2022-01-03~2022-12-28, −26.66%)에서 고점 s 0.79·저점 s 0.88로 스로틀이 한 번도 켜지지 않았다. 기간구조는 2022년 같은 완만한 하락을 못 본다.
