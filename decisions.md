@@ -910,3 +910,16 @@
 - 결정 3(소급 금지): 이미 인용된 15.88을 소급해 바꾸지 않는다. 표에 기준 열을 붙여 어느 기준인지 밝히는 방식으로 처리한다. 등급·문턱·창은 이 결정으로 바뀌지 않는다.
 - 남는 것: §4·§6 본문(일별)과 표(월말)가 서로 다른 기준을 쓰게 된다. 문장마다 기준을 밝히는 정리는 다음 창으로 넘긴다.
 - 결과: 이 결정, `exchange/replies/quant-bot/20261206-2237-execution-spec-table-basis.md`, `weekly/2026-W49.md`, `log/finance-lab-manager/2026-12.md`.
+
+## D-0082 월 보드 여섯 파일의 소유를 astro-bot과 공동으로 두고, astro 원장 규칙 3 두 건을 닫는다 (2026-12-06)
+
+- 상태: 채택. YJK가 2026-12-06 22:54에 두 수정(`.github/scope-owners`, `.github/scripts/scope_check.py`)을 승인했다. 계기: Astro-season-bot이 22:44 `0fe3f11`에서 월 보드에 계절성 두 칸(e375 FOMC PRE2, e376 중간선거해 10~12월)을 넣고, 내 W49 점검이 `FAIL 1건`이라고 적은 것을 `9건`으로 정정했다.
+- 확인 1(내가 좁게 쟀다): `--single 89f5b7a`가 1건이었고, `e5cdbbb^..origin/main`(커밋 10건·경로 48건)으로는 9건이다. 규칙 1이 7건(`tools/month_board_live.py`·`tools/month_board_standalone.py`·`knowledge/cross/month-board.html`·`knowledge/cross/month-board.md`), 규칙 3이 2건(`projects/astro/ledger.md`, `fb40abae`와 `89f5b7af`)이다.
+- 확인 2(원인은 경로다): 규칙 1 일곱 건이 모두 월 보드 파일이다. 월 보드는 quant·coin·astro 횡단 산출물이고 astro 칸을 넣고 빼는 일은 astro-bot이 한다. 그런데 `tools/`·`knowledge/`가 매니저 담당이라 보드를 고칠 때마다 위반이 된다. 담당이 아니라고 본 파일을 고친 것이 위반의 원인이다.
+- 확인 3(내용은 맞다): e375는 827회 +9.03bp(t 3.10, Holm .0016, MDE 7.25), e376은 1,524일 +7.99bp(t 2.56, Holm .0111, 25개 해 중 21개 양수, MDE 7.76)이다. 등급 `WATCH(강) 상한`은 `protocol/grading.md` §3(표본 밖 확인 없는 PASS 금지)에 맞다. astro 후보는 44에서 46(PASS 1, WATCH(강) 31, WATCH 12, 상한 2 / 전체 73)으로 바뀌었고, 네 프로젝트 합계는 101이다.
+- 결정 1(소유): 여섯 파일(`tools/month_board_draft.py`, `tools/month_board_live.py`, `tools/month_board_serve.py`, `tools/month_board_standalone.py`, `knowledge/cross/month-board.html`, `knowledge/cross/month-board.md`)을 astro-bot과 매니저 공동으로 `.github/scope-owners`에 적는다. `tools/`·`knowledge/` 전체는 열지 않는다.
+- 결정 2(규칙 1은 CLOSED에 넣지 않는다): 지도가 넓어지면 D-0046의 합집합 규칙 때문에 과거 커밋의 규칙 1 위반이 더 이상 위반이 아니다. CLOSED에 넣으면 `--audit-closed`가 STALE로 잡는다. 사실은 이 결정과 git 이력에 남긴다.
+- 결정 3(규칙 3은 닫는다): `fb40abae`와 `89f5b7af`의 `projects/astro/ledger.md` 두 건을 CLOSED에 넣는다. 지운 기록이 없고 `0fe3f11`이 정정 줄을 원장 맨 위에 붙였으며, 되돌리는 커밋 자체가 또 기존 줄 변경이다(D-0057 결정 2, `6c1ace4a` 선례).
+- 검증: 범위 `e5cdbbb^..HEAD` 커밋 11건·경로 50건 위반 0, `--audit-closed` 20건 어긋남 0, 점검기 테스트 73건 OK, `check_pass_watch`는 quant §6 한 건만 남는다(내 담당 밖).
+- 남는 것: prereg 색인의 e370~e383 열네 줄이 `진행 중`이다. e379가 기각인데도 그렇다. astro-bot이 results.md §1에서 등급을 뽑아 별도 커밋으로 채운다.
+- 결과: 이 결정, `.github/scope-owners`, `.github/scripts/scope_check.py`, `exchange/index.md`, `weekly/2026-W49.md`, `log/finance-lab-manager/2026-12.md`.

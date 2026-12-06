@@ -103,6 +103,10 @@ CLOSED = {
         "시계 오차로 12~19분 앞서 적힌 시각 두 줄을 고치고 정정 줄 세 줄을 덧붙였다. 지운 기록은 없다",
     ("b7ce59c7", "exchange/requests/quant-bot/20261114-0310-quant-benchmark-and-data.md", "2"):
         "매니저 지적으로 요청 제목 6건을 정정했다. 이 사례가 D-0057(규칙 2를 append-only로)의 계기다",
+    ("89f5b7af", "projects/astro/ledger.md", "3"):
+        "astro-bot이 e380 줄의 시각 22:40을 22:15 KST로 고쳤다. 지운 기록이 없고 0fe3f11이 정정 줄을 원장 맨 위에 붙였다(D-0082)",
+    ("fb40abae", "projects/astro/ledger.md", "3"):
+        "같은 커밋이 보드 줄의 '포트폴리오 편입'을 '조건부 편입'으로 고쳤다. 되돌리면 또 기존 줄 변경이라 정정 줄로 남겼다(D-0057 결정 2, D-0082)",
     # 규칙 4: 사전등록이 결과보다 늦은 건. 트리에 그 사실이 적혀 있다.
     ("c4105937", "projects/coin/experiments/RV001/results.md", "4"):
         "RV001 결과를 사전등록 절보다 먼저 커밋했다. projects/coin/prereg.md의 RV001 절이 첫 줄부터 '사전등록이 아니다, 등급 없음'이라고 밝히고 있다",

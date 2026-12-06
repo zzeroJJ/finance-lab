@@ -53,6 +53,16 @@ weekly/ finance-lab-manager
 log/finance-lab-manager/ finance-lab-manager
 knowledge/ finance-lab-manager
 
+# 월 보드(횡단: quant·coin·astro)는 astro-bot과 매니저 공동 담당이다(D-0082, 2026-12-06).
+# astro 칸을 넣고 빼는 일이 생길 때마다 매니저 경로라 규칙 1에 걸리던 것을 없앤다.
+# 앞의 `tools/`·`knowledge/` 줄보다 아래에 있어야 이 파일들만 열린다.
+tools/month_board_draft.py astro-bot finance-lab-manager
+tools/month_board_live.py astro-bot finance-lab-manager
+tools/month_board_serve.py astro-bot finance-lab-manager
+tools/month_board_standalone.py astro-bot finance-lab-manager
+knowledge/cross/month-board.html astro-bot finance-lab-manager
+knowledge/cross/month-board.md astro-bot finance-lab-manager
+
 # 연구 시스템 총괄(grok bot, D-0008): 규칙 준수 감사
 reviews/README.md grok-bot finance-lab-manager
 reviews/compliance/ grok-bot
