@@ -120,9 +120,9 @@ datasets:
   - id: btc_difficulty_blockchain
     source: "blockchain.info charts difficulty (api.blockchain.info)"
     path: data/raw/btc_difficulty.csv
-    sha256: "7cfc9f8948db285333814fe5cf93f249eec3699f43b7abfe5f1412d4d5f16a9d"
+    sha256: "0782334da7da980f886a31de90ff1ca024694ea9d1edc004516c066de9ef9352"
     period_start: 2009-01-03
-    period_end: 2026-11-09
+    period_end: 2026-12-03
     timezone: UTC
     notes: "헤더 없는 date,value (엔진 load_chain이 헤더 없는 형식을 기대한다). 관측 간격이 균일하지 않아 엔진이 일 단위 ffill."
   - id: um_perp_klines_c004
