@@ -41,21 +41,21 @@
 | [e366_tom_excluded](#e366_tom_excluded) | TOM을 뺀 현금형을 구간별로 분해 (전 표본·1928~89·1990~·1960~) | `b3b04cc` (2026-11-22 20:34) | 완료 (전 표본 통과 9.12%/-22.5%, 1990~는 8.97%로 오히려 +0.33%p, 가설 방향은 기각) | [results.md](experiments/e366_tom_excluded/results.md) |
 | [e367_start1960](#e367_start1960) | 시작연도 1930~2015 격자로 B 오버레이와 사고보유 우열 재기 | `b3b04cc` (2026-11-22 20:34) | 완료 (y*=1930, 86개 전부 B 우위. 1960 경계 없음. 1960 시작 B 12.90%/-62.2%) | [results.md](experiments/e367_start1960/results.md) |
 | [e369_cash_total_return](#e369_cash_total_return) | 계절성 현금형을 S&P 총수익으로 다시 재기 | `6df5d79` (2026-12-02 23:14) | 완료 (판정 불가: MDE 5.62%p > δ* 0.5, f −1.23%p/년 p .712) | [results.md](experiments/e369_cash_total_return/results.md) |
-| [e368_preholiday_decades](#e368_preholiday_decades) | 휴장 전일 10년 칸과 1990년 절단 | `PREREG` (2026-12-02) | 진행 중 | [results.md](experiments/e368_preholiday_decades/results.md) |
-| [e370_calendar_randomization](#e370_calendar_randomization) | 달력 노출 대 무작위 노출 판정 | `PREREG` (2026-12-02) | 진행 중 | [results.md](experiments/e370_calendar_randomization/results.md) |
-| [e371_vol_matched_leverage](#e371_vol_matched_leverage) | 계절성 현금형 변동성 일치 레버리지 | `PREREG` (2026-12-04) | 진행 중 | [results.md](experiments/e371_vol_matched_leverage/results.md) |
-| [e372_negative_season_short](#e372_negative_season_short) | 음의 계절성 숏 레그(9월·월말 직전 월요일) | `PREREG` (2026-12-04) | 진행 중 | [results.md](experiments/e372_negative_season_short/results.md) |
-| [e373_new_masks_flow](#e373_new_masks_flow) | 새 달력 마스크 15개(만기 주변, 월내 거래일 위치) | `PREREG` (2026-12-04) | 진행 중 | [results.md](experiments/e373_new_masks_flow/results.md) |
-| [e374_block_seasonality](#e374_block_seasonality) | 반년·반월·분기 블록 4개 | `PREREG` (2026-12-04) | 진행 중 | [results.md](experiments/e374_block_seasonality/results.md) |
-| [e375_fomc_drift](#e375_fomc_drift) | FOMC 결정일 전후 드리프트 | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e375_fomc_drift/results.md) |
-| [e376_midterm_q4](#e376_midterm_q4) | 중간선거해 4분기 계절성 | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e376_midterm_q4/results.md) |
-| [e377_aug_third_last](#e377_aug_third_last) | 8월 뒤에서 3번째 거래일 | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e377_aug_third_last/results.md) |
-| [e378_fixed_periodicity](#e378_fixed_periodicity) | 고정 주기 사인파(40주 등) | `PREREG` (2026-12-05) | 진행 중 | [results.md](experiments/e378_fixed_periodicity/results.md) |
-| [e379_midterm_portfolio](#e379_midterm_portfolio) | 중간선거 4분기 포트폴리오 편입 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e379_midterm_portfolio/results.md) |
+| [e368_preholiday_decades](#e368_preholiday_decades) | 휴장 전일 10년 칸과 1990년 절단 | `PREREG` (2026-12-02) | 완료 (남음, HOLD f +8.59bp, 95% 구간 [1.57, 16.63] 상한이 δ* 15.0을 1.63bp 넘는 경계) | [results.md](experiments/e368_preholiday_decades/results.md) |
+| [e370_calendar_randomization](#e370_calendar_randomization) | 달력 노출 대 무작위 노출 판정 | `PREREG` (2026-12-02) | 완료 (채택 — A 7.24% 대 무작위 중앙 0.68%, p .0001) | [results.md](experiments/e370_calendar_randomization/results.md) |
+| [e371_vol_matched_leverage](#e371_vol_matched_leverage) | 계절성 현금형 변동성 일치 레버리지 | `PREREG` (2026-12-04) | 완료 (채택 — 레버리지 17.26%/MDD −41.71% 대 사고보유 11.47%/−55.25%) | [results.md](experiments/e371_vol_matched_leverage/results.md) |
+| [e372_negative_season_short](#e372_negative_season_short) | 음의 계절성 숏 레그(9월·월말 직전 월요일) | `PREREG` (2026-12-04) | 완료 (기각 — 두 레그 모두 닫음) | [results.md](experiments/e372_negative_season_short/results.md) |
+| [e373_new_masks_flow](#e373_new_masks_flow) | 새 달력 마스크 15개(만기 주변, 월내 거래일 위치) | `PREREG` (2026-12-04) | 완료 (새 마스크 0개, 가족 닫음) | [results.md](experiments/e373_new_masks_flow/results.md) |
+| [e374_block_seasonality](#e374_block_seasonality) | 반년·반월·분기 블록 4개 | `PREREG` (2026-12-04) | 완료 (HALL·MID·Q4 채택. 사후 겹침 분해에서 우위가 기존 9개 마스크와 겹치는 날에만 있어 새 효과 아님, 포트폴리오 미편입) | [results.md](experiments/e374_block_seasonality/results.md) |
+| [e375_fomc_drift](#e375_fomc_drift) | FOMC 결정일 전후 드리프트 | `PREREG` (2026-12-05) | 완료 (채택 — D0 +10.83bp, Holm .0081. PRE2는 새 후보) | [results.md](experiments/e375_fomc_drift/results.md) |
+| [e376_midterm_q4](#e376_midterm_q4) | 중간선거해 4분기 계절성 | `PREREG` (2026-12-05) | 완료 (채택 — +7.99bp, Holm .0111, 25개 해 중 21개 양수) | [results.md](experiments/e376_midterm_q4/results.md) |
+| [e377_aug_third_last](#e377_aug_third_last) | 8월 뒤에서 3번째 거래일 | `PREREG` (2026-12-05) | 완료 (기각 — +6.41bp, p .1885, 승률 61.6%) | [results.md](experiments/e377_aug_third_last/results.md) |
+| [e378_fixed_periodicity](#e378_fixed_periodicity) | 고정 주기 사인파(40주 등) | `PREREG` (2026-12-05) | 완료 (고정 주기 0개, 닫음) | [results.md](experiments/e378_fixed_periodicity/results.md) |
+| [e379_midterm_portfolio](#e379_midterm_portfolio) | 중간선거 4분기 포트폴리오 편입 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (기각 — 1928~1976 −2.47%p, MDD −89.1→−91.1로 한도 걸림) | [results.md](experiments/e379_midterm_portfolio/results.md) |
 | [e380_pre2_portfolio](#e380_pre2_portfolio) | FOMC 이틀 전 편입 | `6605cfe` (2026-12-06 00:10 KST) | 조건부 채택 | [results.md](experiments/e380_pre2_portfolio/results.md) |
-| [e381_mask_decades](#e381_mask_decades) | 9개 마스크 10년 칸 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e381_mask_decades/results.md) |
-| [e382_conditional_trend](#e382_conditional_trend) | 200일선 위아래 조건부 계절성 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e382_conditional_trend/results.md) |
-| [e383_exposure_half](#e383_exposure_half) | 노출 절반 조합 찾기 | `6605cfe` (2026-12-06 00:10 KST) | 진행 중 | [results.md](experiments/e383_exposure_half/results.md) |
+| [e381_mask_decades](#e381_mask_decades) | 9개 마스크 10년 칸 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (마스크 등급표 — 2010~2026 현존 3, 폐기 후보 6. 다섯은 f 양수이나 MDE 초과로 증거 없음) | [results.md](experiments/e381_mask_decades/results.md) |
+| [e382_conditional_trend](#e382_conditional_trend) | 200일선 위아래 조건부 계절성 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (두 국면 다 양수 — 위 +12.02bp, 아래 +9.78bp. 국면 필터 근거 없음) | [results.md](experiments/e382_conditional_trend/results.md) |
+| [e383_exposure_half](#e383_exposure_half) | 노출 절반 조합 찾기 | `6605cfe` (2026-12-06 00:10 KST) | 완료 (기각 — 최고 조합이 1928~1976에서 3.38% 대 A 10.84%) | [results.md](experiments/e383_exposure_half/results.md) |
 
 ---
 
