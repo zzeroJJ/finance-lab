@@ -332,7 +332,7 @@ function astro(today) {
   });
   const pre2m = pre2.filter(d => d.getUTCFullYear() === year && d.getUTCMonth() + 1 === month);
   if (pre2m.length) {
-    lines.push("FOMC 이틀 전은 " + pre2m.map(d => iso(d)).join(", ") + "이다. e380에서 포트폴리오에 넣었다.");
+    lines.push("FOMC 이틀 전은 " + pre2m.map(d => iso(d)).join(", ") + "이다. e380에서 조건부로 넣었다. 1977~2026 반쪽 MDD가 −2.16%p 나빠져 2.00%p 한도를 0.16%p 넘는다.");
     pre2m.forEach(d => add(d.getUTCDate(), "FOMC 이틀 전 종가 매도"));
   }
   if (year % 4 === 2 && [10, 11, 12].includes(month)) {

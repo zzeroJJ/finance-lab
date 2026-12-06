@@ -263,7 +263,7 @@ def astro_month(year: int, month: int) -> tuple[dict[int, list[str]], list[str]]
         if tdays[i - 2].year == year and tdays[i - 2].month == month:
             pre2.append(tdays[i - 2])
     if pre2:
-        lines.append("FOMC 이틀 전은 " + ", ".join(d.isoformat() for d in pre2) + "이다. e380에서 포트폴리오에 넣었다.")
+        lines.append("FOMC 이틀 전은 " + ", ".join(d.isoformat() for d in pre2) + "이다. e380에서 조건부로 넣었다. 1977~2026 반쪽 MDD가 −2.16%p 나빠져 2.00%p 한도를 0.16%p 넘는다.")
         for d in pre2:
             add(d.day, "FOMC 이틀 전 종가 매도")
 
