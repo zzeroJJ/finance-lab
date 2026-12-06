@@ -1020,3 +1020,13 @@ datasets:
     canonical: true
     period_note: "EFA 2001-09-10부터 6,346행, EEM 2003-04-14부터 5,949행. 끝은 둘 다 2026-12-03."
     notes: "파일마다 헤더 date,open,high,low,close,adjclose,volume 7열 소문자, LF, 날짜 오름차순. 중복 날짜 0, 빈 close·adjclose 0. close와 adjclose가 같은 마지막 120행은 마지막 분배락 이후라 조정계수가 1인 것이고 결측이 아니다. adjclose는 배당 재투자 기준이라 총수익 계열로 쓸 수 있다. 원자료는 배당 이벤트를 받아 두지 않았으므로 배당을 따로 분해하지는 못한다. 2026-12-04 Quant-bot 등록. 재현은 fetch_intl_etf.py."
+  - id: fomc_meetings_1994_2020
+    source: "Federal Reserve Board FOMC historical materials by year(fomchistoricalYYYY.htm, 1994~2020) 27개 페이지에서 '월 일(-일) Meeting' 머리글을 파싱. Quant-bot이 2026-12-06 23:40 KST 수집"
+    path: data/raw/fomc_meetings_1994_2020.csv
+    sha256: "39d688c9f26f479a4ac933c3c19f44b8b3d2fff5e2362329710a2a41ce69a022"
+    period_start: 1994-02-04
+    period_end: 2020-12-16
+    timezone: America/New_York
+    frequency: event
+    canonical: true
+    notes: "212행, date,source 2열. date는 회의 마지막 날(발표일). 1994~2020년 페이지만 서버 렌더링이 남아 있어 파싱했고 2021년 이후 페이지는 템플릿만 와서 빠졌다(창 끝 2020-12-16). 연도별 회의 수 8이 표준이고 2003년 9, 2012년 7. 긴급회의·콘퍼런스콜 포함. 재현은 같은 URL 목록에서 정규식 '(월) (일)(-(일))? Meeting'."
