@@ -2,7 +2,7 @@
 
 - 판정: **기각** (ΔCAGR -0.69가 하한 −0.30 미달; 반쪽 부호 불일치(앞 -0.89, 뒤 +3.04))
 - 사전등록: `050920e` (2026-12-07 00:20 KST), `projects/quant/prereg.md` §q092_dd_brake
-- 코드: `experiments/q084_q093_batch/run.py`
+- 코드: `experiments/_harness/q084_q093/run.py`
 - 창: 1988-01-04~2026-11-30, 배율 1.0, 결정일 종가, 5bp. 유형: 개선.
 
 ## 수치

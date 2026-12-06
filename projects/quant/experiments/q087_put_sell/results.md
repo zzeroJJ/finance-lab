@@ -2,7 +2,7 @@
 
 - 판정: **기각** (ΔCAGR -7.23가 하한 −0.30 미달)
 - 사전등록: `050920e` (2026-12-07 00:20 KST), `projects/quant/prereg.md` §q087_put_sell
-- 코드: `experiments/q084_q093_batch/run.py`
+- 코드: `experiments/_harness/q084_q093/run.py`
 - 창: 1990-01-02~2026-11-30, 배율 1.0, 결정일 종가, 5bp. 유형: 새 책.
 
 ## 수치
