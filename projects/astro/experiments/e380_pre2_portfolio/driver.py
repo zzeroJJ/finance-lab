@@ -42,7 +42,7 @@ def main():
     U = E.union(m)
     P2 = pre2_mask(dates)
     U2 = U | P2
-    hs = int(np.datetime64(HALF, "D").astype("int64"))
+    hs = int(np.searchsorted(dates.astype("datetime64[D]").astype("int64"), int(np.datetime64(HALF, "D").astype("int64"))))
 
     chk = {}
     c0 = E.equity(r, U, "B")[0]

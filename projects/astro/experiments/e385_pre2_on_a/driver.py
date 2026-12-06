@@ -26,7 +26,7 @@ _mo = _x.astype("datetime64[M]").astype("int") % 12 + 1
 MF = (_yr % 4 == 2) & (_mo >= 10)
 rf = E.rf_table()
 rfb, miss = E.rf_daily(dates, rf)
-HS = int(np.datetime64("1977-01-01", "D").astype("int64"))
+HS = int(np.searchsorted(dates.astype("datetime64[D]").astype("int64"), int(np.datetime64("1977-01-01", "D").astype("int64"))))
 TI = dates.astype("int64")
 SEGS = {"전체": (0, len(r)), "1928~1976": (0, HS), "1977~2026": (HS, len(r))}
 

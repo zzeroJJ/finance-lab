@@ -30,7 +30,7 @@ def main():
     rf = E.rf_table()
     rfb, miss = E.rf_daily(dates, rf)
     rfb0, _ = E.rf_daily(dates, rf, zero=True)
-    hs = int(np.datetime64(HALF, "D").astype("int64"))
+    hs = int(np.searchsorted(dates.astype("datetime64[D]").astype("int64"), int(np.datetime64(HALF, "D").astype("int64"))))
     segs = {"전체": (0, len(r)), "1928~1976": (0, hs), "1977~2026": (hs, len(r))}
 
     res = {}
