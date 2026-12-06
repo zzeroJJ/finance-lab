@@ -134,7 +134,7 @@ def block_p(diff, block=BLOCK, reps=REPS, seed=341204):
     return float((1 + int((bs <= 0).sum())) / (reps + 1)), bs
 
 
-def run(look, volwin, k=0.5, keys=None, R=None, rf=None):
+def run(look, volwin, k=0.5, keys=None, R=None, rf=None, force_start=None):
     if R is None:
         keys, names, R, rf = build()
     z = zscores(R, look, volwin)
@@ -143,6 +143,9 @@ def run(look, volwin, k=0.5, keys=None, R=None, rf=None):
     ii = np.flatnonzero(ok)
     # 비중은 t월 말 결정, t+1월 수익
     ii = ii[(ii >= 1) & (ii + 1 < len(R))]
+    if force_start is not None:
+        kk = np.array(keys)
+        ii = ii[kk[ii + 1] >= force_start]
     Wr = W[ii]
     Rf = R[ii + 1]
     rf_f = rf[ii + 1]
