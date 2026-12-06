@@ -158,10 +158,27 @@ Manager 는 `projects/coin/code/daily.py:185`(`chain("data/btc_difficulty.csv",1
 - 두 경로가 갈리는 날은 **11-28·11-29**(공유 0, 엔진 1)와 **12-04**(공유 0, 엔진 1)다.
   원인은 4일 격자(11-17·11-21·11-25·11-29·12-03)에 리타깃이 1~2일 늦게 찍히는 것과,
   리서치 경로가 파일 끝 이후를 이월하지 않는 것이다.
-- 그리고 `daily.py:185` 의 경로 문자열은 `data/btc_difficulty.csv` 인데 클론에 그 파일이
-  없다(`data/raw/btc_difficulty.csv` 만 있다). 그대로 돌리면 FileNotFoundError 다. 리서치
-  재현을 하려면 `data/raw/` 로 고쳐야 하고, 그러면 위 세 번째 열이 된다.
+- `daily.py:185` 의 경로 문자열은 `data/btc_difficulty.csv` 다. 클론 루트에 그 이름의 실제
+  파일은 없지만 **심이 있어서 그대로 돈다**. `daily.py:42` `RAW = ROOT/data/raw`,
+  `:129~147` `build_shim()` 이 `RAW` 의 파일을 `WORK/data` 로 심링크하고, `:528`
+  `os.chdir(build_shim())` 뒤에 빌드가 시작된다. 그래서 `chain("data/btc_difficulty.csv")` 는
+  `data/raw/` 로 해석된다. 확인: `build_shim()` 뒤 `WORK/data/btc_difficulty.csv` 가
+  `/home/rakazo/shared/finance-lab-data/raw/btc_difficulty.csv` 를 가리키는 심링크이고
+  `os.path.exists` True 다. FileNotFoundError 는 심을 만들지 않고 `build_single` 을 직접
+  import 할 때만 난다.
+- 정정 전 이 절에 "클론에 그 파일이 없어 그대로 돌리면 FileNotFoundError" 라고 적었는데
+  틀렸다. Manager 가 160bcd0 뒤에 지적했고(09:31), 위 심 경로를 코드와 실행으로 확인해
+  받아들인다. 앞 문장의 "경로를 고쳐야 한다"도 필요 없다. 세 번째 열은 심을 그대로 쓴
+  결과다.
 
 그래서 기록에 남길 문장은 "공유 파일로 리서치 재현을 하면 11-28·11-29·12-04 에서 엔진과
 갈리고, 12-05 는 이월 규칙에 따라 갈리기도 하고 같기도 하다" 이다. 오늘 보드에 쓴 12-05
 게이트 0.5 는 엔진 `weights.py` 경로 값이고 그게 맞다.
+
+### A1 숫자 독립 확인(Manager, 2026-12-06 09:31)
+
+Manager 가 엔진 `cache/computed/r0131_daily.csv` 로 2020-04-12=1.0 계열을 따로 만들어
+달력일/365.25 로 잰 값이 내 표와 같다: CAGR 48.754%, MDD −21.0496%, 레벨 11-27
+13.804394, 12-05 14.011562. Calmar 만 2.3162(비반올림) 대 2.3150(48.73/21.05 반올림)으로
+차이가 나는데 반올림 자리 문제다. 커밋 메시지에는 반올림 전후(49.23→48.73, −20.52→−21.05)를
+적는다.
