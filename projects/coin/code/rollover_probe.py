@@ -65,6 +65,7 @@ def main():
     ap.add_argument('--start', default='2026-11-30T23:59:50Z')
     ap.add_argument('--end', default='2026-12-01T00:03:00Z')
     ap.add_argument('--step', type=float, default=5.0)
+    ap.add_argument('--i0', type=int, default=0, help='첫 표본 번호. 창을 두 호출로 나눌 때 뒤 호출이 이어 쓰도록 넘긴다.')
     ap.add_argument('--out', default='log/coin-bot/2026-12-01-rollover')
     args = ap.parse_args()
 
@@ -83,8 +84,9 @@ def main():
         w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
         if new:
             w.writeheader()
-        for i in range(n):
-            target = start + i * args.step
+        for k in range(n):
+            i = args.i0 + k
+            target = start + k * args.step
             time.sleep(max(0.0, target - time.time()))
             tick = iso(target)
             for src, fn in (('binance', sample_binance), ('coinbase', sample_coinbase)):
@@ -107,7 +109,7 @@ def main():
                                    server_utc='', skew_s='', bars=f'ERR {err}')
                 w.writerow(row)
                 f.flush()
-            print(f'  {i + 1}/{n} {tick}', flush=True)
+            print(f'  {i + 1}/{args.i0 + n} {tick}', flush=True)
     print('끝', flush=True)
 
 
