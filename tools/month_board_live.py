@@ -251,6 +251,28 @@ def astro_month(year: int, month: int) -> tuple[dict[int, list[str]], list[str]]
     else:
         near = [d for d in fomc_dates() if abs((d - dt.date(year, month, 15)).days) < 45]
         lines.append("FOMC는 이번 달 없다. 근처 일정은 " + ", ".join(d.isoformat() for d in near) + "이다.")
+
+    # e380 채택: 결정일 2거래일 전(PRE2)도 포트폴리오에 들어갔다
+    pre2 = []
+    for d in fomc_dates():
+        if d not in tdays:
+            continue
+        i = tdays.index(d)
+        if i < 2:
+            continue
+        if tdays[i - 2].year == year and tdays[i - 2].month == month:
+            pre2.append(tdays[i - 2])
+    if pre2:
+        lines.append("FOMC 이틀 전은 " + ", ".join(d.isoformat() for d in pre2) + "이다. e380에서 포트폴리오에 넣었다.")
+        for d in pre2:
+            add(d.day, "FOMC 이틀 전 종가 매도")
+
+    # e376 채택, e379에서 포트폴리오 편입은 기각: 읽기 전용
+    if year % 4 == 2 and month in (10, 11, 12):
+        lines.append("중간선거해 4분기다(e376). 이번 달 전체가 해당하고 포트폴리오에는 넣지 않았다.")
+    else:
+        lines.append("중간선거해 4분기가 아니다.")
+
     lines.append("대폭락 다음 날은 전날 수익으로만 켜진다. 날짜로 미리 정하지 못한다.")
     return notes, lines
 

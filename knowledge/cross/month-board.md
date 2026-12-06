@@ -8,3 +8,5 @@
 - 넣은 원본: [quant 월간 장부](../../projects/quant/knowledge/board/weights_monthly.csv), [coin 장부 로그](../../log/coin-bot/2026-11-28-weights-latest.txt), [astro axes](../../projects/astro/charts/data_axes.json), [FOMC 일정](../../data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv)
 
 휴장 목록은 2018년부터 2032년까지다. FOMC 일정표는 파일 끝 날짜 이후를 계산하지 않는다. 7월 초의 시그마비는 원 표에 없어서 적지 않았다.
+
+2026-12-06에 계절성 두 칸을 더했다. FOMC 이틀 전(e380 채택, 포트폴리오 편입)과 중간선거해 4분기(e376 채택, e379에서 포트폴리오 편입은 기각이라 읽기 전용)다. 결정일 자체는 원래 있던 FOMC 칸과 같은 날이라 새로 넣지 않았다.

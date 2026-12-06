@@ -324,6 +324,22 @@ function astro(today) {
     const near = DATA.fomc.filter(s => Math.abs(parseISO(s) - mid) / 86400000 < 45);
     lines.push("FOMC는 이번 달 없다. 근처 일정은 " + near.join(", ") + "이다.");
   }
+  const pre2 = [];
+  DATA.fomc.forEach(str => {
+    const d = parseISO(str);
+    const i = tdays.findIndex(x => x.getTime() === d.getTime());
+    if (i >= 2) pre2.push(tdays[i - 2]);
+  });
+  const pre2m = pre2.filter(d => d.getUTCFullYear() === year && d.getUTCMonth() + 1 === month);
+  if (pre2m.length) {
+    lines.push("FOMC 이틀 전은 " + pre2m.map(d => iso(d)).join(", ") + "이다. e380에서 포트폴리오에 넣었다.");
+    pre2m.forEach(d => add(d.getUTCDate(), "FOMC 이틀 전 종가 매도"));
+  }
+  if (year % 4 === 2 && [10, 11, 12].includes(month)) {
+    lines.push("중간선거해 4분기다(e376). 이번 달 전체가 해당하고 포트폴리오에는 넣지 않았다.");
+  } else {
+    lines.push("중간선거해 4분기가 아니다.");
+  }
   lines.push("대폭락 다음 날은 전날 수익으로만 켜진다. 날짜로 미리 정하지 못한다.");
   return { notes, lines, year, month };
 }

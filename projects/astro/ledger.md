@@ -4,6 +4,7 @@ owner_bot: Rakazo
 updated: 2026-11-11
 ---
 # 실험 원장
+- 2026-12-06 월 보드에 계절성 두 칸 추가: FOMC 이틀 전(e380, 포트폴리오 편입)과 중간선거해 4분기(e376, 읽기 전용). 2026-12 보드에서 12월 7일이 이틀 전, 12월 9일이 결정일로 표시된다. tools/month_board_live.py와 month_board_standalone.py 두 생성기 모두 고쳤다. [보드](knowledge/cross/month-board.html)
 - 2026-12-06 두 축 그림 갱신: 채택 마스크 3개를 charts/axes_panel.png와 data_axes.json에 올렸다. MF-Q4 f +5.91·σ비 1.022, FOMC-D0 +8.67·0.798, FOMC-PRE2 +6.80·0.696(n 827). FOMC 두 칸은 수익이 높고 변동성이 30% 낮은 첫 사례다(PRE2 σ비는 95개 중 최저). [노트](notes/2026-11-19-effect-table-design.md)
 - 2026-12-05 e377: 8월 뒤에서 3번째 거래일을 쟀다. n 99, f +6.41bp(t 0.57, p .1885, MDE 28.16), 승률 61.6%(기저 52.4%)로 기각. TPR이 인용한 90.5%는 재현되지 않는다. [결과](experiments/e377_aug_third_last/results.md)
 - 2026-12-05 e378: TPR의 고정 주기(18개월·40주·20주·10주)를 사인파 적합으로 쟀다. R² 0.00011·0.00006·0.00010·0.00000, 블록 부트스트랩 p .2561·.4637·.2755·.9936, Holm 전부 1.000. 백색잡음 이론 R² 0.000121과 구분되지 않아 고정 주기를 닫았다. 가장 큰 진폭 3.55bp는 반주기 누적 2.1%다. [결과](experiments/e378_fixed_periodicity/results.md)
