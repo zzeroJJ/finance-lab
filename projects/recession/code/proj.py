@@ -216,7 +216,8 @@ def w_momentum(ser, span=12):
         if sd <= 0:
             continue
         z = r / (100.0 * sd)
-        w[i + 1] = float(np.clip(0.5 + 0.5 * z, 0.0, 1.0)) if i + 1 < n else w[i]
+        if i + 1 < n:
+            w[i + 1] = float(np.clip(0.5 + 0.5 * z, 0.0, 1.0))
     return w
 
 

@@ -1,0 +1,40 @@
+{
+ "experiment": "r080",
+ "title": "BAA 신용등급 백분위 노출",
+ "prereg": "5ce5dec",
+ "window_start": "1927-11",
+ "window_end": "2026-08",
+ "n_months": 1186,
+ "rule": "projects/recession/code/proj.py",
+ "block": 120,
+ "reps": 2000,
+ "verdict": "정보 없음",
+ "conditions": {
+  "dsr_gt0_and_p_lt05": false,
+  "halves_both_gt0": false,
+  "sr_gt_cdd": false
+ },
+ "dsr": 0.017609787636752805,
+ "p_one_sided": 0.335832083958021,
+ "half1": -0.06994868666221127,
+ "half2": 0.24871233681408167,
+ "sr": 0.6355852148348506,
+ "sr_b0": 0.6179754271980978,
+ "sr_cs": 0.7453568937378421,
+ "sr_cdd": 0.6179754271980978,
+ "g_cs": 0.580543844856661,
+ "g_cdd": 1.0,
+ "cagr": 8.323634378687927,
+ "cagr_b0": 10.12320672631153,
+ "mdd": -83.65224657023863,
+ "mdd_b0": -83.65224657023863,
+ "mean_w": 0.580543844856661,
+ "turnover": 0.02775668073136428,
+ "holm": 1.0,
+ "ess": 1.4357426225054157,
+ "mean_corr": 0.689606022040129,
+ "env": {
+  "python": "3.13",
+  "numpy": "see log"
+ }
+}
