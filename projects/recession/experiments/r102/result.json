@@ -1,0 +1,30 @@
+{
+ "experiment": "r102",
+ "name": "Kaminski·Lo 자기상관 조건 스톱",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1928-10",
+ "window_end": "2026-09",
+ "n_months": 1176,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.13029433822588088,
+ "p": 0.1205,
+ "holm": 0.241,
+ "half1": 0.23297365844733048,
+ "half2": -0.03825868027211954,
+ "sr": 0.7399131704152127,
+ "sr_b0": 0.6096188321893318,
+ "sr_cdd": 0.9561249569303897,
+ "g_dd": 0.335,
+ "cagr": 8.814188546703349,
+ "cagr_b0": 9.970946245121294,
+ "mdd": -40.35595131923376,
+ "mdd_b0": -83.65224657023862,
+ "exposure": 0.6403061224489796,
+ "verdict": "정보 없음",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}

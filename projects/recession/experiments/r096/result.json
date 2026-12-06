@@ -1,0 +1,30 @@
+{
+ "experiment": "r096",
+ "name": "6·12개월 최솟값 게이트",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1957-01",
+ "window_end": "2026-09",
+ "n_months": 837,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.701385041863542,
+ "p": 0.0,
+ "holm": 0.0,
+ "half1": 0.8994022083557214,
+ "half2": 0.5293719486024363,
+ "sr": 1.3653725260993008,
+ "sr_b0": 0.6639874842357588,
+ "sr_cdd": 1.3738002458652088,
+ "g_dd": 0.34,
+ "cagr": 9.335594127851632,
+ "cagr_b0": 7.160179070430028,
+ "mdd": -19.86610232576911,
+ "mdd_b0": -51.51780048303745,
+ "exposure": 0.5621372454705788,
+ "verdict": "미확정",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}

@@ -1,0 +1,30 @@
+{
+ "experiment": "r100",
+ "name": "Levine·Pedersen 다중 창 평균",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1928-10",
+ "window_end": "2026-09",
+ "n_months": 1176,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.09507570501873452,
+ "p": 0.184,
+ "holm": 0.241,
+ "half1": 0.15618590095309198,
+ "half2": -0.013404529833366596,
+ "sr": 0.7046945372080663,
+ "sr_b0": 0.6096188321893318,
+ "sr_cdd": 0.8617498950811957,
+ "g_dd": 0.41000000000000003,
+ "cagr": 8.289976444930968,
+ "cagr_b0": 9.970946245121294,
+ "mdd": -47.68100674144026,
+ "mdd_b0": -83.65224657023862,
+ "exposure": 0.6709183673469388,
+ "verdict": "정보 없음",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}

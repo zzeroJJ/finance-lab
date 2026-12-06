@@ -1,0 +1,30 @@
+{
+ "experiment": "r093",
+ "name": "11개국 6개월 창 + 현금 금리",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1957-01",
+ "window_end": "2026-09",
+ "n_months": 837,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.6871121467280249,
+ "p": 0.0,
+ "holm": 0.0,
+ "half1": 0.8546034038405248,
+ "half2": 0.5450649133451725,
+ "sr": 1.3510996309637837,
+ "sr_b0": 0.6639874842357588,
+ "sr_cdd": 1.3738002458652088,
+ "g_dd": 0.34,
+ "cagr": 9.847691601163788,
+ "cagr_b0": 7.160179070430028,
+ "mdd": -19.86610232576912,
+ "mdd_b0": -51.51780048303745,
+ "exposure": 0.6260694502629987,
+ "verdict": "미확정",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}

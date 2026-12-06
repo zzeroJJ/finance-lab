@@ -1,0 +1,30 @@
+{
+ "experiment": "r095",
+ "name": "6개월 창 + 청산 밴드 -2%",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1957-01",
+ "window_end": "2026-09",
+ "n_months": 837,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.5560902968197042,
+ "p": 0.0,
+ "holm": 0.0,
+ "half1": 0.6969344618480424,
+ "half2": 0.44135650022794615,
+ "sr": 1.220077781055463,
+ "sr_b0": 0.6639874842357588,
+ "sr_cdd": 1.2762587533099659,
+ "g_dd": 0.375,
+ "cagr": 9.500785056917472,
+ "cagr_b0": 7.160179070430028,
+ "mdd": -21.811741923769134,
+ "mdd_b0": -51.51780048303745,
+ "exposure": 0.6917238177990866,
+ "verdict": "미확정",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}

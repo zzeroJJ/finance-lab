@@ -1,0 +1,30 @@
+{
+ "experiment": "r101",
+ "name": "Antonacci 듀얼 모멘텀(11개국)",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1959-02",
+ "window_end": "2026-09",
+ "n_months": 757,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.47985147567969744,
+ "p": 0.0,
+ "holm": 0.0,
+ "half1": 0.6464567819316286,
+ "half2": 0.30656642273734136,
+ "sr": 1.1249768055122107,
+ "sr_b0": 0.6451253298325133,
+ "sr_cdd": 1.0575456200098703,
+ "g_dd": 0.495,
+ "cagr": 11.159679847966242,
+ "cagr_b0": 6.709915500885977,
+ "mdd": -24.428807571499334,
+ "mdd_b0": -48.664764673079496,
+ "exposure": 0.743733157193344,
+ "verdict": "정보 있음",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}

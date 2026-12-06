@@ -1,0 +1,30 @@
+{
+ "experiment": "r099",
+ "name": "Zakamulin 10개월 EMA",
+ "confirmation_commit": "58f12dd",
+ "window_start": "1928-10",
+ "window_end": "2026-09",
+ "n_months": 1176,
+ "block_months": 120,
+ "bootstrap_reps": 2000,
+ "dsr": 0.1530156987179908,
+ "p": 0.08,
+ "holm": 0.24,
+ "half1": 0.20784017483706158,
+ "half2": 0.03612233243341367,
+ "sr": 0.7626345309073226,
+ "sr_b0": 0.6096188321893318,
+ "sr_cdd": 0.9012033072788825,
+ "g_dd": 0.375,
+ "cagr": 8.934068138564765,
+ "cagr_b0": 9.970946245121294,
+ "mdd": -44.37836391677848,
+ "mdd_b0": -83.65224657023862,
+ "exposure": 0.6998299319727891,
+ "verdict": "정보 없음",
+ "env": {
+  "python": "3.13",
+  "numpy": "system"
+ },
+ "note": "log/recession-bot/projx_r093_r102.json"
+}
