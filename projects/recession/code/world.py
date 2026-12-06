@@ -89,14 +89,14 @@ def evaluate(ser, w, idx, seed):
     r = D.rseries(ser, w, idx, COST)
     b = ser["cash"][idx] + ser["x"][idx]
     boot = D.block_bootstrap(ser, w, idx, REPS, BLOCK, seed)
+    p_boot = float((boot <= 0.0).mean())
+    ci = [float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))]
     half = len(idx) // 2
     h1 = D.delta_sr(ser, w, idx[:half])["dsr"]
     h2 = D.delta_sr(ser, w, idx[half:])["dsr"]
     g, r_cdd = mdd_match(ser, w, idx)
     avg = float(w[idx].mean())
     grid = np.arange(0.0, 1.0001, 0.001)
-    rcs = [D.sharpe(b + (gg - 1.0) * (b - b)) for gg in [0.0]]
-    r_cs = None
     best = None
     for gg in grid:
         rr = ser["cash"][idx] + gg * ser["x"][idx]
@@ -106,8 +106,7 @@ def evaluate(ser, w, idx, seed):
     r_cs = ser["cash"][idx] + best[2] * ser["x"][idx]
     out = dict(id=None, n=int(len(idx)), start=ym(int(ser["month"][idx[0]])),
                end=ym(int(ser["month"][idx[-1]])),
-               dsr=float(d["dsr"]), p=float(boot["p_one_sided_le0"]),
-               ci95=[float(boot["ci95"][0]), float(boot["ci95"][1])],
+               dsr=float(d["dsr"]), p=p_boot, ci95=ci,
                half1=float(h1), half2=float(h2),
                sr=float(d["sr"]), sr_b0=float(d["sr_b0"]),
                sr_cs=float(D.sharpe(r_cs)), g_cs=float(best[2]),
