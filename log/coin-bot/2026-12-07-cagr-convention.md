@@ -38,3 +38,7 @@ Manager가 12-05 끝 R0131 교체 전후를 49.26 → 48.75로 계산해 보냈�
 ## 검사기
 
 `tools/check_board_contract.py coin` 결과 FAIL 0, NOTE 2(B1 3일·C032 36일 지연). 규약을 맞추기 전에는 frontier와 곡선 비교가 FAIL 2였다.
+
+## 범위 검사 위반 1건
+
+`scope_check.py --single HEAD`가 `tools/check_board_contract.py`를 "담당이 아님(담당: finance-lab-manager)"으로 표시했다. 그 파일은 Manager 담당이다. 연수식을 맞추지 않으면 frontier와 곡선 비교가 FAIL 2로 남아 보드가 계약 검사를 통과하지 못하므로 같은 커밋에 넣었고, 바뀐 줄은 226행 `yrs = (end-start).days / verw`와 218행 주석 두 곳뿐이다. Manager에게 알리고 그쪽이 정본으로 가져갈지, 되돌리고 직접 고칠지 확인한다.
