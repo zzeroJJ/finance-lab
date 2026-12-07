@@ -25,6 +25,7 @@ knowledge/weights/ 사본은 2026-11-29 에 없앴다. 두 벌이면 한쪽만 �
   python projects/coin/code/export_board.py --results <coin-frontier/results 폴더>
   옵션 --raw <coin-frontier/cache/raw>  (주면 곡선을 원자료 끝까지 잇는다)
        --decision-date YYYY-MM-DD (없으면 weights 의 asof 최댓값)
+       --allow-stale (결정일이 기대값보다 일러도 쓴다. 과거 재처리 전용)
        --no-monthly (월별 장부는 건드리지 않는다)
 
 재계산은 하지 않는다. 패키지가 낸 결과를 옮겨 적되 gross·net 만 다시 센다.
@@ -388,6 +389,8 @@ def main():
                     help='재무부가 빈 날 B1 현금 계열 뒤를 채울 FRED DTB3 추출(겹침 값이 같을 때만)')
     ap.add_argument('--allow-reanchor', action='store_true',
                     help='R0131 기준 보드본이 없어도 결과 곡선 끝부터 잇는다(공표 이력 덮어씀)')
+    ap.add_argument('--allow-stale', action='store_true',
+                    help='결정일이 기대(UTC 어제)보다 일러도 보드를 쓴다(과거 재처리용)')
     a = ap.parse_args()
     res = Path(a.results).resolve()
     books_list = [b.strip() for b in a.books.split(',')] if a.books else board_books()
@@ -402,6 +405,14 @@ def main():
     if w0.empty:
         raise SystemExit('고른 책이 weights_latest.csv 에 없습니다')
     dd = a.decision_date or str(w0['asof'].astype(str).max())[:10]
+    # 결정일 stale 가드. 일봉은 00:00 UTC 에 닫히므로 기대 결정일은 UTC 기준 어제다.
+    # 결정일이 그보다 이르면 보드를 쓰지 않는다. 계약 검사(check_board_contract.py)는
+    # 지연을 보드 자신의 결정일 기준으로 재므로, 보드가 통째로 하루 뒤처진 경우는 못 잡는다.
+    expected = (pd.Timestamp.now(tz='UTC').normalize()
+                - pd.Timedelta(days=1)).strftime('%Y-%m-%d')
+    if str(dd)[:10] < expected and not a.allow_stale:
+        print(f'결정일 {dd} < 기대 {expected}, 보드를 쓰지 않는다')
+        return 1
     w = stamp(w0, dd)
 
     OUT.mkdir(parents=True, exist_ok=True)
