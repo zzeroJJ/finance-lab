@@ -12,6 +12,9 @@
 - T7: e364 driver.py `(mo == 7) & (dom <= 5)`
 - FOMC: data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv
 - f·σ비·n: e361 table72.md, e360 components.md, e357 table44.md
+- PRE2·MF_Q4 (2026-12-07 추가): e375_fomc_drift·e376_midterm_q4의 두 축 규약 값
+  (f = 마스크 날 − 그 외 날, σ비 = sd 비). e375·e376 표의 원 평균(9.03·7.99bp)이 아니라
+  기존 9개와 같은 규약(6.80·5.91bp)으로 적는다(notes/2026-11-19-effect-table-design.md §9).
 
 마스크의 수익은 '그날의 종가수익'이다. 그래서 그 수익을 먹으려면 마스크 첫날의
 전 거래일 종가에 사서 마지막 마스크날 종가에 판다. 구간을 그렇게 잡는다.
@@ -35,7 +38,7 @@ OUT_DIR = REPO / "knowledge" / "seasonality"
 FOMC = REPO / "data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv"
 FOMC_FORWARD = REPO / "projects/astro/knowledge/forward"  # 2027 확정 전 일정
 
-CAL_START = dt.date(2026, 11, 1)   # 매수일이 걸칠 수 있어 조금 앞에서 시작한다
+CAL_START = dt.date(2026, 9, 1)   # 매수일이 걸칠 수 있어 앞에서 시작한다(중간선거해 4분기는 9월 30일 매수)
 CAL_END = dt.date(2027, 12, 31)
 SHOW_FROM = dt.date(2026, 12, 1)
 
@@ -50,6 +53,9 @@ SIGNALS = [
     ("WOM5xDOWW", "5째주 수요일", 10.19, 0.964, 405, "그 달 다섯째 주의 수요일"),
     ("REBOUND", "급락 다음 날", 43.80, 4.287, 53, "전일 수익이 60일 표준편차의 −4배보다 낮았던 다음 거래일"),
     ("FOMC", "FOMC 결정일", 5.83, 1.044, 955, "FOMC 정책 결정 발표일"),
+    # 후보 2개 (2026-12-07). 등급 WATCH(강) 상한, 기존 9개와 같은 두 축 규약으로 적는다.
+    ("PRE2", "FOMC 이틀 전 · 후보", 6.80, 0.696, 827, "FOMC 정책 결정일 2거래일 전(e375)"),
+    ("MF_Q4", "중간선거해 10~12월 · 후보", 5.91, 1.022, 1524, "중간선거가 있는 해의 10월~12월(e376)"),
 ]
 
 
@@ -161,6 +167,16 @@ def masks(days: list[dt.date], fomc: set[dt.date]) -> dict[str, list[bool]]:
         out[name] = [(wom[i] == j and dow[i] == wd) for i in range(n)]
 
     out["FOMC"] = [days[i] in fomc for i in range(n)]
+
+    # FOMC 이틀 전: 결정일 두 거래일 앞. e375의 PRE2 정의.
+    pre2 = [False] * n
+    for i in range(n - 2):
+        if days[i + 2] in fomc:
+            pre2[i] = True
+    out["PRE2"] = pre2
+
+    # 중간선거해 10~12월: 4로 나눈 나머지가 2인 해. e376의 M1 정의.
+    out["MF_Q4"] = [(days[i].year % 4 == 2 and mo[i] >= 10) for i in range(n)]
     return out
 
 
@@ -212,7 +228,10 @@ def main() -> None:
                 }
             )
 
-    hol = sorted(h for h in nyse_holidays(CAL_START.year, CAL_END.year) if SHOW_FROM <= h <= CAL_END)
+    # 달력이 보여 주는 첫 달(첫 에피소드 매수일의 달)부터 휴장일을 넣는다.
+    first_entry = min(dt.date.fromisoformat(r["entry_date"]) for r in rows) if rows else SHOW_FROM
+    hol_from = first_entry.replace(day=1)
+    hol = sorted(h for h in nyse_holidays(CAL_START.year, CAL_END.year) if hol_from <= h <= CAL_END)
     with (OUT_DIR / "holidays.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["date"])
