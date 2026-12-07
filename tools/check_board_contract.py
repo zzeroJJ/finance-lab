@@ -215,7 +215,8 @@ def check(proj: str) -> None:
     else:
         ok(f"frontier 책 {len(fr)}개 == equity 열")
 
-    # 연수 규약: 퀀트 frontier_csv 는 행수/252, 코인 export_board 는 달력일/365.25
+    # 연수 규약: 퀀트 frontier_csv 는 행수/252, 코인 export_board 는 (end-start).days/365.25
+    # (+1 없음. 첫 행은 1.0 기준행이라 그날 수익이 없다. 2026-12-07 확정)
     verw = 252.0 if proj == "quant" else 365.25
     mism = 0
     for r in fr.itertuples():
@@ -227,7 +228,7 @@ def check(proj: str) -> None:
         if proj == "quant":
             yrs = len(s) / 252.0
         else:
-            yrs = ((pd.Timestamp(s.index[-1]) - pd.Timestamp(s.index[0])).days + 1) / verw
+            yrs = (pd.Timestamp(s.index[-1]) - pd.Timestamp(s.index[0])).days / verw
         cagr = (last / base) ** (1.0 / yrs) - 1.0 if yrs > 0 else np.nan
         mdd = float((s / s.cummax() - 1.0).min())
         if abs(mdd) < 1e-5:

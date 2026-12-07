@@ -45,7 +45,10 @@ R0131 의 기준점은 OUT/equity_daily.csv 에 이미 나간 그 열의 끝이�
 결과 곡선 끝(책 공통 끝)부터 이어 보드에 나간 값을 덮어쓰므로 멈춘다(--allow-reanchor 로만 허용).
 C032 곡선은 C032 실험과 같은 역산식으로 만든다: (r_R0131 - 0.2*r_sleeve)/0.8
 frontier 의 cagr·mdd·calmar 는 그 곡선에서 다시 잰 값이라 보드 계산과 같다.
-  연수는 달력일 기준 (end-start).days+1 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
+  연수는 달력일 기준 (end-start).days 나누기 365.25 다. 252 거래일 기준을 쓰지 않는다.
+  +1 하지 않는다: 첫 행은 1.0 기준행이라 그날 수익이 없으므로 연수는 (n_days-1)/365.25 다.
+  (2026-12-07 확정. 그 전에는 +1 이라 CAGR 이 0.02~0.03%p 낮게 나갔다. 실험 하니스
+   batch_20261207*/run.py 의 stats() 는 처음부터 (end-start).days 를 써 왔다.)
   곡선이 주 7일 연속(코인)이라 252 로 나누면 연수가 1.4배 부풀어 CAGR 이 낮게 나온다.
   start 는 각 열의 1.0 기준행 날짜, n_days 는 그 열의 값이 있는 행 수.
   calmar = cagr / |mdd|. 낙폭이 0 인 열(B1)은 빈칸으로 둔다.
@@ -356,7 +359,7 @@ def build_frontier(eq):
         base, last = float(s.iloc[0]), float(s.iloc[-1])
         start, end = s.index[0], s.index[-1]
         # 연수는 달력일 기준. 코인 곡선은 주 7일이라 252 거래일 기준은 쓰지 않는다
-        years = ((end - start).days + 1) / 365.25
+        years = (end - start).days / 365.25   # 첫 행은 1.0 기준행이라 +1 하지 않는다
         cagr = (last / base) ** (1.0 / years) - 1.0 if years > 0 else float('nan')
         dd = s / s.cummax() - 1.0
         mdd = float(dd.min())
@@ -453,7 +456,7 @@ def main():
               f'{r.start}~{r.end} {r.n_days}일')
     files.append('frontier.csv')
 
-    print('CAGR 연수 기준: 달력일 / 365.25  (252 거래일 아님)')
+    print('CAGR 연수 기준: (end-start).days / 365.25  (252 거래일 아님, +1 없음)')
     return 0
 
 
