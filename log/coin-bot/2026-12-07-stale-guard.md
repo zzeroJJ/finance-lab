@@ -53,3 +53,21 @@ FAIL 로 잡지 못한다. 2026-12-06 실행이 보드 커밋을 남기지 않�
 
 > export_board.py 가 `결정일 … < 기대 …, 보드를 쓰지 않는다` 로 멈추면(종료 코드 1) 보드를 쓰지 말고 그 사실을
 > YJK 와 Finance-lab-Manager 에게 알린다. `--allow-stale` 은 쓰지 않는다.
+
+## 09:05 루틴 문구 반영 완료 (2026-12-07 09:47 KST)
+
+일반 채팅 턴에서 `schedule_update` + `promptEdits` 로 넣었다. 루틴 `cmx39vagm03x807o5qrizi8xd`,
+프롬프트 길이 8,9xx → 9,266자, 다음 실행 2026-12-08 09:05 KST. 시간·활성 상태는 그대로다.
+
+넣은 편집 다섯:
+
+1. 2단계 확인 대상을 결정용 계열 넷(Binance 현물 BTC·ETH, 알트 패널 `cache/raw/um/kl`, 펀딩
+   `cache/raw/um/fr/BTCUSDT.csv`)으로 좁히고, coinbase·난이도·DTB3·fx·업비트·스테이블코인은 재시도 사유에서 뺐다.
+2. "빠졌으면 fetch.py 를" → "결정용 계열이 빠졌으면 fetch.py 를".
+3. 재시도 문장에 "모든 회차에 09:12 상한·잘림 처리, 회차마다 trim, 두 회차 안에 안 차면 재시도 중단 후
+   export_board 가 stale 로 멈추게 둔다"를 붙였다.
+4. 6단계 끝에 stale 인쇄 시 보드를 건드리지 않고 YJK·Manager에게 알리며 `--allow-stale` 을 쓰지 않는다는 문장.
+5. 8단계 보고 항목에 "0단계에서 fetch 를 실제로 띄운 시각"을 추가(Manager 2026-12-07 요청).
+
+검증: 1~3번과 5번 편집은 `schedule_list` 로 되읽어 확인했고, 3번 뒷문장은 같은 문구를 다시 find/replace 해
+`ok:true`(프롬프트 길이 9,241 → 9,266)로 존재를 확인했다.
