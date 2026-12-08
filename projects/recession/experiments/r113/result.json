@@ -1,0 +1,24 @@
+{
+ "experiment": "r113",
+ "target": "NBER recession start within horizon",
+ "horizon_months": 12,
+ "eval_start": "1979-01",
+ "eval_end": "2025-08",
+ "n_months": 560,
+ "features": [
+  "ebp"
+ ],
+ "model": "published",
+ "ridge": 1.0,
+ "min_train": 120,
+ "auc": 0.6162340619307832,
+ "brier": 0.1460636733192764,
+ "base_rate": 0.12857142857142856,
+ "dauc_vs_r108": -0.21044885945548197,
+ "auc_block60_p": 0.986,
+ "half1": -0.0331858407079646,
+ "half2": -0.3559104258443465,
+ "brier_skill_vs_r108": -0.5845750606341638,
+ "holm": 1.0,
+ "verdict": "정보 없음"
+}
