@@ -62,7 +62,7 @@
 | [C059](#c059) | 슬리브를 달러중립 대신 롱온리로 쓰면 Calmar 가 개선되는가 (측정) | `f24fb24` (2026-12-07 00:1x) | 완료 (판정 불가, 원천 1년) | `experiments/C059_long_only/results.md` |
 | [C060](#c060) | R0131 은 편도 20bp 비용에서도 성과 우위를 유지하는가 (측정) | `f24fb24` (2026-12-07 00:1x) | 완료 (유지, 20bp Calmar 1.5371) | `experiments/C060_cost/results.md` |
 | [C061](#c061) | 유휴 현금에 DTB3 를 붙이면 CAGR 과 Calmar 가 개선되는가 (측정) | `f24fb24` (2026-12-07 00:1x) | 완료 (반영 후보, +2.44%p) | `experiments/C061_cash_yield/results.md` |
-| [C073](#c073) | 하루 안 세션 배분(UTC 전반 12시간 대 후반 12시간)이 같은 평균 노출을 이기는가 (측정) | `ba9b942` (2026-12-08 22:4x) | 완료 (미달, −0.5328) | `experiments/C073_session_split/results.md` |
+| [C073](#c073) | 하루 안 세션 배분(UTC 전반 12시간 대 후반 12시간)이 같은 평균 노출을 이기는가 (측정) | `6455de6` (2026-12-08 22:4x) | 완료 (미달, −0.5328) | `experiments/C073_session_split/results.md` |
 | [C072](#c072) | BTC 현금담보 풋매도(Deribit 실마크)를 R0131 에 섞으면 같은 낙폭에서 CAGR 이 오르는가 (측정) | `2853591` (2026-12-08 21:25) | 완료 (미달, −0.3215) | `experiments/C072_put_sell/results.md` |
 
 ### C007 다섯 줄 (목차 열람용)
