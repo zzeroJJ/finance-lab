@@ -1,0 +1,176 @@
+{
+  "window": [
+    "2021-04-01",
+    "2026-12-05"
+  ],
+  "n_days": 2075,
+  "f_stats": {
+    "mean": 0.5494,
+    "frac_zero": 0.2159,
+    "frac_one": 0.3301
+  },
+  "R0131": {
+    "cagr": 0.3363,
+    "mdd": -0.2105,
+    "calmar": 1.5975
+  },
+  "primary": {
+    "cell": "k=0.1 L=trail",
+    "cagr": 23.58,
+    "mdd": -18.48,
+    "calmar": 1.276,
+    "dcagr": -10.05,
+    "dcalmar": -0.3215,
+    "f_mdd": 2.57,
+    "p": 0.5934,
+    "h1": -0.1977,
+    "h2": -0.01,
+    "pass": false
+  },
+  "grid": {
+    "k5": {
+      "fixed": {
+        "cagr": 22.45,
+        "mdd": -29.56,
+        "calmar": 0.759,
+        "dcagr": -11.17,
+        "f_mdd": -8.51,
+        "dcalmar": -0.838,
+        "mean_L": 1.0,
+        "mean_n": 0.165
+      },
+      "trail": {
+        "cagr": 23.68,
+        "mdd": -21.98,
+        "calmar": 1.078,
+        "dcagr": -9.94,
+        "f_mdd": -0.93,
+        "dcalmar": -0.5199,
+        "mean_L": 0.695,
+        "mean_n": 0.117
+      }
+    },
+    "k10": {
+      "fixed": {
+        "cagr": 23.8,
+        "mdd": -23.09,
+        "calmar": 1.031,
+        "dcagr": -9.82,
+        "f_mdd": -2.04,
+        "dcalmar": -0.5667,
+        "mean_L": 1.0,
+        "mean_n": 0.165
+      },
+      "trail": {
+        "cagr": 23.58,
+        "mdd": -18.48,
+        "calmar": 1.276,
+        "dcagr": -10.05,
+        "f_mdd": 2.57,
+        "dcalmar": -0.3215,
+        "mean_L": 0.845,
+        "mean_n": 0.129
+      }
+    },
+    "k15": {
+      "fixed": {
+        "cagr": 24.81,
+        "mdd": -23.81,
+        "calmar": 1.042,
+        "dcagr": -8.82,
+        "f_mdd": -2.76,
+        "dcalmar": -0.5556,
+        "mean_L": 1.0,
+        "mean_n": 0.165
+      },
+      "trail": {
+        "cagr": 25.71,
+        "mdd": -21.75,
+        "calmar": 1.182,
+        "dcagr": -7.92,
+        "f_mdd": -0.7,
+        "dcalmar": -0.4158,
+        "mean_L": 1.451,
+        "mean_n": 0.221
+      }
+    },
+    "k20": {
+      "fixed": {
+        "cagr": 26.38,
+        "mdd": -14.93,
+        "calmar": 1.767,
+        "dcagr": -7.24,
+        "f_mdd": 6.12,
+        "dcalmar": 0.1697,
+        "mean_L": 1.0,
+        "mean_n": 0.165
+      },
+      "trail": {
+        "cagr": 25.92,
+        "mdd": -16.43,
+        "calmar": 1.577,
+        "dcagr": -7.71,
+        "f_mdd": 4.62,
+        "dcalmar": -0.0201,
+        "mean_L": 1.997,
+        "mean_n": 0.312
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "k": 0.05,
+      "kind": "standalone_f",
+      "cagr": -0.0459,
+      "mdd": -0.5747,
+      "calmar": -0.0798,
+      "prem_per_year": 0.3317,
+      "pos_in_market": 0.999,
+      "f1_cagr": 3.57,
+      "f1_mdd": -56.29,
+      "f1_calmar": 0.063,
+      "corr_R": 0.118
+    },
+    {
+      "k": 0.1,
+      "kind": "standalone_f",
+      "cagr": -0.0024,
+      "mdd": -0.444,
+      "calmar": -0.0053,
+      "prem_per_year": 0.2112,
+      "pos_in_market": 0.999,
+      "f1_cagr": 5.68,
+      "f1_mdd": -45.44,
+      "f1_calmar": 0.125,
+      "corr_R": 0.083
+    },
+    {
+      "k": 0.15,
+      "kind": "standalone_f",
+      "cagr": 0.0333,
+      "mdd": -0.3937,
+      "calmar": 0.0846,
+      "prem_per_year": 0.1557,
+      "pos_in_market": 0.999,
+      "f1_cagr": 10.88,
+      "f1_mdd": -36.88,
+      "f1_calmar": 0.295,
+      "corr_R": 0.074
+    },
+    {
+      "k": 0.2,
+      "kind": "standalone_f",
+      "cagr": 0.0811,
+      "mdd": -0.1411,
+      "calmar": 0.5752,
+      "prem_per_year": 0.1064,
+      "pos_in_market": 0.999,
+      "f1_cagr": 13.15,
+      "f1_mdd": -16.74,
+      "f1_calmar": 0.785,
+      "corr_R": 0.052
+    }
+  ],
+  "corr_with_R0131": 0.979,
+  "bootstrap_n": 1825
+}
