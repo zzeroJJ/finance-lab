@@ -138,7 +138,18 @@ def main() -> int:
     ap.add_argument("--backup", default="/tmp/raw-integrity-backup")
     args = ap.parse_args()
     root = Path(args.raw)
+    # 0파일 통과를 막는다. 기본값이 cwd 기준 상대경로라 저장소 뿌리에서 돌리면
+    # 아무것도 안 보고 "깨짐 0"으로 exit 0 이 났다(2026-12-08 지적).
+    if not root.is_dir():
+        print(f"검사 경로가 없다: {args.raw} (해석: {root.resolve()})", file=sys.stderr)
+        return 2
     files = sorted(p for p in root.rglob("*.csv") if p.name not in SKIP)
+    if not files:
+        print(
+            f"검사 0파일: {root.resolve()} 에 csv 가 없다. 엔진 폴더에서 --raw cache/raw 로 준다.",
+            file=sys.stderr,
+        )
+        return 2
     bad = []
     gaps = []
     for p in files:
