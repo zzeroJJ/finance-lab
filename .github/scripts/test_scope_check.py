@@ -779,7 +779,11 @@ class ScopeCheckTest(unittest.TestCase):
         for (sha, path, rule), reason in module.CLOSED.items():
             self.assertRegex(sha, r"^[0-9a-f]{8}$")
             self.assertNotIn("*", path)
-            self.assertTrue(path.startswith((".github/", "data/", "exchange/", "log/", "projects/")))
+            # 머리말 위반(규칙 0)은 파일 경로가 없어 점검기가 "(머리말)"로 적는다.
+            if path == "(머리말)":
+                self.assertEqual(rule, "0", sha + " " + path)
+            else:
+                self.assertTrue(path.startswith((".github/", "data/", "exchange/", "log/", "projects/")))
             self.assertIn(rule, "01234567")
             self.assertTrue(reason.strip(), sha + " " + path)
 
