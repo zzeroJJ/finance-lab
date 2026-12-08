@@ -4,10 +4,10 @@
 
 기준 모형은 r108과 같다: 12개월 지평, 기간스프레드 단일 프로빗, 확장창, 학습행 t+12<=원점.
 
-A군(r128~r132) 판정: 컨포멀 집합의 표본 밖 성질 세 가지를 모두 넘어야 정보 있음.
+A군(r128~r132) 판정: 세 조건 모두.
   1) 커버리지 >= 명목 - 0.03
   2) 평균 집합 크기 <= 1.30
-  3) 경보 정밀도(y=1 | 경보) >= 0.30 이고 경보 발생 월 비율 >= 0.05
+  3) 경보 정밀도(y=1 | 경보) >= 0.30 이고 경보 발생률 >= 0.05
 B군(r133~r137) 판정: ΔAUC > 0 (r108 대비), 블록(60) p < .05, 반쪽 둘 다 > 0, Holm m=5.
 """
 import os
@@ -27,15 +27,13 @@ GAP = 12
 ALPHA = 0.10
 
 
-def base_rows():
-    """r108 특징(기간스프레드)만 쓰는 원점 목록과 확률."""
-    rows = Q.build()
-    ps = S.predict_variant(rows, ["ts"])
-    return rows, ps
+def base(rows):
+    """기간스프레드 단일 프로빗(r108)."""
+    return S.predict_variant(rows, ["ts"])
 
 
 def conformal(rows, ps, alpha=ALPHA, mode="split", gamma=0.02, cal=120, mondrian=False):
-    """이진 결과에 대한 컨포멀 집합. 점수 s = 1-p (y=1), p (y=0)."""
+    """이진 결과 컨포멀 집합. 점수 s = 1-p (y=1), p (y=0)."""
     ts = [r["t"] for r in rows]
     y = {r["t"]: r["y"] for r in rows}
     out = {}
@@ -49,10 +47,9 @@ def conformal(rows, ps, alpha=ALPHA, mode="split", gamma=0.02, cal=120, mondrian
         if mode == "rolling":
             labeled = labeled[-cal:]
         if mondrian:
-            # 확장기와 침체기로 나눠 각각 60개 이상일 때 그 쪽 표본만
-            cur = [j for j in labeled if rows[j]["y"] == y[t]]
-            if len(cur) >= 60:
-                labeled = cur
+            same = [j for j in labeled if rows[j]["y"] == y[t]]
+            if len(same) >= 60:
+                labeled = same
         sc = []
         for j in labeled:
             pj = ps.get(ts[j])
@@ -67,18 +64,15 @@ def conformal(rows, ps, alpha=ALPHA, mode="split", gamma=0.02, cal=120, mondrian
         def pval(score):
             return (1.0 + float((sc >= score).sum())) / (len(sc) + 1.0)
 
-        p1 = pval(1.0 - phat)
-        p0 = pval(phat)
-        S_set = set()
-        if p1 > a_t:
-            S_set.add(1)
-        if p0 > a_t:
-            S_set.add(0)
-        out[t] = dict(phat=phat, S=S_set, alarm=(1 in S_set and 0 not in S_set))
+        sset = set()
+        if pval(1.0 - phat) > a_t:
+            sset.add(1)
+        if pval(phat) > a_t:
+            sset.add(0)
+        out[t] = dict(phat=phat, S=sset, alarm=(1 in sset and 0 not in sset))
         if mode == "aci":
-            err = 0.0 if y[t] in S_set else 1.0
-            a_t = a_t + gamma * (err - alpha)
-            a_t = float(min(max(a_t, 0.01), 0.60))
+            err = 0.0 if y[t] in sset else 1.0
+            a_t = float(min(max(a_t + gamma * (err - alpha), 0.01), 0.60))
     return out
 
 
@@ -89,21 +83,84 @@ def summarize(rows, conf, alpha=ALPHA):
     size = float(np.mean([len(conf[t]["S"]) for t in ts]))
     alarms = [t for t in ts if conf[t]["alarm"]]
     prec = float(np.mean([y[t] for t in alarms])) if alarms else float("nan")
-    rate = len(alarms) / len(ts) if ts else float("nan")
-    n_pos = sum(y[t] for t in ts)
-    covered_pos = sum(1 for t in ts if y[t] == 1 and 1 in conf[t]["S"])
+    rate = len(alarms) / len(ts)
+    npos = sum(y[t] for t in ts)
     return dict(n=len(ts), start=Q.ym(ts[0]), end=Q.ym(ts[-1]), coverage=cov, size=size,
-                alarm_prec=prec, alarm_rate=rate, pos=int(n_pos),
-                pos_covered=int(covered_pos),
-                pos_rate=float(n_pos / len(ts)) if ts else float("nan"))
+                alarm_prec=prec, alarm_rate=rate, pos=int(npos),
+                pos_covered=int(sum(1 for t in ts if y[t] == 1 and 1 in conf[t]["S"])),
+                pos_rate=float(npos / len(ts)))
 
 
-def at_risk(rows, feats, q=0.20):
-    """학습창 분위로 이진화. 약한 상태(하위 q)를 1로. 각 원점마다 학습창에서만 문턱을 잡는다."""
+def _design(rows, feats, atrisk=False, q=0.20, factor_k=0):
+    """원점별 설계행렬을 만든다. atrisk면 학습창 20분위로 이진화한 값."""
     ts = [r["t"] for r in rows]
-    keep = [i for i, r in enumerate(rows) if all(r.get(f) is not None and not (isinstance(r[f], float) and np.isnan(r[f])) for f in feats)]
+    cols = []
+    if factor_k:
+        fac = S.pca_factors(rows, k=factor_k) if hasattr(S, "pca_factors") else pca_factors(rows, factor_k)
+    else:
+        fac = {}
+    n = len(rows)
+    X = np.full((n, 1 + len(feats) + factor_k), np.nan)
+    for i, t in enumerate(ts):
+        tr = [j for j in range(i) if ts[j] + GAP <= ts[i]]
+        if len(tr) < R.MIN_TRAIN:
+            continue
+        row = [1.0]
+        ok = True
+        for f in feats:
+            v = rows[i].get(f)
+            if v is None or (isinstance(v, float) and np.isnan(v)):
+                ok = False
+                break
+            if atrisk:
+                trv = np.array([rows[j][f] for j in tr if rows[j].get(f) is not None], dtype=float)
+                if len(trv) < 60:
+                    ok = False
+                    break
+                lo, hi = float(np.quantile(trv, q)), float(np.quantile(trv, 1 - q))
+                weak = (float(v) <= lo) if f == "ts" else (float(v) >= hi)
+                row.append(1.0 if weak else 0.0)
+            else:
+                row.append(float(v))
+        if ok and factor_k:
+            fv = fac.get(t)
+            if fv is None:
+                ok = False
+            else:
+                row.extend([float(x) for x in fv])
+        if ok:
+            X[i] = row
+    return X
+
+
+def _fit_atrisk(rows, feats, q=0.20):
+    """이진화 값으로 학습한 프로빗(학습행도 같은 문턱으로 이진화)."""
+    ts = [r["t"] for r in rows]
+    n = len(rows)
+    X = np.full((n, 1 + len(feats)), np.nan)
+    for i, t in enumerate(ts):
+        tr = [j for j in range(i) if ts[j] + GAP <= ts[i]]
+        if len(tr) < R.MIN_TRAIN:
+            continue
+        row = [1.0]
+        ok = True
+        for f in feats:
+            v = rows[i].get(f)
+            if v is None or (isinstance(v, float) and np.isnan(v)):
+                ok = False
+                break
+            trv = np.array([rows[j][f] for j in tr if rows[j].get(f) is not None], dtype=float)
+            if len(trv) < 60:
+                ok = False
+                break
+            lo, hi = float(np.quantile(trv, q)), float(np.quantile(trv, 1 - q))
+            weak = (float(v) <= lo) if f == "ts" else (float(v) >= hi)
+            row.append(1.0 if weak else 0.0)
+        if ok:
+            X[i] = row
+    keep = [i for i in range(n) if not np.isnan(X[i]).any()]
     sub = [rows[i] for i in keep]
-    Xs, Xb = [], []
+    Xs = np.array([X[i] for i in keep])
     y = np.array([r["y"] for r in sub], dtype=float)
     tt = np.array([r["t"] for r in sub])
     ps = {}
@@ -111,24 +168,14 @@ def at_risk(rows, feats, q=0.20):
         tr = [j for j in range(i) if tt[j] + GAP <= tt[i]]
         if len(tr) < R.MIN_TRAIN or len(set(y[tr])) < 2:
             continue
-        rowb = []
-        for f in feats:
-            trv = np.array([sub[j][f] for j in tr], dtype=float)
-            thr = float(np.quantile(trv, q))
-            weak_is_low = not (f == "ts")
-            v = float(sub[i][f])
-            rowb.append(1.0 if (v <= thr if weak_is_low else v <= thr) else 0.0)
-        Xtr = np.array([[1.0] + [1.0 if float(sub[j][f]) <= float(np.quantile([sub[k][f] for k in tr], q)) else 0.0 for f in feats] for j in tr])
-        b = Q.fit_probit(Xtr, y[tr])
-        ps[tt[i]] = float(Q._cdf(np.array([[1.0] + rowb] @ b))[0])
+        b = Q.fit_probit(Xs[tr], y[tr])
+        ps[tt[i]] = float(Q._cdf(np.array([Xs[i] @ b]))[0])
     return ps
 
 
 def pca_factors(rows, k=3):
-    """가용 거시 변수에서 첫 k개 주성분을 만든다(원점 t까지의 값만, 표준화는 학습창 통계)."""
-    names = ["ipyoy", "cpiyoy", "unrate", "permityoy", "claimsyoy"]
-    rows3 = S.build_features()
-    by_t = {r["t"]: r for r in rows3}
+    """가용 거시 변수의 첫 k개 주성분. 표준화는 학습창 통계."""
+    names = ["ipyoy", "cpiyoy", "dunemp3", "permityoy", "claimsyoy"]
     ts = [r["t"] for r in rows]
     fac = {}
     for i, t in enumerate(ts):
@@ -139,8 +186,8 @@ def pca_factors(rows, k=3):
         ok = True
         for j in hist:
             v = []
-            for n in names:
-                x = by_t[ts[j]].get(n)
+            for nm in names:
+                x = rows[j].get(nm)
                 if x is None or (isinstance(x, float) and np.isnan(x)):
                     ok = False
                     break
@@ -154,8 +201,72 @@ def pca_factors(rows, k=3):
         mu, sd = M.mean(0), M.std(0) + 1e-9
         Z = (M - mu) / sd
         _, _, Vt = np.linalg.svd(Z, full_matrices=False)
-        x = np.array([by_t[t].get(n, np.nan) for n in names], dtype=float)
+        x = np.array([rows[i].get(nm, np.nan) for nm in names], dtype=float)
         if np.isnan(x).any():
             continue
         fac[t] = list(((x - mu) / sd) @ Vt[:k].T)
     return fac
+
+
+def _fit_design(rows, X, k):
+    ts = [r["t"] for r in rows]
+    keep = [i for i in range(len(rows)) if not np.isnan(X[i]).any()]
+    sub = [rows[i] for i in keep]
+    Xs = np.array([X[i] for i in keep])
+    y = np.array([r["y"] for r in sub], dtype=float)
+    tt = np.array([r["t"] for r in sub])
+    ps = {}
+    for i in range(len(sub)):
+        tr = [j for j in range(i) if tt[j] + GAP <= tt[i]]
+        if len(tr) < R.MIN_TRAIN or len(set(y[tr])) < 2:
+            continue
+        b = Q.fit_probit(Xs[tr], y[tr])
+        ps[tt[i]] = float(Q._cdf(np.array([Xs[i] @ b]))[0])
+    return ps
+
+
+def factor_aug(rows, k=3):
+    fac = pca_factors(rows, k)
+    ts = [r["t"] for r in rows]
+    X = np.full((len(rows), 2 + k), np.nan)
+    for i, t in enumerate(ts):
+        v = rows[i].get("ts")
+        fv = fac.get(t)
+        if v is None or fv is None or (isinstance(v, float) and np.isnan(v)):
+            continue
+        X[i] = [1.0, float(v)] + [float(x) for x in fv]
+    return _fit_design(rows, X, k)
+
+
+def factor_aug_atrisk(rows, k=3, q=0.20):
+    """요인증강 + at-risk(기간스프레드·산업생산·실업률 이진화)."""
+    fac = pca_factors(rows, k)
+    feats = ["ts", "ipyoy", "dunemp3"]
+    ts = [r["t"] for r in rows]
+    n = len(rows)
+    X = np.full((n, 1 + len(feats) + k), np.nan)
+    for i, t in enumerate(ts):
+        tr = [j for j in range(i) if ts[j] + GAP <= ts[i]]
+        if len(tr) < R.MIN_TRAIN:
+            continue
+        fv = fac.get(t)
+        if fv is None:
+            continue
+        row = [1.0]
+        ok = True
+        for f in feats:
+            v = rows[i].get(f)
+            if v is None or (isinstance(v, float) and np.isnan(v)):
+                ok = False
+                break
+            trv = np.array([rows[j][f] for j in tr if rows[j].get(f) is not None], dtype=float)
+            if len(trv) < 60:
+                ok = False
+                break
+            lo, hi = float(np.quantile(trv, q)), float(np.quantile(trv, 1 - q))
+            weak = (float(v) <= lo) if f == "ts" else (float(v) >= hi)
+            row.append(1.0 if weak else 0.0)
+        if not ok:
+            continue
+        X[i] = row + [float(x) for x in fv]
+    return _fit_design(rows, X, k)
