@@ -53,7 +53,7 @@ def metrics(r: np.ndarray) -> tuple[float, float, float]:
 
 
 def real_yield_month() -> pd.Series:
-    s = S.price("dfii10_fred.csv", "DFII10")
+    s = S.price("dfii10_fred.csv", "dfii10")
     return pd.Series(A.asof(s, S.ME), index=S.PIDX)
 
 
