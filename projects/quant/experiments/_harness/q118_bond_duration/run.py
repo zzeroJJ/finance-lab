@@ -84,7 +84,9 @@ def main() -> int:
     cal = pd.DatetimeIndex(A.CAL)
     cal = cal[(cal >= LO) & (cal <= HI)]
     tgt, _ = A.monthly_view(0)
-    T = A.c0_targets(tgt)
+    TT = A.c0_targets(tgt)
+    T = pd.DataFrame({"SPX": TT["S"].to_numpy(float), "B10": TT["B"].to_numpy(float)},
+                     index=pd.DatetimeIndex(TT["D"].to_numpy()))
 
     b2 = to_daily(monthly_bond_return("dgs2_fred.csv", "DGS2", 2.0 - 1.0 / 12.0), A.CAL)
     b10 = A.R_B10
