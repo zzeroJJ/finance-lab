@@ -1,0 +1,361 @@
+{
+  "prereg_sha": "570df5e",
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "n_days": 5764,
+  "spec": {
+    "lev": 1.64,
+    "vol_k_tgt": 0.08,
+    "vol_k_cap": 3.0,
+    "spread": 0.02,
+    "exe": "MOC",
+    "bps": 5.0,
+    "half": "2015-12-31",
+    "boot": 2000,
+    "block": 252,
+    "seed": 142
+  },
+  "baseline": {
+    "assets": [
+      "SPX",
+      "BOND",
+      "GOLD",
+      "COM",
+      "USD"
+    ],
+    "cagr": 15.166,
+    "mdd": -25.382,
+    "calmar": 0.5975,
+    "k_mean": 2.627,
+    "t_notional_mean": 1.513,
+    "turnover_yr": 5.62
+  },
+  "cells": {
+    "SPX": {
+      "assets": [
+        "BOND",
+        "GOLD",
+        "COM",
+        "USD"
+      ],
+      "cagr": 13.673,
+      "mdd": -21.752,
+      "calmar": 0.6286,
+      "d_cagr": -1.493,
+      "d_mdd": 3.63,
+      "d_calmar": 0.0311,
+      "k_mean": 2.392,
+      "k_max": 3.0,
+      "t_notional_mean": 1.293,
+      "w_mean": {
+        "BOND": 0.189,
+        "GOLD": 0.098,
+        "COM": 0.078,
+        "USD": 0.179
+      },
+      "turnover_yr": 5.35,
+      "sens_k_fixed": {
+        "cagr": 13.708,
+        "mdd": -20.656,
+        "calmar": 0.6636,
+        "d_calmar": 0.0661
+      },
+      "sens_notional_matched": {
+        "cagr": 14.341,
+        "mdd": -22.887,
+        "calmar": 0.6266,
+        "d_calmar": 0.0291
+      },
+      "halves": {
+        "h1": 0.1093,
+        "h2": -0.0172
+      },
+      "criteria": {
+        "c1_dcalmar": true,
+        "c2_dmdd": true,
+        "c3_dcagr": false,
+        "c4_holm": false,
+        "c5_halves": false
+      },
+      "pass": false
+    },
+    "BOND": {
+      "assets": [
+        "SPX",
+        "GOLD",
+        "COM",
+        "USD"
+      ],
+      "cagr": 15.462,
+      "mdd": -27.506,
+      "calmar": 0.5621,
+      "d_cagr": 0.297,
+      "d_mdd": -2.125,
+      "d_calmar": -0.0354,
+      "k_mean": 2.055,
+      "k_max": 2.719,
+      "t_notional_mean": 1.234,
+      "w_mean": {
+        "SPX": 0.179,
+        "GOLD": 0.116,
+        "COM": 0.091,
+        "USD": 0.214
+      },
+      "turnover_yr": 4.96,
+      "sens_k_fixed": {
+        "cagr": 15.347,
+        "mdd": -24.968,
+        "calmar": 0.6147,
+        "d_calmar": 0.0172
+      },
+      "sens_notional_matched": {
+        "cagr": 16.73,
+        "mdd": -30.398,
+        "calmar": 0.5504,
+        "d_calmar": -0.0472
+      },
+      "halves": {
+        "h1": -0.0897,
+        "h2": 0.1713
+      },
+      "criteria": {
+        "c1_dcalmar": false,
+        "c2_dmdd": false,
+        "c3_dcagr": true,
+        "c4_holm": false,
+        "c5_halves": false
+      },
+      "pass": false
+    },
+    "GOLD": {
+      "assets": [
+        "SPX",
+        "BOND",
+        "COM",
+        "USD"
+      ],
+      "cagr": 13.598,
+      "mdd": -26.879,
+      "calmar": 0.5059,
+      "d_cagr": -1.568,
+      "d_mdd": -1.497,
+      "d_calmar": -0.0916,
+      "k_mean": 2.762,
+      "k_max": 3.0,
+      "t_notional_mean": 1.58,
+      "w_mean": {
+        "SPX": 0.145,
+        "BOND": 0.181,
+        "COM": 0.074,
+        "USD": 0.174
+      },
+      "turnover_yr": 5.77,
+      "sens_k_fixed": {
+        "cagr": 13.799,
+        "mdd": -26.674,
+        "calmar": 0.5173,
+        "d_calmar": -0.0802
+      },
+      "sens_notional_matched": {
+        "cagr": 13.436,
+        "mdd": -26.352,
+        "calmar": 0.5099,
+        "d_calmar": -0.0876
+      },
+      "halves": {
+        "h1": -0.0517,
+        "h2": -0.1122
+      },
+      "criteria": {
+        "c1_dcalmar": false,
+        "c2_dmdd": false,
+        "c3_dcagr": false,
+        "c4_holm": false,
+        "c5_halves": false
+      },
+      "pass": false
+    },
+    "COM": {
+      "assets": [
+        "SPX",
+        "BOND",
+        "GOLD",
+        "USD"
+      ],
+      "cagr": 14.795,
+      "mdd": -27.033,
+      "calmar": 0.5473,
+      "d_cagr": -0.371,
+      "d_mdd": -1.651,
+      "d_calmar": -0.0502,
+      "k_mean": 2.614,
+      "k_max": 3.0,
+      "t_notional_mean": 1.508,
+      "w_mean": {
+        "SPX": 0.142,
+        "BOND": 0.177,
+        "GOLD": 0.093,
+        "USD": 0.168
+      },
+      "turnover_yr": 5.54,
+      "sens_k_fixed": {
+        "cagr": 14.778,
+        "mdd": -26.23,
+        "calmar": 0.5634,
+        "d_calmar": -0.0341
+      },
+      "sens_notional_matched": {
+        "cagr": 14.814,
+        "mdd": -27.06,
+        "calmar": 0.5475,
+        "d_calmar": -0.0501
+      },
+      "halves": {
+        "h1": 0.0147,
+        "h2": -0.0681
+      },
+      "criteria": {
+        "c1_dcalmar": false,
+        "c2_dmdd": false,
+        "c3_dcagr": true,
+        "c4_holm": false,
+        "c5_halves": false
+      },
+      "pass": false
+    },
+    "USD": {
+      "assets": [
+        "SPX",
+        "BOND",
+        "GOLD",
+        "COM"
+      ],
+      "cagr": 15.147,
+      "mdd": -28.309,
+      "calmar": 0.5351,
+      "d_cagr": -0.019,
+      "d_mdd": -2.927,
+      "d_calmar": -0.0624,
+      "k_mean": 1.877,
+      "k_max": 2.79,
+      "t_notional_mean": 1.129,
+      "w_mean": {
+        "SPX": 0.175,
+        "BOND": 0.223,
+        "GOLD": 0.117,
+        "COM": 0.09
+      },
+      "turnover_yr": 4.33,
+      "sens_k_fixed": {
+        "cagr": 15.427,
+        "mdd": -29.069,
+        "calmar": 0.5307,
+        "d_calmar": -0.0668
+      },
+      "sens_notional_matched": {
+        "cagr": 16.981,
+        "mdd": -30.802,
+        "calmar": 0.5513,
+        "d_calmar": -0.0462
+      },
+      "halves": {
+        "h1": -0.0673,
+        "h2": -0.0055
+      },
+      "criteria": {
+        "c1_dcalmar": false,
+        "c2_dmdd": false,
+        "c3_dcagr": true,
+        "c4_holm": false,
+        "c5_halves": false
+      },
+      "pass": false
+    }
+  },
+  "p_boot": {
+    "SPX": 0.1305,
+    "BOND": 0.6305,
+    "GOLD": 0.9715,
+    "COM": 0.526,
+    "USD": 0.838
+  },
+  "boot_dcalmar": {
+    "SPX": {
+      "p05": -0.029,
+      "median": 0.052,
+      "p95": 0.132
+    },
+    "BOND": {
+      "p05": -0.162,
+      "median": -0.021,
+      "p95": 0.085
+    },
+    "GOLD": {
+      "p05": -0.196,
+      "median": -0.079,
+      "p95": -0.01
+    },
+    "COM": {
+      "p05": -0.102,
+      "median": -0.004,
+      "p95": 0.101
+    },
+    "USD": {
+      "p05": -0.124,
+      "median": -0.048,
+      "p95": 0.041
+    }
+  },
+  "holm": {
+    "SPX": {
+      "rank": 1,
+      "p": 0.1305,
+      "thr": 0.02,
+      "pass": false
+    },
+    "COM": {
+      "rank": 2,
+      "p": 0.526,
+      "thr": 0.025,
+      "pass": false
+    },
+    "BOND": {
+      "rank": 3,
+      "p": 0.6305,
+      "thr": 0.0333,
+      "pass": false
+    },
+    "USD": {
+      "rank": 4,
+      "p": 0.838,
+      "thr": 0.05,
+      "pass": false
+    },
+    "GOLD": {
+      "rank": 5,
+      "p": 0.9715,
+      "thr": 0.1,
+      "pass": false
+    }
+  },
+  "B0_B1": {
+    "B0": {
+      "cagr": 10.65,
+      "mdd": -55.25,
+      "calmar": 0.1928
+    },
+    "B1": {
+      "cagr": 7.792,
+      "mdd": -32.961,
+      "calmar": 0.2364
+    }
+  },
+  "verdict": {
+    "any_pass": false,
+    "passing": [],
+    "best_dcalmar": "SPX",
+    "best_dcalmar_val": 0.0311
+  }
+}

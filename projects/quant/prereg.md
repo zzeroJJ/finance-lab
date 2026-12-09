@@ -140,7 +140,7 @@
 | [q139_dd_governor](#q139_dd_governor) | 자기 곡선 낙폭으로 LB1 배율을 줄이면 MDD가 얕아져 Calmar가 오르는가 (D 0.20·0.30, 위약 대조) | `c50967a` (2026-12-10 05:05) | 완료 (미달: 위약 대비 0) | [results.md](experiments/_harness/q139_dd_governor/results.md) |
 | [q140_cost_ledger](#q140_cost_ledger) | 현 사양 LB1의 실측 회전으로 비용을 매기면 C0 대비 우위가 살아남는가 (손익분기 비용 b*, N=1) | `0d17d53` (2026-12-10 05:25) | 완료 (조건 2 미달 · 유보) | [results.md](experiments/_harness/q140_cost_ledger/results.md) |
 | [q141_c0_bond_trend](#q141_c0_bond_trend) | C0 방어 슬리브(10년채)에 채권 자체 12개월 초과수익 게이트를 걸면 2022년형 동반 하락의 낙폭이 얕아지는가 (N=2) | `c13c155` (2026-12-10 05:45) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q141_c0_bond_trend/results.md) |
-| [q142_tleg_ablation](#q142_tleg_ablation) | T 다리 5자산 중 하나를 빼면 LB1의 Calmar·MDD가 나아지는가 (자산 제거 5칸, 달러 주 가정, N=5) | `TBD` (2026-12-10 05:5x) | 진행 중 | TBD |
+| [q142_tleg_ablation](#q142_tleg_ablation) | T 다리 5자산 중 하나를 빼면 LB1의 Calmar·MDD가 나아지는가 (자산 제거 5칸, 달러 주 가정, N=5) | `570df5e` (2026-12-10 05:52) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q142_tleg_ablation/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7504,3 +7504,12 @@ N = 2. 같은 규칙의 계수만 다른 두 판이라 유효 시험 수는 1에
 - 창은 보드 LB1과 같은 2004-01-02~2026-11-30(5,764거래일, 끝 2026-11-30)이다. DXY 일별이 그 앞을 못 만든다.
 - 같은 창 기준선 B0·B1을 표에 넣는다.
 - 비용은 목표 가중 변경 회전에 편도 5bp 하나만 물린다. 자산 제거로 회전이 늘거나 줄면 같이 보고한다.
+
+### 8. 실행 기록 (기준 변경 아님)
+
+- 사전등록 커밋: `570df5e` (2026-12-10 05:52 KST)
+- code_commit: 결과 커밋에 함께 들어간 `experiments/_harness/q142_tleg_ablation/run.py`
+- data_hashes: 새 수집 없음. 보드 엔진 자료 그대로(SPX TR, Shiller GS10, 금, SPGSCI, DXY, DTB3, CAPE, CPI).
+- 시드 확인: 142 (부트스트랩), 블록 252일, B=2,000 — 사전등록과 양방향 일치.
+- env: Debian trixie, Python 3.13, pandas 3.1.2·numpy(uv run), 엔진 `projects/quant/code/c0_lib.py` + `sleeves.py`. LLM 미사용.
+- 실행 중 고친 것: 목표 가중 DataFrame을 빈 프레임에 열 단위로 채우던 첫 판이 인덱스를 잃어 회전이 0으로 잡혔다(비용 미적용). 인덱스를 명시해 고치고 다시 돌렸다. 판정 문턱·창·칸·k는 불변. 회전 5.62/yr로 q140과 일치함을 확인했다.
