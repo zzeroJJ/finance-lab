@@ -99,7 +99,7 @@
 | [e424_power_2016](#e424_power_2016) | 2016 이후는 검정력이 있나 | `PREREG3` (2026-12-08 21:20 KST) | 진행 중 | [results.md](experiments/e424_power_2016/results.md) |
 | [e425_mfq4_within_q4](#e425_mfq4_within_q4) | MF-Q4를 4분기 안에서만 비교 | `PREREG3` (2026-12-08 21:20 KST) | 진행 중 | [results.md](experiments/e425_mfq4_within_q4/results.md) |
 | [e447_nonmask_tlt_vs_bh](#e447_nonmask_tlt_vs_bh) | 비마스크일 장기채형을 사고보유 기준 두 축으로 판정 | `d0c4320` (2026-12-10 01:22 KST) | 완료 (기각 확정 — f +0.17%p, 격자 4/14) | [results.md](experiments/e447_nonmask_tlt_vs_bh/results.md) |
-| [e448_fomc_offset_profile](#e448_fomc_offset_profile) | FOMC 전후 11일 오프셋 프로파일 — 드리프트가 PRE2 하루인가 지역인가 | `PREREG` (2026-12-10 01:40 KST) | 실행 전 | TBD |
+| [e448_fomc_offset_profile](#e448_fomc_offset_profile) | FOMC 전후 11일 오프셋 프로파일 — 드리프트가 PRE2 하루인가 지역인가 | `24f73cb` (2026-12-10 01:40 KST) | 완료 (닫음 — PRE2가 최대 아님, D0 +10.83bp) | [results.md](experiments/e448_fomc_offset_profile/results.md) |
 
 ---
 
@@ -6342,11 +6342,11 @@ FOMC 일정 `data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv`(852행, sche
 
 ### 5. 결과
 
-TBD
+닫음(PRE2 단일 날 아님). f(−2) +9.03bp, Holm .0022, 반쪽 +9.93/+8.10, MDE 8.15로 네 조건 가운데 셋을 통과했으나 최대가 D0(+10.83bp)라 주 조건이 깨졌다. 11개 오프셋 중 Holm을 넘은 것은 PRE2와 D0 둘이다. 보조 조건(인접 대비)은 +7.48bp, p .0131로 통과해 PRE2는 이웃 날들보다 높다. 2010년 이후는 PRE2 +3.88bp, D0 +10.56bp(n 133, MDE 20bp대)로 판별 불가.
 
 ### 6. 재현
 
-`cd projects/astro/experiments/e448_fomc_offset_profile && python3 driver.py`.
+`cd projects/astro/experiments/e448_fomc_offset_profile && /home/rakazo/venv/bin/python driver.py`.
 
 ### 7. 하지 않는 것
 
@@ -6355,4 +6355,5 @@ TBD
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: TBD
+- 사전등록 커밋: `24f73cb` (2026-12-10 01:40 KST)
+- 코드·결과 커밋: TBD
