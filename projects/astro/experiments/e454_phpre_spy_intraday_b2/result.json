@@ -1,0 +1,28 @@
+{
+ "experiment": "e454_phpre_spy_intraday_b2",
+ "supersedes": "e453_phpre_spy_intraday (자기검정 2항목 접음)",
+ "seeds": {"boot": 454001, "selftest": 454002, "perm": 454003},
+ "code_sha256": "c4e77cc38ae9ca9763c03d852e8c11be53b4281a58d6300b82c3800ab1e93ee9",
+ "data": {
+  "spy": "ddf93a9ecc1e077c4fa1d3993a8beda832f185e85efa875b5134038d5b2fd036",
+  "spx": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"
+ },
+ "sample": {"first": "1993-01-29", "last": "2026-10-22", "return_days": 8490, "ph_days": 224, "years": 33.7194},
+ "dstar": {"spy_day": 5.0, "pair": 5.0},
+ "main": {"f": 0.3042, "se_iid": 5.1056, "se_hac": 4.9369, "t_hac": 0.0616, "mde": 14.2958,
+          "p_boot": 0.4766, "p_perm": 0.4692, "p_holm": 0.4868,
+          "half1": -8.6803, "half2": 8.7344, "judge": "판별 불가"},
+ "pair": {"f": -3.0629, "se_iid": 3.4907, "t_hac": -0.8880, "mde": 9.7739,
+          "p_boot": 0.2454, "p_perm": 0.2083, "p_holm": 0.4868,
+          "half1": -9.4192, "half2": 2.8686, "judge": "판별 불가"},
+ "sens": {
+  "spy_total_f": 5.7634, "spy_total_mde": 17.5455,
+  "index_same_window_f": 3.3671, "index_same_window_mde": 16.5513,
+  "index_1970_f": 10.7054, "index_1970_mde": 12.3243
+ },
+ "costs_roundtrip_bp": {"0": 0.3042, "5": -4.6958, "10": -9.6958, "20": -19.6958},
+ "selftest": {"pass": 10, "fail": 0, "inject_amt": 17.8698, "inject_t": 3.5596,
+              "inject10_t": 2.0182, "placebo_rate": 0.030},
+ "grade_change": 0,
+ "new_candidates": 0
+}

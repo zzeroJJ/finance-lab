@@ -104,8 +104,8 @@
 | [e450_phpre_yields](#e450_phpre_yields) | e450 휴장 전일 효과가 10년 국채 금리에도 나타나는가 | `ff21ab5` (2026-12-10 02:10) | 완료 (주식 고유 — f −0.399bp, MDE 0.894) | [results.md](experiments/e450_phpre_yields/results.md) |
 | [e451_phpre_night_day](#e451_phpre_night_day) | e451 휴장 전일 효과가 밤 갭에 실렸는가 장중에 실렸는가 | `3971817` (2026-12-10 02:24) | 접음 (자기검정 2항목) | [results.md](experiments/e451_phpre_night_day/results.md) |
 | [e452_phpre_night_day_b2](#e452_phpre_night_day_b2) | e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `d9e95b7` (2026-12-10 02:36) | 완료 (밤 갭 배제, 장중 88.9%) | [results.md](experiments/e452_phpre_night_day_b2/results.md) |
-| [e453_phpre_spy_intraday](#e453_phpre_spy_intraday) | e453 휴장 전일 장중 효과가 실제 거래 가능한 SPY에서도 남는가 | (아래 커밋) (2026-12-10 02:45 KST) | 진행 중 | TBD |
-| [e454_phpre_spy_intraday_b2](#e454_phpre_spy_intraday_b2) | e454 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | (아래 커밋) (2026-12-10 03:20 KST) | 진행 중 | TBD |
+| [e453_phpre_spy_intraday](#e453_phpre_spy_intraday) | e453 휴장 전일 장중 효과가 실제 거래 가능한 SPY에서도 남는가 | `2220d20` (2026-12-10 02:45 KST) | 접음 (자기검정 2항목) | [results.md](experiments/e453_phpre_spy_intraday/results.md) |
+| [e454_phpre_spy_intraday_b2](#e454_phpre_spy_intraday_b2) | e454 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `2cb765d` (2026-12-10 03:20 KST) | 완료 (둘 다 판별 불가) | [results.md](experiments/e454_phpre_spy_intraday_b2/results.md) |
 
 ---
 
@@ -6715,6 +6715,13 @@ N : 2. A(SPY 장중 f) 1 + B(SPY−지수 짝 차이) 1, Holm m=2.
 ### 8. 실행 기록
 
 
+- 사전등록 커밋: `2220d20` (2026-12-10 02:45 KST)
+- `code_commit`: `driver.py` sha256 `8e3c0432c497b06be714897c3f100a673448f54bd140bdb9ae6f84c1900ddf31`
+- `data_hashes`: SPY `ddf93a9ecc1e077c4fa1d3993a8beda832f185e85efa875b5134038d5b2fd036`, ^GSPC `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 453001·453002·453003
+- 자기검정: 열 항목 중 여덟 통과, 둘 실패(`injection_detected` t 2.02 < 3, `ph_same_as_index_days` 배열 한 칸 어긋남). §3에 따라 **접음**, 판정 없음. 코드 수정 이력 0건
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
+
 ## e454_phpre_spy_intraday_b2 — e454 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로)
 
 - 작성: 2026-12-10 03:20 Asia/Seoul (KST), Astro-season-bot
@@ -6772,4 +6779,10 @@ e453 §2와 같다. 블록 63일, B=10,000, p_main = max(p_boot, p_perm), HAC L=
 - 사후에 절을 더하지 않는다.
 
 ### 8. 실행 기록
-
+- 사전등록 커밋: `2cb765d` (2026-12-10 03:20 KST)
+- `code_commit`: `driver.py` sha256 `c4e77cc38ae9ca9763c03d852e8c11be53b4281a58d6300b82c3800ab1e93ee9`
+- `data_hashes`: SPY `ddf93a9ecc1e077c4fa1d3993a8beda832f185e85efa875b5134038d5b2fd036`, ^GSPC `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 454001·454002·454003
+- 자기검정: 열 항목 전부 통과(주입 3.5·SE 17.87bp에 t 3.56, 위약 유의율 0.030). 코드 수정 이력 0건(e453 복사 뒤 시드·주입·마스크 비교만 교체)
+- 판정: SPY 장중 f +0.30bp(MDE 14.30), 짝 차이 −3.06bp(MDE 9.77)로 **둘 다 판별 불가**. 후보 0, 등급 변경 0
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
