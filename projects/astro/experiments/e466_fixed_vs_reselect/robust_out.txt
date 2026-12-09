@@ -1,0 +1,142 @@
+{
+ "exp": "e466_fixed_vs_reselect",
+ "cost": 2.0,
+ "K": 9,
+ "floor": 200,
+ "delta": 1.0,
+ "window": [
+  "1990-01-02",
+  "2026-10-22"
+ ],
+ "n_days": 9270,
+ "yrs": 36.80219028062971,
+ "n_candidates": 474,
+ "fixed": {
+  "picks": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60",
+   "DECAN-27",
+   "DECAN-10",
+   "WOM1xDOWF",
+   "DOM-01"
+  ],
+  "picks_detail": [
+   {
+    "name": "PH_PRE",
+    "f_train": 35.9534,
+    "n_train": 336
+   },
+   {
+    "name": "SANTA",
+    "f_train": 26.3489,
+    "n_train": 326
+   },
+   {
+    "name": "WOM5xDOWF",
+    "f_train": 22.4333,
+    "n_train": 245
+   },
+   {
+    "name": "EDGE-F2",
+    "f_train": 18.1715,
+    "n_train": 744
+   },
+   {
+    "name": "ASP-Venus-Neptune-60",
+    "f_train": 18.113,
+    "n_train": 253
+   },
+   {
+    "name": "DECAN-27",
+    "f_train": 17.7376,
+    "n_train": 371
+   },
+   {
+    "name": "DECAN-10",
+    "f_train": 17.5647,
+    "n_train": 404
+   },
+   {
+    "name": "WOM1xDOWF",
+    "f_train": 16.7887,
+    "n_train": 705
+   },
+   {
+    "name": "DOM-01",
+    "f_train": 16.7075,
+    "n_train": 474
+   }
+  ],
+  "n_train_candidates": 445,
+  "selection_date": "1990-01-02",
+  "cagr": 0.06373761524518318,
+  "mdd": -0.18504179566992152,
+  "exposure": 0.19902912621359223,
+  "exposure_days": 1845,
+  "episodes": 918
+ },
+ "roll": {
+  "cagr": 0.06417943950665728,
+  "mdd": -0.16766275038744927,
+  "exposure": 0.22286947141316074,
+  "exposure_days": 2066,
+  "episodes": 782,
+  "churn_mean": 0.4166666666666667,
+  "distinct_masks": 16
+ },
+ "f": 0.04418242614740997,
+ "p": 0.481,
+ "p_two_sided": 0.96,
+ "boot_sd": 0.8672460096130217,
+ "mde": 2.4282888269164604,
+ "f_upper": 1.7439846049889325,
+ "halves": [
+  0.2764474746786094,
+  -0.17108868539816857
+ ],
+ "half_boundary": "2008-01-01",
+ "bh_cagr": 0.08719249063458712,
+ "bh_mdd": -0.5677538894035719,
+ "overlap_days": 1628,
+ "picks_overlap_mean": 7.405405405405405,
+ "overlap_share_of_fixed": 0.8823848238482385,
+ "roll_only_days": 438,
+ "fixed_only_days": 217,
+ "a9_insample": {
+  "cagr": 0.08641013113842555,
+  "mdd": -0.20593890318972252,
+  "exposure": 0.26245954692556633,
+  "f_vs_fixed": 2.2672515893242373,
+  "f_vs_roll": 2.2230691631768273
+ },
+ "ref": {
+  "e464": {
+   "cagr": 0.06417943950665728,
+   "mdd": -0.16766275038744927,
+   "exposure": 0.22286947141316074,
+   "f": 4.081416010394879,
+   "p": 0.0015
+  },
+  "e465": {
+   "cagr": 0.06231899762227844,
+   "mdd": -0.1821029199844869,
+   "exposure": 0.23311758360302048,
+   "f": 3.758870800887426,
+   "p": 0.001
+  }
+ },
+ "data": {
+  "sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "miss": 0
+ }
+}
+fixed picks: ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60', 'DECAN-27', 'DECAN-10', 'WOM1xDOWF', 'DOM-01']
+{'K': 5, 'cost': 2.0, 'n_pool': 474, 'picks_fixed': ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60'], 'fixed': 0.04, 'roll': 0.049, 'f': 0.921, 'p': 0.194, 'mde': 2.834, 'expo_fixed': 0.117, 'expo_roll': 0.105}
+{'K': 9, 'cost': 2.0, 'n_pool': 474, 'picks_fixed': ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60', 'DECAN-27', 'DECAN-10', 'WOM1xDOWF', 'DOM-01'], 'fixed': 0.064, 'roll': 0.064, 'f': 0.044, 'p': 0.481, 'mde': 2.428, 'expo_fixed': 0.199, 'expo_roll': 0.223}
+{'K': 15, 'cost': 2.0, 'n_pool': 474, 'picks_fixed': ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60', 'DECAN-27', 'DECAN-10', 'WOM1xDOWF', 'DOM-01', 'EDGE-F3', 'DOM-03', 'TOM', 'ASP-Mercury-Uranus-90', 'ASP-Mars-Uranus-60', 'ASP-Mars-Jupiter-90'], 'fixed': 0.065, 'roll': 0.064, 'f': -0.053, 'p': 0.55, 'mde': 1.286, 'expo_fixed': 0.31, 'expo_roll': 0.299}
+{'K': 9, 'cost': 0.0, 'n_pool': 474, 'picks_fixed': ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60', 'DECAN-27', 'DECAN-10', 'WOM1xDOWF', 'DOM-01'], 'fixed': 0.069, 'roll': 0.069, 'f': -0.035, 'p': 0.514, 'mde': 2.441, 'expo_fixed': 0.199, 'expo_roll': 0.223}
+{'K': 9, 'cost': 10.0, 'n_pool': 474, 'picks_fixed': ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60', 'DECAN-27', 'DECAN-10', 'WOM1xDOWF', 'DOM-01'], 'fixed': 0.043, 'roll': 0.046, 'f': 0.352, 'p': 0.331, 'mde': 2.385, 'expo_fixed': 0.199, 'expo_roll': 0.223}
+{'K': 9, 'cost': 2.0, 'n_pool': 95, 'picks_fixed': ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'WOM1xDOWF', 'DOM-01', 'EDGE-F3', 'DOM-03', 'TOM'], 'fixed': 0.065, 'roll': 0.062, 'f': -0.249, 'p': 0.691, 'mde': 1.416, 'expo_fixed': 0.245, 'expo_roll': 0.233}

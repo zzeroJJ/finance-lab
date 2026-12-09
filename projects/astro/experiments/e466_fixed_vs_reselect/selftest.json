@@ -1,0 +1,15 @@
+{
+ "a_leak_fixed_same": true,
+ "b_identity_F": 0.0,
+ "b_identity_R": 3.8797887382219517e-16,
+ "c_e464_cagr_diff": 0.0,
+ "d_inject_f_before": 0.04418242614740997,
+ "d_inject_f_after": 80.18641322378141,
+ "d_inject_ok": true,
+ "e_seed_p": 0.466,
+ "e_seed_mde": 2.4087944121930707,
+ "e_seed_f": 0.04418242614740997,
+ "f_swap_mean_abs": 0.0,
+ "f_f": 0.04418242614740997,
+ "judge": "판별 불가"
+}

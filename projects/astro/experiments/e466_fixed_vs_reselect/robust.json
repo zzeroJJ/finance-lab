@@ -1,0 +1,142 @@
+[
+ {
+  "K": 5,
+  "cost": 2.0,
+  "n_pool": 474,
+  "picks_fixed": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60"
+  ],
+  "fixed": 0.03983193965151388,
+  "roll": 0.049040933881171256,
+  "f": 0.9208994229657375,
+  "p": 0.1935,
+  "mde": 2.83390014299445,
+  "expo_fixed": 0.1168284789644013,
+  "expo_roll": 0.1052858683926645
+ },
+ {
+  "K": 9,
+  "cost": 2.0,
+  "n_pool": 474,
+  "picks_fixed": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60",
+   "DECAN-27",
+   "DECAN-10",
+   "WOM1xDOWF",
+   "DOM-01"
+  ],
+  "fixed": 0.06373761524518318,
+  "roll": 0.06417943950665728,
+  "f": 0.04418242614740997,
+  "p": 0.481,
+  "mde": 2.4282888269164604,
+  "expo_fixed": 0.19902912621359223,
+  "expo_roll": 0.22286947141316074
+ },
+ {
+  "K": 15,
+  "cost": 2.0,
+  "n_pool": 474,
+  "picks_fixed": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60",
+   "DECAN-27",
+   "DECAN-10",
+   "WOM1xDOWF",
+   "DOM-01",
+   "EDGE-F3",
+   "DOM-03",
+   "TOM",
+   "ASP-Mercury-Uranus-90",
+   "ASP-Mars-Uranus-60",
+   "ASP-Mars-Jupiter-90"
+  ],
+  "fixed": 0.06476258992189932,
+  "roll": 0.06423368216196534,
+  "f": -0.0528907759933972,
+  "p": 0.5505,
+  "mde": 1.2861482329139964,
+  "expo_fixed": 0.3098166127292341,
+  "expo_roll": 0.2993527508090615
+ },
+ {
+  "K": 9,
+  "cost": 0.0,
+  "n_pool": 474,
+  "picks_fixed": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60",
+   "DECAN-27",
+   "DECAN-10",
+   "WOM1xDOWF",
+   "DOM-01"
+  ],
+  "fixed": 0.06905768453864036,
+  "roll": 0.06871155630661585,
+  "f": -0.03461282320245118,
+  "p": 0.5145,
+  "mde": 2.440881197671209,
+  "expo_fixed": 0.19902912621359223,
+  "expo_roll": 0.22286947141316074
+ },
+ {
+  "K": 9,
+  "cost": 10.0,
+  "n_pool": 474,
+  "picks_fixed": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60",
+   "DECAN-27",
+   "DECAN-10",
+   "WOM1xDOWF",
+   "DOM-01"
+  ],
+  "fixed": 0.04272077230685545,
+  "roll": 0.046242353808851666,
+  "f": 0.3521581501996218,
+  "p": 0.3305,
+  "mde": 2.3849559271934186,
+  "expo_fixed": 0.19902912621359223,
+  "expo_roll": 0.22286947141316074
+ },
+ {
+  "K": 9,
+  "cost": 2.0,
+  "n_pool": 95,
+  "picks_fixed": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "DOM-01",
+   "EDGE-F3",
+   "DOM-03",
+   "TOM"
+  ],
+  "fixed": 0.06481276817810744,
+  "roll": 0.06231899762227844,
+  "f": -0.24937705558290002,
+  "p": 0.691,
+  "mde": 1.4164775600153217,
+  "expo_fixed": 0.24519956850053937,
+  "expo_roll": 0.23311758360302048
+ }
+]
