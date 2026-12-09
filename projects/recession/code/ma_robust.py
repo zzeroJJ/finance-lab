@@ -26,7 +26,7 @@ def ma(p, span):
     return out
 
 
-def weights_long(ser, span=10, band=0.0, hold=1, delay=1, partial=1.0):
+def weights_long(ser, span=10, band=0.0, band_exit=0.0, hold=1, delay=1, partial=1.0):
     """이평선 규칙의 노출. delay개월 뒤에 적용(신호 t, 수익 t+delay)."""
     p = ser["price"]
     m = ma(p, span)
@@ -36,8 +36,8 @@ def weights_long(ser, span=10, band=0.0, hold=1, delay=1, partial=1.0):
         if np.isnan(m[i]):
             state = 1.0
         else:
-            if band > 0:
-                if state == 1.0 and p[i] < m[i]:
+            if band > 0 or band_exit > 0:
+                if state == 1.0 and p[i] < m[i] * (1.0 - band_exit):
                     state = 1.0 - partial
                 elif state < 1.0 and p[i] > m[i] * (1.0 + band):
                     state = 1.0
