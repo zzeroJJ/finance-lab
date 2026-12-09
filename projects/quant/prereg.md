@@ -143,7 +143,7 @@
 | [q142_tleg_ablation](#q142_tleg_ablation) | T 다리 5자산 중 하나를 빼면 LB1의 Calmar·MDD가 나아지는가 (자산 제거 5칸, 달러 주 가정, N=5) | `570df5e` (2026-12-10 05:52) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q142_tleg_ablation/results.md) |
 | [q143_downside_vol](#q143_downside_vol) | LB1 배율을 하방 변동성으로만 조절하면 Calmar가 오르는가 (창 20·60일, N=2) | `54e0db5` (2026-12-10 06:10) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q143_downside_vol/results.md) |
 | [q144_usd_tilt](#q144_usd_tilt) | T 다리 안에서 달러 비중을 1.5·2.0배로 키우면 LB1 낙폭이 얕아지는가 (N=2) | `1bf0137` (2026-12-10 06:20) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q144_usd_tilt/results.md) |
-| [q145_stock_overlap](#q145_stock_overlap) | 두 다리가 같이 주식 롱일 때 주식 총노출을 상한으로 자르면 LB1 낙폭이 얕아지는가 (상한 0.75·1.00, N=2) | 이 커밋 (2026-12-10 06:45) | 진행 | [results.md](experiments/_harness/q145_stock_overlap/results.md) |
+| [q145_stock_overlap](#q145_stock_overlap) | 두 다리가 같이 주식 롱일 때 주식 총노출을 상한으로 자르면 LB1 낙폭이 얕아지는가 (상한 0.75·1.00, N=2) | `4b5bf93` (2026-12-10 06:45) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q145_stock_overlap/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7689,6 +7689,8 @@ c = 1.00은 같은 방향 확인용으로 보고만 한다. 주 칸이 미달이
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 실행 시각: (실행 후 기입)
-- code_commit: (결과 커밋에 함께 들어간 run.py)
-- 결과: (기입)
+- 실행 시각: 2026-12-10 06:58 KST, 1회 실행.
+- code_commit: 결과 커밋에 함께 들어간 `experiments/_harness/q145_stock_overlap/run.py`
+- 시드 확인: 144(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치.
+- 실행 중 고친 것: 실행 전 회전 계산을 SPX 열 재계산식으로 반영(상한 도입 몫을 비용에 넣기 위해). 결과는 이 코드로 1회.
+- 결과: c 0.75 14.12/−24.63/0.5733(ΔCalmar −0.024, ΔMDD +0.75, ΔCAGR −1.04, p 0.537, 반쪽 +0.133/−0.050), c 1.00 15.22/−24.63/0.6177(+0.020, +0.75, +0.05, p 0.277). 다섯 조건 전부 미달. 다리 간 주식 노출 상한 축 닫음.

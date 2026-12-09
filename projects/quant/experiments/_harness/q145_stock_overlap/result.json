@@ -1,0 +1,127 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "n_days": 5764,
+  "window_end": "2026-11-30",
+  "lev": 1.64,
+  "spread": 0.02,
+  "bps": 5.0,
+  "seed": 144,
+  "block": 252,
+  "B": 2000,
+  "base": {
+    "cagr": 15.166,
+    "mdd": -25.382,
+    "calmar": 0.5975,
+    "ws_mean": 0.6344,
+    "ws_max": 1.0866,
+    "ws_gt75": 0.3701
+  },
+  "cells": {
+    "c0.75": {
+      "cap": 0.75,
+      "cagr": 14.122,
+      "mdd": -24.634,
+      "calmar": 0.5733,
+      "d_cagr": -1.044,
+      "d_mdd": 0.748,
+      "d_calmar": -0.0242,
+      "bind_share": 0.3701,
+      "e_mean": 0.0514,
+      "e_max": 0.3366,
+      "stock_gross_postlev_mean": 1.04,
+      "p": 0.537,
+      "boot": {
+        "p05": -0.07,
+        "median": -0.005,
+        "p95": 0.127
+      },
+      "halves": {
+        "h1": 0.1331,
+        "h2": -0.0504
+      },
+      "criteria": {
+        "c1_dcalmar": false,
+        "c2_dmdd": false,
+        "c3_dcagr": false,
+        "c4_p": false,
+        "c5_halves": false
+      },
+      "pass": false
+    },
+    "c1.00": {
+      "cap": 1.0,
+      "cagr": 15.215,
+      "mdd": -24.634,
+      "calmar": 0.6177,
+      "d_cagr": 0.05,
+      "d_mdd": 0.748,
+      "d_calmar": 0.0202,
+      "bind_share": 0.0361,
+      "e_mean": 0.0019,
+      "e_max": 0.0866,
+      "stock_gross_postlev_mean": 1.04,
+      "p": 0.2765,
+      "boot": {
+        "p05": -0.002,
+        "median": 0.004,
+        "p95": 0.044
+      },
+      "halves": {
+        "h1": 0.0406,
+        "h2": -0.0004
+      }
+    }
+  },
+  "diagnostics": {
+    "base": {
+      "peak": "2015-04-10",
+      "trough": "2015-08-25",
+      "mdd": -25.382,
+      "worst5": -20.045,
+      "conc5": 0.79,
+      "c0_leg": -7.716,
+      "t_leg": -7.989,
+      "k_mean_win": 2.915,
+      "ws_max_win": 1.087,
+      "stk_gross_postlev_max_win": 1.782
+    },
+    "c0.75": {
+      "peak": "2021-11-24",
+      "trough": "2023-02-24",
+      "mdd": -24.634,
+      "worst5": -7.417,
+      "conc5": 0.301,
+      "c0_leg": -12.295,
+      "t_leg": -0.859,
+      "k_mean_win": 3.0,
+      "ws_max_win": 0.739,
+      "stk_gross_postlev_max_win": 1.211
+    }
+  },
+  "years": {
+    "2008": {
+      "base": 26.78,
+      "c0.75": 26.78,
+      "c1.00": 26.78
+    },
+    "2015": {
+      "base": -12.12,
+      "c0.75": -8.91,
+      "c1.00": -10.97
+    },
+    "2020": {
+      "base": 37.75,
+      "c0.75": 33.52,
+      "c1.00": 37.75
+    },
+    "2022": {
+      "base": -21.41,
+      "c0.75": -21.41,
+      "c1.00": -21.41
+    }
+  },
+  "prereg_commit": "4b5bf93"
+}
