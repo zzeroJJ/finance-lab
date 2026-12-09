@@ -122,7 +122,7 @@
   }
  },
  "blk3_pct": 34.13110923083122,
- "prereg_commit": "138b3bd",
+ "prereg_commit": "6113936",
  "code_sha256": "9f97dea4ef9ff6c5a4b8c1f58a6d5519cd5dd23ef63b86ea8ce2b5db488a37c5",
  "run_label": "첫 실행",
  "judge_note": "첫 실행은 자기검정 (a) 기대값(달별 n 11~12)이 정의상 불가능해 판정하지 않았다. 가설 기각, BLK1 판별 불가, BLK2 열세 아님(+7.195bp, Holm .0150), BLK3 차이 없음.",

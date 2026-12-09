@@ -122,7 +122,7 @@
   }
  },
  "blk3_pct": 34.13110923083122,
- "prereg_commit": "138b3bd",
+ "prereg_commit": "6113936",
  "code_sha256": "c5ab760891847ed421fbd59eadc4aeaa9660ee6c4a576b298b727f2711233543",
  "run_label": "b2 재실행",
  "judge_note": "가설 기각. BLK1 f −1.906(MDE 5.528) 판별 불가, BLK2 +7.195(Holm .0150) 열세 아님, BLK3 +3.031(MDE 4.500, Holm .0856) 차이 없음. TOM·PH 제외 민감도에서 BLK2 +3.52(MDE 6.59).",
