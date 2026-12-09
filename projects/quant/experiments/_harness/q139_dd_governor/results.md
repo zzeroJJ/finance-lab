@@ -1,6 +1,6 @@
 # q139 — 자기 곡선 낙폭으로 LB1 배율을 줄이면 MDD가 얕아져 Calmar가 오르는가
 
-2026-12-10. 사전등록 `projects/quant/prereg.md §q139_dd_governor`, 커밋 `c50967a`. 코드 `experiments/_harness/q139_dd_governor/run.py`. 창 2004-01-02~2026-11-30(5,764일, 끝 2026-11-30), MOC, 회전 5bp, 조달 T-bill + 2.0%/yr, 기준 배율 1.64. 게이트 g_t = clip(1 − DD_{t−1}/D, 0.50, 1.0), DD는 이 책 자신의 자산지수 고점 대비, 전일 종가까지.
+2026-12-10. 사전등록 `projects/quant/prereg.md §q139_dd_governor`, 커밋 `c50967a`(리베이스 후 `5990bc0`). 코드 `experiments/_harness/q139_dd_governor/run.py`. 창 2004-01-02~2026-11-30(5,764일, 끝 2026-11-30), MOC, 회전 5bp, 조달 T-bill + 2.0%/yr, 기준 배율 1.64. 게이트 g_t = clip(1 − DD_{t−1}/D, 0.50, 1.0), DD는 이 책 자신의 자산지수 고점 대비, 전일 종가까지.
 
 ## 1. 결론
 
