@@ -1,6 +1,6 @@
 # q125 — 워크포워드 ML 예측으로 C0 주식 노출을 조절하면 Calmar가 오르는가
 
-2026-12-10. 사전등록 `projects/quant/prereg.md §q125_ml_forecast`(23e2341). 코드 `experiments/_harness/q125_ml_forecast/run.py`. 판정 창 2000-01-31~2026-11-30(6,749일, 끝 2026-11-30, 322개월), MOC 집행, 비용 5bp.
+2026-12-10. 사전등록 `projects/quant/prereg.md §q125_ml_forecast`(c6b7bba). 코드 `experiments/_harness/q125_ml_forecast/run.py`. 판정 창 2000-01-31~2026-11-30(6,749일, 끝 2026-11-30, 322개월), MOC 집행, 비용 5bp.
 
 ## 1. 결론
 

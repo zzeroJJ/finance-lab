@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """q125 — 워크포워드 ML 예측으로 C0 주식 노출을 조절하면 Calmar가 오르는가.
 
-사전등록: projects/quant/prereg.md §q125_ml_forecast (23e2341).
+사전등록: projects/quant/prereg.md §q125_ml_forecast (c6b7bba).
 
 입력 5개(결정일 D 값): 12개월 SPX TR 모멘텀, ln(VIX/VIX252평균), BAA10Y 수준,
 DGS10−DGS2, 252거래일 고점 대비 낙폭. 목표 y = 다음 달 SPX TR − T-bill.
@@ -220,7 +220,7 @@ def main() -> int:
     out = {
         "id": "q125_ml_forecast", "window": [lo, HI], "first_pred": lo_obs, "days": int(len(idx)),
         "months": int(len(idx) / 21.0), "n": 3, "cost_bps": 5.0,
-        "prereg": "23e2341", "thr": {"dcal": THR_DCAL, "dmdd": THR_DMDD, "dcagr": THR_DCAGR,
+        "prereg": "c6b7bba", "thr": {"dcal": THR_DCAL, "dmdd": THR_DMDD, "dcagr": THR_DCAGR,
                                      "alpha": ALPHA},
         "refits": refits, "min_train_months": MIN_TRAIN, "nboot": NBOOT, "block": BLOCK,
         "base": {"C0": {"cagr": round(mc, 2), "mdd": round(mm_, 2), "calmar": round(mcal, 3)},
