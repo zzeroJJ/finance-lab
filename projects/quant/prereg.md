@@ -133,7 +133,7 @@
 | [q132_lookback_horizon](#q132_lookback_horizon) | T 다리 신호 지평 집합에서 1개월 부호를 빼면 LB1의 Calmar가 오르는가 (N=3) | `dc432b8` (2026-12-10 03:03 KST) | 완료 (미달) | [results.md](experiments/_harness/q132_lookback_horizon/results.md) |
 | [q133_trend_quality_gate](#q133_trend_quality_gate) | T 다리 가중을 12개월 추세 기울기 t값으로 조절하면 LB1의 Calmar가 오르는가 (N=3) | `3536cdf` (2026-12-10 03:35 KST) | 완료 (미달) | [results.md](experiments/_harness/q133_trend_quality/results.md) |
 | [q134_markov_turn](#q134_markov_turn) | C0 주식 노출을 2상태 마르코프 전환점 확률로 연속 축소하면 낙폭이 얕아지는가 (N=1) | `da1b2ab` (2026-12-10 03:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q134_markov_turn/results.md) |
-| [q135_recovery_state](#q135_recovery_state) | 4상태 마르코프(회복 국면 포함) 확률로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=2) | `<sha>` (2026-12-10 04:00 KST) | 진행 중 | TBD |
+| [q135_recovery_state](#q135_recovery_state) | 4상태 마르코프(회복 국면 포함) 확률로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=2) | `02003bb` (2026-12-10 04:00 KST) | 완료 (미달) | [results.md](experiments/_harness/q135_recovery_state/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7020,3 +7020,10 @@ C0 1배 대비, 창 1988-01-04~2026-11-30(끝 2026-11-30):
 - `env`:
 - 실행 시각과 판정:
 - 폐기한 실행:
+- 사전등록 커밋: `02003bb` (2026-12-10 04:00 KST). 코드 `experiments/_harness/q135_recovery_state/run.py`.
+- `code_commit`: `02003bb` (사전등록 커밋에 코드 포함). 실행 중 코드 변경 없음.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` d5a01a33…, `shiller_ie_data_monthly` 8db72a5c…, `dtb3_fred` 53bd5b81… (앞 8자리).
+- 시드 확인(사전등록과 양방향 일치): 20261210 (부트스트랩·자기검정 동일). 모형 EM 시작값 시드 5000(자기검정)·7000(4상태)·8000(2상태).
+- `env`: Debian trixie, Python 3.13.5, pandas 3.1.2, numpy 2.5.5 (`uv run --with pandas --with numpy`), 엔진 `c0_lib` (`C0_EXE_LAG=0`, `C0_END=2026-11-30`). LLM 미사용.
+- 2026-12-10 04:01~04:05 KST 실행. 판정: 미달. C0 13.70/−26.66/0.514 대 4상태 11.55/−23.43/0.493(ΔCalmar −0.021, ΔMDD +3.23, ΔCAGR −2.15, p 0.453, 앞 −0.002·뒤 −0.002). ΔCalmar·ΔCAGR·p·반쪽 네 조건 미달. 2상태 엔진 대조는 두 상태 평균이 둘 다 양수라 f≡1로 퇴화(대조 정보 없음). 적합된 4상태가 국면이 아니라 월 수익 크기 구간으로 갈라졌다(전이 대각 평균 0.31). 자기검정 통과, EM 로그우도 873.79 ≥ statsmodels 872.77. 전환점 확률 게이트 축을 닫는다.
+- 폐기한 실행: 없음(적합 실패 0회). `result.json`의 `spec.model` 문자열만 실행 뒤 정정했다(초안 "시작값 12·400회" → 실제 "4·200회"). 계산·수치 불변.
