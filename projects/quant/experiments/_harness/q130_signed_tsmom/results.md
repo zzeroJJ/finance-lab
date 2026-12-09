@@ -2,7 +2,7 @@
 
 - 사전등록: `projects/quant/prereg.md` §q130_signed_tsmom (`768219b`, 2026-12-10 02:45 KST)
 - 코드: `projects/quant/experiments/_harness/q130_signed_tsmom/run.py`, 결과 `result.json`
-- 실행: 2026-12-10 02:5x KST / 창 2004-01-02~2026-11-30(5,764행, 끝 2026-11-30) / 배율 1.64 / MOC / 편도 5bp / 조달 T-bill+2.0%
+- 실행: 2026-12-10 02:52 KST / 창 2004-01-02~2026-11-30(5,764행, 끝 2026-11-30) / 배율 1.64 / MOC / 편도 5bp / 조달 T-bill+2.0%
 - N = 1, Holm 가족 m = 1, DSR 미사용
 
 ## 1. 판정
