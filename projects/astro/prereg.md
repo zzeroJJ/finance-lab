@@ -106,8 +106,8 @@
 | [e452_phpre_night_day_b2](#e452_phpre_night_day_b2) | e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `d9e95b7` (2026-12-10 02:36) | 완료 (밤 갭 배제, 장중 88.9%) | [results.md](experiments/e452_phpre_night_day_b2/results.md) |
 | [e453_phpre_spy_intraday](#e453_phpre_spy_intraday) | e453 휴장 전일 장중 효과가 실제 거래 가능한 SPY에서도 남는가 | `2220d20` (2026-12-10 02:45 KST) | 접음 (자기검정 2항목) | [results.md](experiments/e453_phpre_spy_intraday/results.md) |
 | [e454_phpre_spy_intraday_b2](#e454_phpre_spy_intraday_b2) | e454 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `2cb765d` (2026-12-10 03:20 KST) | 완료 (둘 다 판별 불가) | [results.md](experiments/e454_phpre_spy_intraday_b2/results.md) |
-| [e455_buyback_blackout](#e455_buyback_blackout) | 분기 실적 블랙아웃 구간의 S&P 수익 열세 | `138b3bd` (2026-12-10 11:05 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e455_buyback_blackout/results.md) |
-| [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `138b3bd` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
+| [e455_buyback_blackout](#e455_buyback_blackout) | 분기 실적 블랙아웃 구간의 S&P 수익 열세 | `6113936` (2026-12-10 11:05 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e455_buyback_blackout/results.md) |
+| [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `6113936` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
 
 ---
 
@@ -6857,7 +6857,7 @@ N : 3. BLK1 1 + BLK2 1 + BLK3 1, Holm m=3. 세 시험은 같은 구간을 나눠
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `138b3bd` (2026-12-10 11:05 KST)
+- 사전등록 커밋: `6113936` (2026-12-10 11:05 KST)
 - `code_commit`: `experiments/e455_buyback_blackout/driver.py` sha256 `9f97dea4ef9ff6c5a4b8c1f58a6d5519cd5dd23ef63b86ea8ce2b5db488a37c5` (전체 값은 `result.json`의 `code_sha256`)
 - `data_hashes`: SP500 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
 - 시드 확인: 455001(부트스트랩)·455002(순열)·455003(자기검정)
@@ -6891,7 +6891,7 @@ e455 §1~§7과 같다. 바뀐 것은 §3의 (a) 항목 하나다.
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `138b3bd` (e455 절, 2026-12-10 11:05 KST). 이 절은 사후 기록이다
+- 사전등록 커밋: `6113936` (e455 절, 2026-12-10 11:05 KST). 이 절은 사후 기록이다
 - `code_commit`: `experiments/e455_buyback_blackout_b2/driver.py` sha256 `c5ab760891847ed421fbd59eadc4aeaa9660ee6c4a576b298b727f2711233543`
 - `data_hashes`: SP500 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
 - 시드 확인: 455001·455002·455003
