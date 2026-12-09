@@ -129,7 +129,7 @@
 | [q127_country_xs_mom](#q127_country_xs_mom) | 국가 ETF 19종 단면 모멘텀(달러중립) 슬리브를 LB1에 섞으면 Calmar가 오르는가 (N=3) | `df0974a` (2026-12-10 01:58 KST) | 완료 (미달) | [results.md](experiments/q127_country_xs_mom/results.md) |
 | [q129_rebal_frequency](#q129_rebal_frequency) | T 다리 결정 주기를 주간·격주로 줄이면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `13129b8` (2026-12-10 02:15 KST) | 완료 (미달) | [results.md](experiments/_harness/q129_rebal_frequency/results.md) |
 | [q130_signed_tsmom](#q130_signed_tsmom) | T 다리를 부호 있는 TSMOM(장단 양방향)으로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `8e9b173` (2026-12-10 02:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q130_signed_tsmom/results.md) |
-| [q131_vix_ts_gate](#q131_vix_ts_gate) | VXV/VIX 기간구조로 LB1 배율을 조절하면 MDD가 얕아지는가 (N=2) | `pending` (2026-12-10 03:00 KST) | 실행 중 | [results.md](experiments/_harness/q131_vix_ts_gate/results.md) |
+| [q131_vix_ts_gate](#q131_vix_ts_gate) | VXV/VIX 기간구조로 LB1 배율을 조절하면 MDD가 얕아지는가 (N=2) | `d3c1719` (2026-12-10 03:00 KST) | 완료 (미달) | [results.md](experiments/_harness/q131_vix_ts_gate/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -6699,4 +6699,8 @@ N = 2. 같은 규칙의 c 두 값이라 서로 닮아 유효 시험 수는 1에 
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 2026-12-10 03:00 KST 작성·커밋.
+- 2026-12-10 03:00 KST 작성·커밋(`d3c1719`). 코드 `experiments/_harness/q131_vix_ts_gate/run.py`.
+- 2026-12-10 03:12 KST 실행. 재현 확인: 기준 판(1.64 고정, 5bp) 15.17/−25.38/0.598로 q129·q130 기준 판과 같다. 보드 LB1 15.85/−24.90.
+- 판정: 미달. c 0.10 15.30/−29.46/0.519(ΔCalmar −0.079, ΔMDD −4.08, p 0.724, 앞 −0.020·뒤 −0.021), c 0.20 15.44/−33.36/0.463(−0.135, −7.98, 0.803, −0.040·−0.076). 두 칸 다 다섯 조건 미달.
+- 원인 둘. z의 확장 창이 중심을 못 잡아 z 평균 +0.38·66.2% 개월에서 L > 1.64(평균 배율 1.703·1.767)로 레버리지를 올리는 장치가 됐고, 2015년 7월 z 1.88로 배율을 1.95까지 올린 뒤 8월 −11.5%를 맞았다. 2020년 2월 0.98로 미리 줄인 것은 방어했지만 그해 이익도 37.7→34.3·32.4%로 깎였다.
+- §5에 따라 정규화 교체와 한쪽(축소 전용) 판은 돌리지 않았다. 기간구조 배율 게이트 축을 닫는다.
