@@ -146,7 +146,7 @@
 | [q145_stock_overlap](#q145_stock_overlap) | 두 다리가 같이 주식 롱일 때 주식 총노출을 상한으로 자르면 LB1 낙폭이 얕아지는가 (상한 0.75·1.00, N=2) | `4b5bf93` (2026-12-10 06:45) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q145_stock_overlap/results.md) |
 | [q146_oos_1988](#q146_oos_1988) | LB1 사양은 표본 밖(1991-01-02~2003-12-31)에서도 C0를 이기는가 (N=1) | `713ebdf` (2026-12-10 07:05) | 완료 (미달, 표본 밖 미입증) | [results.md](experiments/_harness/q146_oos_window/results.md) |
 | [q147_exec_lag](#q147_exec_lag) | LB1은 집행을 1·2거래일 늦춰도 C0 대비 Calmar 우위를 지키는가 (집행 시점 축, N=2) | `d3d398c` (2026-12-10 07:00) | 완료 (미달, 집행 시점 축 닫음, 잠근 ΔMDD 조건은 L=0에서도 미달인 설계 오류) | [results.md](experiments/_harness/q147_exec_lag/results.md) |
-| [q148_ey_leverage](#q148_ey_leverage) | LB1의 C0 다리에서 밸류에이션(EY) 분기의 1.5배 주식 노출이 낙폭을 키우는가 (N=2) | `pending` (2026-12-10 07:20) | 진행 중 | TBD |
+| [q148_ey_leverage](#q148_ey_leverage) | LB1의 C0 다리에서 밸류에이션(EY) 분기의 1.5배 주식 노출이 낙폭을 키우는가 (N=2) | `340caec` (2026-12-10 07:20) | 완료 (미달, EY 분기 축 닫음, A·B는 같은 책인 설계 오류) | [results.md](experiments/_harness/q148_ey_leverage/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7868,8 +7868,10 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋:
-- `code_commit`:
-- 시드 확인:
-- `env`:
-- 결과:
+- 사전등록 커밋: `340caec` (2026-12-10 07:20 KST)
+- `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q148_ey_leverage/run.py`
+- 시드 확인: 148(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치
+- `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib` (`C0_EXE_LAG=0`, `C0_END=2026-11-30`). LLM 미사용.
+- 실행 시각: 2026-12-10 07:4x KST. 실행 2회(1판 폐기, 2판 정본).
+- 결과: 미달. 기준 LB1 15.17/−25.38/0.597 대 B안 13.35/−24.63/0.542(ΔCalmar −0.055, ΔMDD +0.75, ΔCAGR −1.82, p 0.771, 앞 +0.029·뒤 −0.075). A안은 B안과 일별 최대차 0.0(같은 책). 2015-08-19~25 −20.04→−15.71, 2015년 −12.12→−10.12이나 골이 2023-02-24로 이동해 MDD는 0.75%p만 준다. EY 분기 축 닫음.
+- 실행 중 고친 것: 1판은 C0 다리 조달 스프레드를 0.0으로 넘겨 기준선이 15.22/−25.33/0.601로 나왔다(엔진 C0는 T-bill+0.4%). `A.TB`로 고쳐 재실행했고 2판만 정본이다(현행 재현 q147 L=0 대비 최대차 5.0e-9).
