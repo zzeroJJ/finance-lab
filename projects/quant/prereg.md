@@ -128,7 +128,7 @@
 | [q126_intl_equity_tsmom](#q126_intl_equity_tsmom) | TSMOM 유니버스에 선진국 주식(EFA)을 더하면 LB1의 Calmar가 오르는가 (N=1) | `bc9b70c` (2026-12-10 01:38 KST) | 완료 (미달) | [results.md](experiments/q126_intl_equity_tsmom/results.md) |
 | [q127_country_xs_mom](#q127_country_xs_mom) | 국가 ETF 19종 단면 모멘텀(달러중립) 슬리브를 LB1에 섞으면 Calmar가 오르는가 (N=3) | `df0974a` (2026-12-10 01:58 KST) | 완료 (미달) | [results.md](experiments/q127_country_xs_mom/results.md) |
 | [q129_rebal_frequency](#q129_rebal_frequency) | T 다리 결정 주기를 주간·격주로 줄이면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `13129b8` (2026-12-10 02:15 KST) | 완료 (미달) | [results.md](experiments/_harness/q129_rebal_frequency/results.md) |
-| [q130_signed_tsmom](#q130_signed_tsmom) | T 다리를 부호 있는 TSMOM(장단 양방향)으로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `768219b` (2026-12-10 02:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q130_signed_tsmom/results.md) |
+| [q130_signed_tsmom](#q130_signed_tsmom) | T 다리를 부호 있는 TSMOM(장단 양방향)으로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `8e9b173` (2026-12-10 02:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q130_signed_tsmom/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -6636,6 +6636,6 @@ N = 1. 칸이 하나라 다중검정 가족은 m=1이고 DSR은 쓰지 않는다
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
 - 2026-12-10 02:45 KST 작성·커밋. 코드 `experiments/_harness/q130_signed_tsmom/run.py`.
-- 2026-12-10 02:52 KST 실행. 사전등록 `768219b`.
+- 2026-12-10 02:52 KST 실행. 사전등록 `8e9b173`(리베이스 후).
 - 재현 확인: 기준 판(하한 0, 5bp) 15.17/−25.38/0.598, q129 월간 기준과 일치. 보드 LB1 15.85/−24.90.
 - 판정: 미달. 부호 판 13.48/−20.95/0.643(ΔCAGR −1.69, ΔMDD +4.43, ΔCalmar +0.045, p 0.572, 앞 −0.165·뒤 +0.035). ΔCalmar만 문턱을 넘고 CAGR·p·반쪽에서 걸렸다. T 다리 k가 2.63→1.27로 내려가 노출이 줄어든 되먹임을 결과에 적었다. 장단 양방향 축을 닫는다.
