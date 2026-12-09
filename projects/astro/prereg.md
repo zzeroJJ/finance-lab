@@ -110,9 +110,9 @@
 | [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `6113936` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
 | [e456_intl_local_phpre](#e456_intl_local_phpre) | 국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과 | `678eb81` (2026-12-10 03:10 KST) | 완료 (있음, +12.85bp) | [results.md](experiments/e456_intl_local_phpre/results.md) |
 | [e457_phpre_djia_1885](#e457_phpre_djia_1885) | 휴장 전일 효과의 1885~1927년 다우 구간 | `69071e9` (2026-12-10 03:25 KST) | 완료 (있음, +19.40bp) | [results.md](experiments/e457_phpre_djia_1885/results.md) |
-| [e458_phpre_book_marginal](#e458_phpre_book_marginal) | 현금형 계절성 북에서 휴장 전일 마스크의 한계 기여 | `bd4b6bd` (2026-12-10 03:58 KST) | 자기검정 (a) 실패로 판정 없음 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
-| [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | `8898f0f` (2026-12-10 04:06 KST) | 자기검정 (b) 실패로 판정 없음 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
-| [e458_phpre_book_marginal_b3](#e458_phpre_book_marginal_b3) | [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행 | (이 커밋) | 실행 전 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal](#e458_phpre_book_marginal) | 현금형 계절성 북에서 휴장 전일 마스크의 한계 기여 | `bd4b6bd` (2026-12-10 03:58 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | `8898f0f` (2026-12-10 04:06 KST) | 완료 (자기검정 (b) 실패로 판정 없음) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal_b3](#e458_phpre_book_marginal_b3) | [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행 | `15b1a19` (2026-12-10 04:09 KST) | 완료 (기여 있음 +0.588%p) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 
 ---
 
@@ -7258,3 +7258,10 @@ N : 주 1 + 보조 1(1990~), Holm m=2.
 
 - 사전등록 커밋: 이 커밋(사후 기록). 원 사전등록 `bd4b6bd`, (a) 정정 `8898f0f`
 - 노출: (a) 정정 전 selftest 출력에 f 0.588416이 찍혔다. b2 실행에서 p·반쪽·보조가 모두 계산됐으나 (b)가 문턱 초과로 실패해 그 판정은 쓰지 않는다. 이 절은 셋째 판본이고, 숫자가 바뀌지 않는 항목((b) 비교 방식)만 고쳤다.
+- `code_commit`: `driver.py` sha256 `abd52a56ff283ea25d5b5175d767e8c760bb1a6c200116162cea3292aac802d1`
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, RF·TB3MS·FOMC 표는 기존 파일 그대로(월별 RF 결측 0)
+- 시드 확인: 458001(부트스트랩)·458002(위약)·458003(주입)·458004(시드 교체), 사전등록과 양방향 일치
+- 자기검정: (a) 314=314=ΣU9−ΣU8, (b) 상대오차 1.8e-15, (c) 주입 f 0.588→4.134 p .0001, (d) 위약 200회 관측 f 이상 0.0%, (g) 6,284=6,598−314, (f) 재실행 f 차 0.0, (e) 시드 교체 p .0010으로 유의 여부 같음. 여섯+하나 전부 통과
+- 판정: **기여 있음**. f +0.5884%p, p_holm .0018, MDE 0.5290, 반쪽 +0.6461/+0.5307, MDD −28.47% 대 −31.12%. 보조 1990~ +0.4435%p(p_holm .0505, MDE 0.769)는 판별 불가. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: §7 (a) 기대값 286→314(b2), §7 (b) 절대→상대오차(b3). 마스크·문턱·표본·비용·판정식은 안 바꿨다
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`. LLM 안 씀
