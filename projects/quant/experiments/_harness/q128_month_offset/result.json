@@ -1,5 +1,5 @@
 {
- "prereg": "dd97564",
+ "prereg": "6d39787",
  "window": [
   "2004-01-02",
   "2026-11-30"
@@ -425,7 +425,7 @@
  },
  "run": {
   "time_kst": "2026-12-10 02:20",
-  "prereg": "dd97564",
+  "prereg": "6d39787",
   "code": "projects/quant/experiments/_harness/q128_month_offset/run.py",
   "result_nocost": "result_nocost.json"
  }
