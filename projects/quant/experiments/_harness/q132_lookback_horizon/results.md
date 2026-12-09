@@ -1,6 +1,6 @@
 # q132 — T 다리 신호 지평 집합에서 1개월 부호를 빼면 LB1의 Calmar가 오르는가
 
-2026-12-10. 사전등록 `projects/quant/prereg.md §q132_lookback_horizon`, 커밋 `bc06ba3`. 코드 `experiments/_harness/q132_lookback_horizon/run.py`. 창 2004-01-02~2026-11-30(5,764일, 끝 2026-11-30), MOC, 회전 5bp, 조달 T-bill + 2.0%/yr, 배율 1.64.
+2026-12-10. 사전등록 `projects/quant/prereg.md §q132_lookback_horizon`, 커밋 `dc432b8`. 코드 `experiments/_harness/q132_lookback_horizon/run.py`. 창 2004-01-02~2026-11-30(5,764일, 끝 2026-11-30), MOC, 회전 5bp, 조달 T-bill + 2.0%/yr, 배율 1.64.
 
 ## 1. 결론
 

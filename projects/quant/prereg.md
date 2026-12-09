@@ -130,7 +130,7 @@
 | [q129_rebal_frequency](#q129_rebal_frequency) | T 다리 결정 주기를 주간·격주로 줄이면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `13129b8` (2026-12-10 02:15 KST) | 완료 (미달) | [results.md](experiments/_harness/q129_rebal_frequency/results.md) |
 | [q130_signed_tsmom](#q130_signed_tsmom) | T 다리를 부호 있는 TSMOM(장단 양방향)으로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `8e9b173` (2026-12-10 02:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q130_signed_tsmom/results.md) |
 | [q131_vix_ts_gate](#q131_vix_ts_gate) | VXV/VIX 기간구조로 LB1 배율을 조절하면 MDD가 얕아지는가 (N=2) | `d3c1719` (2026-12-10 03:00 KST) | 완료 (미달) | [results.md](experiments/_harness/q131_vix_ts_gate/results.md) |
-| [q132_lookback_horizon](#q132_lookback_horizon) | T 다리 신호 지평 집합에서 1개월 부호를 빼면 LB1의 Calmar가 오르는가 (N=3) | `bc06ba3` (2026-12-10 03:03 KST) | 완료 (미달) | [results.md](experiments/_harness/q132_lookback_horizon/results.md) |
+| [q132_lookback_horizon](#q132_lookback_horizon) | T 다리 신호 지평 집합에서 1개월 부호를 빼면 LB1의 Calmar가 오르는가 (N=3) | `dc432b8` (2026-12-10 03:03 KST) | 완료 (미달) | [results.md](experiments/_harness/q132_lookback_horizon/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -6766,7 +6766,7 @@ N = 3. 같은 규칙의 지평 집합만 다른 판이라 서로 닮아 유효 �
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 2026-12-10 11:2x KST 작성·커밋 `bc06ba3`. 코드 `experiments/_harness/q132_lookback_horizon/run.py`.
+- 2026-12-10 11:2x KST 작성·커밋 `dc432b8`. 코드 `experiments/_harness/q132_lookback_horizon/run.py`.
 - 2026-12-10 03:1x KST 실행. 재현 확인: 기준 판({1,3,12}) 15.17/−25.38/0.598, 회전 5.01/yr, 비용 10.54%로 q129·q130·q131 기준 판과 같다. 보드 LB1 15.85/−24.90.
 - 판정: 미달. A({3,12}) 15.71/−24.73/0.635(ΔCalmar +0.037, ΔCAGR +0.54, ΔMDD +0.65, 앞 +0.022·뒤 +0.007, p 0.373)로 다섯 중 넷을 넘고 p에서 걸렸다. B({6,12}) 14.97/−27.02/0.554(ΔCalmar −0.044, p 0.737, 앞 −0.123·뒤 −0.060), C({1,3,6,12}) 14.93/−25.46/0.587(−0.011, p 0.807, −0.049·−0.010).
 - 원인: 1개월 부호를 빼면 회전이 5.01→4.11/yr, 비용 누적이 10.54→8.65%로 줄고 T 단독이 4.73/−5.96 → 4.95/−5.73으로 나아지지만 순효과가 연 0.54%p다. 연도별로 2008 +2.90·2019 +3.38·2014 +2.95·2015 +1.69에 2016 −4.34·2020 −3.72가 섞인다. B는 T 단독 Calmar가 가장 높은데(0.922) LB1은 −27.02로 깊다.
