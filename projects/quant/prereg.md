@@ -127,7 +127,7 @@
 | [q125_ml_forecast](#q125_ml_forecast) | 워크포워드 ML 예측으로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=3) | `c6b7bba` (2026-12-10 01:20 KST) | 완료 (미달) | [results.md](experiments/q125_ml_forecast/results.md) |
 | [q126_intl_equity_tsmom](#q126_intl_equity_tsmom) | TSMOM 유니버스에 선진국 주식(EFA)을 더하면 LB1의 Calmar가 오르는가 (N=1) | `bc9b70c` (2026-12-10 01:38 KST) | 완료 (미달) | [results.md](experiments/q126_intl_equity_tsmom/results.md) |
 | [q127_country_xs_mom](#q127_country_xs_mom) | 국가 ETF 19종 단면 모멘텀(달러중립) 슬리브를 LB1에 섞으면 Calmar가 오르는가 (N=3) | `df0974a` (2026-12-10 01:58 KST) | 완료 (미달) | [results.md](experiments/q127_country_xs_mom/results.md) |
-| [q129_rebal_frequency](#q129_rebal_frequency) | T 다리 결정 주기를 주간·격주로 줄이면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `d2ba4d5` (2026-12-10 02:15 KST) | 완료 (미달) | [results.md](experiments/_harness/q129_rebal_frequency/results.md) |
+| [q129_rebal_frequency](#q129_rebal_frequency) | T 다리 결정 주기를 주간·격주로 줄이면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `13129b8` (2026-12-10 02:15 KST) | 완료 (미달) | [results.md](experiments/_harness/q129_rebal_frequency/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -6575,6 +6575,6 @@ N = 2. 같은 규칙에서 적용 주기만 다른 판이라 유효 시험 수�
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
 - 2026-12-10 02:15 KST 작성·커밋. 코드 `experiments/_harness/q129_rebal_frequency/run.py`.
-- 2026-12-10 02:22 KST 실행. 사전등록 `d2ba4d5`, 코드 `experiments/_harness/q129_rebal_frequency/run.py`.
+- 2026-12-10 02:22 KST 실행. 사전등록 `13129b8`, 코드 `experiments/_harness/q129_rebal_frequency/run.py`.
 - 재현 확인: 같은 엔진 월간 기준 15.17/−25.38/0.598, 앵커(q128 k=0) 15.41/−25.34/0.608. C0는 13.00/−26.39로 일치, T 다리 4.73 대 4.79와 k 평균 2.627 대 2.556 차이로 CAGR 0.24%p 갈렸다(역변동성 12구간 수익을 달력 월 asof로 다시 잡은 몫).
 - 판정: 미달. 주간 15.94/−25.53/0.624(ΔCalmar +0.026, ΔMDD −0.15, p 0.193), 격주 15.75/−23.34/0.675(+0.077, +2.04, p 0.203). 격주는 p 하나에서 걸렸다. 결정 주기 축을 닫는다.

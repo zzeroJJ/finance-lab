@@ -1,6 +1,6 @@
 # q129 — T 다리 결정 주기를 주간·격주로 줄이면 LB1의 Calmar·MDD가 나아지는가
 
-- 사전등록: `projects/quant/prereg.md` §q129_rebal_frequency (커밋 `d2ba4d5`, 2026-12-10 02:15 KST)
+- 사전등록: `projects/quant/prereg.md` §q129_rebal_frequency (커밋 `13129b8`, 2026-12-10 02:15 KST)
 - 실행: 2026-12-10 02:22 KST, 코드 `experiments/_harness/q129_rebal_frequency/run.py`
 - 창: 2004-01-02~2026-11-30 (5,764거래일). 집행 결정일 종가(MOC), 혼합 회전 5bp, 조달 T-bill + 2.0%/yr, 배율 1.64.
 - 판정: **미달**. 두 칸 모두 잠근 다섯 조건을 다 못 넘었다. 결정 주기 축을 닫는다.
