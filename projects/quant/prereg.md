@@ -131,7 +131,7 @@
 | [q130_signed_tsmom](#q130_signed_tsmom) | T 다리를 부호 있는 TSMOM(장단 양방향)으로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `8e9b173` (2026-12-10 02:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q130_signed_tsmom/results.md) |
 | [q131_vix_ts_gate](#q131_vix_ts_gate) | VXV/VIX 기간구조로 LB1 배율을 조절하면 MDD가 얕아지는가 (N=2) | `d3c1719` (2026-12-10 03:00 KST) | 완료 (미달) | [results.md](experiments/_harness/q131_vix_ts_gate/results.md) |
 | [q132_lookback_horizon](#q132_lookback_horizon) | T 다리 신호 지평 집합에서 1개월 부호를 빼면 LB1의 Calmar가 오르는가 (N=3) | `dc432b8` (2026-12-10 03:03 KST) | 완료 (미달) | [results.md](experiments/_harness/q132_lookback_horizon/results.md) |
-| [q133_trend_quality_gate](#q133_trend_quality_gate) | T 다리 가중을 12개월 추세 기울기 t값으로 조절하면 LB1의 Calmar가 오르는가 (N=3) | `TBD` (2026-12-10 03:35 KST) | 진행 중 | TBD |
+| [q133_trend_quality_gate](#q133_trend_quality_gate) | T 다리 가중을 12개월 추세 기울기 t값으로 조절하면 LB1의 Calmar가 오르는가 (N=3) | `3536cdf` (2026-12-10 03:35 KST) | 완료 (미달) | [results.md](experiments/_harness/q133_trend_quality/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -6834,4 +6834,9 @@ N = 3. 같은 규칙의 τ만 다른 판이라 서로 닮아 유효 시험 수�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 2026-12-10 03:35 KST 작성·커밋.
+- 2026-12-10 03:35 KST 작성·커밋 `3536cdf`. 코드 `experiments/_harness/q133_trend_quality/run.py`.
+- 2026-12-10 03:5x KST 실행. 재현 확인: 기준 판 15.17/−25.38/0.598, 회전 5.01/yr, 비용 10.54%로 q129~q132와 같다. 보드 LB1 15.88/−24.90.
+- 첫 실행은 회귀 적합값 계산 결함으로 t값이 0에 붙어 폐기했다(평균 c 0.012~0.024). 적합값 한 줄만 고쳐 재실행했고 격자·문턱·창·k·비용은 그대로다.
+- 판정: 미달. τ=1.5 14.31/−23.98/0.597(ΔCalmar −0.001, ΔCAGR −0.86, ΔMDD +1.40, p 0.613, 앞 −0.240·뒤 +0.123), τ=2.5 13.03/−21.55/0.604(+0.006, −2.14, +3.83, 0.670, −0.309·+0.121), τ=4.0 11.73/−21.07/0.557(−0.041, −3.44, +4.31, 0.761, −0.348·+0.026).
+- 원인: 게이트가 다섯 자산을 동시에 0으로 만들어 grossT가 0.570→0.433·0.310·0.194로 내려갔다. T 단독 Calmar는 0.794→0.830·0.917·1.201로 올랐지만 CAGR이 4.73→4.11·3.47·2.85%로 줄어 합성에서 손실이 남았다. 2015(−12.12→−5.74)·2022(−21.41→−17.79)는 개선됐고 2008·2009·2010·2011·2016이 그보다 크게 나빠졌다.
+- §5에 따라 k 재계산·회귀 창 교체·HAC t·랭크·전체 노출 축소 전용 판은 돌리지 않았다. T 다리 추세 품질 축을 닫는다.
