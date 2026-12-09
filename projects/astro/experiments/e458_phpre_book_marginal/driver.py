@@ -15,6 +15,7 @@ NAMES = ["PH_PRE", "T7", "SANTA", "TOM", "WOM1xDOWF", "WOM1xDOWW", "WOM5xDOWW", 
 SPLIT = "1977-07-01"
 RECENT = "1990-01-01"
 SEED_B, SEED_P, SEED_I, SEED_S = 458001, 458002, 458003, 458004
+EXPECT_ONLY = 314  # b2: 9마스크 북의 PH_PRE 고유일. e437의 286은 후보 44건 합집합 기준
 
 
 def imp(name, path):
@@ -163,8 +164,9 @@ def main(selftest=False):
     # --- 자기검정
     checks = []
     ph_only = m["PH_PRE"] & ~union(m, [k for k in NAMES if k != "PH_PRE"])
-    checks.append(("(a) 노출 항등 노출차==286·PH_PRE 고유일과 동일", bool(int(only.sum()) == 286 and np.array_equal(only, ph_only)),
-                   [int(only.sum()), int(ph_only.sum())]))
+    checks.append(("(a) 노출 항등 노출차==314·PH_PRE 고유일과 동일", bool(int(only.sum()) == EXPECT_ONLY and np.array_equal(only, ph_only)
+                        and int(only.sum()) == int(U9.sum()) - int(U8.sum())),
+                   [int(only.sum()), int(ph_only.sum()), int(U9.sum()) - int(U8.sum())]))
     checks.append(("(b) 반쪽 배수 곱 항등", bool(id9 < 1e-12 and id8 < 1e-12), [id9, id8]))
 
     # 주입: 고유일에 +100bp

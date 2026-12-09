@@ -110,7 +110,8 @@
 | [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `6113936` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
 | [e456_intl_local_phpre](#e456_intl_local_phpre) | 국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과 | `678eb81` (2026-12-10 03:10 KST) | 완료 (있음, +12.85bp) | [results.md](experiments/e456_intl_local_phpre/results.md) |
 | [e457_phpre_djia_1885](#e457_phpre_djia_1885) | 휴장 전일 효과의 1885~1927년 다우 구간 | `69071e9` (2026-12-10 03:25 KST) | 완료 (있음, +19.40bp) | [results.md](experiments/e457_phpre_djia_1885/results.md) |
-| [e458_phpre_book_marginal](#e458_phpre_book_marginal) | 현금형 계절성 북에서 휴장 전일 마스크의 한계 기여 | (이 커밋) | 실행 전 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal](#e458_phpre_book_marginal) | 현금형 계절성 북에서 휴장 전일 마스크의 한계 기여 | `bd4b6bd` (2026-12-10 03:58 KST) | 자기검정 (a) 실패로 판정 없음 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | (이 커밋) | 실행 전 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 
 ---
 
@@ -7196,3 +7197,37 @@ N : 주 검정 1(전 표본) + 보조 1(1990-01-01~2026-10-22), Holm m=2. 주·�
 - 사전등록 커밋: (이 커밋)
 - `code_commit`: `experiments/e458_phpre_book_marginal/driver.py` sha256은 `result.json`의 `code_sha256`
 - 실행 결과와 자기검정 값은 `experiments/e458_phpre_book_marginal/results.md`에 적는다.
+
+## e458_phpre_book_marginal_b2 — [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행
+
+- 작성: 2026-12-10 04:05 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋: `experiments/e458_phpre_book_marginal/driver.py`, sha256은 `result.json`의 `code_sha256`
+- 이 절은 사후 기록이다. 아래 "노출된 것" 참고
+
+### 0. 다섯 줄 (e458 bd4b6bd와 같은 값)
+
+가설 : 현금형 계절성 북에서 휴장 전일 마스크를 빼면 연 복리 수익이 0.20%p 넘게 떨어진다.
+
+발동 정의 : f = CAGR(A9) − CAGR(A8). A9 = 9개 마스크 합집합일 1배·나머지 무위험, A8 = 같은 북에서 `PH_PRE`만 뺀 것. 연 %p. 1928-01-03~2026-10-22.
+
+판정 : f ≥ 0.20%p ∧ p_holm < .05 ∧ 반쪽(1977-07-01) 둘 다 > 0이면 "기여 있음". f ≤ 0.05%p ∧ p ≥ .05 ∧ MDE ≤ 0.20%p이면 "기여 없음". 나머지 "판별 불가".
+
+N : 주 1(전 표본) + 보조 1(1990~), Holm m=2.
+
+특이사항 : e458 §7 (a)에 겹침 제거 일수를 e437의 286으로 적었는데 그 값은 후보 44건 마스크 전체 합집합 기준이고, 이 실험의 9마스크 북에서는 314다.
+
+### 1~6. e458 §1~§6과 같다
+
+가설·검정 방법·δ*·표본·비용·반쪽 날짜·합격 기준·버릴 변형은 `bd4b6bd` 그대로다. 바뀐 것은 §7 (a)의 기대 상수 하나다.
+
+### 7. 자기검정 (고친 것 하나)
+
+- (a') 노출 항등: `U9 & ~U8`의 일수가 314이고, 그 집합이 `PH_PRE & ~(다른 8개 합집합)`과 정확히 같고, ΣU9 − ΣU8과도 같다. 314는 마스크 정의에서 직접 센 값이다. e437의 286은 후보 44건 마스크 전체 합집합 기준이라 이 실험과 분모가 다르다.
+- (b)~(g)는 e458과 같다. 주입은 314일 기준이다.
+
+### 8. 실행 기록
+
+- 사전등록 커밋: 이 커밋(사후 기록). 원 사전등록은 `bd4b6bd`(2026-12-10 03:58 KST)
+- 노출된 것: 첫 `driver.py selftest` 실행이 (a)를 실패로 찍었고, 같은 출력에 f 0.588416이 찍혀 주 결과가 문턱·자기검정 확정 전에 노출됐다. p·반쪽·보조 창은 그때 계산되지 않았다. 그래도 판정 전 노출이므로 이 절은 사후 기록이고, 문턱·표본·판정식은 하나도 바꾸지 않았다.
+- 판정과 수치는 `experiments/e458_phpre_book_marginal/results.md`에 적는다.
