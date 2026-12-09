@@ -128,7 +128,7 @@
 | [e470_constant_exposure_bench](#e470_constant_exposure_bench) | A9 달력 선택은 같은 평균 노출의 상수 비중 북보다 나은가(공정 귀무) | `8feeb64` (2026-12-10 07:40) | 완료 (달력 증분 있음 f +5.681%p, MDE 2.554 > δ* 1.50) | [results.md](experiments/e470_constant_exposure_bench/results.md) |
 | [e471_intl_calendar_book](#e471_intl_calendar_book) | A9 마스크 달력이 미국 밖 15지수 바스켓에서도 같은 노출 상수 북을 이기는가 | `82c2ddd` (2026-12-10 08:00) | 완료 (판별 불가, f +4.841%p, 반쪽 +10.041/−0.037) | [results.md](experiments/e471_intl_calendar_book/results.md) |
 
-| [e472_djia_time_oos](#e472_djia_time_oos) | A9 달력의 시간 표본 밖 검증: 1885~1927년 다우 | `TBD` (2026-12-10 08:20) | 진행 중 | TBD |
+| [e472_djia_time_oos](#e472_djia_time_oos) | A9 달력의 시간 표본 밖 검증: 1885~1927년 다우 | `ce06572` (2026-12-10 08:22) | 완료 (일반화, f +3.366%p/년, 비용 민감) | [results.md](experiments/e472_djia_time_oos/results.md) |
 
 ---
 
@@ -8574,10 +8574,10 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 실행 결과:
-- 결과 커밋:
+- 사전등록 커밋: `ce06572`(2026-12-10 08:22 KST, 리베이스 뒤 해시). 이 절과 driver.py를 같은 커밋에 넣었다.
+- `code_commit`: `ce06572`. `experiments/e472_djia_time_oos/driver.py` sha256 `3572ae4b42f2c33a44b3cc4b24774358d1b4fde43fc158c9edb1433aec3c8702`.
+- `data_hashes` (`manifest.yaml`과 일치): `dja.csv`는 `manifest.yaml`에 **없다**(e351·e457과 같은 바이트, sha256 `8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa`). 매니페스트 대조 대상 없음. `|r| > 2500bp` 걸린 날 0일.
+- 시드 확인(사전등록과 양방향 일치): 472001(주)·472002(블록 63)·472003(위약·주입)·472004(시드 교체). 네 개 다 result.json `seeds`와 일치.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11 `/home/rakazo/venv/bin/python`, numpy·pandas·scipy. LLM 안 씀.
+- 실행 결과: 창 1885-05-04~1927-12-31(12,693일, 42.66년, 마스크일 3,431·27.031%, 에피소드 1,653)에서 북_A 5.327%/−34.7%, 북_C(w=0.270306) 1.222%/−16.2%, 다우 사고보유 4.463%다. f **+3.366%p/년**, p_boot .0005, p_HAC .000569, p_main .000569(t_HAC 3.254), SE 1.005, MDE 2.814 ≤ δ* 3.00, 반쪽(1906-12-31) +4.401/+2.274. 판정 **일반화**. 비용 0bp +4.021·10bp +0.747·25bp −4.164, 하위 기간 +2.643/+3.637, CAGR 차이 판본 +4.105, 블록 63 p .0005, 시드 교체 p .0000, `REBOUND` 제외 +3.028, `FOMC` 제외 +3.366(마스크일 0일). 위약 200회 평균 −0.995·SD 1.003·p95 +0.704. 참고로 1928~1952 다우 +3.947(선택 표본과 겹침, 판정 밖). 자기검정 7/7, 다만 (a)는 정의상 자명한 항등이고 북_C 실현 노출 차 1.09e-4를 따로 적었다. 실행 중 고친 것 1건(`years_of` timedelta)은 판정 전, 접은 실행 0, 버린 변형 0, 토요일 제외 변형은 실행 안 함. 등급 변경 0, 새 후보 0.
+- 결과 커밋: 아래 results.md·status·ledger와 같은 커밋.
