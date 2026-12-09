@@ -1,0 +1,12 @@
+===== selftest (구조 항등만) =====
+(a) PH_PRE     only   314  U9-|U|   314  동일집합 True  True
+(a) T7         only    28  U9-|U|    28  동일집합 True  True
+(a) SANTA      only   321  U9-|U|   321  동일집합 True  True
+(a) TOM        only  2024  U9-|U|  2024  동일집합 True  True
+(a) WOM1xDOWF  only   606  U9-|U|   606  동일집합 True  True
+(a) WOM1xDOWW  only   627  U9-|U|   627  동일집합 True  True
+(a) WOM5xDOWW  only   195  U9-|U|   195  동일집합 True  True
+(a) REBOUND    only    38  U9-|U|    38  동일집합 True  True
+(a) FOMC       only   757  U9-|U|   757  동일집합 True  True
+(b) 반쪽 배수 곱 최대 상대오차 1.776e-15
+OK

@@ -150,13 +150,14 @@ def main(selftest=False):
     plac_ok = True
     for k in NAMES:
         gk = books[k]["g"]
+        base = books[k]["cagr"]
         vals = np.empty(200)
         for b in range(200):
             idx = rng.choice(cand, books[k]["n_only"], replace=False)
             Up = books[k]["U"].copy()
             Up[idx] = True
             gp, _ = gross(r, Up, rfb)
-            vals[b] = (c9 - cagr(gp, yrs)) * 100.0
+            vals[b] = (cagr(gp, yrs) - base) * 100.0
         plac[k] = float(np.mean(vals >= f[k]))
         if f[k] >= DELTA:
             plac_ok &= bool(plac[k] <= 0.10)

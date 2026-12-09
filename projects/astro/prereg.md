@@ -113,7 +113,8 @@
 | [e458_phpre_book_marginal](#e458_phpre_book_marginal) | 현금형 계절성 북에서 휴장 전일 마스크의 한계 기여 | `bd4b6bd` (2026-12-10 03:58 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 | [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | `8898f0f` (2026-12-10 04:06 KST) | 완료 (자기검정 (b) 실패로 판정 없음) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 | [e458_phpre_book_marginal_b3](#e458_phpre_book_marginal_b3) | [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행 | `15b1a19` (2026-12-10 04:09 KST) | 완료 (기여 있음 +0.588%p) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
-| [e459_book_leave_one_out](#e459_book_leave_one_out) | A9 현금형 북에서 마스크 9개 각각의 한계 기여 | `<TBD>` (2026-12-10 04:20 KST) | 진행 중 | TBD |
+| [e459_book_leave_one_out](#e459_book_leave_one_out) | A9 현금형 북에서 마스크 9개 각각의 한계 기여 | `052cd50` (2026-12-10 04:20 KST) | 완료 (자기검정 (d) 기준선 오류로 판정 없음) | [results.md](experiments/e459_book_leave_one_out/results.md) |
+| [e459_book_leave_one_out_b2](#e459_book_leave_one_out_b2) | [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행 | `TBD` (2026-12-10 04:35 KST) | 진행 중 | TBD |
 
 ---
 
@@ -7355,3 +7356,36 @@ N : 9(마스크별 1회), Holm m=9. 마스크들이 서로 겹쳐 유효 시험 
 - 사전등록 커밋: 이 커밋
 - `code_commit`: `experiments/e459_book_leave_one_out/driver.py` sha256은 `result.json`의 `code_sha256`
 - 실행 결과와 자기검정 값은 `experiments/e459_book_leave_one_out/results.md`에 적는다.
+
+## e459_book_leave_one_out_b2 — [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행
+
+- 작성: 2026-12-10 04:35 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋: `experiments/e459_book_leave_one_out/driver.py`, sha256은 `result.json`의 `code_sha256`
+- 이 절은 사후 기록이다. 아래 "노출된 것" 참고
+
+### 0. 다섯 줄 (e459 `052cd50`과 같은 값)
+
+가설 : A9 현금형 북의 마스크 9개는 각각 나머지 8개가 이미 잡은 날을 빼고도 연 복리 수익을 0.20%p 넘게 올린다.
+
+발동 정의 : f_k = (CAGR(A9) − CAGR(A9∖{k}))·100, %p. A9 = 9개 마스크 합집합일 1배·나머지 무위험 단기금리, 진입당 왕복 2bp. 1928-01-03~2026-10-22, 수익일 24,819.
+
+판정 : 마스크별로 f_k ≥ 0.20%p ∧ p_holm < .05 ∧ 반쪽 둘 다 > 0이면 "기여 있음". f_k ≤ 0.05%p ∧ p_boot ≥ .05 ∧ MDE_k ≤ 0.20%p이면 "기여 없음". 나머지 "판별 불가".
+
+N : 9, Holm m=9. 겹침 때문에 DSR은 안 쓰고 부트스트랩 p와 반쪽으로 판정한다.
+
+특이사항 : 첫 실행에서 자기검정 (d)가 실패했고, 원인은 문턱이 아니라 내 구현이다. 위약 북의 비교 기준선을 `CAGR(placebo) − CAGR(A9)`로 잡아 f와 반대 방향을 쟀다.
+
+### 1~6. e459 §1~§6과 같다
+
+가설·검정 방법·δ*·표본·비용·Holm·반쪽 날짜·합격 기준·버릴 변형은 `052cd50` 그대로다. 바뀐 것은 §7 (d)의 비교 기준선 하나다.
+
+### 7. 자기검정 (고친 것 하나)
+
+- (d') 위약: 마스크 k의 빼기 북에, 마스크 밖 날에서 고유일 수만큼 무작위로 뽑은 날을 더한 북을 200회 만들어 `f_plac = CAGR(placebo) − CAGR(A9∖{k})`를 계산하고, `f_plac ≥ f_k`인 비율을 적는다. f_k ≥ 0.20%p인 마스크는 그 비율이 .10 이하여야 한다(판정에는 안 씀).
+- (a)~(c), (e)~(g)는 `052cd50`과 같다.
+
+### 8. 실행 기록
+
+- 사전등록 커밋: 이 커밋(사후 기록). 원 사전등록은 `052cd50`(2026-12-10 04:20 KST)
+- 노출된 것: 첫 실행 `run_out.txt`(= `run_out_b1.txt`)에 9개 마스크의 f·p·Holm·반쪽과 판정이 다 찍혔고, 그 출력의 자기검정 (d)가 실패로 나온 것을 보고 이 절을 썼다. 판정이 걸린 항목((a)(b)(c)(e)(f)(g))은 그 출력에서 이미 통과였고, 문턱·표본·판정식은 하나도 바꾸지 않았다. 고친 것은 (d)의 비교 기준선 하나이고, (d)는 사전등록 §4 "판정에는 안 씀"이므로 등급에 영향이 없다.
