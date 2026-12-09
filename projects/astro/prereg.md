@@ -108,7 +108,7 @@
 | [e454_phpre_spy_intraday_b2](#e454_phpre_spy_intraday_b2) | e454 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `2cb765d` (2026-12-10 03:20 KST) | 완료 (둘 다 판별 불가) | [results.md](experiments/e454_phpre_spy_intraday_b2/results.md) |
 | [e455_buyback_blackout](#e455_buyback_blackout) | 분기 실적 블랙아웃 구간의 S&P 수익 열세 | `6113936` (2026-12-10 11:05 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e455_buyback_blackout/results.md) |
 | [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `6113936` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
-| [e456_intl_local_phpre](#e456_intl_local_phpre) | 국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과 | `TBD` | 진행 중 | TBD |
+| [e456_intl_local_phpre](#e456_intl_local_phpre) | 국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과 | `678eb81` (2026-12-10 03:10 KST) | 완료 (있음, +12.85bp) | [results.md](experiments/e456_intl_local_phpre/results.md) |
 
 ---
 
@@ -6990,10 +6990,11 @@ N : 2(LOC 주, USC 보조), Holm m=2. 지수들이 같은 날 함께 움직여 �
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: TBD
-- `code_commit`: TBD
-- `data_hashes`: TBD
-- 시드 확인: TBD
-- 자기검정: TBD
-- 판정: TBD
+- 사전등록 커밋: `678eb81` (2026-12-10 03:10 KST)
+- `code_commit`: `driver.py` sha256 `62b3a4750a302e98ab391a8f6d1ad38d5fe39f5e4e6071122e383907e9b7a841`
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `global_index_bundle_20261022` 트리 `5dc8b88a…`
+- 시드 확인: 456001(부트스트랩)·456002(순열)·456003(주입)·456004(시드 교체), 사전등록과 양방향 일치
+- 자기검정: 7항목 전부 통과(PH_PRE 575일 일치, 무리 분할 5,381+132,076=137,457, 검출률 2.65~7.67회/년, 주입 p .0001, 위약 .005, 시드 교체 유의 여부 같음, 재실행 f 차 0)
+- 판정: **있음**. LOC f +12.854bp, p_holm .00995, MDE 8.864bp, 반쪽 +25.56/+0.62. USC +11.386bp(p_holm .00995)로 e334 PH_INTL +11.36bp 재현. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: `us` 마스크를 `np.datetime64` 대 `datetime.date`로 비교해 USC 무리가 비던 버그, `gap >= 2`로 정상 주말까지 마스크에 넣던 §5 판본 구현. 정의·문턱·표본은 안 바꿨다
 - `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀

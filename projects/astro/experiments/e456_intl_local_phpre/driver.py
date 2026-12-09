@@ -46,11 +46,12 @@ def load_ph():
     E = imp("e364d", E364 / "driver.py")
     dates, r, masks, sha = E.build()
     ph = masks["PH_PRE"]
-    dn = pd.to_datetime(dates)
-    return set(dn[ph].date), int(ph.sum()), sha
+    dn = (pd.to_datetime(dates, unit="D") if np.issubdtype(np.asarray(dates).dtype, np.integer)
+          else pd.to_datetime(dates))
+    return set(str(x) for x in dn[ph].date), int(ph.sum()), sha
 
 
-def load_index(sym, gap_lo=GAP_LO, gap_hi=GAP_HI):
+def load_index(sym, gap_lo=GAP_LO, gap_hi=GAP_HI, single=False):
     df = pd.read_csv(RAW / f"{sym}.csv", parse_dates=["Date"])[["Date", "Close"]]
     df = df.dropna().sort_values("Date").drop_duplicates("Date")
     df = df[(df["Date"] >= START) & (df["Date"] <= END)]
@@ -69,6 +70,8 @@ def load_index(sym, gap_lo=GAP_LO, gap_hi=GAP_HI):
         r[1:][step > gap_hi] = np.nan
     loc = np.zeros(n, bool)         # loc[t] = t 다음 폐장
     loc[:-1] = (gap[:-1] >= gap_lo) & (gap[:-1] <= gap_hi)
+    if single:
+        loc[:-1] |= gap[:-1] == 2
     return d, r, ok, loc
 
 
@@ -114,13 +117,13 @@ def rho1(v):
     return float(np.dot(x[1:], x[:-1]) / np.dot(x, x))
 
 
-def build_panel(gap_lo=GAP_LO, gap_hi=GAP_HI):
+def build_panel(gap_lo=GAP_LO, gap_hi=GAP_HI, single=False):
     ph_dates, ph_n, sha = load_ph()
     rows = []
     info = []
     for sym in SYMS:
-        d, r, ok, loc = load_index(sym, gap_lo, gap_hi)
-        us = np.array([x in ph_dates for x in d], bool)
+        d, r, ok, loc = load_index(sym, gap_lo, gap_hi, single)
+        us = np.array([str(x) in ph_dates for x in d], bool)
         yrs = (d[-1] - d[0]).astype(int) / 365.25
         clos = int(loc.sum())
         rate = clos / yrs
@@ -179,6 +182,10 @@ def judge_group(z, sel, seed, block=BLOCK):
     v = z["d"].values[sel.values]
     h1 = float(v[m].mean()) if m.any() else None
     h2 = float(v[~m].mean()) if (~m).any() else None
+    if len(v) < 2:
+        return dict(n=int(N.sum()), n_dates=int((N > 0).sum()), f=f, se_boot=float("nan"),
+                    mde=float("nan"), p_boot=1.0, h1=h1, h2=h2, h1_n=int(m.sum()), h2_n=int((~m).sum()),
+                    rho1=float("nan"), se_ratio=float("nan"), t_iid=float("nan"), fs=fs, dates=dates)
     dm = pd.Series(v).groupby(z["date"].values[sel.values]).mean().sort_index()
     dv = dm.values
     se_iid = float(dv.std(ddof=1) / np.sqrt(len(dv)))
@@ -207,6 +214,8 @@ def perm_p(z, sel_mask, n_sel, seed):
             pick = rng.choice(len(idxs), size=k, replace=False)
             tot += dv[pick].sum()
             cnt += k
+        if cnt == 0:
+            continue
         if abs(tot / cnt) >= obs:
             hit += 1
     return float((1 + hit) / (B_PERM + 1))

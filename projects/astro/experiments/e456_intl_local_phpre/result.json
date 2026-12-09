@@ -1,0 +1,294 @@
+{
+ "exp": "e456_intl_local_phpre",
+ "title": "국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과",
+ "sample": {
+  "start": "1980-01-02",
+  "end": "2026-10-22",
+  "indices": 15,
+  "excluded": []
+ },
+ "dstar": 8.0,
+ "block": 21,
+ "B": 10000,
+ "seeds": [
+  456001,
+  456002,
+  456003,
+  456004
+ ],
+ "ph_n": 575,
+ "judge": "있음",
+ "LOC": {
+  "n": 1935,
+  "n_dates": 1258,
+  "f": 12.853851955256852,
+  "se_boot": 3.1657052117706637,
+  "mde": 8.863974592957858,
+  "p_boot": 9.999000099990002e-05,
+  "h1": 25.564216323380244,
+  "h2": 0.6204485218399232,
+  "h1_n": 949,
+  "h2_n": 986,
+  "rho1": 0.1391585400312675,
+  "se_ratio": 1.1123173215814544,
+  "t_iid": 4.328147892463004,
+  "p_perm": 0.004975124378109453,
+  "p_main": 0.004975124378109453,
+  "p_holm": 0.009950248756218905
+ },
+ "USC": {
+  "n": 2476,
+  "n_dates": 285,
+  "f": 11.38576684438547,
+  "se_boot": 4.447714439019616,
+  "mde": 12.453600429254923,
+  "p_boot": 0.0059994000599940004,
+  "h1": 15.020568881348627,
+  "h2": 8.383570471672538,
+  "h1_n": 1120,
+  "h2_n": 1356,
+  "rho1": -0.00920230883881228,
+  "se_ratio": 1.088860799524708,
+  "t_iid": 4.271799595777828,
+  "p_perm": 0.004975124378109453,
+  "p_main": 0.0059994000599940004,
+  "p_holm": 0.009950248756218905
+ },
+ "us_calendar_all_ph_f": 13.758634186349191,
+ "groups": {
+  "LOC": {
+   "n": 1935,
+   "f": 12.853851955256854,
+   "sd": 130.6386506915965,
+   "n_dates": 1258
+  },
+  "USC": {
+   "n": 2476,
+   "f": 11.385766844385472,
+   "sd": 132.62540894131905,
+   "n_dates": 285
+  },
+  "BOTH": {
+   "n": 970,
+   "f": 19.815561545835962,
+   "sd": 89.49249814784137,
+   "n_dates": 220
+  },
+  "USC_ALL": {
+   "n": 3446,
+   "f": 13.758634186349191,
+   "sd": 122.08180685340602,
+   "n_dates": 298
+  },
+  "LOC_ALL": {
+   "n": 2905,
+   "f": 15.17841591493387,
+   "sd": 118.5287347493949,
+   "n_dates": 1478
+  }
+ },
+ "info": [
+  {
+   "sym": "aex",
+   "n": 8683,
+   "start": "1992-10-12",
+   "end": "2026-10-22",
+   "years": 34.0,
+   "closures": 90,
+   "closures_per_year": 2.65,
+   "valid": true
+  },
+  {
+   "sym": "axjo",
+   "n": 8574,
+   "start": "1992-11-23",
+   "end": "2026-10-22",
+   "years": 33.9,
+   "closures": 148,
+   "closures_per_year": 4.36,
+   "valid": true
+  },
+  {
+   "sym": "bsesn",
+   "n": 7219,
+   "start": "1997-07-01",
+   "end": "2026-10-22",
+   "years": 29.3,
+   "closures": 184,
+   "closures_per_year": 6.28,
+   "valid": true
+  },
+  {
+   "sym": "bvsp",
+   "n": 8295,
+   "start": "1993-04-27",
+   "end": "2026-10-22",
+   "years": 33.5,
+   "closures": 182,
+   "closures_per_year": 5.44,
+   "valid": true
+  },
+  {
+   "sym": "fchi",
+   "n": 9307,
+   "start": "1990-03-01",
+   "end": "2026-10-22",
+   "years": 36.6,
+   "closures": 124,
+   "closures_per_year": 3.38,
+   "valid": true
+  },
+  {
+   "sym": "gdaxi",
+   "n": 9815,
+   "start": "1987-12-30",
+   "end": "2026-10-22",
+   "years": 38.8,
+   "closures": 138,
+   "closures_per_year": 3.56,
+   "valid": true
+  },
+  {
+   "sym": "gsptse",
+   "n": 11753,
+   "start": "1980-01-02",
+   "end": "2026-10-22",
+   "years": 46.8,
+   "closures": 350,
+   "closures_per_year": 7.48,
+   "valid": true
+  },
+  {
+   "sym": "hsi",
+   "n": 9823,
+   "start": "1986-12-31",
+   "end": "2026-10-22",
+   "years": 39.8,
+   "closures": 266,
+   "closures_per_year": 6.68,
+   "valid": true
+  },
+  {
+   "sym": "ibex",
+   "n": 8434,
+   "start": "1993-07-12",
+   "end": "2026-10-22",
+   "years": 33.3,
+   "closures": 114,
+   "closures_per_year": 3.43,
+   "valid": true
+  },
+  {
+   "sym": "ks11",
+   "n": 7347,
+   "start": "1996-12-11",
+   "end": "2026-10-22",
+   "years": 29.9,
+   "closures": 177,
+   "closures_per_year": 5.93,
+   "valid": true
+  },
+  {
+   "sym": "ssmi",
+   "n": 9027,
+   "start": "1990-11-09",
+   "end": "2026-10-22",
+   "years": 36.0,
+   "closures": 166,
+   "closures_per_year": 4.62,
+   "valid": true
+  },
+  {
+   "sym": "sti",
+   "n": 9701,
+   "start": "1987-12-28",
+   "end": "2026-10-22",
+   "years": 38.8,
+   "closures": 226,
+   "closures_per_year": 5.82,
+   "valid": true
+  },
+  {
+   "sym": "twii",
+   "n": 7160,
+   "start": "1997-07-02",
+   "end": "2026-10-22",
+   "years": 29.3,
+   "closures": 154,
+   "closures_per_year": 5.25,
+   "valid": true
+  },
+  {
+   "sym": "ftse",
+   "n": 10813,
+   "start": "1984-01-03",
+   "end": "2026-10-22",
+   "years": 42.8,
+   "closures": 228,
+   "closures_per_year": 5.33,
+   "valid": true
+  },
+  {
+   "sym": "n225",
+   "n": 11506,
+   "start": "1980-01-04",
+   "end": "2026-10-22",
+   "years": 46.8,
+   "closures": 359,
+   "closures_per_year": 7.67,
+   "valid": true
+  }
+ ],
+ "selftest": {
+  "a_ph_n": {
+   "ok": true,
+   "n": 575
+  },
+  "b_partition": {
+   "ok": true,
+   "parts": 5381,
+   "base": 132076,
+   "all": 137457
+  },
+  "c_closures": {
+   "ok": true,
+   "bad": [],
+   "rates": {
+    "aex": 2.65,
+    "axjo": 4.36,
+    "bsesn": 6.28,
+    "bvsp": 5.44,
+    "fchi": 3.38,
+    "gdaxi": 3.56,
+    "gsptse": 7.48,
+    "hsi": 6.68,
+    "ibex": 3.43,
+    "ks11": 5.93,
+    "ssmi": 4.62,
+    "sti": 5.82,
+    "twii": 5.25,
+    "ftse": 5.33,
+    "n225": 7.67
+   }
+  },
+  "d_inject": {
+   "ok": true,
+   "p": 0.0001,
+   "f": 20.854
+  },
+  "e_perm": {
+   "ok": true,
+   "p_perm": 0.005
+  },
+  "f_seed": {
+   "ok": true,
+   "p": 9.999000099990002e-05
+  },
+  "g_det": {
+   "ok": true,
+   "f": 12.853851955256852
+  }
+ },
+ "selftest_ok": true,
+ "code_sha256": "62b3a4750a302e98ab391a8f6d1ad38d5fe39f5e4e6071122e383907e9b7a841"
+}
