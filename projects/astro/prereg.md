@@ -103,7 +103,7 @@
 | [e449_phpre_composition](#e449_phpre_composition) | e449 휴장 전일을 정규 연례 휴장과 비정규 폐장으로 가르기 | `c69f647` (2026-12-10 01:52) | 완료 (채택) | [results.md](experiments/e449_phpre_composition/results.md) |
 | [e450_phpre_yields](#e450_phpre_yields) | e450 휴장 전일 효과가 10년 국채 금리에도 나타나는가 | `ff21ab5` (2026-12-10 02:10) | 완료 (주식 고유 — f −0.399bp, MDE 0.894) | [results.md](experiments/e450_phpre_yields/results.md) |
 | [e451_phpre_night_day](#e451_phpre_night_day) | e451 휴장 전일 효과가 밤 갭에 실렸는가 장중에 실렸는가 | `3971817` (2026-12-10 02:24) | 접음 (자기검정 2항목) | [results.md](experiments/e451_phpre_night_day/results.md) |
-| [e452_phpre_night_day_b2](#e452_phpre_night_day_b2) | e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | (이 절 커밋) | 실행 전 | [results.md](experiments/e452_phpre_night_day_b2/results.md) |
+| [e452_phpre_night_day_b2](#e452_phpre_night_day_b2) | e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `d9e95b7` (2026-12-10 02:36) | 완료 (밤 갭 배제, 장중 88.9%) | [results.md](experiments/e452_phpre_night_day_b2/results.md) |
 
 ---
 
@@ -6638,4 +6638,10 @@ N : 2. 밤 1 + 장중 1, Holm m=2. e451과 같다.
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (이 절 커밋에서 채운다)
+- 사전등록 커밋: `d9e95b7` (2026-12-10 02:36 KST)
+- `code_commit`: `driver.py` sha256 `81c9f36a69ab3355dee28ec68acb12cfb541bd95171001ef62bca8ba563cf9fe`
+- `data_hashes`: S&P A1 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 452001·452002·452003
+- 자기검정: 여덟 항목 전부 통과(위약 유의율 0.050, 주입 +10bp에 t 11.24). 코드 수정 이력 0건(파일 복사 뒤 시드·검사 항목만 교체)
+- 판정: 밤 실리지 않음(f +1.34, MDE 2.83 ≤ 5), 장중 실리지 않음(f +10.71 < δ* 20, MDE 12.32). 장중이 총효과의 88.9%
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
