@@ -126,7 +126,7 @@
 | [q124_com_trend_mix](#q124_com_trend_mix) | 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3) | `22130e4` (2026-12-09 23:57 KST) | 완료 (미달) | [results.md](experiments/q124_com_trend_mix/results.md) |
 | [q125_ml_forecast](#q125_ml_forecast) | 워크포워드 ML 예측으로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=3) | `c6b7bba` (2026-12-10 01:20 KST) | 완료 (미달) | [results.md](experiments/q125_ml_forecast/results.md) |
 | [q126_intl_equity_tsmom](#q126_intl_equity_tsmom) | TSMOM 유니버스에 선진국 주식(EFA)을 더하면 LB1의 Calmar가 오르는가 (N=1) | `bc9b70c` (2026-12-10 01:38 KST) | 완료 (미달) | [results.md](experiments/q126_intl_equity_tsmom/results.md) |
-| [q127_country_xs_mom](#q127_country_xs_mom) | 국가 ETF 19종 단면 모멘텀(달러중립) 슬리브를 LB1에 섞으면 Calmar가 오르는가 (N=3) | `510c932` (2026-12-10 01:58 KST) | 완료 (미달) | [results.md](experiments/q127_country_xs_mom/results.md) |
+| [q127_country_xs_mom](#q127_country_xs_mom) | 국가 ETF 19종 단면 모멘텀(달러중립) 슬리브를 LB1에 섞으면 Calmar가 오르는가 (N=3) | `df0974a` (2026-12-10 01:58 KST) | 완료 (미달) | [results.md](experiments/q127_country_xs_mom/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -6451,8 +6451,8 @@ N = 3. 세 칸은 같은 신호에 자본 배분만 다른 판이라 유효 시�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `510c932` (2026-12-10 01:58 KST)
-- `code_commit`: `510c932` 이후 이번 커밋(실행 코드 `experiments/_harness/q127_country_xs_mom/run.py`)
+- 사전등록 커밋: `df0974a` (2026-12-10 01:58 KST)
+- `code_commit`: `df0974a` 이후 이번 커밋(실행 코드 `experiments/_harness/q127_country_xs_mom/run.py`)
 - `data_hashes`: `data/raw/country_etf_20261210/hashes.csv` 19줄(EWG `ca7fef72`, EWJ `3b2782be`, EWY `d04073b5`, EWZ `663eb18a` 등)
 - 시드 확인(사전등록과 양방향 일치): 20261210 확인
 - `env`: Linux, `uv run --with pandas --with numpy`, pandas 3.1.2, numpy 2.5.5, 엔진 `c0_lib`·`equity_daily.load_q54`·`sleeves`, LLM 미사용

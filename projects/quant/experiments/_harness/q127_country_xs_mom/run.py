@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """q127 — 국가 ETF 19종 단면 모멘텀(달러중립) 슬리브를 LB1에 섞으면 Calmar가 오르는가.
 
-사전등록: projects/quant/prereg.md §q127_country_xs_mom (커밋 510c932).
+사전등록: projects/quant/prereg.md §q127_country_xs_mom (커밋 df0974a).
 기준 LB1 = (C0/2 + T'/2) x 1.64, T' = T-bill + k(T - T-bill), 5자산 TSMOM (q126과 같은 엔진).
 슬리브 = 19개 국가 ETF 12개월 초과수익 단면 z -> clip(z,-2,2) -> 달러중립화 -> 총노출 1 -> 변동성목표 10%.
 칸 = (1-c) LB1 + c 슬리브, c in {0.20, 0.35, 0.50}. 월 리밸런스, 5bp.

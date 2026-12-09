@@ -1,6 +1,6 @@
 # q127 — 국가 ETF 단면 모멘텀 슬리브를 LB1에 섞으면 Calmar가 오르는가
 
-2026-12-10. 사전등록 `projects/quant/prereg.md §q127_country_xs_mom`(`510c932`). 코드 `experiments/_harness/q127_country_xs_mom/run.py`. 판정 창 2004-01-02~2026-11-27(5,763거래일, 끝 2026-11-27), MOC 집행, 혼합 회전 5bp·슬리브 회전 5bp, 공매도 차입 50bp/yr, 배율 1.64 고정.
+2026-12-10. 사전등록 `projects/quant/prereg.md §q127_country_xs_mom`(`df0974a`). 코드 `experiments/_harness/q127_country_xs_mom/run.py`. 판정 창 2004-01-02~2026-11-27(5,763거래일, 끝 2026-11-27), MOC 집행, 혼합 회전 5bp·슬리브 회전 5bp, 공매도 차입 50bp/yr, 배율 1.64 고정.
 
 ## 1. 결론
 
