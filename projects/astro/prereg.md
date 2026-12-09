@@ -102,7 +102,8 @@
 | [e448_fomc_offset_profile](#e448_fomc_offset_profile) | FOMC 전후 11일 오프셋 프로파일 — 드리프트가 PRE2 하루인가 지역인가 | `24f73cb` (2026-12-10 01:40 KST) | 완료 (닫음 — PRE2가 최대 아님, D0 +10.83bp) | [results.md](experiments/e448_fomc_offset_profile/results.md) |
 | [e449_phpre_composition](#e449_phpre_composition) | e449 휴장 전일을 정규 연례 휴장과 비정규 폐장으로 가르기 | `c69f647` (2026-12-10 01:52) | 완료 (채택) | [results.md](experiments/e449_phpre_composition/results.md) |
 | [e450_phpre_yields](#e450_phpre_yields) | e450 휴장 전일 효과가 10년 국채 금리에도 나타나는가 | `ff21ab5` (2026-12-10 02:10) | 완료 (주식 고유 — f −0.399bp, MDE 0.894) | [results.md](experiments/e450_phpre_yields/results.md) |
-| [e451_phpre_night_day](#e451_phpre_night_day) | e451 휴장 전일 효과가 밤 갭에 실렸는가 장중에 실렸는가 | (이 절 커밋) | 실행 전 | [results.md](experiments/e451_phpre_night_day/results.md) |
+| [e451_phpre_night_day](#e451_phpre_night_day) | e451 휴장 전일 효과가 밤 갭에 실렸는가 장중에 실렸는가 | `3971817` (2026-12-10 02:24) | 접음 (자기검정 2항목) | [results.md](experiments/e451_phpre_night_day/results.md) |
+| [e452_phpre_night_day_b2](#e452_phpre_night_day_b2) | e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | (이 절 커밋) | 실행 전 | [results.md](experiments/e452_phpre_night_day_b2/results.md) |
 
 ---
 
@@ -6564,6 +6565,75 @@ N : 2. 밤 성분 1 + 장중 성분 1. Holm은 이 둘에만 걸어 m=2이고, �
 - 1970년 이전을 채워 넣지 않는다. 시가가 종가와 같은 행을 시가로 쓰지 않는다.
 - 반쪽 날짜·δ*·MDE 계수를 결과 뒤에 바꾸지 않는다.
 - 다른 마스크(TOM·SANTA·FOMC)에 같은 분해를 덧붙이지 않는다. 필요하면 다음 실험으로 사전등록한다.
+- 사후에 절을 더하지 않는다.
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `3971817` (2026-12-10 02:24 KST)
+- `code_commit`: `driver.py` sha256 `fc78a9c07e119fa7b03c8a532f631e88f407cbbc6b04b8a62e3d551037a638d7`
+- `data_hashes`: S&P A1 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 451001·451002·451003
+- 자기검정: 여덟 항목 중 여섯 통과, 둘 실패(`n_days_14323` 실측 14,324, `placebo_rate_3_8pct` 0.020). §3에 따라 **접음**, 판정 없음. 코드 수정 이력 3건(부트스트랩 벡터화, 죽은 줄 삭제, JSON bool 변환) 모두 결과를 적기 전
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
+
+## e452_phpre_night_day_b2 — e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로)
+
+- 작성: 2026-12-10 02:36 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋(이 저장소, 실행에 쓸 해시): 이 절을 커밋한 다음 커밋에 `experiments/e452_phpre_night_day_b2/driver.py`를 넣고, 실행 시 그 파일의 sha256을 result.json에 적는다.
+- 자료 항목: `sp500_yahoo_1d_20261022` (`f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`), Open·Close. 새 자료 없음
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 0. 다섯 줄
+
+가설 : e143 휴장 전일 양(+) 효과는 장중(당일 시가→종가) 세션에 실리고, 밤 갭(전일 종가→당일 시가) 성분은 δ* 아래다. (e451과 같은 문장)
+
+발동 정의 : f_N = mean(x^N | PH_PRE) − mean(x^N | PH_PRE 아님), f_D는 같은 식을 x^D에 적용. x^N_t = ln(Open_t/Close_{t−1}), x^D_t = ln(Close_t/Open_t), bp. PH_PRE는 e354 정의(e364 `build()` 경유). 표본 1970-01-02~2026-10-22, 수익일 14,324일(PH_PRE 352일). 연속값 f는 성분마다 하나씩.
+
+판정 : δ*_N = 5.0bp, δ*_D = 20.0bp (e451과 같은 값, 안 내렸다). 두 f에 Holm(m=2), p_main < .05이면서 f > +δ*이고 반쪽(1998-01-01) 두 구간 모두 양수인 성분을 "실렸다"로 적는다. f_D만 통과하면 "장중", f_N만 통과하면 "밤 갭", 둘 다 통과하면 "양쪽", 둘 다 미달이면 MDE ≤ δ*인 성분만 "실리지 않음"으로 적고 MDE > δ*인 성분은 판별 불가다. 등급은 바꾸지 않는다.
+
+N : 2. 밤 1 + 장중 1, Holm m=2. e451과 같다.
+
+특이사항 : e451이 자기검정 2항목(`n_days` 관례 1일 차, 위약 띠 3~8%)에서 접혔다. 이번에 고친 것은 그 두 항목뿐이고 가설·δ*·표본 절단·반쪽·마스크·시드 계열(452로 교체) 외에는 e451 그대로다. 위약 띠는 200회·유의수준 .05에서 기대 10회, 포아송 95% 구간 4~17회에 맞춰 1.5~9.5%로 넓혔다(관측값을 보고 정한 것이 아니라 이항 계산으로 정했다). δ*_D 20bp가 1970년 이후 총효과 12bp보다 커서 장중이 "실렸다"로 판정될 수 없는 격자라는 점은 e451 results.md §3에 적어 두었다. 문턱은 결과 뒤에도 안 낮춘다.
+
+### 1. 자료
+
+- `data/raw/sp500_yahoo_1d_20261022.csv`(Yahoo ^GSPC, 1927-12-30~2026-10-22). 시가·종가 둘 다 양수인 행만 쓴다.
+- 새 자료 없음.
+
+### 2. 계산
+
+- e451 driver와 같은 식. 시드만 452001(부트스트랩)·452002(자기검정)·452003(순열)로 바꾼다.
+- p_boot는 날짜 블록 63일, B=10,000, 단측(H0: f ≤ 0). p_perm은 같은 일수 무작위 추출 10,000회, 단측. p_main = max(둘).
+- t는 iid와 HAC(영향함수, L=30) 둘 다 적고 D-0048 문턱이면 HAC로 판정한다. MDE = 2.8 · SE_iid.
+- 반쪽 1998-01-01.
+
+### 3. 자기검정
+
+- 표본 14,324일, PH_PRE 352일(e451 실측과 같은 정의).
+- x^N + x^D = ln(Close_t/Close_{t−1})가 1e-9 안에서 성립.
+- f_N + f_D가 총수익 차이 f에 0.01bp 안에서 일치.
+- 같은 계산을 두 번 돌려 f·p 동일.
+- PH_PRE의 x^N에 +10bp 주입을 검출(t > 3).
+- 무작위 352일 200회 위약에서 iid t 유의율이 1.5~9.5%.
+- 시드 452002에서 주 p의 유의 여부가 같음.
+
+### 4. 판정 규칙
+
+§0 그대로. 결과 뒤에 δ*·표본 절단·반쪽·마스크·자기검정 띠를 바꾸지 않는다. 새 후보를 만들지 않고 등급을 바꾸지 않는다.
+
+### 5. 결과
+
+결과는 `experiments/e452_phpre_night_day_b2/results.md`에 적는다. 이 칸은 채우지 않는다(규칙 5 위반 방지).
+
+### 6. 재현
+
+`cd projects/astro/experiments/e452_phpre_night_day_b2 && /home/rakazo/venv/bin/python driver.py`
+
+### 7. 하지 않는 것
+
+- δ*_D를 20bp에서 내리지 않는다. 장중 성분의 등급을 올리려고 문턱을 고치지 않는다.
+- 1970년 이전을 채우지 않는다. 다른 마스크에 같은 분해를 덧붙이지 않는다.
 - 사후에 절을 더하지 않는다.
 
 ### 8. 실행 기록
