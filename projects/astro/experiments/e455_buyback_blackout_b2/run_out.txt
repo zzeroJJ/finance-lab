@@ -1,0 +1,13 @@
+sha f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b
+BLK1 n=4511 f=-1.906 se=1.974 mde=5.528 p_main=0.3028 p_boot=0.3028 p_perm=0.2500 holm=0.3028 t_hac=-1.01 half=-1.61/-2.19 -> 판별 불가
+BLK2 n=3960 f=7.195 se=2.101 mde=5.883 p_main=0.0050 p_boot=0.0001 p_perm=0.0050 holm=0.0150 t_hac=3.50 half=11.35/3.13 -> 열세 아님
+BLK3 n=8471 f=3.031 se=1.607 mde=4.500 p_main=0.0428 p_boot=0.0428 p_perm=0.0200 holm=0.0856 t_hac=1.99 half=5.71/0.42 -> 차이 없음
+selftest_ok True
+   (a) BLK1이 정의(3·6·9·12월 15일 이후 거래일)와 일치 True
+   (b) BLK2 달별 n 10 True
+   (c) BLK1·BLK2 겹침 0 True
+   (d) TOM f +11.64bp 재현 True
+   (e) 주입 3.5SE 검출 t>3 True
+   (f) 위약 유의율 1.5~9.5% True
+   (g) 재계산·시드 교체 일치 True
+sens {'BLK1': (4040, -2.96, 5.87), 'BLK2': (3150, 3.52, 6.59), 'BLK3': (7190, -0.06, 4.77)}

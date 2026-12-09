@@ -106,7 +106,8 @@
 | [e452_phpre_night_day_b2](#e452_phpre_night_day_b2) | e452 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `d9e95b7` (2026-12-10 02:36) | 완료 (밤 갭 배제, 장중 88.9%) | [results.md](experiments/e452_phpre_night_day_b2/results.md) |
 | [e453_phpre_spy_intraday](#e453_phpre_spy_intraday) | e453 휴장 전일 장중 효과가 실제 거래 가능한 SPY에서도 남는가 | `2220d20` (2026-12-10 02:45 KST) | 접음 (자기검정 2항목) | [results.md](experiments/e453_phpre_spy_intraday/results.md) |
 | [e454_phpre_spy_intraday_b2](#e454_phpre_spy_intraday_b2) | e454 자기검정 두 항목만 고친 재실행(가설·δ*·표본 그대로) | `2cb765d` (2026-12-10 03:20 KST) | 완료 (둘 다 판별 불가) | [results.md](experiments/e454_phpre_spy_intraday_b2/results.md) |
-| [e455_buyback_blackout](#e455_buyback_blackout) | 분기 실적 블랙아웃 구간의 S&P 수익 열세 | `________` (2026-12-10 11:05 KST) | 진행 중 | TBD |
+| [e455_buyback_blackout](#e455_buyback_blackout) | 분기 실적 블랙아웃 구간의 S&P 수익 열세 | `138b3bd` (2026-12-10 11:05 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e455_buyback_blackout/results.md) |
+| [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `138b3bd` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
 
 ---
 
@@ -6856,10 +6857,44 @@ N : 3. BLK1 1 + BLK2 1 + BLK3 1, Holm m=3. 세 시험은 같은 구간을 나눠
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인:
-- 자기검정:
-- 판정:
-- `env`:
+- 사전등록 커밋: `138b3bd` (2026-12-10 11:05 KST)
+- `code_commit`: `experiments/e455_buyback_blackout/driver.py` sha256 `9f97dea4ef9ff6c5a4b8c1f58a6d5519cd5dd23ef63b86ea8ce2b5db488a37c5` (전체 값은 `result.json`의 `code_sha256`)
+- `data_hashes`: SP500 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 455001(부트스트랩)·455002(순열)·455003(자기검정)
+- 자기검정: 7항목 중 6항목 통과, (a) 실패. (a) 기대값을 "달별 n 11~12"로 잡았는데 실측이 8~13(1968-06 수요일 휴장 8일, 1945-12 등 9일, 15일이 월요일인 달 13일)이라 통과 불가능한 문턱이었다. 마스크는 정의와 일치(4,511 = 4,511). 이 실행은 판정하지 않고, (a)만 항등 검사로 고친 재실행을 b2로 돌렸다.
+- 판정: 판정 없음(자기검정 (a) 실패). 숫자는 b2와 동일.
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
+
+## e455_buyback_blackout_b2 — [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행
+
+- 작성: 2026-12-10 11:35 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋(이 저장소): `experiments/e455_buyback_blackout_b2/driver.py`, sha256은 `result.json`의 `code_sha256`
+- 자료 항목: `sp500_yahoo_1d_20261022` (`f682bf06…`). 새 자료 없음
+- 이 문서를 결과 계산 전에 커밋했는가: 아니오. 이미 돌린 뒤에 쓴 사후 기록이다. 제목에 표시했다.
+
+### 0. 다섯 줄 (e455 §0과 같은 값)
+
+가설 : S&P 500 지수는 분기 실적 블랙아웃 구간에서 다른 날보다 낮은 수익을 낸다.
+
+발동 정의 : f = mean(r | BLK) − mean(r | BLK 아님), r은 일별 로그수익(bp). BLK1 = 3·6·9·12월 15일 이후~그 달 마지막 거래일(4,511일), BLK2 = 1·4·7·10월 첫 10거래일(3,960일), BLK3 = 합집합(8,471일). 표본 1928-01-03~2026-10-22, 24,819일.
+
+판정 : δ* = 5.0bp(음의 방향). f < −5.0bp, p_holm < .05, 반쪽(1977-01-01) 둘 다 음수면 "확인". 아니면 MDE ≤ 5.0bp일 때 "차이 없음", MDE > 5.0bp일 때 "판별 불가".
+
+N : 3(BLK1·BLK2·BLK3), Holm m=3. DSR은 안 쓴다.
+
+특이사항 : 첫 실행이 자기검정 (a)에서 접혔다. (a) 기대값을 "달별 n 11~12"로 잡은 것이 정의상 통과 불가능했다(실측 8~13). (a)만 정의와의 항등 검사로 바꿨고, 가설·δ*·표본·마스크·반쪽·시드·판정식은 손대지 않았다. 판정 숫자는 두 실행에서 소수 셋째 자리까지 같다. 사후에 문턱을 내리지 않았다.
+
+### 1~7
+
+e455 §1~§7과 같다. 바뀐 것은 §3의 (a) 항목 하나다.
+
+### 8. 실행 기록
+
+- 사전등록 커밋: `138b3bd` (e455 절, 2026-12-10 11:05 KST). 이 절은 사후 기록이다
+- `code_commit`: `experiments/e455_buyback_blackout_b2/driver.py` sha256 `c5ab760891847ed421fbd59eadc4aeaa9660ee6c4a576b298b727f2711233543`
+- `data_hashes`: SP500 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 455001·455002·455003
+- 자기검정: 7항목 전부 통과(정의 일치 4,511 = 4,511, TOM +11.6430bp 재현, 주입 검출, 위약 유의율 0.030)
+- 판정: BLK1 −1.906(MDE 5.528) 판별 불가, BLK2 +7.195(Holm .0150) 열세 아님, BLK3 +3.031(MDE 4.500, Holm .0856) 차이 없음. **가설 기각.** 등급 변경 0, 새 후보 0
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
