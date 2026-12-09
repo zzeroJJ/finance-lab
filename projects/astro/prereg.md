@@ -115,7 +115,7 @@
 | [e458_phpre_book_marginal_b3](#e458_phpre_book_marginal_b3) | [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행 | `15b1a19` (2026-12-10 04:09 KST) | 완료 (기여 있음 +0.588%p) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 | [e459_book_leave_one_out](#e459_book_leave_one_out) | A9 현금형 북에서 마스크 9개 각각의 한계 기여 | `052cd50` (2026-12-10 04:20 KST) | 완료 (자기검정 (d) 기준선 오류로 판정 없음) | [results.md](experiments/e459_book_leave_one_out/results.md) |
 | [e459_book_leave_one_out_b2](#e459_book_leave_one_out_b2) | [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행 | `7fc88de` (2026-12-10 04:35 KST) | 완료 (기여 있음 2 / 판별 불가 6 / 기여 없음 1) | [results.md](experiments/e459_book_leave_one_out/results.md) |
-| [e460_book_joint_masks](#e460_book_joint_masks) | A9 북에서 e459 판별 불가 마스크 6개의 공동 기여 | `SHA` (2026-12-10 04:50 KST) | 진행 중 | TBD |
+| [e460_book_joint_masks](#e460_book_joint_masks) | A9 북에서 e459 판별 불가 마스크 6개의 공동 기여 | `7bcf257` (2026-12-10 04:50 KST) | 완료 (기여 있음 +3.588%p) | [results.md](experiments/e460_book_joint_masks/results.md) |
 
 ---
 
@@ -7478,12 +7478,12 @@ N : 1, Holm m=1. δ* 1.20 = e459 개별 δ* 0.20 × 6, 기여 없음 상한 0.30
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 자기검정:
-- 판정:
-- 실행 중 고친 것:
+- 사전등록 커밋: `7bcf257` (2026-12-10 04:50 KST). 결과 커밋은 이 절 뒤에 붙는다
+- `code_commit`: `experiments/e460_book_joint_masks/driver.py` sha256 `53f6ec0ddf26…`(`result.json` `code_sha256`)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`. RF·TB3MS·FOMC 일정은 e365/e364 경유, 바이트 동일. rf 결측 0
+- 시드 확인(사전등록과 양방향 일치): 460001·460002·460003·460004, 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv`, numpy·pandas. LLM 안 씀
+- 자기검정: (a) 1,241+5,357=6,598 통과, (b) 1.78e-15, (c) 주입 f 82.611 p 0.0, (d) 위약 0/200, (e) 시드 교체 p 0.0 동일, (f) 차 0.0, (g) 6,598·1,241. 일곱 전부 통과
+- 판정: **기여 있음** f_J +3.588%p, p_boot <.0001, MDE 2.590, 반쪽 +2.976/+4.197, 1990~ +4.591. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: 문턱·표본·판정식·시드 없음. 색인 표의 사전등록 커밋 자리표시자만 실제 해시로 채웠다. 접은 실행 0
 
