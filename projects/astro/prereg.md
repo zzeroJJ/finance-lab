@@ -109,7 +109,7 @@
 | [e455_buyback_blackout](#e455_buyback_blackout) | 분기 실적 블랙아웃 구간의 S&P 수익 열세 | `6113936` (2026-12-10 11:05 KST) | 완료 (자기검정 (a) 실패로 판정 없음) | [results.md](experiments/e455_buyback_blackout/results.md) |
 | [e455_buyback_blackout_b2](#e455_buyback_blackout_b2) | [사후 기록] e455 자기검정 (a) 기대값만 고친 재실행 | `6113936` (2026-12-10 11:05 KST) | 완료 (가설 기각) | [results.md](experiments/e455_buyback_blackout_b2/results.md) |
 | [e456_intl_local_phpre](#e456_intl_local_phpre) | 국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과 | `678eb81` (2026-12-10 03:10 KST) | 완료 (있음, +12.85bp) | [results.md](experiments/e456_intl_local_phpre/results.md) |
-| [e457_phpre_djia_1885](#e457_phpre_djia_1885) | 휴장 전일 효과의 1885~1927년 다우 구간 | `e41e7fb` (2026-12-10 03:25 KST) | 진행 중 | TBD |
+| [e457_phpre_djia_1885](#e457_phpre_djia_1885) | 휴장 전일 효과의 1885~1927년 다우 구간 | `69071e9` (2026-12-10 03:25 KST) | 완료 (있음, +19.40bp) | [results.md](experiments/e457_phpre_djia_1885/results.md) |
 
 ---
 
@@ -7099,10 +7099,11 @@ N : 주 검정 1(1885~1927) + 보조 1(1928~1952), Holm m=2. 시험 격자는 �
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (실행 직후 채움)
-- `code_commit`: (실행 직후 채움)
-- `data_hashes`: (실행 직후 채움)
-- 시드 확인: (실행 직후 채움)
-- 자기검정: (실행 직후 채움)
-- 판정: (실행 직후 채움)
+- 사전등록 커밋: `69071e9` (2026-12-10 03:25 KST)
+- `code_commit`: `driver.py` sha256 `be3fc3210a26c8127cc69da4cd95f42cc6a347270af86e3c358dddd14444d087`
+- `data_hashes`: `dja` `8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa`(매니페스트 미등록), `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인: 457001(부트스트랩)·457002(순열/위약)·457003(주입)·457004(시드 교체), 사전등록과 양방향 일치
+- 자기검정: (a) 규칙 확인율 9개 1.00, GOODFRI .929, 전부 .90 이상. (b2) 독립 재구현 항등 대조 371 = 371, 연도 불일치 0(사전등록 (b)의 연 7~11회 띠는 기대값 오류라 b2로 대체). (c) 반쪽 항등 오차 0.0. (d) 주입 p .0001. (e) 위약 .00498. (f) 시드 교체 유의 여부 같음. (g) 재실행 f 차 0.0
+- 판정: **있음**. f +19.400bp, t_HAC 5.378, p_holm .00995, MDE 11.692bp, 반쪽 +22.529/+18.034(n 187/184), 관문 MOD2 +18.260. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: (a) 분모에 토요일 휴장을 넣어 규칙 여섯 개를 잘못 탈락시킨 첫 실행 버림(그 result.json 읽지 않음). 추수감사절을 '넷째 월요일'로 잘못 구현한 것 수정. 마스크·문턱·표본은 안 바꿨다
 - `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`. LLM 안 씀

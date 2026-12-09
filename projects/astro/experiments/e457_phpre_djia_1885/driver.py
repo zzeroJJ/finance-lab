@@ -60,6 +60,13 @@ def nth_mon(y, mo, n):
     return x + timedelta(7 * (n - 1))
 
 
+def nth_wd(y, mo, wd, n):
+    x = date(y, mo, 1)
+    while x.weekday() != wd:
+        x += timedelta(1)
+    return x + timedelta(7 * (n - 1))
+
+
 def last_mon(y, mo):
     x = date(y, mo + 1, 1) - timedelta(1)
     while x.weekday() != 0:
@@ -84,7 +91,7 @@ def rules_for(y):
             d -= timedelta(1)
         out.append(("THANKS", d))
     else:
-        out.append(("THANKS", nth_mon(y, 11, 4)))
+        out.append(("THANKS", nth_wd(y, 11, 3, 4)))
     if y <= 1970:
         out.append(("WASH", sun_shift(date(y, 2, 22))))
         out.append(("MEMORIAL", sun_shift(date(y, 5, 30))))
@@ -134,9 +141,11 @@ def build(ds, r, w0, w1):
         for hol in lst:
             if hol < lo or hol > hi:
                 continue
-            closure = hol - timedelta(1) if hol.weekday() == 5 else hol
-            if closure.weekday() == 6:
+            # 토요일 휴장은 금요일을 닫지 않는다(자료 확인: 1928~1952까지 금요일 전부 거래).
+            # 일요일 휴장은 sun_shift가 월요일로 옮겼다. 따라서 평일 휴장만 센다.
+            if hol.weekday() >= 5:
                 continue
+            closure = hol
             wk += 1
             i = bisect.bisect_left(ds, closure)
             if i < len(ds) and ds[i] == closure:
@@ -211,7 +220,9 @@ def gate_drops(ds, r, w0, w1):
 def window(ds, r, w0, w1):
     lo, hi = pd.Timestamp(w0).date(), pd.Timestamp(w1).date()
     eves, ev_rule, stat = build(ds, r, w0, w1)
-    eves = [i for i in eves if lo <= ds[i] <= hi]
+    keep = np.array([lo <= ds[i] <= hi for i in eves])
+    eves = [i for i, k in zip(eves, keep) if k]
+    ev_rule = ev_rule[keep]
     ev_set = set(eves)
     valid = [i for i in range(1, len(ds))
              if lo <= ds[i] <= hi and not np.isnan(r[i]) and abs(r[i]) <= RCLIP
@@ -288,7 +299,8 @@ def main():
         # (a) 문턱 미달 규칙은 결과 계산 전에 제외한다
         w = window(ds, r, w0, w1) if not drops[w0] else window_drop(ds, r, w0, w1, drops[w0])
         rec = {k: v for k, v in w.items() if k not in ("eves", "valid", "ev_rule")}
-        rec.update(halves(ds, r, w, HALF))
+        mid = HALF if tag == "NEW" else str(pd.Timestamp(w0) + (pd.Timestamp(w1) - pd.Timestamp(w0)) / 2)[:10]
+        rec.update(halves(ds, r, w, mid))
         pp = perm_p(r, w["eves"], [i for i in w["valid"] if i not in set(w["eves"])], w["f"], SEED2)
         rec.update(p_perm=pp, p_main=max(w["p_boot"], pp), start=w0, end=w1,
                    rules_dropped=drops[w0])
@@ -400,6 +412,36 @@ def sens():
     print(json.dumps(out, ensure_ascii=False, indent=1, default=str))
 
 
+def selftest2():
+    """(b) 대체: 정의에서 유도한 연도별 기대 수와 항등 대조(독립 구현)."""
+    ds, r, sha = load_dj()
+    idx = pd.DatetimeIndex([pd.Timestamp(x) for x in ds])
+    lo, hi = pd.Timestamp(NEW[0]).date(), pd.Timestamp(NEW[1]).date()
+    exp = {}
+    for y in range(lo.year, hi.year + 1):
+        for nm, hol in rules_for(y):
+            if hol < lo or hol > hi or hol.weekday() >= 5:
+                continue
+            if pd.Timestamp(hol) in idx:
+                continue  # 시장이 열렸다
+            j = idx.searchsorted(pd.Timestamp(hol)) - 1
+            eve = ds[j]
+            if (hol - eve).days > GAP_MAX:
+                continue
+            if np.isnan(r[j]) or abs(r[j]) > RCLIP:
+                continue
+            exp[eve.year] = exp.get(eve.year, 0) + 1
+    w = window(ds, r, *NEW)
+    obs = pd.Series([ds[i].year for i in w["eves"]]).value_counts().to_dict()
+    diff = {int(y): (int(exp[y]), int(obs.get(y, 0))) for y in exp if int(exp[y]) != int(obs.get(y, 0))}
+    out = dict(expected_per_year={int(k): int(v) for k, v in exp.items()},
+               total_expected=int(sum(exp.values())), total_observed=len(w["eves"]),
+               mismatches=diff, f=w["f"], n=w["n"])
+    (D / "selftest_b2.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
+    print(json.dumps({k: v for k, v in out.items() if k != "expected_per_year"},
+                     ensure_ascii=False, indent=1, default=str))
+
+
 if __name__ == "__main__":
     import sys
     cmd = sys.argv[1] if len(sys.argv) > 1 else "main"
@@ -407,5 +449,7 @@ if __name__ == "__main__":
         selftest()
     elif cmd == "sens":
         sens()
+    elif cmd == "selftest2":
+        selftest2()
     else:
         main()
