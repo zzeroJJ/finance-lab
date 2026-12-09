@@ -135,7 +135,7 @@
 | [q134_markov_turn](#q134_markov_turn) | C0 주식 노출을 2상태 마르코프 전환점 확률로 연속 축소하면 낙폭이 얕아지는가 (N=1) | `da1b2ab` (2026-12-10 03:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q134_markov_turn/results.md) |
 | [q135_recovery_state](#q135_recovery_state) | 4상태 마르코프(회복 국면 포함) 확률로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=2) | `02003bb` (2026-12-10 04:00 KST) | 완료 (미달) | [results.md](experiments/_harness/q135_recovery_state/results.md) |
 | [q136_score_smoothing](#q136_score_smoothing) | T 다리 부호 점수를 지수가중으로 평활하면 회전·휩쏘가 줄어 LB1의 Calmar가 오르는가 (N=2) | `0b2c7fc` (2026-12-10 04:30 KST) | 완료 (미달) | [results.md](experiments/_harness/q136_score_smoothing/results.md) |
-| [q137_fx_momentum](#q137_fx_momentum) | 주요 통화쌍 추세 슬리브를 LB1에 더하면 CAGR·MDD가 나아지는가 (N=2) | `TBD` (2026-12-10 04:55) | 진행 중 | TBD |
+| [q137_fx_momentum](#q137_fx_momentum) | 주요 통화쌍 추세 슬리브를 LB1에 더하면 CAGR·MDD가 나아지는가 (N=2) | `a462784` (2026-12-10 04:55) | 완료 (기각) | [results.md](experiments/_harness/q137_fx_momentum/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7173,4 +7173,8 @@ N = 2. 같은 슬리브의 자본 배분만 다른 판이라 서로 닮아 유�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- (실행 후 채움)
+- 2026-12-10 04:55 KST 작성·커밋 `a462784`. 코드 `experiments/_harness/q137_fx_momentum/run.py`.
+- 2026-12-10 05:2x KST 실행(2회 중 1차 폐기). 폐기 사유: k_FX 보정용 월 수익을 결정일 당일 가중으로 계산해 그 달에 적용한 미래정보 오류. 고친 뒤 일별-월별 집계 상관 0.999(수정 전 0.836). 규칙·문턱·창 불변.
+- 판정: 미달. 기준 LB1 15.48/−25.38/0.610, c 0.10 14.13/−23.49/0.601 (ΔCalmar −0.009, ΔMDD +1.89, ΔCAGR −1.35, p 0.175, 앞 −0.023·뒤 +0.038), c 0.20 12.75/−21.57/0.591 (−0.019, +3.81, −2.73, 0.202, −0.051·+0.043).
+- 원인: 슬리브 자체 CAGR −0.68%(변동성 8.8%, MDD −38.15%)로 이 창에서 통화 추세 수익이 없다. 상관은 C0 −0.003·LB1 0.101로 분산은 된다. 창 밖 1989~2003 같은 규칙 +4.06%/yr(판정 밖).
+- 통화 추세 슬리브 축을 닫는다. 창 끝은 2026-10-23(FRED H.10 종료).
