@@ -152,7 +152,7 @@
 | [q151_intramonth_exit](#q151_intramonth_exit) | 월중에 주가가 12개월 SMA를 이탈하면 그날 주식 노출을 연속으로 줄이고 월말에 되돌리면 LB1 Calmar가 오르는가 (N=1) | `2d966cd` (2026-12-10 08:12) | 완료 (미달, 월중 이탈 축 닫음) | [results.md](experiments/_harness/q151_intramonth_exit/results.md) |
 | [q152_equity_index_mix](#q152_equity_index_mix) | C0 주식 슬리브를 SPX 70 + 나스닥(또는 러셀2000) 30으로 바꾸면 CAGR이 올라 Calmar가 오르는가 (N=2) | `d91affc` (2026-12-10 08:26) | 완료 (미달, 지수 구성 축 닫음) | [results.md](experiments/_harness/q152_equity_index_mix/results.md) |
 | [q153_krw_hedge](#q153_krw_hedge) | 원화 투자자의 환헤지 비율(h 0.5·1.0)이 LB1의 원화 표시 Calmar·MDD를 개선하는가 (N=2) | `933e561` (2026-12-10 08:40) | 완료 (미달, 원화 환헤지 축 닫음) | [results.md](experiments/_harness/q153_krw_hedge/results.md) |
-| [q154_funding_spread](#q154_funding_spread) | LB1(1.64배)의 C0 대비 Calmar 우위는 조달 스프레드가 얼마까지 오르면 사라지는가 (손익분기 c*) | (커밋 후 채움) | 진행 | — |
+| [q154_funding_spread](#q154_funding_spread) | LB1(1.64배)의 C0 대비 Calmar 우위는 조달 스프레드가 얼마까지 오르면 사라지는가 (손익분기 c*) | `eb56195` (2026-12-10 08:56) | 완료 (미달, 조달 축 닫음) | [results.md](experiments/_harness/q154_funding_spread/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8263,4 +8263,11 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: (실행 직후 채움)
+- 사전등록 커밋: `eb56195` (2026-12-10 08:56 KST)
+- `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q154_funding_spread/run.py`
+- 시드 확인: 154, 블록 21일, B=2,000 — 사전등록과 일치
+- `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 거래비용 5bp. LLM 미사용.
+- 판정: **미달.** 조건 1 통과(c* 5.0%p ≥ 4.0), 조건 2 미달(부트스트랩 5% 분위 0.4%p < 2.5), 조건 3 통과(s 2.0에서 15.03 > 12.82, −25.61 ≥ −26.66). 사전등록 §3 문장대로 "조달 취약"으로 적고 조달 축을 닫는다.
+- 값: s 0.4 16.21/−25.32/0.640 · 2.0 15.03/−25.61/0.587 · 4.0 13.57/−25.97/0.523 · 6.0 12.13/−27.65/0.439 · 8.0 10.71/−29.40/0.364. C0 1배 5bp 12.82/−26.66/0.481. c* 부트스트랩 5% 0.4·중앙 2.78·95% 7.52, c*<2.5 45.9%·<4.0 66.5%. s 2.0의 ΔCalmar 5% −0.159·95% +0.217(양수 59.8%).
+- 자기검정: s 2.0이 q151 하네스 기준선과 일별 최대차 5e-9. 사전등록이 걸었던 q147 정본 15.17/−25.38과는 CAGR 14bp·MDD 23bp 다르다(q151 §8의 미해결 T 다리 조립 잔차). 문턱·격자·정의는 고치지 않았다.
+- 폐기 판본: s를 %p로 두고 /252만 나눈 첫 실행(조달이 하루 79bp, 전 칸 −100%). 단위를 /100/252로 고친 판본이 위 값이다.
