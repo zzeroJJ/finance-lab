@@ -116,7 +116,7 @@
 | [e459_book_leave_one_out](#e459_book_leave_one_out) | A9 현금형 북에서 마스크 9개 각각의 한계 기여 | `052cd50` (2026-12-10 04:20 KST) | 완료 (자기검정 (d) 기준선 오류로 판정 없음) | [results.md](experiments/e459_book_leave_one_out/results.md) |
 | [e459_book_leave_one_out_b2](#e459_book_leave_one_out_b2) | [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행 | `7fc88de` (2026-12-10 04:35 KST) | 완료 (기여 있음 2 / 판별 불가 6 / 기여 없음 1) | [results.md](experiments/e459_book_leave_one_out/results.md) |
 | [e460_book_joint_masks](#e460_book_joint_masks) | A9 북에서 e459 판별 불가 마스크 6개의 공동 기여 | `7bcf257` (2026-12-10 04:50 KST) | 완료 (기여 있음 +3.588%p) | [results.md](experiments/e460_book_joint_masks/results.md) |
-| [e461_book_exposure_matched](#e461_book_exposure_matched) | A9 북의 시점 효과: 노출을 맞춘 위약 비교 | `<pending>` (2026-12-10 05:05 KST) | 진행 중 | TBD |
+| [e461_book_exposure_matched](#e461_book_exposure_matched) | A9 북의 시점 효과: 노출을 맞춘 위약 비교 | `b39de87` (2026-12-10 05:05 KST) | 완료 (노출 이상 있음 +8.858/+9.033%p) | [results.md](experiments/e461_book_exposure_matched/results.md) |
 
 ---
 
@@ -7576,11 +7576,11 @@ N : 2(변형 A 무작위 날, 변형 B 연대×월 층화), Holm m=2. 두 변형
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 자기검정:
-- 판정:
-- 실행 중 고친 것:
+- 사전등록 커밋: `b39de87` (2026-12-10 05:05 KST). 결과 커밋은 이 절 뒤에 붙는다
+- `code_commit`: `experiments/e461_book_exposure_matched/driver.py` sha256 `070df4fb2034…`(`result.json` `code_sha256`). 사후 sens 단위 수정 뒤 재실행본
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`. RF·TB3MS·FOMC 일정은 e365/e364 경유, 바이트 동일. rf 결측 0
+- 시드 확인(사전등록과 양방향 일치): 461001·461002·461003·461004·461005, 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv`, numpy·pandas. LLM 안 씀
+- 자기검정: (a) 6,598 = |A9| 겹침 0, (b) 1.78e-15, (c) e460 9.786%와 5.4e-5 차, (d) 주입 +104.29%p p 0.0, (e) 귀무 p 평균 0.463(0.01~1.0), (f) 시드 교체 p 0.0 동일, (g) 차 0.0, (h) 칸별 일치 총 6,598 부족 0. 여덟 전부 통과
+- 판정: **노출 이상 있음**. 변형 A f +8.858%p(p 0/2,000, Holm 0.0000, MDE 2.211, 반쪽 +10.947/+6.720), 변형 B f +9.033%p(p 0/2,000, Holm 0.0000, MDE 2.099, 반쪽 +11.163/+6.909). 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: 문턱·표본·판정식·뽑기 규칙·시드 없음. 사후에 `sens["bh_cagr"]` 단위 오류(bp를 다시 /1e4)를 고쳐 같은 시드로 재실행했고 f·p·반쪽 동일. 색인 표 자리표시자는 실제 해시로 채웠다. 접은 실행 0

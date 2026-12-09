@@ -229,7 +229,7 @@ def main(selftest=False):
     sens["mdd9"] = mdd(g9)
     sens["expo9"] = float(e9.mean())
     sens["episodes9"] = int(episodes_count(U9))
-    sens["bh_cagr"] = (cagr(r / 1e4, yrs)) * 100.0
+    sens["bh_cagr"] = cagr(r, yrs) * 100.0  # 사후 수정: r이 이미 bp라 /1e4를 다시 나눈 단위 오류(판정에 안 씀)
     sens["e460_cagr3"] = 6.198
     sens["e460_f_J"] = 3.588
 
