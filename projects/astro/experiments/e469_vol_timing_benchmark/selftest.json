@@ -1,0 +1,37 @@
+{
+ "a_count": {
+  "mask_days": 6595,
+  "vol_days": 6595,
+  "NV": 6595,
+  "ok": true
+ },
+ "b_window": {
+  "ok": true,
+  "diff_with_t": 0.23682026651945876
+ },
+ "c_inject": {
+  "f": 5.733735500763859,
+  "f_injected": 30.09422650133642,
+  "delta": 24.36049100057256,
+  "ok": false
+ },
+ "d_null": {
+  "trials": 20,
+  "false_pos": 20,
+  "max_abs": 8.825460773672944
+ },
+ "e_e461": {
+  "cagr_full": 9.786053717164744,
+  "target": 9.786,
+  "ok": true
+ },
+ "f_seed": {
+  "max_abs_diff": 0.0,
+  "ok": true
+ },
+ "g_swap": {
+  "p_base": 0.0,
+  "p_swap": 0.0,
+  "ok": true
+ }
+}

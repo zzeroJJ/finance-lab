@@ -19,7 +19,7 @@ DELTA = 1.00      # δ* %p/년
 NOEFF = 0.30      # '증분 없음' 상한 문턱 %p
 COST = 2.0
 E461_A9_CAGR = 9.786
-TR_PATH = Path(__file__).resolve().parents[3] / "data" / "raw" / "sp500_tr_yahoo_1d.csv"
+TR_PATH = Path(__file__).resolve().parents[4] / "data" / "raw" / "sp500_tr_yahoo_1d.csv"
 SELFTEST_ROWS = [
     "(a) 노출 일수 항등",
     "(b) x_t 창이 t-1까지만 쓴다",
@@ -164,7 +164,7 @@ def main(selftest=False):
     out = dict(
         id="e469_vol_timing_benchmark",
         title="A9 달력 선택은 변동성 타이밍보다 나은가",
-        window="%s~%s" % (str(dts_v[0]), str(dts_v[-1])),
+        window="%s~%s" % (str(np.datetime64(int(dts_v[0]), "D")), str(np.datetime64(int(dts_v[-1]), "D"))),
         n=int(len(dts_v)), n_valid=nv,
         mask_days=NV, vol_days=int(V.sum()),
         exposure_mask=float(U9.mean()), exposure_vol=float(V.mean()),
@@ -175,14 +175,14 @@ def main(selftest=False):
         ep_mask=episodes(U9[valid]), ep_vol=episodes(V[valid]),
         f_pct=f, p_boot=p, p_holm=min(1.0, p * 1.0), se=sd, mde=mde,
         f_h1=f1, f_h2=f2, split=SPLIT, f_recent=fR, recent=RECENT,
-        mean_vol_day=xv[V].mean(), mean_mask_day=xv[U9[valid]].mean(),
+        mean_vol_day=xv[V[valid]].mean(), mean_mask_day=xv[U9[valid]].mean(),
         rho1=rh1, hac_se_ratio=hc,
         selftest={},
     )
     out["judge"] = judge(f, p, sd, f1, f2)
 
     # 강건성 (Holm 밖)
-    p63, sd63, _ = boot_f(gA, gV, yrs, block=63, B=B, seed=SEED_R)
+    p63, sd63, _ = boot_f(gA, gV, yrs, block=63, Bn=B, seed=SEED_R)
     out["sens"] = dict(
         block63_f=f, block63_se=sd63, block63_p=p63,
         recent_f=fR,
@@ -248,7 +248,7 @@ def main(selftest=False):
         gtA, _ = gross(tr, Ut, rfbt, COST)
         gtV, _ = gross(tr, Vt, rfbt, COST)
         cbA, cbV = cagr(gtA[vt], yt), cagr(gtV[vt], yt)
-        out["sens"].update(total_return_window="%s~%s" % (str(tdt[vt][0]), str(tdt[vt][-1])),
+        out["sens"].update(total_return_window="%s~%s" % (str(np.datetime64(int(tdt[vt][0]), "D")), str(np.datetime64(int(tdt[vt][-1]), "D"))),
                            tr_cagr_mask=cbA * 100.0, tr_cagr_vol=cbV * 100.0,
                            tr_cagr_bh=float(np.exp(np.sum(tr[vt] / 1e4) / yt) - 1.0) * 100.0,
                            tr_f=(cbA - cbV) * 100.0, tr_days=int(Nt))
@@ -290,18 +290,18 @@ def run_selftest(dates, r, rfb, m, U9, V, valid, x, NV, rv, gA, gV, yrs, f, dts_
         Vs[rng2.choice(np.where(valid)[0], NV, replace=False)] = True
         gS, _ = gross(r, Vs, rfb, COST)
         fs = (cagr(gA, yrs) - cagr(gS[valid], yrs)) * 100.0
-        pp, _, _ = boot_f(gA, gS[valid], yrs, B=400, seed=SEED_I + s)
+        pp, _, _ = boot_f(gA, gS[valid], yrs, Bn=400, seed=SEED_I + s)
         fp.append((fs, pp))
     st["d_null"] = dict(trials=len(fp), false_pos=int(sum(1 for a, b in fp if abs(a) >= DELTA and b < .05)),
                         max_abs=float(max(abs(a) for a, _ in fp)))
     cA_all = cagr(gross(r, union(m, NAMES9), rfb, COST)[0], years_of(dates))
     st["e_e461"] = dict(cagr_full=float(cA_all * 100), target=E461_A9_CAGR,
                         ok=bool(abs(cA_all * 100 - E461_A9_CAGR) < 0.01))
-    p1, _, fb1 = boot_f(gA, gV, yrs, seed=SEED_B, B=200)
-    p2, _, fb2 = boot_f(gA, gV, yrs, seed=SEED_B, B=200)
+    p1, _, fb1 = boot_f(gA, gV, yrs, seed=SEED_B, Bn=200)
+    p2, _, fb2 = boot_f(gA, gV, yrs, seed=SEED_B, Bn=200)
     st["f_seed"] = dict(max_abs_diff=float(np.max(np.abs(fb1 - fb2))),
                         ok=bool(np.max(np.abs(fb1 - fb2)) < 1e-9))
-    p3, _, _ = boot_f(gA, gV, yrs, seed=SEED_S, B=200)
+    p3, _, _ = boot_f(gA, gV, yrs, seed=SEED_S, Bn=200)
     st["g_swap"] = dict(p_base=p1, p_swap=p3, ok=bool((p1 < .05) == (p3 < .05)))
     return st
 

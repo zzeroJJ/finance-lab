@@ -124,7 +124,7 @@
 | [e466_fixed_vs_reselect](#e466_fixed_vs_reselect) | 고정 9마스크와 매년 재선택의 공정 비교 | `a7366b3` (2026-12-10 06:36 KST) | 완료 (판별 불가, f +0.044%p, p .481, MDE 2.428 > δ* 1.00) | [results.md](experiments/e466_fixed_vs_reselect/results.md) |
 | [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `185a4ae` (2026-12-10 06:55 KST) | 완료 (기여 있음 둘 다, G3 +3.406·G6 +5.404%p) | [results.md](experiments/e467_group_decomp/results.md) |
 | [e468_mask_vol_regime](#e468_mask_vol_regime) | A9 마스크일 초과수익의 변동성 국면 조건부성 | `250dec1` (2026-12-10 07:00 KST) | 완료 (고변동 국면 집중, f +8.954bp, p .0200, MDE 10.976 > δ* 5.00) | [results.md](experiments/e468_mask_vol_regime/results.md) |
-| [e469_vol_timing_benchmark](#e469_vol_timing_benchmark) | A9 달력 선택은 변동성 타이밍보다 나은가(노출 일수 맞춘 반증 시험) | `PREREG` (2026-12-10 07:20) | 진행 중 | TBD |
+| [e469_vol_timing_benchmark](#e469_vol_timing_benchmark) | A9 달력 선택은 변동성 타이밍보다 나은가(노출 일수 맞춘 반증 시험) | `9485846` (2026-12-10 07:20) | 완료 (달력 증분 있음 f +5.734%p, MDE 4.326 > δ* 1.00) | [results.md](experiments/e469_vol_timing_benchmark/results.md) |
 
 ---
 
@@ -8319,11 +8319,11 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 실행 결과:
-- 실행 중 고친 것:
+- 사전등록 커밋: `9485846`(2026-12-10 07:20 KST). driver.py도 같은 커밋에 넣었다.
+- `code_commit`: `9485846`. `experiments/e469_vol_timing_benchmark/driver.py` sha256 `566b12627ce5f7b53a1ecb0dbf6d71c9b18225b1a54e7e0fce0d0f0c2c6b3f0a`(파일 실측값은 result.json `code_sha256`).
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `sp500_tr_yahoo_1d`(강건성) `d5a01a331d8c829e6154311d0c57d843f39b7882e7469feb6ee0b12d153477b6`. RF 결측 0.
+- 시드 확인(사전등록과 양방향 일치): 469001(주)·469002(블록 63)·469003(주입·창·귀무)·469004(시드 교체). 코드 상수와 사전등록이 같다.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
+- 실행 결과: 창 1928-01-31~2026-10-22(유효 24,799일, 두 북 노출 6,595일 = 26.572%)에서 A9 9.781%/−28.471%(에피소드 3,082) 대 북_V 4.048%/−85.984%(261), 같은 창 사고보유 6.355%/−86.190%. f **+5.734%p**, p_boot 0.0000(2,000회 중 0), SE 1.545, MDE 4.326, 반쪽 +8.350/+3.054, 1990~ +2.919. 판정 **달력 증분 있음**. MDE > δ* 1.00이라 1.0~4.3%p 크기는 판별 불가로 적고 문턱은 안 내렸다. 겹침 1,701일(25.8%), A9 고유일 평균 +9.28bp 대 vol 고유일 −3.17bp. 강건성: 블록 63 f 5.734·SE 1.487·p 0.0000, 인과적 250일 규칙 6,919일·북 5.553%·f +4.228, 총수익 판본 1988-02-02~ A9 10.066/vol 6.359/사고보유 11.484·f +3.707.
+- 실행 중 고친 것: 4건. `xv[V]` 색인(IndexError), `boot_f(..., B=)` 키워드 2건(`Bn=`), 총수익 경로 `parents[3]`→`parents[4]`. 앞 셋은 판정 전 크래시, 넷째는 완주한 실행 1회를 경로·창 라벨 오류로 접고 고쳐 다시 돌렸다(수치는 f 5.733735로 같다). 문턱·표본·시드 불변. 자기검정 7항목 중 5 통과, (c)는 30bp 주입의 기대 상승폭 24.36이 사전등록 문턱 25.00에 못 미친 산술 오류, (d)는 무작위 날 위약이 e461에서 이미 A9보다 훨씬 나빠 귀무로 쓸 수 없던 설계 오류다. 둘 다 사후에 문턱을 안 고쳤다. 버린 변형 0.
 - 결과 커밋:
