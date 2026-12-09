@@ -203,6 +203,7 @@ def main() -> int:
 
     base = book(Dm, BASE_H, 0.0, "base_nosmooth")
     bret = base.pop("ret")
+    RET = {"base_nosmooth": bret}
     out["cells"]["base_nosmooth"] = base
 
     wB0 = pd.DataFrame({"SPX": 1.0, "B10": 0.0}, index=wC.index)
@@ -229,6 +230,7 @@ def main() -> int:
     for lab, lam in CELLS.items():
         c = book(Dm, BASE_H, lam, lab)
         ret = c.pop("ret")
+        RET[lab] = ret
         common = ret.index.intersection(bret.index)
         x, y = ret.reindex(common).to_numpy(float), bret.reindex(common).to_numpy(float)
         n = len(common)
@@ -262,6 +264,23 @@ def main() -> int:
         verdict, note = "미달", "주 시험 칸 미달. 민감도 칸만 넘었으므로 등급 없이 기록만"
     else:
         verdict, note = "미달", "모든 칸 미달이면 T 다리 신호 평활 축을 닫는다"
+    def yearly(x):
+        y = x[(x.index >= LO) & (x.index <= HI)].fillna(0.0)
+        g = (1.0 + y).groupby(y.index.year).prod() - 1.0
+        return {str(k): round(float(v) * 100.0, 2) for k, v in g.items()}
+
+    def episodes(x):
+        y = x[(x.index >= LO) & (x.index <= HI)].fillna(0.0)
+        eq = (1.0 + y).cumprod(); peak = eq.cummax(); dd = eq / peak - 1.0
+        outl = []
+        for yr in (2008, 2015, 2020, 2022):
+            z = dd[dd.index.year == yr]
+            if len(z):
+                outl.append({"year": yr, "mdd": round(float(z.min()) * 100.0, 2), "trough": str(z.idxmin().date())})
+        return outl
+
+    out["yearly"] = {k: yearly(v) for k, v in RET.items()}
+    out["episodes"] = {k: episodes(v) for k, v in RET.items()}
     out["judge"] = {"primary": PRIMARY, "primary_pass": bool(p_primary), "sens_pass": sens,
                     "verdict": verdict, "note": note}
     (HERE / os.environ.get("Q136_OUT", "result.json")).write_text(

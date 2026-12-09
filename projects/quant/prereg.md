@@ -134,7 +134,7 @@
 | [q133_trend_quality_gate](#q133_trend_quality_gate) | T 다리 가중을 12개월 추세 기울기 t값으로 조절하면 LB1의 Calmar가 오르는가 (N=3) | `3536cdf` (2026-12-10 03:35 KST) | 완료 (미달) | [results.md](experiments/_harness/q133_trend_quality/results.md) |
 | [q134_markov_turn](#q134_markov_turn) | C0 주식 노출을 2상태 마르코프 전환점 확률로 연속 축소하면 낙폭이 얕아지는가 (N=1) | `da1b2ab` (2026-12-10 03:45 KST) | 완료 (미달) | [results.md](experiments/_harness/q134_markov_turn/results.md) |
 | [q135_recovery_state](#q135_recovery_state) | 4상태 마르코프(회복 국면 포함) 확률로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=2) | `02003bb` (2026-12-10 04:00 KST) | 완료 (미달) | [results.md](experiments/_harness/q135_recovery_state/results.md) |
-| [q136_score_smoothing](#q136_score_smoothing) | T 다리 부호 점수를 지수가중으로 평활하면 회전·휩쏘가 줄어 LB1의 Calmar가 오르는가 (N=2) | (커밋 후 기입) | 사전등록 | [results.md](experiments/_harness/q136_score_smoothing/results.md) |
+| [q136_score_smoothing](#q136_score_smoothing) | T 다리 부호 점수를 지수가중으로 평활하면 회전·휩쏘가 줄어 LB1의 Calmar가 오르는가 (N=2) | `0b2c7fc` (2026-12-10 04:30 KST) | 완료 (미달) | [results.md](experiments/_harness/q136_score_smoothing/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7096,4 +7096,8 @@ N = 2. 같은 규칙의 λ만 다른 판이라 서로 닮아 유효 시험 수�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 2026-12-10 04:3x KST 실행 예정. 코드 `experiments/_harness/q136_score_smoothing/run.py`.
+- 2026-12-10 04:30 KST 작성·커밋 `0b2c7fc`. 코드 `experiments/_harness/q136_score_smoothing/run.py`.
+- 2026-12-10 04:38 KST 실행(1회). 재현 확인: 기준 판(λ=0) 15.17/−25.38/0.598, 회전 5.01/yr, 비용 10.54%로 q129~q133과 같다. 보드 LB1 15.85/−24.90.
+- 판정: 미달. λ=0.50 14.87/−24.93/0.597 (ΔCalmar −0.001, ΔMDD +0.45, ΔCAGR −0.30, p 0.644, 앞 −0.043·뒤 −0.011), λ=0.75 14.55/−25.99/0.560 (−0.038, −0.61, −0.62, 0.680, −0.082·−0.026).
+- 원인: 회전 5.01→3.29/yr, 비용 누적 10.54→6.88%, T 다리 단독 Calmar 0.794→0.966, T′ 0.557→0.643으로 다리는 좋아졌으나, 평활이 진짜 꺾임의 이탈을 늦춰 T 다리가 벌어 주는 2008(−4.94)·2020(−6.69)·2009(−2.72)·2011(−2.23)의 헤지를 깎았다. 2015는 +4.74.
+- §5에 따라 λ 재선택·k 재계산·지평 병행·평활 방식 교체 판은 돌리지 않았다. T 다리 신호 평활 축을 닫는다.
