@@ -124,7 +124,7 @@
 | [q122_turn_horizon](#q122_turn_horizon) | 전환점 확인 지평을 연속 점수로 넣으면 낙폭이 얕아지는가 (N=4) | `TBD` | 진행 중 | — |
 | [q123_turn_level](#q123_turn_level) | 전환점 점수를 노출 수준 맞춰 쓰면 나은가 (N=3) | `TBD` | 진행 중 | — |
 | [q124_com_trend_mix](#q124_com_trend_mix) | 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3) | `22130e4` (2026-12-09 23:57 KST) | 완료 (미달) | [results.md](experiments/q124_com_trend_mix/results.md) |
-| [q125_ml_forecast](#q125_ml_forecast) | 워크포워드 ML 예측으로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=3) | `TBD` | 진행 중 | — |
+| [q125_ml_forecast](#q125_ml_forecast) | 워크포워드 ML 예측으로 C0 주식 노출을 조절하면 Calmar가 오르는가 (N=3) | `23e2341` (2026-12-10 01:20 KST) | 완료 (미달) | [results.md](experiments/q125_ml_forecast/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
