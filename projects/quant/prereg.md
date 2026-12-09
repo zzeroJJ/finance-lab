@@ -139,7 +139,7 @@
 | [q138_credit_state](#q138_credit_state) | 신용 스프레드(Baa−10년) z로 LB1 배율을 조절하면 MDD가 얕아져 Calmar가 오르는가 (N=2) | 이 커밋 (2026-12-10 04:47) | 진행 중 | TBD |
 | [q139_dd_governor](#q139_dd_governor) | 자기 곡선 낙폭으로 LB1 배율을 줄이면 MDD가 얕아져 Calmar가 오르는가 (D 0.20·0.30, 위약 대조) | `c50967a` (2026-12-10 05:05) | 완료 (미달: 위약 대비 0) | [results.md](experiments/_harness/q139_dd_governor/results.md) |
 | [q140_cost_ledger](#q140_cost_ledger) | 현 사양 LB1의 실측 회전으로 비용을 매기면 C0 대비 우위가 살아남는가 (손익분기 비용 b*, N=1) | `0d17d53` (2026-12-10 05:25) | 완료 (조건 2 미달 · 유보) | [results.md](experiments/_harness/q140_cost_ledger/results.md) |
-| [q141_c0_bond_trend](#q141_c0_bond_trend) | C0 방어 슬리브(10년채)에 채권 자체 12개월 초과수익 게이트를 걸면 2022년형 동반 하락의 낙폭이 얕아지는가 (N=2) | 이 커밋 (2026-12-10 05:45) | 진행 중 | TBD |
+| [q141_c0_bond_trend](#q141_c0_bond_trend) | C0 방어 슬리브(10년채)에 채권 자체 12개월 초과수익 게이트를 걸면 2022년형 동반 하락의 낙폭이 얕아지는가 (N=2) | `c13c155` (2026-12-10 05:45) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q141_c0_bond_trend/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
