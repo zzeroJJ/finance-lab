@@ -98,7 +98,7 @@
 | [e423_same_dow](#e423_same_dow) | 같은 요일끼리 비교 | `PREREG3` (2026-12-08 21:20 KST) | 진행 중 | [results.md](experiments/e423_same_dow/results.md) |
 | [e424_power_2016](#e424_power_2016) | 2016 이후는 검정력이 있나 | `PREREG3` (2026-12-08 21:20 KST) | 진행 중 | [results.md](experiments/e424_power_2016/results.md) |
 | [e425_mfq4_within_q4](#e425_mfq4_within_q4) | MF-Q4를 4분기 안에서만 비교 | `PREREG3` (2026-12-08 21:20 KST) | 진행 중 | [results.md](experiments/e425_mfq4_within_q4/results.md) |
-| [e447_nonmask_tlt_vs_bh](#e447_nonmask_tlt_vs_bh) | 비마스크일 장기채형을 사고보유 기준 두 축으로 판정 | `PREREG` (2026-12-10 01:22 KST) | 사전등록 | [results.md](experiments/e447_nonmask_tlt_vs_bh/results.md) |
+| [e447_nonmask_tlt_vs_bh](#e447_nonmask_tlt_vs_bh) | 비마스크일 장기채형을 사고보유 기준 두 축으로 판정 | `d0c4320` (2026-12-10 01:22 KST) | 완료 (기각 확정 — f +0.17%p, 격자 4/14) | [results.md](experiments/e447_nonmask_tlt_vs_bh/results.md) |
 
 ---
 
@@ -6287,7 +6287,7 @@ e364 합집합 마스크 일수 6,597(26.58%)가 재현되는지, e446이 적은
 
 ### 5. 결과
 
-진행 전.
+기각(확정). TLT형 11.50%/−37.0% 대 사고보유 11.33%/−55.3%, f +0.17%p, ΔMDD +18.2%p, p_holm 1.000. IEF형 f −1.28, 현금형 f −2.75. 시작연도 14창 중 f > 0 은 4창이다. e446의 숫자는 S&P를 가격지수, TLT를 총수익으로 잰 혼합 비교여서 우위가 사라졌다.
 
 ### 6. 재현
 
@@ -6300,4 +6300,5 @@ e364 합집합 마스크 일수 6,597(26.58%)가 재현되는지, e446이 적은
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (실행 전 기입)
+- 사전등록 커밋: `d0c4320` (2026-12-10 01:22 KST)
+- 코드·결과 커밋: (기입 예정)
