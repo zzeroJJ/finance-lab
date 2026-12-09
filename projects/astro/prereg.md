@@ -123,7 +123,7 @@
 | [e465_astro_free_reselect](#e465_astro_free_reselect) | 천문 후보를 뺀 재선택 규칙의 표본 밖 성과 | `74d6abd` (2026-12-10 06:40 KST) | 완료 (유지 +3.759%p, p .001, 반쪽 +5.216/+2.410, MDE 3.467 > δ*) | [results.md](experiments/e465_astro_free_reselect/results.md) |
 | [e466_fixed_vs_reselect](#e466_fixed_vs_reselect) | 고정 9마스크와 매년 재선택의 공정 비교 | `a7366b3` (2026-12-10 06:36 KST) | 완료 (판별 불가, f +0.044%p, p .481, MDE 2.428 > δ* 1.00) | [results.md](experiments/e466_fixed_vs_reselect/results.md) |
 | [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `185a4ae` (2026-12-10 06:55 KST) | 완료 (기여 있음 둘 다, G3 +3.406·G6 +5.404%p) | [results.md](experiments/e467_group_decomp/results.md) |
-| [e468_mask_vol_regime](#e468_mask_vol_regime) | [사전등록] A9 마스크일 초과수익의 변동성 국면 조건부성 | 이 커밋 (2026-12-10 07:00 KST) | 진행 중 | TBD |
+| [e468_mask_vol_regime](#e468_mask_vol_regime) | A9 마스크일 초과수익의 변동성 국면 조건부성 | `250dec1` (2026-12-10 07:00 KST) | 완료 (고변동 국면 집중, f +8.954bp, p .0200, MDE 10.976 > δ* 5.00) | [results.md](experiments/e468_mask_vol_regime/results.md) |
 
 ---
 
@@ -8236,10 +8236,10 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 실행 결과:
-- 실행 중 고친 것:
+- 사전등록 커밋: `250dec1`(2026-12-10 07:00 KST). driver.py도 같은 커밋에 넣었다. push 때 리베이스로 해시가 바뀌었다(원 커밋 `4129962`).
+- `code_commit`: `250dec1`. `experiments/e468_mask_vol_regime/driver.py` sha256 `fbe7e4491b4032f088ade609fb5dfa556f65454ca5b037706f4cd726abbd704d`.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, RF 결측 0.
+- 시드 확인(사전등록과 양방향 일치): 468001(주)·468002(강건성)·468003(주입·창 검사)·468004(귀무)·468005(시드 교체). 코드 상수와 사전등록이 같다.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
+- 실행 결과: 창 1928-01-03~2026-10-22(24,819일, 유효 24,799, A9 마스크일 6,595)에서 상위 삼분위 +15.945bp·하위 +6.992bp, f **+8.954bp/일**, p_boot .0200(2,000회 중 40), SE 3.920, MDE 10.976, 반쪽 +5.110/+13.315. 판정 **고변동 국면 집중(방어 자산)**. MDE > δ* 5.00이라 5.00~10.98bp 크기는 판별 불가로 적고 문턱을 안 내렸다.
+- 실행 중 고친 것: 2건. 쓰지 않는 `y2 = y * 1e4` 줄 삭제, 자기검정 (a) 기대값 `n - WIN + 1` → `n - WIN`. 둘 다 판정 전이고 문턱·표본·시드 불변. 자기검정 7항목 중 6 통과, (e)는 사전등록 문면이 e461의 원수익 평균을 초과수익과 비교하라고 적은 정의 오류로 실패(원수익 기준 +11.3748/−0.7860으로 e461과 일치, 사후에 통과로 바꾸지 않음). 버린 실행 0, 버린 변형 0.
