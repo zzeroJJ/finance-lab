@@ -142,7 +142,7 @@
 | [q141_c0_bond_trend](#q141_c0_bond_trend) | C0 방어 슬리브(10년채)에 채권 자체 12개월 초과수익 게이트를 걸면 2022년형 동반 하락의 낙폭이 얕아지는가 (N=2) | `c13c155` (2026-12-10 05:45) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q141_c0_bond_trend/results.md) |
 | [q142_tleg_ablation](#q142_tleg_ablation) | T 다리 5자산 중 하나를 빼면 LB1의 Calmar·MDD가 나아지는가 (자산 제거 5칸, 달러 주 가정, N=5) | `570df5e` (2026-12-10 05:52) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q142_tleg_ablation/results.md) |
 | [q143_downside_vol](#q143_downside_vol) | LB1 배율을 하방 변동성으로만 조절하면 Calmar가 오르는가 (창 20·60일, N=2) | `54e0db5` (2026-12-10 06:10) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q143_downside_vol/results.md) |
-| [q144_usd_tilt](#q144_usd_tilt) | T 다리 안에서 달러 비중을 1.5·2.0배로 키우면 LB1 낙폭이 얕아지는가 (N=2) | 이 커밋 (2026-12-10 06:20) | 사전등록 | TBD |
+| [q144_usd_tilt](#q144_usd_tilt) | T 다리 안에서 달러 비중을 1.5·2.0배로 키우면 LB1 낙폭이 얕아지는가 (N=2) | `1bf0137` (2026-12-10 06:20) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q144_usd_tilt/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7631,7 +7631,10 @@ m = 1.5는 같은 방향 확인용으로 보고만 한다. 주 칸이 미달이�
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: (이 커밋)
+- 사전등록 커밋: `1bf0137` (2026-12-10 06:20 KST)
 - code_commit: 결과 커밋에 함께 들어간 `experiments/_harness/q144_usd_tilt/run.py`
 - data_hashes: 새 수집 없음. 보드 엔진 자료 그대로.
 - env: Debian trixie, Python 3.13, pandas·numpy, 엔진 `projects/quant/code/c0_lib.py` + `sleeves.py`. LLM 미사용.
+- 시드 확인: 144(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치.
+- 실행 중 고친 것: 없음.
+- 결과: 달러 1.5배 14.83/−25.00/0.593(ΔCalmar −0.004), 2.0배 14.43/−24.53/0.588(−0.009, p 0.303). 위약 금 0.624가 최고. 미달.
