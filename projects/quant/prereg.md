@@ -150,7 +150,7 @@
 | [q149_lb1_risk_mix](#q149_lb1_risk_mix) | LB1 두 다리 혼합비를 고정 1/2 대신 추적 위험 균등(36개월 변동성 역수)으로 정하면 Calmar가 오르는가 (N=1) | `e1b6f45` (2026-12-10 08:05) | 완료 (미달, 혼합비 축 닫음) | [results.md](experiments/_harness/q149_lb1_risk_mix/results.md) |
 | [q150_state_horizon](#q150_state_horizon) | C0 추세 지평을 실현변동성 국면에 조건부로(고변동 6·9개월/저변동 12개월) 바꾸면 Calmar가 오르는가 (N=2) | `74f1b54` (2026-12-10 07:55) | 완료 (미달, 상태조건부 지평 축 닫음) | [results.md](experiments/_harness/q150_state_horizon/results.md) |
 | [q151_intramonth_exit](#q151_intramonth_exit) | 월중에 주가가 12개월 SMA를 이탈하면 그날 주식 노출을 연속으로 줄이고 월말에 되돌리면 LB1 Calmar가 오르는가 (N=1) | `2d966cd` (2026-12-10 08:12) | 완료 (미달, 월중 이탈 축 닫음) | [results.md](experiments/_harness/q151_intramonth_exit/results.md) |
-| [q152_equity_index_mix](#q152_equity_index_mix) | C0 주식 슬리브를 SPX 70 + 나스닥(또는 러셀2000) 30으로 바꾸면 CAGR이 올라 Calmar가 오르는가 (N=2) | `PENDING` (2026-12-10 08:2x) | 진행 | [results.md](experiments/_harness/q152_equity_index_mix/results.md) |
+| [q152_equity_index_mix](#q152_equity_index_mix) | C0 주식 슬리브를 SPX 70 + 나스닥(또는 러셀2000) 30으로 바꾸면 CAGR이 올라 Calmar가 오르는가 (N=2) | `d91affc` (2026-12-10 08:26) | 완료 (미달, 지수 구성 축 닫음) | [results.md](experiments/_harness/q152_equity_index_mix/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8129,8 +8129,9 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `PENDING`
+- 사전등록 커밋: `d91affc` (2026-12-10 08:26 KST)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q152_equity_index_mix/run.py`
 - 시드 확인: 152(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치
 - `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp(합산 목표 회전에 한 번), 조달 T-bill+2.0%. LLM 미사용.
-- 결과: (실행 뒤 채움)
+- 결과: 미달. LB1 15.03/−25.61/0.587 대 나스닥 30 15.37/−26.20/0.586(ΔCalmar −0.001, ΔMDD −0.59, ΔCAGR +0.34, p 0.5255, 반쪽 +0.016·−0.035), 러셀 30 15.00/−27.13/0.553(−0.034, −1.52, −0.03, 0.828, −0.010·−0.075). 낙폭 골이 2015-08-25 → 2023-02-24로 옮겨가 2022~23 느린 하락이 깊어진다. **지수 구성 축 닫음.**
+- 자기검정: 기준 칸이 q151 기준선과 일별 최대차 5e-9. 폐기 판본: 열 이름 결함으로 죽은 첫 실행(수치 없음).

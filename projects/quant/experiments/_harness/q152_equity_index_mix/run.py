@@ -207,7 +207,8 @@ def main() -> int:
     def lb1(rC: pd.Series, c0df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
         c0as = pd.DataFrame({c: at(c0df[c], cal) for c in ("SPX", "ALT", "B10")}, index=cal).fillna(0.0)
         kk = k_d.to_numpy()
-        W = pd.DataFrame({c: 0.5 * c0as[c].to_numpy()
+        src = {"SPX": "SPX", "ALT": "ALT", "BOND": "B10", "GOLD": None, "COM": None, "USD": None}
+        W = pd.DataFrame({c: 0.5 * (c0as[src[c]].to_numpy() if src[c] else 0.0)
                           + 0.5 * kk * (at(wT_m[c], cal) if c in wT_m.columns else 0.0) for c in COLS}, index=cal)
         d = W.diff().abs().sum(axis=1).fillna(0.0)
         mix = 0.5 * rC + 0.5 * rT2
