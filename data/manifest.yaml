@@ -1053,3 +1053,25 @@ datasets:
     unit: percent
     canonical: true
     notes: "13,486행, date,dff 2열. 값 없음 '.' 행 제외. 단위는 연율 %. 표기는 원자료 그대로라 소수 자릿수가 1~3자리로 섞인다(3자리 5,810행, 2자리 7,668행, 1자리 8행). 달력일 계열이라 주말·휴일 행이 3,852행 있고 모두 직전 관측값을 이어받는다(영업일만 있는 계열이 아니다). q108·q113의 연준 정책금리 12개월 변화 신호에 쓴다. 수집기 data/fetch/fetch_manager_dff_fred.py가 2026-12-06에 이 파일을 바이트까지 재현했다(해시 일치). 끝 2026-12-03은 FRED가 붙인 마지막 관측이고 12-04 이후는 아직 없다."
+  - id: dexkous_fred_1d
+    source: "FRED DEXKOUS (원/미 달러 일별 환율, KRW per USD, 연준 H.10). Quant-bot이 2026-12-10 08:33 KST 수집"
+    path: data/raw/dexkous_fred_1d.csv
+    sha256: "5d5e297d5a91ca175df498920f69ba70f4dad82b858f00cb1dbd7638212e939d"
+    period_start: 1990-01-01
+    period_end: 2026-12-04
+    timezone: America/New_York
+    unit: KRW_per_USD
+    frequency: daily
+    canonical: true
+    notes: "헤더 observation_date,DEXKOUS, 데이터행 9,635(1990-01-01~2026-12-04), 빈 값 404행(FRED가 휴장일을 '.'로 둔 그대로). 관측일 기준이고 두 나라 휴장일이 달라 거래일 달력에 ffill해 쓴다. q153 원화 관점 환산 입력. 재현은 log/quant-bot/2026-12-10-q153-krw-hedge.md 의 수집 스크립트."
+  - id: ir3tib01krm156n_fred_m
+    source: "FRED IR3TIB01KRM156N (한국 3개월 인터뱅크 금리, 월별, OECD MEI). Quant-bot이 2026-12-10 08:33 KST 수집"
+    path: data/raw/ir3tib01krm156n_fred_m.csv
+    sha256: "a5dc62efbc312373743adb39756afe692b565a6b4d31ac227e08724a91eb36c1"
+    period_start: 1991-01-01
+    period_end: 2026-10-01
+    timezone: Asia/Seoul
+    unit: percent_per_annum
+    frequency: monthly
+    canonical: true
+    notes: "헤더 observation_date,IR3TIB01KRM156N, 데이터행 430(1991-01~2026-10), 빈 값 0. 관측월이 발표 시점보다 앞서므로 q153은 t−1개월 말 값을 쓴다(발표 지연 반영). 2026-10 값 3.25가 마지막이고 이후는 ffill. q153 환헤지 캐리 입력."
