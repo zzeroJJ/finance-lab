@@ -237,7 +237,7 @@ def main() -> int:
            "thresholds": {"dcalmar": 0.030, "p": 0.10, "dmdd": 0.0, "dcagr": -0.5},
            "pass": bool(ok), "verdict": "채택" if ok else "미달",
            "basis": basis, "board": board,
-           "yearly_pct": {int(i): [round(v[0], 1), round(v[1], 1)] for i, v in yr.iterrows()}}
+           "yearly_pct": {str(i): [round(float(v["base"]), 1), round(float(v["signed"]), 1)] for i, v in yr.iterrows()}}
     (HERE / "result.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("창 %s ~ %s (%d행, 배율 %.2f, 5bp, MOC)" % (LO, HI, len(common), LEV))
