@@ -1,0 +1,523 @@
+{
+ "robust": [
+  {
+   "K": 5,
+   "cost": 2.0,
+   "cagr": 0.04705647267756197,
+   "mdd": -0.18389288098823786,
+   "exposure": 0.13937432578209277,
+   "f": 1.9368982338783924,
+   "p": 0.036,
+   "n_masks": 7
+  },
+  {
+   "K": 15,
+   "cost": 2.0,
+   "cagr": 0.055893067808474584,
+   "mdd": -0.33161675308202876,
+   "exposure": 0.32243797195253504,
+   "f": 2.5764638666477713,
+   "p": 0.032,
+   "n_masks": 20
+  },
+  {
+   "K": 9,
+   "cost": 0.0,
+   "cagr": 0.06658812219462984,
+   "mdd": -0.17948145722500364,
+   "exposure": 0.23311758360302048,
+   "f": 3.427282500340445,
+   "p": 0.002,
+   "n_masks": 13
+  },
+  {
+   "K": 9,
+   "cost": 10.0,
+   "cagr": 0.0454126926909828,
+   "mdd": -0.2041153440491288,
+   "exposure": 0.23311758360302048,
+   "f": 5.515188003426785,
+   "p": 0.0,
+   "n_masks": 13
+  }
+ ],
+ "halves": {
+  "h1": {
+   "days": 4538,
+   "cagr": 0.08237524312299027,
+   "mdd": -0.4914694983829365,
+   "expo": 0.24283825473776993,
+   "book": 1.4413918216432688
+  },
+  "h2": {
+   "days": 4732,
+   "cagr": 0.09184877480270393,
+   "mdd": -0.5325119544487136,
+   "expo": 0.22379543533389687,
+   "book": 0.7832570683455933
+  }
+ },
+ "mask_counts": [
+  [
+   "PH_PRE",
+   37
+  ],
+  [
+   "SANTA",
+   37
+  ],
+  [
+   "EDGE-F2",
+   37
+  ],
+  [
+   "WOM1xDOWF",
+   37
+  ],
+  [
+   "DOM-01",
+   37
+  ],
+  [
+   "TOM",
+   37
+  ],
+  [
+   "WOM5xDOWF",
+   32
+  ],
+  [
+   "DOM-03",
+   25
+  ],
+  [
+   "EDGE-F3",
+   20
+  ],
+  [
+   "DOM-02",
+   18
+  ],
+  [
+   "EDGE-F1",
+   12
+  ],
+  [
+   "WOM5xDOWW",
+   3
+  ],
+  [
+   "WOM1xDOWW",
+   1
+  ]
+ ],
+ "picks_by_year": {
+  "1990": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "DOM-01",
+   "EDGE-F3",
+   "DOM-03",
+   "TOM"
+  ],
+  "1991": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "WOM1xDOWF",
+   "TOM",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "1992": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "TOM",
+   "WOM1xDOWF",
+   "EDGE-F3",
+   "DOM-03"
+  ],
+  "1993": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "TOM",
+   "WOM1xDOWF",
+   "EDGE-F3",
+   "DOM-03"
+  ],
+  "1994": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DOM-01",
+   "EDGE-F2",
+   "TOM",
+   "WOM1xDOWF",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "1995": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "TOM",
+   "WOM1xDOWF",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "1996": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "TOM",
+   "WOM1xDOWF",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "1997": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "TOM",
+   "WOM1xDOWF",
+   "EDGE-F3",
+   "DOM-03"
+  ],
+  "1998": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "TOM",
+   "WOM1xDOWF",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "1999": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DOM-01",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "TOM",
+   "DOM-02",
+   "DOM-03"
+  ],
+  "2000": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DOM-01",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "TOM",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "2001": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "2002": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "2003": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "EDGE-F3",
+   "DOM-03"
+  ],
+  "2004": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "EDGE-F3",
+   "DOM-03"
+  ],
+  "2005": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "EDGE-F3",
+   "DOM-02"
+  ],
+  "2006": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-02",
+   "EDGE-F3"
+  ],
+  "2007": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-02",
+   "EDGE-F3"
+  ],
+  "2008": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "TOM",
+   "DOM-02",
+   "EDGE-F1"
+  ],
+  "2009": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-02",
+   "DOM-03"
+  ],
+  "2010": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-03",
+   "EDGE-F1"
+  ],
+  "2011": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "WOM5xDOWF",
+   "TOM",
+   "DOM-02",
+   "EDGE-F1"
+  ],
+  "2012": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-03",
+   "DOM-02"
+  ],
+  "2013": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "TOM",
+   "DOM-03",
+   "EDGE-F3"
+  ],
+  "2014": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-03",
+   "EDGE-F1"
+  ],
+  "2015": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "WOM5xDOWF",
+   "TOM",
+   "DOM-03",
+   "DOM-02"
+  ],
+  "2016": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-02",
+   "DOM-03"
+  ],
+  "2017": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "WOM5xDOWF",
+   "TOM",
+   "DOM-02",
+   "DOM-03"
+  ],
+  "2018": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-02",
+   "EDGE-F1"
+  ],
+  "2019": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "TOM",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-03",
+   "EDGE-F1"
+  ],
+  "2020": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "TOM",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-03",
+   "EDGE-F1"
+  ],
+  "2021": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-02",
+   "EDGE-F3"
+  ],
+  "2022": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DOM-02",
+   "EDGE-F1",
+   "EDGE-F3"
+  ],
+  "2023": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "DOM-02",
+   "TOM",
+   "EDGE-F1",
+   "WOM5xDOWW"
+  ],
+  "2024": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "DOM-02",
+   "TOM",
+   "EDGE-F1",
+   "WOM5xDOWW"
+  ],
+  "2025": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "DOM-02",
+   "TOM",
+   "EDGE-F1",
+   "WOM5xDOWW"
+  ],
+  "2026": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "DOM-02",
+   "TOM",
+   "EDGE-F1",
+   "WOM1xDOWW"
+  ]
+ }
+}

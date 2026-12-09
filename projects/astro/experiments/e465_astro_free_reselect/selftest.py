@@ -100,13 +100,18 @@ for _ in range(20):
     Uf, _ = E.build_book(d64, r, U, names, M, cumr, cann, Stot, yb, start_idx, sel_override=fake)
     uf_w = Uf[win]
     cf = E.cagr(B458.gross(r_w, uf_w, rfb_w, E.COST)[0], yrs)
+    # 위약도 본 실행과 같은 해별 추출로 만든다(전 창 한 번에 뽑으면 고노출 가짜 북에서
+    # pool < kf가 되어 뽑을 수 없다. 판정 전에 고친 구현 오류).
     cgp = np.empty(200)
     rngf = np.random.default_rng(E.SEED_N + 1)
-    kf = int(uf_w.sum())
-    pool = np.flatnonzero(~uf_w)
+    bk = {y: int(((yr_win == y) & uf_w).sum()) for y in yb}
+    outs_f = {y: np.flatnonzero((yr_win == y) & ~uf_w) for y in yb}
     for b in range(200):
         pm = np.zeros(len(d_w), bool)
-        pm[rngf.choice(pool, size=kf, replace=False)] = True
+        for y in yb:
+            k = min(bk[y], len(outs_f[y]))   # 가짜 북이 그 해를 다 덮으면(예: DOW 5개) 뽑을 날이 없다
+            if k:
+                pm[rngf.choice(outs_f[y], size=k, replace=False)] = True
         cgp[b] = E.cagr(B458.gross(r_w, pm, rfb_w, E.COST)[0], yrs)
     ps.append(float(np.mean(cgp >= cf)))
 out["e_null_p_mean"] = float(np.mean(ps))

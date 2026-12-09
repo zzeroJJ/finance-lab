@@ -1,0 +1,83 @@
+{
+ "exp": "e465_astro_free_reselect",
+ "cost": 2.0,
+ "K": 9,
+ "floor": 200,
+ "delta": 1.5,
+ "window": [
+  "1990-01-02",
+  "2026-10-22"
+ ],
+ "n_days": 9270,
+ "yrs": 36.80219028062971,
+ "n_candidates": 95,
+ "n_astro_excluded": 379,
+ "astro_families": [
+  "A-ASPECT",
+  "A-DECAN",
+  "A-MOONPH",
+  "A-RETRO",
+  "A-SIGN"
+ ],
+ "astro_in_book": [],
+ "exposure": 0.23311758360302048,
+ "exposure_days": 2161,
+ "episodes": 738,
+ "book_cagr": 0.06231899762227844,
+ "book_mdd": -0.1821029199844869,
+ "bh_cagr": 0.08719249063458712,
+ "bh_mdd": -0.5677538894035719,
+ "placebo_median": 2.4730289613404177,
+ "placebo_sd": 1.238391036516804,
+ "mde": 3.467494902247051,
+ "f": 3.758870800887426,
+ "p": 0.001,
+ "f_upper": 6.1861172324603615,
+ "halves": [
+  5.216082404196265,
+  2.40955654066064
+ ],
+ "half_boundary": "2008-01-01",
+ "year_hit_rate": 0.6216216216216216,
+ "churn_mean": 0.5,
+ "distinct_masks": 13,
+ "mask_counts": {
+  "DOM-01": 37,
+  "DOM-02": 18,
+  "DOM-03": 25,
+  "EDGE-F1": 12,
+  "EDGE-F2": 37,
+  "EDGE-F3": 20,
+  "PH_PRE": 37,
+  "SANTA": 37,
+  "TOM": 37,
+  "WOM1xDOWF": 37,
+  "WOM1xDOWW": 1,
+  "WOM5xDOWF": 32,
+  "WOM5xDOWW": 3
+ },
+ "a9_fixed": {
+  "cagr": 0.08641013113842555,
+  "f": 7.055551287637596,
+  "exposure": 0.26245954692556633,
+  "mdd": -0.20593890318972252
+ },
+ "ref_e464": {
+  "f": 4.081416010394879,
+  "p": 0.0015,
+  "cagr": 0.06417943950665728,
+  "mdd": -0.16766275038744927,
+  "exposure": 0.22286947141316074,
+  "placebo_median": 2.3365279402708494,
+  "mde": 3.486484999229468,
+  "picks_astro": 83
+ },
+ "fold": null,
+ "data": {
+  "sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "miss": 0
+ }
+}
+picks 1990: ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'WOM1xDOWF', 'DOM-01', 'EDGE-F3', 'DOM-03', 'TOM']
+picks 2025: ['PH_PRE', 'SANTA', 'DOM-01', 'WOM1xDOWF', 'EDGE-F2', 'DOM-02', 'TOM', 'EDGE-F1', 'WOM5xDOWW']
+saved /home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e465_astro_free_reselect/result.json 0a48fd028dc4
