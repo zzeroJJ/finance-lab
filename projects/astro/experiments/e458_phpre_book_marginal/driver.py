@@ -139,8 +139,8 @@ def main(selftest=False):
     # 반쪽 항등: 두 반쪽 배수 곱 = 전체 배수
     mult9 = [float(np.exp(np.sum(g9[s_].astype(float) / 1e4))) for s_ in (h1, h2)]
     mult8 = [float(np.exp(np.sum(g8[s_].astype(float) / 1e4))) for s_ in (h1, h2)]
-    id9 = abs(mult9[0] * mult9[1] - np.exp(np.sum(g9 / 1e4))) 
-    id8 = abs(mult8[0] * mult8[1] - np.exp(np.sum(g8 / 1e4)))
+    id9 = abs(mult9[0] * mult9[1] / np.exp(np.sum(g9 / 1e4)) - 1.0)
+    id8 = abs(mult8[0] * mult8[1] / np.exp(np.sum(g8 / 1e4)) - 1.0)
 
     # --- 보조: 1990~
     rs = dates >= np.datetime64(RECENT, "D").astype(int)
@@ -167,7 +167,7 @@ def main(selftest=False):
     checks.append(("(a) 노출 항등 노출차==314·PH_PRE 고유일과 동일", bool(int(only.sum()) == EXPECT_ONLY and np.array_equal(only, ph_only)
                         and int(only.sum()) == int(U9.sum()) - int(U8.sum())),
                    [int(only.sum()), int(ph_only.sum()), int(U9.sum()) - int(U8.sum())]))
-    checks.append(("(b) 반쪽 배수 곱 항등", bool(id9 < 1e-12 and id8 < 1e-12), [id9, id8]))
+    checks.append(("(b) 반쪽 배수 곱 항등(상대오차)", bool(id9 < 1e-12 and id8 < 1e-12), [id9, id8]))
 
     # 주입: 고유일에 +100bp
     ri = r.copy()
@@ -188,7 +188,7 @@ def main(selftest=False):
         gp, _ = gross(r, Up, rfb)
         plac[b] = (cagr(gp, yrs) - c8) * 100.0
     p_plac = float(np.mean(plac >= f))
-    checks.append(("(d) 위약 286일: 관측 f 이상 비율 ≤ .10", bool(p_plac <= 0.10), p_plac))
+    checks.append(("(d) 위약 314일: 관측 f 이상 비율 ≤ .10", bool(p_plac <= 0.10), p_plac))
 
     # (g) 마스크 n 항등
     n8_n = int(U8.sum())

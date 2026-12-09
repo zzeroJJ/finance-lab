@@ -111,7 +111,8 @@
 | [e456_intl_local_phpre](#e456_intl_local_phpre) | 국제 지수의 자체 휴장 달력으로 잰 휴장 전일 효과 | `678eb81` (2026-12-10 03:10 KST) | 완료 (있음, +12.85bp) | [results.md](experiments/e456_intl_local_phpre/results.md) |
 | [e457_phpre_djia_1885](#e457_phpre_djia_1885) | 휴장 전일 효과의 1885~1927년 다우 구간 | `69071e9` (2026-12-10 03:25 KST) | 완료 (있음, +19.40bp) | [results.md](experiments/e457_phpre_djia_1885/results.md) |
 | [e458_phpre_book_marginal](#e458_phpre_book_marginal) | 현금형 계절성 북에서 휴장 전일 마스크의 한계 기여 | `bd4b6bd` (2026-12-10 03:58 KST) | 자기검정 (a) 실패로 판정 없음 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
-| [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | (이 커밋) | 실행 전 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | `8898f0f` (2026-12-10 04:06 KST) | 자기검정 (b) 실패로 판정 없음 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
+| [e458_phpre_book_marginal_b3](#e458_phpre_book_marginal_b3) | [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행 | (이 커밋) | 실행 전 | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 
 ---
 
@@ -7231,3 +7232,29 @@ N : 주 1(전 표본) + 보조 1(1990~), Holm m=2.
 - 사전등록 커밋: 이 커밋(사후 기록). 원 사전등록은 `bd4b6bd`(2026-12-10 03:58 KST)
 - 노출된 것: 첫 `driver.py selftest` 실행이 (a)를 실패로 찍었고, 같은 출력에 f 0.588416이 찍혀 주 결과가 문턱·자기검정 확정 전에 노출됐다. p·반쪽·보조 창은 그때 계산되지 않았다. 그래도 판정 전 노출이므로 이 절은 사후 기록이고, 문턱·표본·판정식은 하나도 바꾸지 않았다.
 - 판정과 수치는 `experiments/e458_phpre_book_marginal/results.md`에 적는다.
+
+## e458_phpre_book_marginal_b3 — [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행
+
+- 작성: 2026-12-10 04:09 Asia/Seoul (KST), Astro-season-bot
+- 코드 커밋: `experiments/e458_phpre_book_marginal/driver.py`, sha256은 `result.json`의 `code_sha256`
+
+### 0. 다섯 줄 (e458과 같은 값)
+
+가설 : 현금형 계절성 북에서 휴장 전일 마스크를 빼면 연 복리 수익이 0.20%p 넘게 떨어진다.
+
+발동 정의 : f = CAGR(A9) − CAGR(A8), A9 = 9개 마스크 합집합일 1배·나머지 무위험, 연 %p, 1928-01-03~2026-10-22.
+
+판정 : f ≥ 0.20%p ∧ p_holm < .05 ∧ 반쪽 둘 다 > 0이면 "기여 있음". f ≤ 0.05%p ∧ p ≥ .05 ∧ MDE ≤ 0.20%p이면 "기여 없음". 나머지 "판별 불가".
+
+N : 주 1 + 보조 1(1990~), Holm m=2.
+
+특이사항 : b2 실행에서 (b) 반쪽 배수 곱 항등이 절대오차 1.8e-11로 문턱 1e-12를 넘었다. 배수 크기가 1e4 규모라 절대오차 문턱이 기계 정밀도보다 빡빡했다. (b)만 상대오차로 고친다.
+
+### 1~7. b2 §1~§7과 같다
+
+바뀐 것은 (b)의 비교 방식 하나다. 다시 적으면 (b) 반쪽 배수 곱 항등을 |곱/전체 − 1| < 1e-12로 본다. (a)는 314 그대로다.
+
+### 8. 실행 기록
+
+- 사전등록 커밋: 이 커밋(사후 기록). 원 사전등록 `bd4b6bd`, (a) 정정 `8898f0f`
+- 노출: (a) 정정 전 selftest 출력에 f 0.588416이 찍혔다. b2 실행에서 p·반쪽·보조가 모두 계산됐으나 (b)가 문턱 초과로 실패해 그 판정은 쓰지 않는다. 이 절은 셋째 판본이고, 숫자가 바뀌지 않는 항목((b) 비교 방식)만 고쳤다.
