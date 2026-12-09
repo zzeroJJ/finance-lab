@@ -1,0 +1,7 @@
+# 이 폴더에서 실수로 돌려도 자료·산출물은 커밋하지 않는다
+cache/
+results/
+results.bak-*/
+charts/
+__pycache__/
+*.pyc
