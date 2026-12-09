@@ -100,7 +100,7 @@
 | [e425_mfq4_within_q4](#e425_mfq4_within_q4) | MF-Q4를 4분기 안에서만 비교 | `PREREG3` (2026-12-08 21:20 KST) | 진행 중 | [results.md](experiments/e425_mfq4_within_q4/results.md) |
 | [e447_nonmask_tlt_vs_bh](#e447_nonmask_tlt_vs_bh) | 비마스크일 장기채형을 사고보유 기준 두 축으로 판정 | `d0c4320` (2026-12-10 01:22 KST) | 완료 (기각 확정 — f +0.17%p, 격자 4/14) | [results.md](experiments/e447_nonmask_tlt_vs_bh/results.md) |
 | [e448_fomc_offset_profile](#e448_fomc_offset_profile) | FOMC 전후 11일 오프셋 프로파일 — 드리프트가 PRE2 하루인가 지역인가 | `24f73cb` (2026-12-10 01:40 KST) | 완료 (닫음 — PRE2가 최대 아님, D0 +10.83bp) | [results.md](experiments/e448_fomc_offset_profile/results.md) |
-| [e449_phpre_composition](#e449_phpre_composition) | e449 휴장 전일을 정규 연례 휴장과 비정규 폐장으로 가르기 | `TBD` (2026-12-10 01:52) | 실행 전 | TBD |
+| [e449_phpre_composition](#e449_phpre_composition) | e449 휴장 전일을 정규 연례 휴장과 비정규 폐장으로 가르기 | `c69f647` (2026-12-10 01:52) | 완료 (채택) | [results.md](experiments/e449_phpre_composition/results.md) |
 
 ---
 
@@ -6418,4 +6418,9 @@ S&P 일별 종가, 1928-01-03~2026-10-22(A1 `sp500_yahoo_1d_20261022`, e364 `bui
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `TBD` (2026-12-10 01:52 KST)
+- 사전등록 커밋: `c69f647` (2026-12-10 01:52 KST)
+- 코드·결과 커밋: TBD
+- `data_hashes`: A1 `sp500_yahoo_1d_20261022` sha256 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b` (e364 `build()` 경유)
+- 시드 확인: 449001, 대조 449002
+- 자기검정: 다섯 항목 전부 통과. code 수정 이력 1건(자기검정 목록을 `dates[0]` 하나만 읽던 버그, 판정 전에 고침. 문턱·분류 규칙은 안 바꿈)
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6

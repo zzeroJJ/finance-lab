@@ -54,6 +54,7 @@
 | e134 | WATCH · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | Bayer 9번 규칙 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e134_nyse_mc_bayer_9_20_34/) |
 | e142 | WATCH(강) · 재적용 통과: e344 재현(f 0.0, 2026-11-17), 등급 불변 | 연휴·음력설 직전 3일(아시아) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e142_lny_vs_generic_holiday/) |
 | e143 | PASS · 재현 확인(OOS 2026-11-16) | 휴장 전일(Ariel) — 같은 바이트 재현, 새 독립 확인 아님 | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
+| e143 (2026-12-10) | PASS 유지 | e449 구성 분해: 비정규 폐장 9일을 빼도 f +22.63bp, t_HAC 4.41, p .0001. 특수 폐장 몫 0.71bp | [results.md](experiments/e449_phpre_composition/results.md) |
 
 [^m]: 2026-11-20 e355: e336의 Holm 분모에 중복 마스크 6쌍(TOM±n=EDGE)과 0일 마스크 16개가 들어 있었다. 병합하면 m=488→466, Holm 최소 달력 .0488→.0466, 천문 1.0000→.9617이다. 등급 변경 0건(WATCH 2 유지). [결과](experiments/e355_holm_dedup/results.md)
 | e144 | WATCH · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | 계절성 우울(SAD) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e144_kamstra_sad/) |
