@@ -48,8 +48,17 @@ def met(r: np.ndarray) -> tuple[float, float, float]:
     return cagr, mdd, cagr / abs(mdd)
 
 
+def met_m(r: np.ndarray) -> tuple[float, float, float]:
+    """월간 수익 계열용(연율 n/12)."""
+    eq = np.cumprod(1.0 + r)
+    yrs = len(r) / 12.0
+    cagr = float(eq[-1] ** (1.0 / yrs) - 1.0) * 100.0
+    mdd = float((eq / np.maximum.accumulate(eq) - 1.0).min()) * 100.0
+    return cagr, mdd, cagr / abs(mdd)
+
+
 def calmar_of(r: np.ndarray) -> float:
-    return met(r)[2]
+    return met_m(r)[2]
 
 
 def monthly(r: pd.Series) -> np.ndarray:
@@ -224,6 +233,21 @@ def main() -> int:
                   "verdict": "채택(측정)" if ok else "미달",
                   "note": "" if ok else "C0 전환점 게이트 축을 닫는다"},
     }
+    # 서술용 보조 분포(판정에 쓰지 않는다): ΔCAGR·ΔMDD 짝 블록 부트스트랩
+    rng2 = np.random.default_rng(SEED)
+    nb2 = len(mgate) // BLOCK
+    dc, dm = np.empty(NBOOT), np.empty(NBOOT)
+    for i in range(NBOOT):
+        st = rng2.integers(0, len(mgate) - BLOCK + 1, size=nb2)
+        ix = np.concatenate([np.arange(q, q + BLOCK) for q in st])
+        a2, b2 = mgate[ix], mboot[ix]
+        dc[i] = met_m(a2)[0] - met_m(b2)[0]
+        dm[i] = met_m(a2)[1] - met_m(b2)[1]
+    out["diag"] = {"dCAGR_median": round(float(np.median(dc)), 2),
+                   "dCAGR_p_le0": round(float((dc <= 0).mean()), 3),
+                   "dMDD_median": round(float(np.median(dm)), 2),
+                   "dMDD_p_le0": round(float((dm <= 0).mean()), 3),
+                   "note": "서술용, 판정 미사용"}
     (HERE / os.environ.get("Q134_OUT", "result.json")).write_text(
         json.dumps(out, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
