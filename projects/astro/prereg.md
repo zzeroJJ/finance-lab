@@ -6356,4 +6356,7 @@ FOMC 일정 `data/raw/fomc_dates_1936_2026_20261119/fomc_dates.csv`(852행, sche
 ### 8. 실행 기록
 
 - 사전등록 커밋: `24f73cb` (2026-12-10 01:40 KST)
-- 코드·결과 커밋: TBD
+- 코드·결과 커밋: `ac327ee` (rebase 뒤, 전 `2953503`)
+- `data_hashes`: A1 `sp500_yahoo_1d_20261022`(e364 `build()` 경유), `fomc_dates_1936_2026_20261119/fomc_dates.csv`
+- 시드 확인: 448001, 대조 448002
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6
