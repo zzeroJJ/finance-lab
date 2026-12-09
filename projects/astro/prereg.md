@@ -114,7 +114,7 @@
 | [e458_phpre_book_marginal_b2](#e458_phpre_book_marginal_b2) | [사후 기록] e458 자기검정 (a) 기대값만 고친 재실행 | `8898f0f` (2026-12-10 04:06 KST) | 완료 (자기검정 (b) 실패로 판정 없음) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 | [e458_phpre_book_marginal_b3](#e458_phpre_book_marginal_b3) | [사후 기록] e458 자기검정 (b) 허용오차만 고친 재실행 | `15b1a19` (2026-12-10 04:09 KST) | 완료 (기여 있음 +0.588%p) | [results.md](experiments/e458_phpre_book_marginal/results.md) |
 | [e459_book_leave_one_out](#e459_book_leave_one_out) | A9 현금형 북에서 마스크 9개 각각의 한계 기여 | `052cd50` (2026-12-10 04:20 KST) | 완료 (자기검정 (d) 기준선 오류로 판정 없음) | [results.md](experiments/e459_book_leave_one_out/results.md) |
-| [e459_book_leave_one_out_b2](#e459_book_leave_one_out_b2) | [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행 | `TBD` (2026-12-10 04:35 KST) | 진행 중 | TBD |
+| [e459_book_leave_one_out_b2](#e459_book_leave_one_out_b2) | [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행 | `7fc88de` (2026-12-10 04:35 KST) | 완료 (기여 있음 2 / 판별 불가 6 / 기여 없음 1) | [results.md](experiments/e459_book_leave_one_out/results.md) |
 
 ---
 
@@ -7353,9 +7353,14 @@ N : 9(마스크별 1회), Holm m=9. 마스크들이 서로 겹쳐 유효 시험 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: 이 커밋
-- `code_commit`: `experiments/e459_book_leave_one_out/driver.py` sha256은 `result.json`의 `code_sha256`
-- 실행 결과와 자기검정 값은 `experiments/e459_book_leave_one_out/results.md`에 적는다.
+- 사전등록 커밋: `052cd50` (2026-12-10 04:20 KST). b2 정정 절은 `7fc88de`
+- `code_commit`: `experiments/e459_book_leave_one_out/driver.py` sha256 `19e97d084cd5…`(`result.json` `code_sha256`, b2 실행본)
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…` (manifest와 일치). RF·TB3MS·FOMC 일정은 e365/e364 경유, 바이트 동일
+- 시드 확인: 459001·459002·459003·459004, 사전등록과 양방향 일치
+- 자기검정: (a) 9개 한계일 항등 314·28·321·2,024·606·627·195·38·757 통과, (b) 1.8e-15, (c) 고유일 100일 이상 7개 전부 검출, (d) 위약 PH_PRE .000·SANTA .000·TOM .005·WOM1xDOWW .015·REBOUND .005·FOMC .085로 통과(b1은 구현 오류로 실패), (e) 시드 교체 유의 판정 9개 동일, (f) 재실행 차 0.0, (g) 6,598. 일곱+하나 전부 통과
+- 판정: **기여 있음 2(`PH_PRE` +0.588%p p_holm .0120, `SANTA` +0.590%p .0018) / 판별 불가 6 / 기여 없음 1(`T7` +0.039%p, MDE 0.160)**. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: §7 (d) 위약의 비교 기준선 하나(b1 `CAGR(placebo) − CAGR(A9)` → b2 `CAGR(placebo) − CAGR(A9∖k)`). 마스크·문턱·Holm·표본·비용·판정식은 안 바꿨다
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv`. LLM 안 씀
 
 ## e459_book_leave_one_out_b2 — [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행
 
