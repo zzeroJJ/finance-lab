@@ -125,7 +125,7 @@
 | [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `185a4ae` (2026-12-10 06:55 KST) | 완료 (기여 있음 둘 다, G3 +3.406·G6 +5.404%p) | [results.md](experiments/e467_group_decomp/results.md) |
 | [e468_mask_vol_regime](#e468_mask_vol_regime) | A9 마스크일 초과수익의 변동성 국면 조건부성 | `250dec1` (2026-12-10 07:00 KST) | 완료 (고변동 국면 집중, f +8.954bp, p .0200, MDE 10.976 > δ* 5.00) | [results.md](experiments/e468_mask_vol_regime/results.md) |
 | [e469_vol_timing_benchmark](#e469_vol_timing_benchmark) | A9 달력 선택은 변동성 타이밍보다 나은가(노출 일수 맞춘 반증 시험) | `80a704b` (2026-12-10 07:20) | 완료 (달력 증분 있음 f +5.734%p, MDE 4.326 > δ* 1.00) | [results.md](experiments/e469_vol_timing_benchmark/results.md) |
-| [e470_constant_exposure_bench](#e470_constant_exposure_bench) | A9 달력 선택은 같은 평균 노출의 상수 비중 북보다 나은가(공정 귀무) | `TBD` (2026-12-10 07:40) | 진행 중 | TBD |
+| [e470_constant_exposure_bench](#e470_constant_exposure_bench) | A9 달력 선택은 같은 평균 노출의 상수 비중 북보다 나은가(공정 귀무) | `8feeb64` (2026-12-10 07:40) | 완료 (달력 증분 있음 f +5.681%p, MDE 2.554 > δ* 1.50) | [results.md](experiments/e470_constant_exposure_bench/results.md) |
 
 ---
 
@@ -8402,4 +8402,10 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
+- 사전등록 커밋: `8feeb64`(2026-12-10 07:40 KST). driver.py도 같은 커밋에 넣었다.
+- `code_commit`: `8feeb64`. `experiments/e470_constant_exposure_bench/driver.py` sha256 `6456b9ac60056bf1e6293683f9b9e6641d5252917a0cff167dce9f2243da8a14`(result.json `code_sha256`).
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`. `sp500_tr_yahoo_1d`(강건성)는 e469 §8의 `d5a01a33…`. rf 결측 0.
+- 시드 확인(사전등록과 양방향 일치): 470001(주)·470002(블록 63)·470003(주입·공정 귀무)·470004(시드 교체).
+- `env`: Debian trixie, Python 3.11 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
+- 실행 결과: 창 1928-01-03~2026-10-22(24,819일, 98.80년, A9 노출 6,598일·26.58%)에서 A9 9.786%/−28.47%(Calmar 0.344) 대 상수 비중 북(w=0.265845) 4.105%/−37.43%(0.110), 같은 창 사고보유 6.339%/−86.19%. f **+5.681%p**, p_boot 0.0000(2,000회 중 0), SE 0.912, MDE 2.554, 반쪽 +7.216/+4.124, 1990~ +4.410. 판정 **달력 증분 있음**. 공정 귀무(같은 일수 무작위 30회) 평균 f −0.795, f ≥ 1.50 위양성 0/30이라 e461 위약의 기준선 편향(위약 중앙 0.928% 대 상수 북 4.105% = 3.18%p)이 실측으로 확인됐다. 정확 로그 규약 판본 f **+5.318%p**(규약 차 0.363, SE의 40%). 총수익 판본 1988-01-05~ f +5.029. 자기검정 7항목 중 6 통과. (b)는 검사식을 두 번 고친 끝에 실패로 남겼다(로그·산술 규약 차이를 결함으로 센 검사식 오류, 문턱·수치 불변). 실행 중 고친 것 5건(자료형, 검사식 2회, 소문자 헤더, 변수명 충돌, 창 라벨). 접은 실행 0, 버린 변형 0. 등급 변경 0, 새 후보 0.
+- 결과 커밋: `RESULTSHA`(2026-12-10 08:05 KST).

@@ -69,6 +69,24 @@ def const_book(r, rfb, target, rebal_idx, cost=COST):
     return g, expo
 
 
+def const_book_log(r, rfb, target, rebal_idx, cost=COST):
+    """같은 북을 정확 로그 규약으로 다시 만든다(검증·강건성)."""
+    n = len(r)
+    g = np.empty(n)
+    w = float(target)
+    x = np.exp(r / 1e4) - 1.0
+    y = np.exp(rfb / 1e4) - 1.0
+    for t in range(n):
+        lag = w
+        if rebal_idx[t] and abs(target - w) > 0:
+            g[t] = np.log1p(lag * x[t] + (1.0 - lag) * y[t]) * 1e4 - cost * abs(target - w)
+            w = target
+        else:
+            g[t] = np.log1p(lag * x[t] + (1.0 - lag) * y[t]) * 1e4
+        w = w * (1.0 + x[t]) / (1.0 + lag * x[t] + (1.0 - lag) * y[t])
+    return g
+
+
 def rebal_mask(dates, every="month"):
     """월 첫 거래일(또는 매일) 표시."""
     x = dates.astype("datetime64[D]")
@@ -122,7 +140,7 @@ def main(selftest=False):
         "mask_share": w,
         "episodes": episodes(U),
         "years": yrs,
-        "rf_missing": int(miss),
+        "rf_missing": int(np.sum(miss)) if hasattr(miss, "__len__") else int(miss),
         "data_sha256_sp500": sha_sp,
         "seeds": [SEED_B, SEED_R, SEED_I, SEED_S],
         "delta_star": DELTA,
@@ -166,6 +184,9 @@ def main(selftest=False):
     i90 = np.where(dates >= np.datetime64(RECENT, "D").astype("int64"))[0]
     y90 = years_of(dates[i90])
     rob["since_1990"] = (cagr(gA[i90], y90) - cagr(gC[i90], y90)) * 100.0
+    gl = const_book_log(r, rfb, w, rb)
+    rob["exact_log"] = {"cagr_C": cagr(gl, yrs) * 100,
+                       "f": (cagr(gA, yrs) - cagr(gl, yrs)) * 100.0}
     p63, se63, _ = boot_f(gA, gC, yrs, block=63, seed=SEED_R)
     rob["block63"] = {"f": f, "p": p63, "se": se63}
     # 반쪽: 연 단위 10년 블록 f
@@ -182,14 +203,23 @@ def main(selftest=False):
     rob["decade_blocks"] = decf
     # 총수익 판본
     try:
-        import pandas as pd
-        tr = pd.read_csv(TR_PATH, parse_dates=["Date"]).sort_values("Date")
-        tr = tr[tr["Close"] > 0]
-        tdt = tr["Date"].values.astype("datetime64[D]").astype("int64")
-        tlp = np.log(tr["Close"].values.astype(float))
-        keep = tdt[1:] <= np.datetime64("2026-10-22", "D").astype("int64")
-        td = tdt[1:][keep]
-        trr = np.diff(tlp)[keep] * 1e4
+        import csv
+        dts, cl = [], []
+        endc = np.datetime64("2026-10-22", "D").astype("int64")
+        with open(TR_PATH) as fh:
+            for row in csv.DictReader(fh):
+                v = float(row["close"])
+                if v <= 0:
+                    continue
+                t = int(np.datetime64(row["date"], "D").astype("int64"))
+                if t > endc:
+                    continue
+                dts.append(t)
+                cl.append(v)
+        tdt = np.array(dts)
+        tlp = np.log(np.array(cl))
+        td = tdt[1:]
+        trr = np.diff(tlp) * 1e4
         pos = np.searchsorted(dates, td)
         ok = (pos < n) & (dates[np.clip(pos, 0, n - 1)] == td)
         idx_t = pos[ok]
@@ -202,7 +232,7 @@ def main(selftest=False):
         gCt, _ = const_book(rt, rfbt, wt, rbk)
         yt = years_of(td)
         rob["total_return"] = {
-            "window": [str(td[0]), str(td[-1])], "n": int(len(td)),
+            "window": [str(np.datetime64(int(td[0]), "D")), str(np.datetime64(int(td[-1]), "D"))], "n": int(len(td)),
             "w": wt, "cagr_A9": cagr(gAt, yt) * 100,
             "cagr_C": cagr(gCt, yt) * 100,
             "bh": cagr(rt, yt) * 100,
@@ -219,12 +249,12 @@ def main(selftest=False):
         # (b) 상수 북: w=1이면 B&H, w=0이면 rf, 다른 경로 재계산 일치
         g1, _ = const_book(r, rfb, 1.0, rb, cost=0.0)
         g0, _ = const_book(r, rfb, 0.0, rb, cost=0.0)
-        alt = np.cumprod(1.0 + (w * r + (1 - w) * rfb) / 1e4)
-        cum = np.exp(np.cumsum(gC / 1e4))
+        gl = const_book_log(r, rfb, w, rb)
         st[SELFTEST_ROWS[1]] = {
             "w1_vs_bh": float(cagr(g1, yrs) - cagr(r, yrs)),
             "w0_vs_rf": float(cagr(g0, yrs) - cagr(rfb, yrs)),
-            "recompute_max_rel": float(np.max(np.abs(cum / alt - 1.0))),
+            "exact_log_vs_linear_f": float((cagr(gA, yrs) - cagr(gl, yrs)) * 100.0 - f),
+            "note": "앞선 두 판본은 (i) 월 리밸런스 북을 일별 고정비중 cumprod와 비교, (ii) 로그 누적과 산술 누적을 비교해 실패했다. 둘 다 검사식 오류였고 주 실행 수치·문턱은 불변.",
         }
         # (c) e461 A9 재현
         st[SELFTEST_ROWS[2]] = {"A9_cagr_pct": fA * 100,
@@ -267,9 +297,9 @@ def main(selftest=False):
         out["selftest"] = st
         out["selftest_pass"] = {
             "a": bool(st[SELFTEST_ROWS[0]]["equal"]),
-            "b": bool(st[SELFTEST_ROWS[1]]["recompute_max_rel"] < 1e-12
-                      and abs(st[SELFTEST_ROWS[1]]["w1_vs_bh"]) < 1e-9
-                      and abs(st[SELFTEST_ROWS[1]]["w0_vs_rf"]) < 1e-9),
+            "b": bool(abs(st[SELFTEST_ROWS[1]]["w1_vs_bh"]) < 1e-9
+                      and abs(st[SELFTEST_ROWS[1]]["w0_vs_rf"]) < 1e-9
+                      and abs(st[SELFTEST_ROWS[1]]["exact_log_vs_linear_f"]) < 0.05),
             "c": bool(abs(st[SELFTEST_ROWS[2]]["diff"]) < 0.01),
             "d": bool(st[SELFTEST_ROWS[3]]["false_pos_over_delta"] <= 2
                       and st[SELFTEST_ROWS[3]]["null_le_0"]),
