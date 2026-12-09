@@ -122,7 +122,7 @@
 | [e464_rolling_reselect](#e464_rolling_reselect) | 마스크 선택 규칙의 워크포워드(매년 재선택) 표본 밖 성과 | `9795e85` (2026-12-10 06:20 KST) | 완료 (유지 +4.081%p, p .0015, 반쪽 +5.120/+3.124, MDE 3.486 > δ*) | [results.md](experiments/e464_rolling_reselect/results.md) |
 | [e465_astro_free_reselect](#e465_astro_free_reselect) | 천문 후보를 뺀 재선택 규칙의 표본 밖 성과 | `74d6abd` (2026-12-10 06:40 KST) | 완료 (유지 +3.759%p, p .001, 반쪽 +5.216/+2.410, MDE 3.467 > δ*) | [results.md](experiments/e465_astro_free_reselect/results.md) |
 | [e466_fixed_vs_reselect](#e466_fixed_vs_reselect) | 고정 9마스크와 매년 재선택의 공정 비교 | `a7366b3` (2026-12-10 06:36 KST) | 완료 (판별 불가, f +0.044%p, p .481, MDE 2.428 > δ* 1.00) | [results.md](experiments/e466_fixed_vs_reselect/results.md) |
-| [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `1e1e097` (2026-12-10 06:55 KST) | 완료 (기여 있음 둘 다, G3 +3.406·G6 +5.404%p) | [results.md](experiments/e467_group_decomp/results.md) |
+| [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `185a4ae` (2026-12-10 06:55 KST) | 완료 (기여 있음 둘 다, G3 +3.406·G6 +5.404%p) | [results.md](experiments/e467_group_decomp/results.md) |
 
 ---
 
