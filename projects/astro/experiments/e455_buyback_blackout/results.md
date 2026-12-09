@@ -1,6 +1,6 @@
 # e455 결과 (첫 실행) — 분기 실적 블랙아웃 구간의 S&P 수익 열세
 
-- 사전등록: [prereg.md](../../prereg.md#e455_buyback_blackout) `138b3bd` (2026-12-10 11:05 KST, 결과 계산 전 커밋)
+- 사전등록: [prereg.md](../../prereg.md#e455_buyback_blackout) `6113936` (2026-12-10 11:05 KST, 결과 계산 전 커밋)
 - 코드: 이 폴더 `driver.py`
 - 판정: **자기검정 (a) 실패로 이 실행은 판정하지 않는다.** 판정은 [b2 실행](../e455_buyback_blackout_b2/results.md)에서 한다.
 

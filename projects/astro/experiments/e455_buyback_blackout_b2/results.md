@@ -1,6 +1,6 @@
 # e455_b2 결과 — 분기 실적 블랙아웃 구간의 S&P 수익 열세(자기검정 (a)만 고친 재실행)
 
-- 사전등록: [prereg.md](../../prereg.md#e455_buyback_blackout) `138b3bd` (2026-12-10 11:05 KST, 결과 계산 전 커밋)
+- 사전등록: [prereg.md](../../prereg.md#e455_buyback_blackout) `6113936` (2026-12-10 11:05 KST, 결과 계산 전 커밋)
 - 첫 실행: [e455_buyback_blackout](../e455_buyback_blackout/results.md) — 판정 숫자가 이 실행과 완전히 같고, 자기검정 (a)만 실패했다
 - 코드: 이 폴더 `driver.py` 단일 파일 (분석은 `./driver.py` 하나)
 - 자료: `sp500_yahoo_1d_20261022` `f682bf06…` (종가만). 새 자료 없음
