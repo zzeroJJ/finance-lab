@@ -149,7 +149,7 @@
 | [q148_ey_leverage](#q148_ey_leverage) | LB1의 C0 다리에서 밸류에이션(EY) 분기의 1.5배 주식 노출이 낙폭을 키우는가 (N=2) | `340caec` (2026-12-10 07:20) | 완료 (미달, EY 분기 축 닫음, A·B는 같은 책인 설계 오류) | [results.md](experiments/_harness/q148_ey_leverage/results.md) |
 | [q149_lb1_risk_mix](#q149_lb1_risk_mix) | LB1 두 다리 혼합비를 고정 1/2 대신 추적 위험 균등(36개월 변동성 역수)으로 정하면 Calmar가 오르는가 (N=1) | `e1b6f45` (2026-12-10 08:05) | 완료 (미달, 혼합비 축 닫음) | [results.md](experiments/_harness/q149_lb1_risk_mix/results.md) |
 | [q150_state_horizon](#q150_state_horizon) | C0 추세 지평을 실현변동성 국면에 조건부로(고변동 6·9개월/저변동 12개월) 바꾸면 Calmar가 오르는가 (N=2) | `74f1b54` (2026-12-10 07:55) | 완료 (미달, 상태조건부 지평 축 닫음) | [results.md](experiments/_harness/q150_state_horizon/results.md) |
-| [q151_intramonth_exit](#q151_intramonth_exit) | 월중에 주가가 12개월 SMA를 이탈하면 그날 주식 노출을 연속으로 줄이고 월말에 되돌리면 LB1 Calmar가 오르는가 (N=1) | `TBD` (2026-12-10 08:10) | 진행 중 | TBD |
+| [q151_intramonth_exit](#q151_intramonth_exit) | 월중에 주가가 12개월 SMA를 이탈하면 그날 주식 노출을 연속으로 줄이고 월말에 되돌리면 LB1 Calmar가 오르는가 (N=1) | `2d966cd` (2026-12-10 08:12) | 완료 (미달, 월중 이탈 축 닫음) | [results.md](experiments/_harness/q151_intramonth_exit/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8068,4 +8068,10 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: 결과 커밋에 함께 적는다(리베이스로 해시가 바뀌면 §8에 정정).
+- 사전등록 커밋: `2d966cd` (2026-12-10 08:12 KST). 리베이스 없음.
+- `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q151_intramonth_exit/run.py`
+- 시드 확인: 151(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치
+- `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp(합산 목표 회전에 한 번), 조달 T-bill+2.0%. LLM 미사용.
+- 실행 시각: 2026-12-10 08:15~08:45 KST. 폐기 판본 둘: (1) 목표가 같을 때 월말 재조정을 건너뛴 판(원 엔진과 규약 불일치), (2) C0 다리에 조달 스프레드를 안 걸은 판. 둘 다 버리고 최종본만 쓴다.
+- 기준선 재조립 편차: C0 다리는 q147 L=0과 최대차 5e-9로 일치하지만 LB1 기준선이 15.03/−25.61/0.587로 q147의 15.17/−25.38/0.597과 CAGR 14bp·MDD 23bp 다르다. T 다리 조립 잔차이고 원인을 특정하지 못했다. 정본 기준선에 대조한 값도 results.md §5에 병기했다(ΔCalmar −0.017, ΔMDD +1.90, ΔCAGR −1.56).
+- 결과: 미달. LB1 15.03/−25.61/0.587 대 13.57/−23.48/0.578(ΔCalmar −0.009, ΔMDD +2.13, ΔCAGR −1.46, p 0.792, 반쪽 +0.000·−0.018). 국소 기전은 맞다(2015-08-19~25 −20.13→−13.36). 골이 2023-02-24로 옮겨가고 회복장 이탈 대가로 2009년 −8.2%p를 잃는다. **월중 이탈 축 닫음.**
