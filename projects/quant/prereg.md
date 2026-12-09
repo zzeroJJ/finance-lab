@@ -8068,7 +8068,7 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `2d966cd` (2026-12-10 08:12 KST). 리베이스 없음.
+- 사전등록 커밋: `2d966cd` (2026-12-10 08:12 KST). 결과 커밋 전 리베이스로 `ac5f1e5`가 됐다. 문서 내용은 그대로다(해시 정정: 이 줄).
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q151_intramonth_exit/run.py`
 - 시드 확인: 151(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치
 - `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp(합산 목표 회전에 한 번), 조달 T-bill+2.0%. LLM 미사용.
