@@ -1,6 +1,6 @@
 # q153 — 원화 투자자의 환헤지 비율은 원화 표시 Calmar를 올리는가
 
-2026-12-10. 사전등록 `projects/quant/prereg.md §q153_krw_hedge`, 커밋 `d2f5b40`. 코드 `experiments/_harness/q153_krw_hedge/run.py`. 판정 창 2004-01-02~2026-11-30(5,764일, 끝 2026-11-30), 원화 표시. USD 책은 동결(배율 1.64, MOC, 회전 5bp, 조달 T-bill + 2.0%/yr).
+2026-12-10. 사전등록 `projects/quant/prereg.md §q153_krw_hedge`, 커밋 `933e561`. 코드 `experiments/_harness/q153_krw_hedge/run.py`. 판정 창 2004-01-02~2026-11-30(5,764일, 끝 2026-11-30), 원화 표시. USD 책은 동결(배율 1.64, MOC, 회전 5bp, 조달 T-bill + 2.0%/yr).
 
 ## 1. 결론
 

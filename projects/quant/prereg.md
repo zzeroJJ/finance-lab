@@ -151,7 +151,7 @@
 | [q150_state_horizon](#q150_state_horizon) | C0 추세 지평을 실현변동성 국면에 조건부로(고변동 6·9개월/저변동 12개월) 바꾸면 Calmar가 오르는가 (N=2) | `74f1b54` (2026-12-10 07:55) | 완료 (미달, 상태조건부 지평 축 닫음) | [results.md](experiments/_harness/q150_state_horizon/results.md) |
 | [q151_intramonth_exit](#q151_intramonth_exit) | 월중에 주가가 12개월 SMA를 이탈하면 그날 주식 노출을 연속으로 줄이고 월말에 되돌리면 LB1 Calmar가 오르는가 (N=1) | `2d966cd` (2026-12-10 08:12) | 완료 (미달, 월중 이탈 축 닫음) | [results.md](experiments/_harness/q151_intramonth_exit/results.md) |
 | [q152_equity_index_mix](#q152_equity_index_mix) | C0 주식 슬리브를 SPX 70 + 나스닥(또는 러셀2000) 30으로 바꾸면 CAGR이 올라 Calmar가 오르는가 (N=2) | `d91affc` (2026-12-10 08:26) | 완료 (미달, 지수 구성 축 닫음) | [results.md](experiments/_harness/q152_equity_index_mix/results.md) |
-| [q153_krw_hedge](#q153_krw_hedge) | 원화 투자자의 환헤지 비율(h 0.5·1.0)이 LB1의 원화 표시 Calmar·MDD를 개선하는가 (N=2) | `d2f5b40` (2026-12-10 08:40) | 완료 (미달, 원화 환헤지 축 닫음) | [results.md](experiments/_harness/q153_krw_hedge/results.md) |
+| [q153_krw_hedge](#q153_krw_hedge) | 원화 투자자의 환헤지 비율(h 0.5·1.0)이 LB1의 원화 표시 Calmar·MDD를 개선하는가 (N=2) | `933e561` (2026-12-10 08:40) | 완료 (미달, 원화 환헤지 축 닫음) | [results.md](experiments/_harness/q153_krw_hedge/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8195,7 +8195,7 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `d2f5b40` (2026-12-10 08:40 KST)
+- 사전등록 커밋: `933e561` (2026-12-10 08:40 KST, 등록 당시 `d2f5b40`이었고 push 리베이스로 해시가 바뀌었다)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q153_krw_hedge/run.py`
 - 시드 확인: 153(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치
 - `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp, 조달 T-bill+2.0%. LLM 미사용.
