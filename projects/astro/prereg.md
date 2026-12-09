@@ -117,7 +117,7 @@
 | [e459_book_leave_one_out_b2](#e459_book_leave_one_out_b2) | [사후 기록] e459 자기검정 (d) 기준선만 고친 재실행 | `7fc88de` (2026-12-10 04:35 KST) | 완료 (기여 있음 2 / 판별 불가 6 / 기여 없음 1) | [results.md](experiments/e459_book_leave_one_out/results.md) |
 | [e460_book_joint_masks](#e460_book_joint_masks) | A9 북에서 e459 판별 불가 마스크 6개의 공동 기여 | `7bcf257` (2026-12-10 04:50 KST) | 완료 (기여 있음 +3.588%p) | [results.md](experiments/e460_book_joint_masks/results.md) |
 | [e461_book_exposure_matched](#e461_book_exposure_matched) | A9 북의 시점 효과: 노출을 맞춘 위약 비교 | `b39de87` (2026-12-10 05:05 KST) | 완료 (노출 이상 있음 +8.858/+9.033%p) | [results.md](experiments/e461_book_exposure_matched/results.md) |
-| [e462_mask_selection_oos](#e462_mask_selection_oos) | 마스크 선택 규칙의 표본 밖 검정(절단 1990·1970) | `(사전등록 커밋)` | 실행 전 | [results.md](experiments/e462_mask_selection_oos/results.md) |
+| [e462_mask_selection_oos](#e462_mask_selection_oos) | 마스크 선택 규칙의 표본 밖 검정(절단 1990·1970) | `d65f964` (2026-12-10 05:15 KST) | 완료 (표본 밖 유지, +3.964/+4.136%p) | [results.md](experiments/e462_mask_selection_oos/results.md) |
 
 ---
 
@@ -7676,4 +7676,13 @@ N : 2(S1990, S1970), Holm m=2. 두 변형이 test 구간 1990~를 공유해 유�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (결과 커밋 뒤에 채운다)
+- 사전등록 커밋: `d65f964` (2026-12-10 05:15 KST). 결과 커밋은 이 절 뒤에 붙는다
+- `code_commit`: `experiments/e462_mask_selection_oos/driver.py` sha256 `8b925564…`(`result.json` `code_sha256`)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`. RF·TB3MS·FOMC 일정은 e365/e364 경유, 바이트 동일. rf 결측 0
+- 시드 확인(사전등록과 양방향 일치): 462001·462002·462003·462004·462005, 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv`, numpy·pandas. LLM 안 씀
+- 후보 공간 실측: 474개(e336 병합·0일 제거 465 + 단위 마스크 새것 9). n_train ≥ 200 충족은 S1990 445개, S1970 282개
+- 자기검정: (a) 통과, (b) 4.44e-16, (c) 9.786%와 5.4e-7 차, (d) +69.216%p 상승 p 0.0000, (e) p 평균 0.323(0.00~1.00, n 20), (f) p 0.0000 판정 동일, (g) 차 0, (h) 0. 여덟 전부 통과
+- 판정: **선택 규칙 표본 밖 유지**. S1990 f +3.964%p(p 1/2,000, Holm .0005, SD 1.172, MDE 3.280, 반쪽 +4.428/+3.451, 북 6.374%/−18.50%, 노출 19.90%), S1970 f +4.136%p(0/2,000, Holm <.0001, SD 0.935, MDE 2.617, 반쪽 +4.152/+4.002, 북 7.728%/−22.09%, 노출 20.35%). 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: 문턱·표본·선택 규칙·시드 없음. ①격자 날짜 비교 자료형(int64 대 datetime64) ②MDE·위약 분위 단위(소수→%p) ③자기검정 (g)를 B 200과 2,000 비교로 잘못 짠 것과 참고용 전 표본 규칙의 절단 인자 오류. 같은 시드 재실행 뒤 f·p·반쪽 불변. 접은 실행 0
+

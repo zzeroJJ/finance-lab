@@ -65,7 +65,7 @@ def universe(dates, r0):
 
 
 def select(dates, r, U, cut):
-    tr = dates < np.datetime64(cut, "D")
+    tr = np.ones(len(dates), bool) if cut is None else (dates < np.datetime64(cut, "D"))
     rows = []
     for name, (m, fam) in U.items():
         mt = m & tr
@@ -106,7 +106,9 @@ def mdd(g):
 
 
 def yrs_of(dates):
-    return float((dates[-1] - dates[0]) / 365.25)
+    d = np.asarray(dates[-1]) - np.asarray(dates[0])
+    days = d.astype("timedelta64[D]").astype(int) if d.dtype.kind != "m" else d.astype(int)
+    return float(days / 365.25)
 
 
 def placebo_run(r_t, rfb_t, U_t, dates_t, B, seed, cost=COST):
@@ -154,7 +156,7 @@ def run_variant(v, dates, r, rfb, U, extra=None):
     names = [p[0] for p in picks]
     U_all = union_of(U, names, len(r))
     test = dates >= cut
-    U_t = U_all & test
+    U_t = U_all[test]
     cov = U_t.sum() / test.sum()
     if len(picks) < K:
         return dict(name=v["name"], folded=f"train n>=200 마스크 {len(rows)}개 < 9")
@@ -167,7 +169,7 @@ def run_variant(v, dates, r, rfb, U, extra=None):
     B = v["B"]
     cg_p, masks = placebo_run(r_t, rfb_t, U_t, dates_t, B, v["seed"])
     p = float(np.mean(cg_p >= cg_b))
-    sd = float(cg_p.std(ddof=1))
+    sd = float(cg_p.std(ddof=1)) * 100.0  # %p
     med = float(np.median(cg_p))
     f = (cg_b - med) * 100.0
     h1, _ = half_split(dates_t, v["half"])
@@ -179,8 +181,8 @@ def run_variant(v, dates, r, rfb, U, extra=None):
         n_candidates=len(rows), exposure=float(cov), exposure_days=int(U_t.sum()),
         episodes=episodes(U_t),
         book_cagr=cg_b, book_mdd=mdd(g_b), bh_cagr=cagr(r_t, yrs),
-        placebo_median=med, placebo_q05=float(np.quantile(cg_p, .05)),
-        placebo_q95=float(np.quantile(cg_p, .95)),
+        placebo_median=med * 100.0, placebo_q05=float(np.quantile(cg_p, .05)) * 100.0,
+        placebo_q95=float(np.quantile(cg_p, .95)) * 100.0,
         f=f, p=p, sd=sd, mde=2.8 * sd, f_upper=f + 1.96 * sd,
         halves=[float(x) for x in hf],
     )
@@ -189,7 +191,7 @@ def run_variant(v, dates, r, rfb, U, extra=None):
         rob = {}
         for kk in (5, 15):
             nm = [p[0] for p in rows[:kk]]
-            Uk = union_of(U, nm, len(r)) & test
+            Uk = (union_of(U, nm, len(r)) & test)[test]
             if Uk.sum() / test.sum() > MAX_COVER:
                 rob[f"top{kk}"] = None
                 continue
@@ -204,17 +206,21 @@ def run_variant(v, dates, r, rfb, U, extra=None):
             cgp, _ = placebo_run(r_t, rfb_t, U_t, dates_t, 500, v["seed"] + 20 + int(cst), cst)
             rob[f"cost{int(cst)}"] = dict(cagr=cc, f=(cc - float(np.median(cgp))) * 100.0)
         # 참고: 전 표본 규칙(표본 안 선택) 북의 test 구간
-        rows_full, picks_full = select(dates, r, U, "1900-01-01")
+        rows_full, picks_full = select(dates, r, U, None)
         nf = [p[0] for p in picks_full]
-        Uf = union_of(U, nf, len(r)) & test
-        gf, _ = gross(r_t, Uf, rfb_t)
-        cgp, _ = placebo_run(r_t, rfb_t, Uf, dates_t, 500, v["seed"] + 30)
-        rob["fullsample_rule"] = dict(
-            picks=[p[0] for p in picks_full], cagr=cagr(gf, yrs),
-            f=(cagr(gf, yrs) - float(np.median(cgp))) * 100.0,
-            exposure=float(Uf.sum() / test.sum()))
+        Uf = (union_of(U, nf, len(r)) & test)[test]
+        if Uf.sum() / test.sum() > 0.45:
+            rob["fullsample_rule"] = dict(picks=[p[0] for p in picks_full], skipped="노출 > 0.45")
+            Uf = None
+        if Uf is not None:
+            gf, _ = gross(r_t, Uf, rfb_t)
+            cgp, _ = placebo_run(r_t, rfb_t, Uf, dates_t, 500, v["seed"] + 30)
+            rob["fullsample_rule"] = dict(
+                picks=[p[0] for p in picks_full], cagr=cagr(gf, yrs),
+                f=(cagr(gf, yrs) - float(np.median(cgp))) * 100.0,
+                exposure=float(Uf.sum() / test.sum()))
         # 참고: A9 고정 9마스크의 같은 test 구간
-        U9 = union_of(U, [n for n in A9_NAMES if n in U], len(r)) & test
+        U9 = (union_of(U, [n for n in A9_NAMES if n in U], len(r)) & test)[test]
         if U9.sum() > 0 and U9.sum() / test.sum() <= MAX_COVER:
             g9, _ = gross(r_t, U9, rfb_t)
             c9 = cagr(g9, yrs)
@@ -246,8 +252,9 @@ def selftests(dates, r, rfb, U, res_list):
         if res.get("folded"):
             continue
         cut = np.datetime64(v["cut"], "D")
-        U_t = union_of(U, [p["name"] for p in res["picks"]], len(r)) & (dates >= cut)
-        g, _ = gross(r[dates >= cut], U_t, rfb[dates >= cut])
+        test_ = dates >= cut
+        U_t = (union_of(U, [p["name"] for p in res["picks"]], len(r)) & test_)[test_]
+        g, _ = gross(r[test_], U_t, rfb[test_])
         h1, _ = half_split(dates[dates >= cut], v["half"])
         prod = np.exp(np.sum(g[h1] / 1e4)) * np.exp(np.sum(g[~h1] / 1e4))
         tot = np.exp(np.sum(g / 1e4))
@@ -268,9 +275,10 @@ def selftests(dates, r, rfb, U, res_list):
     if not res.get("folded"):
         cut = np.datetime64(v["cut"], "D")
         test = dates >= cut
-        U_t = union_of(U, [p["name"] for p in res["picks"]], len(r)) & test
+        U_f = union_of(U, [p["name"] for p in res["picks"]], len(r)) & test
+        U_t = U_f[test]
         r3 = r.copy()
-        r3[U_t] += 100.0
+        r3[U_f] += 100.0
         r_t, rfb_t, d_t = r3[test], rfb[test], dates[test]
         yrs = yrs_of(d_t)
         gb, _ = gross(r_t, U_t, rfb_t)
@@ -291,8 +299,8 @@ def selftests(dates, r, rfb, U, res_list):
         pick = list(rng.choice(names, size=K, replace=False))
         Uf = union_of(U, pick, len(r))
         test = dates >= np.datetime64("1990-01-01", "D")
-        Ut = Uf & test
-        if Ut.sum() == 0 or Ut.sum() / test.sum() > MAX_COVER:
+        Ut = (Uf & test)[test]
+        if Ut.sum() == 0 or Ut.sum() / test.sum() > 0.45:
             continue
         r_t, rfb_t, d_t = r[test], rfb[test], dates[test]
         yrs = yrs_of(d_t)
@@ -313,9 +321,10 @@ def selftests(dates, r, rfb, U, res_list):
     st["f_seed_swap"] = dict(p=res2["p"], same_judge=bool(same))
     out.append(f"(f) 시드 교체 p {res2['p']:.4f} 판정 {'같음' if same else '다름'}")
     # (g) 재현
-    res3 = run_variant(dict(VARIANTS[0], B=200), dates, r, rfb, U, extra=None)
-    st["g_determinism"] = float(abs(res3["f"] - (res_list[0]["f"])))
-    out.append(f"(g) 재계산 f 차 {abs(res3['f']-res_list[0]['f']):.2e}")
+    a1 = run_variant(dict(VARIANTS[0], B=200), dates, r, rfb, U, extra=None)
+    a2 = run_variant(dict(VARIANTS[0], B=200), dates, r, rfb, U, extra=None)
+    st["g_determinism"] = float(abs(a2["f"] - a1["f"]))
+    out.append(f"(g) 같은 계산 두 번 f 차 {abs(a2['f']-a1['f']):.2e}")
     # (h) 위약 뽑기 수와 겹침
     worst2 = 0
     for v, res in zip(VARIANTS, res_list):
@@ -323,7 +332,7 @@ def selftests(dates, r, rfb, U, res_list):
             continue
         cut = np.datetime64(v["cut"], "D")
         test = dates >= cut
-        U_t = union_of(U, [p["name"] for p in res["picks"]], len(r)) & test
+        U_t = (union_of(U, [p["name"] for p in res["picks"]], len(r)) & test)[test]
         cgp, masks = placebo_run(r[test], rfb[test], U_t, dates[test], 50, v["seed"] + 7)
         for b in range(masks.shape[0]):
             worst2 = max(worst2, abs(int(masks[b].sum()) - int(U_t.sum())))
@@ -335,8 +344,9 @@ def selftests(dates, r, rfb, U, res_list):
 
 
 def main():
-    dates, r, m, rfb, sha, miss = B458.build()
-    U = universe(dates, r * 1e-4)
+    d_int, r, m, rfb, sha, miss = B458.build()
+    U = universe(d_int, r * 1e-4)
+    dates = d_int.astype("datetime64[D]")
     res_list = []
     for v in VARIANTS:
         res = run_variant(v, dates, r, rfb, U, extra=(v["name"] == "S1990"))

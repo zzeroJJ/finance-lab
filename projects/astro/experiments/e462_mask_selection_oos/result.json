@@ -1,0 +1,268 @@
+{
+ "head": {
+  "experiment": "e462_mask_selection_oos",
+  "universe": 474,
+  "delta": 1.5,
+  "K": 9,
+  "floor": 200,
+  "cost": 2.0,
+  "window": [
+   "1928-01-03",
+   "2026-10-22"
+  ],
+  "n_days": 24819,
+  "rf_missing": [],
+  "sp_sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "code_sha256": "8b925564fff002b7041c8a4a9446fd54b35011b9b8f0a99bd3adaabff2939c29",
+  "selftest": {
+   "a_leak": true,
+   "b_half_identity": 4.440892098500626e-16,
+   "c_a9_cagr": 0.09786053717164744,
+   "c_diff": 5.371716474411592e-07,
+   "d_inject": {
+    "f": 73.1806220180808,
+    "rise": 69.21626900397958,
+    "p": 0.0
+   },
+   "e_null_p_mean": 0.32325000000000004,
+   "e_null_p_range": [
+    0.0,
+    1.0
+   ],
+   "e_null_n": 20,
+   "f_seed_swap": {
+    "p": 0.0,
+    "same_judge": true
+   },
+   "g_determinism": 0.0,
+   "h_placebo": 0
+  },
+  "selftest_out": [
+   "(a) 누수 검사: 통과",
+   "(b) 반쪽 배수 곱 상대오차 4.44e-16",
+   "(c) A9 CAGR 9.786% (e461 9.786%) 차 5.37e-07",
+   "(d) 주입 f +73.181%p 상승 +69.216%p p 0.0000",
+   "(e) 귀무 p 평균 0.323 (구간 0.00~1.00, n 20)",
+   "(f) 시드 교체 p 0.0000 판정 같음",
+   "(g) 같은 계산 두 번 f 차 0.00e+00",
+   "(h) 위약 일수 차·겹침 0"
+  ]
+ },
+ "variants": [
+  {
+   "name": "S1990",
+   "cut": "1990-01-01",
+   "half": "2008-07-01",
+   "B": 2000,
+   "seed": 462001,
+   "n_train": 15549,
+   "n_test": 9270,
+   "yrs": 36.80219028062971,
+   "picks": [
+    {
+     "name": "PH_PRE",
+     "f_train": 35.95337009791814,
+     "n_train": 336,
+     "family": "UNIT"
+    },
+    {
+     "name": "SANTA",
+     "f_train": 26.348922191718984,
+     "n_train": 326,
+     "family": "UNIT"
+    },
+    {
+     "name": "WOM5xDOWF",
+     "f_train": 22.43328480206069,
+     "n_train": 245,
+     "family": "C-WOMxDOW"
+    },
+    {
+     "name": "EDGE-F2",
+     "f_train": 18.171454103661812,
+     "n_train": 744,
+     "family": "C-EDGE"
+    },
+    {
+     "name": "ASP-Venus-Neptune-60",
+     "f_train": 18.113031020223055,
+     "n_train": 253,
+     "family": "A-ASPECT"
+    },
+    {
+     "name": "DECAN-27",
+     "f_train": 17.737635727741093,
+     "n_train": 371,
+     "family": "A-DECAN"
+    },
+    {
+     "name": "DECAN-10",
+     "f_train": 17.564712663078645,
+     "n_train": 404,
+     "family": "A-DECAN"
+    },
+    {
+     "name": "WOM1xDOWF",
+     "f_train": 16.78874509581639,
+     "n_train": 705,
+     "family": "C-WOMxDOW"
+    },
+    {
+     "name": "DOM-01",
+     "f_train": 16.707509743320703,
+     "n_train": 474,
+     "family": "C-DOM"
+    }
+   ],
+   "n_candidates": 445,
+   "exposure": 0.19902912621359223,
+   "exposure_days": 1845,
+   "episodes": 918,
+   "book_cagr": 0.06373761524518318,
+   "book_mdd": -0.18504179566992152,
+   "bh_cagr": 0.08719249063458712,
+   "placebo_median": 2.4094085104170992,
+   "placebo_q05": 0.4172539791641939,
+   "placebo_q95": 4.279542408352773,
+   "f": 3.9643530141012184,
+   "p": 0.0005,
+   "sd": 1.1715204741510519,
+   "mde": 3.280257327622945,
+   "f_upper": 6.26053314343728,
+   "halves": [
+    4.428080242562926,
+    3.4507096901068346
+   ],
+   "robust": {
+    "top5": {
+     "cagr": 0.03983193965151388,
+     "f": 1.1856109800857828,
+     "exposure": 0.1168284789644013
+    },
+    "top15": {
+     "cagr": 0.06476258992189932,
+     "f": 3.910175873283195,
+     "exposure": 0.3098166127292341
+    },
+    "cost0": {
+     "cagr": 0.06905768453864036,
+     "f": 3.708107040096631
+    },
+    "cost10": {
+     "cagr": 0.04272077230685545,
+     "f": 5.041551940515476
+    },
+    "fullsample_rule": {
+     "picks": [
+      "PH_PRE",
+      "SANTA",
+      "DOM-01",
+      "DECAN-27",
+      "WOM1xDOWF",
+      "EDGE-F2",
+      "DECAN-10",
+      "DOM-02",
+      "ASP-Moon-Mercury-0"
+     ],
+     "cagr": 0.07706183302915481,
+     "f": 5.650741158182715,
+     "exposure": 0.1928802588996764
+    },
+    "A9_fixed": {
+     "cagr": 0.07639081116781932,
+     "f": 5.561035934000225,
+     "exposure": 0.23721682847896441
+    }
+   },
+   "p_holm": 0.0005,
+   "judge": "선택 규칙 표본 밖 유지"
+  },
+  {
+   "name": "S1970",
+   "cut": "1970-01-01",
+   "half": "1998-01-01",
+   "B": 2000,
+   "seed": 462002,
+   "n_train": 10495,
+   "n_test": 14324,
+   "yrs": 56.80219028062971,
+   "picks": [
+    {
+     "name": "PH_PRE",
+     "f_train": 40.98933549005118,
+     "n_train": 223,
+     "family": "UNIT"
+    },
+    {
+     "name": "SANTA",
+     "f_train": 28.77795299127485,
+     "n_train": 222,
+     "family": "UNIT"
+    },
+    {
+     "name": "DECAN-10",
+     "f_train": 28.08336473648498,
+     "n_train": 276,
+     "family": "A-DECAN"
+    },
+    {
+     "name": "DOM-03",
+     "f_train": 22.28819586050816,
+     "n_train": 344,
+     "family": "C-DOM"
+    },
+    {
+     "name": "EDGE-F2",
+     "f_train": 21.498592684544573,
+     "n_train": 504,
+     "family": "C-EDGE"
+    },
+    {
+     "name": "ASP-Mars-Saturn-0",
+     "f_train": 20.802145155909173,
+     "n_train": 202,
+     "family": "A-ASPECT"
+    },
+    {
+     "name": "DOM-01",
+     "f_train": 20.523272297618153,
+     "n_train": 322,
+     "family": "C-DOM"
+    },
+    {
+     "name": "WOM1xDOWF",
+     "f_train": 20.259795335401925,
+     "n_train": 478,
+     "family": "C-WOMxDOW"
+    },
+    {
+     "name": "DECAN-27",
+     "f_train": 19.086334755862303,
+     "n_train": 251,
+     "family": "A-DECAN"
+    }
+   ],
+   "n_candidates": 282,
+   "exposure": 0.203504607651494,
+   "exposure_days": 2915,
+   "episodes": 1153,
+   "book_cagr": 0.07727855392403171,
+   "book_mdd": -0.2208991988701643,
+   "bh_cagr": 0.08095524852503933,
+   "placebo_median": 3.5920978686977967,
+   "placebo_q05": 2.130625752768527,
+   "placebo_q95": 5.220433017391187,
+   "f": 4.135757523705374,
+   "p": 0.0,
+   "sd": 0.9346636107685247,
+   "mde": 2.617058110151869,
+   "f_upper": 5.967698200811682,
+   "halves": [
+    4.151628542928232,
+    4.001871041190097
+   ],
+   "p_holm": 0.0,
+   "judge": "선택 규칙 표본 밖 유지"
+  }
+ ]
+}
