@@ -3,7 +3,7 @@
 > 요약: 후보 73건 = 현재 후보 46건(PASS 1, WATCH(강) 31, WATCH 12, WATCH(강) 상한 2) + 기록용 구엔진 27건(구엔진 PASS 1, WATCH(강) 3, WATCH 23). 2026-11-16 e337 배치가 50건을 원 코드로 다시 돌렸다. 16건이 재적용을 통과했고(등급 불변, 새 독립 확인 아님), 5건은 행이 전부 `MDE > δ*`로 강등됐으며, 28건은 자료가 없어 보류, e80 1건은 재현 불일치다. 목록 오기 3건(e248·e255·e265)을 정정해 §2로 옮겼다. 2026-11-12 재적용 감사로 e334는 PASS에서 WATCH(강)로 내리고 e98은 후보에서 뺐다. e339는 재구성 입력을 2026-10-22에서 잘라 같은 10건을 다시 봤고, 3건만 재현돼 일괄 절단 가설을 폐기했다. 2026-11-17 e343이 FOMC 일정표 파일 하나를 등록 정본에서 넣어 e95·e267을 재현(재적용 통과, 등급 불변)하고 e320·e334를 새 실행으로 닫았다. 같은 날 e344가 남은 15건의 입력을 메워 13건을 돌렸고, e82·e142·e166 세 건만 재현(등급 불변), 10건은 입력 판본이 달라 새 실행, e111·e123은 dja.csv가 없어 자료 없음으로 남겼다. 자료 없음 보류는 2건이 됐다.
 > 등급 기준: [protocol/grading.md](../../protocol/grading.md)
 > 원천: ai-memory `25fcbdf`(2026-11-11 스냅숏) 이관. 2026-11-12 원문 대조에서 52·27·무효 4·제외 8이 일치했다(D-0017). 대조에서 잡힌 지식 요약 쪽 오류 두 건은 `knowledge/astro/summary.md`에 반영했다.
-> 갱신: 2026-12-08
+> 갱신: 2026-12-10
 
 살아남은 PASS·WATCH 후보만 적는다. 철회·강등은 줄을 지우지 않고 이유를 남긴다.
 
@@ -53,8 +53,7 @@
 | e129 | WATCH(강) · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | Mull 태양–달 각 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e129_mull_sun_moon_aspects/) |
 | e134 | WATCH · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | Bayer 9번 규칙 반전 | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e134_nyse_mc_bayer_9_20_34/) |
 | e142 | WATCH(강) · 재적용 통과: e344 재현(f 0.0, 2026-11-17), 등급 불변 | 연휴·음력설 직전 3일(아시아) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e142_lny_vs_generic_holiday/) |
-| e143 | PASS · 재현 확인(OOS 2026-11-16) | 휴장 전일(Ariel) — 같은 바이트 재현, 새 독립 확인 아님 | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
-| e143 (2026-12-10) | PASS 유지 | e449 구성 분해: 비정규 폐장 9일을 빼도 f +22.63bp, t_HAC 4.41, p .0001. 특수 폐장 몫 0.71bp | [results.md](experiments/e449_phpre_composition/results.md) |
+| e143 | PASS · 재현 확인(OOS 2026-11-16) | 휴장 전일(Ariel) — 같은 바이트 재현, 새 독립 확인 아님. 2026-12-10 e449 정규 연례 휴장만 f +22.63bp(t_HAC 4.41), 비정규 폐장 9일 몫 0.71bp. e450 10년 금리 f −0.399bp(MDE 0.894, 주식 고유)로 채권 동조 없음 | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) [e449](experiments/e449_phpre_composition/results.md) [e450](experiments/e450_phpre_yields/results.md) |
 
 [^m]: 2026-11-20 e355: e336의 Holm 분모에 중복 마스크 6쌍(TOM±n=EDGE)과 0일 마스크 16개가 들어 있었다. 병합하면 m=488→466, Holm 최소 달력 .0488→.0466, 천문 1.0000→.9617이다. 등급 변경 0건(WATCH 2 유지). [결과](experiments/e355_holm_dedup/results.md)
 | e144 | WATCH · 새 실행: e344 입력 판본 다름(2026-11-17), 원 등급 유지 | 계절성 우울(SAD) | [실험 폴더](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e144_kamstra_sad/) |

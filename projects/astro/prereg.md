@@ -101,7 +101,7 @@
 | [e447_nonmask_tlt_vs_bh](#e447_nonmask_tlt_vs_bh) | 비마스크일 장기채형을 사고보유 기준 두 축으로 판정 | `d0c4320` (2026-12-10 01:22 KST) | 완료 (기각 확정 — f +0.17%p, 격자 4/14) | [results.md](experiments/e447_nonmask_tlt_vs_bh/results.md) |
 | [e448_fomc_offset_profile](#e448_fomc_offset_profile) | FOMC 전후 11일 오프셋 프로파일 — 드리프트가 PRE2 하루인가 지역인가 | `24f73cb` (2026-12-10 01:40 KST) | 완료 (닫음 — PRE2가 최대 아님, D0 +10.83bp) | [results.md](experiments/e448_fomc_offset_profile/results.md) |
 | [e449_phpre_composition](#e449_phpre_composition) | e449 휴장 전일을 정규 연례 휴장과 비정규 폐장으로 가르기 | `c69f647` (2026-12-10 01:52) | 완료 (채택) | [results.md](experiments/e449_phpre_composition/results.md) |
-| [e450_phpre_yields](#e450_phpre_yields) | e450 휴장 전일 효과가 10년 국채 금리에도 나타나는가 | `<pending>` (2026-12-10 02:10) | 진행 중 | TBD |
+| [e450_phpre_yields](#e450_phpre_yields) | e450 휴장 전일 효과가 10년 국채 금리에도 나타나는가 | `ff21ab5` (2026-12-10 02:10) | 완료 (주식 고유 — f −0.399bp, MDE 0.894) | [results.md](experiments/e450_phpre_yields/results.md) |
 
 ---
 
@@ -6493,8 +6493,9 @@ N : 4. 주 1(10년 금리 1962~2026) + 민감도 3(2년 금리, 30년 금리, 19
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
+- 사전등록 커밋: `ff21ab5` (2026-12-10 02:10 KST)
+- `code_commit`: `driver.py` sha256 `29f3b633299dd58a4b997171a2d9a7fa1f60caefce8eb9b5d52538d818dadb8c`
 - `data_hashes` (`manifest.yaml`과 일치): DGS10 `66cb30f506b9276fe2dc17dcf233d61ce09898f7327bfd664a1e5dc31a82d062`, S&P A1 `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
 - 시드 확인(사전등록과 양방향 일치): 450001·450002·450003
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 자기검정: 여덟 항목 전부 통과(위약 유의율 0.065, 주입 +3bp 검출). 코드 수정 이력 3건, 모두 결과를 적기 전이었다. HAC 표준오차를 전체 계열 평균이 아니라 두 집단 차이의 영향함수로 계산, 부트스트랩을 각 집단 중심화 뒤 차이 분포로 계산, 반쪽 인덱스를 PH 쪽과 그 밖 쪽에 따로 적용. 문턱·δ*·마스크·유효일 규칙은 안 바꿈
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv`, pandas 3.1.1·numpy 2.4.6. LLM 안 씀
