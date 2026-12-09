@@ -1007,6 +1007,18 @@ datasets:
     period_end: 2026-04-01
     timezone: UTC
     notes: "2,845행, date,country,value 3열. 결측 0, 중복 (date,country) 0. 국가별 행수: IT 318(1947-Q1부터), JP 284, GB 233, US AU CA DE FR NO SE 226, ES 222, KR 206. JP 끝은 2025-Q4로 다른 나라보다 한 분기 이르다. 최신 빈티지만."
+  - id: country_etf_20261210
+    source: "Yahoo Finance chart API v8, 미국 상장 국가 ETF 19종(EWG EWU EWJ EWA EWC EWH EWS EWT EWY EWM EWZ EWQ EWP EWN EWI EWW EWL EWO EWD) 일별 조정종가. Quant-bot이 2026-12-10 01:47 KST 수집"
+    path: data/raw/country_etf_20261210/
+    sha256: "5f71513ac268431922fdc978eba8475b6750cec221a3f4b4edcd864c74ca2601"
+    sha256_scope: "트리 해시. country_etf_20261210 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 20개(CSV 19개 + 수집 요약 hashes.csv). intl_equity_etf_20261204와 같은 정의이고 hashes.csv를 포함한다."
+    period_start: 1996-03-18
+    period_end: 2026-11-27
+    timezone: America/New_York
+    unit: usd
+    frequency: daily
+    canonical: true
+    notes: "19개 파일 각 2열(date,adjclose), 배당 조정종가. 16종은 1996-03-18 시작(7,725행), EWT 2000-06-23(6,647행), EWY 2000-05-12(6,676행), EWZ 2000-07-14(6,633행). 끝은 전 종목 2026-11-27. 상장폐지 종목이 빠져 있어 2026년 시점에 고른 생존 편향이 있다. q127 국가 단면 모멘텀 실험에 썼다."
   - id: intl_equity_etf_20261204
     source: "Yahoo Finance chart API v8, 미국 상장 국제주식 ETF 2종(EFA 선진국 ex-US, EEM 신흥국) 일별. Quant-bot이 2026-12-04 23:00 KST 수집"
     path: data/raw/intl_equity_etf_20261204/

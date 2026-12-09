@@ -1,0 +1,114 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-27"
+  ],
+  "days": 5763,
+  "n": 3,
+  "lev": 1.64,
+  "thr_fcal": 0.03,
+  "alpha": 0.1,
+  "seed": 20261210,
+  "block": 12,
+  "nboot": 2000,
+  "selftest": {
+    "engine": {
+      "cagr": 15.83,
+      "mdd": -24.9,
+      "calmar": 0.636
+    },
+    "board_LB1": {
+      "cagr": 15.83,
+      "mdd": -24.9,
+      "calmar": 0.635
+    },
+    "ok": true,
+    "checks": {
+      "cagr": 1,
+      "mdd": 1,
+      "calmar": 1
+    }
+  },
+  "baselines": {
+    "B0": {
+      "cagr": 10.66,
+      "mdd": -55.25,
+      "calmar": 0.193
+    },
+    "B1": {
+      "cagr": 7.88,
+      "mdd": -32.61,
+      "calmar": 0.242
+    },
+    "C0": {
+      "cagr": 13.01,
+      "mdd": -26.39,
+      "calmar": 0.493
+    },
+    "EQ3T": {
+      "cagr": 14.81,
+      "mdd": -28.64,
+      "calmar": 0.517
+    },
+    "LB1": {
+      "cagr": 15.83,
+      "mdd": -24.9,
+      "calmar": 0.635
+    }
+  },
+  "sleeve_standalone": {
+    "cagr": -7.85,
+    "mdd": -86.99,
+    "calmar": -0.09
+  },
+  "cells": {
+    "c0.20": {
+      "cagr": 10.92,
+      "mdd": -22.71,
+      "calmar": 0.481,
+      "fCAGR": -4.91,
+      "fMDD": 2.19,
+      "fCalmar": -0.155,
+      "p": 0.998,
+      "h1": -0.124,
+      "h2": -0.205,
+      "pass": false
+    },
+    "c0.35": {
+      "cagr": 7.29,
+      "mdd": -23.25,
+      "calmar": 0.314,
+      "fCAGR": -8.53,
+      "fMDD": 1.66,
+      "fCalmar": -0.322,
+      "p": 1.0,
+      "h1": -0.258,
+      "h2": -0.366,
+      "pass": false
+    },
+    "c0.50": {
+      "cagr": 3.71,
+      "mdd": -23.91,
+      "calmar": 0.155,
+      "fCAGR": -12.11,
+      "fMDD": 0.99,
+      "fCalmar": -0.48,
+      "p": 1.0,
+      "h1": -0.589,
+      "h2": -0.519,
+      "pass": false
+    }
+  },
+  "diag": {
+    "corr_lb1_sleeve": 0.1,
+    "sleeve_cagr": -7.85,
+    "sleeve_mdd": -86.99,
+    "sleeve_calmar": -0.09,
+    "k_avg": 1.88,
+    "avg_long": 9.3,
+    "avg_short": 9.7,
+    "avg_top_w": 9.6,
+    "months": 5763
+  },
+  "verdict": "미달"
+}
