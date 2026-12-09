@@ -147,7 +147,7 @@
 | [q146_oos_1988](#q146_oos_1988) | LB1 사양은 표본 밖(1991-01-02~2003-12-31)에서도 C0를 이기는가 (N=1) | `713ebdf` (2026-12-10 07:05) | 완료 (미달, 표본 밖 미입증) | [results.md](experiments/_harness/q146_oos_window/results.md) |
 | [q147_exec_lag](#q147_exec_lag) | LB1은 집행을 1·2거래일 늦춰도 C0 대비 Calmar 우위를 지키는가 (집행 시점 축, N=2) | `d3d398c` (2026-12-10 07:00) | 완료 (미달, 집행 시점 축 닫음, 잠근 ΔMDD 조건은 L=0에서도 미달인 설계 오류) | [results.md](experiments/_harness/q147_exec_lag/results.md) |
 | [q148_ey_leverage](#q148_ey_leverage) | LB1의 C0 다리에서 밸류에이션(EY) 분기의 1.5배 주식 노출이 낙폭을 키우는가 (N=2) | `340caec` (2026-12-10 07:20) | 완료 (미달, EY 분기 축 닫음, A·B는 같은 책인 설계 오류) | [results.md](experiments/_harness/q148_ey_leverage/results.md) |
-| [q149_lb1_risk_mix](#q149_lb1_risk_mix) | LB1 두 다리 혼합비를 고정 1/2 대신 추적 위험 균등(36개월 변동성 역수)으로 정하면 Calmar가 오르는가 (N=1) | `PENDING` (2026-12-10 08:05) | 진행 중 | TBD |
+| [q149_lb1_risk_mix](#q149_lb1_risk_mix) | LB1 두 다리 혼합비를 고정 1/2 대신 추적 위험 균등(36개월 변동성 역수)으로 정하면 Calmar가 오르는가 (N=1) | `e1b6f45` (2026-12-10 08:05) | 진행 중 | TBD |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -7940,4 +7940,4 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `PENDING`
+- 사전등록 커밋: `e1b6f45` (2026-12-10 08:05 KST)
