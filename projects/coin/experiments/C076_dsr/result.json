@@ -1,0 +1,50 @@
+{
+  "experiment": "C076",
+  "prereg": "6599313",
+  "kind": "measurement",
+  "grade": null,
+  "window": [
+    "2020-01-01",
+    "2026-12-08"
+  ],
+  "n_days": 2534,
+  "sr_daily": 0.079609,
+  "sr_ann": 1.5209,
+  "skew": 1.1932,
+  "kurt_non_excess": 14.0586,
+  "t_stat": 4.0074,
+  "hlz_threshold": 3.0,
+  "hlz_pass": true,
+  "var_sr_assumption": "1/T (iid 귀무)",
+  "cells": [
+    {
+      "n": 44,
+      "dsr": 0.967859,
+      "sr0_daily": 0.044238,
+      "sr0_ann": 0.8452
+    },
+    {
+      "n": 456,
+      "dsr": 0.846409,
+      "sr0_daily": 0.060087,
+      "sr0_ann": 1.148
+    },
+    {
+      "n": 1000,
+      "dsr": 0.782815,
+      "sr0_daily": 0.064664,
+      "sr0_ann": 1.2354
+    },
+    {
+      "n": 2000,
+      "dsr": 0.719731,
+      "sr0_daily": 0.068482,
+      "sr0_ann": 1.3083
+    }
+  ],
+  "judge_n": 456,
+  "judge_dsr": 0.846409,
+  "threshold": 0.95,
+  "verdict": "fail",
+  "max_n_passing": 74
+}

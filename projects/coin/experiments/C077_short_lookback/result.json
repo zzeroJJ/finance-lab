@@ -1,0 +1,80 @@
+{
+  "experiment": "C077",
+  "prereg": "6599313",
+  "kind": "measurement",
+  "grade": null,
+  "window": [
+    "2020-01-01",
+    "2026-12-08"
+  ],
+  "n_days": 2534,
+  "half": "2023-06-21",
+  "representative": "L=7",
+  "baseline": {
+    "cagr": 0.444097,
+    "mdd": -0.210496,
+    "calmar": 2.109768,
+    "n": 2534,
+    "start": "2020-01-01",
+    "end": "2026-12-08",
+    "total": 12.823068
+  },
+  "cells": [
+    {
+      "L": 7,
+      "M": {
+        "cagr": 0.416044,
+        "mdd": -0.229595,
+        "calmar": 1.812078,
+        "n": 2534,
+        "start": "2020-01-01",
+        "end": "2026-12-08",
+        "total": 11.190381
+      },
+      "dcalmar": -0.29769,
+      "dcagr": -0.028053,
+      "dmdd_pp": -1.9099,
+      "p": 0.8135,
+      "boot_dcalmar_mean": -0.3038,
+      "boot_ci": [
+        -1.0141,
+        0.2521
+      ],
+      "half": [
+        0.0203,
+        -0.4035
+      ],
+      "pass_all": false
+    },
+    {
+      "L": 14,
+      "M": {
+        "cagr": 0.441013,
+        "mdd": -0.277268,
+        "calmar": 1.590568,
+        "n": 2534,
+        "start": "2020-01-01",
+        "end": "2026-12-08",
+        "total": 12.634179
+      },
+      "dcalmar": -0.519199,
+      "dcagr": -0.003084,
+      "dmdd_pp": -6.6772,
+      "p": 0.6575,
+      "boot_dcalmar_mean": -0.1358,
+      "boot_ci": [
+        -0.7282,
+        0.3509
+      ],
+      "half": [
+        -0.2413,
+        -0.4977
+      ],
+      "pass_all": false
+    }
+  ],
+  "any_pass": false,
+  "verdict": "fail",
+  "trials_from": 456,
+  "trials_to": 458
+}

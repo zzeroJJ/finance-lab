@@ -1,0 +1,27 @@
+{
+  "experiment": "C079",
+  "prereg": "6599313",
+  "kind": "measurement",
+  "grade": null,
+  "window": [
+    "2020-02",
+    "2026-12-08"
+  ],
+  "n_months": 83,
+  "monthly_mean": 0.073111,
+  "monthly_std": 0.428075,
+  "slope_per_month": 0.00011372,
+  "slope_se": 0.00147788,
+  "slope_t": 0.0769,
+  "slope_p": 0.9389,
+  "nw_lag": 6,
+  "annualized_slope": 0.001365,
+  "half_means": [
+    0.074126,
+    0.072119
+  ],
+  "total_cum": 0.82986,
+  "verdict": "no_evidence",
+  "trials_from": 461,
+  "trials_to": 462
+}
