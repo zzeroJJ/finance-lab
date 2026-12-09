@@ -1,0 +1,132 @@
+{
+ "experiment": "e463_phpre_fx",
+ "window_end": "2026-10-22",
+ "main": {
+  "pairs": [
+   "jpy",
+   "gbp",
+   "cad",
+   "chf"
+  ],
+  "start": "1971-01-04",
+  "n_total": 13749,
+  "n_ph": 341,
+  "n_other": 13408,
+  "first": "1971-01-05",
+  "last": "2026-10-22",
+  "sd_bp": 42.139,
+  "f": 0.486,
+  "se_iid": 2.121,
+  "se_hac": 2.056,
+  "t_iid": 0.229,
+  "t_hac": 0.236,
+  "p_hac": 0.8132,
+  "p_boot": 0.4654,
+  "p_main": 0.8132,
+  "mde": 5.757,
+  "rho1": 0.0198,
+  "se_ratio": 0.969,
+  "halves": {
+   "f1": 2.261,
+   "n1": 6879,
+   "f2": -0.949,
+   "n2": 6870,
+   "boundary": "1999-01-04"
+  }
+ },
+ "sp_reference": {
+  "f": 12.322,
+  "n_ph": 341,
+  "n_other": 13408,
+  "t": 2.61
+ },
+ "sens": {
+  "comp5_1999": {
+   "f": -1.036,
+   "n_ph": 187,
+   "n_other": 6682,
+   "t": -0.341,
+   "se": 3.041
+  },
+  "pair_jpy": {
+   "f": -0.333,
+   "n_ph": 341,
+   "n_other": 13408,
+   "t": -0.103,
+   "se": 3.245
+  },
+  "pair_gbp": {
+   "f": 1.805,
+   "n_ph": 341,
+   "n_other": 13414,
+   "t": 0.659,
+   "se": 2.74
+  },
+  "pair_cad": {
+   "f": -0.327,
+   "n_ph": 341,
+   "n_other": 13422,
+   "t": -0.15,
+   "se": 2.183
+  },
+  "pair_chf": {
+   "f": 0.796,
+   "n_ph": 341,
+   "n_other": 13414,
+   "t": 0.212,
+   "se": 3.746
+  },
+  "pair_eur": {
+   "f": -1.412,
+   "n_ph": 187,
+   "n_other": 6682,
+   "t": -0.32,
+   "se": 4.406
+  },
+  "comp4_1990": {
+   "f": 1.027,
+   "n_ph": 238,
+   "n_other": 8858,
+   "t": 0.395,
+   "se": 2.597
+  },
+  "comp4_gap4to10": {
+   "f": 0.486,
+   "n_ph": 341,
+   "n_other": 13408,
+   "t": 0.229,
+   "se": 2.121
+  },
+  "comp4_no_santa": {
+   "f": 0.58,
+   "n_ph": 310,
+   "n_other": 12291,
+   "t": 0.259,
+   "se": 2.242
+  }
+ },
+ "judge": {
+  "verdict": "없음",
+  "note": "δ* 이상의 달러 약세를 배제(주식 고유)",
+  "p_holm": 0.8132,
+  "dstar": 7.0,
+  "mde": 5.757,
+  "n_tests": 1
+ },
+ "data": {
+  "sp500_yahoo_1d_20261022": "f682bf06d886",
+  "dexjpus": "c359b1700c81",
+  "dexusuk": "9bdf3affad22",
+  "dexcaus": "a1bf82fd07da",
+  "dexszus": "02b28ca26302",
+  "dexuseu": "69896d0b3625"
+ },
+ "seeds": {
+  "boot": 463001,
+  "perm": 463002,
+  "inject": 463003,
+  "alt": 463004
+ },
+ "env": "Debian trixie, Python 3.11.2 /home/rakazo/venv, numpy·pandas. LLM 안 씀",
+ "code_sha256": "88aa7a82a0ef95e10beca5e5db1b8d1bb3d9ab3d81127fd027dd1301ff8b1bae"
+}

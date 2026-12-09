@@ -67,14 +67,13 @@ def load_fx():
 def build():
     d, c, sha_sp = load_sp()
     ph, gap = ph_mask(d)
-    r_sp = 100.0 * np.diff(np.log(c))
+    r_sp = 1e4 * np.diff(np.log(c))
     fx, sha_fx = load_fx()
     cols = {}
     for k, (fid, sign) in PAIRS.items():
-        v = np.array([fx[k].get(x, np.nan) for x in d[1:]], float)
-        lv = np.log(v)
-        r = np.diff(lv) * sign            # sign: 외국통화 강세 = +
-        cols[k] = 100.0 * r
+        v = np.array([fx[k].get(x, np.nan) for x in d], float)
+        r = np.diff(np.log(v)) * sign      # sign: 외국통화 강세 = +
+        cols[k] = 1e4 * r          # bp = 1e4·ln
     df = pd.DataFrame(cols, index=d[1:])
     m = ph[1:]
     gap_r = gap[1:]
@@ -191,7 +190,8 @@ def run():
     # 지속성
     rho1 = float(np.corrcoef(xv[:-1], xv[1:])[0, 1])
     res["main"] = dict(pairs=COMP4, start=s, n_total=int(len(xv)), n_ph=int(n1), n_other=int(n0),
-                       first=str(np.datetime64(d[keep][0], "D")), last=str(np.datetime64(d[keep][-1], "D")),
+                       first=str(pd.Timestamp(int(d[keep][0]), unit="D").date()),
+                       last=str(pd.Timestamp(int(d[keep][-1]), unit="D").date()),
                        sd_bp=round(float(xv.std(ddof=1)), 3),
                        f=round(float(f), 3), se_iid=round(float(se_i), 3), se_hac=round(float(se_h), 3),
                        t_iid=round(float(t_i), 3), t_hac=round(float(t_h), 3),
@@ -218,8 +218,8 @@ def run():
         add_sens("pair_" + k, [k], START_FX)
     add_sens("comp4_1990", COMP4, RECENT)
     # gap 4~10만
-    gg = b["gap"]
-    m2 = m & (gg <= 10)
+    ga_all = np.append(b["gap"][1:], 0)
+    m2 = m & (ga_all <= 10)
     xv2, mv2 = x[keep], m2[keep]
     f2b, se2b, n2a, n2o = fstat(xv2, mv2)
     sens["comp4_gap4to10"] = dict(f=round(float(f2b), 3), n_ph=int(n2a), n_other=int(n2o),
@@ -260,10 +260,11 @@ def selftest():
     xv, mv = x[keep], m[keep]
     out = {}
     f, se, n1, n0 = fstat(xv, mv)
-    # (a) 마스크 항등: PH_PRE 일수가 독립 계산과 같다
-    gap = np.concatenate([[99], np.diff(d)])
-    n_ph_indep = int(sum(1 for i in range(1, len(d)) if d[i - 1] >= dnum(START_FX) and gap[i] >= 4))
-    out["(a) n_ph"] = [int(n1), n_ph_indep, int(n1) == n_ph_indep]
+    # (a) 마스크 항등: 간격 ≥ 4인 날 수에서 FX 결측일을 뺀 값이 마스크 일수와 같다
+    g_after = np.append(b["gap"][1:], 0)    # 각 수익일 다음에 오는 휴장 간격(마지막 날은 다음이 없다)
+    n_gap4 = int(((g_after >= 4) & ok).sum())
+    n_miss_ph = int(np.isnan(x[ok & (g_after >= 4)]).sum())
+    out["(a) n_ph"] = [int(n1), n_gap4, n_miss_ph, n_gap4 - n_miss_ph == int(n1)]
     # (b) 주입: PH 일에 +7bp
     xi = xv.copy()
     xi[mv] += DSTAR
@@ -296,7 +297,7 @@ def selftest():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "selftest":
         st = selftest()
-        print(json.dumps(st, ensure_ascii=False, indent=1))
+        print(json.dumps(st, ensure_ascii=False, indent=1, default=bool))
         okall = all(v[-1] for v in st.values())
         print("SELFTEST", "PASS" if okall else "FAIL")
         sys.exit(0 if okall else 1)

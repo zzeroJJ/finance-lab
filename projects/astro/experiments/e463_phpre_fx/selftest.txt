@@ -1,0 +1,35 @@
+{
+ "(a) n_ph": [
+  341,
+  346,
+  5,
+  true
+ ],
+ "(b) inject": [
+  7.0,
+  true
+ ],
+ "(c) perm": [
+  -0.0789,
+  2.3836,
+  true
+ ],
+ "(d) halves": [
+  13749,
+  13749,
+  true
+ ],
+ "(e) boot_null": [
+  0.3589,
+  true
+ ],
+ "(f) ph_missing": [
+  5,
+  false
+ ],
+ "(g) repeat": [
+  0.0,
+  true
+ ]
+}
+SELFTEST FAIL

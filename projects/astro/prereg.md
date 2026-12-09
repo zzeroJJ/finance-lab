@@ -118,7 +118,7 @@
 | [e460_book_joint_masks](#e460_book_joint_masks) | A9 북에서 e459 판별 불가 마스크 6개의 공동 기여 | `7bcf257` (2026-12-10 04:50 KST) | 완료 (기여 있음 +3.588%p) | [results.md](experiments/e460_book_joint_masks/results.md) |
 | [e461_book_exposure_matched](#e461_book_exposure_matched) | A9 북의 시점 효과: 노출을 맞춘 위약 비교 | `b39de87` (2026-12-10 05:05 KST) | 완료 (노출 이상 있음 +8.858/+9.033%p) | [results.md](experiments/e461_book_exposure_matched/results.md) |
 | [e462_mask_selection_oos](#e462_mask_selection_oos) | 마스크 선택 규칙의 표본 밖 검정(절단 1990·1970) | `d65f964` (2026-12-10 05:15 KST) | 완료 (표본 밖 유지, +3.964/+4.136%p) | [results.md](experiments/e462_mask_selection_oos/results.md) |
-| [e463_phpre_fx](#e463_phpre_fx) | 휴장 전일 달러 방향(외환시장으로의 확산 검정) | (이 커밋) (2026-12-10 06:00 KST) | 진행 중 | TBD |
+| [e463_phpre_fx](#e463_phpre_fx) | 휴장 전일 달러 방향(외환시장으로의 확산 검정) | `94f09f7` (2026-12-10 05:58 KST) | 완료 (없음, f +0.486bp, 상단 4.52bp < δ* 7) | [results.md](experiments/e463_phpre_fx/results.md) |
 
 ---
 
@@ -7772,11 +7772,11 @@ N : 1(comp4 주 검정), Holm m=1. comp5·개별 통화·1990~·gap 4~10·SANTA 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (이 커밋)
-- `code_commit`: `experiments/e463_phpre_fx/driver.py` sha256 (`result.json` `code_sha256`)
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 자기검정:
-- 판정:
-- 실행 중 고친 것:
+- 사전등록 커밋: `94f09f7` (2026-12-10 05:58 KST). 결과 커밋은 이 절 뒤에 붙는다
+- `code_commit`: `experiments/e463_phpre_fx/driver.py` sha256 `88aa7a82…`(`result.json` `code_sha256`)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886`, `dexjpus_fred_1d` `c359b1700c81`, `dexusuk_fred_1d` `9bdf3affad22`, `dexcaus_fred_1d` `a1bf82fd07da`, `dexszus_fred_1d` `02b28ca26302`, `dexuseu_fred_1d` `69896d0b3625`. 여섯 전부 매니페스트 값과 일치
+- 시드 확인(사전등록과 양방향 일치): 463001·463002·463003·463004, 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv`, numpy 2.4.6·pandas 3.1.1. LLM 안 씀
+- 자기검정: (a) 346 − 5 = 341 통과, (b) +7.000bp 회수 통과, (c) 평균 −0.0008bp·표준편차 0.0238bp 통과, (d) 13,749 = 13,749 통과, (e) .3589 통과, (f) **실패 — PH_PRE일 FX 결측 5건**(1971-02-12·1976-02-13·1981-02-13·1982-02-12·2020-12-24, FRED H.10 무고시, 결측률 1.4% < 접는 문턱 20%), (g) 차 0 통과. 일곱 중 여섯 통과, 문턱은 사후에 안 고쳤다
+- 판정: **없음(주식 고유)**. 4통화 합성 f **+0.486bp**, SE_HAC 2.056, t_HAC 0.236, p_hac .8132, p_boot .4654, p_main .8132, MDE 5.757, 상단 f + 1.96·SE +4.52bp < δ* 7.0bp. 반쪽 +2.261(n 6,879)/−0.949(n 6,870), rho1 0.0198, SE 비 0.969. 같은 창 S&P 참고 f +12.322bp(t 2.61). 민감도: comp5 −1.036(187일), JPY −0.333, GBP +1.805, CAD −0.327, CHF +0.796, 1990~ +1.027(238일), SANTA 제외 +0.580(310일). PH_PRE 341일, 수익일 13,749, 표준편차 42.139bp. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: 문턱·표본·통화 집합·시드 없음. ①FX 병합 수익 길이 하루 어긋남 ②자기검정 (a) 간격 배열 한 칸 오프셋과 마지막 날 센티널 99 ③민감도 gap4to10이 직전 간격을 거른 것(다음 간격 기준으로 고침, 값 불변) ④단위 100·ln → 1e4·ln(사전등록 bp와 코드 퍼센트 불일치, t·p 불변) ⑤JSON numpy bool 직렬화. 접은 실행 0
