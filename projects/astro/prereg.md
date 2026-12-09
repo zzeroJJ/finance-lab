@@ -122,7 +122,7 @@
 | [e464_rolling_reselect](#e464_rolling_reselect) | 마스크 선택 규칙의 워크포워드(매년 재선택) 표본 밖 성과 | `9795e85` (2026-12-10 06:20 KST) | 완료 (유지 +4.081%p, p .0015, 반쪽 +5.120/+3.124, MDE 3.486 > δ*) | [results.md](experiments/e464_rolling_reselect/results.md) |
 | [e465_astro_free_reselect](#e465_astro_free_reselect) | 천문 후보를 뺀 재선택 규칙의 표본 밖 성과 | `74d6abd` (2026-12-10 06:40 KST) | 완료 (유지 +3.759%p, p .001, 반쪽 +5.216/+2.410, MDE 3.467 > δ*) | [results.md](experiments/e465_astro_free_reselect/results.md) |
 | [e466_fixed_vs_reselect](#e466_fixed_vs_reselect) | 고정 9마스크와 매년 재선택의 공정 비교 | `a7366b3` (2026-12-10 06:36 KST) | 완료 (판별 불가, f +0.044%p, p .481, MDE 2.428 > δ* 1.00) | [results.md](experiments/e466_fixed_vs_reselect/results.md) |
-| [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `SHA` (2026-12-10 06:55 KST) | 진행 중 | TBD |
+| [e467_group_decomp](#e467_group_decomp) | A9 북의 노출 이상을 3마스크 몫과 여섯 마스크 몫으로 나눈다 | `1e1e097` (2026-12-10 06:55 KST) | 완료 (기여 있음 둘 다, G3 +3.406·G6 +5.404%p) | [results.md](experiments/e467_group_decomp/results.md) |
 
 ---
 
@@ -8139,8 +8139,8 @@ N : 1(37회 재선택을 한 시험으로 센다), Holm m=1. 시험이 하나라
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `1e1e097`(2026-12-10 06:55 KST). driver.py도 같은 커밋에 넣었다.
+- `code_commit`: `1e1e097` 뒤 수정 1건(`rf_missing=int(miss)` → `len(miss)`, 판정 전 TypeError). 최종 driver.py sha256 `3e4e6c4f8ab71667fd6f4f26b296f81510d39b6e53ffbbb89d18ab649f9eff68`.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, rf 결측 0.
+- 시드 확인(사전등록과 양방향 일치): 467001(주 위약)·467002(반쪽)·467003(주입)·467004(귀무 보정)·467005(시드 교체). 코드 상수와 사전등록이 같다.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.

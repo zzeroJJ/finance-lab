@@ -254,7 +254,7 @@ def main(selftest=False):
                g3_cagr=out["G3"]["cagr"], g6_cagr=out["G6"]["cagr"], g9_cagr=cagr(g9, yrs) * 100,
                split=SPLIT, recent=RECENT, B=B, seeds=[SEED_A, SEED_S],
                delta=DELTA, noeff=NOEFF, groups=out, sens=sens, recon=recon,
-               rho_hac=rh, overlap=overlap, data_sha256=sha, rf_missing=int(miss),
+               rho_hac=rh, overlap=overlap, data_sha256=sha, rf_missing=len(miss),
                code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     json.dump(res, open(D / "result.json", "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res, ensure_ascii=False, indent=1))
