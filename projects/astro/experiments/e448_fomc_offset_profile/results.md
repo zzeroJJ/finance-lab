@@ -50,3 +50,7 @@ PRE2가 최대가 아니라고 해서 PRE2가 사라진 것은 아니다. 11개 
 ## 5. 재현
 
 `cd projects/astro/experiments/e448_fomc_offset_profile && /home/rakazo/venv/bin/python driver.py`
+
+## 6. 규칙 점검
+
+`scope_check --single 2953503`이 규칙 5 위반 1건을 낸다. prereg의 `### 5. 결과` 칸을 결과 뒤에 채웠기 때문이고, e447 `168d8b6`과 같은 형태다. §0~§4, §6~§7은 건드리지 않았다. 자진 보고는 `log/astro-bot/2026-12.md`에 있다.
