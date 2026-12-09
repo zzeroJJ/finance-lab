@@ -119,7 +119,7 @@
 | [e461_book_exposure_matched](#e461_book_exposure_matched) | A9 북의 시점 효과: 노출을 맞춘 위약 비교 | `b39de87` (2026-12-10 05:05 KST) | 완료 (노출 이상 있음 +8.858/+9.033%p) | [results.md](experiments/e461_book_exposure_matched/results.md) |
 | [e462_mask_selection_oos](#e462_mask_selection_oos) | 마스크 선택 규칙의 표본 밖 검정(절단 1990·1970) | `d65f964` (2026-12-10 05:15 KST) | 완료 (표본 밖 유지, +3.964/+4.136%p) | [results.md](experiments/e462_mask_selection_oos/results.md) |
 | [e463_phpre_fx](#e463_phpre_fx) | 휴장 전일 달러 방향(외환시장으로의 확산 검정) | `94f09f7` (2026-12-10 05:58 KST) | 완료 (없음, f +0.486bp, 상단 4.52bp < δ* 7) | [results.md](experiments/e463_phpre_fx/results.md) |
-| [e464_rolling_reselect](#e464_rolling_reselect) | 마스크 선택 규칙의 워크포워드(매년 재선택) 표본 밖 성과 | `PENDING` (2026-12-10 06:20 KST) | 실행 전 | [results.md](experiments/e464_rolling_reselect/results.md) |
+| [e464_rolling_reselect](#e464_rolling_reselect) | 마스크 선택 규칙의 워크포워드(매년 재선택) 표본 밖 성과 | `9795e85` (2026-12-10 06:20 KST) | 완료 (유지 +4.081%p, p .0015, 반쪽 +5.120/+3.124, MDE 3.486 > δ*) | [results.md](experiments/e464_rolling_reselect/results.md) |
 
 ---
 
@@ -7864,11 +7864,11 @@ N : 1(재선택 36회를 한 시험으로 센다), Holm m=1. 시험이 하나라
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `PENDING` (2026-12-10 06:20 KST). 결과 커밋은 이 절 뒤에 붙는다
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 자기검정:
-- 판정:
-- 실행 중 고친 것:
+- 사전등록 커밋: `9795e85` (2026-12-10 06:20 KST). 결과 커밋은 이 절 뒤에 붙는다
+- `code_commit`: `experiments/e464_rolling_reselect/driver.py` sha256 `55c5636ab7c71989…`, `selftest.py` `fa172117e6cdc949…`, `result.json` `774ee5c8a3a2251a…`. 사전등록에 적은 `9bd7d0a8f6508d3b…`는 고치기 전 판본이다
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886`(일치). F-F RF·TB3MS는 e365 경유, rf 결측 0. 새 자료 없음
+- 시드 확인(사전등록과 양방향 일치): 464001(위약)·464002(주입)·464003(귀무)·464004(시드 교체), 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.2 `/home/rakazo/venv`, numpy 2.4.6·pandas 3.1.1. LLM 안 씀
+- 자기검정: 일곱 전부 통과. (a) 1995+ 난수화 뒤 1990~1994 선택 동일, (b) 해별 합/전체 = 1 + 4.44e-16, (c) A9 전 표본 CAGR 9.7861%(e461 9.786%) 차 5.37e-7, (d) +100bp 주입 f 3.934 → 84.076·p 0.0, (e) 가짜 선택 20개 p 평균 0.379(띠 0.3~0.7, 5개는 p ≤ .02), (f) 시드 464004 f +4.151·p .0015, (g) 같은 시드 두 번 위약 CAGR 최대 차 0
+- 판정: **유지**. f **+4.081%p**, p_boot .0015(2,000회 중 3회), p_holm .0015, MDE 3.486, 상단 +6.522, 반쪽 +5.120(n 4,538일)/+3.124(n 4,732일). 북 6.418%/−16.77%(노출 22.29%, 2,066일, 에피소드 782), 위약 중앙 2.337%(SD 1.245), 사고보유 8.719%/−56.78%, A9 고정 참고 8.641%/−20.59%(f +7.066). 해별 적중률 24/37, 연 교체 0.42개, 등장 마스크 16개. MDE > δ* 1.50이라 1.5~3.5%p 구간은 판별 불가. 강건성 K=5 +2.146·K=15 +3.801·비용 0bp +3.491·10bp +5.755. 등급 변경 0, 새 후보 0
+- 실행 중 고친 것: 문턱·표본·K·시드·후보 집합 없음. ①마스크 생성은 int64 날짜가 필요해 변환 순서를 바꿈 ②`yrs_of` timedelta 변환 ③`miss` 리스트 처리 ④자기검정 (e) 가짜 선택 경로 `picks` 미정의. 넷 다 판정 전 구현 오류. 접은 실행 0, 버린 변형 0

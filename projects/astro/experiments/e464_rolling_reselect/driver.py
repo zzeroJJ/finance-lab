@@ -104,11 +104,11 @@ def build_book(dates, r, U, names, M, cumr, cann, Stot, yb, start_idx, sel_overr
         if a < start_idx:
             continue
         if sel_override is not None:
-            names_pick = sel_override[y]
+            names_pick = list(sel_override[y])
         else:
             picks, _ = select_at(a, names, cumr, cann, Stot)
             names_pick = [p[0] for p in picks]
-        picks_by_year[y] = [p[0] for p in picks]
+        picks_by_year[y] = list(names_pick)
         if not names_pick:
             continue
         rows = [names.index(nm) for nm in names_pick if nm in U]
@@ -131,13 +131,20 @@ def mdd(g):
 
 
 def yrs_of(dates):
-    return float((dates[-1] - dates[0]) / 365.25)
+    span = dates[-1] - dates[0]
+    days = span.astype("timedelta64[D]").astype(int) if date_like(dates) else span
+    return float(days / 365.25)
+
+
+def date_like(dates):
+    return np.asarray(dates).dtype.kind == "M"
 
 
 def main():
     dates, r, m9, rfb, sha, miss = B458.build()
     r0 = r / 1e4
-    U = universe(dates, r0)
+    U = universe(dates, r0)          # 마스크는 일수 int64로 만든다
+    dates = dates.astype("datetime64[D]")
     names = sorted(U)
     M = np.stack([U[n][0] for n in names])
     cumr, cann, Stot = prep(names, M, r)
@@ -252,7 +259,7 @@ def main():
         picks_by_year={str(k): v for k, v in picks_by_year.items()},
         distinct_masks=int(len(set().union(*[set(v) for v in picks_by_year.values()]))),
         a9_fixed=a9, fold=fold,
-        data=dict(sp=sha, miss=int(miss)),
+        data=dict(sp=sha, miss=(len(miss) if hasattr(miss, "__len__") else int(miss))),
     )
     print(json.dumps({k: v for k, v in res.items() if k != "picks_by_year"},
                      indent=1, ensure_ascii=False))

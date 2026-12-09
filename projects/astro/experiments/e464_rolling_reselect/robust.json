@@ -1,0 +1,535 @@
+{
+ "robust": [
+  {
+   "K": 5,
+   "cost": 2.0,
+   "cagr": 0.049040933881171256,
+   "mdd": -0.1446907076755849,
+   "exposure": 0.1052858683926645,
+   "f": 2.1462644657258667,
+   "p": 0.01,
+   "n_masks": 8
+  },
+  {
+   "K": 15,
+   "cost": 2.0,
+   "cagr": 0.06423368216196534,
+   "mdd": -0.2544270270956185,
+   "exposure": 0.2993527508090615,
+   "f": 3.800924180994103,
+   "p": 0.0,
+   "n_masks": 24
+  },
+  {
+   "K": 9,
+   "cost": 0.0,
+   "cagr": 0.06871155630661585,
+   "mdd": -0.16666334616530942,
+   "exposure": 0.22286947141316074,
+   "f": 3.4909535698917304,
+   "p": 0.002,
+   "n_masks": 16
+  },
+  {
+   "K": 9,
+   "cost": 10.0,
+   "cagr": 0.046242353808851666,
+   "mdd": -0.18428513628393683,
+   "exposure": 0.22286947141316074,
+   "f": 5.754942816141839,
+   "p": 0.0,
+   "n_masks": 16
+  }
+ ],
+ "halves": {
+  "h1": {
+   "days": 4538,
+   "cagr": 0.08237524312299027,
+   "mdD": -0.4914694983829365,
+   "expo": 0.2249889819303658,
+   "book": 1.432112351768353
+  },
+  "h2": {
+   "days": 4732,
+   "cagr": 0.09184877480270393,
+   "mdD": -0.5325119544487136,
+   "expo": 0.22083685545224008,
+   "book": 0.8569319334943644
+  }
+ },
+ "mask_counts": [
+  [
+   "PH_PRE",
+   37
+  ],
+  [
+   "SANTA",
+   37
+  ],
+  [
+   "EDGE-F2",
+   37
+  ],
+  [
+   "DECAN-27",
+   37
+  ],
+  [
+   "DOM-01",
+   37
+  ],
+  [
+   "WOM5xDOWF",
+   31
+  ],
+  [
+   "WOM1xDOWF",
+   30
+  ],
+  [
+   "TOM",
+   30
+  ],
+  [
+   "DECAN-10",
+   19
+  ],
+  [
+   "ASP-Venus-Neptune-60",
+   9
+  ],
+  [
+   "ASP-Moon-Venus-0",
+   7
+  ],
+  [
+   "ASP-Moon-Mercury-0",
+   7
+  ],
+  [
+   "DOM-02",
+   6
+  ],
+  [
+   "DOM-03",
+   5
+  ],
+  [
+   "ASP-Mars-Saturn-90",
+   3
+  ],
+  [
+   "ASP-Mars-Uranus-60",
+   1
+  ]
+ ],
+ "picks_by_year": {
+  "1990": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "ASP-Venus-Neptune-60",
+   "DECAN-27",
+   "DECAN-10",
+   "WOM1xDOWF",
+   "DOM-01"
+  ],
+  "1991": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-01",
+   "DECAN-10",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "ASP-Venus-Neptune-60"
+  ],
+  "1992": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "DOM-01",
+   "ASP-Venus-Neptune-60",
+   "DECAN-10",
+   "TOM"
+  ],
+  "1993": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "DOM-01",
+   "DECAN-10",
+   "ASP-Venus-Neptune-60",
+   "TOM"
+  ],
+  "1994": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "DOM-01",
+   "EDGE-F2",
+   "DECAN-10",
+   "ASP-Venus-Neptune-60",
+   "TOM"
+  ],
+  "1995": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "DOM-01",
+   "DECAN-10",
+   "ASP-Venus-Neptune-60",
+   "TOM"
+  ],
+  "1996": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "DECAN-10",
+   "DOM-01",
+   "TOM",
+   "ASP-Venus-Neptune-60"
+  ],
+  "1997": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "DOM-01",
+   "ASP-Venus-Neptune-60",
+   "DECAN-10",
+   "TOM"
+  ],
+  "1998": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "DOM-01",
+   "ASP-Venus-Neptune-60",
+   "DECAN-10",
+   "TOM"
+  ],
+  "1999": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "DOM-01",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "DECAN-10",
+   "TOM"
+  ],
+  "2000": [
+   "PH_PRE",
+   "SANTA",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "DOM-01",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "DECAN-10",
+   "TOM"
+  ],
+  "2001": [
+   "PH_PRE",
+   "SANTA",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "DOM-01",
+   "WOM1xDOWF",
+   "DECAN-10",
+   "EDGE-F2",
+   "TOM"
+  ],
+  "2002": [
+   "PH_PRE",
+   "SANTA",
+   "DECAN-27",
+   "DOM-01",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "ASP-Moon-Venus-0",
+   "TOM"
+  ],
+  "2003": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "ASP-Moon-Venus-0",
+   "EDGE-F2",
+   "ASP-Mars-Uranus-60"
+  ],
+  "2004": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "ASP-Moon-Venus-0",
+   "EDGE-F2",
+   "TOM"
+  ],
+  "2005": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "ASP-Moon-Venus-0",
+   "EDGE-F2",
+   "TOM"
+  ],
+  "2006": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "ASP-Moon-Venus-0",
+   "TOM"
+  ],
+  "2007": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "ASP-Moon-Venus-0"
+  ],
+  "2008": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "WOM5xDOWF",
+   "DECAN-27",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "TOM",
+   "ASP-Moon-Venus-0"
+  ],
+  "2009": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DECAN-10"
+  ],
+  "2010": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "ASP-Mars-Saturn-90"
+  ],
+  "2011": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "WOM5xDOWF",
+   "TOM",
+   "DOM-02"
+  ],
+  "2012": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-03"
+  ],
+  "2013": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "WOM1xDOWF",
+   "TOM",
+   "DOM-03"
+  ],
+  "2014": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-03"
+  ],
+  "2015": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "WOM5xDOWF",
+   "TOM",
+   "DOM-03"
+  ],
+  "2016": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-02"
+  ],
+  "2017": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "WOM5xDOWF",
+   "TOM",
+   "DOM-02"
+  ],
+  "2018": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "WOM5xDOWF",
+   "DOM-02"
+  ],
+  "2019": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "TOM",
+   "WOM5xDOWF",
+   "EDGE-F2",
+   "DOM-03"
+  ],
+  "2020": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "ASP-Moon-Mercury-0",
+   "TOM",
+   "WOM5xDOWF",
+   "EDGE-F2"
+  ],
+  "2021": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DECAN-10",
+   "ASP-Moon-Mercury-0"
+  ],
+  "2022": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "TOM",
+   "DECAN-10",
+   "ASP-Moon-Mercury-0"
+  ],
+  "2023": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "DECAN-10",
+   "ASP-Moon-Mercury-0",
+   "DOM-02"
+  ],
+  "2024": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "ASP-Moon-Mercury-0",
+   "DOM-02",
+   "DECAN-10"
+  ],
+  "2025": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "ASP-Moon-Mercury-0",
+   "DECAN-10",
+   "ASP-Mars-Saturn-90"
+  ],
+  "2026": [
+   "PH_PRE",
+   "SANTA",
+   "DOM-01",
+   "DECAN-27",
+   "WOM1xDOWF",
+   "EDGE-F2",
+   "DECAN-10",
+   "ASP-Moon-Mercury-0",
+   "ASP-Mars-Saturn-90"
+  ]
+ }
+}

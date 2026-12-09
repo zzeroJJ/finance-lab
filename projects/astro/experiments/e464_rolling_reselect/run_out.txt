@@ -1,0 +1,49 @@
+{
+ "exp": "e464_rolling_reselect",
+ "cost": 2.0,
+ "K": 9,
+ "floor": 200,
+ "delta": 1.5,
+ "window": [
+  "1990-01-02",
+  "2026-10-22"
+ ],
+ "n_days": 9270,
+ "yrs": 36.80219028062971,
+ "n_candidates": 474,
+ "exposure": 0.22286947141316074,
+ "exposure_days": 2066,
+ "episodes": 782,
+ "book_cagr": 0.06417943950665728,
+ "book_mdd": -0.16766275038744927,
+ "bh_cagr": 0.08719249063458712,
+ "bh_mdd": -0.5677538894035719,
+ "placebo_median": 2.3365279402708494,
+ "placebo_sd": 1.2451732140105243,
+ "mde": 3.486484999229468,
+ "f": 4.081416010394879,
+ "p": 0.0015,
+ "f_upper": 6.521955509855506,
+ "halves": [
+  5.1198004658625,
+  3.1242463839703305
+ ],
+ "half_boundary": "2008-01-01",
+ "year_hit_rate": 0.6486486486486487,
+ "churn_mean": 0.4166666666666667,
+ "distinct_masks": 16,
+ "a9_fixed": {
+  "cagr": 0.08641013113842555,
+  "f": 7.066369168300302,
+  "exposure": 0.26245954692556633,
+  "mdd": -0.20593890318972252
+ },
+ "fold": null,
+ "data": {
+  "sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "miss": 0
+ }
+}
+picks 1990: ['PH_PRE', 'SANTA', 'WOM5xDOWF', 'EDGE-F2', 'ASP-Venus-Neptune-60', 'DECAN-27', 'DECAN-10', 'WOM1xDOWF', 'DOM-01']
+picks 2025: ['PH_PRE', 'SANTA', 'DOM-01', 'DECAN-27', 'WOM1xDOWF', 'EDGE-F2', 'ASP-Moon-Mercury-0', 'DECAN-10', 'ASP-Mars-Saturn-90']
+saved /home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e464_rolling_reselect/result.json 774ee5c8a3a2
