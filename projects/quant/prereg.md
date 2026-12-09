@@ -148,7 +148,7 @@
 | [q147_exec_lag](#q147_exec_lag) | LB1은 집행을 1·2거래일 늦춰도 C0 대비 Calmar 우위를 지키는가 (집행 시점 축, N=2) | `d3d398c` (2026-12-10 07:00) | 완료 (미달, 집행 시점 축 닫음, 잠근 ΔMDD 조건은 L=0에서도 미달인 설계 오류) | [results.md](experiments/_harness/q147_exec_lag/results.md) |
 | [q148_ey_leverage](#q148_ey_leverage) | LB1의 C0 다리에서 밸류에이션(EY) 분기의 1.5배 주식 노출이 낙폭을 키우는가 (N=2) | `340caec` (2026-12-10 07:20) | 완료 (미달, EY 분기 축 닫음, A·B는 같은 책인 설계 오류) | [results.md](experiments/_harness/q148_ey_leverage/results.md) |
 | [q149_lb1_risk_mix](#q149_lb1_risk_mix) | LB1 두 다리 혼합비를 고정 1/2 대신 추적 위험 균등(36개월 변동성 역수)으로 정하면 Calmar가 오르는가 (N=1) | `e1b6f45` (2026-12-10 08:05) | 완료 (미달, 혼합비 축 닫음) | [results.md](experiments/_harness/q149_lb1_risk_mix/results.md) |
-| [q150_state_horizon](#q150_state_horizon) | C0 추세 지평을 실현변동성 국면에 조건부로(고변동 6·9개월/저변동 12개월) 바꾸면 Calmar가 오르는가 (N=2) | `<sha>` (2026-12-10 07:55) | 진행 중 | TBD |
+| [q150_state_horizon](#q150_state_horizon) | C0 추세 지평을 실현변동성 국면에 조건부로(고변동 6·9개월/저변동 12개월) 바꾸면 Calmar가 오르는가 (N=2) | `74f1b54` (2026-12-10 07:55) | 완료 (미달, 상태조건부 지평 축 닫음) | [results.md](experiments/_harness/q150_state_horizon/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8011,4 +8011,7 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 - 사전등록 커밋: `<sha>` (2026-12-10 07:55 KST)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q150_state_horizon/run.py`
-- 결과: TBD
+- 시드 확인: 150(부트스트랩), 블록 252일, B=2,000 — 사전등록과 일치
+- `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp. LLM 미사용.
+- 실행 시각: 2026-12-10 08:0x KST. 1회 실행, 폐기 판본 없음.
+- 결과: 미달. 기준 C0 13.70/−26.66/0.514 대 A 6/12 13.88/−23.47/0.591(ΔCalmar +0.0774, ΔCAGR +0.18, ΔMDD +3.19, p 0.271, 반쪽 −0.053·+0.126), B 9/12 14.29/−26.66/0.536(+0.0221, +0.59, −0.00, p 0.124, −0.020·+0.059). A는 Calmar·MDD·CAGR을 넘고 p와 앞 반쪽에서 걸렸다. 낙폭 개선은 골 이동이다(기준 2022-12-28 → A 2015-08-25, 2022년 +4.5%p 대 2015년 −9.7%p). 회전 2.77→3.54/yr. 자기검정 12/12 재현이 원 엔진과 최대차 0.0. 상태조건부 지평 축 닫음.
