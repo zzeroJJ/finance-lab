@@ -1,0 +1,44 @@
+{
+  "a": {
+    "diff_w1": 0.0,
+    "diff_w0": 0.0,
+    "ok": true
+  },
+  "b": {
+    "mask_expo": 0.2539594331758822,
+    "w": 0.2539594331758822,
+    "const_expo": 0.25381293368490004,
+    "ok": false
+  },
+  "c": {
+    "mask_days_full_window": 1930,
+    "mask_days_kept": 1828,
+    "dropped_mask_days": 102,
+    "ok": true
+  },
+  "d": {
+    "mean_f": -0.6863780285849976,
+    "sd": 1.2454535837234848,
+    "min": -2.897202691000189,
+    "max": 2.3228499346415132,
+    "false_pos": 2,
+    "ok": true
+  },
+  "e": {
+    "f_inject": 18.812005227696503,
+    "delta": 13.970616979088945,
+    "f_plain": 4.841388248607559,
+    "ok": true
+  },
+  "f": {
+    "dp": 0.0,
+    "dse": 0.0,
+    "ok": true
+  },
+  "g": {
+    "p_alt": 0.0,
+    "same_side": true,
+    "ok": true
+  },
+  "passed": 6
+}

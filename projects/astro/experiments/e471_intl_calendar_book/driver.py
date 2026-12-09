@@ -53,7 +53,12 @@ def imp(name, path):
 
 E = imp("e458d", E458 / "driver.py")
 F = imp("e470d", E470 / "driver.py")
-union, gross, cagr, mdd, years_of = E.union, E.gross, E.cagr, E.mdd, E.years_of
+union, gross, cagr, mdd = E.union, E.gross, E.cagr, E.mdd
+
+
+def years_of(d):
+    dd = np.asarray(d).astype("datetime64[D]")
+    return float((dd[-1] - dd[0]) / np.timedelta64(1, "D")) / 365.25
 const_book, rebal_mask, boot_f = F.const_book, F.rebal_mask, F.boot_f
 
 
@@ -236,7 +241,7 @@ def main(selftest=False):
         "per_index_positive": int(sum(1 for x in per if x["f"] > 0)),
         "selftest_rows": SELFTEST_ROWS,
         "data_hashes": dict(sp500=sha_sp),
-        "rf_missing": int(miss),
+        "rf_missing": int(sum(miss) if isinstance(miss, (list, tuple)) else miss),
     }
 
     if not selftest:

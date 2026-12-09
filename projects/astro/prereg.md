@@ -126,7 +126,7 @@
 | [e468_mask_vol_regime](#e468_mask_vol_regime) | A9 마스크일 초과수익의 변동성 국면 조건부성 | `250dec1` (2026-12-10 07:00 KST) | 완료 (고변동 국면 집중, f +8.954bp, p .0200, MDE 10.976 > δ* 5.00) | [results.md](experiments/e468_mask_vol_regime/results.md) |
 | [e469_vol_timing_benchmark](#e469_vol_timing_benchmark) | A9 달력 선택은 변동성 타이밍보다 나은가(노출 일수 맞춘 반증 시험) | `80a704b` (2026-12-10 07:20) | 완료 (달력 증분 있음 f +5.734%p, MDE 4.326 > δ* 1.00) | [results.md](experiments/e469_vol_timing_benchmark/results.md) |
 | [e470_constant_exposure_bench](#e470_constant_exposure_bench) | A9 달력 선택은 같은 평균 노출의 상수 비중 북보다 나은가(공정 귀무) | `8feeb64` (2026-12-10 07:40) | 완료 (달력 증분 있음 f +5.681%p, MDE 2.554 > δ* 1.50) | [results.md](experiments/e470_constant_exposure_bench/results.md) |
-| [e471_intl_calendar_book](#e471_intl_calendar_book) | A9 마스크 달력이 미국 밖 15지수 바스켓에서도 같은 노출 상수 북을 이기는가 | (이 커밋) | 진행 중 | TBD |
+| [e471_intl_calendar_book](#e471_intl_calendar_book) | A9 마스크 달력이 미국 밖 15지수 바스켓에서도 같은 노출 상수 북을 이기는가 | `82c2ddd` (2026-12-10 08:00) | 완료 (판별 불가, f +4.841%p, 반쪽 +10.041/−0.037) | [results.md](experiments/e471_intl_calendar_book/results.md) |
 
 ---
 
@@ -8489,8 +8489,10 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `82c2ddd`(2026-12-10 08:00 KST). driver.py(교차시장 검정)도 같은 커밋에 넣었다.
+- `code_commit`: `82c2ddd`. `experiments/e471_intl_calendar_book/driver.py` sha256 `e02e097743fa59847c4c10b25cbfc739ff9b03ced04d76d5cdbf8fa60a4b2f7f`.
+- `data_hashes` (`manifest.yaml`과 일치): `global_index_bundle_20261022`(트리, 15개 지수), `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, F-F 무위험(e365 `rf_table` 경로). rf 결측 0.
+- 시드 확인(사전등록과 양방향 일치): 471001(주)·471002(블록 63)·471003(공정 귀무·주입)·471004(시드 교체).
+- `env`: Debian trixie, Python 3.11 `/home/rakazo/venv/bin/python`, numpy·pandas. LLM 안 씀.
+- 실행 결과: 창 1997-07-02~2026-10-22(미국 거래일 7,373, 유지 7,198, 가용 12개 미만 175일 제외, 마스크일 1,828·25.396%, 에피소드 912)에서 북_M 7.460%/−14.09%, 북_C 2.618%/−16.57%, 바스켓 사고보유 3.893%, 같은 창 S&P 사고보유 6.904%. f **+4.841%p**, p_boot 0.0000(2,000회 중 0), SE 1.365, MDE 3.822, 반쪽(2012-01-01) +10.041/−0.037, 2008 분할 +10.937/+1.644. 판정 **판별 불가**(반쪽 둘째 −0.037로 합격 조건 미충족, MDE > δ* 1.50). 비용 0bp +5.511, 10bp +2.205(p .091), 블록 63 +4.841, 비아시아 8개 +5.603, 지수별 14/15 양수, S&P 참고 f +5.408(반쪽 +7.512/+3.347). 자기검정 7항목 중 6 통과, (b)는 월 리밸런스 드리프트 때문에 실현 평균 노출이 목표와 1.5e-4 어긋나는데 항등 검사처럼 문턱 1e-9를 적은 사전등록 설계 오류로 실패. 실행 중 고친 것 2건(datetime 나눗셈, rf_missing 리스트)은 판정 전. 접은 실행 0, 버린 변형 0. 등급 변경 0, 새 후보 0.
+- 결과 커밋: (이 커밋)
