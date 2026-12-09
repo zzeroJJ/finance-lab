@@ -131,7 +131,7 @@
 | [e472_djia_time_oos](#e472_djia_time_oos) | A9 달력의 시간 표본 밖 검증: 1885~1927년 다우 | `ce06572` (2026-12-10 08:22) | 완료 (일반화, f +3.366%p/년, 비용 민감) | [results.md](experiments/e472_djia_time_oos/results.md) |
 | [e473_overlay_6040](#e473_overlay_6040) | A9 달력 오버레이가 60/40 기준선 포트폴리오의 CAGR을 올리는가 | `2cf2e61` (2026-12-10 08:32) | 완료 (가치 있음, f +2.634%p/년, 비용 5bp 문턱) | [results.md](experiments/e473_overlay_6040/results.md) |
 | [e474_spy_vehicle](#e474_spy_vehicle) | A9 오버레이를 실제 SPY ETF로 구현해도 증분이 남는가(차량 축) | `0a36a2a` (2026-12-10 08:32) | 완료 (구현 손실 없음, f +2.629%p/년, 비용 10bp 문턱) | [results.md](experiments/e474_spy_vehicle/results.md) |
-| [e475_bond_leg_overlay](#e475_bond_leg_overlay) | A9 오버레이가 40% 다리가 국채인 60/40에서도 값을 더하는가 | `<sha>` (2026-12-10 08:55 KST) | 진행 중 | TBD |
+| [e475_bond_leg_overlay](#e475_bond_leg_overlay) | A9 오버레이가 40% 다리가 국채인 60/40에서도 값을 더하는가 | `dd52fda` (2026-12-10 08:55 KST) | 완료 (판별 불가, f +2.238%p/년, 낙폭 악화 2.09%p로 허용 2.00 초과) | [results.md](experiments/e475_bond_leg_overlay/results.md) |
 
 ---
 
@@ -8809,8 +8809,9 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (이 절과 driver.py를 같은 커밋에 넣고 실행 전에 push)
-- `code_commit`: 아래 results.md와 같은 커밋.
-- `data_hashes` (`manifest.yaml`과 일치): `fred_dgs10` `472b3b28ff0e2ed00b2dd1b786f2dde5840bca8c18d3734dc3865dccb8dd6e0d`, `sp500_tr_yahoo_1d` `d5a01a331d8c829e6154311d0c57d843f39b7882e7469feb6ee0b12d153477b6`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `ief_yahoo_1d`·`tlt_yahoo_1d` 매니페스트 항목 그대로.
+- 사전등록 커밋: `dd52fda` (2026-12-10 08:55 KST). 이 절과 driver.py를 같은 커밋에 넣고 실행 전에 push했다.
+- `code_commit`: `dd52fda`(사전등록)와 결과 커밋. `experiments/e475_bond_leg_overlay/driver.py` sha256 `8329a6459ad3b2cef9ea1238da7d21f0110e4f6df4f5bbbe2c1bdfacc47d029b`.
+- `data_hashes` (`manifest.yaml`과 일치): `fred_dgs10` `472b3b28ff0e2ed00b2dd1b786f2dde5840bca8c18d3734dc3865dccb8dd6e0d`, `sp500_tr_yahoo_1d` `d5a01a331d8c829e6154311d0c57d843f39b7882e7469feb6ee0b12d153477b6`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `ief_yahoo_1d` `30f2cb52ee2e69f05bdc91b4f6f1aac012977c600e8994e14c30b5690c9a452b`, `tlt_yahoo_1d` `02d30413d6a80abc0ed49ac8d3ffafeec054f2e2b44330844189f13618e87605`.
 - 시드 확인(사전등록과 양방향 일치): 475001(주)·475003(무작위 배치)·475004(블록 63).
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
+- 실행 결과: 창 1988-02-02~2026-10-22(9,754일, 38.72년, 마스크일 2,567·26.32%, 에피소드 1,212, 연 회전 25.02단위)에서 기준선(0.60 S&P 총수익 + 0.40 합성 10년물) 8.958%/−33.51%(Calmar 0.267), 기울인 북 11.196%/−35.60%(0.315), 같은 창 사고보유 11.484%/−55.25%로 f **+2.237%p/년**, p_boot .0030(2,000회 중 6), SE 0.7055, MDE 1.975 ≤ δ* 2.00, 반쪽(2015-01-01) +2.047/+2.671, 낙폭 악화 **−2.090%p**다. 낙폭 악화가 잠근 허용 −2.00%p를 0.09%p 넘어 판정은 **판별 불가**이고 문턱은 안 내렸다. 40% 다리 비교: 현금 같은 창 +2.634, 합성 10년물 +2.238, IEF +2.428(MDE 2.756), TLT +3.029(MDE 3.452). 비용 0bp +2.795·5bp +1.406(p .040)·10bp +0.034(p .990), 손익분기 약 10.0bp/단위, 양다리 요금 판본 +1.682(p .012). 블록 63 +2.238(p .001), `REBOUND` 제외 +1.815(p .008), 2000~ +2.146(p .019). 자기검정 8/8(단 (a) 항등·(c) 자명), (h) 합성 대 IEF 상관 0.9602. 고친 것 3건은 전부 수치 무관, 접은 실행 0, 버린 변형 0. 등급 변경 0, 새 후보 0.

@@ -238,7 +238,7 @@ def main(mode="main"):
     dmd = mdd(R["gT"]) * 100.0 - mdd(R["gB"]) * 100.0
     out = {
         "exp_id": "e475_bond_leg_overlay",
-        "window": [str(dates[0]), str(dates[-1])],
+        "window": [str(np.datetime64(int(dates[0]), "D")), str(np.datetime64(int(dates[-1]), "D"))],
         "n_days": int(n), "years": yrs,
         "mask_days": int(U.sum()), "mask_share": share,
         "episodes": episodes(U),
@@ -287,8 +287,6 @@ def main(mode="main"):
                                    "f": Rk["f"], "p": Rk["p"], "se": Rk["se"],
                                    "halves": halves(dates, Rk["gB"], Rk["gT"])}
     # REBOUND 제외
-    U0 = U & ~np.array([E.build()[2]["REBOUND"][i] for i in np.where(
-        np.isin(A["p_dates"], dates))[0]]) if False else None
     m = E.build()[2]
     pos = {int(d): i for i, d in enumerate(A["p_dates"])}
     reb = np.array([m["REBOUND"][pos[int(d)]] for d in dates])
@@ -307,7 +305,7 @@ def main(mode="main"):
         yy = float((Bv["dates"][-1] - Bv["dates"][0]) / 365.25)
         Re = run(Bv["dates"], Bv["re"], Bv["rb"], Bv["U"], yy)
         rob[f"etf_{nm}"] = {
-            "window": [str(Bv["dates"][0]), str(Bv["dates"][-1])], "years": yy,
+            "window": [str(np.datetime64(int(Bv["dates"][0]), "D")), str(np.datetime64(int(Bv["dates"][-1]), "D"))], "years": yy,
             "cagr_base": cagr_pp(Re["gB"], yy), "cagr_tilt": cagr_pp(Re["gT"], yy),
             "f": Re["f"], "p": Re["p"], "se": Re["se"], "mde": 2.8 * Re["se"],
             "halves": halves(Bv["dates"], Re["gB"], Re["gT"]),
@@ -378,7 +376,7 @@ def selftest():
     res["(h) mean_synth_bp"] = float(rb_syn[sel].mean())
     res["(h) mean_ief_bp"] = float(rb_etf[sel].mean())
     res["(h) pass"] = bool(c >= 0.90)
-    res["pass_count"] = sum(1 for k, v in res.items() if k.endswith("pass") and v is True)
+    res["pass_count"] = sum(1 for k, v in res.items() if k.endswith("pass") and bool(v))
     return res
 
 
@@ -388,8 +386,8 @@ if __name__ == "__main__":
         main("power")
     elif mode == "selftest":
         r = selftest()
-        print(json.dumps(r, indent=2, ensure_ascii=False))
-        (D / "selftest.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n")
+        print(json.dumps(r, indent=2, ensure_ascii=False, default=bool))
+        (D / "selftest.json").write_text(json.dumps(r, indent=2, ensure_ascii=False, default=bool) + "\n")
     else:
         o = main("main")
         (D / "result.json").write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n")
