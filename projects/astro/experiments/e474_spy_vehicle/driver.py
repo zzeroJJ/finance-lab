@@ -155,7 +155,7 @@ def main(mode="main"):
         "w_base": WBASE, "w_mask": WMASK, "cost_bp_per_unit": COST,
         "delta_star": DELTA, "noeff": NOEFF, "mdd_tol": MDD_TOL, "split": SPLIT,
         "data_sha256_sp500": sha_sp, "data_sha256_spy": sha_spy,
-        "data_sha256_tr": sha_tr, "rf_missing_days": int(miss.sum()),
+        "data_sha256_tr": sha_tr, "rf_missing_days": int(np.sum(miss)),
         "turnover_per_year": float(np.abs(np.diff(np.r_[R["wT"][0], R["wT"]])).sum() / yrs),
         "main": {
             "cagr_base": cagr_pp(R["gB"], yrs), "cagr_tilt": cagr_pp(R["gT"], yrs),
@@ -249,8 +249,8 @@ def selftest():
     res["(f) pass"] = abs(d_all - d_h) < 1e-10
 
     # (g) 무위험 결측일 0
-    res["(g) rf_missing"] = int(miss.sum())
-    res["(g) pass"] = int(miss.sum()) == 0
+    res["(g) rf_missing"] = int(np.sum(miss))
+    res["(g) pass"] = int(np.sum(miss)) == 0
 
     res["pass_count"] = int(sum(1 for k, v in res.items() if k.endswith("pass") and v))
     res["total"] = int(sum(1 for k in res if k.endswith("pass")))

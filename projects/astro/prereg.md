@@ -130,7 +130,7 @@
 
 | [e472_djia_time_oos](#e472_djia_time_oos) | A9 달력의 시간 표본 밖 검증: 1885~1927년 다우 | `ce06572` (2026-12-10 08:22) | 완료 (일반화, f +3.366%p/년, 비용 민감) | [results.md](experiments/e472_djia_time_oos/results.md) |
 | [e473_overlay_6040](#e473_overlay_6040) | A9 달력 오버레이가 60/40 기준선 포트폴리오의 CAGR을 올리는가 | `2cf2e61` (2026-12-10 08:32) | 완료 (가치 있음, f +2.634%p/년, 비용 5bp 문턱) | [results.md](experiments/e473_overlay_6040/results.md) |
-| [e474_spy_vehicle](#e474_spy_vehicle) | A9 오버레이를 실제 SPY ETF로 구현해도 증분이 남는가(차량 축) | (커밋 예정) | 실행 전 | [results.md](experiments/e474_spy_vehicle/results.md) |
+| [e474_spy_vehicle](#e474_spy_vehicle) | A9 오버레이를 실제 SPY ETF로 구현해도 증분이 남는가(차량 축) | `0a36a2a` (2026-12-10 08:32) | 완료 (구현 손실 없음, f +2.629%p/년, 비용 10bp 문턱) | [results.md](experiments/e474_spy_vehicle/results.md) |
 
 ---
 
@@ -8730,4 +8730,4 @@ N : 1(상위−하위 한 대비), Holm m=1. 위약 북이 아니라 같은 날 
 - `data_hashes` (`manifest.yaml`과 일치): `spy_yahoo_1d` `ddf93a9ecc1e077c4fa1d3993a8beda832f185e85efa875b5134038d5b2fd036`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `sp500_tr_yahoo_1d` `d5a01a331d8c829e6154311d0c57d843f39b7882e7469feb6ee0b12d153477b6`, `ff_factors_daily`(`RF`) 매니페스트 항목 그대로.
 - 시드 확인(사전등록과 양방향 일치): 474001(주)·474003(무작위 배치)·474004(시드 교체·블록 63).
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
-- 실행 결과: (실행 뒤 채움)
+- 실행 결과: 창 1993-02-01~2026-10-22(8,490일, 33.72년, 마스크일 2,227·26.23%, 에피소드 1,052, 연 회전 24.94단위)에서 기준선 SPY 60/40 7.403%/−37.62%(Calmar 0.197), 기울인 북 10.032%/−37.56%(0.267), 같은 창 SPY 사고보유 10.800%/−55.19%로 f **+2.629%p/년**, p_boot 0.0000(0/2,000), SE 0.688, MDE 1.926 ≤ δ* 2.00, 반쪽(2010-01-01) +2.848/+2.405, 낙폭 악화 +0.053%p다. 판정 **구현 손실 없음**. 같은 날짜 S&P 총수익 지수 판 f +2.532(기준 7.478·기울 10.010)와 차 −0.097%p로 차량 마찰은 SE의 14%다. 비용 0bp +3.179·5bp +1.809(p .005)·10bp +0.456(p .490), 손익분기 약 11.6bp/단위. 블록 63 p .0000, `REBOUND` 제외 +2.274, 2000~ +2.360(p .002). 자기검정 7/7(단 (a)는 항등, (c)는 자명). 실행 중 고친 것 1건(`miss` 리스트에 `.sum()` 호출)은 판정 전, 접은 실행 0, 버린 변형 0. 등급 변경 0, 새 후보 0.
