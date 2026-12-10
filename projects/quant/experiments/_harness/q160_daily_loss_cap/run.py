@@ -209,7 +209,7 @@ def main() -> int:
                 r[t] = -0.999
             prev_h = ht
             if t + 1 < n:
-                h[t + 1] = float(np.clip((r[t] + u) / (u - l), 0.5, 1.0))
+                h[t + 1] = float(np.clip(0.5 + 0.5 * (r[t] - l) / (u - l), 0.5, 1.0))
         return r
 
     def placebo(hbar: float) -> pd.Series:
@@ -236,7 +236,7 @@ def main() -> int:
         ser = pd.Series(brake(l, u), index=cal)
         # h 경로를 다시 만들어 진단에 쓴다
         for t in range(n - 1):
-            h[t + 1] = float(np.clip((ser.iloc[t] + u) / (u - l), 0.5, 1.0))
+            h[t + 1] = float(np.clip(0.5 + 0.5 * (ser.iloc[t] - l) / (u - l), 0.5, 1.0))
         o = mets(ser)
         tab[f"LB1_{name}"] = o
         y = ser[(ser.index >= LO) & (ser.index <= HI)].to_numpy(float)
@@ -256,8 +256,7 @@ def main() -> int:
         pl = mets(placebo(float(h[win].mean())))
         yr_o = (1.0 + ser[win]).groupby(cal[win].year).prod() - 1.0
         fire = h[win] < 1.0 - 1e-12
-        fires = pd.Series(fire, index=cal)
-        nd = pd.Series(ser.to_numpy() * 0.0, index=cal)  # placeholder
+        fires = pd.Series(fire, index=cal[win])
         # 발동일 다음 날 수익(반등 놓침 진단): 기준 책의 그날 수익
         nxt = base.shift(-1)
         res["cells"][name] = {
