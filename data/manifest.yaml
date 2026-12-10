@@ -1152,3 +1152,14 @@ datasets:
     unit: "rate_8h"
     canonical: true
     notes: "7,351행, ts(ms),rate(4시간 당 소수). KuCoin은 4시간 정산이라 하루 6회이고, 날짜 합산으로 다른 거래소의 8시간 3회와 같은 하루 합을 만든다. 응답이 100건에서 잘려 33일 창 74회로 나눠 받았다."
+  - id: btc_hashrate_daily
+    source: "blockchain.info charts 해시레이트 API(/charts/hash-rate?timespan=all&sampled=false). Coin-bot이 C089를 위해 2026-12-10 22:1x KST 수집"
+    path: data/raw/btc_hashrate_daily.csv
+    sha256: "4c54de51fc5b69bc44c76a4543785847f68c16e975c6a5255726d2a29e9119c4"
+    period_start: 2009-01-03
+    period_end: 2026-12-08
+    timezone: UTC
+    frequency: daily
+    unit: "TH/s"
+    canonical: true
+    notes: "6,541행, date,hashrate_ths 2열. 값이 0인 초기 행은 버렸다. 마지막 관측이 2026-12-08이라 창 끝을 그 날로 잡는다."
