@@ -1,0 +1,4 @@
+{"delta_star": 2.75, "mde_pp": 2.7249, "se_pp": 0.9732, "n": 9017, "years": 35.803,
+ "mask_days": 2367, "vix_days": 2567, "symmetric_diff_days": 3544, "only_A": 1672,
+ "only_V": 1872, "both": 695, "expo_A": 0.705, "expo_V": 0.7139,
+ "blocks_A": 1120, "blocks_V": 182}
