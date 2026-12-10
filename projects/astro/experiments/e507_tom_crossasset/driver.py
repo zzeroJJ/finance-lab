@@ -111,9 +111,11 @@ def f_stat(df, ycol="y", maskcol="mask"):
     return f, n1, n0
 
 
-def masked(df, m):
+def masked(df, m, dates):
+    """날짜 단위 마스크 벡터를 행 단위로 붙인다."""
+    mp = pd.Series(np.asarray(m, dtype=float), index=pd.DatetimeIndex(dates))
     d = df.copy()
-    d["mask"] = m
+    d["mask"] = d["date"].map(mp).astype(float)
     return d
 
 
@@ -148,7 +150,7 @@ def shift_p(df, dates, seed=SEED_SHIFT, N=N_SHIFT):
     vals = np.empty(N)
     for i in range(N):
         k = int(rng.integers(lo, hi))
-        vals[i] = f_stat(masked(df, np.roll(mask, k)))[0]
+        vals[i] = f_stat(masked(df, np.roll(mask, k), dates))[0]
     p = float(np.mean(np.abs(vals) >= np.abs(f0)))
     return p, vals
 
@@ -243,7 +245,7 @@ def main(mode):
         cnt = 0
         for _ in range(40):
             k = int(rng.integers(252, nd - 252))
-            fs = f_stat(masked(df, np.roll(mask, k)))[0]
+            fs = f_stat(masked(df, np.roll(mask, k), dates))[0]
             if abs(fs) >= abs(f0):
                 cnt += 1
         res["f_placebo_40"] = cnt

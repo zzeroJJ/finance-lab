@@ -1,0 +1,25 @@
+dates 6994 1999-01-04T00:00:00.000000 2026-10-22T00:00:00.000000
+rows 47704 assets 7 mask rows 13721 (28.763%)
+{
+ "a_rows": true,
+ "b_indep_diff": 5.773159728050814e-15,
+ "c_inject": 9.999844141430938,
+ "d_flip": 0.0,
+ "e_months": 334,
+ "e_full_months_mask6": true,
+ "e_partial_months": 0,
+ "f_placebo_40": 1,
+ "g_boot_se": 2.3442748848063575,
+ "h_date_sorted": true,
+ "h_max_gap": 7,
+ "i_mask_frac": {
+  "BRENT": 0.2862,
+  "CAD": 0.2887,
+  "CHF": 0.2887,
+  "EUR": 0.2886,
+  "GBP": 0.2887,
+  "JPY": 0.2887,
+  "WTI": 0.2836
+ },
+ "i_ok": true
+}

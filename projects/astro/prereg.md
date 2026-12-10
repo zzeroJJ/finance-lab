@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e507_tom_crossasset](#e507_tom_crossasset) | 월말·월초 3거래일(TOM) 프리미엄이 주식 밖(FX 5통화·WTI·Brent)에도 있는가 (효과 단위 21개의 첫 새 표본 검증) | `PREREG` (2026-12-10 17:45) | 진행 중 | TBD |
+| [e507_tom_crossasset](#e507_tom_crossasset) | 월말·월초 3거래일(TOM) 프리미엄이 주식 밖(FX 5통화·WTI·Brent)에도 있는가 (효과 단위 21개의 첫 새 표본 검증) | `fbdf8f4` (2026-12-10 17:45) | 완료 (규칙 2 없음·주식 고유, f +3.13bp/일) | [results.md](experiments/e507_tom_crossasset/results.md) |
 | [e506_intl_spillover](#e506_intl_spillover) | A9 마스크일 효과는 미국장 밖으로 하루 늦게 전파되는가(직전 미국일 수익 통제) | `810c7d3` (2026-12-10 17:28) | 완료 (규칙 2 전파 없음, f +3.78bp/일) | [results.md](experiments/e506_intl_spillover/results.md) |
 | [e505_vol_regime](#e505_vol_regime) | A9 마스크일 프리미엄은 요일과 직전 실현변동성 분위를 맞춰도 남는가 | `c9232a7` (2026-12-10 17:10) | 완료 (규칙 1 변동성 국면을 빼도 남음, f +10.57bp/일) | [results.md](experiments/e505_vol_regime/results.md) |
 | [e504_spread_gate](#e504_spread_gate) | A9 마스크일 전략의 왕복 비용 관문: SPY 일별 OHLC Corwin-Schultz 실효 스프레드 | `fff227e` (2026-12-10 16:56) | 완료 (규칙 3 판별 불가, f −2.23bp/에피소드, 비용 추정량 실패) | [results.md](experiments/e504_spread_gate/results.md) |
@@ -11583,4 +11583,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `PREREG` (2026-12-10 17:45 KST, 결과 계산 전 푸시). `driver.py`도 같은 커밋.
+- 사전등록 커밋: `fbdf8f4` (2026-12-10 17:45 KST, 결과 계산 전 푸시). `driver.py`도 같은 커밋.
+- `code_commit`: `fbdf8f4` (`projects/astro/experiments/e507_tom_crossasset/driver.py`). 실행본 sha256 `bd4777d4…`로 사전등록본과 다르다. 수정 2건(`masked()` 날짜 매핑 버그, 자기검정 (c) 문구)은 results §5에 남겼다. δ*·창·TOM 정의·자산 구성은 그대로다.
+- `data_hashes` (`manifest.yaml`과 일치, 실행 전 대조 불일치 0): `dexuseu_fred_1d` `69896d0b…`, `dexusuk_fred_1d` `9bdf3aff…`, `dexjpus_fred_1d` `c359b170…`, `dexszus_fred_1d` `02b28ca2…`, `dexcaus_fred_1d` `a1bf82fd…`, `dcoilwtico_fred_1d` `44734a4f…`, `brent_fred_1d` `a1fec56b…`, `sp500_yahoo_1d_20261022` `f682bf06…`. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 507001(부트)·507002(원형 이동)·507003(자기검정 위약 40회).
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.4.6·pandas 3.1.1. LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 S&P 거래일 6,994, 패널 행 47,704, TOM 행 13,721·28.763%, SD 158.8753, SE_boot 2.3443, MDE **6.5640 ≤ 8.00**이라 잠금 규칙 G에서 **δ* 7.00**을 잠갔다. 판정 f **+3.1306bp/일**, p_boot .1755·p_null .0990·p_main **.1755**, 95% [−1.4641, +7.7254], 반쪽 **+3.0711/+3.1848**로 규칙 2(없음, 주식 고유) 발동. FX 5통화 점값 −3.60~+0.58(평균 −1.0321), 원유 WTI +14.0125·BRENT +14.5378은 계열별 MDE 22~27로 사후 기술에서도 판별 불가, 같은 창 S&P 참조 +4.9771. 잔차 일별 계열 rho1 0.1333, `SE_HAC/SE_iid`(L=30) 1.2051. 자기검정 **9/9**, 독립 lstsq 차 4.88e-5(정규방정식 5.77e-15). 등급 변경 0, 새 후보 0, 후보 46건 그대로
