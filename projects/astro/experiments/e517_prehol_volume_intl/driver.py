@@ -31,7 +31,7 @@ SEED, SEED2, SEED3 = 517001, 517002, 517003
 MDEK = 2.8
 MIN_EVE, MIN_ROWS = 100, 2000
 # δ* 는 검정력 점검(SE·MDE만) 뒤 아래 값을 잠근다. prereg.md e517 §3.
-DSTAR = None
+DSTAR = 4.00
 
 
 def load_market(sym):
