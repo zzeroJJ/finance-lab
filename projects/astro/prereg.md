@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e523_spread_disclosure](#e523_spread_disclosure) | 배포 시점 S&P500 ETF 공시 중위 호가 스프레드가 A9 오버레이 손익분기 하한(8.00bp/단위) 아래인가 (e504가 닫은 OHLC 축 대신 공시 호가) | `PREREG` (2026-12-10 23:40) | 실행 전 | - |
+| [e523_spread_disclosure](#e523_spread_disclosure) | 배포 시점 S&P500 ETF 공시 중위 호가 스프레드가 A9 오버레이 손익분기 하한(8.00bp/단위) 아래인가 (e504가 닫은 OHLC 축 대신 공시 호가) | `afc6eff` (2026-12-10 23:40) | 완료 (통과, IVV 1.00·VOO 0.70·SPLG 1.00bp, 최대가 δ* 8.00의 12.5%) | [results.md](experiments/e523_spread_disclosure/results.md) |
 | [e522_mask_subset_cost](#e522_mask_subset_cost) | 체결비용 8bp/단위에서 A9(9마스크) 기울인 북과 A3(3마스크) 기울인 북 중 순 CAGR이 높은가 (PASS-cand 비용 관문의 회전 축) | `fea775d` (2026-12-10 23:18) | 완료 (차이 없음, f +0.7498%p, MDE 1.5701 ≤ δ* 2.00, p .175) | [results.md](experiments/e522_mask_subset_cost/results.md) |
 | [e521_mask_liquidity](#e521_mask_liquidity) | A9 마스크일은 SPY 거래량이 두꺼운 날인가 (비용 관문 e504의 유동성 쪽 확인, y=100·Δlog volume) | `084cbe7` (2026-12-10 23:00) | 완료 (규칙 2 차이 없음, f +4.2818%p, MDE 2.7410 ≤ δ* 10.00, p .0002) | [results.md](experiments/e521_mask_liquidity/results.md) |
 | [e519_calendar_panel_audit](#e519_calendar_panel_audit) | 달력 마스크 92개를 비미국 15지수 패널에서 전수 재열거하면 Holm을 넘는 칸이 남는가 (e336의 새 표본판, 달력 공간 닫힘 검정) | `4896cfd` (2026-12-10 22:30) | 완료 (가족 판별 불가, Holm 통과 0/92, 최소 .2115 `TOM+1` f +14.7909bp) | [results.md](experiments/e519_calendar_panel_audit/results.md) |
@@ -12776,9 +12776,9 @@ N : 1(m = 1, Holm 없음). 12개월 블록 부트스트랩 2,000회 + 월 라벨
 
 ### 8. 실행 기록
 
-- 실행 커밋: (값)
-- 실행 시각: (값)
-- 코드 해시: (값)
-- 결과 요약: (값)
-- 사전등록 뒤 코드 수정: (값)
-- 등급·후보: (값)
+- 실행 커밋: `afc6eff`(사전등록) → 결과 커밋 `eeec066` (2026-12-10 23:47 KST). 코드·결과·인용기록이 같은 커밋에 들어 있다
+- 실행 시각: 2026-12-10T23:23:20+09:00 (공시 수집, 세 페이지 HTTP 200)
+- 코드 해시: `collect.py` sha256 `9ab1ac8efce28b16bd3885a76e850c42b99f5441ac1202822afc23902b78543d`
+- 결과 요약: **통과.** IVV `30 Day Median Bid/Ask Spread` 0.01% = **1.00bp**(as of Dec 09, 2026), VOO `thirtyDayMedianBidAskSpread` 0.007% = **0.70bp**(12/09/2026), SPLG `30-Day Median Bid/Ask Spread` 0.01% = **1.00bp**. 최대 1.00bp ≤ δ* 8.00bp. e473 회전 25.02단위/년 × 1.00bp = 0.2502%p/년 비용, 잔존 증분 **+2.3838%p/년**. 손익분기 대비 여유 8.0배(하한 8.00bp)·12.7배(전 표본 12.74bp). 자료: `raw/IVV.html`(3,078,512B `894c5e02…`)·`raw/VOO.html`(221,654B `99d43a6d…`)·`raw/SPLG.html`(251,054B `1abdfd7a…`), 원문 조각은 `raw_excerpts.txt`. HTML은 크기 때문에 커밋하지 않았다(폴더 `.gitignore`의 `raw/`)
+- 사전등록 뒤 코드 수정: 없음. 표시 자릿수가 종목마다 다른 사실(IVV·SPLG 2자리, VOO 3자리)은 수집 전에 예상하지 못했고 판정 문턱·종목은 그대로 뒀다
+- 등급·후보: 통과는 승격이 아니다. PASS-cand(e473) 조건 문구를 "손익분기 8.3~11.7bp 미실측"에서 "공시 30일 중위 호가 1.00bp로 문턱 8.00bp 통과"로 바꾼다. 승격은 YJK 승인 사항이다. 후보 47건 그대로(PASS 1·PASS-cand 1·WATCH(강) 31·WATCH 12·WATCH(강) 상한 2)
