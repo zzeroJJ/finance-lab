@@ -1,0 +1,310 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "tables": {
+    "LB1_base": {
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25"
+    },
+    "C0_base": {
+      "cagr": 13.86,
+      "mdd": -26.39,
+      "calmar": 0.525,
+      "n": 9801,
+      "start": "1988-01-04",
+      "end": "2026-11-30",
+      "mdd_peak": "2022-01-03",
+      "mdd_trough": "2022-12-28"
+    }
+  },
+  "cells": {
+    "C1.84": {
+      "cagr": 14.99,
+      "mdd": -25.61,
+      "calmar": 0.585,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25",
+      "margin": {
+        "min_pct": 32.0,
+        "min_date": "2015-08-24",
+        "days_below_30": 0,
+        "days_below_32": 1,
+        "median_pct": 47.0,
+        "days_cushion_lt_worst_gap": 86,
+        "days_cushion_lt_1pct": 0
+      },
+      "bind_days": 0,
+      "k_mean": 2.631,
+      "gross_max": 1.84,
+      "turnover_yr": 5.64,
+      "dCAGR": -0.04,
+      "dMDD": 0.0,
+      "dCalmar": -0.002,
+      "p": 1.0,
+      "half1_dcagr": -0.08,
+      "half2_dcagr": -0.01,
+      "cond": {
+        "worst_gap": false,
+        "margin_30": true,
+        "no_days_below": true,
+        "dcagr": true,
+        "dmdd": true,
+        "dcalmar_p": false,
+        "halves": true
+      },
+      "pass": false
+    },
+    "C1.75": {
+      "cagr": 14.94,
+      "mdd": -25.42,
+      "calmar": 0.588,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25",
+      "margin": {
+        "min_pct": 32.0,
+        "min_date": "2015-08-24",
+        "days_below_30": 0,
+        "days_below_32": 1,
+        "median_pct": 47.0,
+        "days_cushion_lt_worst_gap": 7,
+        "days_cushion_lt_1pct": 0
+      },
+      "bind_days": 0,
+      "k_mean": 2.622,
+      "gross_max": 1.75,
+      "turnover_yr": 5.62,
+      "dCAGR": -0.09,
+      "dMDD": 0.19,
+      "dCalmar": 0.001,
+      "p": 0.804,
+      "half1_dcagr": -0.16,
+      "half2_dcagr": -0.02,
+      "cond": {
+        "worst_gap": false,
+        "margin_30": true,
+        "no_days_below": true,
+        "dcagr": true,
+        "dmdd": true,
+        "dcalmar_p": false,
+        "halves": true
+      },
+      "pass": false
+    },
+    "C1.95": {
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25",
+      "margin": {
+        "min_pct": 30.22,
+        "min_date": "2015-02-26",
+        "days_below_30": 0,
+        "days_below_32": 122,
+        "median_pct": 47.0,
+        "days_cushion_lt_worst_gap": 166,
+        "days_cushion_lt_1pct": 17
+      },
+      "bind_days": 0,
+      "k_mean": 2.636,
+      "gross_max": 1.95,
+      "turnover_yr": 5.64,
+      "dCAGR": 0.0,
+      "dMDD": 0.0,
+      "dCalmar": 0.0,
+      "p": 0.6275,
+      "half1_dcagr": 0.0,
+      "half2_dcagr": 0.0,
+      "cond": {
+        "worst_gap": false,
+        "margin_30": true,
+        "no_days_below": true,
+        "dcagr": true,
+        "dmdd": true,
+        "dcalmar_p": false,
+        "halves": true
+      },
+      "pass": false
+    }
+  },
+  "diag": {},
+  "base_margin": {
+    "min_pct": 29.81,
+    "min_date": "2015-02-26",
+    "days_below_30": 10,
+    "days_below_32": 122,
+    "median_pct": 47.0,
+    "days_cushion_lt_worst_gap": 166,
+    "days_cushion_lt_1pct": 39
+  },
+  "base": {
+    "cagr": 15.03,
+    "mdd": -25.61,
+    "calmar": 0.587,
+    "n": 5764,
+    "start": "2004-01-02",
+    "end": "2026-11-30",
+    "mdd_peak": "2015-04-10",
+    "mdd_trough": "2015-08-25"
+  },
+  "verdict": false,
+  "scan_diag": {
+    "1.60": {
+      "min_pct": 34.51,
+      "min_date": "2015-08-24",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 0,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 14.84,
+      "mdd": -24.17,
+      "calmar": 0.614,
+      "dCAGR": -0.19,
+      "dMDD": 1.44,
+      "bind_days": 0,
+      "k_mean": 2.59
+    },
+    "1.65": {
+      "min_pct": 33.35,
+      "min_date": "2015-08-24",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 0,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 14.87,
+      "mdd": -24.76,
+      "calmar": 0.601,
+      "dCAGR": -0.16,
+      "dMDD": 0.85,
+      "bind_days": 0,
+      "k_mean": 2.604
+    },
+    "1.70": {
+      "min_pct": 32.26,
+      "min_date": "2015-08-24",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 4,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 14.9,
+      "mdd": -25.22,
+      "calmar": 0.591,
+      "dCAGR": -0.13,
+      "dMDD": 0.39,
+      "bind_days": 0,
+      "k_mean": 2.614
+    },
+    "1.75": {
+      "min_pct": 32.0,
+      "min_date": "2015-08-24",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 7,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 14.94,
+      "mdd": -25.42,
+      "calmar": 0.588,
+      "dCAGR": -0.09,
+      "dMDD": 0.19,
+      "bind_days": 0,
+      "k_mean": 2.622
+    },
+    "1.80": {
+      "min_pct": 32.0,
+      "min_date": "2015-08-24",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 13,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 14.96,
+      "mdd": -25.54,
+      "calmar": 0.586,
+      "dCAGR": -0.07,
+      "dMDD": 0.07,
+      "bind_days": 0,
+      "k_mean": 2.627
+    },
+    "1.85": {
+      "min_pct": 31.98,
+      "min_date": "2015-02-26",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 102,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 14.99,
+      "mdd": -25.61,
+      "calmar": 0.585,
+      "dCAGR": -0.04,
+      "dMDD": 0.0,
+      "bind_days": 0,
+      "k_mean": 2.631
+    },
+    "1.90": {
+      "min_pct": 31.07,
+      "min_date": "2015-02-26",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 163,
+      "days_cushion_lt_1pct": 0,
+      "cagr": 15.02,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "dCAGR": -0.01,
+      "dMDD": 0.0,
+      "bind_days": 0,
+      "k_mean": 2.635
+    },
+    "1.95": {
+      "min_pct": 30.22,
+      "min_date": "2015-02-26",
+      "days_below_30": 0,
+      "days_cushion_lt_worst_gap": 166,
+      "days_cushion_lt_1pct": 17,
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "dCAGR": 0.0,
+      "dMDD": 0.0,
+      "bind_days": 0,
+      "k_mean": 2.636
+    }
+  },
+  "selftest": {
+    "maxdiff_LB1_base_vs_q151": 5e-09,
+    "k_mean": 2.637,
+    "turnover_yr": 5.65,
+    "gross_mean_base": 1.321
+  },
+  "bench": {
+    "B0": {
+      "cagr": 10.65,
+      "mdd": -55.25,
+      "calmar": 0.193,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2007-10-09",
+      "mdd_trough": "2009-03-09"
+    },
+    "B1": {
+      "cagr": 7.8,
+      "mdd": -32.96,
+      "calmar": 0.237,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2007-12-10",
+      "mdd_trough": "2009-03-09"
+    }
+  }
+}
