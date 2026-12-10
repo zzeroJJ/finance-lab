@@ -1,4 +1,8 @@
-{"delta_star": 2.75, "mde_pp": 2.7249, "se_pp": 0.9732, "n": 9017, "years": 35.803,
- "mask_days": 2367, "vix_days": 2567, "symmetric_diff_days": 3544, "only_A": 1672,
- "only_V": 1872, "both": 695, "expo_A": 0.705, "expo_V": 0.7139,
- "blocks_A": 1120, "blocks_V": 182}
+{"delta_star": 2.75,
+ "note": "delta_star 는 사전등록 시점에 잠근 값(고치기 전 MDE 2.7249, 고친 뒤 MDE 2.7328 둘 다 0.05 단위 올림 2.75).",
+ "mde_pp_locked_run": 2.7328, "se_pp_locked_run": 0.976, "n": 9017, "years": 35.803,
+ "mask_days": 2367, "vix_days": 2644, "symmetric_diff_days": 3591, "only_A": 1657,
+ "only_V": 1934, "both": 710, "expo_A": 0.705, "expo_V": 0.7173,
+ "blocks_A": 1120, "blocks_V": 161,
+ "superseded_by_year_bug": {"mde_pp": 2.7249, "se_pp": 0.9732, "vix_days": 2567, "both": 695,
+   "only_A": 1672, "only_V": 1872, "symmetric_diff_days": 3544, "first_run_f": 0.7089991}}

@@ -63,7 +63,8 @@ def build():
     hi = int(np.datetime64(END, "D").astype("int64"))
     keep = np.where((dates >= lo) & (dates <= hi))[0]
     # 마스크 비중 q_y 는 창 이전 전체 역사에서 세되, 판정 표본은 keep 구간
-    years = dates.astype("datetime64[Y]").astype(int) + 1970
+    years = dates.astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
+    assert 1928 <= int(years.min()) and int(years.max()) <= 2026
     return dict(dates=dates, r=r, U=U, rfb=rfb, sha_sp=sha_sp, miss=miss,
                 years=years, keep=keep, vd=vd, vc=vc, sha_vix=sha_vix)
 
@@ -88,7 +89,7 @@ def vix_prev(b, idx):
 def thresholds(b):
     """연도별 확장 문턱. q_y 는 y년 이전 S&P 거래일의 A9 마스크 비중, tau_y 는 y년 이전 VIX 종가 분위."""
     dates, U, years, vd, vc = b["dates"], b["U"], b["years"], b["vd"], b["vc"]
-    vyears = vd.astype("datetime64[Y]").astype(int) + 1970
+    vyears = vd.astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
     tau, q = {}, {}
     for y in range(1991, int(years.max()) + 1):
         prior = years < y
@@ -142,7 +143,7 @@ def boot_f(gA, gV, yrs, block=BLOCK, Bn=B, seed=SEED_B):
 
 
 def halves(dates, gA, gV):
-    sp = int(np.datetime64(SPLIT, "D").astype("int64"))
+    sp = np.datetime64(SPLIT, "D")
     o = {}
     for lab, s in (("h1", dates < sp), ("h2", dates >= sp)):
         y = years_of(dates[s])
@@ -244,7 +245,7 @@ def main():
                    [float(np.max(np.abs((gA0 - gV0) - dd))), int((mask ^ von).sum())]))
     mA = np.exp(np.sum(gA / 1e4))
     mV = np.exp(np.sum(gV / 1e4))
-    sp = int(np.datetime64(SPLIT, "D").astype("int64"))
+    sp = np.datetime64(SPLIT, "D")
     m1 = np.exp(np.sum(gA[dates < sp] / 1e4)) * np.exp(np.sum(gA[dates >= sp] / 1e4))
     m2 = np.exp(np.sum(gV[dates < sp] / 1e4)) * np.exp(np.sum(gV[dates >= sp] / 1e4))
     checks.append(("(b) 반쪽 배수 곱 항등", bool(abs(m1 / mA - 1) < 1e-12 and abs(m2 / mV - 1) < 1e-12),
@@ -253,7 +254,7 @@ def main():
     ri = r.copy()
     ri[only] += 100.0
     gAi, _ = book(ri, mask, rfb)
-    f_inj = (cagr(gAi, yrs) - cV) * 100.0
+    f_inj = cagr(gAi, yrs) * 100.0 - cV
     p_inj, _ = boot_f(gAi, gV, yrs, seed=SEED_I)
     checks.append(("(c) 주입 A9 고유일 +100bp 검출",
                    bool(f_inj - f >= 0.25 and p_inj < 0.05), [round(f_inj, 4), p_inj]))
@@ -265,7 +266,7 @@ def main():
         mp = np.zeros(n, bool)
         mp[pick] = True
         gp, _ = book(r, mp, rfb)
-        plac[i] = (cagr(gp, yrs) - cV) * 100.0
+        plac[i] = cagr(gp, yrs) * 100.0 - cV
     p_plac = float(np.mean(plac >= f))
     checks.append(("(d) 위약(마스크 밖 같은 수 무작위 200회) 관측 f 이상 비율 ≤ .10",
                    bool(p_plac <= 0.10), [p_plac, float(np.median(plac))]))
@@ -276,7 +277,7 @@ def main():
     ok_f = True
     for y in range(1992, int(b["years"].max()) + 1):
         prior_max_sp = b["dates"][b["years"] < y].max()
-        vyears = b["vd"].astype("datetime64[Y]").astype(int) + 1970
+        vyears = b["vd"].astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
         if vyears[vyears < y].size == 0:
             continue
         prior_max_vix = b["vd"][vyears < y].max()

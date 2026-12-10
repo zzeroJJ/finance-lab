@@ -137,7 +137,7 @@
 | [e478_mask_risk_off](#e478_mask_risk_off) | A9 마스크일은 국채가 오르는 위험회피 국면인가 | `6a5b47f` (2026-12-10 10:05 KST) | 완료 (차이 없음, f +0.747bp/일, MDE 3.112 ≤ δ* 3.50) | [results.md](experiments/e478_mask_risk_off/results.md) |
 | [e479_const_bench_overlay](#e479_const_bench_overlay) | A9 60/40 오버레이의 증분이 같은 평균 노출의 상수 비중 북보다 큰가(노출 몫 분해) | `0d9804c` (2026-12-10 10:20 KST) | 완료 (평균 노출 대비 증분 있음, f +1.729%p/년, 낙폭 4.84%p 얕아짐) | [results.md](experiments/e479_const_bench_overlay/results.md) |
 | [e480_mask_episode_len](#e480_mask_episode_len) | A9 마스크일 상승분이 신규 진입일과 지속일 중 어디에 실리는가(비용 축) | `05562c9` (2026-12-10 10:14) | 완료 (차이 없음, f −2.780bp/일) | [results.md](experiments/e480_mask_episode_len/results.md) |
-| [e481_mask_vs_vix](#e481_mask_vs_vix) | A9 달력 마스크 북 대 전일 VIX 조건 북 (배치 몫의 원천 분해) | `PENDING` (2026-12-10 10:20) | 진행 중 | TBD |
+| [e481_mask_vs_vix](#e481_mask_vs_vix) | A9 달력 마스크 북 대 전일 VIX 조건 북 (배치 몫의 원천 분해) | `42d09b6` (2026-12-10 10:23) | 완료 (차이 없음, f +0.652%p/년) | [results.md](experiments/e481_mask_vs_vix/results.md) |
 
 ---
 
@@ -9326,8 +9326,9 @@ N : 2(Holm m=2). 보조 시험 g = CAGR(변동성 일치 상수 북) − CAGR(�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env`:
+- 사전등록 커밋: `42d09b6` (2026-12-10 10:23 KST)
+- `code_commit`: `42d09b6`(사전등록)와 결과 커밋. `experiments/e481_mask_vs_vix/driver.py` sha256 `1538c88a8640570a93dbfe7439d252d87e6c0c786df700c7de37f45d88d5bca7`, 독립 재계산 `log/astro-bot/e481_verify.py` sha256 `d6fef28a5f5d4a6be0f7060a6548d0e5f58a039f8481c634297be2886bd75156`. 사전등록 뒤 고친 것 3건(연도 추출 버그 1, 100배 중복 2)은 results.md §5에 적었고 판정 기준은 안 바꿨다.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71`, `vix_yahoo_1d` `a22e691de4d5a843fca72073382ece6e84c5efb6293f74158b1ebeaddcc6a5b3`. 무위험은 F-F `RF`(e365 경유). 새 자료 없음(VIX는 2026-11-16 등록본).
+- 시드 확인(사전등록과 양방향 일치): 481001(주 부트스트랩)·481003(주입)·481004(위약·블록 63). 코드 상수와 사전등록이 같다.
+- `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv/bin/python`, numpy 2.4.6·pandas 3.1.1. LLM 안 씀.
+- 실행 결과: 창 1991-01-02~2026-10-22(9,017일, 35.803년, A9 마스크일 2,367·26.25%, VIX 조건일 2,644·29.32%, 겹침 710)에서 A9 북 8.561%/−39.37%(Calmar 0.218), VIX 북 7.909%/−52.73%(0.150), 60/40 무조건 6.505%/−38.95%, 사고보유 9.180%/−56.78%다. f **+0.652%p/년**, p_boot .513, SE 0.976, MDE 2.7328 ≤ δ* 2.75, 95% 구간 [−1.26, +2.57], 반쪽 −0.019/+1.187로 잠근 규칙 3이 발동해 **차이 없음(VIX 상태로 대체 가능)**이다. A9만 켜진 날 +4.60bp(SD 77.5) 대 VIX만 켜진 날 −0.83bp(SD 174.9), 둘 다 켜진 날 +19.67bp. 비용 0bp +1.119·5bp −0.043·10bp −1.188, 블록 63 p .475, 2020 제외 +0.411, 2000~ +1.215. 자기검정 7/7, 독립 재계산 차 0.000245%p, 고친 것 3건은 판정 전, 버린 변형 0. 표본 안 재사용이라 등급 변경 0, 새 후보 0, 후보 46건 그대로.
