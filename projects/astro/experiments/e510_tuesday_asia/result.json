@@ -1,0 +1,166 @@
+{
+ "id": "e510_tuesday_asia",
+ "title": "아시아 화요일 약세가 아시아 고유인가 (효과 단위 U07 새 표본)",
+ "unit": "U07 화요일 아시아",
+ "window": "1980-01-02~2026-10-22",
+ "window_end": "2026-10-22",
+ "prereg_commit": "dc8a7c5",
+ "delta_star": 8.0,
+ "rule": "f = y = a_m + b*TUE + f*(TUE*ASIA) 회귀의 상호작용 f, bp/일. 규칙: f <= -8.00 & p_main<.05 & 반쪽 둘 다 <0 이면 아시아 고유 있음, |f|<8.00 & MDE<=8.00 이면 없음, f >= +8.00 & p_main<.05 이면 반대, 그 밖 판별 불가",
+ "verdict": "규칙 2 없음",
+ "f": -3.2329,
+ "se_boot": 2.7607,
+ "mde": 7.73,
+ "p_boot": 0.239,
+ "p_null": 0.011,
+ "p_main": 0.239,
+ "ci95": [
+  -8.6439,
+  2.1781
+ ],
+ "half1_2003": -3.4138,
+ "half2_2003": -3.2932,
+ "n_rows": 137457,
+ "n_tue_rows": 27827,
+ "w_tue_pct": 20.244,
+ "n_days": 12181,
+ "n_markets": 15,
+ "n_asia": 7,
+ "neg_markets": 1,
+ "neg_list": [
+  "twii"
+ ],
+ "asia_mean_f": 1.239,
+ "nonasia_mean_f": 4.733,
+ "abs_tue_asia": 1.2352,
+ "nonasia_abs_tue": 4.4681,
+ "boot_median": -3.1191,
+ "persist": {
+  "rho1": -0.0001,
+  "hac_iid": 1.002,
+  "L": 30
+ },
+ "dow": {
+  "MON": -2.5894,
+  "TUE": -3.2329,
+  "WED": 4.5893,
+  "THU": 2.6855,
+  "FRI": -1.5078
+ },
+ "selftests": "8/9 (실패: (e) 라벨 오기, 값은 정확)",
+ "self_tests": {
+  "a_rows_ok": true,
+  "b_diff": 1.3322676295501878e-15,
+  "c_diff": 6.217248937900877e-15,
+  "d_delta": -20.0,
+  "e_delta": -20.0,
+  "f_hit_rate": 0.0,
+  "f_perm_mean": 0.125,
+  "f_perm_sd": 1.5124,
+  "i_sum_w": 22193.4862
+ },
+ "code_fixes_after_prereg": 4,
+ "market": {
+  "aex": 4.2098,
+  "axjo": 2.2324,
+  "bsesn": 1.5946,
+  "bvsp": 12.3146,
+  "fchi": 3.9084,
+  "gdaxi": 3.2309,
+  "gsptse": 1.1089,
+  "hsi": 1.6339,
+  "ibex": 6.6131,
+  "ks11": 2.7578,
+  "ssmi": 2.5038,
+  "sti": 1.1074,
+  "twii": -1.2989,
+  "ftse": 3.9778,
+  "n225": 0.6456
+ },
+ "sens": {
+  "ex_n225": {
+   "f": -3.0966,
+   "p_boot": 0.278,
+   "se": 2.8415,
+   "n_obs": 125950,
+   "n_tue": 25500
+  },
+  "n225_in_asia_set": {
+   "f": -3.8225,
+   "p_boot": 0.286,
+   "se": 3.7101,
+   "n_obs": 87634,
+   "n_tue": 17765
+  },
+  "axjo_in_asia_set": {
+   "f": -2.2357,
+   "p_boot": 0.4545,
+   "se": 3.05,
+   "n_obs": 84701,
+   "n_tue": 17175
+  },
+  "clip1500": {
+   "f": -2.8723,
+   "p_boot": 0.287,
+   "se": 2.7408,
+   "n_obs": 137446,
+   "n_tue": 27825
+  },
+  "from1990": {
+   "f": -2.8663,
+   "p_boot": 0.302,
+   "se": 2.8296,
+   "n_obs": 129227,
+   "n_tue": 26154
+  },
+  "from2000": {
+   "f": -1.6789,
+   "p_boot": 0.6045,
+   "se": 3.2446,
+   "n_obs": 100626,
+   "n_tue": 20325
+  },
+  "no2008_2020": {
+   "f": -0.9477,
+   "p_boot": 0.716,
+   "se": 2.6016,
+   "n_obs": 129927,
+   "n_tue": 26294
+  },
+  "core12": {
+   "f": -2.8421,
+   "p_boot": 0.3455,
+   "se": 3.0125,
+   "n_obs": 110190,
+   "n_tue": 22314
+  }
+ },
+ "sp_reference": {
+  "panel_window": {
+   "start": "1980-01-02",
+   "end": "2026-10-22",
+   "n": 11798,
+   "n_tue": 2420,
+   "f": 3.6736,
+   "cagr": 9.5829,
+   "mdd": -56.7754,
+   "multiple": 72.4606
+  },
+  "long": {
+   "start": "1928-01-03",
+   "end": "2026-10-22",
+   "n": 24818,
+   "n_tue": 5043,
+   "f": 1.8734,
+   "cagr": 6.1681,
+   "mdd": -86.1896,
+   "multiple": 370.0377
+  }
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidate_count": 46,
+ "data": "global_index_bundle_20261022",
+ "data_sha": "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615",
+ "new_data": null
+}

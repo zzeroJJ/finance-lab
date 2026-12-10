@@ -76,7 +76,7 @@ def build(subset=None, dow=DOW, clip=False, start=START, end=END):
     if clip:
         Y = Y.copy()
         Y[np.abs(Y) > 1500] = np.nan
-    wd = pd.DatetimeIndex(alld).weekday.values
+    wd = pd.DatetimeIndex(alld).day_of_week.values
     X = (wd == dow).astype(float)
     A = np.array([1.0 if s in ASIA else 0.0 for s in series])
     return dict(Y=Y, X=X, A=A, T=T, M=M, days=alld, wd=wd,
@@ -112,7 +112,7 @@ def f_from_cells(n1, n0, s1, s0, A):
     T2 = (w * aa * d).sum()
     det = S11 * S22 - S12 * S12
     if det == 0:
-        return np.nan
+        return float(T1 / S11) if S11 > 0 else np.nan   # 아시아 라벨이 전부 0인 단일 지역 효과
     return float((S11 * T2 - S12 * T1) / det)
 
 
@@ -197,7 +197,9 @@ def rho_hac(dat):
     """주 검정 계열(아시아 화요일 보유 전략: 화요일 아시아 보유, 그 밖 현금)의 일별 1차 자기상관·HAC/iid 비."""
     m = dat["A"] > 0
     y = np.nanmean(dat["Y"][:, m], axis=1)
-    s = np.where(dat["X"] > 0, y, 0.0)
+    good = np.isfinite(y)
+    y, xx = y[good], dat["X"][good]
+    s = np.where(xx > 0, y, 0.0)
     r = s - s.mean()
     rho1 = float(np.sum(r[1:] * r[:-1]) / np.sum(r * r))
     n, L = len(r), 30
