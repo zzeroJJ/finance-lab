@@ -161,7 +161,7 @@
 | [q160_daily_loss_cap](#q160_daily_loss_cap) | 이틀째 되는 급락에서 배율을 하루만 낮추면 LB1 Calmar·MDD가 나아지는가 (N=2) | `73d265f` (2026-12-10 10:24) | 완료 (미달) | [results.md](experiments/_harness/q160_daily_loss_cap/results.md) |
 | [q161_sector_breadth](#q161_sector_breadth) | 미국 9개 섹터 12개월 추세 폭 게이트: 축소 몫을 국채로 (문턱 2, N=2) | `812bc55` (2026-12-10 10:40) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q161_sector_breadth/results.md) |
 | [q162_long_regime](#q162_long_regime) | 4자산 T 다리(원자재 제외) LB1은 1973~2003 인플레·전쟁 위기에서도 C0 1배를 Calmar로 이기는가 (N=1) | `ea1a59d` (2026-12-10 11:05) | 완료 (미달, 표본 확대·4자산 LB1 축 닫음) | [results.md](experiments/_harness/q162_long_regime/results.md) |
-| [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `PEND` (2026-12-10 12:40) | 진행 | — |
+| [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `b0d09b8` (2026-12-10 12:40) | 완료 (미달, 자산 캐리 신호 축 닫음) | [results.md](experiments/_harness/q163_carry_tilt/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8938,4 +8938,9 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록
 
-- (실행 직후 채움)
+- 2026-12-10 12:5x KST: 실행 완료. 결과 `result.json`·`daily.csv`·`results.md`.
+- 자기검정 통과: γ=0 판 LB1·C0가 `q151_intramonth_exit/daily.csv`와 최대차 5e-9(9,801일).
+- 판정: **미달**. γ=0.5 14.54/−25.53/0.570(ΔCAGR −0.49, ΔCalmar −0.017, ΔMDD +0.08, p 0.897, 앞 −0.29·뒤 −0.68), γ=1.0 13.89/−26.16/0.531(−1.14, −0.056, −0.55, 0.928, −0.62·−1.63). 다섯 조건 중 0.5는 ΔMDD 하나, 1.0은 전부 미달.
+- 위약(캐리 시계열 뒤섞기, γ=1.0) 14.53/−24.67/0.589(ΔCAGR −0.50). 실제 캐리 순서 몫 −0.64%p.
+- 폐기 2건(월별 행렬에 일별 마스크 적용, 위약 PeriodIndex — 둘 다 결과 계산 전 수정).
+- 닫은 축: T 다리 자산 가중에 자산 캐리를 곱하는 축과 자산 캐리 신호 자체. 사전등록 §6대로 γ 확대·자산별 차등·z창 변경·COM·USD 프록시 대체 판은 돌리지 않았다.

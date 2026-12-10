@@ -172,6 +172,7 @@ def main() -> int:
     zc = (carry - carry.rolling(60, min_periods=36).mean()) / carry.rolling(60, min_periods=36).std()
     csig = (zc / 2.0).clip(-1.0, 1.0).fillna(0.0)
     csig_raw = csig.copy()
+    csig_raw.index = Dm
     csig.loc[:, ["COM", "USD"]] = 0.0
     carry.index = Dm
     csig.index = Dm
@@ -230,6 +231,7 @@ def main() -> int:
     base, wT0, k0, dd0, gr0 = assemble(w0)
 
     win = (cal >= pd.Timestamp(LO)) & (cal <= pd.Timestamp(HI))
+    mwin = (Dm >= pd.Timestamp(LO)) & (Dm <= pd.Timestamp(HI))
     b = mets(base)
     x = base[win].to_numpy(float)
     nb = len(x) // BLOCK
@@ -284,9 +286,9 @@ def main() -> int:
             "q95": round(float(np.percentile(diffs, 95)), 3),
             "h1_dCAGR": h1, "h2_dCAGR": h2,
             "cond": {k: bool(v) for k, v in cond.items()}, "pass": all(cond.values()),
-            "m_mult_mean": {a: round(float((1.0 + g * csig[a]).loc[win].mean()), 3) for a in ASSETS_T},
-            "m_mult_sd": {a: round(float((1.0 + g * csig[a]).loc[win].std()), 3) for a in ASSETS_T},
-            "carry_mean": {a: round(float(carry[a].loc[win].mean()), 3) for a in ASSETS_T},
+            "m_mult_mean": {a: round(float((1.0 + g * csig[a]).loc[mwin].mean()), 3) for a in ASSETS_T},
+            "m_mult_sd": {a: round(float((1.0 + g * csig[a]).loc[mwin].std()), 3) for a in ASSETS_T},
+            "carry_mean": {a: round(float(carry[a].loc[mwin].mean()), 3) for a in ASSETS_T},
             "turnover_yr": round(float(dd[win].mean()) * 252.0, 2),
             "turnover_base_yr": round(float(dd0[win].mean()) * 252.0, 2),
             "gross_mean": round(float(gross[win].mean()), 3),
@@ -316,8 +318,8 @@ def main() -> int:
     res["diag"] = {"gammas": [g for _, g in GAMMAS], "primary": PRIMARY,
                    "carry_cover": {"SPX": "100/CAPE - ry", "BOND": "y10 - tb3",
                                    "GOLD": "-ry", "COM": "1 (자료 없음)", "USD": "1 (자료 없음)"},
-                   "csig_mean": {a: round(float(csig[a].loc[win].mean()), 3) for a in ASSETS_T},
-                   "csig_nonzero_pct": {a: round(float((csig[a].loc[win].abs() > 1e-12).mean()) * 100.0, 1)
+                   "csig_mean": {a: round(float(csig[a].loc[mwin].mean()), 3) for a in ASSETS_T},
+                   "csig_nonzero_pct": {a: round(float((csig[a].loc[mwin].abs() > 1e-12).mean()) * 100.0, 1)
                                         for a in ASSETS_T}}
 
     # 자기검정: gamma=0 판이 q151 현행과 같아야 한다
@@ -332,6 +334,7 @@ def main() -> int:
     wB1 = pd.DataFrame({"SPX": 0.6, "BOND": 0.4}, index=wC.index)
     res["bench"] = {"B0": mets(sim(rmat[["SPX", "BOND"]], wB0)),
                     "B1": mets(sim(rmat[["SPX", "BOND"]], wB1))}
+    res["tables"] = tab
     res["verdict"] = {nm: res["cells"][nm]["pass"] for nm, _ in GAMMAS}
     res["verdict"]["pass"] = any(res["verdict"][nm] for nm, _ in GAMMAS)
 
