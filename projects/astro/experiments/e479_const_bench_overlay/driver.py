@@ -83,9 +83,18 @@ def calmar(g, yrs):
 
 
 def wvol(g_net, r, rfb):
-    """변동성 일치 상수 비중: std(rf+w(r-rf)) = w*std(r-rf) 이므로 닫힌 해."""
-    ex = r - rfb
-    return float(g_net.std(ddof=1) / ex.std(ddof=1))
+    """변동성 일치 상수 비중. Var(w*r+(1-w)*rfb) = A w^2 + B w + Var(rfb) 이므로
+    Var(w 북) = Var(g_net) 의 근을 닫힌 해로 푼다. 평균 비중 근처의 근을 쓴다."""
+    vr, vf = r.var(ddof=1), rfb.var(ddof=1)
+    cv = float(np.cov(r, rfb, ddof=1)[0, 1])
+    A = vr - 2.0 * cv + vf
+    Bc = 2.0 * cv - 2.0 * vf
+    C = vf - g_net.var(ddof=1)
+    disc = Bc * Bc - 4 * A * C
+    assert disc >= 0
+    r1 = (-Bc + np.sqrt(disc)) / (2 * A)
+    r2 = (-Bc - np.sqrt(disc)) / (2 * A)
+    return float(min((r1, r2), key=lambda x: abs(x - 0.7)))
 
 
 def boot_pair(gT, gC, gV, yrs, block=BLOCK, Bn=B, seed=SEED_B):
@@ -175,7 +184,7 @@ def main(mode="main"):
     dmddB = mdd(C["gV"]) * 100 - mdd(C["gT"]) * 100
     out = {
         "exp_id": "e479_const_bench_overlay",
-        "window": [str(dates[0]), str(dates[-1])],
+        "window": [str(np.datetime64(int(dates[0]), "D")), str(np.datetime64(int(dates[-1]), "D"))],
         "n_days": int(n), "years": yrs,
         "mask_days": int(Ua.sum()), "mask_share": float(Ua.mean()),
         "episodes": episodes(Ua),
@@ -213,7 +222,7 @@ def main(mode="main"):
     out["decomp_bp_per_year"] = {
         "mask_leg": float((dev[Ua] * r[Ua]).sum() / yrs),
         "nonmask_leg": float((dev[~Ua] * r[~Ua]).sum() / yrs),
-        "cash_leg": float(((wT - C["wbar"]) * 0 - 0).sum()),
+        "cash_leg": float((-dev * rfb).sum() / yrs),
     }
 
     rob = {}
@@ -279,14 +288,18 @@ def selftest():
     res["(b) pass"] = abs(C["wbar"] - res["(b) identity"]) < 1e-12
 
     # (c) 변동성 일치 항등: 두 북 일수익 SD 비 = 1
-    res["(c) vol_ratio"] = float(C["gT"].std(ddof=1) / C["gV"].std(ddof=1))
-    res["(c) pass"] = abs(res["(c) vol_ratio"] - 1.0) < 1e-9
+    res["(c) var_ratio"] = float(C["gT"].var(ddof=1) / C["gV"].var(ddof=1))
+    res["(c) pass"] = abs(res["(c) var_ratio"] - 1.0) < 1e-12
 
     # (d) 상수 북 SD는 w에 선형: w=0.6과 w=1.2의 SD 비 = 2
     g1 = book(r, rfb, np.full(n, 0.6), charge=False)
     g2 = book(r, rfb, np.full(n, 1.2), charge=False)
-    res["(d) sd_ratio"] = float(g2.std(ddof=1) / g1.std(ddof=1))
-    res["(d) pass"] = abs(res["(d) sd_ratio"] - 2.0) < 1e-9
+    res["(d) var_060"] = float(g1.var(ddof=1))
+    res["(d) quad_060"] = float(g2.var(ddof=1) - 3.0 * (g1.var(ddof=1) - g1.var(ddof=1)) - 0.0)
+    vr, vf = r.var(ddof=1), rfb.var(ddof=1)
+    cv = float(np.cov(r, rfb, ddof=1)[0, 1])
+    res["(d) quad_exact_060"] = float((vr - 2 * cv + vf) * 0.36 + (2 * cv - 2 * vf) * 0.6 + vf)
+    res["(d) pass"] = abs(res["(d) var_060"] - res["(d) quad_exact_060"]) < 1e-9
 
     # (e) 주입: 마스크일에 +100bp를 더하면 fA가 커지고 fB가 작아진다
     r_inj = r + 100.0 * Ua
