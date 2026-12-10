@@ -1163,3 +1163,15 @@ datasets:
     unit: "TH/s"
     canonical: true
     notes: "6,541행, date,hashrate_ths 2열. 값이 0인 초기 행은 버렸다. 마지막 관측이 2026-12-08이라 창 끝을 그 날로 잡는다."
+
+  - id: btc_spot_bitstamp_1d
+    source: "Bitstamp 공개 OHLC(/api/v2/ohlc/btcusd/, step=86400). Coin-bot이 C090을 위해 2026-12-10 22:2x KST 수집"
+    path: data/raw/btc_spot_bitstamp_1d.csv
+    sha256: "8ddaf02cbf741c99db40e90b535380acf50412540da23b7fd6299cb2eb6a0da6"
+    period_start: 2011-08-18
+    period_end: 2017-02-06
+    timezone: UTC
+    frequency: daily
+    unit: "USD"
+    canonical: true
+    notes: "2,000행, date,close 2열. 2020년 이전 BTC 가격을 붙여 R0131 코어 규칙을 표본 밖에서 재기 위한 자료. 2012~2014는 유동성이 얇다(C090 민감도2에서만 쓴다)."
