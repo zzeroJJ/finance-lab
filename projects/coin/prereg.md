@@ -79,7 +79,7 @@
 | [C087](#c087) | 추세 강도에 비례한 코어 배율 확대(1.0~1.5배, 레버리지 타이밍) — 배율 확대 축 첫 시험, 측정 | `6b5639c` (2026-12-10 21:36) | 완료 (판별 불가, ΔCalmar −0.054·MDE 0.563) | [results.md](experiments/C087_leverage_timing/results.md) |
 | [C088](#c088) | 교차거래소 펀딩 분산에 따른 델타중립 숏 배분(바이낸스·바이비트·쿠코인) — C006 후속, 측정 | `c2ada1a` (2026-12-10 21:54) | 완료 (미달, ΔCAGR +0.68%p < 1.0 문턱·뒤 반쪽 −0.10%p) | [results.md](experiments/C088_cross_venue/results.md) |
 | [C089](#c089) | 해시레이트(채굴자 압박) 국면 z 로 R0131 코어 노출 양방향 조절 — 지도 12번 채굴자 갈래 첫 시험, 측정 | `ba31bd0` (2026-12-10 22:1x) | 완료 (판별 불가, ΔCalmar −0.535·MDE 0.914) | [results.md](experiments/C089_hashrate/results.md) |
-| [C090](#c090) | C035 혼합(R0131+C020)을 2026-12-09 창 끝으로 연장 재측정 — 배분 결정용, 측정 | `TBD` (2026-12-10 22:4x) | 진행 중 | TBD |
+| [C091](#c091) | C035 혼합(R0131+C020)을 2026-12-09 창 끝으로 연장 재측정 — 배분 결정용, 측정 | `TBD` (2026-12-10 22:4x) | 진행 중 | TBD |
 | [C090](#c090) | R0131 코어 규칙의 표본 확장(2015-07~2026-12): 트렌드·난이도 코어가 BTC 바이앤홀드를 Calmar 로 이기는가, 2020년 이전에서도 같은가 — 측정, 등급 없음 | (이 절 커밋) | 실행 전 (사전등록) | [results.md](experiments/C090_core_history/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
@@ -4322,11 +4322,11 @@ N : 3칸(주: Coinbase→Binance 이어붙인 가격·난이도 게이트 켬 / 
 - `env`: Debian trixie, python 3.11(venv `/home/rakazo/venv/bin/python`), pandas 3.1.1, numpy. 엔진 `/home/rakazo/tmp/cf_v8/coin-frontier`.
 - 2026-12-10 22:3x 실행. **판별 불가.** 대표칸 58.40%/−33.74%/1.7309 대 B0 58.05%/−83.19%/0.6978 로 ΔCalmar +1.0331, ΔCAGR +0.35%p, ΔMDD +49.45%p, p 0.0475, 반쪽 +0.9542/+1.2778, 확장 구간 ΔCalmar +2.0789. 다섯 조건은 넘었으나 MDE 1.4529 > 0.30 이라 §3 이 판별 불가로 잡는다. 민감도 게이트 끔 +1.2722(MDE 1.3790), Bitstamp 2012 확장 +0.2224(MDE 1.3335, 유동성 얇아 판정 밖). 표본 안 코어 39.15%/−22.70%/1.7252 대 B0 32.40%/−76.63%. 시행 489 → 492. 재시험은 가격 소스 앞 확장만 허용.
 
-## C090 — C035 혼합(R0131+C020)을 2026-12-09 창 끝으로 연장 재측정 (측정, 등급 없음)
+## C091 — C035 혼합(R0131+C020)을 2026-12-09 창 끝으로 연장 재측정 (측정, 등급 없음)
 
 - 작성: 2026-12-10 22:4x KST, coin-bot. YJK 2026-12-10 22:1x "C035를 지금 창으로 재계산 먼저".
 - 성격: 새 신호가 아니라 C035 배분 측정의 창 연장 재측정. 등급 없음.
-- 사전등록 커밋: 이 절을 넣은 커밋. 실행 코드 `experiments/C090_mix_basis_ext/measure.py`.
+- 사전등록 커밋: `49d728e` (C090 으로 넣었다가 C090 번호가 이미 `C090_core_history` 에 쓰여 C091 로 정정). 실행 코드 `experiments/C091_mix_basis_ext/measure.py`.
 
 가설 : R0131에 분기물 베이시스(C020)를 고정 비중으로 섞으면 연장 창에서도 Calmar가 R0131 단독보다 높다.
 
@@ -4346,13 +4346,13 @@ N : 4 (w 0.1·0.2·0.3·0.5). 넷이 같은 두 계열의 다른 비중이라 �
 ### 1. 재료와 계산
 
 - 계열 1: 엔진 `cache/computed/r0131_daily.csv`(공표 R0131 일별 수익).
-- 계열 2: `experiments/C090_mix_basis_ext/book_daily.csv`(C020 규칙 그대로, 연장 창).
+- 계열 2: `experiments/C091_mix_basis_ext/book_daily.csv`(C020 규칙 그대로, 연장 창).
 - C020 책은 C020 `run.py` 의 panel·weights·book 을 그대로 import 해 다시 계산하고, 창 끝이 2026-11-20 인 기존 `C020/book_daily.csv` 와 겹치는 구간의 일별 차이가 0 인지 먼저 확인한다.
 - CAGR은 달력일/365.25, MDD는 일별 수익 기준. 창은 두 계열 교집합, 창 끝 날짜를 표에 적는다.
 
 ### 2. 산출물
 
-- `experiments/C090_mix_basis_ext/measure.py`, `result.json`, `results.md`
+- `experiments/C091_mix_basis_ext/measure.py`, `result.json`, `results.md`
 - `ledger.md` 한 줄, `status.md` 한 줄
 
 ### 3. 하지 않는 것

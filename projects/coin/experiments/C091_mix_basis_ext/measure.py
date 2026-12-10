@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""C090 — C035 혼합(R0131+C020)을 2026-12-09 창 끝으로 연장 재측정.
+"""C091 — C035 혼합(R0131+C020)을 2026-12-09 창 끝으로 연장 재측정.
 
-사전등록 projects/coin/prereg.md §C090 (커밋 49d728e). 규칙은 C035와 같다.
+사전등록 projects/coin/prereg.md §C091 (커밋 49d728e). 규칙은 C035와 같다.
 """
 from __future__ import annotations
 

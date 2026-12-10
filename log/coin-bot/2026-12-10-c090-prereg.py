@@ -14,7 +14,7 @@ sec = """
 
 - 작성: 2026-12-10 22:4x KST, coin-bot. YJK 2026-12-10 22:1x "C035를 지금 창으로 재계산 먼저".
 - 성격: 새 신호가 아니라 C035 배분 측정의 창 연장 재측정. 등급 없음.
-- 사전등록 커밋: 이 절을 넣은 커밋. 실행 코드 `experiments/C090_mix_basis_ext/measure.py`.
+- 사전등록 커밋: 이 절을 넣은 커밋. 실행 코드 `experiments/C091_mix_basis_ext/measure.py`.
 
 가설 : R0131에 분기물 베이시스(C020)를 고정 비중으로 섞으면 연장 창에서도 Calmar가 R0131 단독보다 높다.
 
@@ -34,13 +34,13 @@ N : 4 (w 0.1·0.2·0.3·0.5). 넷이 같은 두 계열의 다른 비중이라 �
 ### 1. 재료와 계산
 
 - 계열 1: 엔진 `cache/computed/r0131_daily.csv`(공표 R0131 일별 수익).
-- 계열 2: `experiments/C090_mix_basis_ext/book_daily.csv`(C020 규칙 그대로, 연장 창).
+- 계열 2: `experiments/C091_mix_basis_ext/book_daily.csv`(C020 규칙 그대로, 연장 창).
 - C020 책은 C020 `run.py` 의 panel·weights·book 을 그대로 import 해 다시 계산하고, 창 끝이 2026-11-20 인 기존 `C020/book_daily.csv` 와 겹치는 구간의 일별 차이가 0 인지 먼저 확인한다.
 - CAGR은 달력일/365.25, MDD는 일별 수익 기준. 창은 두 계열 교집합, 창 끝 날짜를 표에 적는다.
 
 ### 2. 산출물
 
-- `experiments/C090_mix_basis_ext/measure.py`, `result.json`, `results.md`
+- `experiments/C091_mix_basis_ext/measure.py`, `result.json`, `results.md`
 - `ledger.md` 한 줄, `status.md` 한 줄
 
 ### 3. 하지 않는 것
