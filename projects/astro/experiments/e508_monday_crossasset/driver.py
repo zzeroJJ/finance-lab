@@ -26,6 +26,7 @@ B_BOOT = 2000
 BLOCK = 21
 N_SHIFT = 2000
 MON = 0               # 요일 번호(월=0)
+GLOBAL_DATES = None   # 공통 달력(S&P 거래일). 날짜 단위 마스크 매핑에 쓴다.
 
 # (이름, 파일, 값 열, 역수 여부)  역수=True면 1/값 → 모든 계열을 "통화 per USD"로 맞춘다
 ASSETS = [
@@ -108,10 +109,15 @@ def date_vectors(yd, mask):
 
 
 def vecs(df, m):
-    """mask가 0/1 배열일 때 날짜별 S1,N1,S0,N0."""
+    """mask가 0/1 배열일 때 날짜별 S1,N1,S0,N0. m은 행 길이 또는 날짜 길이."""
     dates = np.sort(df["date"].unique())
     pos = np.searchsorted(dates, df["date"].values)
     nd = len(dates)
+    m = np.asarray(m, dtype=float)
+    if len(m) != len(df) and GLOBAL_DATES is not None:   # 날짜 단위 마스크면 행 단위로 펼친다
+        m = (pd.Series(m, index=pd.DatetimeIndex(GLOBAL_DATES))
+             .reindex(pd.DatetimeIndex(df["date"].values)).values)
+        assert not np.isnan(m).any(), "마스크 매핑 실패"
     yd = demean(df)
     s1 = np.bincount(pos[m == 1], weights=yd[m == 1], minlength=nd)
     n1 = np.bincount(pos[m == 1], minlength=nd).astype(float)
@@ -177,14 +183,12 @@ def shift_p(df, dates, seed=SEED_SHIFT, N=N_SHIFT):
 
 
 def half_split(df, m=None):
+    """행 단위 마스크를 구간별로 잘라 반쪽 f를 낸다."""
     out = {}
     for tag, lo, hi in (("H1", START, HALF), ("H2", HALF, "2100-01-01")):
-        d = df[(df["date"] >= lo) & (df["date"] < hi)]
-        mm = None
-        if m is not None:
-            dates_all = np.sort(df["date"].unique())
-            keep = (dates_all >= np.datetime64(lo)) & (dates_all < np.datetime64(hi))
-            mm = m[keep]
+        keep = ((df["date"] >= lo) & (df["date"] < hi)).values
+        d = df[keep]
+        mm = m[keep] if m is not None else None
         out[tag] = f_stat(d, mm)[0] if len(d) else float("nan")
     return out
 
@@ -202,7 +206,9 @@ def per_asset(df):
 
 
 def load_all():
+    global GLOBAL_DATES
     dates = sp_dates()
+    GLOBAL_DATES = dates
     df = masked(build_panel(dates), monday_mask(dates), dates)
     return dates, df
 
@@ -314,8 +320,9 @@ def main(mode):
     dn = df.copy()
     dn["y"] = dn["y"] / dn["gap"].clip(lower=1)
     f_norm, nn1, nn0 = f_stat(dn, m)
-    dfx = df[df["gap"] <= 3]
-    f_g3, gn1, gn0 = f_stat(dfx, m)
+    keep_g3 = (df["gap"].values <= 3)
+    dfx = df[keep_g3]
+    f_g3, gn1, gn0 = f_stat(dfx, m[keep_g3])
     dow = {}
     dd = pd.DatetimeIndex(dates)
     for k, nm in enumerate(["MON", "TUE", "WED", "THU", "FRI"]):

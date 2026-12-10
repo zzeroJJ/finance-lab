@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e508_monday_crossasset](#e508_monday_crossasset) | 월요일(주말) 수익이 그 밖의 요일보다 낮은가: 주식 밖 FX 5통화·WTI·Brent 패널 (효과 단위 U06 새 표본) | `PENDING` (2026-12-10 18:30) | 진행 중 | TBD |
+| [e508_monday_crossasset](#e508_monday_crossasset) | 월요일(주말) 수익이 그 밖의 요일보다 낮은가: 주식 밖 FX 5통화·WTI·Brent 패널 (효과 단위 U06 새 표본) | `fd51c5e` (2026-12-10 18:30) | 완료 (규칙 2 없음, f −4.88bp/일, FX 5통화는 +0.04) | [results.md](experiments/e508_monday_crossasset/results.md) |
 | [e507_tom_crossasset](#e507_tom_crossasset) | 월말·월초 3거래일(TOM) 프리미엄이 주식 밖(FX 5통화·WTI·Brent)에도 있는가 (효과 단위 21개의 첫 새 표본 검증) | `fbdf8f4` (2026-12-10 17:45) | 완료 (규칙 2 없음·주식 고유, f +3.13bp/일) | [results.md](experiments/e507_tom_crossasset/results.md) |
 | [e506_intl_spillover](#e506_intl_spillover) | A9 마스크일 효과는 미국장 밖으로 하루 늦게 전파되는가(직전 미국일 수익 통제) | `810c7d3` (2026-12-10 17:28) | 완료 (규칙 2 전파 없음, f +3.78bp/일) | [results.md](experiments/e506_intl_spillover/results.md) |
 | [e505_vol_regime](#e505_vol_regime) | A9 마스크일 프리미엄은 요일과 직전 실현변동성 분위를 맞춰도 남는가 | `c9232a7` (2026-12-10 17:10) | 완료 (규칙 1 변동성 국면을 빼도 남음, f +10.57bp/일) | [results.md](experiments/e505_vol_regime/results.md) |
@@ -11669,8 +11669,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: `PENDING`
-- `data_hashes`: `PENDING`
-- 시드 확인: `PENDING`
-- `env`: `PENDING`
+- 사전등록 커밋: `fd51c5e` (2026-12-10 18:30 KST, 결과 계산 전 푸시). `driver.py`도 같은 커밋.
+- `code_commit`: `fd51c5e` (`projects/astro/experiments/e508_monday_crossasset/driver.py`). 실행본 sha256 `4dd02809…`로 사전등록본과 다르다. 수정 4건(날짜 마스크 매핑, 반쪽 슬라이스, 간격 민감도 마스크, S&P 참조 날짜 dtype)은 results §5에 남겼다. δ*·창·월요일 정의·자산 구성은 그대로다.
+- `data_hashes` (`manifest.yaml`과 일치, 실행 전 대조 불일치 0): `dexuseu_fred_1d` `69896d0b…`, `dexusuk_fred_1d` `9bdf3aff…`, `dexjpus_fred_1d` `c359b170…`, `dexszus_fred_1d` `02b28ca2…`, `dexcaus_fred_1d` `a1bf82fd…`, `dcoilwtico_fred_1d` `44734a4f…`, `brent_fred_1d` `a1fec56b…`, `sp500_yahoo_1d_20261022` `f682bf06…`. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 508001(부트)·508002(원형 이동)·508003(자기검정 위약 40회).
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.4.6·pandas 3.1.1. LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 S&P 거래일 6,994, 패널 행 47,704, 월요일 행 8,773·18.390%, SD 158.8753, SE_boot 1.8181, MDE **5.0907 ≤ 8.00**이라 잠금 규칙 G에서 **δ* 6.00**을 잠갔다(MDE가 5.00보다 커서 다음 칸). 판정 f **−4.8786bp/일**, p_boot .0075·p_null .0175·p_main **.0175**, 95% [−8.4421, −1.3151], 반쪽 **−3.2701/−6.2500**로 규칙 2(없음) 발동. 부분 패널 FX 5통화 **+0.0448**(SE 1.0007, MDE 2.8018, 반쪽 +0.6979/−0.5285) 대 원유 2계열 **−17.9599**(SE 6.7928, MDE 19.0197), 계열별 EUR −1.1420·GBP +0.3672·JPY −0.3429·CHF +0.9125·CAD +0.4286·WTI −15.5531·BRENT −20.3803, 요일별 MON −4.8786·TUE −3.0403·WED +0.5434·THU +3.1969·FRI +3.8981, 달력일 정규화 −2.5428·간격≤3일 −4.8163, S&P 참조 −1.0264. 잔차 rho1 −0.0059, `SE_HAC/SE_iid`(L=30) 1.0226. 자기검정 **9/9**(주입 +9.9999570, 독립 7.1e-15·8.9e-16·lstsq 2.1e-5, 위약 1/40). 등급 변경 0, 새 후보 0, 후보 46건 그대로

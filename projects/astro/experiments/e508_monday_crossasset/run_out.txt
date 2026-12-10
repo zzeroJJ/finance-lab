@@ -1,0 +1,109 @@
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:64: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  return (d.dayofweek == MON).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:64: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  return (d.dayofweek == MON).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:329: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  mk = (dd.dayofweek == k).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:329: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  mk = (dd.dayofweek == k).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:329: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  mk = (dd.dayofweek == k).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:329: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  mk = (dd.dayofweek == k).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:329: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  mk = (dd.dayofweek == k).astype(float)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e508_monday_crossasset/driver.py:64: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  return (d.dayofweek == MON).astype(float)
+dates 6994 1999-01-04T00:00:00.000000 2026-10-22T00:00:00.000000
+rows 47704 assets 7 mask rows 8773 (18.390%)
+{
+ "experiment": "e508_monday_crossasset",
+ "window": [
+  "1999-01-04",
+  "2026-10-22"
+ ],
+ "delta": null,
+ "f_bp": -4.87863419203823,
+ "se_boot": 1.818106676857063,
+ "mde": 5.090698695199777,
+ "p_boot": 0.0075,
+ "p_null": 0.0175,
+ "p_main": 0.0175,
+ "ci95": [
+  -8.442123278678073,
+  -1.3151451053983862
+ ],
+ "halves": {
+  "H1": -3.270090669317061,
+  "H2": -6.249986920201218
+ },
+ "n_mask_rows": 8773,
+ "n_other_rows": 38931,
+ "rows": 47704,
+ "mask_frac": 0.1839049136340768,
+ "dates": 6994,
+ "dates_first": "1999-01-04T00:00:00.000000",
+ "dates_last": "2026-10-22T00:00:00.000000",
+ "per_asset": {
+  "EUR": {
+   "f": -1.1420124409209127,
+   "n_mask": 1274,
+   "n_other": 5657,
+   "sd": 57.4750046740775
+  },
+  "GBP": {
+   "f": 0.36722626115371304,
+   "n_mask": 1275,
+   "n_other": 5657,
+   "sd": 57.95398155627496
+  },
+  "JPY": {
+   "f": -0.342924599613999,
+   "n_mask": 1275,
+   "n_other": 5657,
+   "sd": 63.01243953128129
+  },
+  "CHF": {
+   "f": 0.9125151006772078,
+   "n_mask": 1275,
+   "n_other": 5657,
+   "sd": 63.679773161740556
+  },
+  "CAD": {
+   "f": 0.4285535010763364,
+   "n_mask": 1275,
+   "n_other": 5657,
+   "sd": 52.281337339679766
+  },
+  "WTI": {
+   "f": -15.55312308762437,
+   "n_mask": 1205,
+   "n_other": 5293,
+   "sd": 299.4045890679576
+  },
+  "BRENT": {
+   "f": -20.380301974090106,
+   "n_mask": 1194,
+   "n_other": 5353,
+   "sd": 276.60095851675084
+  }
+ },
+ "sens_f_norm": -2.542815067754222,
+ "sens_f_gap_le3": -4.816321504620829,
+ "sens_gap_le3_rows": 46100,
+ "dow_f": {
+  "MON": -4.87863419203823,
+  "TUE": -3.0403217137497727,
+  "WED": 0.54336264176902,
+  "THU": 3.1968954811058063,
+  "FRI": 3.898075755135422
+ },
+ "sp_reference_f": NaN,
+ "sp_buyhold": {
+  "cagr": 0.06808696358327704,
+  "total": 6.240070189723964,
+  "mdd": -0.5677538894035716,
+  "years": 27.797399041752225
+ },
+ "boot_median": -4.862501129193861
+}

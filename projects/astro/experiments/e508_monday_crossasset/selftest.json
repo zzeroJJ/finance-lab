@@ -1,0 +1,24 @@
+{
+ "a_rows": true,
+ "b_indep_diff": 7.105427357601002e-15,
+ "c_inject": 9.999957015926663,
+ "d_flip": 0.0,
+ "e_weeks": 1451,
+ "e_weeks_mask1": false,
+ "e_weeks_not1": 139,
+ "f_placebo_40": 1,
+ "g_boot_se": 1.807067576314954,
+ "g_boot_median_minus_f": 0.026420972617745342,
+ "h_date_sorted": true,
+ "h_max_gap": 14,
+ "i_mask_frac": {
+  "BRENT": 0.1824,
+  "CAD": 0.1839,
+  "CHF": 0.1839,
+  "EUR": 0.1838,
+  "GBP": 0.1839,
+  "JPY": 0.1839,
+  "WTI": 0.1854
+ },
+ "i_ok": true
+}
