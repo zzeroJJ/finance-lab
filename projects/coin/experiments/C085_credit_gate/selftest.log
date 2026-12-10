@@ -1,0 +1,9 @@
+/home/rakazo/bots/cmwc4bbtasl46f3m545nv0wfc/finance-lab/projects/coin/experiments/C085_credit_gate/selftest.py:44: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  print(f"6 창내 암호자산 일수 {int(win.sum())} 대 BAA 관측 {len(fw)}  주말 비율 {float((f.index.dayofweek>=5).mean()):.3f}")
+1 배율1 항등: 최대차 3.469e-18  창 n 2535  결측 0
+2 대조 동일성: 최대차 3.136e-03
+3 부트스트랩 귀무 p 1.0000  SD 0.0000
+4 누수: 기준일 2022-03-01 b 2.25 z -0.0684 f_적용 +0.0147 (f(t-1) 일자 2022-02-28) m 0.9927
+   적용일 m 0.9927 대 전날 z +0.0147 로 만든 값 0.9963
+5 신호 창내 결측 0  값범위 [-1.000,+1.000]  상한 0.031 하한 0.019
+6 창내 암호자산 일수 2535 대 BAA 관측 1730  주말 비율 0.286
