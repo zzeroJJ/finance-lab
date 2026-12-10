@@ -31,6 +31,7 @@
   },
   "data": ["global_index_bundle_20261022"],
   "data_sha256_tree": "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615",
+  "code_commit": "b29a077",
   "code_sha256": "29b7042a6456b6dc0d89f9aada01989ca805d9c18a0e836879f18204157743d7",
   "seeds": {"boot": 515001, "perm": 515002, "selftest": 515003},
   "prereg_commit": "67e7a80",

@@ -12158,7 +12158,7 @@ N : 1(m = 1, Holm 없음). 12개월 블록 부트스트랩 2,000회 + 월 라벨
 ### 8. 실행 기록
 
 - 사전등록 커밋: `67e7a80` (2026-12-10 20:52 KST, 결과 계산 전 푸시)
-- `code_commit`: (이 커밋) — `projects/astro/experiments/e515_september_panel/driver.py`, sha256 `29b7042a6456b6dc0d89f9aada01989ca805d9c18a0e836879f18204157743d7`. 사전등록 뒤 코드 수정 2건(월말 수준을 일별 누적이 아니라 종가에서 직접 뽑는 판으로 교체, `perm_f`의 죽은 조건 정리). 둘 다 점값 계산 전이고 판정 수치는 없다
+- `code_commit`: `b29a077` — `projects/astro/experiments/e515_september_panel/driver.py`, sha256 `29b7042a6456b6dc0d89f9aada01989ca805d9c18a0e836879f18204157743d7`. 사전등록 뒤 코드 수정 2건(월말 수준을 일별 누적이 아니라 종가에서 직접 뽑는 판으로 교체, `perm_f`의 죽은 조건 정리). 둘 다 점값 계산 전이고 판정 수치는 없다
 - `data_hashes` (`manifest.yaml`과 일치): `global_index_bundle_20261022` `5dc8b88a…`(트리, 파일 29, 15지수 일별 종가 + gspc). 새 자료 없음
 - 시드 확인(사전등록과 양방향 일치): 515001(부트)·515002(순열)·515003(자기검정)
 - `env`: Debian trixie, `/home/rakazo/venv/bin/python` 3.11(numpy 2.4.6·pandas 3.1.1). LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 셀 6,555·달력 월 562·9월 552셀·8.42%·월수익 SD 5.5345·부트 SE 0.7249·MDE **2.0297**가 나와 δ\* 1.00을 넘었다. 사전등록 §3·§6의 폐기 조건에 따라 **주 검정을 돌리지 않았다**(f 없음)
