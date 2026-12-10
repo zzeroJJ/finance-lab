@@ -12552,7 +12552,7 @@ N : 1(m = 1, Holm 없음). 12개월 블록 부트스트랩 2,000회 + 월 라벨
 
 ### 8. 실행 기록
 - 사전등록 커밋: `4896cfd` (2026-12-10 22:30 KST, 결과 계산 전 푸시)
-- `code_commit`: `4896cfd` (`projects/astro/experiments/e519_calendar_panel_audit/driver.py`, sha256 `a538977454531e82c5d6dcb280aafb8e9771c43fceccf0ef3581abce08a4965d`). 사전등록 뒤 코드 수정 2건: `selftest.py` (h)의 시장 더미를 `range(1, gm)`로 만들어 상수항이 빠졌고 OLS −5.7165가 나와 `range(0, gm)`으로 고침, `driver.py` `shift_null`이 마스크 92칸을 한 배열로 합쳐 반환해 자기검정 (b)·(g)가 잘못 FAIL했고 (마스크 × 이동) 배열로 고침. 둘 다 판정 수치 불변(주 통계량은 가중식).
+- `code_commit`: `fedbed2` (`projects/astro/experiments/e519_calendar_panel_audit/driver.py`, sha256 `a538977454531e82c5d6dcb280aafb8e9771c43fceccf0ef3581abce08a4965d`). 사전등록 뒤 코드 수정 2건: `selftest.py` (h)의 시장 더미를 `range(1, gm)`로 만들어 상수항이 빠졌고 OLS −5.7165가 나와 `range(0, gm)`으로 고침, `driver.py` `shift_null`이 마스크 92칸을 한 배열로 합쳐 반환해 자기검정 (b)·(g)가 잘못 FAIL했고 (마스크 × 이동) 배열로 고침. 둘 다 판정 수치 불변(주 통계량은 가중식).
 - `data_hashes` (`manifest.yaml`과 일치): **`global_index_bundle_20261022`** 트리 `5dc8b88a33fc6c11…`(29파일, 이 중 15개 지수 CSV의 `Close`를 읽는다). §2에 `e307_idx15_20261113`(`9a5dad55…`, Volume 포함 16파일)이라 적은 것은 같은 15종목의 형제 항목을 잘못 적은 것이다. 코드는 그 폴더를 읽지 않는다. e514와 같은 파일이라 행 137,457·y SD 135.1022가 일치한다. 저장소 밖 신규 수집 없음.
 - 시드 확인(사전등록과 양방향 일치): 519001(부트스트랩 400회)·519003(자기검정)
 - `env`: Debian trixie, `/home/rakazo/venv/bin/python` 3.11(numpy·pandas). LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 관측 **137,457행**·날짜 **12,181**·시장 **15**·마스크 **92**(92칸 모두 시장 10곳 이상)·y SD **135.1022bp**·SE_부트(63일 블록 400회) 중위 **4.2155**·MDE 중위 **11.8033**, 최소 4.8376(`DOW-F`), 최대 19.8552. **MDE ≤ 5.00 칸 1개, ≤ 8.00 칸 11개**라 δ\* 5.00은 가족 수준에서 가를 수 없다.
