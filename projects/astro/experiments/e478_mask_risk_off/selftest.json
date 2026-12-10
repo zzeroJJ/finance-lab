@@ -1,0 +1,16 @@
+{
+  "a_mask_recompute_equal": true,
+  "a_union_days": 2567,
+  "a_sum_per_mask_days": 3373,
+  "b_mean_identity_abs": 0.0,
+  "c_inject_delta_bp": 20.0,
+  "d_shift30_mean_bp": -0.2689480121077231,
+  "d_shift30_sd_bp": 1.1859331721881627,
+  "e_rerun_diff": 0.0,
+  "f_half_maskmean_identity_abs": 8.881784197001252e-16,
+  "g_dgs10_max_stale_days": 3.0,
+  "h_corr_synth_ief": 0.9601912658876977,
+  "n_days": 9754,
+  "mask_days": 2567,
+  "mask_share": 0.26317408242772194
+}

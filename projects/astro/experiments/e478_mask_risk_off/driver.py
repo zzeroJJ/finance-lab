@@ -52,11 +52,12 @@ def load_gold():
     for path, hi in ((GOLD_A, "2015-12-31"), (GOLD_B, "9999-12-31")):
         with open(path) as f:
             for row in csv.DictReader(f):
-                d = row["Date"]
+                row = {(k or "").strip().lower(): v for k, v in row.items()}
+                d = row["date"]
                 if d > hi:
                     continue
                 try:
-                    x = float(row["Close"])
+                    x = float(row["close"])
                 except (TypeError, ValueError):
                     continue
                 dd.append(d)
@@ -356,7 +357,7 @@ def selftest():
     h = halves(dates, rb, U)
     c = int(np.datetime64(SPLIT, "D").astype("int64"))
     i1, i2 = np.where(dates < c)[0], np.where(dates >= c)[0]
-    mm = (len(i1) * rb[i1][U[i1]].mean() + len(i2) * rb[i2][U[i2]].mean()) / len(rb)
+    mm = (U[i1].sum() * rb[i1][U[i1]].mean() + U[i2].sum() * rb[i2][U[i2]].mean()) / U.sum()
     out["f_half_maskmean_identity_abs"] = float(abs(mm - rb[U].mean()))
     # (g) 금리 캐리
     out["g_dgs10_max_stale_days"] = float(A["stale"].max())
