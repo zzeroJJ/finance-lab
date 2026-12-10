@@ -1,0 +1,128 @@
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e492_intl_mask_panel/extra.py:95: RuntimeWarning: Mean of empty slice
+  port = np.nanmean(R, axis=0) / 1e4
+{
+ "market": [
+  {
+   "sym": "aex",
+   "f": 6.4994,
+   "p_boot": 0.053,
+   "se": 3.4749,
+   "p_holm": 0.212
+  },
+  {
+   "sym": "axjo",
+   "f": 3.4435,
+   "p_boot": 0.185,
+   "se": 2.4912,
+   "p_holm": 0.495
+  },
+  {
+   "sym": "bsesn",
+   "f": 15.033,
+   "p_boot": 0.0,
+   "se": 4.094,
+   "p_holm": 0.0
+  },
+  {
+   "sym": "bvsp",
+   "f": 17.6921,
+   "p_boot": 0.001,
+   "se": 5.1414,
+   "p_holm": 0.01
+  },
+  {
+   "sym": "fchi",
+   "f": 7.6059,
+   "p_boot": 0.031,
+   "se": 3.4058,
+   "p_holm": 0.155
+  },
+  {
+   "sym": "gdaxi",
+   "f": 8.6522,
+   "p_boot": 0.013,
+   "se": 3.3501,
+   "p_holm": 0.078
+  },
+  {
+   "sym": "gsptse",
+   "f": 10.1305,
+   "p_boot": 0.0,
+   "se": 1.9528,
+   "p_holm": 0.0
+  },
+  {
+   "sym": "hsi",
+   "f": 13.6507,
+   "p_boot": 0.0,
+   "se": 3.9986,
+   "p_holm": 0.0
+  },
+  {
+   "sym": "ibex",
+   "f": 3.8961,
+   "p_boot": 0.328,
+   "se": 3.8308,
+   "p_holm": 0.495
+  },
+  {
+   "sym": "ks11",
+   "f": 13.6389,
+   "p_boot": 0.005,
+   "se": 5.0576,
+   "p_holm": 0.04
+  },
+  {
+   "sym": "ssmi",
+   "f": 8.4304,
+   "p_boot": 0.009,
+   "se": 3.003,
+   "p_holm": 0.063
+  },
+  {
+   "sym": "sti",
+   "f": 11.5712,
+   "p_boot": 0.001,
+   "se": 2.8303,
+   "p_holm": 0.01
+  },
+  {
+   "sym": "twii",
+   "f": 13.2215,
+   "p_boot": 0.0,
+   "se": 3.7754,
+   "p_holm": 0.0
+  },
+  {
+   "sym": "ftse",
+   "f": 9.4766,
+   "p_boot": 0.0,
+   "se": 2.4398,
+   "p_holm": 0.0
+  },
+  {
+   "sym": "n225",
+   "f": 4.3535,
+   "p_boot": 0.165,
+   "se": 3.1413,
+   "p_holm": 0.495
+  }
+ ],
+ "pos": 15,
+ "sig_holm05": 8,
+ "date_level": {
+  "f": 10.1225,
+  "n_dates": 11795,
+  "rho1": 0.16713,
+  "se_hac": 1.988,
+  "se_iid": 1.893,
+  "ratio": 1.0502,
+  "t_hac": 5.0918
+ },
+ "ew_basket": {
+  "cagr_pct": 0.807,
+  "mdd_pct": -74.19,
+  "years": 46.804,
+  "multiple": 1.46
+ }
+}

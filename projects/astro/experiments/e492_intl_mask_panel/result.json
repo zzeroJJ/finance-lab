@@ -1,0 +1,258 @@
+{
+ "exp": "e492_intl_mask_panel",
+ "project": "astro",
+ "bot": "Astro-season-bot",
+ "window": [
+  "1980-01-02",
+  "2026-10-22"
+ ],
+ "split": "2003-01-01",
+ "delta": 7.0,
+ "seeds": {
+  "boot": 492001,
+  "null": 492002,
+  "block63": 492003,
+  "selftest": 492004,
+  "extra": 492101
+ },
+ "B": 2000,
+ "block": 21,
+ "code_sha256": "9380cf82db6171bd6d83e47aec84148fbf40aa8104e42eede1e214bbf3438aec",
+ "data": {
+  "bundle": "global_index_bundle_20261022",
+  "bundle_tree": "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615",
+  "sp": "sp500_yahoo_1d_20261022"
+ },
+ "judge": "규칙 1 (시장 공통)",
+ "verdict": "달력이 시장 공통",
+ "main": {
+  "f": 9.5883,
+  "p_boot": 0.0,
+  "p_null": 0.0,
+  "p_main": 0.0,
+  "se": 2.2433,
+  "mde": 6.2811,
+  "half1": 15.5037,
+  "half2": 6.3987,
+  "n_half1": 46962,
+  "n_half2": 87043,
+  "n_dates": 11798,
+  "n_rows": 134005,
+  "n_mask_rows": 28794,
+  "n_mask_dates": 2603,
+  "w_mask": 21.487,
+  "mean_mask": 7.5281,
+  "mean_non": -2.0603,
+  "boot_med": 9.3779,
+  "pos_markets": 15,
+  "n_markets": 15
+ },
+ "per": {
+  "TOM": {
+   "n_mask_dates": 1690,
+   "f": 10.4069
+  },
+  "SANTA": {
+   "n_mask_dates": 243,
+   "f": 20.8396
+  },
+  "T7": {
+   "n_mask_dates": 121,
+   "f": 10.2773
+  },
+  "WOM1xDOWF": {
+   "n_mask_dates": 526,
+   "f": 5.8745
+  },
+  "WOM1xDOWW": {
+   "n_mask_dates": 548,
+   "f": 10.3951
+  },
+  "WOM5xDOWW": {
+   "n_mask_dates": 196,
+   "f": 14.8904
+  }
+ },
+ "market": {
+  "aex": {
+   "f": 6.4994,
+   "n": 8462,
+   "n_mask": 1831,
+   "p_boot": 0.053,
+   "p_holm": 0.212
+  },
+  "axjo": {
+   "f": 3.4435,
+   "n": 8357,
+   "n_mask": 1835,
+   "p_boot": 0.185,
+   "p_holm": 0.495
+  },
+  "bsesn": {
+   "f": 15.033,
+   "n": 7015,
+   "n_mask": 1534,
+   "p_boot": 0.0,
+   "p_holm": 0.0
+  },
+  "bvsp": {
+   "f": 17.6921,
+   "n": 8088,
+   "n_mask": 1738,
+   "p_boot": 0.001,
+   "p_holm": 0.01
+  },
+  "fchi": {
+   "f": 7.6059,
+   "n": 9073,
+   "n_mask": 1968,
+   "p_boot": 0.031,
+   "p_holm": 0.155
+  },
+  "gdaxi": {
+   "f": 8.6522,
+   "n": 9574,
+   "n_mask": 2030,
+   "p_boot": 0.013,
+   "p_holm": 0.078
+  },
+  "gsptse": {
+   "f": 10.1305,
+   "n": 11557,
+   "n_mask": 2482,
+   "p_boot": 0.0,
+   "p_holm": 0.0
+  },
+  "hsi": {
+   "f": 13.6507,
+   "n": 9582,
+   "n_mask": 2031,
+   "p_boot": 0.0,
+   "p_holm": 0.0
+  },
+  "ibex": {
+   "f": 3.8961,
+   "n": 8221,
+   "n_mask": 1766,
+   "p_boot": 0.328,
+   "p_holm": 0.495
+  },
+  "ks11": {
+   "f": 13.6389,
+   "n": 7120,
+   "n_mask": 1496,
+   "p_boot": 0.005,
+   "p_holm": 0.04
+  },
+  "ssmi": {
+   "f": 8.4304,
+   "n": 8816,
+   "n_mask": 1859,
+   "p_boot": 0.009,
+   "p_holm": 0.063
+  },
+  "sti": {
+   "f": 11.5712,
+   "n": 9478,
+   "n_mask": 2069,
+   "p_boot": 0.001,
+   "p_holm": 0.01
+  },
+  "twii": {
+   "f": 13.2215,
+   "n": 6932,
+   "n_mask": 1486,
+   "p_boot": 0.0,
+   "p_holm": 0.0
+  },
+  "ftse": {
+   "f": 9.4766,
+   "n": 10590,
+   "n_mask": 2291,
+   "p_boot": 0.0,
+   "p_holm": 0.0
+  },
+  "n225": {
+   "f": 4.3535,
+   "n": 11140,
+   "n_mask": 2378,
+   "p_boot": 0.165,
+   "p_holm": 0.495
+  }
+ },
+ "holm_sig": 8,
+ "sens": {
+  "block63": {
+   "f": 9.5883,
+   "p_boot": 0.0,
+   "se": 2.3019
+  },
+  "clip1500": {
+   "f": 9.4103,
+   "p_boot": 0.0,
+   "se": 2.2244
+  },
+  "noTOM": {
+   "f": 11.163,
+   "p_boot": 0.0,
+   "se": 2.4113
+  },
+  "noWOM": {
+   "f": 11.1774,
+   "p_boot": 0.0,
+   "se": 2.5767
+  },
+  "noAsia": {
+   "f": 9.0567,
+   "p_boot": 0.001,
+   "se": 2.56
+  }
+ },
+ "date_level": {
+  "f": 10.1225,
+  "n_dates": 11795,
+  "rho1": 0.16713,
+  "se_hac": 1.988,
+  "se_iid": 1.893,
+  "ratio": 1.0502,
+  "t_hac": 5.0918
+ },
+ "bench": {
+  "sp500_price_1980": {
+   "cagr_pct": 9.583,
+   "mdd_pct": -56.78,
+   "multiple": 72.46
+  },
+  "sp500_tr_1988": {
+   "cagr_pct": 11.453,
+   "mdd_pct": -55.25,
+   "multiple": 67.16
+  },
+  "ew_basket_lcy": {
+   "cagr_pct": 7.332,
+   "mdd_pct": -53.45,
+   "multiple": 27.43
+  },
+  "sp500_mask_premium_same_window": 6.5469
+ },
+ "selftest": {
+  "rows": "7/7",
+  "false_pos": "2/40",
+  "a": -0.0,
+  "b": 0.0,
+  "e": -0.0,
+  "f": 0.0,
+  "g": 0.1568
+ },
+ "grades": {
+  "changed": 0,
+  "new_candidates": 0,
+  "candidates": "46"
+ },
+ "fixes": [
+  "per-mask 리스트 조건 k != k → 항상 빈 리스트(첫 main에서 마스크별 f 동일로 발견)",
+  "f_stat NaN 전파(절단 변형 NaN)",
+  "pool 날짜별 행 모으기 벡터화(np.repeat, 값 불변 확인)",
+  "자기검정 (a) 불리언 인덱스 길이 오류"
+ ]
+}

@@ -148,7 +148,7 @@
 | [e489_post_episode](#e489_post_episode) | A9 마스크 에피소드가 끝난 다음 날 초과수익이 비마스크일과 다른가(청산 시점) | `f62303c` (2026-12-10 13:55 KST) | 완료 (차이 없음, f −0.809bp/일, p_main .760, MDE 7.476 ≤ δ* 7.50, 반쪽 +3.589/−18.195) | [results.md](experiments/e489_post_episode/results.md) |
 | [e490_mask_hit_rate](#e490_mask_hit_rate) | A9 마스크일 프리미엄은 승률 이동인가(분포 전체 이동 대 소수 큰 날) | `a0c51ea` (2026-12-10 12:52 KST) | 완료 (넓은 확률 이동, f +5.145%p, p_main .0000, MDE 2.020 ≤ δ* 2.25, 반쪽 +6.080/+1.437) | [results.md](experiments/e490_mask_hit_rate/results.md) |
 | [e491_djia_era_masks](#e491_djia_era_masks) | A9 마스크 6개가 S&P 이전 시대(다우 1885~1927)에서도 프리미엄을 내는가 | `859ad97` (2026-12-10 13:07 KST) | 완료 (유지, f +10.214bp/일, p_main .0000, MDE 6.240 ≤ δ* 7.00, 반쪽 +10.776/+9.622) | [results.md](experiments/e491_djia_era_masks/results.md) |
-| [e492_intl_mask_panel](#e492_intl_mask_panel) | A9 달력 마스크 6개가 비미국 15지수에서도 일별 프리미엄을 내는가 | `(커밋)` (2026-12-10 13:20 KST) | 실행 전 | [results.md](experiments/e492_intl_mask_panel/results.md) |
+| [e492_intl_mask_panel](#e492_intl_mask_panel) | A9 달력 마스크 6개가 비미국 15지수에서도 일별 프리미엄을 내는가 | `7a7380a` (2026-12-10 13:20 KST) | 완료 (시장 공통, f +9.588bp/일, p_main .0000, MDE 6.281 ≤ δ* 7.00, 반쪽 +15.504/+6.399) | [results.md](experiments/e492_intl_mask_panel/results.md) |
 
 ---
 
@@ -10366,8 +10366,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (커밋 해시) (시각, 결과 계산 전 푸시)
-- `code_commit`: (커밋 해시)
-- `data_hashes`: (트리·파일 해시)
-- 시드 확인(사전등록과 양방향 일치): (시드)
-- `env`: (환경)
+- 사전등록 커밋: `7a7380a` (2026-12-10 13:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `45b7d00`(`driver.py` sha256 `9380cf82db6171bd6d83e47aec84148fbf40aa8104e42eede1e214bbf3438aec`, `extra.py` sha256 `df87c0167f798b81630009347636e64f8167388fc411946d47505f8778482bd2`, 수정 4건은 results.md §4)
+- `data_hashes`: `global_index_bundle_20261022` 트리 `5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615`(15개 파일 사용, manifest `--check` 실패 0), `sp500_yahoo_1d_20261022`(기준선)
+- 시드 확인(사전등록과 양방향 일치): 492001(주 부트스트랩)·492002(원형 이동)·492003(민감도)·492004(자기검정), 서술 계산 492101. 양방향 일치
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x. LLM은 계산에 쓰지 않음. 판정 f **+9.5883bp/일**·p_main **0.0000**·SE 2.2433·MDE 6.2811 ≤ δ* 7.00·반쪽 +15.5037/+6.3987로 규칙 1(시장 공통) 발동. 마스크일 +7.5281 대 비마스크일 −2.0603bp, 시장일 134,005(마스크 28,794·21.487%), 날짜 11,798(마스크 2,603). 시장 15/15 양수, 8개 Holm .05. 자기검정 7/7, 위약 오검출 2/40. 코드 수정 4건(mask 리스트 조건, NaN 전파, pool 벡터화, 자기검정 인덱스). 등급 변경 0, 새 후보 0
