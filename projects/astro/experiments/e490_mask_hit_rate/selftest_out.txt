@@ -1,0 +1,35 @@
+{
+ "a_partition": true,
+ "a_counts": {
+  "n": 24819,
+  "mask": 6598,
+  "nonmask": 18221
+ },
+ "b_independent": {
+  "f_ind": 5.145317720881371,
+  "diff": 0.0
+ },
+ "c_inject": {
+  "delta": 15.959381630797209
+ },
+ "d_sign": 0.0,
+ "e_weighted": {
+  "all": 0.5181514162536767,
+  "wavg": 0.5181514162536767,
+  "diff": 0.0
+ },
+ "f_perm_false": {
+  "fp": 6,
+  "draws": 40
+ },
+ "h_boot_median": {
+  "point": 5.145317720881371,
+  "median": 5.190853602874368,
+  "gap": 0.04553588199299696
+ },
+ "i_dates": {
+  "monotone": true,
+  "first": "1928-01-03",
+  "last": "2026-10-22"
+ }
+}

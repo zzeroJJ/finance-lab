@@ -146,7 +146,7 @@
 | [e487_overlay_krw](#e487_overlay_krw) | A9 오버레이 증분이 원화 투자자에게도 남는가(환율이 증분을 바꾸는 몫) | `4a26a8e` (2026-12-10 12:35 KST) | 완료 (환율 무관, f −1.2631%p, p .008, MDE 1.3239 ≤ δ* 2.25, 반쪽 −1.3269/−1.2181) | [results.md](experiments/e487_overlay_krw/results.md) |
 | [e488_deploy_window](#e488_deploy_window) | A9 오버레이 증분이 10년 배포 창마다 남는가(하위 5분위 창) | `0d06cab` (2026-12-10 12:25 KST) | 완료 (판별 불가, 검정력: f 1.7471, MDE 2.1646 > 1.00, 음수 창 0/345) | [results.md](experiments/e488_deploy_window/results.md) |
 | [e489_post_episode](#e489_post_episode) | A9 마스크 에피소드가 끝난 다음 날 초과수익이 비마스크일과 다른가(청산 시점) | `f62303c` (2026-12-10 13:55 KST) | 완료 (차이 없음, f −0.809bp/일, p_main .760, MDE 7.476 ≤ δ* 7.50, 반쪽 +3.589/−18.195) | [results.md](experiments/e489_post_episode/results.md) |
-| [e490_mask_hit_rate](#e490_mask_hit_rate) | A9 마스크일 프리미엄은 승률 이동인가(분포 전체 이동 대 소수 큰 날) | `` (2026-12-10 12:52) | 진행 중 | TBD |
+| [e490_mask_hit_rate](#e490_mask_hit_rate) | A9 마스크일 프리미엄은 승률 이동인가(분포 전체 이동 대 소수 큰 날) | `a0c51ea` (2026-12-10 12:52 KST) | 완료 (넓은 확률 이동, f +5.145%p, p_main .0000, MDE 2.020 ≤ δ* 2.25, 반쪽 +6.080/+1.437) | [results.md](experiments/e490_mask_hit_rate/results.md) |
 
 ---
 
@@ -10202,8 +10202,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `a0c51ea` (2026-12-10 12:52 KST, 결과 계산 전 푸시)
+- `code_commit`: `a0c51ea`(driver.py sha256 `80b51307fc58620bd8709a66fa1bfb42bc0e6897ccb0ba006cec374d1294c8b0`, 판정 실행본 같은 파일, 수정 0건)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `ff_factors_daily` `3f7910502dd6f188748210e5145d95642de1d8cff56c2cf0fa85985299610ff0`, `sp500_tr_yahoo_1d` `e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71`(실행 전 대조, 불일치 0)
+- 시드 확인(사전등록과 양방향 일치): 490001(주 부트스트랩)·490002(라벨 재배치)·490003(블록 63)·490004(자기검정). 양방향 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x. LLM은 계산에 쓰지 않음. 주 판정 f +5.1453%p·p_main 0.0000·반쪽 +6.080/+1.437로 규칙 1(넓은 확률 이동) 발동. 자기검정 7/8
