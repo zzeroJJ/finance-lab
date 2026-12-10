@@ -144,7 +144,7 @@
 | [e485_mask_episode_filter](#e485_mask_episode_filter) | A9 1일짜리 마스크 에피소드일의 프리미엄이 2일 이상 에피소드일과 다른가(회전 절감 필터) | `dd1a15f` (2026-12-10 11:21 KST) | 완료 (차이 없음, f −5.963bp/일, p_main .068, MDE 9.000 ≤ δ* 9.50, 반쪽 −10.512/+11.769) | [results.md](experiments/e485_mask_episode_filter/results.md) |
 | [e486_mask_tail_trim](#e486_mask_tail_trim) | A9 오버레이 증분이 소수 마스크일(상위 1% 26일)에 기대는가 | `cb1b106` (2026-12-10 11:52 KST) | 판별 불가 (f +1.3643%p, p .017, MDE 1.6915 ≤ δ* 1.70, 구간 상단 2.5712, 반쪽 +2.0247/+0.7459, 꼬리 26일 몫 1.2703%p) | [results.md](experiments/e486_mask_tail_trim/results.md) |
 | [e487_overlay_krw](#e487_overlay_krw) | A9 오버레이 증분이 원화 투자자에게도 남는가(환율이 증분을 바꾸는 몫) | `4a26a8e` (2026-12-10 12:35 KST) | 완료 (환율 무관, f −1.2631%p, p .008, MDE 1.3239 ≤ δ* 2.25, 반쪽 −1.3269/−1.2181) | [results.md](experiments/e487_overlay_krw/results.md) |
-| [e488_deploy_window](#e488_deploy_window) | A9 오버레이 증분이 10년 배포 창마다 남는가(하위 5분위 창) | `<sha>` (2026-12-10 12:25 KST) | 진행 중 | TBD |
+| [e488_deploy_window](#e488_deploy_window) | A9 오버레이 증분이 10년 배포 창마다 남는가(하위 5분위 창) | `0d06cab` (2026-12-10 12:25 KST) | 완료 (판별 불가, 검정력: f 1.7471, MDE 2.1646 > 1.00, 음수 창 0/345) | [results.md](experiments/e488_deploy_window/results.md) |
 
 ---
 
@@ -10031,8 +10031,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `0d06cab` (2026-12-10 12:22 KST, 결과 계산 전 푸시)
+- `code_commit`: `0d06cab`(driver.py 포함), driver.py sha256 `3b0934d4dc35cc5687845d979fc7530843fa96fc41802156adbab266f27ca42d`
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `ff_factors_monthly` `a3894d74…` (실행 전 대조, 불일치 0)
+- 시드 확인(사전등록과 양방향 일치): 488001(주 2,000)·488002(블록 63)·488003(위양성 200)·488004(주입)·488005(독립 재계산). 양방향 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x. LLM은 계산에 쓰지 않음

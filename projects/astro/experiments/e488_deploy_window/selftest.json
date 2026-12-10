@@ -1,0 +1,32 @@
+{
+  "a_identity_max_abs": 0.0,
+  "b_grid": {
+    "n": 345,
+    "len_min": 9.998631074606434,
+    "len_max": 10.00684462696783,
+    "mono": true,
+    "last_end": "2026-10-02",
+    "same_month_as_prev": 0
+  },
+  "c_false_positive_rate": 0.04,
+  "d_injection": {
+    "0": 1.74705110031184,
+    "5": 3.2504599523676028,
+    "10": 4.803951500063347,
+    "20": 8.082774622385724
+  },
+  "e_pct": {
+    "np": 1.74705110031184,
+    "manual": 1.74705110031184,
+    "gap": 0.0
+  },
+  "f_boot_median_gap": 0.5986372958295711,
+  "g_mask_days": 2567,
+  "g_turnover_per_year": 25.021510394569372,
+  "g_cost_check": 4.551914400963142e-14,
+  "h_dates": {
+    "mono": true,
+    "in_range": true,
+    "last_window_end": "2026-10-02"
+  }
+}

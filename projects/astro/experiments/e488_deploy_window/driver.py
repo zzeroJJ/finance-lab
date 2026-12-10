@@ -80,7 +80,8 @@ def grid(days, winy=WINY, months=1):
 
 
 def logcum(g):
-    return np.r_[0.0, np.cumsum(np.log1p(g / 1e4))]
+    """g는 이미 로그수익(bp)이므로 누적 로그성장은 단순 합이다(log1p를 다시 걸지 않는다)."""
+    return np.r_[0.0, np.cumsum(g / 1e4)]
 
 
 def deltas(Ca, Cb, I, J, Yr):
@@ -169,8 +170,8 @@ def main():
         verdict = "창 의존"
     else:
         verdict = "판별 불가"
-    if mde > MDE_MAX and verdict == "10년 창 안정":
-        verdict = "판별 불가(검정력)"
+    if mde > MDE_MAX:
+        verdict = "판별 불가(검정력)"   # 사전등록: MDE > 1.00이면 갈래와 무관하게 판별 불가
     out = dict(exp_id="e488_deploy_window", window=[START, END], cost_bp_per_unit=COST,
                w_base=WBASE, w_mask=WMASK, win_years=WINY, quantile=Q, delta_star=DELTA,
                mde_max=MDE_MAX, seeds=[SEED_B, SEED_B63, SEED_F, SEED_I, SEED_R],
@@ -211,8 +212,8 @@ def indep():
     out = []
     for k in picks:
         i, j = int(I[k]), int(J[k])
-        a = float(np.prod(1.0 + d["g_ovl"][i:j] / 1e4) ** (1.0 / Yr[k]) - 1.0) * 100
-        b = float(np.prod(1.0 + d["g_base"][i:j] / 1e4) ** (1.0 / Yr[k]) - 1.0) * 100
+        a = float(np.exp(np.sum(d["g_ovl"][i:j]) / 1e4 / Yr[k]) - 1.0) * 100
+        b = float(np.exp(np.sum(d["g_base"][i:j]) / 1e4 / Yr[k]) - 1.0) * 100
         out.append(dict(start=str(d64(d["days"])[i]), a=a, b=b, d=a - b))
     print(json.dumps(out, indent=2))
 
@@ -261,13 +262,18 @@ def selftest():
         C1, C0 = logcum(g1), logcum(g0)
         inj[str(bp)] = float(np.percentile(deltas(C1, C0, I, J, Yr), Q))
     res["d_injection"] = inj
-    # (e) 5분위
-    res["e_pct"] = float(np.percentile(dl, Q))
-    # (f) 부트스트랩 중앙값 근접
+    # (e) 5분위: 실제 북의 Δ에서 손계산(정렬 + 선형 보간)과 비교
     d2 = build()
     Ca2, Cb2 = logcum(d2["g_ovl"]), logcum(d2["g_base"])
     dl2 = deltas(Ca2, Cb2, I, J, Yr)
-    fs = boot_f(d2, I, J, Yr, Bn=400)
+    srt = np.sort(dl2)
+    pos = (len(srt) - 1) * Q / 100.0
+    lo, hi = int(np.floor(pos)), int(np.ceil(pos))
+    manual = srt[lo] + (pos - lo) * (srt[hi] - srt[lo])
+    res["e_pct"] = dict(np=float(np.percentile(dl2, Q)), manual=float(manual),
+                        gap=float(abs(manual - np.percentile(dl2, Q))))
+    # (f) 부트스트랩 중앙값 근접
+    fs = boot_f(d2, I, J, Yr, Bn=2000)
     res["f_boot_median_gap"] = float(abs(np.median(fs) - np.percentile(dl2, Q)))
     # (g) 회계
     expo = d2["w"]
