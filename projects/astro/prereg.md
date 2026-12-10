@@ -147,7 +147,7 @@
 | [e488_deploy_window](#e488_deploy_window) | A9 오버레이 증분이 10년 배포 창마다 남는가(하위 5분위 창) | `0d06cab` (2026-12-10 12:25 KST) | 완료 (판별 불가, 검정력: f 1.7471, MDE 2.1646 > 1.00, 음수 창 0/345) | [results.md](experiments/e488_deploy_window/results.md) |
 | [e489_post_episode](#e489_post_episode) | A9 마스크 에피소드가 끝난 다음 날 초과수익이 비마스크일과 다른가(청산 시점) | `f62303c` (2026-12-10 13:55 KST) | 완료 (차이 없음, f −0.809bp/일, p_main .760, MDE 7.476 ≤ δ* 7.50, 반쪽 +3.589/−18.195) | [results.md](experiments/e489_post_episode/results.md) |
 | [e490_mask_hit_rate](#e490_mask_hit_rate) | A9 마스크일 프리미엄은 승률 이동인가(분포 전체 이동 대 소수 큰 날) | `a0c51ea` (2026-12-10 12:52 KST) | 완료 (넓은 확률 이동, f +5.145%p, p_main .0000, MDE 2.020 ≤ δ* 2.25, 반쪽 +6.080/+1.437) | [results.md](experiments/e490_mask_hit_rate/results.md) |
-| [e491_djia_era_masks](#e491_djia_era_masks) | A9 마스크 6개가 S&P 이전 시대(다우 1885~1927)에서도 프리미엄을 내는가 | `TBD` (2026-12-10 13:0x KST) | 진행 중 | TBD |
+| [e491_djia_era_masks](#e491_djia_era_masks) | A9 마스크 6개가 S&P 이전 시대(다우 1885~1927)에서도 프리미엄을 내는가 | `859ad97` (2026-12-10 13:07 KST) | 완료 (유지, f +10.214bp/일, p_main .0000, MDE 6.240 ≤ δ* 7.00, 반쪽 +10.776/+9.622) | [results.md](experiments/e491_djia_era_masks/results.md) |
 
 ---
 
@@ -10285,8 +10285,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인(사전등록과 양방향 일치):
-- `env`:
+- 사전등록 커밋: `859ad97` (2026-12-10 13:07 KST, 결과 계산 전 푸시)
+- `code_commit`: `859ad97`(driver.py 동시 커밋, 실행본 sha256 `cc55ccce7c86d02fa5bd7a6b2c7389e2d43e6b4a45f22abe18047d433c181a78`, 수정 2건은 results.md §5)
+- `data_hashes`: `dja.csv` sha256 `8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa`(manifest 미등록, e111·e123·e457과 같은 바이트, 실행 전 대조 불일치 0)
+- 시드 확인(사전등록과 양방향 일치): 491001(주 부트스트랩)·491002(라벨 재배치)·491003(블록 63)·491004(자기검정). 양방향 일치
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x. LLM은 계산에 쓰지 않음. 판정 f **+10.214bp/일**·p_main **0.0000**·SE 2.2286·MDE 6.2401 ≤ δ* 7.00·반쪽 +10.776/+9.622로 규칙 1(시대를 넘어 유지) 발동. 마스크/비마스크 +9.585/−0.629bp, 마스크 2,563일(20.194%). HAC(L=30) t 4.597(iid 4.798, SE비 1.044)는 보고만. 자기검정 8/8, 위약 오검출 1/40. 코드 수정 2건(마스크 딕셔너리 키 KeyError, p_boot를 점값 대신 0과 비교). 등급 변경 0, 새 후보 0

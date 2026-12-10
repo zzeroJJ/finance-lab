@@ -1,0 +1,26 @@
+{
+ "a_union_identical": true,
+ "a_counts": {
+  "union": 2563,
+  "sum_masks": 3250
+ },
+ "b_f_loop": 10.213970790926389,
+ "b_f_vec": 10.213970790926389,
+ "b_diff": 0.0,
+ "c_inject_delta": 30.0,
+ "c_noinject_delta": 0.0,
+ "d_flip_sum": 0.0,
+ "e_split_sum": true,
+ "f_false_pos": {
+  "hits": 1,
+  "of": 40,
+  "rate": 0.025
+ },
+ "g_boot_med": 10.259,
+ "g_f": 10.214,
+ "g_gap": 0.045,
+ "h_monotone": true,
+ "h_first": "1885-05-02",
+ "h_last": "1927-12-31",
+ "h_nan_obs": 2
+}

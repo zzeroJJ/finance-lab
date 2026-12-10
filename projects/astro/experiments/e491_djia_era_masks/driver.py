@@ -26,7 +26,7 @@ NAMES = ["TOM", "SANTA", "T7", "WOM1xDOWF", "WOM1xDOWW", "WOM5xDOWW"]
 DESC = ["PH_PRE", "REBOUND"]
 
 # δ* 는 검정력 점검(SE·MDE만) 뒤 아래 값을 잠근다.
-DELTA = None
+DELTA = 7.00          # bp/일, 검정력 점검(MDE 6.2401) 뒤 잠금. prereg.md e491 §3
 
 
 def load_dj():
@@ -107,10 +107,10 @@ def boot(dat, U=None, Bn=B, seed=SEED_B, block=BLOCK):
     return out
 
 
-def p_boot(draws, f):
+def p_boot(draws):
+    """f* 분포가 0을 어디에 두는지로 내는 양측 p (e490과 같은 규약)."""
     d = draws[np.isfinite(draws)]
-    lo, hi = np.mean(d <= f), np.mean(d >= f)
-    return float(min(1.0, 2.0 * min(lo, hi)))
+    return float(min(1.0, 2.0 * min(np.mean(d <= 0.0), np.mean(d >= 0.0))))
 
 
 def p_null(dat, U=None, Bn=B, seed=SEED_P):
@@ -173,17 +173,17 @@ def main(delta=None):
     f = f_stat(dat["r"], dat["U"])
     bd = boot(dat)
     nd = p_null(dat)
-    pb = p_boot(bd, f)
+    pb = p_boot(bd)
     pn = p_two_from_null(nd, f)
     se = float(np.nanstd(bd, ddof=1))
     h1, h2, n1, n2 = halves(dat)
     per = {}
     for k in NAMES:
-        fk = f_stat(dat["r"], dat[k])
-        bk = boot(dat, U=dat[k])
-        nk = p_null(dat, U=dat[k])
+        fk = f_stat(dat["r"], dat["m"][k])
+        bk = boot(dat, U=dat["m"][k])
+        nk = p_null(dat, U=dat["m"][k])
         per[k] = dict(n=int(dat["m"][k].sum()), f=round(fk, 4),
-                      p_boot=round(p_boot(bk, fk), 4),
+                      p_boot=round(p_boot(bk), 4),
                       p_null=round(p_two_from_null(nk, fk), 4),
                       mde=round(K_MDE * float(np.nanstd(bk, ddof=1)), 4))
     for k in DESC:
@@ -236,7 +236,7 @@ def sens():
         bd = boot(d2, block=(kw or {}).get("block", BLOCK))
         nd = p_null(d2)
         h1, h2, _, _ = halves(d2, split="1914-01-01" if name == "split1914" else SPLIT)
-        res[name] = dict(f=round(f, 4), p_boot=round(p_boot(bd, f), 4),
+        res[name] = dict(f=round(f, 4), p_boot=round(p_boot(bd), 4),
                          p_null=round(p_two_from_null(nd, f), 4),
                          se=round(float(np.nanstd(bd, ddof=1)), 4),
                          half1=round(h1, 4), half2=round(h2, 4),
@@ -282,7 +282,7 @@ def selftest():
         ai[rng.choice(len(r), k, replace=False)] = True
         bd = boot(dat, U=ai, Bn=400, seed=SEED_T + 1 + i)
         fi = f_stat(r, ai)
-        if p_boot(bd, fi) < 0.05:
+        if p_boot(bd) < 0.05:
             hits += 1
     out["f_false_pos"] = dict(hits=hits, of=40, rate=hits / 40)
     # (g) 부트스트랩 중앙값

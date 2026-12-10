@@ -1,0 +1,198 @@
+{
+ "exp": "e491_djia_era_masks",
+ "project": "astro",
+ "bot": "Astro-season-bot",
+ "window": [
+  "1885-05-02",
+  "1927-12-31"
+ ],
+ "split": "1907-01-01",
+ "delta": 7.0,
+ "seeds": {
+  "boot": 491001,
+  "null": 491002,
+  "block63": 491003,
+  "selftest": 491004
+ },
+ "B": 2000,
+ "block": 21,
+ "code_sha256": "cc55ccce7c86d02fa5bd7a6b2c7389e2d43e6b4a45f22abe18047d433c181a78",
+ "data": {
+  "dj_sha256": "8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa",
+  "manifest": "미등록(dja.csv)"
+ },
+ "judge": "규칙 1 (시대를 넘어 유지)",
+ "verdict": "유지",
+ "main": {
+  "f": 10.214,
+  "p_boot": 0.0,
+  "p_null": 0.0,
+  "p_main": 0.0,
+  "se": 2.2286,
+  "mde": 6.2401,
+  "half1": 10.7756,
+  "half2": 9.622,
+  "n_half1": 6520,
+  "n_half2": 6174,
+  "n_obs": 12692,
+  "n_mask": 2563,
+  "w_mask": 20.194,
+  "mean_mask": 9.5848,
+  "mean_non": -0.6292,
+  "boot_med": 10.259,
+  "delta": 7.0,
+  "per": {
+   "TOM": {
+    "n": 1709,
+    "f": 8.8784,
+    "p_boot": 0.001,
+    "p_null": 0.001,
+    "mde": 7.2419,
+    "p_main": 0.001,
+    "p_holm": 0.005
+   },
+   "SANTA": {
+    "n": 269,
+    "f": 27.2916,
+    "p_boot": 0.0,
+    "p_null": 0.0,
+    "mde": 18.7916,
+    "p_main": 0.0,
+    "p_holm": 0.0
+   },
+   "T7": {
+    "n": 125,
+    "f": 5.5087,
+    "p_boot": 0.464,
+    "p_null": 0.543,
+    "mde": 20.6138,
+    "p_main": 0.543,
+    "p_holm": 1.0
+   },
+   "WOM1xDOWF": {
+    "n": 483,
+    "f": 7.9895,
+    "p_boot": 0.07,
+    "p_null": 0.074,
+    "mde": 12.2141,
+    "p_main": 0.074,
+    "p_holm": 0.222
+   },
+   "WOM1xDOWW": {
+    "n": 493,
+    "f": 9.9929,
+    "p_boot": 0.029,
+    "p_null": 0.03,
+    "mde": 12.6387,
+    "p_main": 0.03,
+    "p_holm": 0.12
+   },
+   "WOM5xDOWW": {
+    "n": 171,
+    "f": -2.3049,
+    "p_boot": 0.783,
+    "p_null": 0.735,
+    "mde": 20.6988,
+    "p_main": 0.783,
+    "p_holm": 1.0
+   },
+   "PH_PRE": {
+    "n": 81,
+    "f": -27.2128,
+    "desc": true
+   },
+   "REBOUND": {
+    "n": 19,
+    "f": 87.0542,
+    "desc": true
+   }
+  },
+  "dj_sha256": "8853e101ddc7603b6b2ff8dab4e71d53c76db103288eb4b33d4ff546d96419fa",
+  "dates": [
+   "1885-05-02",
+   "1927-12-31"
+  ]
+ },
+ "sens": {
+  "block63": {
+   "f": 10.214,
+   "p_boot": 0.0,
+   "p_null": 0.0,
+   "se": 2.1668,
+   "half1": 10.7756,
+   "half2": 9.622,
+   "n_mask": 2563
+  },
+  "clip1500": {
+   "f": 10.214,
+   "p_boot": 0.0,
+   "p_null": 0.0,
+   "se": 2.2286,
+   "half1": 10.7756,
+   "half2": 9.622,
+   "n_mask": 2563
+  },
+  "noT7": {
+   "f": 10.461,
+   "p_boot": 0.0,
+   "p_null": 0.0,
+   "se": 2.2359,
+   "half1": 10.8737,
+   "half2": 10.0256,
+   "n_mask": 2549
+  },
+  "noWOM": {
+   "f": 10.1565,
+   "p_boot": 0.0,
+   "p_null": 0.0,
+   "se": 2.4895,
+   "half1": 9.4558,
+   "half2": 10.8886,
+   "n_mask": 1930
+  },
+  "noTOM": {
+   "f": 11.0988,
+   "p_boot": 0.0,
+   "p_null": 0.0,
+   "se": 2.8266,
+   "half1": 10.9918,
+   "half2": 11.2065,
+   "n_mask": 1463
+  },
+  "split1914": {
+   "f": 10.214,
+   "p_boot": 0.0,
+   "p_null": 0.0,
+   "se": 2.2286,
+   "half1": 9.6354,
+   "half2": 11.4202,
+   "n_mask": 2563
+  }
+ },
+ "selftest": {
+  "a_union_identical": true,
+  "a_counts": {
+   "union": 2563,
+   "sum_masks": 3250
+  },
+  "b_f_loop": 10.213970790926389,
+  "b_f_vec": 10.213970790926389,
+  "b_diff": 0.0,
+  "c_inject_delta": 30.0,
+  "c_noinject_delta": 0.0,
+  "d_flip_sum": 0.0,
+  "e_split_sum": true,
+  "f_false_pos": {
+   "hits": 1,
+   "of": 40,
+   "rate": 0.025
+  },
+  "g_boot_med": 10.259,
+  "g_f": 10.214,
+  "g_gap": 0.045,
+  "h_monotone": true,
+  "h_first": "1885-05-02",
+  "h_last": "1927-12-31",
+  "h_nan_obs": 2
+ }
+}
