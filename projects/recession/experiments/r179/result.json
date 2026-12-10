@@ -1,8 +1,8 @@
 {
  "experiment": "r179",
  "name": "비용 인자 100배 오류를 고친 편도 10bp 정본 회계로 다시 잰 r148~r157 (재판정)",
- "prereg_commit": "ae067db",
- "code_commit": null,
+ "prereg_commit": "cf6c502",
+ "code_commit": "141a99d",
  "window": {
   "start": "1927-12",
   "end": "2026-09",
@@ -384,5 +384,6 @@
   "r149": "신규 관찰",
   "r154": "신규 관찰",
   "pass_open": false
- }
+ },
+ "note_hash": "리베이스로 사전등록 해시가 ae067db -> cf6c502로 바뀌었다. 순서(사전등록 먼저)는 그대로다."
 }
