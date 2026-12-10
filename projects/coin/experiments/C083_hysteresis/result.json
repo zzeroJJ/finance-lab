@@ -1,0 +1,139 @@
+{
+  "experiment": "C083",
+  "prereg": "dfc3980",
+  "kind": "measurement",
+  "grade": null,
+  "window": [
+    "2020-01-01",
+    "2026-12-08"
+  ],
+  "half": "2023-06-20",
+  "n_days": 2534,
+  "primary": "x=0.05",
+  "xs": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "delta_calmar": 0.15,
+  "mdd_guard_pp": 0.5,
+  "block": 20,
+  "reps": 2000,
+  "seed": 83,
+  "hac_lag": 30,
+  "validation": {
+    "mean_abs_diff": 8.305925249568328e-13,
+    "max_abs_diff": 4.845107648421276e-11
+  },
+  "R0131": {
+    "cagr": 0.44446,
+    "mdd": -0.210496,
+    "calmar": 2.111495
+  },
+  "B0": {
+    "cagr": 0.311949,
+    "mdd": -0.766293,
+    "calmar": 0.407089
+  },
+  "cells": [
+    {
+      "x": 0.02,
+      "n": 2534,
+      "M": {
+        "cagr": 0.424222,
+        "mdd": -0.223501,
+        "calmar": 1.898074
+      },
+      "C": {
+        "cagr": 0.44446,
+        "mdd": -0.210496,
+        "calmar": 2.111495
+      },
+      "dcalmar": -0.2134,
+      "dcagr": -0.0202,
+      "dmdd_pp": -1.3005,
+      "p": 0.8885,
+      "mde": 0.4133,
+      "t_hac": -1.329,
+      "se_hac_ratio": 1.002,
+      "rho1": -0.0382,
+      "half": [
+        -0.1438,
+        -0.1816
+      ],
+      "turnover_ann": 18.12,
+      "mean_expo": 0.4529,
+      "on_frac": 0.5939
+    },
+    {
+      "x": 0.05,
+      "n": 2534,
+      "M": {
+        "cagr": 0.415457,
+        "mdd": -0.252761,
+        "calmar": 1.643674
+      },
+      "C": {
+        "cagr": 0.44446,
+        "mdd": -0.210496,
+        "calmar": 2.111495
+      },
+      "dcalmar": -0.4678,
+      "dcagr": -0.029,
+      "dmdd_pp": -4.2266,
+      "p": 0.917,
+      "mde": 0.7077,
+      "t_hac": -1.012,
+      "se_hac_ratio": 1.038,
+      "rho1": 0.1795,
+      "half": [
+        -0.3279,
+        -0.3435
+      ],
+      "turnover_ann": 17.69,
+      "mean_expo": 0.4715,
+      "on_frac": 0.6129
+    },
+    {
+      "x": 0.1,
+      "n": 2534,
+      "M": {
+        "cagr": 0.321279,
+        "mdd": -0.363912,
+        "calmar": 0.882848
+      },
+      "C": {
+        "cagr": 0.44446,
+        "mdd": -0.210496,
+        "calmar": 2.111495
+      },
+      "dcalmar": -1.2286,
+      "dcagr": -0.1232,
+      "dmdd_pp": -15.3417,
+      "p": 0.987,
+      "mde": 1.646,
+      "t_hac": -1.72,
+      "se_hac_ratio": 0.994,
+      "rho1": 0.0719,
+      "half": [
+        -1.0826,
+        -1.058
+      ],
+      "turnover_ann": 17.87,
+      "mean_expo": 0.4948,
+      "on_frac": 0.6421
+    }
+  ],
+  "sensitivity": {
+    "cost0": -0.4192,
+    "off1.0": -0.5029,
+    "base_cost0": 0.0664
+  },
+  "judge": {
+    "dcalmar": false,
+    "dmdd": false,
+    "pval": false,
+    "halves": false,
+    "pass_all": false
+  }
+}
