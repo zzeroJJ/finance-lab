@@ -6,11 +6,12 @@
 
 ### 1. 실행 기록
 
-- 사전등록 커밋: `461fb74` (2026-12-10 18:36 KST)
-- `code_commit`: `225d1bc` (2026-12-10, `projects/recession/code/cash_leg.py`)
+- 사전등록 커밋: `7a401e3` (2026-12-10 18:36 KST)
+- `code_commit`: `f962d33` (2026-12-10, `projects/recession/code/cash_leg.py`)
 - `data_hashes`: `data/raw/dtb3_fred.csv` `1ee07a02`, `data/raw/global_index_bundle_20261022/` `5dc8b88a`(트리)
 - `seeds`: r172 172001, r173 172002, 자기검정 172100~172400 (사전등록과 일치)
 - `env`: Python 3.11 numpy, 엔진 `world.py`+`decade.py`(r016), 비용 10bp·|Δw|
+- **해시 정정(2026-12-10).** rebase 뒤 사전등록 커밋이 `461fb74`→`7a401e3`, 코드 커밋이 `225d1bc`→`f962d33`으로 바뀌었다. 두 커밋 모두 결과 커밋보다 앞서 있으므로 사전등록 순서는 그대로다. 수치와 판정은 안 건드렸다.
 - 자기검정 결과: **실패**. 위양성 0.120(목표 .002~.06), 검출 0.060(목표 .80). [cash_leg_selftest.json](../../../log/recession-bot/cash_leg_selftest.json)
 
 ### 2. 주 결과
