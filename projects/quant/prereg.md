@@ -155,7 +155,7 @@
 | [q154_funding_spread](#q154_funding_spread) | LB1(1.64배)의 C0 대비 Calmar 우위는 조달 스프레드가 얼마까지 오르면 사라지는가 (손익분기 c*) | `eb56195` (2026-12-10 08:56) | 완료 (미달, 조달 축 닫음) | [results.md](experiments/_harness/q154_funding_spread/results.md) |
 | [q155_defensive_basket](#q155_defensive_basket) | C0의 위험회피 목적지를 국채 단독에서 국채·금·원자재·달러 바스켓으로 바꾸면 Calmar가 오르는가 (N=2) | `e63d862` (2026-12-10 09:05) | 완료 (미달, 방어 구성 축 닫음) | [results.md](experiments/_harness/q155_defensive_basket/results.md) |
 | [q156_tvol_window](#q156_tvol_window) | T 다리 변동성 목표 추정 창을 36개월에서 60·24개월로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `9893524` (2026-12-10 09:20) | 완료 (미달, 추정 창 축 닫음) | [results.md](experiments/_harness/q156_tvol_window/results.md) |
-| [q157_global_breadth](#q157_global_breadth) | 세계 15개 지수 12개월 추세 폭(breadth)으로 C0 주식 노출을 연속 축소하면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `<sha>` (2026-12-10 09:35) | 진행 중 | TBD |
+| [q157_global_breadth](#q157_global_breadth) | 세계 15개 지수 12개월 추세 폭(breadth)으로 C0 주식 노출을 연속 축소하면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `d49fbba` (2026-12-10 09:35) | 완료 (미달, 세계 폭 게이트 축 닫음) | [results.md](experiments/_harness/q157_global_breadth/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8486,7 +8486,12 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `<sha>` (2026-12-10 09:35 KST)
+- 사전등록 커밋: `d49fbba` (2026-12-10 09:35 KST)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q157_global_breadth/run.py`
 - 시드 확인: 157, 블록 252일, B=2,000
 - `env`: Debian trixie, Python 3.13, pandas·numpy, 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp.
+- 판정: **미달, 다섯 조건 전부 실패. 세계 추세 폭 게이트 축 닫음.** 기준 15.03/−25.61/0.587 대 breadth 12.46/−25.61/0.487(ΔCalmar −0.100, ΔMDD 0.00, ΔCAGR −2.57, p 0.894, 앞 −0.131·뒤 −0.090).
+- 값: m 평균 0.816(m<1 29.5%, m=0 23개월), b 평균 0.702(sd 0.342). 연도 차 2009 −19.5·2020 −22.2·2016 −10.9·2012 −10.3·2019 −6.7 대 2008 +2.0·2018 +4.0·2022 +2.0. 2021-11-25~2023-02-24 −23.99→−21.40. 2015-08 닷새 −19.53 그대로, 낙폭 골 2015-04-10→2015-08-25 불변. 회전 5.65→5.56/yr.
+- 같은 창 B0 10.65/−55.25/0.193, B1 7.80/−32.96/0.237. C0 1배 1988~ 13.86/−26.39→11.09/−24.79.
+- 자기검정: m≡1 판이 q151 `LB1_base` 대비 5.0e-9(9,801일), C0 5.0e-9. 가짜 15지수(9상승·6하락) b 0.6000.
+- 폐기 판본: 없음(지수 파일명 오타 FileNotFoundError 1회, 이름만 고침).
