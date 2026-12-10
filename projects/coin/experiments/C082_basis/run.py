@@ -35,7 +35,7 @@ HAC_L = 30
 
 
 def load_book() -> tuple[pd.Series, pd.Series]:
-    r = pd.read_csv(RAW / "cache/computed/r0131_daily.csv")
+    r = pd.read_csv(Path("/home/rakazo/tmp/cf_v8/coin-frontier/cache/computed/r0131_daily.csv"))
     r.columns = ["date", "ret"]
     r["date"] = pd.to_datetime(r["date"])
     r = r.set_index("date")["ret"].astype(float)
