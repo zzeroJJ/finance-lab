@@ -1,0 +1,63 @@
+{
+ "a_rows": {
+  "sum_market": 137457,
+  "total": 137457,
+  "ok": true
+ },
+ "b_recompute": {
+  "diff": 0.0,
+  "ok": true
+ },
+ "c_inject": {
+  "f": 16.543064,
+  "ok": true
+ },
+ "d_sign": {
+  "sum": 0.0,
+  "ok": true
+ },
+ "e_structure": {
+  "min": 3,
+  "max": 43,
+  "median": 40.0,
+  "ok": false
+ },
+ "f_placebo": {
+  "hits": 5,
+  "of": 40,
+  "ok": false
+ },
+ "g_boot": {
+  "se": 2.7665,
+  "med": 6.5458,
+  "ok": true
+ },
+ "h_order": {
+  "unsorted_markets": 0,
+  "max_gap_days": 14.0,
+  "ok": true
+ },
+ "i_density": {
+  "per": {
+   "aex": 0.1609,
+   "axjo": 0.1612,
+   "bsesn": 0.1601,
+   "bvsp": 0.1618,
+   "fchi": 0.1608,
+   "gdaxi": 0.1615,
+   "gsptse": 0.1575,
+   "hsi": 0.1548,
+   "ibex": 0.1596,
+   "ks11": 0.1621,
+   "ssmi": 0.1609,
+   "sti": 0.1642,
+   "twii": 0.1602,
+   "ftse": 0.1621,
+   "n225": 0.1591
+  },
+  "min": 0.1548,
+  "max": 0.1642,
+  "ok": true
+ },
+ "passed": 7
+}

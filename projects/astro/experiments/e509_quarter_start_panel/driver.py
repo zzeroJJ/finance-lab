@@ -141,7 +141,7 @@ def p_boot(draws, f):
 
 def shift_mask(dat, k):
     """관측 날짜를 k일 미래로 옮겨 분기 초 라벨을 다시 붙인다(구조 유지, 달력 정렬 파괴)."""
-    d = dat["t"] + k
+    d = dat["t"].astype("datetime64[D]") + np.timedelta64(int(k), "D")
     return mask_from_dates(d)
 
 
@@ -150,8 +150,7 @@ def p_null(dat, Bn=B, seed=SEED_P, quarter=True):
     span = (dat["dates"][1] - dat["dates"][0])
     out = np.empty(Bn)
     for i in range(Bn):
-        k = int(rng.integers(1, span))
-        m2 = mask_from_dates(dat["t"] + np.int64(k))
+        m2 = shift_mask(dat, int(rng.integers(1, span)))
         out[i] = f_stat(dat["y"], m2, dat["g"], dat["nm"])
     return out
 
@@ -326,13 +325,16 @@ def selftest():
     out["d_sign"] = dict(sum=float(f_stat(-y, m, g, nm) + f1),
                          ok=abs(f_stat(-y, m, g, nm) + f1) < 1e-9)
     # (e) 구조: 연도별 mask 날짜 수
-    ymask = {}
+    vals = []
     for k in range(nm):
-        dd = pd.DatetimeIndex(dat["t"][(g == k)].astype("datetime64[D]"))
-        u = np.unique(dd[m[m & (g == k)]])
-        for x in u:
-            ymask[int(pd.Timestamp(x).year)] = ymask.get(int(pd.Timestamp(x).year), 0) + 1
-    vals = np.array([v for yr, v in ymask.items() if yr < 2026])
+        sel = g == k
+        dd = pd.DatetimeIndex(dat["t"][sel].astype("datetime64[D]"))
+        u = np.unique(dd[m[sel]])
+        yr = u.astype("datetime64[Y]").astype(int) + 1970
+        for y0 in np.unique(yr):
+            if y0 < 2026:
+                vals.append(int((yr == y0).sum()))
+    vals = np.array(vals)
     out["e_structure"] = dict(min=int(vals.min()), max=int(vals.max()),
                               median=float(np.median(vals)),
                               ok=bool(vals.min() >= 56 and vals.max() <= 64))
@@ -341,8 +343,7 @@ def selftest():
     span = dat["dates"][1] - dat["dates"][0]
     hits = 0
     for i in range(40):
-        k = int(rng.integers(1, span))
-        m2 = mask_from_dates(dat["t"] + np.int64(k))
+        m2 = shift_mask(dat, int(rng.integers(1, span)))
         if abs(f_stat(y, m2, g, nm)) >= abs(f1):
             hits += 1
     out["f_placebo"] = dict(hits=hits, of=40, ok=hits / 40 <= 0.10)
@@ -357,7 +358,7 @@ def selftest():
         t = dat["t"][g == k]
         if np.any(np.diff(t) <= 0):
             bad += 1
-        gmax = max(gmax, float(np.max(np.diff(t) / 86400)))
+        gmax = max(gmax, float(np.max(np.diff(t))))
     out["h_order"] = dict(unsorted_markets=bad, max_gap_days=round(gmax, 1), ok=bad == 0 and gmax <= 20)
     # (i) mask 비율
     per = {}
@@ -367,7 +368,7 @@ def selftest():
     out["i_density"] = dict(per=per, min=min(per.values()), max=max(per.values()),
                             ok=bool(min(per.values()) >= 0.14 and max(per.values()) <= 0.19))
     out["passed"] = int(sum(1 for k, v in out.items() if isinstance(v, dict) and v.get("ok")))
-    print(json.dumps(out, indent=1, ensure_ascii=False))
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: o.item()))
     return out
 
 
