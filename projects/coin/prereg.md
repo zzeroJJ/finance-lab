@@ -78,7 +78,7 @@
 | [C086](#c086) | 스테이블코인 공급 증가율로 R0131 코어 노출 양방향 조절 — 지도 12번 온체인 첫 시험, 측정 | `f5191d6` (2026-12-10 19:45) | 완료 (판별 불가, ΔCalmar −0.428·MDE 0.736) | [results.md](experiments/C086_stable_flow/results.md) |
 | [C087](#c087) | 추세 강도에 비례한 코어 배율 확대(1.0~1.5배, 레버리지 타이밍) — 배율 확대 축 첫 시험, 측정 | `6b5639c` (2026-12-10 21:36) | 완료 (판별 불가, ΔCalmar −0.054·MDE 0.563) | [results.md](experiments/C087_leverage_timing/results.md) |
 | [C088](#c088) | 교차거래소 펀딩 분산에 따른 델타중립 숏 배분(바이낸스·바이비트·쿠코인) — C006 후속, 측정 | `c2ada1a` (2026-12-10 21:54) | 완료 (미달, ΔCAGR +0.68%p < 1.0 문턱·뒤 반쪽 −0.10%p) | [results.md](experiments/C088_cross_venue/results.md) |
-| [C089](#c089) | 해시레이트(채굴자 압박) 국면 z 로 R0131 코어 노출 양방향 조절 — 지도 12번 채굴자 갈래 첫 시험, 측정 | `910b788` (2026-12-10 22:1x) | 완료 (판별 불가, ΔCalmar −0.535·MDE 0.914) | [results.md](experiments/C089_hashrate/results.md) |
+| [C089](#c089) | 해시레이트(채굴자 압박) 국면 z 로 R0131 코어 노출 양방향 조절 — 지도 12번 채굴자 갈래 첫 시험, 측정 | `ba31bd0` (2026-12-10 22:1x) | 완료 (판별 불가, ΔCalmar −0.535·MDE 0.914) | [results.md](experiments/C089_hashrate/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
