@@ -168,13 +168,14 @@ def weighted_obs(tabs, M, keeps):
     return f, nmk, C.max(0)
 
 
-def shift_null(dat, tabs, M, keeps, masks=False):
-    """날짜 원형이동 전수. 모든 시장을 같은 날짜 이동으로 함께 옮긴다."""
+def shift_null(dat, tabs, M, keeps):
+    """날짜 원형이동 전수. 모든 시장을 같은 날짜 이동으로 함께 옮긴다.
+    반환: (마스크 x 이동) f 배열."""
     n = dat["n"]
     m = M.shape[0]
-    num = np.zeros(n)
-    den = np.zeros(n)
-    for s in dat["syms"]:
+    num = np.zeros((m, n))
+    den = np.zeros((m, n))
+    for si, s in enumerate(dat["syms"]):
         t = tabs[s]
         Y = np.zeros(n)
         I = np.zeros(n)
@@ -184,7 +185,7 @@ def shift_null(dat, tabs, M, keeps, masks=False):
         RI = np.fft.rfft(I)
         Nm = I.sum()
         Tm = Y.sum()
-        keep = keeps[dat["syms"].index(s)]
+        keep = keeps[si]
         for j in range(m):
             if not keep[j]:
                 continue
@@ -197,9 +198,10 @@ def shift_null(dat, tabs, M, keeps, masks=False):
             with np.errstate(divide="ignore", invalid="ignore"):
                 a = np.where(C >= 1, S / np.maximum(C, 1), 0.0)
                 b = np.where(Nm - C >= 1, (Tm - S) / np.maximum(Nm - C, 1), 0.0)
-            num += w * (a - b)
-            den += w
-    return num / den
+            num[j] += w * (a - b)
+            den[j] += w
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(den > 0, num / den, np.nan)
 
 
 def boot_se(dat, tabs, M, keeps):
@@ -300,14 +302,15 @@ def main(mode="main"):
     # main
     f, nmk2, cmax = weighted_obs(tabs, M, keeps)
     F = shift_null(dat, tabs, M, keeps)
-    mu = np.nanmean(F)
-    p_perm = np.array([np.mean(np.abs(F - mu) >= abs(f[j] - mu)) if np.isfinite(f[j]) else 1.0
+    mus = np.nanmean(F, axis=1)
+    sds = np.nanstd(F, axis=1)
+    p_perm = np.array([np.mean(np.abs(F[j] - mus[j]) >= abs(f[j] - mus[j])) if np.isfinite(f[j]) else 1.0
                        for j in range(M.shape[0])])
     p_perm = np.where(nmk2 >= MIN_MARKETS, p_perm, 1.0)
     se = boot_se(dat, tabs, M, keeps)
     mde = K_MDE * se
     adj = holm(p_perm)
-    print(f"# shift null mean {mu:.4f} sd {np.nanstd(F):.4f} shifts {len(F)}", flush=True)
+    print(f"# shift null mean abs {np.nanmean(np.abs(mus)):.4f} sd median {np.nanmedian(sds):.4f} shifts {F.shape[1]}", flush=True)
     order = np.argsort(p_perm)
     print(f"{'mask':>18s} {'f':>9s} {'se':>7s} {'mde':>7s} {'p':>7s} {'holm':>7s} {'mk':>3s} {'n'}", flush=True)
     for j in order[:20]:
@@ -319,7 +322,8 @@ def main(mode="main"):
                holm=[round(float(x), 6) for x in adj],
                markets=[int(x) for x in nmk2],
                rows=int(sum(rows.values())), dates=int(dat["n"]),
-               shift_mean=round(float(mu), 6), shift_sd=round(float(np.nanstd(F)), 6))
+               shift_mean=[round(float(x), 6) for x in mus],
+               shift_sd=[round(float(x), 6) for x in sds])
     (D / "main.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print("# written main.json", flush=True)
 

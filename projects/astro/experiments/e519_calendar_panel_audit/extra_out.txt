@@ -1,0 +1,17 @@
+         TOM+1 f  14.7909 se  4.6034 mde  12.8896 p_boot 0.0000 halves  19.1070/ 10.5714
+       EDGE-F1 f  14.7909 se  4.6034 mde  12.8896 p_boot 0.0000 halves  19.1070/ 10.5714
+        DOM-01 f  15.8455 se  5.6992 mde  15.9577 p_boot 0.0025 halves  15.6972/ 15.9762
+        DOM-02 f  14.0056 se  5.2106 mde  14.5896 p_boot 0.0050 halves  26.5927/  2.0526
+     WOM1xDOWW f   9.7215 se  4.0506 mde  11.3417 p_boot 0.0050 halves  10.1115/  9.3421
+         WOM-1 f   6.0042 se  2.2246 mde   6.2289 p_boot 0.0075 halves  12.0017/  0.3012
+     HAL-11to4 f   5.6701 se  2.2271 mde   6.2359 p_boot 0.0075 halves   7.1318/  4.2901
+         TOM+2 f  10.6401 se  3.9738 mde  11.1267 p_boot 0.0100 halves  18.8140/  2.8967
+       EDGE-F2 f  10.6401 se  3.9738 mde  11.1267 p_boot 0.0100 halves  18.8140/  2.8967
+        DOM-22 f -10.6596 se  4.1252 mde  11.5506 p_boot 0.0125 halves -16.5542/ -5.0564
+         DOW-M f  -6.0069 se  2.6488 mde   7.4166 p_boot 0.0200 halves  -6.8271/ -5.2265
+        MON-09 f  -8.7275 se  3.8412 mde  10.7552 p_boot 0.0250 halves -12.4430/ -5.2251
+         DOW-W f   3.7822 se  1.8340 mde   5.1351 p_boot 0.0300 halves   1.7689/  5.6871
+        MON-12 f   6.4551 se  2.9002 mde   8.1205 p_boot 0.0325 halves   8.4405/  4.4153
+     WOM3xDOWM f -10.2454 se  4.6168 mde  12.9270 p_boot 0.0350 halves -13.2788/ -7.3547
+S&P 사고보유 {'n': 11798, 'start': '1980-01-02', 'end': '2026-10-22', 'multiple': 70.9971, 'cagr': 9.5322, 'mdd': -56.7754}
+counts {'holm_lt05': 0, 'mde_le5': 1, 'mde_le8': 11}
