@@ -161,7 +161,7 @@
 | [q160_daily_loss_cap](#q160_daily_loss_cap) | 이틀째 되는 급락에서 배율을 하루만 낮추면 LB1 Calmar·MDD가 나아지는가 (N=2) | `73d265f` (2026-12-10 10:24) | 완료 (미달) | [results.md](experiments/_harness/q160_daily_loss_cap/results.md) |
 | [q161_sector_breadth](#q161_sector_breadth) | 미국 9개 섹터 12개월 추세 폭 게이트: 축소 몫을 국채로 (문턱 2, N=2) | `812bc55` (2026-12-10 10:40) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q161_sector_breadth/results.md) |
 | [q162_long_regime](#q162_long_regime) | 4자산 T 다리(원자재 제외) LB1은 1973~2003 인플레·전쟁 위기에서도 C0 1배를 Calmar로 이기는가 (N=1) | `ea1a59d` (2026-12-10 11:05) | 완료 (미달, 표본 확대·4자산 LB1 축 닫음) | [results.md](experiments/_harness/q162_long_regime/results.md) |
-| [q164_speed_split](#q164_speed_split) | T 다리를 빠른 지평({1,3})과 느린 지평({12}) 두 하위 다리로 나눠 각자 변동성 스케일하면 LB1 Calmar가 오르는가 (N=1) | `TBD` (2026-12-10 11:40) | 진행 중 | TBD |
+| [q164_speed_split](#q164_speed_split) | T 다리를 빠른 지평({1,3})과 느린 지평({12}) 두 하위 다리로 나눠 각자 변동성 스케일하면 LB1 Calmar가 오르는가 (N=1) | `844f1d9` (2026-12-10 11:40) | 완료 (미달, 지평 분할·지평별 위험 스케일 축 닫음) | [results.md](experiments/_harness/q164_speed_split/results.md) |
 | [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `b0d09b8` (2026-12-10 12:40) | 완료 (미달, 자산 캐리 신호 축 닫음) | [results.md](experiments/_harness/q163_carry_tilt/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
@@ -9005,4 +9005,9 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록
 
-- 대기.
+- 2026-12-10 11:5x KST: 실행 완료. 결과 `result.json`·`daily.csv`·`results.md`.
+- 자기검정 통과: 기준선 15.03/−25.61/0.587, k 평균 2.637, 회전 5.65/yr로 q163과 최대차 0.000. C0 1배 1988~ 13.86/−26.39.
+- 판정: **미달**. 분할 14.60/−24.33/0.600, ΔCalmar +0.013, ΔMDD +1.28, ΔCAGR −0.43, p 0.9455, 반쪽 −0.67·−0.19. 다섯 조건 중 ΔMDD만 통과.
+- 위약(공통 k, 신호만 0.5/0.5 혼합) 15.03/−25.20/0.597. 실제 판 − 위약 = Calmar +0.003이라 지평별 스케일 몫은 0. 낙폭 개선은 gross 삭감(1.321→1.252) 몫.
+- 폐기 1건: 하위 다리 가중을 Σw=1로 정규화해 기준선이 14.92/−26.09/0.572로 어긋남(k 1.50). 결과 계산 전에 `ss·(inv/Σinv)`로 고쳤다.
+- 닫은 축: T 다리 지평 분할과 지평별 위험 스케일. 사전등록 §6대로 0.3/0.7 배분·3분할·다른 지평 조합은 돌리지 않았다.
