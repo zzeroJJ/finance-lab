@@ -157,7 +157,7 @@
 | [q156_tvol_window](#q156_tvol_window) | T 다리 변동성 목표 추정 창을 36개월에서 60·24개월로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `9893524` (2026-12-10 09:20) | 완료 (미달, 추정 창 축 닫음) | [results.md](experiments/_harness/q156_tvol_window/results.md) |
 | [q157_global_breadth](#q157_global_breadth) | 세계 15개 지수 12개월 추세 폭(breadth)으로 C0 주식 노출을 연속 축소하면 LB1의 Calmar·MDD가 나아지는가 (N=1) | `d49fbba` (2026-12-10 09:35) | 완료 (미달, 세계 폭 게이트 축 닫음) | [results.md](experiments/_harness/q157_global_breadth/results.md) |
 | [q158_cadence](#q158_cadence) | C0 결정 주기를 월 1회에서 주 1회·일 1회로 올리면(월말 스냅 없음) LB1의 Calmar·MDD가 나아지는가 (N=2) | `fee6e2e` (2026-12-10 09:50) | 완료 (미달, 월중 이탈·결정 주기 축 함께 닫음) | [results.md](experiments/_harness/q158_cadence/results.md) |
-| [q159_riskoff_destination](#q159_riskoff_destination) | C0 주식 비운 몫을 10년채 대신 T 다리(1배)에 맡기면 LB1 Calmar·MDD가 나아지는가 (N=2) | TBD (2026-12-10 10:1x) | 진행 중 | TBD |
+| [q159_riskoff_destination](#q159_riskoff_destination) | C0 주식 비운 몫을 10년채 대신 T 다리(1배)에 맡기면 LB1 Calmar·MDD가 나아지는가 (N=2) | `6220a90` (2026-12-10 10:14) | 완료 (미달) | [results.md](experiments/_harness/q159_riskoff_destination/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8646,4 +8646,7 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록
 
-- TBD
+- 2026-12-10 10:2x KST: 실행 완료. `run.py`(이 절 커밋 `6220a90`), 결과 `result.json`·`daily.csv`·`results.md`.
+- 판정: 두 칸(d 1.0·0.5) 다섯 조건 전부 실패 → **미달, 방어 자본 위임 축 닫음**. d1.0 14.44/−25.61/0.564(ΔCalmar −0.023, ΔMDD 0.00, ΔCAGR −0.59, p 0.583, 앞 −0.088·뒤 +0.008), d0.5 14.76/−25.61/0.576(−0.011, 0.00, −0.27, 0.546, −0.045·+0.025).
+- 기전: 2022년 +8.9%p(겨냥한 자리), 그러나 2023년 −8.4%p(12개월 창 지연, q141과 같은 실패), 2008년 −11.7%p(GSCI 다리가 원자재 폭락을 맞음). MDD 골 2015-04-10→2015-08-25 불변.
+- 자기검정 q151 5.0e-9. 폐기 판본 1건(C0 조달 인자 0.4% 누락, 기준선 15.08)은 results §6.

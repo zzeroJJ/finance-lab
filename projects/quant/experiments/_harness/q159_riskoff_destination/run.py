@@ -176,7 +176,7 @@ def main() -> int:
     base_B = pd.Series(at(wC["B10"], cal), index=cal).fillna(0.0)
     tgt_base = pd.DataFrame({"SPX": base_S.to_numpy(), "BOND": base_B.to_numpy()}, index=cal).reindex(wC.index)
 
-    rC_base = sim(rmat[["SPX", "BOND"]], tgt_base)
+    rC_base = sim(rmat[["SPX", "BOND"]], tgt_base, 0.004)
     rC_cells: dict[str, pd.Series] = {}
     dest_w: dict[str, pd.Series] = {}
     for name, d in CELLS:
@@ -188,7 +188,7 @@ def main() -> int:
         tgt = tgt[(chg) | tgt.index.isin(wC.index)]
         assets = pd.DataFrame({"SPX": r_spx.to_numpy(), "BOND": r_b10.to_numpy(),
                                "TREND": rT_m.reindex(cal).fillna(0.0).to_numpy()}, index=cal)
-        rC_cells[name] = sim(assets, tgt)
+        rC_cells[name] = sim(assets, tgt, 0.004)
         dest_w[name] = d * base_B          # C0 슬리브 안의 위임 비중(0~1)
 
     # ---------------- LB1 조립 ----------------
