@@ -1,0 +1,9 @@
+{
+  "n_origins": 535,
+  "pred_mean_abs_diff_pp": 0.7188466403381679,
+  "pred_max_abs_diff_pp": 7.514121535835713,
+  "frac_pred_diff_gt_0.5pp": 0.5233644859813084,
+  "loss_M2_fin": 1.8846579631508553,
+  "loss_M2_rt": 1.8851944613623988,
+  "loss_diff_pct_of_M2": 0.028466608903745277
+}
