@@ -1,8 +1,8 @@
 {
  "experiment": "r177",
  "name": "미국 계좌의 샤프 우위는 현금 금리 몫인가 (고정 금리 격자)",
- "prereg_commit": "b2fd780",
- "code_commit": "2de86ed",
+ "prereg_commit": "c6ae109",
+ "code_commit": "5859454",
  "window": {
   "start": "1927-12",
   "end": "2026-09",
