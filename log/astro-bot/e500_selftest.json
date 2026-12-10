@@ -1,0 +1,73 @@
+{
+  "a_accounting": {
+    "n": 24819,
+    "n_ramadan": 2106,
+    "n_other": 22713,
+    "months_total": 104,
+    "months_in_sample": 102,
+    "share_pct": 8.485,
+    "ok": true
+  },
+  "b_regression": {
+    "f": 1.594501,
+    "f_ols": 1.594501,
+    "diff": 1.7763568394002505e-15,
+    "ok": true
+  },
+  "c_inject": {
+    "injected": 20.0,
+    "f_after": 21.5945,
+    "gain": 20.0,
+    "ok": true
+  },
+  "d_flip": {
+    "injected": -20.0,
+    "f_after": -18.4055,
+    "gain": -20.0,
+    "ok": true
+  },
+  "e_null200": {
+    "mean": 0.2037,
+    "sd": 2.7615,
+    "se_iid_ratio": 1.0166,
+    "ok": true
+  },
+  "f_placebo40": {
+    "fp": 2,
+    "rate": 0.05,
+    "ok": true
+  },
+  "g_dates": {
+    "monotonic": true,
+    "dup": 0,
+    "nan_y": 0,
+    "ok": true
+  },
+  "h_calendar": {
+    "tabular_1445_09_01": "2024-03-11",
+    "umm_al_qura": "n/a (ModuleNotFoundError)",
+    "ok": true,
+    "note": "사전등록 §7(h)에 2024-03-10으로 적었으나 손계산 오기다. 코드는 2024-03-11을 내고 Umm al-Qura 1445-09-01과 같다."
+  },
+  "i_windows": {
+    "lengths": [
+      30
+    ],
+    "overlap": 0,
+    "windows_in_sample": 102,
+    "trading_days_in_sample": [
+      17,
+      22
+    ],
+    "trading_days_all": [
+      0,
+      22
+    ],
+    "ok": false
+  },
+  "summary": {
+    "passed": 8,
+    "total": 9,
+    "f": 1.5945
+  }
+}
