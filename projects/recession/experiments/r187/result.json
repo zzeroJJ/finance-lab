@@ -1,0 +1,65 @@
+{
+ "id": "r187",
+ "title": "부분 50%의 두 관문 통과는 청산 비율 축의 한 칸 인공물인가 (청산 강도 p 0.25·0.50·0.75·1.00)",
+ "prereg_commit": "29b09ba",
+ "code": "projects/recession/code/partial_curve.py",
+ "data": ["ff_factors_monthly", "gspc"],
+ "window": "1927-12~2026-09",
+ "n": 1186,
+ "window_end": "2026-09",
+ "cost_bp": 10,
+ "cash_leg": "F-F RF (변동)",
+ "statistic": "f = f_ex(p=1.00) - f_ex(p=0.25), f_ex = SR_ex(rule) - SR_ex(B0)",
+ "delta_star": 0.1,
+ "block": 120,
+ "reps": 2000,
+ "seeds": {"boot": 187000, "block": 187007, "fp": 187000, "oracle": 187099},
+ "verdict": "미확정",
+ "main": {
+  "f": 0.0939,
+  "p_boot": 0.058,
+  "se": 0.0718,
+  "mde80": 0.2011,
+  "ci95": [-0.0270, 0.2402],
+  "half1": 0.1920,
+  "half2": -0.0308,
+  "cond": {"A": true, "B": false, "C": false, "D": false},
+  "ess": 1.088,
+  "mean_corr": 0.9029,
+  "steps": {"0.25_0.50": 0.0539, "0.50_0.75": 0.0394, "0.75_1.00": 0.0005}
+ },
+ "cells": {
+  "0.25": {"f_ex": 0.0523, "dc": 0.0339, "g": 0.79, "sr": 0.6988, "sr_cdd": 0.6649, "mdd": -74.65, "cagr": 10.28, "expo": 0.9207, "turnover": 0.0308, "both_gates": true},
+  "0.50": {"f_ex": 0.1062, "dc": 0.0487, "g": 0.60, "sr": 0.7842, "sr_cdd": 0.7355, "mdd": -63.25, "cagr": 10.301, "expo": 0.8415, "turnover": 0.0616, "both_gates": true, "note": "= r154"},
+  "0.75": {"f_ex": 0.1456, "dc": 0.0461, "g": 0.485, "sr": 0.851, "sr_cdd": 0.8049, "mdd": -54.43, "cagr": 10.187, "expo": 0.7622, "turnover": 0.0923, "both_gates": true},
+  "1.00": {"f_ex": 0.1462, "dc": -0.0357, "g": 0.385, "sr": 0.8625, "sr_cdd": 0.8982, "mdd": -45.61, "cagr": 9.939, "expo": 0.683, "turnover": 0.1231, "both_gates": false, "note": "= r019"}
+ },
+ "b0": {"sr": 0.618, "sr_ex": 0.4408, "mdd": -83.65, "cagr": 10.123},
+ "robust": {
+  "block36": {"f": 0.0939, "p": 0.0795},
+  "block60": {"f": 0.0939, "p": 0.074},
+  "cost0": {"f": 0.1041},
+  "cost25": {"f": 0.0785},
+  "cost50": {"f": 0.0527},
+  "ex2933": {"n": 1142, "f": 0.0365, "p": 0.1465},
+  "from1950": {"n": 921, "f": 0.0317, "p": 0.333},
+  "from1988": {"n": 465, "f": 0.0275, "p": 0.1525}
+ },
+ "selfcheck": {
+  "repro_r154": {"sr": 0.7842, "sr_cdd": 0.7355, "g": 0.6, "sr_ex": 0.547, "f_ex": 0.1062, "ok": true},
+  "repro_r019": {"sr": 0.8625, "sr_cdd": 0.8982, "g": 0.385, "sr_ex": 0.587, "f_ex": 0.1462, "ok": true},
+  "repro_kappa_account": {"sr": 0.8587, "sr_cdd": 0.9118, "g": 0.375, "note": "r177 고정 κ 회계. 사전등록 §7 인용값의 출처"},
+  "identity": 0.0,
+  "false_positive_rate": 0.025,
+  "oracle": {"f": 1.517, "p": 0.0, "detected": true},
+  "determinism": 0.0
+ },
+ "grades_changed": 0,
+ "pass_opened": false,
+ "fold_range": "미발동(A 참)",
+ "deviations": [
+  "§7 재현 기준값 c** 0.9118·g 0.375는 고정 κ 회계 값. 이 계정은 0.8982·0.385. 첫 실행 중단 후 두 회계 확인, 판정 미변경",
+  "부트스트랩 헬퍼 딕셔너리 인덱싱 오류 1건, 판정 전 수정",
+  "§4가 'A 참·B 또는 C 거짓'의 라벨 처리를 따로 적지 않아 일반 매핑(미확정) 적용, 라벨 변경 0"
+ ]
+}
