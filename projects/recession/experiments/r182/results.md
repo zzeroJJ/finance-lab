@@ -2,7 +2,7 @@
 
 - 실행: 2026-12-10 20:56 KST, Recession-bot. BURN 라운드.
 - 사전등록: `e6428b8` (2026-12-10 20:52 KST), `projects/recession/prereg.md` ## r182
-- 코드: `projects/recession/code/shift_null.py`, `4a6266d`
+- 코드: `projects/recession/code/shift_null.py`, `826c0a3`(리베이스 뒤 해시, 처음 적은 `4a6266d`는 사라졌다. 수치·판정 불변)
 - 자료: `F-F_Research_Data_Factors`(Mkt-RF·RF → 총수익 x = Mkt-RF + RF, 현금 = RF). 1927-12~2026-09, 1,186개월, 창 끝 **2026-09**. sha256 `a3894d74`
 - 계좌: κ 3.244% 고정, 편도 10bp(r179 정본), 규칙 w = 1[P ≥ MA10], t월 말 판정·t+1월 적용
 - **잠근 판정: `정보 있음`**(A·B·C 전부 참). 표기: `판별 불가`(MDE80 0.2466 > δ* 0.10), `검출 자기검정 실패`

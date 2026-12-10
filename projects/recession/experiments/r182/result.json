@@ -150,7 +150,7 @@
  },
  "verdict": "정보 있음(판별 불가·검출 실패)",
  "prereg": "e6428b8",
- "code_commit": "4a6266d",
+ "code_commit": "826c0a3",
  "data": {
   "f-f_factors_monthly": "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb"
  }
