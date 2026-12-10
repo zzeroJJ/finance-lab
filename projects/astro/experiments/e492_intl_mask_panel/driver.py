@@ -102,7 +102,8 @@ def build(drop_masks=(), subset=None):
 
 
 def f_stat(y, flag):
-    a, b = flag, ~flag
+    ok = np.isfinite(y)
+    a, b = flag & ok, (~flag) & ok
     if a.sum() < 2 or b.sum() < 2:
         return np.nan
     return float(y[a].mean() - y[b].mean())
@@ -113,13 +114,11 @@ def pool(dat, didx):
     starts = dat["off"][didx]
     lens = dat["rows_per_date"][didx]
     tot = int(lens.sum())
-    y = np.empty(tot)
-    k = 0
-    for s, L in zip(starts, lens):
-        y[k:k + L] = dat["y"][s:s + L]
-        k += L
-    flag = np.repeat(dat["U"][didx], lens)
-    return y, flag
+    if tot == 0:
+        return np.empty(0), np.empty(0, bool)
+    base = starts - np.r_[0, np.cumsum(lens)[:-1]]
+    rows = np.repeat(base, lens) + np.arange(tot)
+    return dat["y"][rows], np.repeat(dat["U"][didx], lens)
 
 
 def boot(dat, Bn=B, seed=SEED_B, block=BLOCK):
@@ -200,7 +199,7 @@ def main(delta=None):
     h1, h2, r1, r2 = halves(dat)
     per = {}
     for k in NAMES:
-        d2 = build(drop_masks=[k for k in NAMES if k != k])
+        d2 = build(drop_masks=[j for j in NAMES if j != k])
         yy, ff = pool(d2, np.arange(n))
         per[k] = dict(n_mask_dates=int(d2["U"].sum()), f=round(f_stat(yy, ff), 4))
     market = {}
@@ -266,7 +265,8 @@ def selftest():
     where = {d: i for i, d in enumerate(dat["spd"])}
     sel = np.array([d in where for d in dd])
     mm = np.array([dat["U"][where[d]] if d in where else False for d in dd])
-    direct = rr[sel & np.isfinite(rr) & mm[sel]].mean() - rr[sel & np.isfinite(rr) & ~mm[sel]].mean()
+    okk = sel & np.isfinite(rr)
+    direct = rr[okk & mm].mean() - rr[okk & ~mm].mean()
     out["a_subset_minus_direct"] = round(f_stat(y2, f2) - float(direct), 10)
     # (b) 시장 평균 제거 확인: 각 시장 y 평균이 0
     mkt_mean = []
