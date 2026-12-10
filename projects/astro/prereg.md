@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e504_spread_gate](#e504_spread_gate) | A9 마스크일 전략의 왕복 비용 관문: SPY 일별 OHLC Corwin-Schultz 실효 스프레드 | `<sha>` (2026-12-10 16:50) | 진행 중 | TBD |
+| [e504_spread_gate](#e504_spread_gate) | A9 마스크일 전략의 왕복 비용 관문: SPY 일별 OHLC Corwin-Schultz 실효 스프레드 | `fff227e` (2026-12-10 16:56) | 완료 (규칙 3 판별 불가, f −2.23bp/에피소드, 비용 추정량 실패) | [results.md](experiments/e504_spread_gate/results.md) |
 | [e503_wom4_monday](#e503_wom4_monday) | 4째주(달력일 22~28) 월요일 수익이 다른 월요일보다 낮은가 (e336 가족 최대 셀 재검증) | `eef3cc7` (2026-12-10 16:50) | 완료 (규칙 1 음의 프리미엄, f −15.32bp/일) | [results.md](experiments/e503_wom4_monday/results.md) |
 | [e502_friday13](#e502_friday13) | 13일의 금요일 프리미엄이 비미국 15지수 패널에서 남는가 | `c1712b9` (2026-12-10 16:20) | 완료 (규칙 2 효과 없음, f +12.13bp/일) | [results.md](experiments/e502_friday13/results.md) |
 | [e501_recent_panel](#e501_recent_panel) | A9 6마스크 프리미엄은 2000년 이후 전 지구 패널에서도 남아 있는가 | `6ac7bc9` (2026-12-10 16:05) | 완료 (규칙 2 2000년 이후 8bp 미만, f +7.89bp/일) | [results.md](experiments/e501_recent_panel/results.md) |
@@ -11336,8 +11336,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `fff227e` (2026-12-10 16:56 KST), 결과 계산 전 push.
+- `code_commit`: `fff227e` (`projects/astro/experiments/e504_spread_gate/driver.py`). 결과 뒤 수정은 results §5에만 기록하고 실행 커밋에 함께 넣었다(주 통계량·문턱 불변).
+- `data_hashes` (`manifest.yaml`과 일치): `spy_yahoo_1d` `9bf9dba87639a26b4e81dd4c998aa3c4192e24f605bd7b971ac7eba7d6418c12`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`. 두 파일 모두 manifest 값과 같다.
+- 시드 확인(사전등록과 양방향 일치): 504001(power)·504002(boot)·504003(block)·504004(selftest). 코드 상수와 사전등록 §3이 같다. 자기검정 재현용 504099는 검정 안에서만 쓴다.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.13, `uv run --with pandas --with numpy --with matplotlib`, 의존 모듈 `e498_premium_trend/driver.py`→`e458`→`e356`. LLM 미사용.

@@ -1,0 +1,1 @@
+{"a_cs_0bp": 10.3501, "a_cs_20bp": 40.5301, "a_cs_monotone": true, "b_n_ep": 758, "b_n_mask": 1877, "b_len_sum": 1877, "b_mean_len": 2.4763, "c_exclusive": true, "d_sum_equal": 0.0, "e_inject_ep_delta": 10.0, "e_inject_day_delta": 24.742404, "e_inject_day_expect": 24.742404, "f_maxdiff": 0.0, "g_med_minus_point": 0.0243, "i_guard_drop": 0, "i_zero_share": 48.351}

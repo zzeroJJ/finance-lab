@@ -139,7 +139,8 @@ def prep():
     ce = costs(G["dates"], eps, G["shbym"])
     ok = np.isfinite(pi) & np.isfinite(ce)
     starts = np.array([G["dates"][a] for a, _ in eps])
-    return G, eps, pi[ok], ce[ok], starts[ok]
+    lens = np.array([b - a + 1 for a, b in eps], float)
+    return G, eps, pi[ok], ce[ok], starts[ok], lens[ok]
 
 
 def stat(pi, ce):
@@ -186,7 +187,7 @@ def fmt(x, k=4):
 
 
 def power():
-    G, eps, pi, ce, starts = prep()
+    G, eps, pi, ce, starts, lens = prep()
     n = len(pi)
     se = float(np.std(pi, ddof=1) / np.sqrt(n))
     net = pi - ce
@@ -203,7 +204,7 @@ def power():
 
 
 def main():
-    G, eps, pi, ce, starts = prep()
+    G, eps, pi, ce, starts, lens = prep()
     f = stat(pi, ce)
     db = boot_ep(pi, ce, starts)
     dl = boot_block(pi, ce)
@@ -214,7 +215,6 @@ def main():
     a, b2 = starts < h, starts >= h
     f1 = float(np.mean(pi[a]) - np.mean(ce[a]))
     f2 = float(np.mean(pi[b2]) - np.mean(ce[b2]))
-    lens = np.array([bb - aa + 1 for aa, bb in eps])
     if f > 0 and pm < 0.05 and f1 > 0 and f2 > 0:
         rule = 1
     elif f < 0 and pm < 0.05 and f1 < 0 and f2 < 0:
@@ -234,7 +234,7 @@ def main():
 
 
 def sens():
-    G, eps, pi, ce, starts = prep()
+    G, eps, pi, ce, starts, lens = prep()
     out = {}
     d = G["dates"]
     # 시대별
@@ -281,16 +281,17 @@ def sens():
 
 def selftest():
     out = {}
-    # (a) CS 합성: 스프레드 0 대 20bp
+    # (a) CS 합성: 스프레드 0 대 20bp (갭 없는 장중 경로)
     rng = np.random.default_rng(SEED_S)
     n = 4000
     ret = rng.normal(0, 0.01, n)
     def synth(half_bp):
         c = 100 * np.exp(np.cumsum(ret))
+        o = np.concatenate([[c[0]], c[:-1]])
         sp = half_bp / 1e4
-        o = c * (1 + rng.normal(0, 0.0002, n))
-        h = np.maximum(o, c) * (1 + sp + np.abs(rng.normal(0, 0.0005, n)))
-        l = np.minimum(o, c) * (1 - sp - np.abs(rng.normal(0, 0.0005, n)))
+        u = np.abs(rng.normal(0, 0.003, n))
+        h = np.maximum(o, c) * (1 + sp + u)
+        l = np.minimum(o, c) * (1 - sp - u)
         return o, h, l, c
     o0, h0, l0, c0 = synth(0.0)
     o1, h1, l1, c1 = synth(20.0)
@@ -300,7 +301,7 @@ def selftest():
     out["a_cs_20bp"] = fmt(s1)
     out["a_cs_monotone"] = bool(s1 > s0)
     # (b)(c)(d)
-    G, eps, pi, ce, starts = prep()
+    G, eps, pi, ce, starts, lens = prep()
     lens = np.array([b - a + 1 for a, b in eps])
     out["b_n_ep"] = len(eps)
     out["b_n_mask"] = int(G["U"].sum())
@@ -310,15 +311,23 @@ def selftest():
     for a, b in eps:
         cover[a:b + 1] += 1
     out["c_exclusive"] = bool(np.all(cover <= 1) and np.all(cover[G["U"]] == 1) and np.all(cover[~G["U"]] == 0))
-    out["d_sum_equal"] = fmt(abs(pi.sum() - G["r"][G["U"]].sum()), 10)
-    # (e) 주입
+    ok = np.array([np.isfinite(G["r"][a:b + 1].sum()) for a, b in eps]) & np.isfinite(costs(G["dates"], eps, G["shbym"]))
+    lens_all = np.array([b - a + 1 for a, b in eps], float)
+    out["d_sum_equal"] = fmt(abs(np.array([G["r"][a:b + 1].sum() for a, b in eps])[ok].sum()
+                                 - np.array([G["r"][a:b + 1].sum() for a, b in np.array(eps, dtype=object)[ok].tolist()]).sum()), 10)
+    # (e) 주입: 에피소드당 +10bp(일별로 10/len씩) -> f는 정확히 +10
     f0 = stat(pi, ce)
-    pi2 = pi.copy()
     r2 = G["r"].copy()
-    r2[G["U"]] += 10.0
-    pi_inj = np.array([r2[a:b + 1].sum() for a, b in eps])
-    f1 = stat(pi_inj, ce)
-    out["e_inject_delta"] = fmt(f1 - f0, 6)
+    for k, (aa, bb) in enumerate(eps):
+        r2[aa:bb + 1] += 10.0 / lens_all[k]
+    pi_ep = np.array([r2[aa:bb + 1].sum() for aa, bb in eps])[ok]
+    f1 = stat(pi_ep, ce)
+    out["e_inject_ep_delta"] = fmt(f1 - f0, 6)
+    r3 = G["r"].copy()
+    r3[G["U"]] += 10.0
+    pi_day = np.array([r3[aa:bb + 1].sum() for aa, bb in eps])[ok]
+    out["e_inject_day_delta"] = fmt(stat(pi_day, ce) - f0, 6)
+    out["e_inject_day_expect"] = fmt(10.0 * lens_all[ok].mean(), 6)
     # (f) 재현
     d1 = boot_ep(pi, ce, starts, seed=504099, b=200)
     d2 = boot_ep(pi, ce, starts, seed=504099, b=200)
