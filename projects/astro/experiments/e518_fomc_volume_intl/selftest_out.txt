@@ -1,0 +1,51 @@
+{
+ "a_hand": {
+  "pass_": true,
+  "got": -3.8181818182,
+  "want": -3.8181818182
+ },
+ "b_white_noise": {
+  "pass_": true,
+  "share": 1.0
+ },
+ "c_injection": {
+  "pass_": true,
+  "delta": 10.0
+ },
+ "d_determinism": {
+  "pass_": true
+ },
+ "e_structure": {
+  "pass_": true,
+  "violations": 0
+ },
+ "f_mask_share": {
+  "pass_": true,
+  "share": 3.1876
+ },
+ "g_placebo": {
+  "pass_": false,
+  "median": 2.6688,
+  "sd": 1.5097,
+  "f": 8.1831
+ },
+ "h_ols": {
+  "pass_": true,
+  "beta": 8.18313908,
+  "f": 8.18313908
+ },
+ "i_halves": {
+  "pass_": true,
+  "r1": 26510,
+  "r2": 63682,
+  "n": 90192,
+  "f1": 6.1265,
+  "f2": 9.0636
+ },
+ "j_fake_zero": {
+  "pass_": false,
+  "n_zero": 180
+ },
+ "_total": "8/10",
+ "_f": 8.1831
+}

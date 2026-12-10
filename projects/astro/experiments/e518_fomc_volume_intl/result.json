@@ -1,0 +1,226 @@
+{
+ "id": "e518_fomc_volume_intl",
+ "project": "astro",
+ "unit": "U16",
+ "effect": "FOMC 결정 뒤 첫 세션 거래량 (비미국 14지수 패널)",
+ "hypothesis": "FOMC 결정 뒤 그 시장이 처음 여는 세션에는 거래량이 늘어난다 (f > 0)",
+ "paper": "Lucca & Moench(2015) FOMC 드리프트 계열; e267 FOMC일 거래량(미국, WATCH(강)), e95 결정일 수익, e353 34시장, e375 D0",
+ "metric": "시장 고정효과 회귀 y = a_m + f*mask + e 의 f, y = 100*dlog(Volume) (%)",
+ "sample": {
+  "start": "1980-01-02",
+  "end": "2026-10-22",
+  "markets": [
+   "aex",
+   "bsesn",
+   "bvsp",
+   "fchi",
+   "ftse",
+   "gdaxi",
+   "gsptse",
+   "hsi",
+   "ibex",
+   "ks11",
+   "n225",
+   "ssmi",
+   "sti",
+   "twii"
+  ],
+  "markets_excluded": [
+   "axjo"
+  ],
+  "exclude_rule": "유효 행 < 2,000 또는 유효 마스크일 < 100 (axjo 2,309행·72일)",
+  "n_obs": 90192,
+  "event_days": 2875,
+  "w_mask_pct": 3.188,
+  "n_decisions": 377,
+  "data": "e307_idx15_20261113 + fomc_dates_1936_2026_20261119",
+  "data_sha": "9a5dad55",
+  "data_path": "data/raw/e307_idx15_20261113/, data/raw/fomc_dates_1936_2026_20261119/",
+  "mask_rule": "각 결정일 d에 대해 그 시장의 d 이후 첫 관측일. kind=scheduled만, 377회."
+ },
+ "delta_star": 4.0,
+ "se": 1.4192,
+ "mde": 3.9736,
+ "f": 8.1831,
+ "f_unit": "% (100*dlog Volume)",
+ "p_boot": 0.0,
+ "p_null": 0.0,
+ "p_main": 0.0,
+ "p_note": "부트 2,000회 중 0, 위약 2,000회 중 0. p < .0005로 적는다",
+ "ci": [
+  5.4016,
+  10.9647
+ ],
+ "half1": 6.1265,
+ "half2": 9.0636,
+ "halves_split": "2008-01-01",
+ "n_half_rows": [
+  26510,
+  63682
+ ],
+ "boot_median": 8.1467,
+ "placebo": {
+  "median": 2.6845,
+  "sd": 1.523,
+  "f_minus_median": 5.4986,
+  "max_abs": 7.4778
+ },
+ "mean_mask": 7.935,
+ "mean_other": -0.2483,
+ "median_mask": 5.9963,
+ "median_other": -0.4792,
+ "rho1": -0.3891,
+ "weekday_control": {
+  "f_weekday_fe": 7.262,
+  "f_market_weekday_fe": 7.0828,
+  "mask_weekday_share": {
+   "0": 0.074,
+   "1": 0.06,
+   "2": 3.751,
+   "3": 10.952,
+   "4": 0.929
+  }
+ },
+ "sensitivity": {
+  "same_date": 8.1831,
+  "prev_day": 0.5425,
+  "asia": 6.366,
+  "europe": 8.0659,
+  "americas": 4.1601,
+  "second_session": 3.7138,
+  "y1994": 8.3942
+ },
+ "per_market": {
+  "aex": {
+   "n": 5635,
+   "mask": 175,
+   "mean_mask": 15.037,
+   "mean_other": -0.4999,
+   "f": 15.5369
+  },
+  "bsesn": {
+   "n": 5715,
+   "mask": 185,
+   "mean_mask": 9.5632,
+   "mean_other": -0.266,
+   "f": 9.8292
+  },
+  "bvsp": {
+   "n": 4876,
+   "mask": 155,
+   "mean_mask": 3.8704,
+   "mean_other": -0.2896,
+   "f": 4.1601
+  },
+  "fchi": {
+   "n": 5513,
+   "mask": 171,
+   "mean_mask": 17.3601,
+   "mean_other": -0.5593,
+   "f": 17.9194
+  },
+  "ftse": {
+   "n": 7021,
+   "mask": 222,
+   "mean_mask": 6.683,
+   "mean_other": -0.2133,
+   "f": 6.8963
+  },
+  "gdaxi": {
+   "n": 6826,
+   "mask": 216,
+   "mean_mask": 15.4053,
+   "mean_other": -0.4742,
+   "f": 15.8795
+  },
+  "gsptse": {
+   "n": 10527,
+   "mask": 334,
+   "mean_mask": 0.7087,
+   "mean_other": 0.0398,
+   "f": 0.6689
+  },
+  "hsi": {
+   "n": 6220,
+   "mask": 202,
+   "mean_mask": 7.7903,
+   "mean_other": -0.245,
+   "f": 8.0353
+  },
+  "ibex": {
+   "n": 6426,
+   "mask": 203,
+   "mean_mask": 10.0081,
+   "mean_other": -0.2893,
+   "f": 10.2974
+  },
+  "ks11": {
+   "n": 7343,
+   "mask": 239,
+   "mean_mask": 1.2244,
+   "mean_other": -0.0153,
+   "f": 1.2397
+  },
+  "n225": {
+   "n": 5942,
+   "mask": 194,
+   "mean_mask": 7.4123,
+   "mean_other": -0.214,
+   "f": 7.6263
+  },
+  "ssmi": {
+   "n": 5983,
+   "mask": 191,
+   "mean_mask": 10.776,
+   "mean_other": -0.3763,
+   "f": 11.1523
+  },
+  "sti": {
+   "n": 6362,
+   "mask": 203,
+   "mean_mask": 8.7185,
+   "mean_other": -0.1902,
+   "f": 8.9087
+  },
+  "twii": {
+   "n": 5803,
+   "mask": 185,
+   "mean_mask": 3.4167,
+   "mean_other": -0.1741,
+   "f": 3.5907
+  }
+ },
+ "sp_reference": {
+  "start": "1980-01-02",
+  "end": "2026-10-22",
+  "multiple": 72.4606,
+  "cagr_pct": 9.5829,
+  "mdd_pct": -56.7754
+ },
+ "verdict": "있음",
+ "verdict_detail": "f +8.1831 >= +4.00, p_main <.0005, 반쪽 +6.1265/+9.0636 둘 다 양수. 요일 통제 +7.2620, 시장×요일 통제 +7.0828, 위약 중앙값 차감 +5.4986도 δ* 4.00 위.",
+ "selftest": {
+  "total": "8/10",
+  "fail": [
+   "g_placebo",
+   "j_fake_zero"
+  ],
+  "g_placebo_median": 2.6688,
+  "j_zero_rows": 180
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "prereg_commit": "916ddaf",
+ "code_commit": "6d130aa",
+ "code_sha256": "b12650988ef7eb827ae34a9e58b7d938e78d5c1342c4480bd8df74c9328a19b5",
+ "code_fixes_after_prereg": [
+  "시장 포함을 하드코딩 12시장에서 사전등록 §3 규칙(유효 행·마스크일)으로 교체 — 문구가 정본, 14시장",
+  "sens() same_date 호출 mode 인자 누락 — 민감도만, 판정 수치 불변"
+ ],
+ "seeds": {
+  "boot": 518001,
+  "perm": 518002,
+  "selftest": 518003
+ },
+ "env": "Debian trixie, /home/rakazo/venv/bin/python 3.11, numpy pandas. LLM은 계산에 쓰지 않음"
+}

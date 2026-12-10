@@ -282,7 +282,7 @@ def sens():
                         se=round(float(np.nanstd(bd, ddof=1)), 4),
                         n_mask=int(dat["m"].sum()),
                         n=int(len(dat["y"])))
-    run("same_date")
+    run("same_date", mode="same")
     run("prev_day", mode="prev")
     run("asia", syms=sorted(ASIA))
     run("europe", syms=sorted(EUROPE))

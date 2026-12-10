@@ -1,0 +1,49 @@
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e518_fomc_volume_intl/extra.py:31: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wd = pd.DatetimeIndex(dat["t"].astype("datetime64[D]")).dayofweek.values  # 0=월
+{
+ "f_raw": 8.1831,
+ "f_weekday_fe": 7.262,
+ "f_market_weekday_fe": 7.0828,
+ "mask_weekday_share": {
+  "0": 0.074,
+  "1": 0.06,
+  "2": 3.751,
+  "3": 10.952,
+  "4": 0.929
+ },
+ "y_weekday_mean": {
+  "0": -15.8874,
+  "1": 9.908,
+  "2": 3.4939,
+  "3": 0.6042,
+  "4": 1.2995
+ },
+ "placebo_median": 2.6845,
+ "placebo_sd": 1.523,
+ "f_minus_placebo_median": 5.4986,
+ "placebo_max_abs": 7.4778,
+ "y_exact_zero_rows": 180,
+ "y_exact_zero_by_market": {
+  "aex": 2,
+  "bsesn": 97,
+  "bvsp": 4,
+  "fchi": 1,
+  "ftse": 0,
+  "gdaxi": 0,
+  "gsptse": 5,
+  "hsi": 1,
+  "ibex": 14,
+  "ks11": 4,
+  "n225": 24,
+  "ssmi": 0,
+  "sti": 24,
+  "twii": 4
+ },
+ "sp500_price": {
+  "start": "1980-01-02",
+  "end": "2026-10-22",
+  "multiple": 72.4606,
+  "cagr_pct": 9.5829,
+  "mdd_pct": -56.7754
+ }
+}
