@@ -1,0 +1,18 @@
+{
+ "a_partial": 0.0,
+ "b_demean": 3.528052130193066e-15,
+ "c_counts": {
+  "days": 15868,
+  "mktdays": 141264,
+  "f13_days": 105,
+  "f13_rows": 946,
+  "fri_days": 3179
+ },
+ "d_placebo_rej": "1/40",
+ "e_inject": 25.000000000000007,
+ "f_reseed": 0.0,
+ "g_median_gap": 0.2582346891370939,
+ "h_sp": 2.6645352591003757e-15,
+ "i_f13_days": 105,
+ "i_f13_rows": 946
+}
