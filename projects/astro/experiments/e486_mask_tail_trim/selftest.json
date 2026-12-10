@@ -1,0 +1,25 @@
+{
+ "a_mask": true,
+ "a_k": true,
+ "a_kval": 26,
+ "b_repro473": true,
+ "b_value": 2.6346,
+ "c_all_trim": true,
+ "d_order": true,
+ "e_monotone": true,
+ "e_values": [
+  1.3643,
+  -1.2309,
+  -3.3521
+ ],
+ "f_null_median": -1.1347,
+ "f_null_negative": true,
+ "f_null_p95_over_f": -0.3511,
+ "f2_identity": true,
+ "f2_diff": 0.002034495369,
+ "f2_tail_share": 1.2703,
+ "g_half": true,
+ "g_half_idx": 4771,
+ "f_value": 1.3643,
+ "all": true
+}

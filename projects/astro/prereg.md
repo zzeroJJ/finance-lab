@@ -142,7 +142,7 @@
 | [e483_mask_spread](#e483_mask_spread) | A9 마스크일의 SPY 실효 스프레드 프록시(가격 폭 추정)가 비마스크일과 다른가 | `3336cab` (2026-12-10 11:12 KST) | 완료 (차이 없음, f −4.421bp, MDE 4.344 ≤ δ* 4.50, 비용 프록시 축 닫음) | [results.md](experiments/e483_mask_spread/results.md) |
 | [e484_mask_overlap_additivity](#e484_mask_overlap_additivity) | A9 마스크가 2개 이상 겹친 날의 프리미엄이 1개인 날보다 큰가(겹침 가산성) | `87bd740` (2026-12-10 11:10 KST) | 완료 (가산, f +15.570bp, p_main .0005, MDE 9.767, 반쪽 +18.075/+5.397) | [results.md](experiments/e484_mask_overlap_additivity/results.md) |
 | [e485_mask_episode_filter](#e485_mask_episode_filter) | A9 1일짜리 마스크 에피소드일의 프리미엄이 2일 이상 에피소드일과 다른가(회전 절감 필터) | `dd1a15f` (2026-12-10 11:21 KST) | 완료 (차이 없음, f −5.963bp/일, p_main .068, MDE 9.000 ≤ δ* 9.50, 반쪽 −10.512/+11.769) | [results.md](experiments/e485_mask_episode_filter/results.md) |
-| [e486_mask_tail_trim](#e486_mask_tail_trim) | A9 오버레이 증분이 소수 마스크일(상위 1% 26일)에 기대는가 | 사전등록 커밋(2026-12-10 11:52 KST) | 실행 전 | [results.md](experiments/e486_mask_tail_trim/results.md) |
+| [e486_mask_tail_trim](#e486_mask_tail_trim) | A9 오버레이 증분이 소수 마스크일(상위 1% 26일)에 기대는가 | `cb1b106` (2026-12-10 11:52 KST) | 판별 불가 (f +1.3643%p, p .017, MDE 1.6915 ≤ δ* 1.70, 구간 상단 2.5712, 반쪽 +2.0247/+0.7459, 꼬리 26일 몫 1.2703%p) | [results.md](experiments/e486_mask_tail_trim/results.md) |
 
 ---
 
@@ -9837,8 +9837,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (실행 전 커밋, 아래 결과 커밋에 포함)
-- `code_commit`: 이번 사전등록 커밋에 `experiments/e486_mask_tail_trim/driver.py` 포함. 독립 재계산 `log/astro-bot/e486_verify.py`.
+- 사전등록 커밋: `cb1b106` (2026-12-10 11:52 KST, 결과 계산 전 커밋·푸시)
+- `code_commit`: `cb1b106`(사전등록, driver.py 포함)와 결과 커밋. `experiments/e486_mask_tail_trim/driver.py` 실행본 sha256 `7622eaca54ded1678ca2ad372c6402e010eec98aec6f84c85107d9f619ef34c0`(자기검정 (f) 문구·(f2) 식·연도 추출을 판정 전에 고침, §6). 독립 재계산 `log/astro-bot/e486_verify.py`.
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `e506b4ff…`, `sp500_yahoo_1d_20261022` `f682bf06…`, `ff_factors_monthly` `a3894d74…`, `tb3ms_fred` `44d6ea04…`. 새 자료 없음.
 - 시드 확인(사전등록과 양방향 일치): 486001·486002·486003.
-- 실행 결과: (아래 results.md)
+- 실행 결과: f **+1.3643%p/년**, p_boot .017, SE 0.6041, MDE 1.6915 ≤ δ* 1.70, 95% 구간 [+0.2447, +2.5712], 반쪽 +2.0247/+0.7459. 잠근 규칙 1(f ≥ 1.70)과 규칙 2(구간 상단 < 1.70) 어느 쪽도 발동하지 않아 **판별 불가**다. 문턱은 안 내렸다. 꼬리 26일(평균 +430.08bp, 합 11,182bp)의 몫이 1.2703%p로 전체 증분 +2.6346의 48.2%이고, 무작위 26일 제거 손실 0.030%p의 42배다. 제거율 0.5% +1.8824·2% +0.5619·5% −1.2309·10% −3.3521. 꼬리 제거 북 낙폭 −45.02% 대 기준선 −37.67%. 자기검정 8/8(첫 실행은 (f) 기대값 오류로 접음), 독립 재계산 차 0.0002. §4대로 꼬리 집중도 축을 닫는다. 등급 변경 0, 새 후보 0, 후보 46건 그대로.

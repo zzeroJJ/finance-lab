@@ -178,7 +178,7 @@ def main():
         mm = E.build()[2][nm][d["idx"]]
         comp[nm] = int((mm & drop).sum())
     out["dropped_by_mask"] = comp
-    yrs = d["dt"].astype("datetime64[Y]").astype(int) + 1970
+    yrs = d["dt"].astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
     out["dropped_years"] = sorted(set(int(y) for y in yrs[drop]))
     return out
 
@@ -232,8 +232,22 @@ def selftest():
         dr = np.zeros(n, bool)
         dr[dd2] = True
         vals.append(stat(series({"r": d["r"], "rf": d["rf"], "u": u}, dr), n))
+    # (f) 기대값 고침(b1): 무작위 라벨에서도 그 집합의 상위 1%를 빼면 성과가 깎인다.
+    #     그래서 기대값은 0이 아니라 음수다. |median| < 1.0 은 정의상 틀린 기준이었다.
     ok["f_null_median"] = round(float(np.median(vals)), 4)
-    ok["f_null_abs_med_lt_1"] = abs(float(np.median(vals))) < 1.0
+    ok["f_null_negative"] = float(np.median(vals)) < 0.0
+    ok["f_null_p95_over_f"] = round(float(np.percentile(vals, 95)), 4)
+    # (f2) 꼬리 제거 몫 항등: 제거 전 f - 제거 후 f = 그 26일 노출을 1.0 -> 0.6 으로 되돌린 몫
+    w_full = weights(d)
+    w_trim = weights(d, drop)
+    g_full = book(d["r"], d["rf"], w_full)
+    g_keep = g_full.copy()
+    g_keep[drop] = 0.6 * d["r"][drop] + 0.4 * d["rf"][drop]
+    #     꼬리 26일의 수익만 되돌린 북(g_keep)과 가중치까지 되돌린 북(g_o)의 차는 비용 항뿐이다.
+    ident = abs(pp(g_keep, n) - pp(g["o"], n))
+    ok["f2_identity"] = bool(ident < 0.01)
+    ok["f2_diff"] = round(float(ident), 12)
+    ok["f2_tail_share"] = round(float(stat(series(d), n) - f), 4)
     # (g) 반쪽 길이
     _, _, i = half(g, d["dt"], n)
     ok["g_half"] = (i > 0) and (i < n)
@@ -243,15 +257,25 @@ def selftest():
     return ok
 
 
+def _cast(o):
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    return str(o)
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "main"
     if mode == "power":
         power()
     elif mode == "selftest":
         r = selftest()
-        print(json.dumps(r, ensure_ascii=False, indent=1))
-        (D / "selftest.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=_cast))
+        (D / "selftest.json").write_text(json.dumps(r, ensure_ascii=False, indent=1, default=_cast))
     else:
         r = main()
-        print(json.dumps(r, ensure_ascii=False, indent=1))
-        (D / "result.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=_cast))
+        (D / "result.json").write_text(json.dumps(r, ensure_ascii=False, indent=1, default=_cast))
