@@ -165,7 +165,7 @@
 | [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `b0d09b8` (2026-12-10 12:40) | 완료 (미달, 자산 캐리 신호 축 닫음) | [results.md](experiments/_harness/q163_carry_tilt/results.md) |
 | [q165_seasonal_leverage](#q165_seasonal_leverage) | LB1 배율을 연간 계절 주기로 깎으면(9월 말 최저) Calmar가 오르는가 (h 0.20·0.35, N=2) | `58a0cfb` (2026-12-10 12:30) | 완료 (미달, 달력 계절 기울기 축 닫음) | [results.md](experiments/_harness/q165_seasonal_leverage/results.md) |
 | [q166_erc_tleg](#q166_erc_tleg) | T 다리 자산 가중을 역변동성 대신 상관 인지 균등위험(ERC)으로 바꾸면(총노출 동일) LB1 Calmar가 오르는가 (N=1) | `375b945` (2026-12-10 13:10) | 완료 (미달, 상관 인지 가중 축 닫음) | [results.md](experiments/_harness/q166_erc_tleg/results.md) |
-| [q167_leg_rotation](#q167_leg_rotation) | C0 다리 낙폭이 깊어질 때 LB1 자본을 T 다리로 옮기면(총노출·배율 고정) Calmar가 오르는가 (N=1, 위약: 평균 배분 상수 판) | `PLACEHOLDER` | 진행 | — |
+| [q167_leg_rotation](#q167_leg_rotation) | C0 다리 낙폭이 깊어질 때 LB1 자본을 T 다리로 옮기면(총노출·배율 고정) Calmar가 오르는가 (N=1, 위약: 평균 배분 상수 판) | `aaaf577` (2026-12-10 12:35) | 완료 (미달, 다리 간 시변 자본 배분 축 닫음) | [results.md](experiments/_harness/q167_leg_rotation/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -9200,3 +9200,8 @@ N = 1. 칸 하나, 격자 없음. DSR은 쓰지 않고 부트스트랩 p와 반�
 ### 8. 실행
 
 `experiments/_harness/q167_leg_rotation/run.py`, 시드 167. 결과는 같은 폴더 `results.md`·`result.json`·`daily.csv`.
+- 2026-12-10 12:5x KST: 실행 완료. `run.py`(시드 167), `result.json`, `daily.csv`, `results.md`.
+- 판정: **미달**. 14.35/−25.73/0.558 대 기준선 15.03/−25.61/0.587. ΔCalmar −0.029, ΔMDD −0.12, ΔCAGR −0.68, p 0.6265, 반쪽 −0.075·−0.074, 위약 대비 −0.020으로 일곱 조건 전부 미달.
+- 진단: 이동일 798일(13.84%), a 평균 0.4684·최소 0.15. 2022년은 +4.1%p 벌었으나 2023년에 a 0.211로 1년을 눌러 −10.6%p를 잃었다. 낙폭 규칙이 회복장에서 늦게 꺼진다.
+- 자기검정: a≡0.5 배선 점검이 기준선 15.03/−25.61/0.587(k 2.637, gross 1.321, 회전 5.65/yr)과 최대차 0.000(q164·q165·q166과 동일).
+- 사전등록 §2 서술 오류 1건: 다리 가중 합은 고정이나 gross는 1.321→1.364로 3.3% 커졌다. 결과 §6에 적었다.
