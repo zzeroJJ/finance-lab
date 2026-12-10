@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e521_mask_liquidity](#e521_mask_liquidity) | A9 마스크일은 SPY 거래량이 두꺼운 날인가 (비용 관문 e504의 유동성 쪽 확인, y=100·Δlog volume) | `0c285ba` (2026-12-10 23:00) | 완료 (규칙 2 차이 없음, f +4.2818%p, MDE 2.7410 ≤ δ* 10.00, p .0002) | [results.md](experiments/e521_mask_liquidity/results.md) |
+| [e521_mask_liquidity](#e521_mask_liquidity) | A9 마스크일은 SPY 거래량이 두꺼운 날인가 (비용 관문 e504의 유동성 쪽 확인, y=100·Δlog volume) | `084cbe7` (2026-12-10 23:00) | 완료 (규칙 2 차이 없음, f +4.2818%p, MDE 2.7410 ≤ δ* 10.00, p .0002) | [results.md](experiments/e521_mask_liquidity/results.md) |
 | [e519_calendar_panel_audit](#e519_calendar_panel_audit) | 달력 마스크 92개를 비미국 15지수 패널에서 전수 재열거하면 Holm을 넘는 칸이 남는가 (e336의 새 표본판, 달력 공간 닫힘 검정) | `4896cfd` (2026-12-10 22:30) | 완료 (가족 판별 불가, Holm 통과 0/92, 최소 .2115 `TOM+1` f +14.7909bp) | [results.md](experiments/e519_calendar_panel_audit/results.md) |
 | [e518_fomc_volume_intl](#e518_fomc_volume_intl) | FOMC 결정 뒤 첫 세션에 비미국 14지수 거래량이 늘어나는가 (효과 단위 U16 거래량 셀 새 표본, 15지수 거래량 번들) | `8c20e74` (2026-12-10 22:00) | 완료 (있음, f +8.1831%, MDE 3.9736 ≤ δ* 4.00, p < .0005) | [results.md](experiments/e518_fomc_volume_intl/results.md) |
 | [e517_prehol_volume_intl](#e517_prehol_volume_intl) | 휴장 전일 거래량이 비미국 12지수에서도 줄어드는가 (효과 단위 U03 새 표본, 15지수 거래량 번들) | `8bec9e4` (2026-12-10 21:34) | 완료 (있음, f −6.5171%, MDE 2.3120 ≤ δ* 4.00, p < .0005, 연말연시 몫) | [results.md](experiments/e517_prehol_volume_intl/results.md) |
@@ -12630,8 +12630,8 @@ N : 1(m = 1, Holm 없음). 12개월 블록 부트스트랩 2,000회 + 월 라벨
 
 ### 8. 실행 기록
 ### 8. 실행 기록
-- 사전등록 커밋: `0c285ba` (2026-12-10 23:00 KST, 결과 계산 전 로컬 커밋. push는 fast-forward 거절로 한 번 밀렸고 결과 커밋과 함께 올렸다)
-- `code_commit`: 결과 커밋에 같은 해시로 들어간다. `driver.py` sha256 `7e51acc2b697967d18534cb2dcdfee7e3e562e4fe05c6d2bc9f1cf730bbbe05`. 사전등록 뒤 코드 수정 3건: `p_center`가 부트 분포를 0 중심화하지 않아 p_boot .4905로 나온 것을 평균 차감으로 고쳐 .0000(판정 규칙 2는 p를 쓰지 않아 판정 불변), `sens` 연도 고정효과 더미 `IndexError` 수정, `sens` 에피소드 끝 인덱스를 하강 에지로 수정(평균 길이 11.2→2.4763일, e504 758·2.4742 일치).
+- 사전등록 커밋: `084cbe7` (2026-12-10 23:00 KST, 결과 계산 전 로컬 커밋. push는 fast-forward 거절로 한 번 밀렸고 결과 커밋 `a2f78fe`와 함께 올렸다. 로컬에서 만든 `0c285ba`가 rebase로 다시 쓰였다. 내용은 같다)
+- `code_commit`: `a2f78fe` (`projects/astro/experiments/e521_mask_liquidity/driver.py`). `driver.py` sha256 `7e51acc2b697967d18534cb2dcdfee7e3e562e4fe05c6d2bc9f1cf730bbbe05`. 사전등록 뒤 코드 수정 3건: `p_center`가 부트 분포를 0 중심화하지 않아 p_boot .4905로 나온 것을 평균 차감으로 고쳐 .0000(판정 규칙 2는 p를 쓰지 않아 판정 불변), `sens` 연도 고정효과 더미 `IndexError` 수정, `sens` 에피소드 끝 인덱스를 하강 에지로 수정(평균 길이 11.2→2.4763일, e504 758·2.4742 일치).
 - `data_hashes` (`manifest.yaml`과 일치): **`spy_yahoo_1d`** `9bf9dba87639a26b4e81dd4c998aa3c4192e24f605bd7b971ac7eba7d6418c12`. 새 수집 없음.
 - 시드 확인(사전등록과 양방향 일치): 521001(부트스트랩 2,000)·521002(자기검정)
 - `env`: Debian trixie, `/home/rakazo/venv/bin/python` 3.11(numpy 2.4.6, pandas 3.1.1). LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 관측 **8,484일**·마스크 **1,873(22.0769%)**·y SD **45.0753%**·SE_부트 **0.9789**·SE_HAC **1.0249**·MDE **2.7426**.
