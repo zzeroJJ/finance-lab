@@ -80,7 +80,7 @@ def load_fx(canon_dates):
 
 
 def load_kr_rate(canon_dates):
-    """IR3TIB01KRM156N(월별, %)을 그 달 리밸런스 일수로 나눠 일할 bp로."""
+    """IR3TIB01KRM156N(월별 연율 %)을 252 거래일로 나눠 일할 bp로."""
     mon = {}
     with open(RAW / "ir3tib01krm156n_fred_m.csv") as f:
         for row in csv.DictReader(f):
@@ -96,9 +96,8 @@ def load_kr_rate(canon_dates):
     assert (pos >= 0).all(), "KR 금리가 달력 시작보다 늦음"
     filled = int(np.sum(ks[pos] != mk))
     rate = np.array([mon[k] for k in ks[pos]], float)
-    cnt = np.bincount(mk - mk.min())
-    n_per = cnt[mk - mk.min()]
-    return rate / 100.0 / n_per * 1e4, filled
+    # IR3TIB 는 연율 %다. F-F RF(월 % )와 달리 252 거래일로 나눈다.
+    return rate / 100.0 / 252.0 * 1e4, filled
 
 
 def build():
@@ -302,11 +301,10 @@ def verify():
         v = row["IR3TIB01KRM156N"].strip()
         if v not in (".", ""):
             mon[int(np.datetime64(row["observation_date"], "M").astype("int64"))] = float(v)
-    mk = dts.astype("datetime64[M]").astype("int64")
+    mk = dts.astype("datetime64[D]").astype("datetime64[M]").astype("int64")
     kk = np.array(sorted(mon)); vv = np.array([mon[k] for k in kk])
     rate = vv[np.searchsorted(kk, mk, side="right") - 1]
-    cnt = np.bincount(mk - mk.min())[mk - mk.min()]
-    rf_kr = rate / 100.0 / cnt * 1e4
+    rf_kr = rate / 100.0 / 252.0 * 1e4
     n = len(r)
     w = np.where(u, WMASK, WBASE)
     dw = np.abs(np.diff(np.r_[w[0], w]))
@@ -321,4 +319,4 @@ def verify():
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "main"
     print(json.dumps({"power": power, "main": main, "selftest": selftest,
-                      "verify": verify}[mode](), ensure_ascii=False, indent=1))
+                      "verify": verify}[mode](), ensure_ascii=False, indent=1, default=bool))

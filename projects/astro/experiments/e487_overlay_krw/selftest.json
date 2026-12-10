@@ -1,0 +1,11 @@
+{
+ "a_identity": true,
+ "b_fx_sum": 0.611956,
+ "c_usd_positive": true,
+ "d_null": true,
+ "e_half_len": true,
+ "f_null_median": -0.2115,
+ "f_null_ok": true,
+ "g_mask": 2367,
+ "h_fx_gap_days": 109
+}

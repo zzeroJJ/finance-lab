@@ -1,0 +1,89 @@
+{
+ "window": "1991-01-02 ~ 2026-10-22",
+ "n_days": 9017,
+ "years_n252": 35.782,
+ "mask_days": 2367,
+ "mask_share": 0.2625,
+ "episodes": 1120,
+ "cagr_o_kr": 11.2388,
+ "cagr_b_kr": 10.1604,
+ "mdd_o_kr": -0.33634,
+ "mdd_b_kr": -0.28365,
+ "cagr_o_us": 10.1099,
+ "cagr_b_us": 7.7684,
+ "mdd_o_us": -0.38038,
+ "mdd_b_us": -0.37667,
+ "d_krw": 1.0784,
+ "d_usd": 2.3415,
+ "f": -1.2631,
+ "se": 0.4728,
+ "p_boot": 0.008,
+ "ci95": [
+  -2.2238,
+  -0.3909
+ ],
+ "half": [
+  -1.3269,
+  -1.2181
+ ],
+ "half_idx": 4034,
+ "half_d_krw": [
+  -1.3269,
+  -1.2181
+ ],
+ "alt": {
+  "usd_cash_unhedged": 0.020858799068701472,
+  "zero_cash": -0.616267611525978
+ },
+ "rob_block63": {
+  "f": -1.2631,
+  "p": 0.006,
+  "se": 0.4731
+ },
+ "rob_seed": {
+  "p": 0.004,
+  "se": 0.4721
+ },
+ "fx_gap_days": 109,
+ "kr_gap_months": 0,
+ "fx_total_pct": 61.2,
+ "hashes": {
+  "sp": "f682bf06d886cd1f",
+  "tr": "e506b4ff55e90c1b",
+  "fx": "5d5e297d5a91ca17",
+  "kr": "a5dc62efbc312373"
+ },
+ "sub_1991_1999": -1.7265,
+ "sub_2000_2009": -1.7182,
+ "sub_2010_": -0.7377,
+ "sub_2004_": -1.2728,
+ "verdict": "환율 무관 (|f| 1.2631 < δ* 2.25, MDE 1.3239 ≤ 2.25)",
+ "mde": 1.3239,
+ "delta_star": 2.25,
+ "bh_usd": {
+  "cagr": 11.3453,
+  "mdd": -0.5525
+ },
+ "bh_krw": {
+  "cagr": 13.0099,
+  "mdd": -0.4647
+ },
+ "kr_cash_ann_pct": 5.846,
+ "usd_rf_ann_pct": 2.584,
+ "mask_day_fx_mean_bp": -3.08,
+ "nonmask_fx_mean_bp": 2.02,
+ "mask_day_krw_mean_bp": 7.9,
+ "mask_day_usd_mean_bp": 11.04,
+ "verify_f": -1.2631,
+ "selftest": {
+  "a_identity": true,
+  "b_fx_sum": 0.611956,
+  "c_usd_positive": true,
+  "d_null": true,
+  "e_half_len": true,
+  "f_null_median": -0.2115,
+  "f_null_ok": true,
+  "g_mask": 2367,
+  "h_fx_gap_days": 109
+ }
+}
