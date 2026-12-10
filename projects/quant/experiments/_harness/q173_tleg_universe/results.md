@@ -1,6 +1,6 @@
 # q173 — T 다리 자산 유니버스를 5개에서 7·10개로 넓히면 LB1 Calmar가 오르는가 (N=2)
 
-- 사전등록: `projects/quant/prereg.md §q173_tleg_universe`, 커밋 `bec3831` (2026-12-10 14:1x KST)
+- 사전등록: `projects/quant/prereg.md §q173_tleg_universe`, 커밋 `e5c7591` (2026-12-10 14:1x KST)
 - 코드: `experiments/_harness/q173_tleg_universe/run.py`, 결과 `result.json`, 곡선 `daily.csv`
 - 창: **2004-01-02~2026-10-20**(5,736거래일, 끝 2026-10-20), 1.64배, MOC 집행, 회전 5bp, 조달 T-bill+2.0%
 - 창 끝을 10-20으로 잡은 이유: 천연가스 현물(DHHNGSP)이 2026-10-20, FX 고시(DEX)가 2026-10-23에서 끝난다. 기준선도 같은 창으로 다시 세웠다.

@@ -369,7 +369,7 @@ f = CAGR(변형) − CAGR(현행 EQ3T). 문턱 +0.50%p, p(f*≤0) < 0.10, 반쪽
 | [q170_ml_tleg](#q170_ml_tleg) | T 다리 가중을 워크포워드 로지스틱 확률로 바꾸면 LB1 Calmar가 오르는가 (특징 5, N=1) | `7c51882` (2026-12-10 13:2x) | 완료 (미달, T 다리 신호의 ML 확률 대체 축 닫음) | [results.md](experiments/_harness/q170_ml_tleg/results.md) |
 | [q171_ey_lev_level](#q171_ey_lev_level) | C0의 EY 분기 주식 배수를 1.75·2.00배로 올리면 LB1 Calmar가 오르는가 (m 1.75·2.00, N=2) | `6ae9049` (2026-12-10 13:5x) | 완료 (미달, EY 분기 배수 축 닫음) | [results.md](experiments/_harness/q171_ey_lev_level/results.md) |
 | [q172_tleg_weights](#q172_tleg_weights) | T 다리 자산 가중을 등가중·36개월 역변동성으로 바꾸면 LB1 Calmar가 오르는가 (N=2) | `7d30ebb` (2026-12-10 14:1x) | 완료 (미달, T 다리 자산 가중 형태·추정 축 닫음) | [results.md](experiments/_harness/q172_tleg_weights/results.md) |
-| [q173_tleg_universe](#q173_tleg_universe) | T 다리 자산 유니버스를 5개에서 7·10개로 넓히면 LB1 Calmar가 오르는가 (N=2) | `bec3831` (2026-12-10 14:1x) | 완료 (미달, T 다리 자산 유니버스 확장 축 닫음) | [results.md](experiments/_harness/q173_tleg_universe/results.md) |
+| [q173_tleg_universe](#q173_tleg_universe) | T 다리 자산 유니버스를 5개에서 7·10개로 넓히면 LB1 Calmar가 오르는가 (N=2) | `e5c7591` (2026-12-10 14:1x) | 완료 (미달, T 다리 자산 유니버스 확장 축 닫음) | [results.md](experiments/_harness/q173_tleg_universe/results.md) |
 
 ---
 
@@ -9540,7 +9540,7 @@ N = 2(U7·U10). 두 칸이 같은 축(자산 수 확장)의 이웃이라 유효 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `bec3831` (2026-12-10 14:1x KST).
+- 사전등록 커밋: `e5c7591` (2026-12-10 14:1x KST).
 - 2026-12-10 14:2x KST: 실행 `run.py`(시드 173), `result.json`, `daily.csv`, `results.md`.
 - 판정: **미달**. 기준 15.41/−25.61/0.602 대 U7 15.44/−24.96/0.619(ΔCAGR +0.03, ΔMDD +0.65, ΔCalmar +0.017, p 0.4355, 앞 −0.084·뒤 +0.035), U10 10.51/−29.58/0.356(−4.90, −3.97, −0.246, 0.9985, −0.290·−0.269). 다섯 조건 중 U7은 ΔCAGR 하나만 통과.
 - 기전(사후 기록): U7의 +0.017은 노출 몫이다. k 2.636→2.024, gross 1.320→1.144. k 고정 진단 16.31/−30.54/0.534(ΔCalmar −0.068), 골 2026-01-23→2026-03-27. 다리 Calmar 기준선 0.567 → U7 0.424·U10 0.209.
