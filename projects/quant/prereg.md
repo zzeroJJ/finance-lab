@@ -165,7 +165,7 @@
 | [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `b0d09b8` (2026-12-10 12:40) | 완료 (미달, 자산 캐리 신호 축 닫음) | [results.md](experiments/_harness/q163_carry_tilt/results.md) |
 | [q165_seasonal_leverage](#q165_seasonal_leverage) | LB1 배율을 연간 계절 주기로 깎으면(9월 말 최저) Calmar가 오르는가 (h 0.20·0.35, N=2) | `58a0cfb` (2026-12-10 12:30) | 완료 (미달, 달력 계절 기울기 축 닫음) | [results.md](experiments/_harness/q165_seasonal_leverage/results.md) |
 | [q166_erc_tleg](#q166_erc_tleg) | T 다리 자산 가중을 역변동성 대신 상관 인지 균등위험(ERC)으로 바꾸면(총노출 동일) LB1 Calmar가 오르는가 (N=1) | `375b945` (2026-12-10 13:10) | 완료 (미달, 상관 인지 가중 축 닫음) | [results.md](experiments/_harness/q166_erc_tleg/results.md) |
-| [q167_leg_rotation](#q167_leg_rotation) | C0 다리 낙폭이 깊어질 때 LB1 자본을 T 다리로 옮기면(총노출·배율 고정) Calmar가 오르는가 (N=1, 위약: 평균 배분 상수 판) | `aaaf577` (2026-12-10 12:35) | 완료 (미달, 다리 간 시변 자본 배분 축 닫음) | [results.md](experiments/_harness/q167_leg_rotation/results.md) |
+| [q167_leg_rotation](#q167_leg_rotation) | C0 다리 낙폭이 깊어질 때 LB1 자본을 T 다리로 옮기면(총노출·배율 고정) Calmar가 오르는가 (N=1, 위약: 평균 배분 상수 판) | `cfdff50` (2026-12-10 12:35) | 완료 (미달, 다리 간 시변 자본 배분 축 닫음) | [results.md](experiments/_harness/q167_leg_rotation/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
