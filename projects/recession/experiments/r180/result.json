@@ -1,0 +1,250 @@
+{
+  "experiment": "r180",
+  "window_start": "1928-01",
+  "window_end": "2026-09",
+  "n_months": 1185,
+  "kbar": 3.244,
+  "cost": 0.1,
+  "paths": 400,
+  "reps": 400,
+  "block": 120,
+  "phi": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "cells": [
+    {
+      "phi": 0.0,
+      "form": "F1",
+      "paths": 400,
+      "f_acct_mean": -0.24186205373767855,
+      "f_ex_mean": -0.17036933319687436,
+      "det_acct": 0.0,
+      "det_ex": 0.0,
+      "det_acct_n": 0,
+      "det_ex_n": 0,
+      "fp_acct": 0.0,
+      "fp_ex": 0.0,
+      "sign_agree": 0.9875,
+      "g_mean": 0.598875,
+      "g_min": 0.25,
+      "g_max": 1.05,
+      "mdd_mean": -61.14476519797421
+    },
+    {
+      "phi": 0.05,
+      "form": "F1",
+      "paths": 400,
+      "f_acct_mean": -0.1261163972312163,
+      "f_ex_mean": 0.0024492463277122362,
+      "det_acct": 0.005,
+      "det_ex": 0.0475,
+      "det_acct_n": 2,
+      "det_ex_n": 19,
+      "fp_acct": 0.005,
+      "fp_ex": 0.0475,
+      "sign_agree": 0.5525,
+      "g_mean": 0.5112625,
+      "g_min": 0.23500000000000001,
+      "g_max": 0.98,
+      "mdd_mean": -54.45633079136374
+    },
+    {
+      "phi": 0.1,
+      "form": "F1",
+      "paths": 400,
+      "f_acct_mean": -0.016185266747788474,
+      "f_ex_mean": 0.17364115953706108,
+      "det_acct": 0.125,
+      "det_ex": 0.6725,
+      "det_acct_n": 50,
+      "det_ex_n": 269,
+      "fp_acct": 0.125,
+      "fp_ex": 0.6725,
+      "sign_agree": 0.4775,
+      "g_mean": 0.44165,
+      "g_min": 0.2,
+      "g_max": 0.925,
+      "mdd_mean": -48.47613018584115
+    },
+    {
+      "phi": 0.15,
+      "form": "F1",
+      "paths": 400,
+      "f_acct_mean": 0.09197796394096791,
+      "f_ex_mean": 0.3500899177803254,
+      "det_acct": 0.35,
+      "det_ex": 0.9975,
+      "det_acct_n": 140,
+      "det_ex_n": 399,
+      "fp_acct": 0.35,
+      "fp_ex": 0.9975,
+      "sign_agree": 0.76,
+      "g_mean": 0.37945,
+      "g_min": 0.19,
+      "g_max": 0.925,
+      "mdd_mean": -42.61623072001054
+    },
+    {
+      "phi": 0.2,
+      "form": "F1",
+      "paths": 400,
+      "f_acct_mean": 0.1890473344545743,
+      "f_ex_mean": 0.5295971825324332,
+      "det_acct": 0.545,
+      "det_ex": 1.0,
+      "det_acct_n": 218,
+      "det_ex_n": 400,
+      "fp_acct": 0.545,
+      "fp_ex": 1.0,
+      "sign_agree": 0.92,
+      "g_mean": 0.32285,
+      "g_min": 0.18,
+      "g_max": 0.71,
+      "mdd_mean": -36.77126137756099
+    },
+    {
+      "phi": 0.0,
+      "form": "F2",
+      "paths": 400,
+      "f_acct_mean": -0.05353490477242396,
+      "f_ex_mean": -0.04116527693052663,
+      "det_acct": 0.0025,
+      "det_ex": 0.005,
+      "det_acct_n": 1,
+      "det_ex_n": 2,
+      "fp_acct": 0.0025,
+      "fp_ex": 0.005,
+      "sign_agree": 0.9075,
+      "g_mean": 0.7603624999999999,
+      "g_min": 0.48,
+      "g_max": 0.985,
+      "mdd_mean": -72.60474320320947
+    },
+    {
+      "phi": 0.05,
+      "form": "F2",
+      "paths": 400,
+      "f_acct_mean": 0.009674121799144383,
+      "f_ex_mean": 0.03572557961970104,
+      "det_acct": 0.13,
+      "det_ex": 0.3125,
+      "det_acct_n": 52,
+      "det_ex_n": 125,
+      "fp_acct": 0.13,
+      "fp_ex": 0.3125,
+      "sign_agree": 0.745,
+      "g_mean": 0.7196124999999999,
+      "g_min": 0.43,
+      "g_max": 0.97,
+      "mdd_mean": -70.27751316886092
+    },
+    {
+      "phi": 0.1,
+      "form": "F2",
+      "paths": 400,
+      "f_acct_mean": 0.07065817465356304,
+      "f_ex_mean": 0.11139294801521014,
+      "det_acct": 0.62,
+      "det_ex": 0.9275,
+      "det_acct_n": 248,
+      "det_ex_n": 371,
+      "fp_acct": 0.62,
+      "fp_ex": 0.9275,
+      "sign_agree": 0.9725,
+      "g_mean": 0.680125,
+      "g_min": 0.425,
+      "g_max": 0.9450000000000001,
+      "mdd_mean": -67.87020990587295
+    },
+    {
+      "phi": 0.15,
+      "form": "F2",
+      "paths": 400,
+      "f_acct_mean": 0.1292822048409539,
+      "f_ex_mean": 0.1883948795889774,
+      "det_acct": 0.9125,
+      "det_ex": 1.0,
+      "det_acct_n": 365,
+      "det_ex_n": 400,
+      "fp_acct": 0.9125,
+      "fp_ex": 1.0,
+      "sign_agree": 0.9975,
+      "g_mean": 0.636725,
+      "g_min": 0.39,
+      "g_max": 0.9450000000000001,
+      "mdd_mean": -65.03481009478067
+    },
+    {
+      "phi": 0.2,
+      "form": "F2",
+      "paths": 400,
+      "f_acct_mean": 0.18551158794426648,
+      "f_ex_mean": 0.2653385621535076,
+      "det_acct": 0.975,
+      "det_ex": 1.0,
+      "det_acct_n": 390,
+      "det_ex_n": 400,
+      "fp_acct": 0.975,
+      "fp_ex": 1.0,
+      "sign_agree": 1.0,
+      "g_mean": 0.593125,
+      "g_min": 0.385,
+      "g_max": 0.845,
+      "mdd_mean": -61.99293378106104
+    }
+  ],
+  "judge_rows": [
+    {
+      "form": "F1",
+      "det_acct": 0.545,
+      "det_ex": 1.0,
+      "diff": 0.45499999999999996,
+      "fp_ok": true,
+      "se_acct": 0.0249,
+      "se_ex": 0.0,
+      "diff_se_indep_upper": 0.0249
+    },
+    {
+      "form": "F2",
+      "det_acct": 0.975,
+      "det_ex": 1.0,
+      "diff": 0.025000000000000022,
+      "fp_ok": true,
+      "se_acct": 0.0078,
+      "se_ex": 0.0,
+      "diff_se_indep_upper": 0.0078
+    }
+  ],
+  "kappa_sensitivity_phi020": {
+    "0.00": {
+      "F1": {
+        "det_acct": 1.0,
+        "f_acct_mean": 0.4633611888514886
+      },
+      "F2": {
+        "det_acct": 1.0,
+        "f_acct_mean": 0.2514050135873703
+      }
+    },
+    "4.05": {
+      "F1": {
+        "det_acct": 0.43,
+        "f_acct_mean": 0.13214735327989222
+      },
+      "F2": {
+        "det_acct": 0.935,
+        "f_acct_mean": 0.16850633525427014
+      }
+    }
+  },
+  "verdict": "미확정",
+  "notes": {
+    "reproducibility": "같은 시드로 두 번 실행, 195개 수치 차 0",
+    "sample_note": "x[0]=0이라 첫 달(1927-12)을 버려 1928-01~2026-09 1,185개월",
+    "kappa_sensitivity_note": "κ 민감도는 200경로(사전등록 §6에서 버린다고 적은 경로 수를 서술 전용으로 씀)"
+  }
+}
