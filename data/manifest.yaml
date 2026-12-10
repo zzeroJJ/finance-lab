@@ -1075,3 +1075,80 @@ datasets:
     frequency: monthly
     canonical: true
     notes: "헤더 observation_date,IR3TIB01KRM156N, 데이터행 430(1991-01~2026-10), 빈 값 0. 관측월이 발표 시점보다 앞서므로 q153은 t−1개월 말 값을 쓴다(발표 지연 반영). 2026-10 값 3.25가 마지막이고 이후는 ffill. q153 환헤지 캐리 입력."
+  - id: cx_binance_spot_kl_1d
+    source: "Binance USDT 현물 BTCUSDT 일봉(/api/v3/klines). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/binance_spot_kl_1d.csv
+    sha256: "de2456b96156faed42047caf9b88a5ecb3cac108c87739b87bbe6c35564fa2fa"
+    period_start: 2020-01-01
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "USD"
+    canonical: true
+    notes: "2,536행, ts(ms),close 2열. 종가 UTC 00:00 봉. 교차거래소 델타중립 북의 현물 다리."
+  - id: cx_binance_um_kl_1d
+    source: "Binance USDⓈ-M 무기한 BTCUSDT 일봉(/fapi/v1/klines). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/binance_um_kl_1d.csv
+    sha256: "ceb778993b46d18ca07f33b88c93c35bbce0c4f6113ac7ea221d977ba79bef09"
+    period_start: 2020-01-01
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "USD"
+    canonical: true
+    notes: "2,536행, ts(ms),close 2열. 공유 raw의 um/kl/BTCUSDT.csv와 같은 봉이되 2026-12-10까지 연장."
+  - id: cx_binance_um_funding
+    source: "Binance USDⓈ-M 무기한 BTCUSDT 펀딩 정산 8시간(/fapi/v1/fundingRate). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/binance_um_funding.csv
+    sha256: "04b65b26a105afab206fb7906e6392ed1d7ae583995d5b9815028e353aa55062"
+    period_start: 2019-09-10
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "rate_8h"
+    canonical: true
+    notes: "7,945행, ts(ms),rate(8시간 당 소수). 하루 3회. 공유 raw의 btcusdt_funding.csv와 같은 계열."
+  - id: cx_bybit_linear_kl_1d
+    source: "Bybit USDT 무기한 BTCUSDT 일봉(/v5/market/kline, category=linear). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/bybit_linear_kl_1d.csv
+    sha256: "6bacad923dcb60cd89a4e5dab45c438dd0278b458b311f0b90eaaaa617da3a18"
+    period_start: 2020-03-25
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "USD"
+    canonical: true
+    notes: "2,452행, ts(ms),close 2열. Bybit USDT 무기한 상장이 2020-03-25라 창 시작을 정한다."
+  - id: cx_bybit_linear_funding
+    source: "Bybit USDT 무기한 BTCUSDT 펀딩 정산(/v5/market/funding/history, category=linear). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/bybit_linear_funding.csv
+    sha256: "09a47cee543eb171ed9eed972d652eae682b2216b09cf59ce23f5d10f6a70ac1"
+    period_start: 2020-03-25
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "rate_8h"
+    canonical: true
+    notes: "7,353행, ts(ms),rate(8시간 당 소수). 하루 3회. 200건 페이지로 37회 받았다."
+  - id: cx_kucoin_swap_kl_1d
+    source: "KuCoin 무기한 XBTUSDTM 일봉(/api/v1/kline/query, granularity=1440). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/kucoin_swap_kl_1d.csv
+    sha256: "f2a468368e956f0fa892f359fb046c01c453f33cded18819ead92127b31fcc76"
+    period_start: 2020-03-30
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "USD"
+    canonical: true
+    notes: "2,447행, ts(ms),close 2열. Bybit보다 5일 늦게 시작한다."
+  - id: cx_kucoin_swap_funding
+    source: "KuCoin 무기한 XBTUSDTM 펀딩 정산(/api/v1/contract/funding-rates). Coin-bot이 C088을 위해 2026-12-10 21:51 KST 수집"
+    path: data/raw/cross_exchange/kucoin_swap_funding.csv
+    sha256: "9c1c27281cd7e64091cfe9ab30d7e7030ed5595c0b3f6532c9dfdf7930579e24"
+    period_start: 2020-03-26
+    period_end: 2026-12-10
+    timezone: UTC
+    frequency: daily
+    unit: "rate_8h"
+    canonical: true
+    notes: "7,351행, ts(ms),rate(4시간 당 소수). KuCoin은 4시간 정산이라 하루 6회이고, 날짜 합산으로 다른 거래소의 8시간 3회와 같은 하루 합을 만든다. 응답이 100건에서 잘려 33일 창 74회로 나눠 받았다."
