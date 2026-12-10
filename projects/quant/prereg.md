@@ -163,7 +163,7 @@
 | [q162_long_regime](#q162_long_regime) | 4자산 T 다리(원자재 제외) LB1은 1973~2003 인플레·전쟁 위기에서도 C0 1배를 Calmar로 이기는가 (N=1) | `ea1a59d` (2026-12-10 11:05) | 완료 (미달, 표본 확대·4자산 LB1 축 닫음) | [results.md](experiments/_harness/q162_long_regime/results.md) |
 | [q164_speed_split](#q164_speed_split) | T 다리를 빠른 지평({1,3})과 느린 지평({12}) 두 하위 다리로 나눠 각자 변동성 스케일하면 LB1 Calmar가 오르는가 (N=1) | `844f1d9` (2026-12-10 11:40) | 완료 (미달, 지평 분할·지평별 위험 스케일 축 닫음) | [results.md](experiments/_harness/q164_speed_split/results.md) |
 | [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `b0d09b8` (2026-12-10 12:40) | 완료 (미달, 자산 캐리 신호 축 닫음) | [results.md](experiments/_harness/q163_carry_tilt/results.md) |
-| [q165_seasonal_leverage](#q165_seasonal_leverage) | LB1 배율을 연간 계절 주기로 깎으면(9월 말 최저) Calmar가 오르는가 (h 0.20·0.35, N=2) | `<sha>` (2026-12-10 12:30) | 진행 중 | TBD |
+| [q165_seasonal_leverage](#q165_seasonal_leverage) | LB1 배율을 연간 계절 주기로 깎으면(9월 말 최저) Calmar가 오르는가 (h 0.20·0.35, N=2) | `58a0cfb` (2026-12-10 12:30) | 진행 중 | TBD |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
