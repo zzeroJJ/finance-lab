@@ -153,7 +153,7 @@
 | [q152_equity_index_mix](#q152_equity_index_mix) | C0 주식 슬리브를 SPX 70 + 나스닥(또는 러셀2000) 30으로 바꾸면 CAGR이 올라 Calmar가 오르는가 (N=2) | `d91affc` (2026-12-10 08:26) | 완료 (미달, 지수 구성 축 닫음) | [results.md](experiments/_harness/q152_equity_index_mix/results.md) |
 | [q153_krw_hedge](#q153_krw_hedge) | 원화 투자자의 환헤지 비율(h 0.5·1.0)이 LB1의 원화 표시 Calmar·MDD를 개선하는가 (N=2) | `933e561` (2026-12-10 08:40) | 완료 (미달, 원화 환헤지 축 닫음) | [results.md](experiments/_harness/q153_krw_hedge/results.md) |
 | [q154_funding_spread](#q154_funding_spread) | LB1(1.64배)의 C0 대비 Calmar 우위는 조달 스프레드가 얼마까지 오르면 사라지는가 (손익분기 c*) | `eb56195` (2026-12-10 08:56) | 완료 (미달, 조달 축 닫음) | [results.md](experiments/_harness/q154_funding_spread/results.md) |
-| [q155_defensive_basket](#q155_defensive_basket) | C0의 위험회피 목적지를 국채 단독에서 국채·금·원자재·달러 바스켓으로 바꾸면 Calmar가 오르는가 (N=2) | `e63d862` (2026-12-10 09:0x) | 진행 중 | TBD |
+| [q155_defensive_basket](#q155_defensive_basket) | C0의 위험회피 목적지를 국채 단독에서 국채·금·원자재·달러 바스켓으로 바꾸면 Calmar가 오르는가 (N=2) | `e63d862` (2026-12-10 09:05) | 완료 (미달, 방어 구성 축 닫음) | [results.md](experiments/_harness/q155_defensive_basket/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8340,4 +8340,9 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 - 사전등록 커밋: `e63d862` (2026-12-10 09:05 KST)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q155_defensive_basket/run.py`
-- 판정: TBD
+- 시드 확인: 155, 블록 252일, B=2,000 — 사전등록과 일치
+- `env`: Debian trixie, Python 3.13, pandas·numpy(`uv run --with pandas --with numpy`), 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 거래비용 5bp. LLM 미사용.
+- 판정: **미달, 방어 구성 축 닫음.** g1.0(주 판정) 다섯 조건 전부 실패(ΔCalmar −0.125, ΔMDD −3.60, ΔCAGR −1.53, p 0.961, 반쪽 −0.073·−0.149). g0.5도 다섯 전부 실패(−0.029, −0.05, −0.71, 0.935, −0.034·−0.060). 사전등록 §4 문장대로 θ 1.0 미달이므로 보조가 통과해도 닫는다.
+- 값: LB1 g0 15.03/−25.61/0.587 · g0.5 14.32/−25.66/0.558 · g1.0 13.50/−29.21/0.462. C0 1배 1988~ 13.86/−26.39/0.525 · 12.70/−23.66/0.537 · 11.44/−30.66/0.373. 같은 창 B0 10.65/−55.25, B1 7.80/−32.96.
+- 자기검정: g0 기준선이 q151 하네스 `LB1_base` 대비 일별 최대차 5.0e-9. 사전등록이 건 기대값 15.03/−25.61/0.587 재현.
+- 폐기 판본: 없음.
