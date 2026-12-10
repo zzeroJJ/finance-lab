@@ -154,7 +154,7 @@ def main():
     for l in range(1, L + 1):
         g += 2 * (1 - l / (L + 1)) * float(np.dot(yy[l:], yy[:-l]) / nb)
     se_iid_s = math.sqrt(g0 / nb); se_hac = math.sqrt(max(g, 0) / nb)
-    t_iid = f / se_iid; t_hac = f / se_hac
+    t_iid = f / se_iid
 
     # 판정 (사전등록 §4)
     if f >= DELTA and p_main < 0.05 and f_h1 > 0 and f_h2 > 0:
@@ -218,7 +218,7 @@ def main():
         ci95=[round(float(q[0]), 2), round(float(q[1]), 2)],
         half1=round(f_h1, 4), half2=round(f_h2, 4), half1_n=n_h1, half2_n=n_h2,
         rho1=round(rho1, 5), se_hac=round(se_hac, 4), se_iid_s=round(se_iid_s, 4),
-        se_hac_ratio=round(se_hac / se_iid_s, 4), t_iid=round(t_iid, 4), t_hac=round(t_hac, 4),
+        se_hac_ratio=round(se_hac / se_iid_s, 4), t_iid=round(t_iid, 4),
         mean_ramadan=round(float(y[M].mean()), 4), mean_other=round(float(y[~M].mean()), 4),
         verdict=verdict, robustness=rob, decade_pos=pos, decade_n=len(by_year),
         by_year=by_year, data_sha=sha_check(), rows=F["rows"], seeds=dict(boot=SEED_B, null=SEED_N, selftest=SEED_W, inject=SEED_INJ),
