@@ -1,0 +1,43 @@
+{
+  "experiment": "e523_spread_disclosure",
+  "collected_kst": "2026-12-10T23:23:20+09:00",
+  "delta_star_bp": 8.0,
+  "funds": {
+    "IVV": {
+      "url": "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf",
+      "http": "200",
+      "bytes": 3078512,
+      "fetched_kst": "2026-12-10T23:23:20+09:00",
+      "sha256": "894c5e025b5c9eb078b6b0699f879c7b1ff59e24b86f1ca7cdf2181437d011c1",
+      "label": "30 Day Median Bid/Ask Spread",
+      "pct": 0.01,
+      "raw_snippet": "MedianBidAskSpread&quot;:{&quot;visible&quot;:true,&quot;label&quot;:&quot;30 Day Median Bid/Ask Spread&quot;,&quot;formattedValue&quot;:&quot;0.01%&quot;",
+      "bp": 1.0
+    },
+    "VOO": {
+      "url": "https://investor.vanguard.com/investment-products/etfs/profile/voo",
+      "http": "200",
+      "bytes": 221654,
+      "fetched_kst": "2026-12-10T23:23:20+09:00",
+      "sha256": "99d43a6dd19c4c0d41290e8de1911bb5edb0685e0ecc48a822f260a3fadf3f13",
+      "label": "MedianBidAskSpread",
+      "pct": 0.007,
+      "raw_snippet": "30 DAYS OF PRIOR MONTH&#34;}],&#34;navChange&#34;:&#34;$0.10&#34;,&#34;thirtyDayMedianBidAskSpread&#34;:&#34;0.007%&#34;,&#34;marketPriceChange&#34;:&#34;$3.19&#34;,&#34;navChangePct&#34;:&#34;0.02%&#",
+      "bp": 0.7
+    },
+    "SPLG": {
+      "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-portfolio-sp-500-etf-splg",
+      "http": "200",
+      "bytes": 251054,
+      "fetched_kst": "2026-12-10T23:23:20+09:00",
+      "sha256": "1abdfd7a4efaefd4cbd57af8ccf3c6d46f881cf0eceb521df8407705241cfce2",
+      "label": "30-Day Median Bid/Ask Spread",
+      "pct": 0.01,
+      "raw_snippet": "30-Day Median Bid/Ask Spread\n    <span class=\"info\" tabindex=\"0\">\n        <svg class=\"ssmpsvg icon_info\" aria-hidden=\"true\">\n            <use xlink:href=\"#icon_info\"></use>\n        </svg>\n        <div class=\"info-data\">\n            <p>The median bid-ask spread is calculated by identifying national best bid and national best offer (&#34;NBBO&#34;) for each Fund as of the end of each 10 second interval during each trading day of the last 30 calendar days and dividing the difference between each such bid and offer by the midpoint of the NBBO. The median of those values is identified and posted on each business day.</p>\n        </div>\n    </span>\n\n                            </th>\n                            <td class=\"data\">0.01%</td>",
+      "bp": 1.0
+    }
+  },
+  "max_bp": 1.0,
+  "verdict": "통과",
+  "net_increment_pct_yr": 2.3838
+}

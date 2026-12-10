@@ -1,0 +1,34 @@
+# e523 원자료 인용 기록 (원문 HTML은 3.4MB라 커밋하지 않는다. 수집 해시는 여기 남긴다)
+
+## IVV
+- URL: https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf
+- 수집(KST): 2026-12-10T23:23:20+09:00  HTTP 200  3078512B
+- sha256: 894c5e025b5c9eb078b6b0699f879c7b1ff59e24b86f1ca7cdf2181437d011c1
+- 라벨: 30 Day Median Bid/Ask Spread
+- 공시값: 0.01% = 1.0bp
+- 원문 조각:
+```
+MedianBidAskSpread&quot;:{&quot;visible&quot;:true,&quot;label&quot;:&quot;30 Day Median Bid/Ask Spread&quot;,&quot;formattedValue&quot;:&quot;0.01%&quot;
+```
+
+## VOO
+- URL: https://investor.vanguard.com/investment-products/etfs/profile/voo
+- 수집(KST): 2026-12-10T23:23:20+09:00  HTTP 200  221654B
+- sha256: 99d43a6dd19c4c0d41290e8de1911bb5edb0685e0ecc48a822f260a3fadf3f13
+- 라벨: MedianBidAskSpread
+- 공시값: 0.007% = 0.7bp
+- 원문 조각:
+```
+30 DAYS OF PRIOR MONTH&#34;}],&#34;navChange&#34;:&#34;$0.10&#34;,&#34;thirtyDayMedianBidAskSpread&#34;:&#34;0.007%&#34;,&#34;marketPriceChange&#34;:&#34;$3.19&#34;,&#34;navChangePct&#34;:&#34;0.02%&#
+```
+
+## SPLG
+- URL: https://www.ssga.com/us/en/intermediary/etfs/spdr-portfolio-sp-500-etf-splg
+- 수집(KST): 2026-12-10T23:23:20+09:00  HTTP 200  251054B
+- sha256: 1abdfd7a4efaefd4cbd57af8ccf3c6d46f881cf0eceb521df8407705241cfce2
+- 라벨: 30-Day Median Bid/Ask Spread
+- 공시값: 0.01% = 1.0bp
+- 원문 조각:
+```
+30-Day Median Bid/Ask Spread <span class="info" tabindex="0"> <svg class="ssmpsvg icon_info" aria-hidden="true"> <use xlink:href="#icon_info"></use> </svg> <div class="info-data"> <p>The median bid-ask spread is calculated by identifying national best bid and national best offer (&#34;NBBO&#34;) for each Fund as of the end of each 10 second interval during each trading day of the last 30 calendar days and dividing the difference between each such bid and offer by the midpoint of the NBBO. The median of those values is identified and posted on each business day.</p> </div> </span> </th> <td cla
+```
