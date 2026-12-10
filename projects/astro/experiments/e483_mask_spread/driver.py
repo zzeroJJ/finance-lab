@@ -190,15 +190,13 @@ def main(mode="main"):
                               "n_mask": int((z & U).sum()), "ndec": kh})
     # 서술: 마스크별
     per_mask = {}
+    Us = U[sel]
     for name in NAMES9:
         mk = m[name][sel]
-        mm = mk & U
+        mm = mk & Us
         if mm.sum() < 10:
             per_mask[name] = {"n": int(mm.sum()), "skip": True}
             continue
-        parts_m = []
-        for d in range(NDEC):
-            pass
         # 마스크일 평균 대 전체 비마스크일 평균(층화 없이, 서술)
         per_mask[name] = {"n": int(mm.sum()),
                           "mean_mask": float(np.mean(Sw[sel][mm])),
@@ -213,7 +211,8 @@ def main(mode="main"):
 
     if mode == "selftest":
         st = {}
-        st["a_identity"] = float(abs(fstat(Sw, vol, np.ones_like(U), sel)[0]))
+        # (a) 항등: 스프레드가 상수면 두 집단 평균차가 정확히 0
+        st["a_identity"] = float(abs(fstat(np.zeros_like(Sw), vol, U, sel)[0]))
         dt_s, hi_s, lo_s, _ = load_spy_ohlc()
         i, j = 100, 101
         beta = np.log(hi_s[i] / lo_s[i]) ** 2 + np.log(hi_s[j] / lo_s[j]) ** 2
@@ -223,7 +222,7 @@ def main(mode="main"):
         st["b_hand"] = float(abs(hand - cs_pair(hi_s[i], lo_s[i], hi_s[j], lo_s[j])))
         S2 = Sw.copy()
         S2[U] += 20.0
-        st["c_inject"] = float(fstat(S2, vol, U, sel)[0])
+        st["c_inject"] = float(fstat(S2, vol, U, sel)[0] - fstat(Sw, vol, U, sel)[0])
         st["d_flip_sum"] = float(fstat(Sw, vol, ~U, sel)[0] + f)
         st["e_weight"] = float(fstat(Sw, vol, U, sel, weights="count")[0])
         rng = np.random.default_rng(SEED_P)

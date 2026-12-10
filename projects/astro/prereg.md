@@ -139,7 +139,7 @@
 | [e480_mask_episode_len](#e480_mask_episode_len) | A9 마스크일 상승분이 신규 진입일과 지속일 중 어디에 실리는가(비용 축) | `05562c9` (2026-12-10 10:14) | 완료 (차이 없음, f −2.780bp/일) | [results.md](experiments/e480_mask_episode_len/results.md) |
 | [e481_mask_vs_vix](#e481_mask_vs_vix) | A9 달력 마스크 북 대 전일 VIX 조건 북 (배치 몫의 원천 분해) | `42d09b6` (2026-12-10 10:23) | 완료 (차이 없음, f +0.652%p/년) | [results.md](experiments/e481_mask_vs_vix/results.md) |
 | [e482_mask_volume](#e482_mask_volume) | A9 마스크일은 거래활동이 몰리는 날인가 (체결 여건 대용) | `28a2cb4` (2026-12-10 10:42 KST) | 완료 (거래 몰림, f +4.888%p, MDE 3.909 ≤ δ* 4.00) | [results.md](experiments/e482_mask_volume/results.md) |
-| [e483_mask_spread](#e483_mask_spread) | A9 마스크일의 SPY 실효 스프레드 프록시(가격 폭 추정)가 비마스크일과 다른가 | `PREREG` (2026-12-10 11:05 KST) | 실행 전 | [results.md](experiments/e483_mask_spread/results.md) |
+| [e483_mask_spread](#e483_mask_spread) | A9 마스크일의 SPY 실효 스프레드 프록시(가격 폭 추정)가 비마스크일과 다른가 | `3336cab` (2026-12-10 11:12 KST) | 완료 (차이 없음, f −4.421bp, MDE 4.344 ≤ δ* 4.50, 비용 프록시 축 닫음) | [results.md](experiments/e483_mask_spread/results.md) |
 
 ---
 
@@ -9538,7 +9538,8 @@ N : 2(Holm m=2). 보조 시험 g = CAGR(변동성 일치 상수 북) − CAGR(�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: 실행 뒤 채운다
-- `code_commit`: 실행 뒤 채운다
-- `data_hashes` (`manifest.yaml`과 일치): 실행 뒤 채운다
-- 시드 확인(사전등록과 양방향 일치): 실행 뒤 채운다
+- 사전등록 커밋: `3336cab` (2026-12-10 11:12 KST)
+- `code_commit`: `3336cab`(사전등록, driver.py 포함)와 결과 커밋. `experiments/e483_mask_spread/driver.py` sha256 `1b9c05b67ee1757944029deedb0fe287b6e39dbac8270a882b4a585cc710213c`, 독립 재계산 `log/astro-bot/e483_verify.py` sha256 `2ff0591434fb7a8c718412394da5e649f8523e2c1a539b286a3d49ba29e104a3`.
+- `data_hashes` (`manifest.yaml`과 일치): `spy_yahoo_1d` `9bf9dba87639a26b4e81dd4c998aa3c4192e24f605bd7b971ac7eba7d6418c12`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`. 마스크는 e458 경유, 무위험은 이 실험에서 안 씀. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 483001(주 부트스트랩 2,000회)·483002(위약 200회 원형 이동)·483003(시드 교체 1,000회). 코드 상수와 사전등록이 같다.
+- 실행 결과: f −4.4206bp, p_boot .0050, SE 1.5515, MDE 4.3442 ≤ δ* 4.50, 95% 구간 [−7.5287, −1.5000], 반쪽 −0.1553/−7.5452. 잠근 규칙 3(`|f| < 4.50` ∧ `MDE ≤ 4.50`)이 발동해 **차이 없음**이다. 문턱 2번(더 싸다)에는 0.078bp 모자란다. 자기검정 8/8, 독립 재계산 차 0.0006bp. 판정 전 수정 2건((a) 항등을 상수 스프레드로, (c) 주입을 증가량으로)과 (h) 범위 확대는 results.md §6에 적었다.
