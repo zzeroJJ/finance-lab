@@ -164,7 +164,7 @@
 | [q164_speed_split](#q164_speed_split) | T 다리를 빠른 지평({1,3})과 느린 지평({12}) 두 하위 다리로 나눠 각자 변동성 스케일하면 LB1 Calmar가 오르는가 (N=1) | `844f1d9` (2026-12-10 11:40) | 완료 (미달, 지평 분할·지평별 위험 스케일 축 닫음) | [results.md](experiments/_harness/q164_speed_split/results.md) |
 | [q163_carry_tilt](#q163_carry_tilt) | T 다리 자산 가중에 캐리(보유수익) 신호를 곱하면 LB1의 CAGR이 오르는가 (γ 0.5·1.0, N=2) | `b0d09b8` (2026-12-10 12:40) | 완료 (미달, 자산 캐리 신호 축 닫음) | [results.md](experiments/_harness/q163_carry_tilt/results.md) |
 | [q165_seasonal_leverage](#q165_seasonal_leverage) | LB1 배율을 연간 계절 주기로 깎으면(9월 말 최저) Calmar가 오르는가 (h 0.20·0.35, N=2) | `58a0cfb` (2026-12-10 12:30) | 완료 (미달, 달력 계절 기울기 축 닫음) | [results.md](experiments/_harness/q165_seasonal_leverage/results.md) |
-| [q166_erc_tleg](#q166_erc_tleg) | T 다리 자산 가중을 역변동성 대신 상관 인지 균등위험(ERC)으로 바꾸면(총노출 동일) LB1 Calmar가 오르는가 (N=1) | `TBD` (2026-12-10 13:10) | 진행 중 | TBD |
+| [q166_erc_tleg](#q166_erc_tleg) | T 다리 자산 가중을 역변동성 대신 상관 인지 균등위험(ERC)으로 바꾸면(총노출 동일) LB1 Calmar가 오르는가 (N=1) | `375b945` (2026-12-10 13:10) | 완료 (미달, 상관 인지 가중 축 닫음) | [results.md](experiments/_harness/q166_erc_tleg/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -9143,3 +9143,7 @@ N = 1. 칸 하나이고 격자가 없으므로 DSR은 쓰지 않는다. 판정�
 ### 8. 실행
 
 `experiments/_harness/q166_erc_tleg/run.py`, 시드 166. 결과는 같은 폴더 `results.md`·`result.json`·`daily.csv`.
+- 2026-12-10 13:4x KST: 실행 완료. `run.py`(시드 166), `result.json`, `daily.csv`, `erc_weights.csv`, `results.md`.
+- 판정: **미달**. 12.59/−29.19/0.431 대 기준선 15.03/−25.61/0.587. ΔCalmar −0.156, ΔMDD −3.58, ΔCAGR −2.44, p 0.867, 반쪽 −0.357·−0.118, 위약 대비 +0.022로 일곱 조건 전부 미달.
+- 진단: 12개월 표본 공분산 위의 ERC 해가 무너졌다. 유효 자산 수 2.30, 한 자산 가중 1% 미만인 달 80.7%, 60% 초과인 달 30.5%, 월 가중 회전 0.505. 사전등록 §4대로 24·60개월·축소추정 판은 돌리지 않았다.
+- 자기검정: 배선 점검(e=역변동성) 기준선과 최대차 0.000, ERC 해 오차 4.4e-16, 기준선 15.03/−25.61/0.587(k 2.637, 회전 5.65/yr)가 q164·q165와 같다.
