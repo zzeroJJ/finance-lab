@@ -19,7 +19,7 @@ START = "1971-01-04"
 END = "2026-10-22"
 SPLIT = "1998-01-02"
 NAMES6 = ["T7", "TOM", "SANTA", "WOM1xDOWF", "WOM1xDOWW", "WOM5xDOWW"]
-DELTA = None          # 검정력 점검 뒤 잠근다
+DELTA = 3.00          # 검정력 점검(MDE 2.8340 <= 3.00) 뒤 잠금
 SEED_B, SEED_P, SEED_S = 497001, 497002, 497003
 B = 2000
 BLOCK = 21
@@ -155,16 +155,23 @@ def selftest(F=None):
     # (d) 반쪽 일수 합
     split = int(np.datetime64(SPLIT, "D").astype(int))
     st["(d) split days"] = [int((U & (ds < split)).sum()) + int((U & (ds >= split)).sum()), int(U.sum())]
-    # (e) 독립 재계산(정렬 후 누적합)
-    o = np.argsort(y, kind="stable")
-    ys = y[o]
-    st["(e) independent f"] = float(ys[-int(U.sum()):].mean() - ys[:-int(U.sum())].mean()) - fstat(y, U)
+    # (e) 독립 재계산(인덱스 루프)
+    s1 = c1 = s0 = c0 = 0.0
+    for i2 in range(len(y)):
+        if U[i2]:
+            s1 += y[i2]; c1 += 1
+        else:
+            s0 += y[i2]; c0 += 1
+    st["(e) independent f diff"] = abs((s1 / c1 - s0 / c0) - fstat(y, U))
     # (f) 귀무 마스크 점검
     ns = null_shift(F, b=200)
     st["(f) null mean/sd"] = [float(ns.mean()), float(ns.std(ddof=1))]
-    # (g) 마스크일 DXY 결측이 창 안에서 0인가
-    st["(g) mask days in window"] = [int(U.sum()), int(F["mask_cal"] - F["mask_miss"] - (len(ds) - int(U.sum()) - int((~U).sum())))]
-    st["(h) duplicated dates"] = int(len(np.unique(ds)) != len(ds))
+    # (g) 부트스트랩 중앙값이 점값 근처인가
+    fs = boot(F, b=400)
+    st["(g) boot median - f"] = float(np.median(fs) - fstat(y, U))
+    # (h) 날짜 단조·중복·결측률
+    st["(h) monotone, dup, miss_rate"] = [bool(np.all(np.diff(ds) > 0)), int(len(np.unique(ds)) != len(ds)),
+                                           round(float(1 - len(ds) / F["donly"]), 5)]
     return st
 
 

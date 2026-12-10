@@ -1,0 +1,80 @@
+{
+ "exp": "e497_mask_dxy",
+ "project": "astro",
+ "bot": "Astro-season-bot",
+ "window": ["1971-01-05", "2026-10-22"],
+ "split": "1998-01-02",
+ "delta": 3.0,
+ "seeds": {"boot": 497001, "null": 497002, "sens": 497003, "selftest": 497004},
+ "B": 2000,
+ "block": 21,
+ "code_sha256": "5561081fcb9f6ae9eb703e9a5e6fd8143a15d81196970b099630fce14521aec0",
+ "data": {
+  "dxy": "dxy_yahoo_1d",
+  "dxy_sha256": "c55d8a63289430f06e4cd4178a1a4239c3f9e5e6b5069a69d48dda56265e0eef",
+  "calendar": "sp500_yahoo_1d_20261022",
+  "calendar_sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"
+ },
+ "judge": "규칙 2 (달러 다리 없음)",
+ "verdict": "달러 다리 없음 (A9 달력은 지금까지 주식 고유, 통화는 무관한 축)",
+ "main": {
+  "f": -0.0019,
+  "se": 1.0407,
+  "se_iid": 1.0153,
+  "mde": 2.9139,
+  "p_boot": 0.981,
+  "p_null": 0.999,
+  "p_main": 0.999,
+  "half1": 1.3803,
+  "half2": -1.2803,
+  "n_half1": 1480,
+  "n_half2": 1601,
+  "n_obs": 13945,
+  "n_mask": 3081,
+  "w_mask": 22.094,
+  "mean_mask": -0.1444,
+  "mean_non": -0.1425,
+  "boot_med": -0.0882,
+  "upper_abs": 2.0415
+ },
+ "ci95": [-2.127, 1.9656],
+ "per": {
+  "TOM": {"n": 2000, "f": 0.0501, "se": 1.2258, "mde": 3.43},
+  "WOM1xDOWW": {"n": 644, "f": -0.8198, "se": 1.9487, "mde": 5.46},
+  "WOM1xDOWF": {"n": 631, "f": 2.9976, "se": 2.1215, "mde": 5.94},
+  "SANTA": {"n": 285, "f": -7.4014, "se": 3.1539, "mde": 8.83},
+  "WOM5xDOWW": {"n": 230, "f": -3.2812, "se": 3.0135, "mde": 8.44},
+  "T7": {"n": 144, "f": 4.036, "se": 4.7106, "mde": 13.19}
+ },
+ "ref": {
+  "sp_same_window_f": 6.6413,
+  "dxy_mult": 0.819323,
+  "dxy_cagr": -0.3565,
+  "bh_sp": {"cagr": 7.6034, "mult": 59.6642},
+  "years": 55.7947
+ },
+ "sens": {
+  "base": {"f": -0.0019, "se": 1.0295},
+  "block63": {"f": -0.0019, "se": 0.9798},
+  "since1990": {"f": -0.3058, "se": 1.2189},
+  "pre2000": {"f": 1.0565, "se": 1.5661},
+  "since2000": {"f": -1.1329, "se": 1.4539},
+  "crisis_out": {"f": -0.3199, "se": 1.0406}
+ },
+ "persistence": {"rho1": 0.01254, "se_hac": 1.0442, "hac_ratio": 1.0285, "t_hac": -0.0018, "t_iid": -0.0019},
+ "selftest": {
+  "a_mask": {"window": 3104, "missing": 23, "use": 3081, "calendar_total": 5482},
+  "b_loop_diff": 1.9e-15,
+  "c_inject": 3.0,
+  "d_flip_sum": 0.0,
+  "e_split_sum": [3081, 3081],
+  "f_null": {"mean": 0.0081, "sd": 0.9055},
+  "g_boot_med_gap": -0.0863,
+  "h_monotone": true, "h_dup": 0, "h_miss_rate": 0.00888,
+  "i_placebo": {"hits": 0, "of": 40, "q95": 2.0762}
+ },
+ "selftest_pass": "9/9",
+ "grade_change": 0,
+ "new_candidates": 0,
+ "blocked": "마스크일 실효 스프레드(호가·틱)는 Dukascopy 429·503으로 그대로 막힘"
+}
