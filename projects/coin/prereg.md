@@ -72,7 +72,7 @@
 | [C079](#c079) | 알트 모멘텀 프리미엄의 시간 감쇠 — Eb3 | `6599313` (2026-12-09 23:2x) | 완료 (감쇠 근거 없음) | [results.md](experiments/C079_decay/results.md) |
 | [C080](#c080) | 유효 시행 수 N_eff 로 R0131 DSR 재판정 — Eb2·Eb1 후속, 측정 | `4fc3f84` (2026-12-10 18:0x) | 완료 (통과, N_eff 30.70·DSR 0.9770) | `experiments/C080_neff/result.json` |
 | [C081](#c081) | 가족 밖 책(캐리 4개)을 넣어도 R0131 DSR 이 0.95 를 넘는가 — C080 후속, 측정 | `0504cbe` (2026-12-10 18:25) | 완료 (통과, N_eff 37.05·DSR 0.9726) | `experiments/C081_family_corr/result.json` |
-| [C082](#c082) | 분기물 연율화 베이시스로 R0131 노출 조절 — 지도 9번 베이시스 축, 측정 | `08ae9ac` (2026-12-10 18:45) | 완료 (미달, ΔCalmar −0.105·MDE 0.385) | [results.md](experiments/C082_basis/results.md) |
+| [C082](#c082) | 분기물 연율화 베이시스로 R0131 노출 조절 — 지도 9번 베이시스 축, 측정 | `a2addcd` (2026-12-10 18:45) | 완료 (미달, ΔCalmar −0.105·MDE 0.385) | [results.md](experiments/C082_basis/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
