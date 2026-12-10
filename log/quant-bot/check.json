@@ -1,0 +1,157 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "tables": {
+    "LB1_base": {
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25"
+    },
+    "C0_base": {
+      "cagr": 13.86,
+      "mdd": -26.39,
+      "calmar": 0.525,
+      "n": 9801,
+      "start": "1988-01-04",
+      "end": "2026-11-30",
+      "mdd_peak": "2022-01-03",
+      "mdd_trough": "2022-12-28"
+    }
+  },
+  "cells": {},
+  "diag": {},
+  "ladder": [
+    {
+      "lev": 1.64,
+      "min_pct": 29.81,
+      "min_date": "2015-02-26",
+      "median_pct": 47.0,
+      "below30": 10,
+      "below32": 122,
+      "below35": 363
+    },
+    {
+      "lev": 1.6,
+      "min_pct": 30.6,
+      "min_date": "2015-02-26",
+      "median_pct": 48.16,
+      "below30": 0,
+      "below32": 45,
+      "below35": 251
+    },
+    {
+      "lev": 1.56,
+      "min_pct": 31.42,
+      "min_date": "2015-02-26",
+      "median_pct": 49.39,
+      "below30": 0,
+      "below32": 31,
+      "below35": 185
+    },
+    {
+      "lev": 1.52,
+      "min_pct": 32.29,
+      "min_date": "2015-02-26",
+      "median_pct": 50.68,
+      "below30": 0,
+      "below32": 0,
+      "below35": 145
+    },
+    {
+      "lev": 1.48,
+      "min_pct": 33.2,
+      "min_date": "2015-02-26",
+      "median_pct": 52.05,
+      "below30": 0,
+      "below32": 0,
+      "below35": 86
+    },
+    {
+      "lev": 1.44,
+      "min_pct": 34.14,
+      "min_date": "2016-07-25",
+      "median_pct": 53.49,
+      "below30": 0,
+      "below32": 0,
+      "below35": 38
+    }
+  ],
+  "cushion": {
+    "min_pct": -0.19,
+    "min_date": "2015-02-26",
+    "median_pct": 17.0,
+    "p10_pct": 7.34,
+    "days_lt_1pp": 39,
+    "worst_gap_pct": -3.05,
+    "worst_gap_date": "2015-08-24",
+    "days_cushion_below_abs_worst_gap": 166
+  },
+  "top_gross": [
+    {
+      "date": "2016-07-19",
+      "gross": 2.034,
+      "margin_pct": 30.54,
+      "gap_pct": 0.03
+    },
+    {
+      "date": "2016-07-27",
+      "gross": 2.034,
+      "margin_pct": 30.26,
+      "gap_pct": 0.25
+    },
+    {
+      "date": "2016-07-28",
+      "gross": 2.034,
+      "margin_pct": 30.07,
+      "gap_pct": -0.27
+    },
+    {
+      "date": "2016-07-08",
+      "gross": 2.034,
+      "margin_pct": 30.54,
+      "gap_pct": 0.38
+    },
+    {
+      "date": "2016-07-07",
+      "gross": 2.034,
+      "margin_pct": 30.28,
+      "gap_pct": -0.06
+    },
+    {
+      "date": "2016-07-15",
+      "gross": 2.034,
+      "margin_pct": 30.41,
+      "gap_pct": -0.05
+    },
+    {
+      "date": "2016-07-18",
+      "gross": 2.034,
+      "margin_pct": 30.52,
+      "gap_pct": 0.18
+    },
+    {
+      "date": "2016-07-26",
+      "gross": 2.034,
+      "margin_pct": 30.09,
+      "gap_pct": 0.17
+    }
+  ],
+  "worst_day_detail": {
+    "date": "2015-02-26",
+    "gross": 1.975,
+    "k": 2.943,
+    "margin_pct": 29.81,
+    "gap_pct": -0.06
+  },
+  "selftest": {
+    "min_pct_matches_q183": true,
+    "below30_matches_q183": true
+  }
+}
