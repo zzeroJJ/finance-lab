@@ -1,0 +1,49 @@
+{
+ "a_accounting": {
+  "n": 24819,
+  "tue_wed": 10103,
+  "mid": 4783,
+  "first": "1928-01-03",
+  "last": "2026-10-22",
+  "dup_dates": 0,
+  "monotone": true
+ },
+ "b_ols_check": {
+  "f_ols": -5.9891340906368296,
+  "diff": 1.7763568394002505e-14
+ },
+ "c_inject_20": {
+  "f": 14.010865909363188,
+  "expected": 14.010865909363188
+ },
+ "d_inject_m20": {
+  "f": -25.98913409063681,
+  "expected": -25.98913409063681
+ },
+ "e_null200": {
+  "mean": -0.15907166989004046,
+  "sd": 2.334462392467217,
+  "ratio_to_se_iid": 1.006406261607353
+ },
+ "f_placebo40": {
+  "hits": 3,
+  "rate": 0.075
+ },
+ "g_missing": {
+  "nan_y": 0,
+  "dup": 0
+ },
+ "h_bound_1_15": {
+  "n_mid": 7156,
+  "n_nonmid": 2947
+ },
+ "h_bound_16_end": {
+  "n_mid": 2947,
+  "n_nonmid": 7156
+ },
+ "i_month_reset": {
+  "months": 1186,
+  "first_rank_all_1": true,
+  "max_rank": 23
+ }
+}

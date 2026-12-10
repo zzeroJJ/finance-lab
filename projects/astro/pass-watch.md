@@ -105,6 +105,8 @@
 | e265 | FAIL · 목록 정정(2026-11-16) · e338 복원 실행 재현 안 됨(입력 판본 다름, 등급 유지) · e339 절단 입력에서도 어긋남(2026-11-16) | 월·금 거래량(일본·영국) | 목록 오기 정정(2026-11-16) — 원 result.json·results.md 가 FAIL(TUE_VOL_OOS p_main .8329, MONFRY p_main .9267). 자료가 없어 재실행은 못 했고 원 기록으로 정정, [재현 결과](experiments/e337_daily_repro_b1/results.md), [원 실험](https://github.com/zzeroJJ/ai-memory/tree/25fcbdfdbf5f5869034da7e771353450f403cd1f/projects/astro/experiments/e265_tue_volume_intl/) [e339 결과](experiments/e339_window_cut_b1/results.md) |
 합계 12 = 무효 4 + FAIL 4(e98 목록 FAIL 확인, e248·e255·e265 목록 오기 정정) + 미확정 4(e61·e66·e68·e69, MDE>δ* 강등).
 
+사전등록 기록(후보 아님): e499 월중반(거래일 6~15위) 화·수요일이 같은 요일 다른 날보다 높은가 — 사전등록 §4 규칙 2(증폭 없음)가 발동했고 점값은 **−5.99bp/일**(p .012)로 유의한 음수다. 규칙 3(반대 방향)은 −6.60 문턱에 0.61bp 미달. 후보로 세지 않는다. [results.md](experiments/e499_midmonth_midweek/results.md)
+
 ## 3. 기록용 후보
 
 구엔진 27건 = 구엔진 PASS 1(e35) + 구엔진 WATCH(강) 3 + 구엔진 WATCH 23. 현재 게이트가 아니므로 후보로 세지 않는다. 재채점 후보로만 둔다.
