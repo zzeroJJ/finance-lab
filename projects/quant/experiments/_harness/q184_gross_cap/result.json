@@ -1,0 +1,154 @@
+{
+  "window": [
+    "2004-01-02",
+    "2026-11-30"
+  ],
+  "tables": {
+    "LB1_base": {
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25"
+    },
+    "C0_base": {
+      "cagr": 13.86,
+      "mdd": -26.39,
+      "calmar": 0.525,
+      "n": 9801,
+      "start": "1988-01-04",
+      "end": "2026-11-30",
+      "mdd_peak": "2022-01-03",
+      "mdd_trough": "2022-12-28"
+    }
+  },
+  "cells": {
+    "C2.03": {
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25",
+      "margin": {
+        "min_pct": 29.81,
+        "min_date": "2015-02-26",
+        "days_below_30": 9,
+        "days_below_32": 122,
+        "median_pct": 47.0,
+        "days_cushion_lt_worst_gap": 166
+      },
+      "bind_days": 20,
+      "k_mean": 2.637,
+      "gross_max": 2.03,
+      "turnover_yr": 5.65,
+      "dCAGR": 0.0,
+      "dMDD": 0.0,
+      "dCalmar": 0.0,
+      "p": 1.0,
+      "half1_dcagr": 0.0,
+      "half2_dcagr": 0.0,
+      "cond": {
+        "margin_30": false,
+        "no_days_below": false,
+        "dcagr": true,
+        "dmdd": true,
+        "dcalmar_p": false,
+        "halves": true
+      },
+      "pass": false,
+      "bind_days_note": "상한 발동일 = 기준 곡선 gross > C 인 날"
+    },
+    "C1.95": {
+      "cagr": 15.03,
+      "mdd": -25.61,
+      "calmar": 0.587,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25",
+      "margin": {
+        "min_pct": 30.22,
+        "min_date": "2015-02-26",
+        "days_below_30": 0,
+        "days_below_32": 122,
+        "median_pct": 47.0,
+        "days_cushion_lt_worst_gap": 166
+      },
+      "bind_days": 60,
+      "k_mean": 2.636,
+      "gross_max": 1.95,
+      "turnover_yr": 5.64,
+      "dCAGR": 0.0,
+      "dMDD": 0.0,
+      "dCalmar": 0.0,
+      "p": 0.6275,
+      "half1_dcagr": 0.0,
+      "half2_dcagr": 0.0,
+      "cond": {
+        "margin_30": true,
+        "no_days_below": true,
+        "dcagr": true,
+        "dmdd": true,
+        "dcalmar_p": false,
+        "halves": true
+      },
+      "pass": false,
+      "bind_days_note": "상한 발동일 = 기준 곡선 gross > C 인 날"
+    }
+  },
+  "diag": {},
+  "base_margin": {
+    "min_pct": 29.81,
+    "min_date": "2015-02-26",
+    "days_below_30": 10,
+    "days_below_32": 122,
+    "median_pct": 47.0,
+    "days_cushion_lt_worst_gap": 166
+  },
+  "base": {
+    "cagr": 15.03,
+    "mdd": -25.61,
+    "calmar": 0.587,
+    "n": 5764,
+    "start": "2004-01-02",
+    "end": "2026-11-30",
+    "mdd_peak": "2015-04-10",
+    "mdd_trough": "2015-08-25"
+  },
+  "verdict": false,
+  "selftest": {
+    "maxdiff_LB1_base_vs_q151": 5e-09,
+    "k_mean": 2.637,
+    "turnover_yr": 5.65,
+    "gross_mean_base": 1.321
+  },
+  "bench": {
+    "B0": {
+      "cagr": 10.65,
+      "mdd": -55.25,
+      "calmar": 0.193,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2007-10-09",
+      "mdd_trough": "2009-03-09"
+    },
+    "B1": {
+      "cagr": 7.8,
+      "mdd": -32.96,
+      "calmar": 0.237,
+      "n": 5764,
+      "start": "2004-01-02",
+      "end": "2026-11-30",
+      "mdd_peak": "2007-12-10",
+      "mdd_trough": "2009-03-09"
+    }
+  }
+}
