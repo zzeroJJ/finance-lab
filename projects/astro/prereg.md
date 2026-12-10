@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e494_size_dimension](#e494_size_dimension) | A9 마스크일 프리미엄은 소형주에서 더 큰가 (규모 축) | `<pending>` (2026-12-10 14:05) | 진행 중 | TBD |
+| [e494_size_dimension](#e494_size_dimension) | A9 마스크일 프리미엄은 소형주에서 더 큰가 (규모 축) | `532295a` (2026-12-10 14:12) | 완료 (규모 차이 없음) | [results.md](experiments/e494_size_dimension/results.md) |
 | [e334_cross_asset_rev1](#e334_cross_asset_rev1) | 원본 PREREG를 그대로 쓴다 (e334 신빈티지 재실행) | `6ab1071` (2026-11-14 01:08) | 완료 (WATCH(강) 2) | [results.md](experiments/e334_cross_asset_rev1/results.md) |
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
 | [e143_ariel_preholiday_rev1](#e143_ariel_preholiday_rev1) | 원본 PREREG를 그대로 쓴다 (e143 Ariel 휴장 전일 재현) | `8c87b97` (2026-11-16 12:27) | 완료 (PASS 재현, 여섯 행 일치) | [results.md](experiments/e143_ariel_preholiday_rev1/results.md) |
@@ -10534,9 +10534,9 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: TBD
-- `code_commit`: TBD
-- `data_hashes`: TBD
-- 시드 확인(사전등록과 양방향 일치): TBD
-- `env`: TBD
+- 사전등록 커밋: `532295a` (2026-12-10 14:12 KST, 결과 계산 전 푸시)
+- `code_commit`: 결과 커밋에 `driver.py`를 함께 넣었다. 사전등록본 sha256 `3796a4166feb7b3d2138e06ad665e09202837b84f78c5575db25782c2c6891e4`, 실행본 sha256 `f0254ed2a3d4f46634ba05e6cbb5e4ed25d1eb28f1fde51051de0b0ea75f79f9`(p_boot 정의·창 라벨·두 다리 표기·마스크별 SE를 판정 전에 고쳤고, f·SE·MDE는 고치기 전후 같다. results.md §5)
+- `data_hashes`: `russell2000_yahoo_1d` `fe9691d94317f598f666a8c05849ecf37639de56f6a55b042764e20919630a79`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인(사전등록과 양방향 일치): 494001(주 부트스트랩)·494002(라벨 이동)·494003(민감도)·494004(자기검정). 양방향 일치
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x·pandas 3.1.1. LLM은 계산에 쓰지 않음. 판정 f **+2.5553bp/일**·p_main **.2825**·SE 1.8007·MDE **5.0420 ≤ δ* 5.25**·반쪽 +8.8767/−3.6410으로 규칙 3(규모 차이 없음) 발동. 관측 9,853(마스크 2,175·22.074%)·39.113년, 두 다리 프리미엄 S&P +6.9077·러셀 +9.4629bp. 자기검정 8/9((f) 위약 오검출 7/40 = 17.5%), 독립 재계산 차 9.3e-15. 등급 변경 0, 새 후보 0
 

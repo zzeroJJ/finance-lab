@@ -1,0 +1,32 @@
+{
+ "a_union": true,
+ "b_indep": {
+  "f_loop": 2.5552861953959822,
+  "diff": 9.325873406851315e-15
+ },
+ "c_inject": 20.0,
+ "d_sign": 0.0,
+ "e_part": {
+  "total": 9853,
+  "mask": 2175,
+  "non": 7678
+ },
+ "f_falsepos": "7/40",
+ "g_bootmed": {
+  "median": 2.528000138290247,
+  "diff": 0.02728605710572607
+ },
+ "h_dates": {
+  "monotone": true,
+  "first": "1987-09-11",
+  "last": "2026-10-22",
+  "bad_d": 0
+ },
+ "i_align": {
+  "sp_days_in_window": 9853,
+  "aligned": 9853,
+  "common": 9853,
+  "dropped": 0
+ },
+ "rho1": -0.037551254557277085
+}

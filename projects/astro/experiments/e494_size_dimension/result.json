@@ -1,0 +1,169 @@
+{
+ "exp": "e494_size_dimension",
+ "project": "astro",
+ "bot": "Astro-season-bot",
+ "window": [
+  "1987-09-11",
+  "2026-10-22"
+ ],
+ "split": "2007-01-01",
+ "delta": 5.25,
+ "seeds": {
+  "boot": 494001,
+  "null": 494002,
+  "sens": 494003,
+  "selftest": 494004
+ },
+ "B": 2000,
+ "block": 21,
+ "code_sha256": "f0254ed2a3d4f46634ba05e6cbb5e4ed25d1eb28f1fde51051de0b0ea75f79f9",
+ "code_sha256_prereg": "3796a4166feb7b3d2138e06ad665e09202837b84f78c5575db25782c2c6891e4",
+ "data": {
+  "rut": "russell2000_yahoo_1d",
+  "rut_sha256": "fe9691d94317f598f666a8c05849ecf37639de56f6a55b042764e20919630a79",
+  "sp": "sp500_yahoo_1d_20261022",
+  "sp_sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"
+ },
+ "judge": "규칙 3 (규모 차이 없음)",
+ "verdict": "규모 차이 없음 (대형·소형이 같이 움직인다)",
+ "main": {
+  "f": 2.5553,
+  "p_boot": 0.156,
+  "p_null": 0.2825,
+  "p_main": 0.2825,
+  "se": 1.8007,
+  "mde": 5.042,
+  "half1": 8.8767,
+  "half2": -3.641,
+  "n_half1": 4870,
+  "n_half2": 4983,
+  "n_obs": 9853,
+  "n_mask": 2175,
+  "w_mask": 22.074,
+  "years": 39.113,
+  "boot_med": 2.528
+ },
+ "ci95": [
+  -0.9741,
+  6.0847
+ ],
+ "legs": {
+  "sp_premium_bp": 6.9077,
+  "rut_premium_bp": 9.4629
+ },
+ "per": {
+  "T7": {
+   "n": 100,
+   "f": -19.8101,
+   "se": 7.7402,
+   "p_holm": 0.0629
+  },
+  "SANTA": {
+   "n": 204,
+   "f": 9.9473,
+   "se": 5.0216,
+   "p_holm": 0.238
+  },
+  "WOM5xDOWW": {
+   "n": 164,
+   "f": 8.2958,
+   "se": 6.3904,
+   "p_holm": 0.7769
+  },
+  "TOM": {
+   "n": 1411,
+   "f": 2.6205,
+   "se": 2.1682,
+   "p_holm": 0.7769
+  },
+  "WOM1xDOWF": {
+   "n": 441,
+   "f": 2.5526,
+   "se": 3.4347,
+   "p_holm": 0.9148
+  },
+  "WOM1xDOWW": {
+   "n": 457,
+   "f": -0.7125,
+   "se": 3.4489,
+   "p_holm": 0.9148
+  }
+ },
+ "ref": {
+  "bh_sp_price": {
+   "cagr": 8.441,
+   "mdd": -56.78,
+   "mult": 23.8
+  },
+  "bh_rut_price": {
+   "cagr": 7.401,
+   "mdd": -59.89,
+   "mult": 16.32
+  }
+ },
+ "sens": {
+  "block63": {
+   "f": 2.5553,
+   "p_boot": 0.187
+  },
+  "trim500": {
+   "f": 2.5678,
+   "n": 9848
+  },
+  "y1990": {
+   "f": 1.9591,
+   "n": 9270,
+   "n_mask": 2047
+  },
+  "y2000": {
+   "f": -2.1455,
+   "n": 6742,
+   "n_mask": 1490
+  },
+  "y2010": {
+   "f": -4.0609,
+   "n": 4227,
+   "n_mask": 931
+  },
+  "x1987": {
+   "f": 2.1563,
+   "n": 9811
+  },
+  "x2000": {
+   "f": 2.3027,
+   "n": 9811
+  },
+  "x2008": {
+   "f": 2.1914,
+   "n": 9644
+  }
+ },
+ "selftest": {
+  "a_union_identical": true,
+  "b_f_loop": 2.5552861953959822,
+  "b_diff": 9.3e-15,
+  "b_indep_pandas": 2.5552862,
+  "c_inject_delta": 20.0,
+  "d_flip_sum": 0.0,
+  "e_split_sum": true,
+  "f_false_pos": {
+   "hits": 7,
+   "of": 40,
+   "rate": 0.175
+  },
+  "g_boot_med": 2.528,
+  "g_gap": 0.0273,
+  "h_monotone": true,
+  "h_first": "1987-09-11",
+  "h_last": "2026-10-22",
+  "h_nan_obs": 0,
+  "i_sp_days_in_window": 9853,
+  "i_aligned": 9853,
+  "i_missing": 0,
+  "rho1": -0.0376
+ },
+ "selftest_pass": "8/9 (f 미달)",
+ "grade_change": 0,
+ "new_candidates": 0,
+ "blocked": "마스크일 실효 스프레드(호가·틱)는 그대로 막힘"
+}
