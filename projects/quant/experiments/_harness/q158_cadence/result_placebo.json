@@ -1,0 +1,51 @@
+{
+  "gbar_week": 0.8429,
+  "gbar_daily": 0.8436,
+  "cells": {
+    "placebo_week_mean": {
+      "cagr": 13.8,
+      "mdd": -23.74,
+      "calmar": 0.581,
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25"
+    },
+    "placebo_daily_mean": {
+      "cagr": 13.8,
+      "mdd": -23.74,
+      "calmar": 0.581,
+      "mdd_peak": "2015-04-10",
+      "mdd_trough": "2015-08-25"
+    }
+  },
+  "base": {
+    "cagr": 15.03,
+    "mdd": -25.61,
+    "calmar": 0.587,
+    "mdd_peak": "2015-04-10",
+    "mdd_trough": "2015-08-25"
+  },
+  "weekly": {
+    "cagr": 13.92,
+    "mdd": -22.86,
+    "calmar": 0.609,
+    "mdd_peak": "2015-04-10",
+    "mdd_trough": "2015-12-11"
+  },
+  "daily": {
+    "cagr": 13.44,
+    "mdd": -23.27,
+    "calmar": 0.578,
+    "mdd_peak": "2021-11-24",
+    "mdd_trough": "2023-02-24"
+  },
+  "timing_effect_weekly": {
+    "dCalmar_vs_placebo": 0.028,
+    "dMDD_vs_placebo": 0.88,
+    "dCAGR_vs_placebo": 0.12,
+    "level_effect_vs_base": {
+      "dCalmar": -0.006,
+      "dMDD": 1.87,
+      "dCAGR": -1.23
+    }
+  }
+}
