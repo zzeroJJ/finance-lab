@@ -140,7 +140,7 @@
 | [e481_mask_vs_vix](#e481_mask_vs_vix) | A9 달력 마스크 북 대 전일 VIX 조건 북 (배치 몫의 원천 분해) | `42d09b6` (2026-12-10 10:23) | 완료 (차이 없음, f +0.652%p/년) | [results.md](experiments/e481_mask_vs_vix/results.md) |
 | [e482_mask_volume](#e482_mask_volume) | A9 마스크일은 거래활동이 몰리는 날인가 (체결 여건 대용) | `28a2cb4` (2026-12-10 10:42 KST) | 완료 (거래 몰림, f +4.888%p, MDE 3.909 ≤ δ* 4.00) | [results.md](experiments/e482_mask_volume/results.md) |
 | [e483_mask_spread](#e483_mask_spread) | A9 마스크일의 SPY 실효 스프레드 프록시(가격 폭 추정)가 비마스크일과 다른가 | `3336cab` (2026-12-10 11:12 KST) | 완료 (차이 없음, f −4.421bp, MDE 4.344 ≤ δ* 4.50, 비용 프록시 축 닫음) | [results.md](experiments/e483_mask_spread/results.md) |
-| [e484_mask_overlap_additivity](#e484_mask_overlap_additivity) | A9 마스크가 2개 이상 겹친 날의 프리미엄이 1개인 날보다 큰가(겹침 가산성) | `<sha>` (2026-12-10 11:10) | 진행 중 | TBD |
+| [e484_mask_overlap_additivity](#e484_mask_overlap_additivity) | A9 마스크가 2개 이상 겹친 날의 프리미엄이 1개인 날보다 큰가(겹침 가산성) | `87bd740` (2026-12-10 11:10 KST) | 완료 (가산, f +15.570bp, p_main .0005, MDE 9.767, 반쪽 +18.075/+5.397) | [results.md](experiments/e484_mask_overlap_additivity/results.md) |
 
 ---
 
@@ -9629,3 +9629,9 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 - (h) 비마스크 항 상쇄: f를 비마스크 항 없이 [mean_G2 − mean_G1]로 다시 계산하면 같은 값(항등, 1e-9).
 
 ### 8. 실행 기록
+- 사전등록 커밋: `87bd740`(2026-12-10 11:10 KST). `prereg.md`와 `driver.py`를 같은 커밋에 넣고 실행 전에 push했다.
+- `code_commit`: `87bd740`(사전등록)와 결과 커밋. `experiments/e484_mask_overlap_additivity/driver.py`. 독립 재계산 `log/astro-bot/e484_verify.py`.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, 민감도 `sp500_tr_yahoo_1d` `e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71`. 마스크는 e458 `build()` 경유. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 484001(주 부트스트랩 2,000회)·484002(라벨 재배치 2,000회)·484003(자기검정 재배치 30회)·484004(블록 63). 코드 상수와 사전등록이 같다.
+- `env`: Debian trixie, Python 3.11 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
+- 실행 결과: 창 1928-01-03~2026-10-22(24,819일, 유니온 6,598일·26.58%, 겹침 1,688·단일 4,910·비마스크 18,221)에서 f **+15.5698bp/일**, p_boot .0000, p_null .0004998, p_main .0004998, SE 3.4883, MDE 9.7671, 95% 구간 [+8.5005, +22.1193], 반쪽(2007-01-01) +18.0752/+5.3969다. 겹침일 프리미엄 +23.747 대 단일일 +8.178, 비마스크일 평균 −0.786. 잠근 규칙 1로 판정은 **가산**이다. MDE가 δ* 9.50을 0.267 넘으나 '가산' 갈래에는 MDE 조건이 없고 δ*는 결과 뒤에 바꾸지 않았다. 강건성: 블록 63 SE 3.311, 1990~ +8.283·2000~ +7.028·2010~ +5.603, 총수익 1988-01-05~ +8.746, 무위험 차감 +15.617, 마스크 하나 빼기 `TOM` +9.969~`WOM1xDOWW` +16.517. 지속성 rho1 −0.0446·SE_HAC/SE_iid 0.965로 문턱 아래. 자기검정 8/8, 독립 재계산 차 5e-7. 고친 것 1건(반쪽 대입식 오타)은 판정 전·점값 출력 전. 접은 실행 0, 버린 변형 0, 버린 실행 0. 등급 변경 0, 새 후보 0.
