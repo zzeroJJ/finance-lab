@@ -1,6 +1,6 @@
 # q162 — 4자산 T 다리(원자재 제외) LB1은 1973~2003에서도 C0 1배를 Calmar로 이기는가
 
-- 사전등록: `039cafe` (2026-12-10 11:05 KST), `projects/quant/prereg.md` §q162_long_regime
+- 사전등록: `ea1a59d` (2026-12-10 11:05 KST), `projects/quant/prereg.md` §q162_long_regime
 - 실행: `experiments/_harness/q162_long_regime/run.py`, 결과 `result.json`, 곡선 `daily.csv`
 - 창: **1973-01-02~2003-12-31**(7,828거래일, 끝 2003-12-31). 패널 1970-01-02~2026-12-09, 워밍업 1970~1972
 - 규약: MOC(결정일 종가), LB1 5bp·조달 T-bill+2.0%/yr·배율 1.64, C0 1배 비용 0(q155 규약)

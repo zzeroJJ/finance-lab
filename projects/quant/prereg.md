@@ -160,7 +160,7 @@
 | [q159_riskoff_destination](#q159_riskoff_destination) | C0 주식 비운 몫을 10년채 대신 T 다리(1배)에 맡기면 LB1 Calmar·MDD가 나아지는가 (N=2) | `6220a90` (2026-12-10 10:14) | 완료 (미달) | [results.md](experiments/_harness/q159_riskoff_destination/results.md) |
 | [q160_daily_loss_cap](#q160_daily_loss_cap) | 이틀째 되는 급락에서 배율을 하루만 낮추면 LB1 Calmar·MDD가 나아지는가 (N=2) | `73d265f` (2026-12-10 10:24) | 완료 (미달) | [results.md](experiments/_harness/q160_daily_loss_cap/results.md) |
 | [q161_sector_breadth](#q161_sector_breadth) | 미국 9개 섹터 12개월 추세 폭 게이트: 축소 몫을 국채로 (문턱 2, N=2) | `812bc55` (2026-12-10 10:40) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q161_sector_breadth/results.md) |
-| [q162_long_regime](#q162_long_regime) | 4자산 T 다리(원자재 제외) LB1은 1973~2003 인플레·전쟁 위기에서도 C0 1배를 Calmar로 이기는가 (N=1) | `039cafe` (2026-12-10 11:05) | 완료 (미달, 표본 확대·4자산 LB1 축 닫음) | [results.md](experiments/_harness/q162_long_regime/results.md) |
+| [q162_long_regime](#q162_long_regime) | 4자산 T 다리(원자재 제외) LB1은 1973~2003 인플레·전쟁 위기에서도 C0 1배를 Calmar로 이기는가 (N=1) | `ea1a59d` (2026-12-10 11:05) | 완료 (미달, 표본 확대·4자산 LB1 축 닫음) | [results.md](experiments/_harness/q162_long_regime/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
