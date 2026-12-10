@@ -154,7 +154,7 @@
 | [q153_krw_hedge](#q153_krw_hedge) | 원화 투자자의 환헤지 비율(h 0.5·1.0)이 LB1의 원화 표시 Calmar·MDD를 개선하는가 (N=2) | `933e561` (2026-12-10 08:40) | 완료 (미달, 원화 환헤지 축 닫음) | [results.md](experiments/_harness/q153_krw_hedge/results.md) |
 | [q154_funding_spread](#q154_funding_spread) | LB1(1.64배)의 C0 대비 Calmar 우위는 조달 스프레드가 얼마까지 오르면 사라지는가 (손익분기 c*) | `eb56195` (2026-12-10 08:56) | 완료 (미달, 조달 축 닫음) | [results.md](experiments/_harness/q154_funding_spread/results.md) |
 | [q155_defensive_basket](#q155_defensive_basket) | C0의 위험회피 목적지를 국채 단독에서 국채·금·원자재·달러 바스켓으로 바꾸면 Calmar가 오르는가 (N=2) | `e63d862` (2026-12-10 09:05) | 완료 (미달, 방어 구성 축 닫음) | [results.md](experiments/_harness/q155_defensive_basket/results.md) |
-| [q156_tvol_window](#q156_tvol_window) | T 다리 변동성 목표 추정 창을 36개월에서 60·24개월로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `<sha>` (2026-12-10 09:20) | 진행 중 | TBD |
+| [q156_tvol_window](#q156_tvol_window) | T 다리 변동성 목표 추정 창을 36개월에서 60·24개월로 바꾸면 LB1의 Calmar·MDD가 나아지는가 (N=2) | `9893524` (2026-12-10 09:20) | 완료 (미달, 추정 창 축 닫음) | [results.md](experiments/_harness/q156_tvol_window/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8413,11 +8413,11 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `<sha>` (2026-12-10 09:20 KST)
+- 사전등록 커밋: `9893524` (2026-12-10 09:20 KST)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q156_tvol_window/run.py`
 - 시드 확인: 156, 블록 252일, B=2,000
 - `env`: Debian trixie, Python 3.13, pandas·numpy, 엔진 `c0_lib`(`C0_EXE_LAG=0`, `C0_END=2026-11-30`, `C0_LIVE_TAIL=1`), 비용 5bp.
-- 판정: TBD
-- 값: TBD
-- 자기검정: TBD
-- 폐기 판본: TBD
+- 판정: **미달, 추정 창 축 닫음.** W=60이 ΔCalmar +0.038로 문턱만 넘고 ΔMDD +1.60(문턱 +2.0)·p 0.257·앞 반쪽 −0.014에서 걸렸다. 보조 W=24도 다섯 중 셋 미달.
+- 값: W36 15.03/−25.61/0.587 · W24 15.06/−24.84/0.606 · W60 15.01/−24.01/0.625. C0 1배 1988~ 13.86/−26.39/0.525. 같은 창 B0 10.65/−55.25, B1 7.80/−32.96. k 평균 2.637·2.653·2.603, 상한 접촉 33.8%·40.2%·27.9%. W60 낙폭 골 2021-11-24→2023-10-27.
+- 자기검정: W=36 기준선이 q151 하네스 `LB1_base` 대비 일별 최대차 5.0e-9(9,801일), C0 5.0e-9. 기대값 15.03/−25.61/0.587 재현.
+- 폐기 판본: 없음. 첫 실행이 월간 인덱스에 일별 창 필터를 걸어 KeyError로 멈췄고 필터만 고쳐 다시 돌렸다(계산 불변).
