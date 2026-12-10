@@ -156,7 +156,7 @@ def main(mode="main"):
     h1, h2 = halves(dates, R["gP"], R["gG"])
     out = {
         "exp_id": "e477_trend_guard",
-        "window": [str(dates[0]), str(dates[-1])],
+        "window": [str(dates[0].astype("datetime64[D]")), str(dates[-1].astype("datetime64[D]"))],
         "n_days": int(n), "years": yrs,
         "mask_days": int(Ua.sum()), "mask_share": share,
         "guard_off_mask_days": int((Ua & ~ga).sum()),
@@ -184,6 +184,7 @@ def main(mode="main"):
     out["bh_equity"] = {"cagr": cagr_pp(r, yrs), "mdd": mdd(r) * 100.0}
 
     # 서술: 상태별 마스크일 초과수익 (bp/일)
+    p_lvl = np.exp(np.cumsum(p_r / 1e4))
     exc = r - rfb
     y = np.where(Ua, exc, np.nan)
     out["desc"] = {
@@ -191,7 +192,7 @@ def main(mode="main"):
         "mask_off_guard_excess_bp": float(np.nanmean(np.where(Ua & ~ga, exc, np.nan))),
         "nonmask_excess_bp": float(np.mean(exc[~Ua])),
         "mask_off_guard_mean_sma_gap_pct":
-            float(np.mean([(p_r[idx[k]] / np.mean(p_r[idx[k] - SMOOTH + 1:idx[k] + 1]) - 1.0) * 100
+            float(np.mean([(p_lvl[idx[k]] / np.mean(p_lvl[idx[k] - SMOOTH + 1:idx[k] + 1]) - 1.0) * 100
                            for k in np.where(Ua & ~ga)[0]])),
     }
 
@@ -251,9 +252,10 @@ def selftest():
     res["(b) identity"] = WBASE + (WMASK - WBASE) * float((Ua & guard).mean())
     res["(b) pass"] = abs(res["(b) mean_w_guarded"] - res["(b) identity"]) < 1e-12
 
-    # (c) 주입: 가드가 꺼진 마스크일에 +50bp를 더하면 가드 북만 오르므로 f가 커진다
+    # (c) 주입: 가드가 꺼진 마스크일에 -50bp 충격을 넣으면 일반 북(1.0배)이 가드 북(0.6배)보다
+    #     더 맞으므로 f가 커진다. (사전등록은 +50bp로 적었는데 부호가 반대였다. §6 참조.)
     base = run(dates, r, rfb, Ua, guard, yrs)
-    r_inj = r + 50.0 * (Ua & ~guard)
+    r_inj = r - 50.0 * (Ua & ~guard)
     inj = run(dates, r_inj, rfb, Ua, guard, yrs)
     res["(c) f_obs"] = base["f"]
     res["(c) f_inj"] = inj["f"]
@@ -299,6 +301,8 @@ def selftest():
     res["(h) sma_absdiff"] = float(d)
     res["(h) pass"] = d < 1e-9
 
+    res = {k: (bool(v) if isinstance(v, np.bool_) else
+               float(v) if isinstance(v, np.floating) else v) for k, v in res.items()}
     res["pass_count"] = int(sum(1 for k, v in res.items() if k.endswith("pass") and v))
     res["total"] = int(sum(1 for k in res if k.endswith("pass")))
     print(json.dumps(res, indent=2, ensure_ascii=False))
