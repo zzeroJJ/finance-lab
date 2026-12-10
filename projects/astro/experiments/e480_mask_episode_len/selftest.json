@@ -1,0 +1,21 @@
+{
+ "a_partition": true,
+ "b_independent": {
+  "f_ind": -2.780491589017732,
+  "diff": 0.0
+ },
+ "c_inject": {
+  "delta": 29.999999999999996
+ },
+ "d_constant": 3.552713678800501e-15,
+ "e_episodes": {
+  "n_ep": 1213,
+  "n_len1": 726,
+  "len_sum": 8563,
+  "n_mask": 2571
+ },
+ "f_perm_false": {
+  "fp": 1,
+  "draws": 40
+ }
+}

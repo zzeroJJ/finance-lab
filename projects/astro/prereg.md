@@ -136,7 +136,7 @@
 | [e477_trend_guard](#e477_trend_guard) | A9 마스크 증분에 하우스 추세 가드를 씌우면 증분이 줄어드는가 | `f4fe20e` (2026-12-10 09:29 KST) | 완료 (가드 무관, f −0.948%p/년) | [results.md](experiments/e477_trend_guard/results.md) |
 | [e478_mask_risk_off](#e478_mask_risk_off) | A9 마스크일은 국채가 오르는 위험회피 국면인가 | `6a5b47f` (2026-12-10 10:05 KST) | 완료 (차이 없음, f +0.747bp/일, MDE 3.112 ≤ δ* 3.50) | [results.md](experiments/e478_mask_risk_off/results.md) |
 | [e479_const_bench_overlay](#e479_const_bench_overlay) | A9 60/40 오버레이의 증분이 같은 평균 노출의 상수 비중 북보다 큰가(노출 몫 분해) | `0d9804c` (2026-12-10 10:20 KST) | 완료 (평균 노출 대비 증분 있음, f +1.729%p/년, 낙폭 4.84%p 얕아짐) | [results.md](experiments/e479_const_bench_overlay/results.md) |
-| [e480_mask_episode_len](#e480_mask_episode_len) | A9 마스크일 상승분이 신규 진입일과 지속일 중 어디에 실리는가(비용 축) | (사전등록 커밋 예정) | 진행 | - |
+| [e480_mask_episode_len](#e480_mask_episode_len) | A9 마스크일 상승분이 신규 진입일과 지속일 중 어디에 실리는가(비용 축) | `05562c9` (2026-12-10 10:14) | 완료 (차이 없음, f −2.780bp/일) | [results.md](experiments/e480_mask_episode_len/results.md) |
 
 ---
 
@@ -9218,9 +9218,9 @@ N : 2(Holm m=2). 보조 시험 g = CAGR(변동성 일치 상수 북) − CAGR(�
 - (g) 재실행 차 0, (h) 반쪽 로그 합 항등.
 
 ### 8. 실행 기록
-- 사전등록 커밋: (예정)
-- `code_commit`: (예정)
-- `data_hashes`: (예정)
-- 시드 확인: (예정)
+- 사전등록 커밋: `05562c9` (2026-12-10 10:14 KST, 리베이스 전 `4e735ab`). 실행 전에 push했다.
+- `code_commit`: `05562c9`(사전등록)와 결과 커밋. `experiments/e480_mask_episode_len/driver.py` sha256 `545e86f0df86e023fdc331e721412da17aefbf850ef1c93d9eb2b172922153a5`, 독립 재계산 `log/astro-bot/e480_verify.py`. 사전등록 뒤 고친 것 2건은 §6에 적었고 판정 앞뒤 어느 쪽도 통계량을 바꾸지 않는다(`load_tr` 대문자 헤더, 자기검정 (e) 문구).
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`. 무위험은 F-F `RF`(e365 경유). 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 480001(주 부트스트랩)·480002(블록 63·시드 교체)·480003(위약). 코드 상수와 사전등록이 같다.
 - `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv/bin/python`, numpy. LLM 안 씀.
-- 실행 결과: (예정)
+- 실행 결과: 창 1988-01-05~2026-10-22(9,774일, 38.80년, 마스크일 2,571·26.30%, 에피소드 1,213)에서 지속일 +9.714bp 대 신규 진입일 +12.494bp로 f **−2.780bp/일**, p_boot .546, SE 4.446, MDE 12.448 ≤ δ* 12.50, 95% 구간 [−10.985, +6.304], 반쪽(2007-01-01) +2.851/−8.279로 **차이 없음**이다. 에피소드 회계는 평균 2.12일, 총 9.35bp/에피소드, 2bp 7.75·5bp 5.35·10bp 1.35, 손익분기 11.68bp/단위로 e473의 11.6과 같다. 강건성: 블록 63 −2.780(p .483), 시드 교체 p .537, `REBOUND` 제외 −0.959, 가격지수 1988~ −2.797, 가격지수 1928~ +8.650(부호 반대). 자기검정 6/6, 문구 정정 1건은 판정 뒤, 버린 변형 0, 접은 실행 0. 등급 변경 0, 새 후보 0, 후보 46건 그대로.

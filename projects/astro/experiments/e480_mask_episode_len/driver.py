@@ -43,8 +43,8 @@ def load_tr(path=TR_PATH):
     dt, cl = [], []
     with open(path) as f:
         for row in csv.DictReader(f):
-            dt.append(row["date"])
-            cl.append(float(row["close"]))
+            dt.append(row.get("date") or row["Date"])
+            cl.append(float(row.get("close") or row["Close"]))
     dt = np.array(dt, dtype="datetime64[D]").astype("int64")
     r = np.diff(np.log(np.array(cl, float))) * 1e4
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
