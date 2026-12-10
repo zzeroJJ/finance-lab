@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e505_vol_regime](#e505_vol_regime) | A9 마스크일 프리미엄은 요일과 직전 실현변동성 분위를 맞춰도 남는가 | 사전등록 커밋 | 진행 | |
+| [e505_vol_regime](#e505_vol_regime) | A9 마스크일 프리미엄은 요일과 직전 실현변동성 분위를 맞춰도 남는가 | `c9232a7` (2026-12-10 17:10) | 완료 (규칙 1 변동성 국면을 빼도 남음, f +10.57bp/일) | [results.md](experiments/e505_vol_regime/results.md) |
 | [e504_spread_gate](#e504_spread_gate) | A9 마스크일 전략의 왕복 비용 관문: SPY 일별 OHLC Corwin-Schultz 실효 스프레드 | `fff227e` (2026-12-10 16:56) | 완료 (규칙 3 판별 불가, f −2.23bp/에피소드, 비용 추정량 실패) | [results.md](experiments/e504_spread_gate/results.md) |
 | [e503_wom4_monday](#e503_wom4_monday) | 4째주(달력일 22~28) 월요일 수익이 다른 월요일보다 낮은가 (e336 가족 최대 셀 재검증) | `eef3cc7` (2026-12-10 16:50) | 완료 (규칙 1 음의 프리미엄, f −15.32bp/일) | [results.md](experiments/e503_wom4_monday/results.md) |
 | [e502_friday13](#e502_friday13) | 13일의 금요일 프리미엄이 비미국 15지수 패널에서 남는가 | `c1712b9` (2026-12-10 16:20) | 완료 (규칙 2 효과 없음, f +12.13bp/일) | [results.md](experiments/e502_friday13/results.md) |
@@ -11420,8 +11420,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `c9232a7` (2026-12-10 17:10 KST, 결과 계산 전 푸시). `driver.py`도 같은 커밋.
+- `code_commit`: `c9232a7` (`projects/astro/experiments/e505_vol_regime/driver.py`). 실행 전 `DELTA` 6.00 기입 1건 외 수정 없음. `sens` 모드의 `since` 비교는 int64 비교로 작성했다.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `ff_factors_monthly` `a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb`, `tb3ms_fred` `44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d`. 셋 다 실행 전에 대조했고 불일치 0. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 505001(주 부트스트랩)·505002(라벨 재배치)·505003(민감도)·505004(`log/astro-bot/e505_verify.py` 위약 40회). 코드 상수와 §3이 같다.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16(`/home/rakazo/venv/bin/python`), numpy 2.4.6·pandas 3.1.1. LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 관측 24,798(마스크 5,478·22.090%, cell 35 중 거래일 있는 25칸), SD r 112.9881, SE_boot 1.7508, MDE **4.9021 ≤ 6.00**이라 잠금 규칙대로 **δ* 6.00**을 잠갔다. 판정 f **+10.5668bp/일**·p_main **0.0000**·95% [+7.0858, +13.9667]·반쪽 **+13.7369/+7.4699**로 규칙 1(변동성 국면을 빼도 남음) 발동. 무보정 +11.3617, 변동성·요일 성분 +0.7949. 마스크 잔차 rho1 −0.0031, HAC/iid SE 비 0.9812. 자기검정 **9/9**, 독립 재계산 차 1.42e-14, 위약 오검출 0/40, e496 재현 +10.514810. §7(e) 시작일 문구 오기 1건은 results §5에 적었다. 등급 변경 0, 새 후보 0, 후보 46건 그대로

@@ -24,7 +24,7 @@ WD_NAME = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 MIN_CELL = 30
 VOLWIN = 21
 BINS = 5
-DELTA = None          # 검정력 점검 뒤 잠근다
+DELTA = 6.00          # 검정력 점검(MDE 4.9021 <= 6.00) 뒤 잠금
 SEED_B, SEED_P, SEED_S = 505001, 505002, 505003
 B = 2000
 BLOCK = 21
