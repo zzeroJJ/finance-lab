@@ -153,7 +153,7 @@
 | [q152_equity_index_mix](#q152_equity_index_mix) | C0 주식 슬리브를 SPX 70 + 나스닥(또는 러셀2000) 30으로 바꾸면 CAGR이 올라 Calmar가 오르는가 (N=2) | `d91affc` (2026-12-10 08:26) | 완료 (미달, 지수 구성 축 닫음) | [results.md](experiments/_harness/q152_equity_index_mix/results.md) |
 | [q153_krw_hedge](#q153_krw_hedge) | 원화 투자자의 환헤지 비율(h 0.5·1.0)이 LB1의 원화 표시 Calmar·MDD를 개선하는가 (N=2) | `933e561` (2026-12-10 08:40) | 완료 (미달, 원화 환헤지 축 닫음) | [results.md](experiments/_harness/q153_krw_hedge/results.md) |
 | [q154_funding_spread](#q154_funding_spread) | LB1(1.64배)의 C0 대비 Calmar 우위는 조달 스프레드가 얼마까지 오르면 사라지는가 (손익분기 c*) | `eb56195` (2026-12-10 08:56) | 완료 (미달, 조달 축 닫음) | [results.md](experiments/_harness/q154_funding_spread/results.md) |
-| [q155_defensive_basket](#q155_defensive_basket) | C0의 위험회피 목적지를 국채 단독에서 국채·금·원자재·달러 바스켓으로 바꾸면 Calmar가 오르는가 (N=2) | `TBD` (2026-12-10 09:0x) | 진행 중 | TBD |
+| [q155_defensive_basket](#q155_defensive_basket) | C0의 위험회피 목적지를 국채 단독에서 국채·금·원자재·달러 바스켓으로 바꾸면 Calmar가 오르는가 (N=2) | `e63d862` (2026-12-10 09:0x) | 진행 중 | TBD |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8338,6 +8338,6 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록 (기준 변경 아님)
 
-- 사전등록 커밋: `TBD`
+- 사전등록 커밋: `e63d862` (2026-12-10 09:05 KST)
 - `code_commit`: 결과 커밋에 함께 들어간 `experiments/_harness/q155_defensive_basket/run.py`
 - 판정: TBD
