@@ -37,7 +37,7 @@ EXCL = ["bvsp", "gsptse"]          # 미국장과 동시에 거래하는 시장(
 NAMES = ["TOM", "SANTA", "T7", "WOM1xDOWF", "WOM1xDOWW", "WOM5xDOWW"]
 
 # δ* 는 검정력 점검(SE·MDE만) 뒤 아래 값을 잠근다. prereg.md e506 §3.
-DELTA = None
+DELTA = 7.00
 
 _CACHE = {}
 

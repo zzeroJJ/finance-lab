@@ -1,0 +1,17 @@
+{
+ "naive_no_control": 6.0347,
+ "asia_only": 5.0133,
+ "europe_only": 2.3789,
+ "absx_le_500": 3.716,
+ "gap_le_3": 3.4152,
+ "since_1990": 4.2364,
+ "per_mask": {
+  "TOM": 6.3782,
+  "SANTA": 22.935,
+  "T7": -2.829,
+  "WOM1xDOWF": -3.4411,
+  "WOM1xDOWW": -5.6943,
+  "WOM5xDOWW": 3.4909
+ },
+ "with_bvsp_gsptse": 4.4917
+}

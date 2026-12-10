@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e506_intl_spillover](#e506_intl_spillover) | A9 마스크일 효과는 미국장 밖으로 하루 늦게 전파되는가(직전 미국일 수익 통제) | TBD | 진행 중 | TBD |
+| [e506_intl_spillover](#e506_intl_spillover) | A9 마스크일 효과는 미국장 밖으로 하루 늦게 전파되는가(직전 미국일 수익 통제) | `810c7d3` (2026-12-10 17:28) | 완료 (규칙 2 전파 없음, f +3.78bp/일) | [results.md](experiments/e506_intl_spillover/results.md) |
 | [e505_vol_regime](#e505_vol_regime) | A9 마스크일 프리미엄은 요일과 직전 실현변동성 분위를 맞춰도 남는가 | `c9232a7` (2026-12-10 17:10) | 완료 (규칙 1 변동성 국면을 빼도 남음, f +10.57bp/일) | [results.md](experiments/e505_vol_regime/results.md) |
 | [e504_spread_gate](#e504_spread_gate) | A9 마스크일 전략의 왕복 비용 관문: SPY 일별 OHLC Corwin-Schultz 실효 스프레드 | `fff227e` (2026-12-10 16:56) | 완료 (규칙 3 판별 불가, f −2.23bp/에피소드, 비용 추정량 실패) | [results.md](experiments/e504_spread_gate/results.md) |
 | [e503_wom4_monday](#e503_wom4_monday) | 4째주(달력일 22~28) 월요일 수익이 다른 월요일보다 낮은가 (e336 가족 최대 셀 재검증) | `eef3cc7` (2026-12-10 16:50) | 완료 (규칙 1 음의 프리미엄, f −15.32bp/일) | [results.md](experiments/e503_wom4_monday/results.md) |
@@ -11499,8 +11499,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `810c7d3` (2026-12-10 17:28 KST, 결과 계산 전 푸시). `driver.py`도 같은 커밋.
+- `code_commit`: `810c7d3` (`projects/astro/experiments/e506_intl_spillover/driver.py`). 실행 전 `DELTA` 7.00 기입 1건 외 수정 없음.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `global_index_bundle_20261022` `5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615`(트리 29파일). 셋 다 실행 전에 대조했고 불일치 0. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 506001(부트)·506002(원형 이동)·506003(자기검정 위약 40회). 코드 상수와 §3이 같다.
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16(`/home/rakazo/venv/bin/python`), numpy 2.4.6·pandas 3.1.1. LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 행 117,409(시장 13, mask 행 25,617·21.819%, 마스크 날짜 2,603·22.06%), SD y 131.8661, SE_boot 2.2104, MDE **6.1891 ≤ 7.00**이라 잠금 규칙대로 **δ* 7.00**을 잠갔다. 판정 f **+3.7759bp/일**, b 0.3356, p_boot .0875·p_null .1380·p_main **.1380**, 95% [−0.5565, +8.1083], 반쪽 **+4.0767/+3.5001**로 규칙 2(전파 없음, 이월로만 설명) 발동. 통제 없는 차 +6.0347 중 이월 몫 2.2588(37.4%). 잔차 rho1 −0.0867, iid SE 0.8913·HAC(L=30) 비 1.0113, 부트 SE/iid 2.48배(날짜 블록이 시장 간 동시 상관을 잡음). 자기검정 **9/9**, 독립 재계산 차 4.44e-16, lstsq 차 1.64e-14, 위약 오검출 2/40, e492 재현 +9.5883. 등급 변경 0, 새 후보 0, 후보 46건 그대로

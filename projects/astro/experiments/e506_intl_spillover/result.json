@@ -1,0 +1,124 @@
+{
+ "id": "e506_intl_spillover",
+ "date": "2026-12-10",
+ "title": "A9 마스크일 효과가 미국장 밖으로 하루 늦게 전파되는가(직전 미국일 S&P 수익 통제)",
+ "verdict_rule": 2,
+ "verdict": "전파 없음(이월로만 설명)",
+ "f": 3.7759,
+ "unit": "bp/day",
+ "b_prev_us": 0.3356,
+ "naive_no_control": 6.0347,
+ "carry_over_bp": 2.2588,
+ "carry_over_share": 0.374,
+ "se_boot": 2.2104,
+ "mde": 6.1891,
+ "delta_star": 7.0,
+ "p_boot": 0.0875,
+ "p_null": 0.138,
+ "p_main": 0.138,
+ "two_sided": true,
+ "ci95": [
+  -0.5565,
+  8.1083
+ ],
+ "boot_median": 3.8942,
+ "halves": {
+  "split": "2003-01-01",
+  "before": 4.0767,
+  "after": 3.5001
+ },
+ "window": [
+  "1980-01-02",
+  "2026-10-22"
+ ],
+ "n_dates": 11798,
+ "n_mask_dates": 2603,
+ "mask_date_share": 0.2206,
+ "n_rows": 117409,
+ "n_mask_rows": 25617,
+ "mask_row_share": 0.21819,
+ "n_markets": 13,
+ "markets": [
+  "aex",
+  "axjo",
+  "bsesn",
+  "fchi",
+  "ftse",
+  "gdaxi",
+  "hsi",
+  "ibex",
+  "ks11",
+  "n225",
+  "ssmi",
+  "sti",
+  "twii"
+ ],
+ "excluded_markets": [
+  "bvsp",
+  "gsptse"
+ ],
+ "per_market_f": {
+  "aex": 2.8526,
+  "axjo": 1.7055,
+  "bsesn": 14.3799,
+  "fchi": -1.1543,
+  "ftse": 3.2119,
+  "gdaxi": 4.3105,
+  "hsi": 4.4982,
+  "ibex": 0.8306,
+  "ks11": 8.4639,
+  "n225": -0.1935,
+  "ssmi": 3.9689,
+  "sti": 3.5411,
+  "twii": 7.0714
+ },
+ "sensitivity": {
+  "naive": 6.0347,
+  "asia_only": 5.0133,
+  "europe_only": 2.3789,
+  "absx_le_500": 3.716,
+  "gap_le_3": 3.4152,
+  "since_1990": 4.2364,
+  "with_bvsp_gsptse": 4.4917,
+  "per_mask": {
+   "TOM": 6.3782,
+   "SANTA": 22.935,
+   "T7": -2.829,
+   "WOM1xDOWF": -3.4411,
+   "WOM1xDOWW": -5.6943,
+   "WOM5xDOWW": 3.4909
+  }
+ },
+ "selftest": {
+  "passed": 9,
+  "total": 9,
+  "e492_repro": 9.5883,
+  "independent_diff": 4.44e-16,
+  "inject": 10.0,
+  "placebo_hits": 2,
+  "placebo_of": 40
+ },
+ "verify": {
+  "f_lstsq": 3.7758848378,
+  "diff": 1.64e-14,
+  "resid_rho1": -0.0867,
+  "se_iid": 0.8913,
+  "se_hac": 0.9014,
+  "hac_iid_ratio": 1.0113,
+  "boot_over_iid": 2.48
+ },
+ "benchmark_same_window": {
+  "sp500_price_bh_cagr": 0.09583,
+  "mdd": -0.5678,
+  "multiple": 72.46
+ },
+ "data": [
+  "sp500_yahoo_1d_20261022",
+  "global_index_bundle_20261022"
+ ],
+ "prereg_commit": "810c7d3 (2026-12-10 17:28 KST, 결과 계산 전 푸시); DELTA 7.00 기입 1건 외 코드 수정 없음",
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 46,
+ "gate_open": "마스크일 실효 스프레드(호가·틱). e504에서 일별 OHLC 대체 경로 닫힘"
+}

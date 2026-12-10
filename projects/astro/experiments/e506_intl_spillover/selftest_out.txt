@@ -1,0 +1,48 @@
+{
+ "a_rows": {
+  "sum_per": 117409,
+  "n_rows": 117409,
+  "diff": 0,
+  "mask_share": 0.218186,
+  "us_mask_share": 0.220631,
+  "share_diff": -0.002445
+ },
+ "b_independent_diff": 4.440892098500626e-16,
+ "c_inject": 10.0,
+ "d_sign": 0.0,
+ "e_e492": 9.5883,
+ "f_placebo": {
+  "hits": 2,
+  "of": 40,
+  "q95": 4.7845
+ },
+ "g_boot": {
+  "median": 3.8942,
+  "f": 3.7759,
+  "diff": 0.1183
+ },
+ "h_dates": {
+  "spd_monotone": true,
+  "n_nan_y": 0,
+  "n_nan_x": 0,
+  "gap_max": 7,
+  "gap_med": 1,
+  "start": "1980-01-02",
+  "end": "2026-10-22"
+ },
+ "i_market_mask_share": {
+  "aex": 0.22,
+  "axjo": 0.2216,
+  "bsesn": 0.2225,
+  "fchi": 0.2198,
+  "ftse": 0.219,
+  "gdaxi": 0.2172,
+  "hsi": 0.216,
+  "ibex": 0.2182,
+  "ks11": 0.2129,
+  "n225": 0.2161,
+  "ssmi": 0.214,
+  "sti": 0.2198,
+  "twii": 0.2204
+ }
+}
