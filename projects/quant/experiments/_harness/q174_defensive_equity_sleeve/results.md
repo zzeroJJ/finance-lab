@@ -1,6 +1,6 @@
 # q174 — C0 주식 슬리브 30%를 방어 섹터(XLP·XLU)로 바꾸면 LB1 Calmar가 오르는가 (N=2)
 
-- 사전등록: `projects/quant/prereg.md §q174_defensive_equity_sleeve`, 커밋 `f1a2e51` (2026-12-10 14:2x KST)
+- 사전등록: `projects/quant/prereg.md §q174_defensive_equity_sleeve`, 커밋 `2dea92d` (2026-12-10 14:2x KST)
 - 코드: `experiments/_harness/q174_defensive_equity_sleeve/run.py`, 결과 `result.json`, 곡선 `daily.csv`
 - 창: **2004-01-02~2026-11-12**(5,753거래일, 끝 2026-11-12), 1.64배, MOC 집행, 회전 5bp, 조달 T-bill+2.0%
 - 창 끝을 11-12로 잡은 이유: 섹터 조정종가 원자료(`sector_spdr_1d_20261113`)가 2026-11-12에서 끝난다. 기준선도 같은 창으로 다시 세웠다.
