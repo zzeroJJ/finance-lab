@@ -1,0 +1,236 @@
+{
+ "experiment": "e512_wom4_monday_panel",
+ "verdict": "규칙 3 판별 불가",
+ "verdict_reason": "|f| 7.3052 < δ* 13.50 이지만 MDE 15.2479 > δ*, p_main .2320",
+ "f": -7.3052,
+ "se_boot": 5.4457,
+ "mde": 15.2479,
+ "p_boot": 0.1805,
+ "p_placebo": 0.232,
+ "p_main": 0.232,
+ "ci95": [
+  -17.8156,
+  3.3045
+ ],
+ "boot_median": -7.2396,
+ "halves": [
+  -12.2321,
+  -4.7008
+ ],
+ "half_days": [
+  5981,
+  6200
+ ],
+ "n_obs": 137457,
+ "n_mask_days": 561,
+ "n_mask_obs": 6093,
+ "n_other_monday_obs": 20542,
+ "n_markets": 15,
+ "mask_share": 0.04433,
+ "absolute": {
+  "w4": -7.5774,
+  "other_mon": -0.2301
+ },
+ "placebo_windows": {
+  "1주": 16.0763,
+  "2주": 0.2363,
+  "3주": -6.4644,
+  "5주": -4.8799,
+  "요일전체": -6.0069
+ },
+ "placebo_dist": {
+  "median": 3.0157,
+  "sd": 5.4399,
+  "hits": 116,
+  "draws": 500
+ },
+ "per_market": {
+  "aex": -10.7074,
+  "axjo": 4.9245,
+  "bsesn": -11.1943,
+  "bvsp": -18.4488,
+  "fchi": -6.5123,
+  "gdaxi": -9.0258,
+  "gsptse": -11.5167,
+  "hsi": -12.781,
+  "ibex": -5.7164,
+  "ks11": -20.3,
+  "ssmi": -11.06,
+  "sti": 3.1338,
+  "twii": 6.6387,
+  "ftse": -13.6414,
+  "n225": 5.1103
+ },
+ "sens": {
+  "base": {
+   "f": -7.3052,
+   "se": 5.4457,
+   "mde": 15.2479,
+   "n": 561
+  },
+  "win21_27": {
+   "f": -13.0845,
+   "se": 5.7159,
+   "mde": 16.0046,
+   "n": 561
+  },
+  "win23_29": {
+   "f": -0.9868,
+   "se": 5.5019,
+   "mde": 15.4052,
+   "n": 556
+  },
+  "asia": {
+   "f": -3.4594,
+   "se": 5.6143,
+   "mde": 15.72,
+   "n": 555
+  },
+  "euro": {
+   "f": -10.3982,
+   "se": 6.4507,
+   "mde": 18.0618,
+   "n": 540
+  },
+  "1990~": {
+   "f": -6.6798,
+   "se": 5.8749,
+   "mde": 16.4497,
+   "n": 441
+  },
+  "2000~": {
+   "f": -1.3687,
+   "se": 6.6596,
+   "mde": 18.6469,
+   "n": 321
+  },
+  "2008제외": {
+   "f": -6.9757,
+   "se": 5.0588,
+   "mde": 14.1645,
+   "n": 561
+  },
+  "block5": {
+   "f": -7.3052,
+   "se": 5.3455
+  },
+  "block63": {
+   "f": -7.3052,
+   "se": 5.8774
+  }
+ },
+ "sp_ref": {
+  "panel_window": {
+   "start": "1980-01-02",
+   "end": "2026-10-22",
+   "n": 11798,
+   "n_w4": 520,
+   "f": -8.9274,
+   "cagr": 9.5829,
+   "mdd": -56.7754,
+   "multiple": 72.4606
+  },
+  "long": {
+   "start": "1928-01-03",
+   "end": "2026-10-22",
+   "n": 24818,
+   "n_w4": 1110,
+   "f": -15.3151,
+   "cagr": 6.1681,
+   "mdd": -86.1896,
+   "multiple": 370.0377
+  }
+ },
+ "dstar": 13.5,
+ "k_mde": 2.8,
+ "selftest": {
+  "n_pass": 9,
+  "n_total": 9,
+  "detail": {
+   "a_hand": 0.0,
+   "b_white": 2.546,
+   "c_inject": 22.546,
+   "d_determinism": true,
+   "e_one_per_month": {
+    "months": 561,
+    "bad": 0
+   },
+   "f_share_of_mondays": 0.2306,
+   "g_missing_months": {
+    "n": 1,
+    "list_miss": [
+     "2026-10"
+    ]
+   },
+   "h_mask_per_market": {
+    "aex": 389,
+    "axjo": 361,
+    "bsesn": 330,
+    "bvsp": 380,
+    "fchi": 419,
+    "gdaxi": 434,
+    "gsptse": 513,
+    "hsi": 432,
+    "ibex": 381,
+    "ks11": 342,
+    "ssmi": 402,
+    "sti": 435,
+    "twii": 323,
+    "ftse": 432,
+    "n225": 520
+   },
+   "h_mask_obs_check": 6093,
+   "i_recompute": 0.0
+  }
+ },
+ "wrong_baseline_run": {
+  "f": -10.9979,
+  "se_boot": 4.7757,
+  "mde": 13.3719,
+  "p_main": 0.03,
+  "ci95": [
+   -20.2059,
+   -1.5069
+  ],
+  "halves": [
+   -17.0777,
+   -7.7417
+  ],
+  "note": "대조군을 그 밖의 요일 전체로 잡은 버그값. 자기검정 (i)가 3.6927bp 차로 잡았다. 판정은 두 값 모두 문턱 아래지만 고친 통계는 MDE가 δ* 위다."
+ },
+ "discarded_design": {
+  "name": "U18 대폭락(-4σ) 다음 날 반등, 15지수 패널",
+  "reason": "검정력 점검 사건 412·0.300%·SE부트 30.8601·MDE 86.4084",
+  "stage": "실행 전"
+ },
+ "window": [
+  "1980-01-02",
+  "2026-10-22"
+ ],
+ "sp_same_window": {
+  "cagr_pct": 9.5829,
+  "mdd_pct": -56.7754,
+  "multiple": 72.4606
+ },
+ "data": {
+  "global_index_bundle_20261022": "5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615",
+  "files": 29,
+  "new_data": null
+ },
+ "code": {
+  "driver_sha": "38e4ff4ec410e1e8e8654c45ce84627946f924561fcc59acb57245d494a6a452",
+  "prereg_driver_sha": "d594c58ef8b29cfdc1d443259980b62d1638171287828c65ab12452e43c0a655",
+  "prereg_commit": "1915180",
+  "independent_check": "log/astro-bot/e512_check.py",
+  "prereg_commit_pre_rebase": "72a4a7e"
+ },
+ "env": {
+  "python": "3.11",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "interpreter": "/home/rakazo/venv/bin/python"
+ },
+ "grade_changes": 0,
+ "new_candidates": 0,
+ "candidates_total": 46
+}

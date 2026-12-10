@@ -1,0 +1,36 @@
+{
+ "a_hand": 0.0,
+ "b_white": 2.546,
+ "c_inject": 22.546,
+ "d_determinism": true,
+ "e_one_per_month": {
+  "months": 561,
+  "bad": 0
+ },
+ "f_share_of_mondays": 0.2306,
+ "g_missing_months": {
+  "n": 1,
+  "list_miss": [
+   "2026-10"
+  ]
+ },
+ "h_mask_per_market": {
+  "aex": 389,
+  "axjo": 361,
+  "bsesn": 330,
+  "bvsp": 380,
+  "fchi": 419,
+  "gdaxi": 434,
+  "gsptse": 513,
+  "hsi": 432,
+  "ibex": 381,
+  "ks11": 342,
+  "ssmi": 402,
+  "sti": 435,
+  "twii": 323,
+  "ftse": 432,
+  "n225": 520
+ },
+ "h_mask_obs_check": 6093,
+ "i_recompute": 0.0
+}

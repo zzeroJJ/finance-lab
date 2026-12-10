@@ -34,7 +34,7 @@ SYMS = ["aex", "axjo", "bsesn", "bvsp", "fchi", "gdaxi", "gsptse", "hsi",
         "ibex", "ks11", "ssmi", "sti", "twii", "ftse", "n225"]
 
 # δ* 는 검정력 점검(SE·MDE만) 뒤 잠근다. prereg.md e512 §3.
-DELTA = None
+DELTA = -13.50
 
 
 def index_returns(path):
@@ -70,15 +70,17 @@ def build(subset=None, start=START, end=END, day_lo=22, day_hi=28, dow=0):
         Y[[idx[x] for x in d], j] = r
     di = pd.DatetimeIndex(alld)
     mask = ((di.day_of_week == dow) & (di.day >= day_lo) & (di.day <= day_hi)).astype(float)
-    return dict(Y=Y, X=mask, T=T, M=M, days=alld, syms=list(series), per=per,
-                n_mask=int(mask.sum()))
+    base = ((di.day_of_week == dow) & ~(mask > 0)).astype(float)
+    return dict(Y=Y, X=mask, B=base, T=T, M=M, days=alld, syms=list(series), per=per,
+                n_mask=int(mask.sum()), n_base=int(base.sum()))
 
 
-def _sums(Y, X):
+def _sums(Y, X, B=None):
     ind = np.isfinite(Y).astype(float)
     Yf = np.where(np.isfinite(Y), Y, 0.0)
     A1 = ind * X[:, None]
-    A0 = ind * (1.0 - X)[:, None]
+    Bm = (1.0 - X) if B is None else B
+    A0 = ind * Bm[:, None]
     return A1.sum(0), A0.sum(0), (Yf * A1).sum(0), (Yf * A0).sum(0)
 
 
@@ -92,22 +94,24 @@ def f_from_cells(n1, n0, s1, s0):
     return float((w[ok] * d[ok]).sum() / w[ok].sum())
 
 
-def f_stat(Y, X, W=None):
+def f_stat(Y, X, W=None, B=None):
     if W is None:
-        return f_from_cells(*_sums(Y, X))
+        return f_from_cells(*_sums(Y, X, B))
     ind = np.isfinite(Y).astype(float)
     Yf = np.where(np.isfinite(Y), Y, 0.0)
     A1 = ind * X[:, None]
-    A0 = ind * (1.0 - X)[:, None]
+    Bm = (1.0 - X) if B is None else B
+    A0 = ind * Bm[:, None]
     n1, n0 = W @ A1, W @ A0
     s1, s0 = W @ (Yf * A1), W @ (Yf * A0)
     return np.array([f_from_cells(n1[i], n0[i], s1[i], s0[i]) for i in range(W.shape[0])])
 
 
-def boot_draws(dat, Bn=B, seed=SEED_B, Y=None, X=None):
+def boot_draws(dat, Bn=B, seed=SEED_B, Y=None, X=None, Bm=None):
     rng = np.random.default_rng(seed)
     Y = dat["Y"] if Y is None else Y
     X = dat["X"] if X is None else X
+    Bm = dat.get("B") if Bm is None else Bm
     t0 = dat["days"][0].astype("int64")
     blk = (dat["days"].astype("int64") - t0) // BLOCKD
     _, blk = np.unique(blk, return_inverse=True)
@@ -117,7 +121,7 @@ def boot_draws(dat, Bn=B, seed=SEED_B, Y=None, X=None):
     for i in range(Bn):
         for p in rng.integers(0, nb, nb):
             W[i, parts[p]] += 1.0
-    return f_stat(Y, X, W)
+    return f_stat(Y, X, W, Bm)
 
 
 def p_boot(draws, f):
@@ -155,7 +159,7 @@ def p_placebo_draws(dat, Bn=500, seed=SEED_P):
         X = np.zeros(T)
         for k in keys:
             X[rng.choice(cand[k])] = 1.0
-        out[b] = f_stat(dat["Y"], X)
+        out[b] = f_stat(dat["Y"], X, B=((np.asarray(pd.DatetimeIndex(dat["days"]).day_of_week == 0)) & (X == 0)).astype(float))
     return out
 
 
@@ -165,8 +169,9 @@ def placebo_windows(dat):
     out = {}
     for tag, lo, hi in (("1주", 1, 7), ("2주", 8, 14), ("3주", 15, 21), ("5주", 29, 31)):
         X = ((dows == 0) & (di.day >= lo) & (di.day <= hi)).astype(float)
-        out[tag] = round(f_stat(dat["Y"], X), 4)
-    out["요일전체"] = round(f_stat(dat["Y"], (dows == 0).astype(float)), 4)
+        out[tag] = round(f_stat(dat["Y"], X, B=((dows == 0) & (X == 0)).astype(float)), 4)
+    out["요일전체"] = round(f_stat(dat["Y"], (dows == 0).astype(float),
+                                  B=(dows != 0).astype(float)), 4)
     return out
 
 
@@ -174,7 +179,8 @@ def halves(dat, split=SPLIT):
     cut = np.datetime64(split).astype("int64")
     t = dat["days"].astype("int64")
     m1 = t < cut
-    return (f_stat(dat["Y"][m1], dat["X"][m1]), f_stat(dat["Y"][~m1], dat["X"][~m1]),
+    return (f_stat(dat["Y"][m1], dat["X"][m1], B=dat["B"][m1]),
+            f_stat(dat["Y"][~m1], dat["X"][~m1], B=dat["B"][~m1]),
             int(m1.sum()), int((~m1).sum()))
 
 
@@ -182,7 +188,7 @@ def per_market(dat):
     out = {}
     Y, X = dat["Y"], dat["X"]
     for j, s in enumerate(dat["syms"]):
-        out[s] = round(f_stat(Y[:, [j]], X), 4)
+        out[s] = round(f_stat(Y[:, [j]], X, B=dat["B"]), 4)
     return out
 
 
@@ -205,8 +211,9 @@ def sp_ref():
         ok = (d >= np.datetime64(a)) & (d <= np.datetime64(b)) & np.isfinite(r)
         dd, rr = d[ok], r[ok]
         di = pd.DatetimeIndex(dd)
-        xm = ((di.day_of_week == 0) & (di.day >= 22) & (di.day <= 28)).values
-        f = float(rr[xm].mean() - rr[~xm].mean())
+        mon0 = np.asarray(di.day_of_week == 0)
+        xm = mon0 & np.asarray((di.day >= 22) & (di.day <= 28))
+        f = float(rr[xm].mean() - rr[mon0 & ~xm].mean())
         c = np.exp(np.cumsum(rr) / 1e4) * 100
         yrs = (dd[-1] - dd[0]).astype(int) / 365.25
         cagr = (c[-1] / c[0]) ** (1 / yrs) - 1
@@ -214,6 +221,7 @@ def sp_ref():
         out[tag] = dict(start=str(dd[0]), end=str(dd[-1]), n=int(rr.size), n_w4=int(xm.sum()),
                         f=round(f, 4), cagr=round(100 * cagr, 4), mdd=round(100 * mdd, 4),
                         multiple=round(float(c[-1] / c[0]), 4))
+    print(json.dumps(out, indent=1, ensure_ascii=False))
     return out
 
 
@@ -238,7 +246,7 @@ def power():
 
 def main(delta=DELTA):
     dat = build()
-    f = f_stat(dat["Y"], dat["X"])
+    f = f_stat(dat["Y"], dat["X"], B=dat["B"])
     bd = boot_draws(dat)
     se = float(np.nanstd(bd, ddof=1))
     pb = p_boot(bd, f)
@@ -269,11 +277,12 @@ def main(delta=DELTA):
 def decide(f, se, p_main, f1, f2, delta):
     if delta is None:
         return "δ* 미잠금"
-    if f <= -delta and p_main < 0.05 and f1 < 0 and f2 < 0:
+    d = abs(delta)
+    if f <= -d and p_main < 0.05 and f1 < 0 and f2 < 0:
         return "규칙 1: 4째주 월요일 음의 프리미엄 있음"
-    if abs(f) < delta and K_MDE * se <= delta:
+    if abs(f) < d and K_MDE * se <= d:
         return "규칙 2: 없음(문턱 아래, 판별 가능)"
-    if f >= delta and p_main < 0.05:
+    if f >= d and p_main < 0.05:
         return "규칙 4: 반대 부호"
     return "규칙 3: 판별 불가"
 
@@ -290,7 +299,7 @@ def sens():
     for tag, kw in variants.items():
         dat = build(**kw)
         bd = boot_draws(dat)
-        f = f_stat(dat["Y"], dat["X"])
+        f = f_stat(dat["Y"], dat["X"], B=dat["B"])
         se = float(np.nanstd(bd, ddof=1))
         out[tag] = dict(f=round(f, 4), se=round(se, 4), mde=round(K_MDE * se, 4),
                         n=int(dat["n_mask"]))
@@ -303,9 +312,10 @@ def sens():
             keep = ~((di.year == 2008) | (di.year == 2020))
             Y, X = dat["Y"][keep], dat["X"][keep]
             dat = dict(dat); dat["Y"], dat["X"] = Y, X
+            dat["B"] = dat["B"][keep]
             dat["days"] = dat["days"][keep]
         bd = boot_draws(dat)
-        f = f_stat(dat["Y"], dat["X"])
+        f = f_stat(dat["Y"], dat["X"], B=dat["B"])
         se = float(np.nanstd(bd, ddof=1))
         out[tag] = dict(f=round(f, 4), se=round(se, 4), mde=round(K_MDE * se, 4),
                         n=int(dat["n_mask"]))
@@ -322,8 +332,8 @@ def sens():
         for i in range(B):
             for p in rng.integers(0, nb, nb):
                 W[i, parts[p]] += 1.0
-        bd = f_stat(dat["Y"], dat["X"], W)
-        f = f_stat(dat["Y"], dat["X"])
+        bd = f_stat(dat["Y"], dat["X"], W, dat["B"])
+        f = f_stat(dat["Y"], dat["X"], B=dat["B"])
         out[f"block{bl}"] = dict(f=round(f, 4), se=round(float(np.nanstd(bd, ddof=1)), 4))
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return out
@@ -331,11 +341,18 @@ def sens():
 
 def selftest():
     out = {}
-    Y = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
-    X = np.array([1.0, 0.0, 0.0])
-    d = np.array([1.0 - 2.0, 1.0 - 3.5])
-    w = np.array([1 * 1 / 2.0, 1 * 2 / 3.0])
-    out["a_hand"] = round(f_stat(Y, X) - float((w * d).sum() / w.sum()), 12)
+    Y = np.array([[1.0, np.nan], [2.0, 3.0], [3.0, 4.0], [5.0, 1.0], [4.0, 2.0]])
+    X = np.array([1.0, 0.0, 0.0, 1.0, 1.0])
+    ds, ws = [], []
+    for j in range(Y.shape[1]):
+        v1 = [Y[i, j] for i in range(len(X)) if X[i] > 0 and np.isfinite(Y[i, j])]
+        v0 = [Y[i, j] for i in range(len(X)) if X[i] == 0 and np.isfinite(Y[i, j])]
+        if len(v1) >= 2 and len(v0) >= 2:
+            n1, n0 = len(v1), len(v0)
+            ds.append(sum(v1) / n1 - sum(v0) / n0)
+            ws.append(n1 * n0 / (n1 + n0))
+    hand = sum(w * d for w, d in zip(ws, ds)) / sum(ws)
+    out["a_hand"] = round(f_stat(Y, X) - hand, 12)
     rng = np.random.default_rng(SEED_S)
     r = rng.normal(0, 100, (3000, 6))
     x = np.zeros(3000); x[rng.choice(3000, 250, replace=False)] = 1.0
@@ -350,6 +367,29 @@ def selftest():
     out["e_one_per_month"] = dict(months=int(len(g)), bad=int((g != 1).sum()))
     # (f) 요일·날짜 무관성: 마스크 날짜의 1월 분포가 균등한가(서술)
     out["f_share_of_mondays"] = round(float(xm.sum() / (di.day_of_week == 0).sum()), 4)
+    # (g) 표본 안 모든 연·월에 22~28 월요일이 있는가(빠진 달 목록)
+    have = set(zip(di[xm].year, di[xm].month))
+    miss = sorted(f"{a}-{b:02d}" for a, b in set(zip(di.year, di.month)) - have)
+    out["g_missing_months"] = dict(n=len(miss), list_miss=miss[:12])
+    # (h) 시장별 마스크 관측 수(유효 행)
+    dd = build()
+    ok = np.isfinite(dd["Y"]) & (dd["X"][:, None] > 0)
+    out["h_mask_per_market"] = {k: int(v) for k, v in zip(dd["syms"], ok.sum(0))}
+    out["h_mask_obs_check"] = int(ok.sum())
+    # (i) 실제 패널 독립 재계산: pandas 시장별 평균 차의 가중 평균
+    dd = build()
+    di2 = pd.DatetimeIndex(dd["days"])
+    m = np.asarray((di2.day_of_week == 0) & (di2.day >= 22) & (di2.day <= 28))
+    ds2, ws2 = [], []
+    for j in range(dd["Y"].shape[1]):
+        col = dd["Y"][:, j]
+        a = col[m & np.isfinite(col)]
+        b = col[(~m) & (di2.day_of_week.values == 0) & np.isfinite(col)]
+        n1, n0 = len(a), len(b)
+        ds2.append(a.mean() - b.mean())
+        ws2.append(n1 * n0 / (n1 + n0))
+    ind = sum(w * d for w, d in zip(ws2, ds2)) / sum(ws2)
+    out["i_recompute"] = round(float(f_stat(dd["Y"], dd["X"], B=dd["B"]) - ind), 12)
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return out
 
