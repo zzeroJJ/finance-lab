@@ -33,7 +33,7 @@ K_MDE = 2.8
 SEED_B, SEED_P, SEED_S = 513001, 513002, 513003
 
 # δ* 는 검정력 점검(SD·SE·MDE만) 뒤 잠근다. prereg.md e513 §3.
-DELTA = None
+DELTA = -30.00  # 검정력 점검 뒤 잠금(부호 없는 크기 30.00). main은 |f|로 판정한다
 
 SYMS15 = ["aex", "axjo", "bsesn", "bvsp", "fchi", "gdaxi", "gsptse", "hsi",
           "ibex", "ks11", "ssmi", "sti", "twii", "ftse", "n225"]
@@ -205,11 +205,11 @@ def main():
                n_days=int(len(y)), sd=float(np.nanstd(y)), split=SPLIT,
                start=str(dat["days"][0]), end=str(dat["days"][-1]),
                up=float(np.mean(y[m] > 0)), upb=float(np.mean(y[b] > 0)))
-    if f <= -DELTA and p_main < .05 and h1 < 0 and h2 < 0:
+    if f <= -abs(DELTA) and p_main < .05 and h1 < 0 and h2 < 0:
         lab = "규칙 1 (전환 직후 수익 낮음)"
-    elif abs(f) < DELTA and K_MDE * se_b <= DELTA:
+    elif abs(f) < abs(DELTA) and K_MDE * se_b <= abs(DELTA):
         lab = "규칙 2 (없음)"
-    elif f >= DELTA and p_main < .05 and h1 > 0 and h2 > 0:
+    elif f >= abs(DELTA) and p_main < .05 and h1 > 0 and h2 > 0:
         lab = "규칙 4 (부호 반대)"
     else:
         lab = "규칙 3 (판별 불가)"
@@ -277,10 +277,10 @@ def selftest():
     rng = np.random.default_rng(SEED_S)
     out = []
     # (a) 손계산
-    y = np.array([10.0, -30.0, 20.0, 5.0, 0.0])
-    m = np.array([True, False, False, False, False])
-    b = np.array([False, True, True, True, True])
-    out.append(("a 손계산", abs(fraw(y, m, b) - (10.0 - (-30 + 20 + 5 + 0) / 4)) < 1e-9, fraw(y, m, b)))
+    y = np.array([10.0, 50.0, -30.0, 20.0, 5.0, 0.0])
+    m = np.array([True, True, False, False, False, False])
+    b = np.array([False, False, True, True, True, True])
+    out.append(("a 손계산", abs(fraw(y, m, b) - (30.0 - (-30 + 20 + 5 + 0) / 4)) < 1e-9, fraw(y, m, b)))
     # (e) 마스크 구조
     dat = load()
     days, tr = dat["days"], dat["tr"]
@@ -308,7 +308,8 @@ def selftest():
     yi = dat["y"].copy()
     yi[dat["m"]] += 20.0
     fi = fraw(yi, dat["m"], dat["b"])
-    out.append(("c 주입 +20 회수(차)", abs((fi - fraw(dat["y"], dat["m"], dat["b"])) - 20.0) < 1e-9, round(float(fi), 4)))
+    dfi = fi - fraw(dat["y"], dat["m"], dat["b"])
+    out.append(("c 주입 +20 회수(차)", abs(dfi - 20.0) < 1e-9, round(float(dfi), 6)))
     # (d) 결정성
     W2 = block_weights(days, seed=SEED_B)
     out.append(("d 부트 결정성", np.array_equal(W, W2), None))

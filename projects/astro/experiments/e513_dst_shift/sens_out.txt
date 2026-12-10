@@ -1,0 +1,94 @@
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  dow = pd.DatetimeIndex(d).dayofweek.values
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  bb = (~mm) & np.isin(pd.DatetimeIndex(d).dayofweek.values,
+  np.unique(pd.DatetimeIndex(d).dayofweek.values[mm]))
+spring: -21.730596703306833
+fall: -16.82396028366956
+from 1980-01-01: -20.557992200419232
+from 1990-01-01: -16.447301795422447
+from 2000-01-01: -8.319828223207518
+1974-75 제외: -17.905738246756712
+1967-04-25~1986-12-31: -8.168198192612797
+1987-01-01~2006-12-31: -38.901127079778036
+2007-01-01~2026-10-22: -10.581923279757444
+대조=비마스크 전 요일: -24.002184818361677
+위약 중앙값: 0.6075309300098246
+위약 5%: -18.4416468872556
+마스크 평균 bp: -20.862309130407684
+대조 평균 bp: -1.5644145175092425
+마스크 양(+) 비율: 0.5462184873949579
+대조 양(+) 비율: 0.5159633027522936
+15지수 aex: -3.9017518372691966
+15지수 axjo: -9.107659473020243
+15지수 bsesn: -12.197985768522127
+15지수 bvsp: -68.26983225450364
+15지수 fchi: -3.367807908746973
+15지수 gdaxi: 10.162931284345914
+15지수 gsptse: -24.537614456001158
+15지수 hsi: -6.1821773231159
+15지수 ibex: -23.72542464694165
+15지수 ks11: 14.179438925864446
+15지수 ssmi: 3.6031818190011324
+15지수 sti: -10.272686310153087
+15지수 twii: 2.628531828839469
+15지수 ftse: -10.179648772901844
+15지수 n225: -19.98640571160946

@@ -1,0 +1,23 @@
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+  off = (6 - first.dayofweek) % 7
+  dow = pd.DatetimeIndex(d).dayofweek.values
+f: -19.297894612898443
+se: 10.194582169444727
+mde: 28.544830074445233
+delta: -30.0
+p_boot: 0.054
+p_perm: 0.077
+p_main: 0.077
+ci: [-37.48049192024938, 1.875322825953731]
+h1: -21.088918151000183
+h2: -17.48353300689813
+n_mask: 119
+n_base: 2725
+n_days: 14973
+sd: 106.60943908128674
+split: 1997-01-01
+start: 1967-04-25
+end: 2026-10-22
+up: 0.5462184873949579
+upb: 0.5159633027522936
+label: 규칙 2 (없음)

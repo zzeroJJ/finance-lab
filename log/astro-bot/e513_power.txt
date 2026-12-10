@@ -1,0 +1,11 @@
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e513_dst_shift/driver.py:53: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  return last - pd.Timedelta(days=(last.dayofweek - 6) % 7)
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e513_dst_shift/driver.py:46: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  off = (6 - first.dayofweek) % 7
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e513_dst_shift/driver.py:164: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  dow = pd.DatetimeIndex(d).dayofweek.values
+표본 14973일  마스크 119  대조 2725
+SD 106.6094
+iid SE 9.9840
+부트 SE 10.1946
+MDE 28.5448
