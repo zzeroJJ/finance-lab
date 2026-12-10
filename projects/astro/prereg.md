@@ -133,6 +133,8 @@
 | [e474_spy_vehicle](#e474_spy_vehicle) | A9 오버레이를 실제 SPY ETF로 구현해도 증분이 남는가(차량 축) | `0a36a2a` (2026-12-10 08:32) | 완료 (구현 손실 없음, f +2.629%p/년, 비용 10bp 문턱) | [results.md](experiments/e474_spy_vehicle/results.md) |
 | [e475_bond_leg_overlay](#e475_bond_leg_overlay) | A9 오버레이가 40% 다리가 국채인 60/40에서도 값을 더하는가 | `dd52fda` (2026-12-10 08:55 KST) | 완료 (판별 불가, f +2.238%p/년, 낙폭 악화 2.09%p로 허용 2.00 초과) | [results.md](experiments/e475_bond_leg_overlay/results.md) |
 | [e476_mask_window](#e476_mask_window) | A9 오버레이 증분이 마스크일 어느 창(장중·야간)에 있는가(SPY 실제 시가) | `87d2e41` (2026-12-10 09:12 KST) | 완료 (판별 불가: 야간 +1.180이 δ* 1.20에 0.020%p 미달, 장중 +0.892) | [results.md](experiments/e476_mask_window/results.md) |
+| [e477_trend_guard](#e477_trend_guard) | A9 마스크 증분에 하우스 추세 가드를 씌우면 증분이 줄어드는가 | `f4fe20e` (2026-12-10 09:29 KST) | 완료 (가드 무관, f −0.948%p/년) | [results.md](experiments/e477_trend_guard/results.md) |
+| [e478_mask_risk_off](#e478_mask_risk_off) | A9 마스크일은 국채가 오르는 위험회피 국면인가 | `be59b31` (2026-12-10 10:05 KST) | 진행 중 | TBD |
 
 ---
 
