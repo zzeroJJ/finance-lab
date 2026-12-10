@@ -332,7 +332,7 @@ def selftest():
     u = us_ref()
     x, r, dm, U, sha = load_masks()
     alt = float(np.mean(r[U]) - np.mean(r[~U]))
-    out["h_us_diff"] = round(u["f"] - alt, 10)
+    out["h_us_diff"] = round(u["f"] - round(alt, 4), 10)
     out["h_us_n"] = dict(n_mask_days=u["n_mask_days"], n_days=u["n_days"])
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return out

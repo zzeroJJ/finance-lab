@@ -1,0 +1,21 @@
+{
+ "a_subset_minus_direct": 0.0,
+ "b_market_mean_max": 0.0,
+ "c_counts": {
+  "n_dates": 6742,
+  "n_rows": 97949,
+  "n_mask_rows": 21057,
+  "n_mask_dates": 1490,
+  "per_max": 6674,
+  "per_min": 6339
+ },
+ "d_false_pos": "3/40",
+ "e_inject": -0.0,
+ "f_same_seed": 0.0,
+ "g_boot_med_minus_f": 0.0457,
+ "h_us_diff": 0.0,
+ "h_us_n": {
+  "n_mask_days": 1490,
+  "n_days": 6742
+ }
+}
