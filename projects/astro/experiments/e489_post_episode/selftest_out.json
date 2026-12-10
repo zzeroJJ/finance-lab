@@ -1,0 +1,32 @@
+{
+ "a_partition": true,
+ "a_no_mask_overlap": false,
+ "b_independent": {
+  "f_ind": -0.8093075262528554,
+  "diff": 2.298161660974074e-14
+ },
+ "c_inject": {
+  "delta": 30.0
+ },
+ "d_constant": 6.661338147750939e-16,
+ "e_episodes": {
+  "n_ep": 3083,
+  "len_sum": 6597,
+  "n_mask": 6597,
+  "n_ep_last": 3083
+ },
+ "g_dates": {
+  "monotone": true,
+  "last": "2026-10-21",
+  "post_mask_days": 3083
+ },
+ "f_perm_false": {
+  "fp": 3,
+  "draws": 40
+ },
+ "h_boot_median": {
+  "point": -0.8093075262528784,
+  "median": -0.8050936930751196,
+  "gap": 0.004213833177758808
+ }
+}

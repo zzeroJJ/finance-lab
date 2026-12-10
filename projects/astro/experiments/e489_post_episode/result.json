@@ -1,0 +1,172 @@
+{
+ "experiment": "e489_post_episode",
+ "title": "A9 마스크 에피소드가 끝난 다음 날 초과수익이 비마스크일과 다른가(청산 시점)",
+ "date": "2026-12-10",
+ "prereg_commit": "f62303c",
+ "window": {
+  "start": "1928-01-03",
+  "end": "2026-10-22",
+  "n_days": 24818,
+  "n_union": 6597,
+  "n_episodes": 3083,
+  "n_ep_last": 3083,
+  "n_nonmask_base": 18221,
+  "last_t": "2026-10-21",
+  "rf_missing": 0
+ },
+ "statistic": {
+  "name": "f",
+  "unit": "bp/day",
+  "definition": "mean(y_{t+1} | t = episode last day) - mean(y_{t+1} | t = non-mask day)",
+  "value": -0.8093075262528784,
+  "p_boot": 0.76,
+  "p_null": 0.725,
+  "p_main": 0.76,
+  "se": 2.670122035469064,
+  "mde": 7.476341699313378,
+  "delta_star": 7.5,
+  "ci95": [
+   -5.9360871502524555,
+   4.494088936838686
+  ],
+  "halves": [
+   {
+    "lo": "1928-01-03",
+    "hi": "2006-12-29",
+    "f": 3.5886470605078205,
+    "n": 19836,
+    "n_ep": 2461
+   },
+   {
+    "lo": "2007-01-02",
+    "hi": "2026-10-21",
+    "f": -18.194854573718334,
+    "n": 4982,
+    "n_ep": 622
+   }
+  ],
+  "verdict_rule": "3",
+  "verdict": "차이 없음"
+ },
+ "groups": {
+  "mean_post_episode": -1.6764105479224076,
+  "sd_post_episode": 130.5144688268459,
+  "mean_nonmask": -0.8671030216695292,
+  "sd_nonmask": 117.88905892332973
+ },
+ "forward5_descriptive": {
+  "base_nonmask": 2.056575410056438,
+  "n_base": 18216,
+  "post_all": -3.742567761357384,
+  "n_post_all": 3083,
+  "post_no_mask_in_window": -15.482002721520589,
+  "n_post_no_mask": 1512,
+  "post_with_mask_in_window": 7.555984536393581,
+  "n_post_with_mask": 1571
+ },
+ "subperiods": {
+  "from_2000": {
+   "f": -16.597779016865644,
+   "n_post": 843
+  },
+  "from_2010": {
+   "f": -17.99715956181967,
+   "n_post": 527
+  },
+  "from_2014": {
+   "f": -14.005907056338035,
+   "n_post": 405
+  },
+  "tr_1988": {
+   "f": -10.019452911927878,
+   "n_post": 1212,
+   "n_days": 9773
+  }
+ },
+ "by_mask_descriptive": {
+  "PH_PRE": {
+   "f": -14.859011035039915,
+   "n_post": 575
+  },
+  "T7": {
+   "f": 6.477667416805796,
+   "n_post": 99
+  },
+  "SANTA": {
+   "f": 10.713923787586769,
+   "n_post": 98
+  },
+  "TOM": {
+   "f": 6.927065764423442,
+   "n_post": 1186
+  },
+  "WOM1xDOWF": {
+   "f": -1.9769313478565582,
+   "n_post": 1121
+  },
+  "WOM1xDOWW": {
+   "f": 2.8386869896854385,
+   "n_post": 1153
+  },
+  "WOM5xDOWW": {
+   "f": 7.6026921587624665,
+   "n_post": 405
+  },
+  "REBOUND": {
+   "f": 5.051974236237934,
+   "n_post": 49
+  },
+  "FOMC": {
+   "f": 2.1860803947053595,
+   "n_post": 928
+  }
+ },
+ "book_descriptive": {
+  "unit_exposure_bp2": {
+   "mask_day_only": {
+    "cagr": 5.6248409952680545,
+    "mdd": -30.503950680166835,
+    "turns": 6166.0
+   },
+   "hold_also_day_after": {
+    "cagr": 5.484628518918022,
+    "mdd": -44.58854859229488,
+    "turns": 4238.0
+   }
+  }
+ },
+ "robustness": {
+  "block63": {
+   "f": -0.8093075262528784,
+   "p": 0.764,
+   "se": 2.777423441840293
+  },
+  "seed_alt": {
+   "f": -0.8093075262528784,
+   "p": 0.755
+  },
+  "rho1_y": -0.01261955342053751,
+  "rho1_z": -0.012634709385375552
+ },
+ "selftest": {
+  "passed": 7,
+  "total": 8,
+  "note": "(a) 점검식 문구 오류: 에피소드 마지막 날은 정의상 마스크일이라 a & U = 3,083이 정상인데 0을 기대값으로 적었다. 판정 통계량·δ*·규칙 불변",
+  "independent_diff": 2.298161660974074e-14,
+  "inject_delta": 30.0,
+  "constant_shift": 6.661338147750939e-16,
+  "perm_false": {
+   "fp": 3,
+   "draws": 40
+  },
+  "boot_median_gap": 0.004213833177758808
+ },
+ "data_hashes": {
+  "sp500_yahoo_1d_20261022": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "ff_factors_daily": "3f7910502dd6f188748210e5145d95642de1d8cff56c2cf0fa85985299610ff0",
+  "sp500_tr_yahoo_1d": "e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71"
+ },
+ "grade_changes": 0,
+ "new_candidates": 0,
+ "candidates_total": 46
+}

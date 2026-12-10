@@ -164,10 +164,8 @@ def main():
     pm = max(pb, pn)
     sp = np.datetime64(SPLIT, "D").astype("int64")
     h1, h2 = dt < sp, dt >= sp
-    a1, b1 = groups(dict(eplast=a & h1, U=dat["U"][h1]))
-    a2, b2 = groups(dict(eplast=a & h2, U=dat["U"][h2]))
-    f1 = f_stat(z[h1], a1, b1)
-    f2 = f_stat(z[h2], a2, b2)
+    f1 = f_stat(z[h1], (a & h1)[h1], (b & h1)[h1])
+    f2 = f_stat(z[h2], (a & h2)[h2], (b & h2)[h2])
     out = dict(
         window=[START, END], n_days=int(len(z)), n_mask=int(dat["U"].sum()),
         n_ep_last=int(a.sum()), n_nonmask=int(b.sum()),
