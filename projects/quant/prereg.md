@@ -372,7 +372,7 @@ f = CAGR(변형) − CAGR(현행 EQ3T). 문턱 +0.50%p, p(f*≤0) < 0.10, 반쪽
 | [q173_tleg_universe](#q173_tleg_universe) | T 다리 자산 유니버스를 5개에서 7·10개로 넓히면 LB1 Calmar가 오르는가 (N=2) | `e5c7591` (2026-12-10 14:1x) | 완료 (미달, T 다리 자산 유니버스 확장 축 닫음) | [results.md](experiments/_harness/q173_tleg_universe/results.md) |
 | [q174_defensive_equity_sleeve](#q174_defensive_equity_sleeve) | C0 주식 슬리브 30%를 방어 섹터(XLP·XLU)로 바꾸면 LB1 Calmar가 오르는가 (N=2) | `2dea92d` (2026-12-10 14:2x) | 완료 (미달, 주식 슬리브 방어 섹터 대체 축 닫음) | [results.md](experiments/_harness/q174_defensive_equity_sleeve/results.md) |
 | [q175_tleg_stop](#q175_tleg_stop) | T 다리 자산별 고점 대비 낙폭 스톱(D 0.08·0.15, N=2) | `530e93a` (2026-12-10 14:47) | 완료 (미달, 자산 단위 스톱 축 닫음) | [results.md](experiments/_harness/q175_tleg_stop/results.md) |
-| [q176_risk_level](#q176_risk_level) | LB1 배율 수준을 1.00~2.25에서 다시 고르면 Calmar가 오르는가 (N=5) | `PENDING` (2026-12-10 15:0x) | 사전등록 | [results.md](experiments/_harness/q176_risk_level/results.md) |
+| [q176_risk_level](#q176_risk_level) | LB1 배율 수준을 1.00~2.25에서 다시 고르면 Calmar가 오르는가 (N=5) | `8aa7479` (2026-12-10 15:1x) | 완료 (미달, 배율 수준 축 닫음) | [results.md](experiments/_harness/q176_risk_level/results.md) |
 
 ---
 
@@ -9721,4 +9721,9 @@ N = 5. 다섯 칸이 같은 축의 이웃(배율의 단조 변환)이라 유효 
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `TBD` (2026-12-10 15:0x KST).
+- 사전등록 커밋: `8aa7479` (2026-12-10 15:1x KST).
+- 2026-12-10 15:1x KST: 실행 `run.py`(시드 176), `result.json`, `daily.csv`, `results.md`.
+- 판정: **미달**. L 1.00 10.91/−16.00/0.682(ΔCAGR −4.12, ΔCalmar +0.095, p 0.0000), 1.25 12.56/−19.86/0.633(−2.47, +0.046, 0.0000), 1.50 14.16/−23.58/0.600(−0.87, +0.013, 0.0000), 2.00 17.18/−30.65/0.561(+2.15, −0.026, ΔMDD −5.04, p 1.0000), 2.25 18.60/−34.51/0.539(+3.57, −0.048, −8.90, 0.9995). 낮은 칸은 ΔCAGR, 높은 칸은 ΔMDD·ΔCalmar·p·반쪽에서 걸린다.
+- 기전(사후 기록): Calmar 감소는 조달 비용 몫이다. 조달 0 대조 Calmar 0.682/0.654/0.649/0.647(L 1.00/1.64/2.00/2.25)이 거의 평평하고, 2.0%p 스프레드가 L 1.64에서 CAGR 1.48%p·2.25에서 3.00%p를 깎는다. 낙폭은 배율에 거의 비례(−16.00·−19.86·−23.58·−25.61·−30.65·−34.51), 골은 L 2.25만 2023-10-27이고 나머지는 2015-08-25.
+- 자기검정: 기준선 15.03/−25.61/0.587·k 2.637·회전 5.65·gross 2.167, L 1.64 일별 최대차 0.0, L 1.00 gross 1.321(=2.167/1.64), C0 1배 1988~ 13.86/−26.39.
+- 폐기 0건.
