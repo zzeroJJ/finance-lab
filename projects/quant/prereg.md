@@ -159,7 +159,7 @@
 | [q158_cadence](#q158_cadence) | C0 결정 주기를 월 1회에서 주 1회·일 1회로 올리면(월말 스냅 없음) LB1의 Calmar·MDD가 나아지는가 (N=2) | `fee6e2e` (2026-12-10 09:50) | 완료 (미달, 월중 이탈·결정 주기 축 함께 닫음) | [results.md](experiments/_harness/q158_cadence/results.md) |
 | [q159_riskoff_destination](#q159_riskoff_destination) | C0 주식 비운 몫을 10년채 대신 T 다리(1배)에 맡기면 LB1 Calmar·MDD가 나아지는가 (N=2) | `6220a90` (2026-12-10 10:14) | 완료 (미달) | [results.md](experiments/_harness/q159_riskoff_destination/results.md) |
 | [q160_daily_loss_cap](#q160_daily_loss_cap) | 이틀째 되는 급락에서 배율을 하루만 낮추면 LB1 Calmar·MDD가 나아지는가 (N=2) | `73d265f` (2026-12-10 10:24) | 완료 (미달) | [results.md](experiments/_harness/q160_daily_loss_cap/results.md) |
-| [q161_sector_breadth](#q161_sector_breadth) | 미국 9개 섹터 12개월 추세 폭 게이트: 축소 몫을 국채로 (문턱 2, N=2) | 이 커밋 (2026-12-10 10:40) | 진행 | — |
+| [q161_sector_breadth](#q161_sector_breadth) | 미국 9개 섹터 12개월 추세 폭 게이트: 축소 몫을 국채로 (문턱 2, N=2) | `812bc55` (2026-12-10 10:40) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q161_sector_breadth/results.md) |
 
 ## q124_com_trend_mix — 원자재 추세 책(COMT)을 C0와 섞으면 Calmar가 오른가 (N=3)
 
@@ -8792,4 +8792,8 @@ A안은 민감도다. A안까지 다섯을 만족하면 "분기 자체가 원인
 
 ### 8. 실행 기록
 
-- (실행 전)
+- 2026-12-10 10:5x KST: 실행 완료. 결과 `result.json`·`daily.csv`·`results.md`.
+- 판정: 두 칸 다섯 조건 전부 실패 → **미달, 미국 섹터 추세 폭 게이트 축 닫음**.
+  0.60 13.62/−26.61/0.512(ΔCalmar −0.075, ΔMDD −1.00, ΔCAGR −1.41, p 0.966, 앞 −0.103·뒤 −0.085),
+  0.75 13.21/−27.41/0.482(−0.105, −1.80, −1.82, 0.929, −0.105·−0.126).
+- 폐기 1건: C0 채권 다리를 `1−S`로 조립해 기준선이 15.19/−25.16/0.604로 어긋남(자기검정 1.4e-3). `c0_targets`의 B를 쓰고 축소 몫을 `B+S·(1−m)`로 옮겨 재실행, 고친 판만 판정.
