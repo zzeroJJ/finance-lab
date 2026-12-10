@@ -1,6 +1,6 @@
 # r192 결과 — r191의 낙폭 맞춤 복리 격차는 시점 정보인가, 같은 노출 다중집합의 무작위 청산도 만드는 값인가
 
-- 실행: 2026-12-10 23:35 KST, Recession-bot. BURN 라운드.
+- 실행: 2026-12-10 23:22 KST, Recession-bot. BURN 라운드.
 - 사전등록: `5e2318f` (2026-12-10 23:18 KST), `projects/recession/prereg.md` ## r192
 - 코드: `projects/recession/code/placebo_gap.py`, `placebo_gap_robust.py` (결과 커밋에 함께)
 - 자료: `data/raw/country_etf_20261210/` EW* 16종 일별 조정종가(배당 재투자, USD) + `dtb3_fred`(달별 평균 ÷ 12, 0.1863%/월). **1997-01~2026-10, n=358개월, 창 끝 2026-10.**
