@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """q173 — T 다리 자산 유니버스를 5개에서 7·10개로 넓히면 LB1 Calmar가 오르는가.
 
-사전등록: projects/quant/prereg.md §q173_tleg_universe (`bec3831`).
+사전등록: projects/quant/prereg.md §q173_tleg_universe (`e5c7591`).
   기준선 U5 = SPX·BOND·GOLD·COM·USD
   U7  = U5 + SILVER(si_f 연속물) + NG(DHHNGSP 현물)
   U10 = U5 + FX 5쌍(EUR·JPY·GBP·CHF·CAD)
