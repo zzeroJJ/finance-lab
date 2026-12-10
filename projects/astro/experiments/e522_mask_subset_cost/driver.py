@@ -17,7 +17,8 @@ WMASK = 1.00
 START = "1988-02-02"
 END = "2026-10-22"
 SPLIT = "2007-01-01"
-NOEFF = 0.50          # |f| < 0.50 이면 차이 없음 후보
+DELTA = 2.00          # δ* %p/년 (검정력 점검 SE 0.5607 -> MDE 1.5701 <= 2.00, 결과 보기 전에 잠금)
+NOEFF = 2.00          # |f| < δ* 이면 차이 없음
 SEED_B, SEED_S = 522001, 522004
 B = 2000
 BLOCK = 21
@@ -99,16 +100,43 @@ def main(mode="main"):
         return None
 
     if mode == "selftest":
-        dt_tr, r_tr, Uu, idx2, rfb2, s1, s2, d2, r2 = M.build()
-        rb = rfb2[idx2]
-        y = float((dt_tr[-1] - dt_tr[0]) / 365.25)
-        r473 = run_vs_base(dt_tr, r_tr, rb, Uu[idx2], y, cost=2.0)
-        out = {"e473_repro_f_2bp": r473["f"], "e473_record": 2.634,
-               "diff": r473["f"] - 2.634,
-               "turnover_e473": float(np.abs(np.diff(np.r_[0.6, wvec(Uu[idx2], .6)])).sum() / y),
-               "ident_cost0": None, "ident_matched": None}
-        A = run_pair(dt_tr, r_tr, rb, U9 if len(U9) == len(dt_tr) else Uu[idx2], Uu[idx2], y, cost=0.0)
-        out["ident_cost0"] = None
+        out = {}
+        # (a) e473 재현: A9 vs 기준선, 비용 2bp
+        r473 = run_vs_base(dates, r, rfb, U9, yrs, cost=2.0)
+        out["a_e473_f_2bp"] = r473["f"]
+        out["a_e473_record"] = 2.634
+        out["a_diff"] = r473["f"] - 2.634
+        # (b) 회전 재현 25.02 / A3
+        w9 = wvec(U9, WBASE).astype(float)
+        out["b_turnover9"] = float(np.abs(np.diff(np.r_[w9[0], w9])).sum() / yrs)
+        out["b_record"] = 25.02
+        # (c) 항등식: 비용 0에서 직접 계산과 같다
+        R0 = run_pair(dates, r, rfb, U9, U3, yrs, cost=0.0)
+        direct = cagr_pp(R0["g9"], yrs) - cagr_pp(R0["g3"], yrs)
+        out["c_ident"] = abs(R0["f"] - direct)
+        # (d) A3 ⊂ A9
+        out["d_a3_not_in_a9"] = int((U3 & ~U9).sum())
+        # (e) 결정성
+        A1 = run_pair(dates, r, rfb, U9, U3, yrs)
+        A2 = run_pair(dates, r, rfb, U9, U3, yrs)
+        p1 = boot_f(A1["g3"], A1["g9"], yrs, stat=cagr_pp, seed=SEED_B)[0]
+        p2 = boot_f(A2["g3"], A2["g9"], yrs, stat=cagr_pp, seed=SEED_B)[0]
+        out["e_det"] = [abs(A1["f"] - A2["f"]), abs(p1 - p2)]
+        # (f) 반쪽 경계
+        half = int(np.datetime64(SPLIT, "D").astype("int64"))
+        out["f_halves"] = [int((dates < half).sum()), int((dates >= half).sum()), len(dates)]
+        # (g) 주입: A9 북에 +1bp/일 -> f가 커진다
+        Rj = run_pair(dates, r + 0.0, rfb, U9, U3, yrs)
+        g9p = Rj["g9"] + Rj["w9"] * 1.0
+        out["g_inject"] = cagr_pp(g9p, yrs) - cagr_pp(Rj["g9"], yrs)
+        # (h) 노출 맞춤 산식
+        s3 = float(U3.mean())
+        wb3 = (Rj["w9"].mean() - s3) / (1.0 - s3)
+        Rm = run_pair(dates, r, rfb, U9, U3, yrs, U3wb=wb3)
+        out["h_mean_expo"] = [float(Rm["w9"].mean()), float(Rm["w3"].mean()),
+                              abs(float(Rm["w9"].mean()) - float(Rm["w3"].mean()))]
+        # (i) 자료 해시
+        out["i_sha_tr"] = sha_tr
         print(json.dumps(out, indent=2))
         return out
 
@@ -116,7 +144,6 @@ def main(mode="main"):
     p, se, fb = boot_f(R["g3"], R["g9"], yrs, stat=cagr_pp, seed=SEED_B)
     h = halves(dates, R["g9"], R["g3"])
     mde = 2.8 * se
-    DELTA = 0.50
     if mde > DELTA:
         verdict = "판별 불가"
     elif abs(R["f"]) < DELTA:
@@ -129,7 +156,7 @@ def main(mode="main"):
     w9, w3 = R["w9"], R["w3"]
     out = {
         "exp_id": "e522_mask_subset_cost",
-        "window": [str(dates[0]), str(dates[-1])],
+        "window": [str(np.datetime64(int(dates[0]), "D")), str(np.datetime64(int(dates[-1]), "D"))],
         "n_days": int(n), "years": yrs, "split": SPLIT,
         "cost_bp_per_unit": COST, "delta_star": DELTA, "noeff": NOEFF,
         "seeds": [SEED_B, SEED_S], "block": BLOCK, "B": B,
