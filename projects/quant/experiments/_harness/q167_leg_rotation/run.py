@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """q167 — C0 다리 낙폭이 깊어질 때 LB1 자본을 T 다리로 옮기면(총노출·배율 고정) Calmar가 오르는가.
 
-사전등록: projects/quant/prereg.md §q167_leg_rotation (커밋 aaaf577).
+사전등록: projects/quant/prereg.md §q167_leg_rotation (커밋 cfdff50).
   a_t = 0.5 - 0.35*clip((-DD_{t-1} - 0.10)/0.10, 0, 1)   # C0 몫, b_t = 1-a_t
   DD_{t-1} = C0 다리(1배) 자산곡선의 전일까지 고점 대비 낙폭
   mix = a*rC0 + (1-a)*rT,  r = 1.64*mix - 0.64*(tb+2.0%/252) - 1.64*Σ|ΔW|*5bp

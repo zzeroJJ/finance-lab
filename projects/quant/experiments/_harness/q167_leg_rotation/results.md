@@ -1,7 +1,7 @@
 # q167 — C0 다리 낙폭이 깊어질 때 LB1 자본을 T 다리로 옮기면(총노출·배율 고정) Calmar가 오르는가
 
 - 판정: **미달, 두 다리 사이 시변 자본 배분(회전) 축 닫음**
-- 사전등록: `aaaf577` (2026-12-10 12:35 KST), `projects/quant/prereg.md §q167_leg_rotation`
+- 사전등록: `cfdff50` (2026-12-10 12:35 KST), `projects/quant/prereg.md §q167_leg_rotation`
 - 실행: `experiments/_harness/q167_leg_rotation/run.py` (시드 167), 결과 `result.json`, 곡선 `daily.csv`
 - 창: **2004-01-02~2026-11-30**(5,764거래일, 끝 2026-11-30), MOC(당일 종가), 5bp, 조달 T-bill+2.0%/yr, 배율 1.64
 
