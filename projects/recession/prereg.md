@@ -186,7 +186,7 @@
 | [r178](#r178) | 낙폭만 제한하는 기계 규칙(래칭 바닥)은 이평선 청산과 구분되는가 | `0349ef6` (2026-12-10 19:55) | 완료 (정보 없음, 판별 불가) | [results.md](experiments/r178/results.md) |
 | [r179](#r179) | 비용 인자 100배 오류를 고친 편도 10bp 정본으로 재실행한 r148~r157 (재판정) | `cf6c502` (2026-12-10 20:10) | 완료 (r149·r154 정보 있음, r152 미확정) | [results.md](experiments/r179/results.md) |
 | [r180](#r180) | 노출 대조 통계량의 검출력: 계좌 샤프 대 초과수익 샤프 (합성 오라클) | `3a5c11d` (2026-12-10 20:15) | 완료 (미확정) | [results.md](experiments/r180/results.md) |
-| [r181](#r181) | 이평선10 규칙의 이득은 침체 국면에 몰리는가 (NBER 국면 분해) | `RB181PREREG` (2026-12-10 20:40) | 실행 중 | [results.md](experiments/r181/results.md) |
+| [r181](#r181) | 이평선10 규칙의 이득은 침체 국면에 몰리는가 (NBER 국면 분해) | `8fd3343` (2026-12-10 20:40) | 완료 (미확정) | [results.md](experiments/r181/results.md) |
 
 ---
 
@@ -4645,9 +4645,10 @@ A~D 모두 참인 행: `정보 있음`. A·B·C 참·D 거짓: `미확정`. 그 
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `RB181PREREG` (2026-12-10 20:40 KST)
-- `code_commit`: `RB181CODE`
+- 사전등록 커밋: `8fd3343` (2026-12-10 20:40 KST)
+- `code_commit`: `8fd3343` (`projects/recession/code/nber_split.py`, 사전등록과 같은 커밋. 실행 뒤 `fp` NaN 칸 정정 1건, 주 수치 불변)
 - `data_hashes` (`manifest.yaml`과 일치): `data/raw/F-F_Research_Data_Factors.csv` sha256 `a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb`, `data/raw/usrec_fred.csv` sha256 `30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c`
 - 시드 확인(사전등록과 양방향 일치): 순환 이동은 시드 없음(1,185개 전수), 위양성 재배열 `181000+j`, j=0~199. 코드와 사전등록 일치
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3, numpy. 1,186개월, 순환 이동 1,185회, 재배열 200회
-
+- 실행 결과: `f` 0.1615(시간 몫 0.1585, 귀무 평균 0.1585, SD 0.1108), p_up 0.4852·p_down 0.5148, 반쪽 0.1743/0.1438, Σd 3.3445, 잠근 §4대로 `미확정`. `fp` 재배열 200개 중 149개가 Σd ≤ 0으로 f 미정의(위양성 검정 실패, §7 기록).
+- 결과 커밋: `RB181RESULT`

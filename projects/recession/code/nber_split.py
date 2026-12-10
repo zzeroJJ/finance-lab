@@ -128,7 +128,8 @@ def main():
         wp = rng.permutation(w)
         fp.append(share(gap(wp, x, k)["d"], rec))
     fp = np.array(fp)
-    fp_rate = float((fp >= 0.50).mean())
+    fin = np.isfinite(fp)
+    fp_rate = float((fp[fin] >= 0.50).mean()) if fin.any() else float("nan")
 
     # 강건성 (서술)
     decs = decade(d, rec, months)
@@ -158,8 +159,11 @@ def main():
                   n=int(len(null))),
         mech=dict(expo_rec=expo_r, expo_exp=expo_e, mkt_rec=mkt_r, mkt_exp=mkt_e),
         top5=top5, decades=decs, f_excl_1929_33=f_ex2933, f_startonly=f_startonly,
-        fp=dict(seed0=181000, reps=200, rate_ge_050=fp_rate, mean=float(fp.mean()),
-                sd=float(fp.std(ddof=1)), max=float(fp.max())),
+        fp=dict(seed0=181000, reps=200, nan=int((~fin).sum()), defined=int(fin.sum()),
+                rate_ge_050=fp_rate, rate_ge_050_nan_as_fail=float((fp >= 0.50).mean()),
+                mean=float(fp[fin].mean()) if fin.any() else None,
+                sd=float(fp[fin].std(ddof=1)) if fin.sum() > 1 else None,
+                max=float(fp[fin].max()) if fin.any() else None),
         reproduces_r177=dict(f=P.sr(main_gap["r"]) - P.sr(main_gap["c"]),
                              sr=main_gap["sr"], sr_c=main_gap["sr_c"], g=main_gap["g"]),
     )
