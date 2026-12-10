@@ -138,7 +138,7 @@
 | [e479_const_bench_overlay](#e479_const_bench_overlay) | A9 60/40 오버레이의 증분이 같은 평균 노출의 상수 비중 북보다 큰가(노출 몫 분해) | `0d9804c` (2026-12-10 10:20 KST) | 완료 (평균 노출 대비 증분 있음, f +1.729%p/년, 낙폭 4.84%p 얕아짐) | [results.md](experiments/e479_const_bench_overlay/results.md) |
 | [e480_mask_episode_len](#e480_mask_episode_len) | A9 마스크일 상승분이 신규 진입일과 지속일 중 어디에 실리는가(비용 축) | `05562c9` (2026-12-10 10:14) | 완료 (차이 없음, f −2.780bp/일) | [results.md](experiments/e480_mask_episode_len/results.md) |
 | [e481_mask_vs_vix](#e481_mask_vs_vix) | A9 달력 마스크 북 대 전일 VIX 조건 북 (배치 몫의 원천 분해) | `42d09b6` (2026-12-10 10:23) | 완료 (차이 없음, f +0.652%p/년) | [results.md](experiments/e481_mask_vs_vix/results.md) |
-| [e482_mask_volume](#e482_mask_volume) | A9 마스크일은 거래활동이 몰리는 날인가 (체결 여건 대용) | 사전등록 커밋 (2026-12-10 10:42 KST) | 진행 | [results.md](experiments/e482_mask_volume/results.md) |
+| [e482_mask_volume](#e482_mask_volume) | A9 마스크일은 거래활동이 몰리는 날인가 (체결 여건 대용) | `28a2cb4` (2026-12-10 10:42 KST) | 완료 (거래 몰림, f +4.888%p, MDE 3.909 ≤ δ* 4.00) | [results.md](experiments/e482_mask_volume/results.md) |
 
 ---
 
@@ -9429,9 +9429,9 @@ N : 2(Holm m=2). 보조 시험 g = CAGR(변동성 일치 상수 북) − CAGR(�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (커밋 후 기입)
-- `code_commit`: 사전등록 커밋과 결과 커밋. `experiments/e482_mask_volume/driver.py` sha256 (실행 후 기입), 독립 재계산 `log/astro-bot/e482_verify.py` sha256 (실행 후 기입).
-- `data_hashes` (`manifest.yaml`과 일치): (실행 후 기입)
+- 사전등록 커밋: `28a2cb4` (2026-12-10 10:42 KST)
+- `code_commit`: `28a2cb4`(사전등록)와 결과 커밋. `experiments/e482_mask_volume/driver.py` sha256 `a87b472312f7654daf5fbb5564c3f8997ac270b8b7b3d26047cf624b46230fd6`, 독립 재계산 `log/astro-bot/e482_verify.py` sha256 `2d9891b489a6bc5a826792421b859eebb1b509933118b62f86f313673d621a28`.
+- `data_hashes` (`manifest.yaml`과 일치): `spy_yahoo_1d` `9bf9dba87639a26b4e81dd4c998aa3c4192e24f605bd7b971ac7eba7d6418c12`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`. 무위험은 F-F `RF`(e365 경유). 새 자료 없음.
 - 시드 확인(사전등록과 양방향 일치): 482001(주 부트스트랩)·482002(주입)·482003(위약)·482004(시드 교체). 코드 상수와 사전등록이 같다.
 - `env`: Debian trixie, Python 3.11.2 `/home/rakazo/venv/bin/python`, numpy 2.4.6·pandas 3.1.1. LLM 안 씀.
-- 실행 결과: (실행 후 기입)
+- 실행 결과: 창 1993-03-02~2026-10-22(8,470일, 33.640년, 마스크일 2,218·26.19%, 비마스크일 6,252)에서 마스크일 평균 비중 +4.614% 대 비마스크일 −0.274%, f **+4.888%p**, p_boot .002, SE 1.3961, MDE 3.9091 ≤ δ* 4.00, 반쪽 +3.279(3,487일)/+6.025(4,983일)로 잠근 규칙 1(**거래 몰림**)이 발동했다. 중앙 거래량 6,441만 주 대 6,208만 주. 마스크별로 `REBOUND` +90.15·`FOMC` +20.82·`TOM` +6.47 대 `SANTA` −35.06·`T7` −21.23·`PH_PRE` −6.53(223일, 중앙 5,894만 주)으로 갈린다. 강건성 창 10일 +4.763·60일 +4.804·달러 +4.809·블록 63 p .001, 2000~ +4.114·2010~ +7.929·2014~ +8.908, rho1 .3946·HAC 비 1.611. 자기검정 8/8. 창 시작이 사전등록의 1993-02-01이 아니라 1993-03-02인 것은 기준선 20거래일을 창 안에서 만들기 때문이고, 독립 재계산(1월 세션 포함)은 1993-03-01 하루가 더 들어가 f 4.808로 0.080 낮다(판정 무관). 표본 안 재사용이라 등급 변경 0, 새 후보 0, 후보 46건 그대로.

@@ -131,7 +131,7 @@ def main(selftest=False):
            "md_volume_non": float(np.median(v[sel][~U[sel]])),
            "shares": {"spy": sha_v, "sp500": sha_sp}}
     # 반쪽
-    dd = dates[sel]
+    dd = dates
     for h, name in ((dd < np.datetime64(SPLIT), "h1"), (dd >= np.datetime64(SPLIT), "h2")):
         fh, _, _ = stat(vr, U, sel & h)
         out["f_" + name] = fh
@@ -156,9 +156,11 @@ def main(selftest=False):
 def run_selftest(vr, U, sel, dates, f, p, se):
     res = {}
     x = vr.copy()
-    # (a) 비마스크만 남기면 f = 0
-    only_non = np.zeros_like(U)
-    res["a_all_nonmask_f"] = float(np.mean(x[sel & only_non]) - np.mean(x[sel & only_non])) if sel.any() else 0.0
+    # (a) 가중평균 항등: 전체 평균 = (n_a·평균_a + n_b·평균_b)/n
+    xs, us = x[sel], U[sel]
+    tot = np.mean(xs)
+    wa = (us.sum() * np.mean(xs[us]) + (~us).sum() * np.mean(xs[~us])) / len(xs)
+    res["a_weight_identity"] = float(abs(tot - wa))
     # (b) 주입: 마스크일에 +10% 포인트 (로그 스케일이므로 그대로 10 더한다)
     xi = x.copy()
     xi[U] += 10.0

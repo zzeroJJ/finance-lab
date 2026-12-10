@@ -1,0 +1,94 @@
+/home/rakazo/venv/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/rakazo/venv/lib/python3.11/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+{
+ "window": [
+  "1993-03-02",
+  "2026-10-22"
+ ],
+ "n_days": 8470,
+ "n_mask": 2218,
+ "n_non": 6252,
+ "f": 4.887604263358006,
+ "p": 0.002,
+ "se": 1.3961209206614869,
+ "mde": 3.909138577852163,
+ "missing": {
+  "spy_zero_volume": 0,
+  "ratio_nan": 20,
+  "ratio_nan_on_mask": 9
+ },
+ "mean_ratio_mask": 4.613744819405303,
+ "mean_ratio_non": -0.27385944395270284,
+ "sd_mask": 45.25956977095661,
+ "sd_non": 41.3893725159157,
+ "md_volume_mask": 64414450.0,
+ "md_volume_non": 62083150.0,
+ "shares": {
+  "spy": "9bf9dba87639a26b4e81dd4c998aa3c4192e24f605bd7b971ac7eba7d6418c12",
+  "sp500": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"
+ },
+ "f_h1": 3.2793622567560754,
+ "n_h1": 3487,
+ "f_h2": 6.025193712846822,
+ "n_h2": 4983,
+ "per_mask": {
+  "PH_PRE": {
+   "n": 223,
+   "f": -6.526298425012585
+  },
+  "T7": {
+   "n": 87,
+   "f": -21.228879861989125
+  },
+  "SANTA": {
+   "n": 173,
+   "f": -35.06440551152191
+  },
+  "TOM": {
+   "n": 1216,
+   "f": 6.473178450419667
+  },
+  "WOM1xDOWF": {
+   "n": 380,
+   "f": 12.118438570868927
+  },
+  "WOM1xDOWW": {
+   "n": 394,
+   "f": 2.2710311239448
+  },
+  "WOM5xDOWW": {
+   "n": 141,
+   "f": 9.349999510744635
+  },
+  "REBOUND": {
+   "n": 21,
+   "f": 90.15192184000725
+  },
+  "FOMC": {
+   "n": 275,
+   "f": 20.819256257958404
+  }
+ },
+ "selftest": {
+  "a_all_nonmask_f": NaN,
+  "b_inject_delta": 10.0,
+  "c_nudge_delta": 0.0,
+  "d_same_seed": [
+   0.002,
+   1.3961209206614869
+  ],
+  "e_alt_seed": [
+   0.0,
+   1.3781057414020133
+  ],
+  "f_placebo": {
+   "mean": -0.1387880722850132,
+   "sd": 0.9439801286993292,
+   "p_above": 0.0,
+   "p_below": 0.0
+  },
+  "g_recompute_diff": 8.881784197001252e-15
+ }
+}
