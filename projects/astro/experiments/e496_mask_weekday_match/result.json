@@ -1,0 +1,36 @@
+{
+ "experiment": "e496_mask_weekday_match",
+ "title": "A9 마스크일 프리미엄이 요일 구성을 빼도 남는가",
+ "prereg_commit": "89db14c",
+ "date": "2026-12-10",
+ "window": {"start": "1928-01-03", "end": "2026-10-22", "split": "1977-01-01"},
+ "n_all": 24819, "n_use": 24819, "mask_use": 5482, "mask_share": 0.22087916515572747,
+ "cells": {"total": 77, "empty_weekend": 22, "traded": 55, "fallback_used": 0},
+ "statistic": "f = mean over mask days of (y - mean of same weekday x decade non-mask days), bp/day",
+ "f": 10.514810455888039, "se": 1.7799482319183098, "mde": 4.983855049371267,
+ "delta_star": 6.0, "p_boot": 0.0, "p_null": 0.0, "p_main": 0.0,
+ "ci95": [7.001111807232204, 13.883325355118671],
+ "half": {"h1": 14.27353276487407, "h1_n": 2711, "h2": 6.837475133022244, "h2_n": 2771},
+ "raw_premium": 11.389314353337362, "weekday_component": 0.8745038974493227,
+ "verdict": "규칙 1 (요일 구성을 빼도 남는다)",
+ "by_weekday": {
+  "MON": {"n_mask": 659, "n_nonmask": 4114, "f": 12.014681110864585, "share_mask": 0.12021160160525356, "share_nonmask": 0.21275275378807468},
+  "TUE": {"n_mask": 751, "n_nonmask": 4292, "f": 4.796939010589402, "share_mask": 0.13699379788398394, "share_nonmask": 0.22195790453534675},
+  "WED": {"n_mask": 1625, "n_nonmask": 3435, "f": 9.472935795503286, "share_mask": 0.2964246625319227, "share_nonmask": 0.1776387236903346},
+  "THU": {"n_mask": 778, "n_nonmask": 4205, "f": 9.066027210017372, "share_mask": 0.14191900766143742, "share_nonmask": 0.21745875782179241},
+  "FRI": {"n_mask": 1669, "n_nonmask": 3291, "f": 14.20811421273637, "share_mask": 0.3044509303174024, "share_nonmask": 0.17019186016445156}
+ },
+ "per_mask": {
+  "T7": {"n": 259, "f": 25.838891204122586, "se": 6.030182936362283},
+  "TOM": {"n": 3561, "f": 11.551426351314289, "se": 1.8939019169557796},
+  "SANTA": {"n": 517, "f": 18.698381202505615, "se": 4.444947690180774},
+  "WOM1xDOWF": {"n": 1121, "f": 13.641402780872005, "se": 3.7853281617741676},
+  "WOM1xDOWW": {"n": 1153, "f": 7.506736953432899, "se": 4.115627768621554},
+  "WOM5xDOWW": {"n": 405, "f": 5.937847133772823, "se": 6.505688275677333}
+ },
+ "sens": {"weekday_only": 10.52178192396128, "raw_return": 10.515026002183046, "min_cell100": 10.514810455888039, "block63": 10.514810455888039, "since1960": 7.642410364490259, "crisis_out": 9.364692036566717},
+ "selftest": {"passed": 9, "total": 9, "indep_diff": 3.552713678800501e-15, "inject": 20.000000000000004, "sign_sum": 0.0, "false_positive": "2/40", "null_q95": 3.1366793954760537, "boot_median_gap": -0.06482696382646047, "raw_diff_vs_e495": 0.021314353337361425},
+ "data": {"sp500_yahoo_1d_20261022": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"},
+ "grade_change": 0, "new_candidates": 0, "candidates_total": 46,
+ "buyhold_same_window": {"cagr": 0.06339, "mdd": -0.8619, "multiple": 433.94, "note": "S&P500 가격지수, 배당 없음"}
+}

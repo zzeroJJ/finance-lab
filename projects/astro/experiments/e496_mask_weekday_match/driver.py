@@ -21,7 +21,7 @@ SPLIT = "1977-01-01"
 NAMES6 = ["T7", "TOM", "SANTA", "WOM1xDOWF", "WOM1xDOWW", "WOM5xDOWW"]
 WD_NAME = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 MIN_CELL = 30
-DELTA = None          # 검정력 점검 뒤 잠근다
+DELTA = 6.00          # 검정력 점검(MDE 4.9839 <= 6.00) 뒤 잠금
 SEED_B, SEED_P, SEED_S = 496001, 496002, 496003
 B = 2000
 BLOCK = 21
@@ -53,7 +53,7 @@ def build_full(use_decade=True, use_rf=True, since=None):
     y = r - rfb if use_rf else r.copy()
     ok = np.isfinite(y)
     if since is not None:
-        ok &= dates >= np.datetime64(since, "D")
+        ok &= dates >= int(np.datetime64(since, "D").astype(int))
     sel = np.where(ok)[0]
     ds = dates[sel].astype("datetime64[D]")
     ys, us = y[sel], U[sel]
