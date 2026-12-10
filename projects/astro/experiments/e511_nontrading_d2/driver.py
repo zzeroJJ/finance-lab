@@ -92,7 +92,8 @@ def contrast(z, mask):
     n = z.loc[mask].groupby("sym")["dev"].size()
     means = z.loc[mask].groupby("sym")["dev"].mean()
     base = z.groupby("sym")[["bmean", "bn"]].first()
-    term = (n * (means - base["bmean"])).sum() / n.sum()
+    # dev는 이미 지수별 기준선 평균을 뺀 값이라 base를 또 빼지 않는다.
+    term = (n * means).sum() / n.sum()
     return float(term), int(len(v)), int(n.sum()), int(z.loc[mask, "date"].nunique())
 
 
@@ -172,8 +173,16 @@ def selftest():
     z = make_z(df)
     d2 = z["d2"]
     chk["a_rows"] = {"ok": sum(i["n"] for i in info) == len(df), "sum": int(sum(i["n"] for i in info)), "rows": len(df)}
-    part = int(z["d1"].sum()) + int(z["d2"].sum()) + int((~(z["d1"] | z["d2"] | z["ph"])).sum())
-    chk["b_partition"] = {"ok": part == len(z), "parts": part, "all": len(z)}
+    cover = (z["d1"] | z["d2"] | z["ph"] | ~(z["d1"] | z["d2"] | z["ph"]))
+    ov = {"d1_ph": int((z["d1"] & z["ph"]).sum()), "d2_ph": int((z["d2"] & z["ph"]).sum()),
+          "d1_d2": int((z["d1"] & z["d2"]).sum())}
+    chk["b_partition"] = {"ok": bool(cover.all()) and ov["d1_d2"] == 0,
+                          "cover_all": bool(cover.all()), "overlaps": ov,
+                          "sum_inc_excl": int(z["d1"].sum() + z["d2"].sum() + z["ph"].sum()
+                                              + (~(z["d1"] | z["d2"] | z["ph"])).sum()),
+                          "all": len(z)}
+    m_noov = z["d2"] & ~z["ph"]
+    chk["b2_d2_no_ph"] = {"n": int(m_noov.sum()), "f": float(z.loc[m_noov, "dev"].mean())}
     bad = [i["sym"] for i in info if not (2.0 <= i["closures_per_year"] <= 16.0)]
     chk["c_closures"] = {"ok": len(bad) == 0, "bad": bad, "rates": {i["sym"]: i["closures_per_year"] for i in info}}
     f0, _, _, _ = contrast(z, d2)
@@ -268,6 +277,10 @@ def main():
     zc = z.copy(); zc["r"] = zc["r"].clip(-1500, 1500)
     zc2 = make_z(df0.assign(r=df0["r"].clip(-1500, 1500)))
     sens.append(("|r| 15% 클립", contrast(zc2, zc2["d2"])[0], int(zc2["d2"].sum())))
+    m2 = z["d2"] & ~z["ph"]
+    sens.append(("둘째날 ∩ 휴장 전일 제외", contrast(z, m2)[0], int(m2.sum())))
+    sens.append(("첫날만(gap 4~10)", float(z.loc[z["d1"] & ~z["ph"] & ~z["d2"], "dev"].mean()),
+                 int((z["d1"] & ~z["ph"] & ~z["d2"]).sum())))
     sp = sp_reference()
 
     out = dict(experiment="e511_nontrading_d2", verdict=verdict,
