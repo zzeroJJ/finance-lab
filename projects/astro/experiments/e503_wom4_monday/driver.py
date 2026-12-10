@@ -60,8 +60,12 @@ def boot(y, m, c, B, seed, L=L):
     for b in range(B):
         idx = block_idx(rng, n, L)
         vals[b] = fd(y[idx], m[idx], c[idx])
-    p = float((np.sum(np.abs(vals) >= abs(f0)) + 1) / (B + 1))
-    return p, float(np.std(vals, ddof=1)), vals, f0
+    # 귀무(f=0) 아래 부트 분포: 부트 분포를 f0으로 중심이동해 0 기준으로 본다.
+    p = float((np.sum(np.abs(vals - f0) >= abs(f0)) + 1) / (B + 1))
+    p_naive = float((np.sum(np.abs(vals) >= abs(f0)) + 1) / (B + 1))
+    vals = vals.copy()
+    vals_naive_p = p_naive
+    return p, float(np.std(vals, ddof=1)), vals, f0, vals_naive_p
 
 
 def perm(y, mon, m, c, B, seed):
@@ -89,7 +93,7 @@ def main():
     se_iid = float(np.sqrt(s1 ** 2 / m.sum() + s0 ** 2 / c.sum()))
     mde = 2.8 * se_iid
 
-    p_boot, se_boot, bvals, _ = boot(y, m, c, B_BOOT, SEED_BOOT)
+    p_boot, se_boot, bvals, _, p_boot_naive = boot(y, m, c, B_BOOT, SEED_BOOT)
     p_null = perm(y, mon, m, c, B_NULL, SEED_NULL)
     p_main = max(p_boot, p_null)
 
@@ -113,7 +117,7 @@ def main():
         "window": {"start": START, "end": END, "n_days": n},
         "mask": {"n_mask": int(m.sum()), "n_control_monday": int(c.sum()), "n_monday": int(mon.sum())},
         "f_bp": f, "se_iid": se_iid, "se_boot": se_boot, "mde": mde, "delta": DELTA,
-        "p_boot": p_boot, "p_null": p_null, "p_main": p_main,
+        "p_boot": p_boot, "p_boot_naive": p_boot_naive, "p_null": p_null, "p_main": p_main,
         "halves": {"split": HALF, "f_first": f1, "f_second": f2,
                    "n_first": int(m[h1].sum()), "n_second": int(m[~h1].sum())},
         "verdict": verdict,
@@ -140,7 +144,7 @@ def main():
         mm = mon & (dom >= lo) & (dom <= hi)
         rob[f"width_{lo}_{hi}"] = fd(y, mm, mon & ~mm)
     ym = pd.to_datetime(dates).to_period("M")
-    order = pd.Series(np.ones(n), index=range(n)).groupby(ym.to_numpy()).cumsum().to_numpy()
+    order = pd.Series(mon.astype(int)).groupby(ym.to_numpy()).cumsum().to_numpy()
     fourth = mon & (order == 4)
     rob["nth_monday_4"] = fd(y, fourth, mon & ~fourth)
     rob["nth_monday_4_n"] = int(fourth.sum())
@@ -150,7 +154,8 @@ def main():
         idx = block_idx(g, n, 63)
         v63.append(fd(y[idx], m[idx], c[idx]))
     rob["block63_f"] = float(np.mean(v63))
-    rob["block63_p"] = float((np.sum(np.abs(v63) >= abs(f)) + 1) / (len(v63) + 1))
+    rob["block63_p"] = float((np.sum(np.abs(np.array(v63) - f) >= abs(f)) + 1) / (len(v63) + 1))
+    rob["block63_p_naive"] = float((np.sum(np.abs(v63) >= abs(f)) + 1) / (len(v63) + 1))
     keep = np.abs(y) <= 1500
     rob["trim1500"] = fd(y[keep], m[keep], c[keep])
     for lo, hi in [(15, 21), (8, 14), (29, 31)]:
@@ -158,9 +163,13 @@ def main():
         rob[f"placebo_{lo}_{hi}"] = fd(y, mm, mon & ~mm)
 
     # ---- 패널 15지수 (판정 밖) ----
+    WHITE = {"aex", "axjo", "bsesn", "bvsp", "fchi", "gdaxi", "gsptse", "hsi",
+             "ibex", "ks11", "ssmi", "sti", "twii", "ftse", "n225"}
     rows = []
     for fp in sorted(glob.glob(f"{BUNDLE}/*.csv")):
         nm = os.path.basename(fp).split(".")[0]
+        if nm not in WHITE:
+            continue
         try:
             df = pd.read_csv(fp, parse_dates=["Date"])
         except Exception:
@@ -199,7 +208,8 @@ def main():
         take = np.concatenate([posmap[udates[i]] for i in sel])
         a, mm2 = py[take], pm[take]
         pv.append(a[mm2].mean() - a[~mm2].mean())
-    p_panel = float((np.sum(np.abs(pv) >= abs(f_panel)) + 1) / (B_PANEL + 1))
+    pv = np.array(pv)
+    p_panel = float((np.sum(np.abs(pv - f_panel) >= abs(f_panel)) + 1) / (B_PANEL + 1))
     pmk = P.market.to_numpy()
     panel = {"n_rows": int(len(P)), "n_mask": int(pm.sum()), "n_control": int((~pm).sum()),
              "f_bp": f_panel, "se_boot": float(np.std(pv, ddof=1)), "p_boot": p_panel,
@@ -209,8 +219,9 @@ def main():
 
     # ---- 자기검정 ----
     st = {}
-    X = m.astype(float)
-    beta = float(np.linalg.lstsq(np.column_stack([np.ones(n), X]), y, rcond=None)[0][1])
+    ym_ = mon
+    X = m[ym_].astype(float)
+    beta = float(np.linalg.lstsq(np.column_stack([np.ones(int(ym_.sum())), X]), y[ym_], rcond=None)[0][1])
     st["a_regression_vs_mean"] = abs(beta - f)
     st["b_counts"] = [int(m.sum()), int(c.sum()), int(mon.sum()), n]
     st["c_exclusive"] = bool(not np.any(m & c)) and bool(m.sum() + c.sum() == mon.sum())

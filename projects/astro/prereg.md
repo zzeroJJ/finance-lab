@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e503_wom4_monday](#e503_wom4_monday) | 4째주(달력일 22~28) 월요일 수익이 다른 월요일보다 낮은가 (e336 가족 최대 셀 재검증) | `(실행 전)` (2026-12-10 16:50) | 진행 중 | TBD |
+| [e503_wom4_monday](#e503_wom4_monday) | 4째주(달력일 22~28) 월요일 수익이 다른 월요일보다 낮은가 (e336 가족 최대 셀 재검증) | `eef3cc7` (2026-12-10 16:50) | 완료 (규칙 1 음의 프리미엄, f −15.32bp/일) | [results.md](experiments/e503_wom4_monday/results.md) |
 | [e502_friday13](#e502_friday13) | 13일의 금요일 프리미엄이 비미국 15지수 패널에서 남는가 | `c1712b9` (2026-12-10 16:20) | 완료 (규칙 2 효과 없음, f +12.13bp/일) | [results.md](experiments/e502_friday13/results.md) |
 | [e501_recent_panel](#e501_recent_panel) | A9 6마스크 프리미엄은 2000년 이후 전 지구 패널에서도 남아 있는가 | `6ac7bc9` (2026-12-10 16:05) | 완료 (규칙 2 2000년 이후 8bp 미만, f +7.89bp/일) | [results.md](experiments/e501_recent_panel/results.md) |
 | [e500_ramadan](#e500_ramadan) | 라마단(히즈리력 9월) 동안 S&P500 일별 수익이 다른 날보다 높은가 | `c5a069c` (2026-12-10 15:40) | 완료 (규칙 2 프리미엄 없음, f +1.59bp/일) | [results.md](experiments/e500_ramadan/results.md) |
@@ -11264,9 +11264,9 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
-- 판정에 쓴 MDE 식:
+- 사전등록 커밋: `eef3cc7` (2026-12-10 16:50 KST, 결과 계산 전 커밋·push)
+- `code_commit`: `47990d01d4f10bef1cb1c17a6b27bdafe9e11c212780b3e0ddf1c11a50b6a64a` (판정 실행본 sha256). 사전등록 커밋 뒤 코드 수정 4건(부트 p 귀무중심화·패널 15지수 화이트리스트·출현순서 월요일 누적·자기검정 (a) 월요일 한정)은 `results.md` §5에 전부 적었고 δ*·판정 문턱·표본·라벨은 바꾸지 않았다.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b` (일치), `global_index_bundle_20261022` 트리 `5dc8b88a33fc6c11d8fe7864e518f068c86a003185e82c296f2004448686b615` (일치, 그중 사전등록 15개 파일만 사용)
+- 시드 확인(사전등록과 양방향 일치): 503001(부트)·503002(순열)·503003(자기검정 위약)·503004(패널 부트) 코드 상수와 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie 컨테이너, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.4.6, pandas 3.1.1. LLM 미사용
+- 판정에 쓴 MDE 식: 사전등록 §3의 `2.8·SE_iid` = 13.4759 (≤ δ* 14.00). f −15.3151, p_main .0010, 반쪽 −21.4170/−9.2007로 규칙 1 발동

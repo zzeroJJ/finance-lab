@@ -1,0 +1,61 @@
+{
+ "experiment": "e503_wom4_monday",
+ "items": {
+  "a_regression_vs_mean_abs": 3.552713678800501e-15,
+  "a_pass": true,
+  "b_counts": [
+   1110,
+   3663,
+   4773,
+   24817
+  ],
+  "b_pass": true,
+  "c_exclusive": true,
+  "d_false_positive_40": 2,
+  "d_pass": true,
+  "e_injection_delta": 14.000000000000002,
+  "e_pass": true,
+  "f_seed_repro": 0.0,
+  "f_pass": true,
+  "g_boot_median_gap": 0.1194797029861121,
+  "g_pass": true,
+  "h_verify_file": "log/astro-bot/e503_verify.json",
+  "h_diffs": [
+   0.0,
+   8.881784197001252e-16,
+   3.552713678800501e-15,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "h_pass": true,
+  "i_panel_identity": 0.0,
+  "i_per_market_resid_max": 3.7686244548602e-15,
+  "i_pass": true
+ },
+ "j_rho1": -0.014876232403635933,
+ "p_pass_count": "9/9",
+ "discarded_runs": [
+  {
+   "what": "boot p naive |v*|>=|f|",
+   "value": 0.5087456271864068,
+   "why": "H0 f=0 중심화 없음 — 부트 분포가 0을 가르는가를 잰 것"
+  },
+  {
+   "what": "panel 17 series (gspc + nikkei_fred 포함)",
+   "f": -6.548781193251731,
+   "why": "사전등록 15지수 화이트리스트 위반"
+  },
+  {
+   "what": "nth_monday_4 by trading-day order",
+   "n": 162,
+   "why": "월 내 거래일 누적 — 월요일 누적으로 고침 n 909"
+  },
+  {
+   "what": "selftest (a) 전체 날짜 회귀",
+   "diff": 6.94858037148958,
+   "why": "정의상 다른 대조(비월요일 포함)"
+  }
+ ]
+}

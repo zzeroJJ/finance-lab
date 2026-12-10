@@ -1,0 +1,29 @@
+{
+ "independent_f": -15.315071190505964,
+ "driver_f": -15.315071190505964,
+ "diff_f": 0.0,
+ "independent_se_iid": 4.812836717454519,
+ "driver_se_iid": 4.81283671745452,
+ "diff_se": 8.881784197001252e-16,
+ "independent_f_first": -21.41703699885652,
+ "independent_f_second": -9.200740169664224,
+ "diff_halves": [
+  0.0,
+  0.0
+ ],
+ "independent_panel_f": -7.303576357386771,
+ "driver_panel_f": -7.303576357386775,
+ "diff_panel": 3.552713678800501e-15,
+ "counts": [
+  1110,
+  3663,
+  4773,
+  24817
+ ],
+ "driver_counts": {
+  "n_mask": 1110,
+  "n_control_monday": 3663,
+  "n_monday": 4773
+ },
+ "h_all_diffs_lt_1e-9": true
+}
