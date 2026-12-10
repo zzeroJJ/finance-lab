@@ -1,0 +1,7 @@
+  df["dow"] = df["d"].dt.dayofweek
+mask/non {False: 11123, True: 2959}
+mean_mask 1.9935 mean_non 2.7027 f -0.7091
+SP same window: mask 9.3967 non 1.3463 f 8.0505 (n 2959/11613)
+gold BH {'years': 57.903, 'cagr': 8.8781, 'mdd': -70.259, 'mult': 137.707}
+SP BH {'years': 57.903, 'cagr': 7.7442, 'mdd': -56.775, 'mult': 75.11}
+gold last/first 2026-02-25 1968-04-01 14227

@@ -261,7 +261,7 @@ def sens():
     f = f_stat(d3["r"], d3["U"])
     bd = boot(d3)
     nd = p_null(d3)
-    h1, h2, _, _ = halves(d3)
+    h1, h2, _, _ = halves(d3, split="2013-01-01")
     res["gold_fut_2000"] = dict(f=round(f, 4), p_main=round(max(p_boot(bd), p_two_from_null(nd, f)), 4),
                                 se=round(float(np.nanstd(bd, ddof=1)), 4),
                                 half1=round(h1, 4), half2=round(h2, 4),

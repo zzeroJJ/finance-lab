@@ -149,7 +149,7 @@
 | [e490_mask_hit_rate](#e490_mask_hit_rate) | A9 마스크일 프리미엄은 승률 이동인가(분포 전체 이동 대 소수 큰 날) | `a0c51ea` (2026-12-10 12:52 KST) | 완료 (넓은 확률 이동, f +5.145%p, p_main .0000, MDE 2.020 ≤ δ* 2.25, 반쪽 +6.080/+1.437) | [results.md](experiments/e490_mask_hit_rate/results.md) |
 | [e491_djia_era_masks](#e491_djia_era_masks) | A9 마스크 6개가 S&P 이전 시대(다우 1885~1927)에서도 프리미엄을 내는가 | `859ad97` (2026-12-10 13:07 KST) | 완료 (유지, f +10.214bp/일, p_main .0000, MDE 6.240 ≤ δ* 7.00, 반쪽 +10.776/+9.622) | [results.md](experiments/e491_djia_era_masks/results.md) |
 | [e492_intl_mask_panel](#e492_intl_mask_panel) | A9 달력 마스크 6개가 비미국 15지수에서도 일별 프리미엄을 내는가 | `7a7380a` (2026-12-10 13:20 KST) | 완료 (시장 공통, f +9.588bp/일, p_main .0000, MDE 6.281 ≤ δ* 7.00, 반쪽 +15.504/+6.399) | [results.md](experiments/e492_intl_mask_panel/results.md) |
-| [e493_gold_mask_calendar](#e493_gold_mask_calendar) | A9 마스크 6개 달력 효과가 금에도 있나 (주식 밖 첫 검정) | `—` (2026-12-10 14:10 KST) | 진행 (사전등록) | [results.md](experiments/e493_gold_mask_calendar/results.md) |
+| [e493_gold_mask_calendar](#e493_gold_mask_calendar) | A9 마스크 6개 달력 효과가 금에도 있나 (주식 밖 첫 검정) | `9b6e465` (2026-12-10 14:08 KST) | 완료 (금에는 없음, f −0.709bp/일, p_main .762, MDE 6.625 ≤ δ* 7.50, 반쪽 −0.384/−1.032) | [results.md](experiments/e493_gold_mask_calendar/results.md) |
 
 ---
 
@@ -10450,8 +10450,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: (결과 커밋에서 채운다)
-- `code_commit`: (결과 커밋에서 채운다)
+- 사전등록 커밋: `9b6e465` (2026-12-10 14:08 KST, 결과 계산 전 푸시)
+- `code_commit`: 결과 커밋에 `driver.py`를 함께 넣었다. 실행본 sha256 `a2635267666f4d092f73176f7ed0f8d3dad2873cbe00b9ca7886f1077cc076fc`(민감도 반쪽 인덱스 1건을 결과 기록 전에 고쳤고, 주 통계량은 고치기 전후 같다. results.md §6)
 - `data_hashes`: `lbma_gold_pm_1d` `d4ca10e1dd020661dc4d104b69f4ba599527781e83b970513282985f19cd1170`, `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
-- 시드 확인(사전등록과 양방향 일치): (결과 커밋에서 채운다)
-- `env`: (결과 커밋에서 채운다)
+- 시드 확인(사전등록과 양방향 일치): 493001(주 부트스트랩)·493002(라벨 재배치)·493003(민감도)·493004(자기검정). 양방향 일치
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x·pandas 3.1.1. LLM은 계산에 쓰지 않음. 판정 f **−0.7091bp/일**·p_main **.762**·SE 2.3660·MDE 6.6248 ≤ δ* 7.50·반쪽 −0.3841/−1.0321로 규칙 3(금에는 없다) 발동. 마스크일 +1.9935 대 비마스크일 +2.7027bp, 날짜 14,082(마스크 2,959·21.013%). 같은 날짜 S&P 차이 +8.0505bp(참고). 자기검정 8/8, 위약 오검출 3/40, 독립 재계산 차 0.0. 등급 변경 0, 새 후보 0

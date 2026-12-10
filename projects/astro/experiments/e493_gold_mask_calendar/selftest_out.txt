@@ -1,0 +1,32 @@
+{
+ "a_union_identical": true,
+ "a_counts": {
+  "union": 2959,
+  "sum_masks": 3818
+ },
+ "b_f_loop": -0.7091450508568842,
+ "c_f_vec": -0.709145,
+ "b_diff": 0.0,
+ "c_inject_delta": 30.0,
+ "d_flip_sum": 0.0,
+ "e_split_sum": true,
+ "f_false_pos": {
+  "hits": 3,
+  "of": 40,
+  "rate": 0.075
+ },
+ "g_boot_med": -0.6607,
+ "g_f": -0.7091,
+ "g_gap": 0.0484,
+ "h_monotone": true,
+ "h_first": "1968-04-01",
+ "h_last": "2026-02-25",
+ "h_nan_obs": 145,
+ "i_sp_days": 14572,
+ "i_joined": 14227,
+ "i_missing": 345,
+ "i_hashes": {
+  "sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "gold": "d4ca10e1dd020661dc4d104b69f4ba599527781e83b970513282985f19cd1170"
+ }
+}
