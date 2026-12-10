@@ -145,7 +145,7 @@ def power():
 
 def decade_table(F):
     dates, r, M = F["dates"], F["r"], F["U"]
-    yr = dates.astype("datetime64[Y]").astype(int) + 1970
+    yr = dates.astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
     rows = []
     for dec in range(1920, 2030, 10):
         sel = (yr >= dec) & (yr < dec + 10)
@@ -231,12 +231,16 @@ def sens():
     # 블록 63
     b63 = boot(F, seed=SEED_S, block=63)
     # 기준선
-    out = {"block63_f": fmt(float(b63.mean())), "block63_p": fmt(p_two(b63, 0.0), 4)}
+    out = {"block63_f": fmt(slope(r, M, u)),
+           "block63_p": fmt(float(min(1.0, 2.0 * min(np.mean(b63 <= 0), np.mean(b63 >= 0)))), 4),
+           "block63_se": fmt(float(b63.std(ddof=1)))}
     # 구간 제외
-    crash = ((dates >= np.datetime64("1929-10-24")) & (dates <= np.datetime64("1929-11-13"))) | \
-            ((dates >= np.datetime64("1987-10-14")) & (dates <= np.datetime64("1987-10-20"))) | \
-            ((dates >= np.datetime64("2008-09-01")) & (dates <= np.datetime64("2009-06-30"))) | \
-            ((dates >= np.datetime64("2020-03-01")) & (dates <= np.datetime64("2020-04-30")))
+    def d2i(x):
+        return int(np.datetime64(x, "D").astype(int))
+    crash = ((dates >= d2i("1929-10-24")) & (dates <= d2i("1929-11-13"))) | \
+            ((dates >= d2i("1987-10-14")) & (dates <= d2i("1987-10-20"))) | \
+            ((dates >= d2i("2008-09-01")) & (dates <= d2i("2009-06-30"))) | \
+            ((dates >= d2i("2020-03-01")) & (dates <= d2i("2020-04-30")))
     keep = ~crash
     out["ex_crisis"] = fmt(slope(r[keep], M[keep], u[keep]))
     # 창 시작 이동

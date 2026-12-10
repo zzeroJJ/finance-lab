@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e498_premium_trend](#e498_premium_trend) | A9 마스크일 프리미엄이 시간에 따라 줄었는가 (기울기) | `PENDING` (2026-12-10 15:2x) | 진행 중 | TBD |
+| [e498_premium_trend](#e498_premium_trend) | A9 마스크일 프리미엄이 시간에 따라 줄었는가 (기울기) | `908e85b` (2026-12-10 15:22) | 완료 (δ* 기준 감쇠 없음, 점값 −0.19bp/년 유의) | [results.md](experiments/e498_premium_trend/results.md) |
 | [e497_mask_dxy](#e497_mask_dxy) | A9 마스크일에 달러지수(DXY)가 움직이는가 (통화 다리) | `4916691` (2026-12-10 15:15) | 완료 (달러 다리 없음) | [results.md](experiments/e497_mask_dxy/results.md) |
 | [e496_mask_weekday_match](#e496_mask_weekday_match) | A9 마스크일 프리미엄은 요일 구성을 빼도 남는가 | `89db14c` (2026-12-10 14:40) | 완료 (요일 구성을 빼도 남음) | [results.md](experiments/e496_mask_weekday_match/results.md) |
 | [e495_mask_prior_return](#e495_mask_prior_return) | A9 마스크일 프리미엄은 직전 5일 수익 구성을 빼도 남는가 | `df296b1` (2026-12-10 14:20) | 완료 (직전 수익 구성을 빼도 남음) | [results.md](experiments/e495_mask_prior_return/results.md) |
@@ -10875,8 +10875,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
-- 시드 확인(사전등록과 양방향 일치):
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- 사전등록 커밋: `908e85b` (2026-12-10 15:22 KST, 결과 계산 전 푸시)
+- `code_commit`: `driver.py`를 결과 커밋에 함께 넣었다. 사전등록본 sha256 `5e9063fa5616954bd3adc7d526fdca91ee9d2cd785b7e7b9787a6bcf5f07d180`(검정력 점검 뒤 `DELTA` 0.25 기입), 최종 sha256 `86515cb7aee7c7e60def7a1b7055c8c4fc77192e649e7983aab8c8feee31cecb`(판정 전·보고용 수정 3건: 연대 표 연도 계산, 위기 구간 int64 비교, 블록 63 p. 주 통계량 불변, results.md §5)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- 시드 확인(사전등록과 양방향 일치): 498001(주 부트스트랩)·498002(원형 이동 귀무)·498003(민감도·블록 63)·498004(`log/astro-bot/e498_verify.py`). 양방향 일치
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.4.6·pandas 3.1.1. LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 표본 24,819일·마스크 5,482(22.088%), SD 마스크일 112.9621·비마스크일 120.8542, SE_iid 0.0640, SE_boot 0.0725, MDE **0.2031**이라 잠금 사다리대로 **δ* 0.25bp/년**을 잠갔다. 판정 f **−0.1899bp/년**·p_main **.007**·반쪽 −0.2398/−0.0917로 규칙 2(감쇠 없음) 발동. 자기검정 **9/9**, 독립 재계산(FWL) 차 1.4e-16, 위약 오검출 **1/40**. 등급 변경 0, 새 후보 0
