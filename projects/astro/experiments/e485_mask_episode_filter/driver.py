@@ -175,7 +175,8 @@ def main():
     se = float(np.nanstd(draws, ddof=1))
     pb = p_two(draws)
     dn = p_null(dat)
-    pn = p_two(dn)
+    # 재배치 귀무는 0을 중심으로 하므로 p_two(관측 중심)가 아니라 |f*| >= |f| 로 센다
+    pn = float(np.mean(np.abs(dn[np.isfinite(dn)]) >= abs(f)))
     pm = max(pb, pn)
     sp = np.datetime64(SPLIT, "D").astype("int64")
     h1, h2 = dt < sp, dt >= sp

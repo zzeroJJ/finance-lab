@@ -1,0 +1,26 @@
+{
+ "a_partition": true,
+ "b_independent": {
+  "f_ind": -5.963227538692246,
+  "diff": 1.9539925233402755e-14
+ },
+ "c_inject": {
+  "delta": 30.000000000000004
+ },
+ "d_constant": 3.552713678800501e-15,
+ "e_episodes": {
+  "n_ep": 3084,
+  "n_ep_len1": 1830,
+  "len_sum": 6598,
+  "n_mask": 6598,
+  "len_eq_1_days": 1830
+ },
+ "f_perm_false": {
+  "fp": 3,
+  "draws": 40
+ },
+ "g_exante": {
+  "n_a": 1841,
+  "n_a_realized": 1830
+ }
+}

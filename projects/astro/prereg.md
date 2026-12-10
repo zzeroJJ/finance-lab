@@ -141,7 +141,7 @@
 | [e482_mask_volume](#e482_mask_volume) | A9 마스크일은 거래활동이 몰리는 날인가 (체결 여건 대용) | `28a2cb4` (2026-12-10 10:42 KST) | 완료 (거래 몰림, f +4.888%p, MDE 3.909 ≤ δ* 4.00) | [results.md](experiments/e482_mask_volume/results.md) |
 | [e483_mask_spread](#e483_mask_spread) | A9 마스크일의 SPY 실효 스프레드 프록시(가격 폭 추정)가 비마스크일과 다른가 | `3336cab` (2026-12-10 11:12 KST) | 완료 (차이 없음, f −4.421bp, MDE 4.344 ≤ δ* 4.50, 비용 프록시 축 닫음) | [results.md](experiments/e483_mask_spread/results.md) |
 | [e484_mask_overlap_additivity](#e484_mask_overlap_additivity) | A9 마스크가 2개 이상 겹친 날의 프리미엄이 1개인 날보다 큰가(겹침 가산성) | `87bd740` (2026-12-10 11:10 KST) | 완료 (가산, f +15.570bp, p_main .0005, MDE 9.767, 반쪽 +18.075/+5.397) | [results.md](experiments/e484_mask_overlap_additivity/results.md) |
-| [e485_mask_episode_filter](#e485_mask_episode_filter) | A9 1일짜리 마스크 에피소드일의 프리미엄이 2일 이상 에피소드일과 다른가(회전 절감 필터) | `PLACEHOLDER` (2026-12-10 11:18 KST) | 진행 | |
+| [e485_mask_episode_filter](#e485_mask_episode_filter) | A9 1일짜리 마스크 에피소드일의 프리미엄이 2일 이상 에피소드일과 다른가(회전 절감 필터) | `dd1a15f` (2026-12-10 11:21 KST) | 완료 (차이 없음, f −5.963bp/일, p_main .068, MDE 9.000 ≤ δ* 9.50, 반쪽 −10.512/+11.769) | [results.md](experiments/e485_mask_episode_filter/results.md) |
 
 ---
 
@@ -9736,8 +9736,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인(사전등록과 양방향 일치):
-- 실행 결과:
+- 사전등록 커밋: `dd1a15f` (2026-12-10 11:21 KST)
+- `code_commit`: `dd1a15f`(사전등록, driver.py 포함)와 결과 커밋. `experiments/e485_mask_episode_filter/driver.py` 사전등록본 sha256 `8b8a707ab01a525eb3dc1777c41681ce90d0cacc791b963003e55b8082b4b19d`, 실행본 sha256 `bb680b8de11462a980f0f6ff6dc463b15be7f819334432a67d82d6bb9ecb5ed7`(p_null 계산만 판정 전에 고침, §6). 독립 재계산 `log/astro-bot/e485_verify.py` sha256 `8e44527b8545771b7e4943297d2764243571e089a53dad4607dfc81b58662856`.
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `ff_factors_monthly` `a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb`, `tb3ms_fred` `44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d`, 민감도 `sp500_tr_yahoo_1d` `e506b4ff55e90c1b165e135dabe849b20d8405552c933f619426d59374dc1a71`. 새 자료 없음.
+- 시드 확인(사전등록과 양방향 일치): 485001(주 부트스트랩 2,000회)·485002(라벨 재배치 2,000회)·485003(블록 63·시드 교체). 코드 상수와 사전등록이 같다.
+- 실행 결과: f −5.9632bp/일, p_boot .068, p_null .0615, p_main .068, SE 3.2143, MDE 9.0000 ≤ δ* 9.50, 95% 구간 [−12.0423, +0.5190], 반쪽 −10.5125/+11.7690. 잠근 규칙 3(`|f| < 9.50` ∧ `MDE ≤ 9.50`)이 발동해 **차이 없음**이다. 길이 1 1,830일 +5.735bp 대 길이 ≥2 4,768일 +11.698bp. 에피소드 3,084 → 길이 1 제외 1,254로 연 회전 31.21 → 12.69. 자기검정 7/7, 독립 재계산 차 0.000000000000. 판정 전 수정 1건(p_null을 재배치 귀무에 맞게 `P(|f*| ≥ |f|)`로)을 §6에 적었다.
