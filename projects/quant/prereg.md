@@ -370,7 +370,7 @@ f = CAGR(변형) − CAGR(현행 EQ3T). 문턱 +0.50%p, p(f*≤0) < 0.10, 반쪽
 | [q171_ey_lev_level](#q171_ey_lev_level) | C0의 EY 분기 주식 배수를 1.75·2.00배로 올리면 LB1 Calmar가 오르는가 (m 1.75·2.00, N=2) | `6ae9049` (2026-12-10 13:5x) | 완료 (미달, EY 분기 배수 축 닫음) | [results.md](experiments/_harness/q171_ey_lev_level/results.md) |
 | [q172_tleg_weights](#q172_tleg_weights) | T 다리 자산 가중을 등가중·36개월 역변동성으로 바꾸면 LB1 Calmar가 오르는가 (N=2) | `7d30ebb` (2026-12-10 14:1x) | 완료 (미달, T 다리 자산 가중 형태·추정 축 닫음) | [results.md](experiments/_harness/q172_tleg_weights/results.md) |
 | [q173_tleg_universe](#q173_tleg_universe) | T 다리 자산 유니버스를 5개에서 7·10개로 넓히면 LB1 Calmar가 오르는가 (N=2) | `e5c7591` (2026-12-10 14:1x) | 완료 (미달, T 다리 자산 유니버스 확장 축 닫음) | [results.md](experiments/_harness/q173_tleg_universe/results.md) |
-| [q174_defensive_equity_sleeve](#q174_defensive_equity_sleeve) | C0 주식 슬리브 30%를 방어 섹터(XLP·XLU)로 바꾸면 LB1 Calmar가 오르는가 (N=2) | `TBD` (2026-12-10 14:2x) | 사전등록 | — |
+| [q174_defensive_equity_sleeve](#q174_defensive_equity_sleeve) | C0 주식 슬리브 30%를 방어 섹터(XLP·XLU)로 바꾸면 LB1 Calmar가 오르는가 (N=2) | `f1a2e51` (2026-12-10 14:2x) | 완료 (미달, 주식 슬리브 방어 섹터 대체 축 닫음) | [results.md](experiments/_harness/q174_defensive_equity_sleeve/results.md) |
 
 ---
 
@@ -9600,4 +9600,9 @@ N = 2(A XLP·B XLU). 두 칸이 같은 축(주식 슬리브 안 방어 섹터 �
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `TBD`.
+- 사전등록 커밋: `f1a2e51` (2026-12-10 14:2x KST).
+- 2026-12-10 14:3x KST: 실행 `run.py`(시드 174), `result.json`, `daily.csv`, `results.md`.
+- 판정: **미달**. 기준 15.23/−25.61/0.595 대 A(XLP 0.30) 14.81/−24.58/0.603(ΔCalmar +0.008, ΔMDD +1.03, ΔCAGR −0.42, p 0.2240, 앞 +0.158·뒤 −0.014), B(XLU 0.30) 15.17/−24.30/0.624(+0.029, +1.31, −0.06, 0.0915, +0.207·−0.032). 다섯 조건 중 A는 ΔCAGR 하나, B는 ΔCAGR·ΔCalmar(0.001 미달) 둘.
+- 기전(사후 기록): 2015-08 닷새 −20.13→−19.29(A)·−18.97(B). 같은 낙폭 맞춤 진단은 기준선 L 1.55 14.66/−24.31 대 B 15.17/−24.30로 +0.51%p, A는 L 1.57 14.77 대 14.81로 +0.04%p.
+- 자기검정: 2026-11-30 기준선 15.03/−25.61/0.587·k 2.637·회전 5.65·gross 1.321, w=0 항등 최대차 0.0, C0 1배 1988~ 13.97/−26.39.
+- 폐기 2건(항등 점검 배선 오류, 구간 낙폭 진단의 cummax 오류) — `results.md` §7.
