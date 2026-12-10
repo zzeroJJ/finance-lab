@@ -1,0 +1,23 @@
+a_toy        True
+a_toy2       True
+b_white      True
+c_inject     True
+d_det        True
+e_struct     True
+f_share      True
+g_placebo    True
+h_lstsq      True
+i_halves     True
+
+a_toy {'f': 50.0, 'expect': 50.0}
+a_toy2 {'f': -16.666666667, 'expect': -16.666666667}
+b_white {'share': np.float64(32.184), 'within_3se': 200, 'of': 200, 'rate': 1.0}
+c_inject {'f': 25.03835621, 'diff': 20.0}
+d_det {}
+e_struct {'mask_months': [1, 2, 11, 12], 'all_winter': True, 'markets_with_mask': 15}
+f_share {'w': 32.184}
+g_placebo {'median': 0.4966, 'sd': 3.3088, 'tol': 1.0077}
+h_lstsq {'f': 5.03835621, 'diff': 0.0}
+i_halves {'r1': 48067, 'r2': 89390, 'total': 137457}
+
+10/10

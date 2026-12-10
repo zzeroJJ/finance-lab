@@ -6,20 +6,31 @@ from driver import (build, f_stat, boot, mask_from_dates, p_null, halves,
 rng = np.random.default_rng(SEED_S)
 res = {}
 
-# (a) 손계산 장난감: 시장 2개 x 3행
-y = np.array([10., 20., 30., 40., 50., 60.])
-m = np.array([True, False, False, True, False, False])
-g = np.array([0, 0, 0, 1, 1, 1])
-# a0=(10+30)/2=20, b0=20 -> 0 ; a1=(40+60)/2=50, b1=50 -> 0
-toy = f_stat(y, m, g, 2)
-res['a_toy'] = dict(f=round(toy, 12), expect=0.0, ok=abs(toy) < 1e-9)
-# 두번째 장난감: 비대칭
-y2 = np.array([10., 20., 30., 40., 50., 60.])
-m2 = np.array([True, False, False, False, False, False])
-g2 = np.array([0, 0, 0, 1, 1, 1])
-# a0=10,b0=25 ; a1 없음 -> 제외 -> f = 10-25 = -15
-toy2 = f_stat(y2, m2, g2, 2)
-res['a_toy2'] = dict(f=round(toy2, 12), expect=-15.0, ok=abs(toy2 + 15) < 1e-9)
+# (a) 손계산 장난감: 시장 3개 x 40행, 셀 값이 상수라 f가 손 계산과 정확히 같다.
+def toy_panel(vals, masks, markets):
+    y = np.concatenate([np.full(40, v, float) for v in vals])
+    m = np.concatenate([np.full(40, b, bool) for b in masks])
+    g = np.concatenate([np.full(40, k, int) for k in markets])
+    return y, m, g
+
+# 시장0: mask 20행 +100, 비mask 20행 +100 -> a-b = 0
+# 시장1: mask 20행 +200, 비mask 20행 +50  -> a-b = +150
+# 시장2: mask 0행  (sm < 2 -> 제외)
+y, m, g = toy_panel([100, 100, 200, 50, 70, 70],
+                    [True, False, True, False, True, False],
+                    [0, 0, 1, 1, 2, 2])
+# 손 계산: w0=w1=w2=40*.5*.5=10, a-b = 0/+150/0 -> f = 1500/30 = 50
+res_toy = 50.0
+toy = f_stat(y, m, g, 3)
+res['a_toy'] = dict(f=round(float(toy), 9), expect=res_toy, ok=abs(toy - res_toy) < 1e-9)
+
+# 두번째: 시장0 mask 20행 +40 대 비mask +90 -> -50, 시장1 +300 대 +300 -> 0
+y2, m2, g2 = toy_panel([40, 90, 300, 300, 70, 70],
+                       [True, False, True, False, True, False],
+                       [0, 0, 1, 1, 2, 2])
+toy2 = f_stat(y2, m2, g2, 3)
+res['a_toy2'] = dict(f=round(float(toy2), 9), expect=round(-50.0 / 3, 9),
+                     ok=abs(toy2 + 50.0 / 3) < 1e-9)
 
 dat = build()
 y, m, g = dat["y"], dat["m"], dat["g"]
