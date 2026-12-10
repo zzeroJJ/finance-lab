@@ -22,7 +22,7 @@ NAMES6 = ["T7", "TOM", "SANTA", "WOM1xDOWF", "WOM1xDOWW", "WOM5xDOWW"]
 MIN_CELL = 30
 Q_NQ = 5
 LOOKBACK = 5
-DELTA = None
+DELTA = 5.00
 SEED_B, SEED_P = 495001, 495002
 B = 2000
 BLOCK = 21
@@ -43,15 +43,17 @@ def years(dt64):
     return dt64.astype("datetime64[Y]").astype(int) + 1970
 
 
-def build_full(nq=Q_NQ, lookback=LOOKBACK):
+def build_full(nq=Q_NQ, lookback=LOOKBACK, use_decade=True, use_rf=True, since=None):
     dates, r, m, rfb, sha_sp, miss = E.build()
     U = E.union(m, NAMES6)
-    y = r - rfb
+    y = r - rfb if use_rf else r.copy()
     ok = np.isfinite(y)
     cs = np.concatenate([[0.0], np.cumsum(r)])
     prior = np.full(len(y), np.nan)
     prior[lookback:] = cs[lookback:-1] - cs[:-lookback - 1]
     ok &= np.isfinite(prior)
+    if since is not None:
+        ok &= dates >= int(np.datetime64(since, "D").astype(int))
     sel = np.where(ok)[0]
     ds = dates[sel].astype("datetime64[D]")
     ys, us, pr = y[sel], U[sel], prior[sel]
@@ -59,9 +61,9 @@ def build_full(nq=Q_NQ, lookback=LOOKBACK):
     dec_idx = np.searchsorted(np.array(decs), (years(ds) // 10) * 10)
     edges = np.quantile(pr, np.linspace(0, 1, nq + 1)[1:-1])
     q = np.searchsorted(edges, pr, side="right")
-    n_dec = len(decs)
-    cell = q * n_dec + dec_idx
-    return dict(dates=ds, y=ys, U=us, prior=pr, q=q, cell=cell, nq_=nq,
+    n_dec = len(decs) if use_decade else 1
+    cell = q * n_dec + (dec_idx if use_decade else 0)
+    return dict(dates=ds, y=ys, U=us, prior=pr, q=q, cell=cell, nq_=nq, masks=m,
                 n_dec=n_dec, decs=decs, edges=edges, rf_miss=miss, sha_sp=sha_sp,
                 n_all=len(dates), mask_all=int(U.sum()),
                 core=dict(r_all=r, rfb=rfb))
@@ -174,11 +176,66 @@ def main():
     return out
 
 
+def _f_se(F, block=BLOCK, seed=SEED_B, b=B):
+    y, q, cell, U = F["y"], F["q"], F["cell"], F["U"]
+    r, _, _, _ = residuals(F)
+    f = float(r[U].mean())
+    rng = np.random.default_rng(seed)
+    fs = np.array([stat(y[idx], q[idx], cell[idx], U[idx], F["nq_"], F["n_dec"])
+                   for idx in blocks_idx(rng, len(y), block=block, b=b)])
+    return f, float(np.nanstd(fs, ddof=1))
+
+
+def sens():
+    global MIN_CELL
+    out = {}
+    out["base"] = _f_se(build_full())
+    for L in (10, 20):
+        out[f"lookback{L}"] = _f_se(build_full(lookback=L))
+    out["no_decade"] = _f_se(build_full(use_decade=False))
+    out["decile"] = _f_se(build_full(nq=10))
+    out["raw_return"] = _f_se(build_full(use_rf=False))
+    MIN_CELL = 100
+    out["min_cell100"] = _f_se(build_full())
+    MIN_CELL = 30
+    out["block63"] = _f_se(build_full(), block=63)
+    out["since1960"] = _f_se(build_full(since="1960-01-01"))
+    F = build_full()
+    dates = F["dates"]
+    excl = np.zeros(len(dates), bool)
+    for a, z in (("1929-10-01", "1929-12-31"), ("1987-10-01", "1987-10-31"),
+                 ("2000-03-01", "2000-04-30"), ("2008-09-01", "2009-06-30")):
+        excl |= (dates >= np.datetime64(a, "D")) & (dates <= np.datetime64(z, "D"))
+    keep = ~excl
+    F3 = dict(F)
+    for k in ("y", "q", "cell", "U", "prior", "dates"):
+        F3[k] = F[k][keep]
+    out["crisis_out"] = _f_se(F3)
+    return out
+
+
+def per_mask():
+    dates, r, m, rfb, sha_sp, miss = E.build()
+    rows = {}
+    F0 = build_full()
+    idx_full = np.searchsorted(dates, F0["dates"].astype("int64"))
+    for name in NAMES6:
+        F = dict(F0)
+        F["U"] = m[name][idx_full]
+        f, se = _f_se(F, b=400)
+        rows[name] = dict(f=f, se=se, n=int(F["U"].sum()))
+    return rows
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "main"
     if mode == "power":
         print(json.dumps(power(build_full()), ensure_ascii=False, indent=1))
     elif mode == "main":
         main()
+    elif mode == "sens":
+        print(json.dumps(sens(), ensure_ascii=False, indent=1))
+    elif mode == "permask":
+        print(json.dumps(per_mask(), ensure_ascii=False, indent=1))
     else:
         raise SystemExit(f"unknown mode {mode}")

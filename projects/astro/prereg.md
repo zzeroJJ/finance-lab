@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e495_mask_prior_return](#e495_mask_prior_return) | A9 마스크일 프리미엄은 직전 5일 수익 구성을 빼도 남는가 | `PREREG495` (2026-12-10 14:20) | 진행 중 | TBD |
+| [e495_mask_prior_return](#e495_mask_prior_return) | A9 마스크일 프리미엄은 직전 5일 수익 구성을 빼도 남는가 | `df296b1` (2026-12-10 14:20) | 완료 (직전 수익 구성을 빼도 남음) | [results.md](experiments/e495_mask_prior_return/results.md) |
 | [e494_size_dimension](#e494_size_dimension) | A9 마스크일 프리미엄은 소형주에서 더 큰가 (규모 축) | `532295a` (2026-12-10 14:12) | 완료 (규모 차이 없음) | [results.md](experiments/e494_size_dimension/results.md) |
 | [e334_cross_asset_rev1](#e334_cross_asset_rev1) | 원본 PREREG를 그대로 쓴다 (e334 신빈티지 재실행) | `6ab1071` (2026-11-14 01:08) | 완료 (WATCH(강) 2) | [results.md](experiments/e334_cross_asset_rev1/results.md) |
 | [e336_calendar_astro_space_audit](#e336_calendar_astro_space_audit) | 달력·천문 마스크 공간 전수 감사(닫힘 검정) | `5ee5df1` (2026-11-14 01:30) | 완료 (WATCH 2, 천문 0) | [results.md](experiments/e336_calendar_astro_space_audit/results.md) |
@@ -10618,8 +10618,8 @@ N : 1(Holm m=1). 21일 블록 부트스트랩 2,000회 + 마스크일 라벨 재
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인(사전등록과 양방향 일치):
-- `env`:
+- 사전등록 커밋: `df296b1` (2026-12-10 14:20 KST, 결과 계산 전 푸시)
+- `code_commit`: 결과 커밋에 `driver.py`를 함께 넣었다. 사전등록본 sha256 `0668fce61b2942510d81c3489947276152730db2f16ca851d423caf52d00d143`, 실행본 sha256 `d19b64614f0ea1805820cd0aab6f6d9dbd5c9f1336e983851d77bc2962ea2415`(차이는 `DELTA` 5.00 기입과 `sens`·`permask` 모드 추가. 주 통계량은 수정 전후 f 11.2196·SE 1.7155로 같다)
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, 무위험은 `ff_factors_monthly` `a3894d74…`의 `RF`(월, 그 달 수익일 수로 일할) + 2026년 `tb3ms_fred` `44d6ea04…`/12
+- 시드 확인(사전등록과 양방향 일치): 495001(주 부트스트랩)·495002(라벨 재배치)·495003(민감도, 미사용)·495004(`log/astro-bot/e495_verify.py` 위약 40회). 양방향 일치
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy 2.x·pandas 3.1.1. LLM은 계산에 쓰지 않음. 판정 f **+11.2196bp/일**·p_main **0.0000**·SE 1.7155·MDE **4.8034 ≤ δ* 5.00**·반쪽 +15.670/+6.871로 규칙 1(직전 수익 구성을 빼도 남음) 발동. 관측 24,814(마스크 5,479·22.08%)·cell 55개·표본 부족 cell 0, 무보정 프리미엄 +11.368, 마스크일 직전 5일 +21.55 대 비마스크일 +9.61bp. 자기검정 8/9((i) 사전등록 기대값이 9마스크 수치를 6마스크 재현 기준으로 적은 명세 오류), 독립 재계산 차 7.1e-15, 위약 오검출 4/40

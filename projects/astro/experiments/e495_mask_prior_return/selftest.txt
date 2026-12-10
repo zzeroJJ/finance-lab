@@ -1,0 +1,24 @@
+/home/rakazo/venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+{
+ "(a)_cell_account": true,
+ "(b)_indep_diff": 7.105427357601002e-15,
+ "(b)_small_cells": 0,
+ "(c)_inject_delta": 20.0,
+ "(d)_sign_sum": 0.0,
+ "(e)_mask_n_all": 5482,
+ "(e)_mask_n_use": 5479,
+ "(e)_share": 0.22080277262835496,
+ "(f)_false_positive": "4/40",
+ "(g)_boot_median_gap": 0.07479544809401695,
+ "(h)_monotonic": true,
+ "(h)_first": "1928-01-10",
+ "(h)_last": "2026-10-22",
+ "(h)_n_all": 24819,
+ "(h)_n_use": 24814,
+ "(i)_raw_premium": 11.368186214438934,
+ "(i)_mask_mean": 10.014194556327501,
+ "(i)_nonmask_mean": -1.3539916581114326,
+ "f_vec": 11.219551918860114,
+ "f_indep": 11.219551918860121
+}
