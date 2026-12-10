@@ -1,0 +1,21 @@
+{
+  "(a) split_sum_bp_cost0": 7.305961391423921e-14,
+  "(a) pass": true,
+  "(b) off_mask_max_diff": 0.0,
+  "(b) pass": true,
+  "(c) d_f_id": 18.83904459022803,
+  "(c) pass": true,
+  "(d) n_days": 8490,
+  "(d) pass": true,
+  "(e) mean_abs_id_bp": 64.4894345772411,
+  "(e) mean_abs_on_bp": 42.607703642448264,
+  "(e) open_eq_prevclose": 0.0008244994110718492,
+  "(e) pass": true,
+  "(f) se_seed_diff": 0.012138627899165644,
+  "(f) pass": true,
+  "(g0) rerun_diff": 0.0,
+  "(g) cc_vs_e474_max_diff": 3.083755473198835e-12,
+  "(g) pass": true,
+  "pass_count": 7,
+  "total": 7
+}
