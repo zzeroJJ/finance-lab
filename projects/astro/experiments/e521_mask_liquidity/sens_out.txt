@@ -1,0 +1,33 @@
+{
+ "f": 4.2818,
+ "f_dow_ctrl": 3.3104,
+ "level_yearfe_pct": 3.0378,
+ "ex_T7": 4.2672,
+ "ex_TOM": 4.4744,
+ "ex_SANTA": 4.8431,
+ "ex_WOM1xDOWF": 2.598,
+ "ex_WOM1xDOWW": 4.5038,
+ "ex_WOM5xDOWW": 4.5144,
+ "only_T7": -15.373,
+ "only_TOM": 3.3901,
+ "only_SANTA": 3.7103,
+ "only_WOM1xDOWF": 6.9548,
+ "only_WOM1xDOWW": 0.8147,
+ "only_WOM5xDOWW": 13.6511,
+ "post2000": 4.1017,
+ "post2010": 5.1,
+ "post2020": 4.8746,
+ "dollar_volume": 4.3585,
+ "episodes": 758,
+ "episode_mean_len": 2.4763,
+ "pct_mask": {
+  "10": -47.0253,
+  "50": 3.4991,
+  "90": 51.2418
+ },
+ "pct_other": {
+  "10": -46.5029,
+  "50": -1.7188,
+  "90": 47.4936
+ }
+}

@@ -126,7 +126,9 @@ def null_shift(y, U):
 
 
 def p_center(v, f):
+    """0 중심 양측 p. 부트 분포는 평균을 빼서 중심화한다(사전등록 §3)."""
     v = v[np.isfinite(v)]
+    v = v - v.mean()
     return float((np.abs(v) >= abs(f)).mean())
 
 
@@ -210,9 +212,10 @@ def sens():
     lv = np.log(G["v"])
     yr = d.astype("datetime64[D]").astype("datetime64[Y]").astype(int) - 1970
     yrs = np.unique(yr)
-    Xl = np.c_[np.ones(len(d)), U.astype(float), np.eye(len(yrs) - 1)[np.searchsorted(yrs, yr)][:, ]]
+    YD = (yr[:, None] == yrs[None, :]).astype(float)[:, 1:]
+    Xl = np.c_[np.ones(len(d)), U.astype(float), YD]
     bl, *_ = np.linalg.lstsq(Xl, lv, rcond=None)
-    rows["level_yearfe_x100"] = round(float(bl[1]) * 100.0, 4)
+    rows["level_yearfe_pct"] = round(float(100.0 * (np.exp(bl[1]) - 1.0)), 4)
     # 마스크 하나씩 뺀 유니온
     for k in NAMES6:
         UU = np.zeros(len(d), bool)
@@ -237,7 +240,7 @@ def sens():
     rows["dollar_volume"] = round(diff(ydv, U), 4)
     # 에피소드 단위(연속 마스크일 묶음) 평균 차이, 날짜 군집 없이
     starts = np.r_[0, np.where(np.diff(U.astype(int)) == 1)[0] + 1]
-    ends = np.r_[np.where(np.diff(U.astype(int)) == 1)[0], len(U) - 1]
+    ends = np.r_[np.where(np.diff(U.astype(int)) == -1)[0], len(U) - 1]
     rows["episodes"] = int(len(starts))
     rows["episode_mean_len"] = round(float(np.mean(ends - starts + 1)), 4)
     # 상위/하위 분위
