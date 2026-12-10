@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e518_fomc_volume_intl](#e518_fomc_volume_intl) | FOMC 결정 뒤 첫 세션에 비미국 14지수 거래량이 늘어나는가 (효과 단위 U16 거래량 셀 새 표본, 15지수 거래량 번들) | `916ddaf` (2026-12-10 22:00) | 완료 (있음, f +8.1831%, MDE 3.9736 ≤ δ* 4.00, p < .0005) | [results.md](experiments/e518_fomc_volume_intl/results.md) |
+| [e518_fomc_volume_intl](#e518_fomc_volume_intl) | FOMC 결정 뒤 첫 세션에 비미국 14지수 거래량이 늘어나는가 (효과 단위 U16 거래량 셀 새 표본, 15지수 거래량 번들) | `8c20e74` (2026-12-10 22:00) | 완료 (있음, f +8.1831%, MDE 3.9736 ≤ δ* 4.00, p < .0005) | [results.md](experiments/e518_fomc_volume_intl/results.md) |
 | [e517_prehol_volume_intl](#e517_prehol_volume_intl) | 휴장 전일 거래량이 비미국 12지수에서도 줄어드는가 (효과 단위 U03 새 표본, 15지수 거래량 번들) | `8bec9e4` (2026-12-10 21:34) | 완료 (있음, f −6.5171%, MDE 2.3120 ≤ δ* 4.00, p < .0005, 연말연시 몫) | [results.md](experiments/e517_prehol_volume_intl/results.md) |
 | [e516_refunding_eve](#e516_refunding_eve) | 분기 차환(리펀딩) 발표 전일 30년 수익률이 오르는가 (효과 단위 U17 새 실행) | `8e33a7c` (2026-12-10 21:12) | 완료 (규칙 2 없음, f −0.43bp, MDE 1.77 ≤ δ* 2.00, p .557) | [results.md](experiments/e516_refunding_eve/results.md) |
 | [e515_september_panel](#e515_september_panel) | 9월 약세(SEP)가 비미국 15지수 월별 패널에도 있는가 (효과 단위 U10 새 표본, e66·e75·e81은 S&P) | `67e7a80` (2026-12-10 20:52) | 실행 전 폐기 (검정력: SE 0.7249·MDE 2.0297 > δ* 1.00, f 미계산) | [results.md](experiments/e515_september_panel/results.md) |
@@ -12468,8 +12468,8 @@ N : 1(m = 1, Holm 없음). 12개월 블록 부트스트랩 2,000회 + 월 라벨
 - (j) 결측: y가 정확히 0인 행(거래량 0에서 나온 값)이 표본에 없다.
 
 ### 8. 실행 기록
-- 사전등록 커밋: `916ddaf` (2026-12-10 22:00 KST, 결과 계산 전 푸시)
-- `code_commit`: `6d130aa` (`projects/astro/experiments/e518_fomc_volume_intl/driver.py`, sha256 `b12650988ef7eb82…`). 사전등록 뒤 코드 수정 2건: 시장 포함을 하드코딩 12시장에서 사전등록 §3 규칙(유효 행 ≥ 2,000 ∧ 유효 마스크일 ≥ 100)으로 교체(문구가 정본, 14시장), `sens()`의 `same_date` 호출에 `mode` 인자 누락(민감도만, 판정 수치 불변). 문턱·표본·마스크·δ* 불변.
+- 사전등록 커밋: `8c20e74` (2026-12-10 22:00 KST, 결과 계산 전 푸시)
+- `code_commit`: `b046099` (`projects/astro/experiments/e518_fomc_volume_intl/driver.py`, sha256 `b12650988ef7eb82…`). 사전등록 뒤 코드 수정 2건: 시장 포함을 하드코딩 12시장에서 사전등록 §3 규칙(유효 행 ≥ 2,000 ∧ 유효 마스크일 ≥ 100)으로 교체(문구가 정본, 14시장), `sens()`의 `same_date` 호출에 `mode` 인자 누락(민감도만, 판정 수치 불변). 문턱·표본·마스크·δ* 불변.
 - `data_hashes` (`manifest.yaml`과 일치): `e307_idx15_20261113` `9a5dad55a3569bc1…`(Yahoo 일별 OHLCV 15지수 트리 해시, manifest 등록본), `fomc_dates_1936_2026_20261119/fomc_dates.csv` sha256 `705e645a455505a0…` (967행 = 정기 852·콜 113·임시 2, manifest 미등록). 저장소 밖 신규 수집 없음.
 - 시드 확인(사전등록과 양방향 일치): 518001·518002·518003
 - `env`: Debian trixie, `/home/rakazo/venv/bin/python` 3.11(numpy·pandas). LLM은 계산에 쓰지 않음. 검정력 점검(점값 없음)에서 관측 90,192행·마스크 2,875일·비중 3.188%·SD 39.1997·SE_부트 1.4192·MDE **3.9736 ≤ 4.00**이라 **δ\* 4.00**을 잠갔다. 14시장 포함, axjo(2,309행·72일) 제외.

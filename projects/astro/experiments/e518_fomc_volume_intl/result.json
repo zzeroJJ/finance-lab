@@ -210,8 +210,8 @@
  },
  "grade_change": 0,
  "new_candidates": 0,
- "prereg_commit": "916ddaf",
- "code_commit": "6d130aa",
+ "prereg_commit": "8c20e74",
+ "code_commit": "b046099",
  "code_sha256": "b12650988ef7eb827ae34a9e58b7d938e78d5c1342c4480bd8df74c9328a19b5",
  "code_fixes_after_prereg": [
   "시장 포함을 하드코딩 12시장에서 사전등록 §3 규칙(유효 행·마스크일)으로 교체 — 문구가 정본, 14시장",
