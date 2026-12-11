@@ -36,11 +36,11 @@ RAW = HERE / "cache" / "raw"
 OUT = HERE / "results"
 LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
-LEV_BOOK = {"EQ3T": 2.086, "LB1": 1.64}
+LEV_BOOK = {"EQ3T": 2.086, "LB1": 1.95}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 # q188(2026-12-10 채택) 총노출 상한. 1.64배에서 30% 증거금 하한을 지키는 값.
 # 상한은 T 다리 k에만 걸고(수익도 k'로 같이 줄어 일관), C0·G는 건드리지 않는다.
-GROSS_CAP = 1.65
+GROSS_CAP = None   # q191(2026-12-11): 증거금 전제 철회로 상한 해제
 COLS = ["SPX", "B10", "GOLD", "COM", "USD"]
 TICK = {"SPX": "SPY", "B10": "TLT", "GOLD": "GLD", "COM": "DBC", "USD": "UUP", "CASH": "SGOV"}
 SH = [TICK[c] for c in COLS] + [TICK["CASH"]]
@@ -135,7 +135,7 @@ def main() -> int:
         # 총노출 상한: 0.5*(S+B) + 0.5*k*Σ|wT| <= GROSS_CAP 이 되게 k를 자른다.
         g_c0 = float(sum(c0.values()))
         g_t = float(sum(abs(v) for v in t.values()))
-        if g_t > 0 and 0.5 * (g_c0 + kv * g_t) > GROSS_CAP:
+        if GROSS_CAP is not None and g_t > 0 and 0.5 * (g_c0 + kv * g_t) > GROSS_CAP:
             kv = max(0.0, (2.0 * GROSS_CAP - g_c0) / g_t)
         eq3t = {k: (c0[k] + g[k] + t[k]) / 3.0 for k in COLS}
         lb1 = {k: 0.5 * c0[k] + 0.5 * kv * t[k] for k in COLS}
@@ -162,7 +162,8 @@ def main() -> int:
 
     L = []
     L.append("목표 비중 장부  결정일 " + last_date + "  다음 달(" + str(last["applies_from"].iloc[0]) + ") 적용")
-    L.append("배율 EQ3T 2.086 · LB1 1.64 (LB1 은 T′ k = 0.08/36개월 변동성, 상한 3, 총노출 상한 %.2f로 k를 자름), 조달 2.0%%/yr 가정" % GROSS_CAP)
+    L.append("배율 EQ3T 2.086 · LB1 %.2f (LB1 은 T′ k = 0.08/36개월 변동성, 상한 3%s), 조달 2.0%%/yr 가정"
+                % (LEV_BOOK["LB1"], ", 총노출 상한 %.2f로 k를 자름" % GROSS_CAP if GROSS_CAP else " (총노출 상한 없음)"))
     L.append("")
     L.append("책        " + "".join(f"{c:>9s}" for c in SH) + "   총노출")
     for _, r in last.iterrows():
