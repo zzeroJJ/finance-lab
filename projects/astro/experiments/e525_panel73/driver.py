@@ -103,10 +103,12 @@ def draw(rows, bg, out, meta):
                     edgecolor=QC[r["q"]], lw=1.2, zorder=3)
     a9 = [r for r in ret if r["id"] == "A9"][0]
     ax1.scatter([a9["f"]], [a9["sd"]], s=320, marker="*", c="#111", edgecolor="white", lw=1.0, zorder=8,
-                label="A9 합집합 9마스크 (n %,d)" % a9["n"])
+                label="A9 합집합 9마스크 (n {:,})".format(a9["n"]))
     ax1.annotate("A9 합집합\nf %+.2f · σ비 %.3f" % (a9["f"], a9["sd"]),
-                 (a9["f"], a9["sd"]), textcoords="offset points", xytext=(-16, -34),
-                 ha="right", fontsize=9.2, color="#111", fontweight="bold")
+                 (a9["f"], a9["sd"]), textcoords="offset points", xytext=(58, -74),
+                 ha="left", fontsize=10.0, color="#111", fontweight="bold",
+                 arrowprops=dict(arrowstyle="-", color="#111", lw=1.0,
+                                 shrinkA=2, shrinkB=8))
     ax1.axhline(1.0, color="#333", lw=1.0)
     ax1.axvline(0.0, color="#333", lw=1.0)
     ax1.axvline(BASE_F, color="#B07A2A", lw=1.3, ls="--")
@@ -121,8 +123,9 @@ def draw(rows, bg, out, meta):
            "e83": "e83 7월초", "e180": "e180 TOM"}
     for r in solid:
         if r["id"] in lab:
+            dy = -12 if r["id"] in ("e83", "e180") else 4
             ax1.annotate(lab[r["id"]], (r["f"], min(r["sd"], 1.42)), textcoords="offset points",
-                         xytext=(7, 4), fontsize=7.8, color="#222")
+                         xytext=(7, dy), fontsize=7.8, color="#222")
     ax1.set_xlabel("f (bp/일)"); ax1.set_ylabel("σ비")
     ax1.set_title("① 73행 f × σ비 — 별 = A9 합집합, 사각형 = e74·e129 성분 30, 원 = 나머지 42", fontsize=11)
     ax1.grid(alpha=0.16); ax1.legend(loc="upper left", fontsize=8.2, framealpha=0.93)

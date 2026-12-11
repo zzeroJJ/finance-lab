@@ -1,0 +1,59 @@
+{
+ "experiment": "e525_panel73",
+ "base": "e361_split_in_panel",
+ "n_rows": 73,
+ "n_solid": 64,
+ "corr_f_sd": 0.2744,
+ "corr_f_pm": 0.8846,
+ "quad": {
+  "ret+ vol-": 27,
+  "ret+ vol+": 14,
+  "ret- vol+": 13,
+  "ret- vol-": 10
+ },
+ "union": {
+  "n_days": 24819,
+  "start": "1928-01-03",
+  "end": "2026-10-22",
+  "sha_sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "f": 12.1608,
+  "sd": 0.9922,
+  "pm": 5.0998
+ },
+ "union_row": {
+  "id": "A9",
+  "kind": "합집합",
+  "fam": "",
+  "mask": "A9 9마스크 합집합(PH_PRE·T7·SANTA·TOM·WOM1xDOWF·WOM1xDOWW·WOM5xDOWW·REBOUND·FOMC)",
+  "n": 6598,
+  "f": 12.16,
+  "sd": 0.992,
+  "pm": 5.1,
+  "unit": "bp",
+  "prev": "",
+  "has": true,
+  "dup": "",
+  "q": "ret+ vol-"
+ },
+ "selftest_ok": true,
+ "prereg_commit": "6676055",
+ "code_sha256": "d4a704678bb810f9f418c55b5bb2074b16f9753e49322619490be6acd439a074",
+ "corr_all68": {
+  "f_sd": 0.4129,
+  "f_pm": 0.8643
+ },
+ "corr_solid64": {
+  "f_sd": 0.2744,
+  "f_pm": 0.8846
+ },
+ "quad_solid": {
+  "ret+ vol-": 27,
+  "ret+ vol+": 14,
+  "ret- vol+": 13,
+  "ret- vol-": 10
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47,
+ "note": "A9은 합집합이라 단일 마스크 행과 같은 무게로 읽지 않는다. e524 최근 창 값은 창이 달라 넣지 않았다."
+}
