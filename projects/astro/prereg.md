@@ -6,6 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
+| [e526_tom_dedup](#e526_tom_dedup) | TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가 | `(커밋 전)` (2026-12-12 00:15) | 실행 전 | - |
 | [e525_panel73](#e525_panel73) | f×σ비 평면에 A9 합집합 한 행을 더해 73행으로 다시 그리기 | `6676055` (2026-12-11 23:50) | 완료 (73행 산출, A9 f +12.16·σ비 0.992, 사분면 수익↑위험↓ 27 / 수익↑위험↑ 14 / 수익↓위험↑ 13 / 수익↓위험↓ 10) | [results.md](experiments/e525_panel73/results.md) |
 | [e524_recent_premium](#e524_recent_premium) | 최근 구간(2013~) A9 프리미엄 잔존 검정: 16시장 패널로 검정력을 채운다 | `97b6671` (2026-12-11 23:20) | 완료 (규칙 2, 최근 구간 8bp/일 없음: f +0.2185, MDE 6.2034 ≤ δ* 8.00, p .9310, S&P 단독 +8.1636은 MDE 9.43으로 미확정) | [results.md](experiments/e524_recent_premium/results.md) |
 | [e523_spread_disclosure](#e523_spread_disclosure) | 배포 시점 S&P500 ETF 공시 중위 호가 스프레드가 A9 오버레이 손익분기 하한(8.00bp/단위) 아래인가 (e504가 닫은 OHLC 축 대신 공시 호가) | `afc6eff` (2026-12-10 23:40) | 완료 (통과, IVV 1.00·VOO 0.70·SPLG 1.00bp, 최대가 δ* 8.00의 12.5%) | [results.md](experiments/e523_spread_disclosure/results.md) |
@@ -12928,3 +12929,79 @@ cd projects/astro/experiments/e525_panel73
 - `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, e361 `result.json`
 - `env`: Debian trixie, Python 3.11(/home/rakazo/venv), matplotlib Agg, LLM 미사용
 - 판정: 네 항목 통과로 `panel73.png`·`table73.md` 산출. A9 f +12.16·σ비 0.992·승률차 +5.10pp·n 6,598, 자리 "수익↑ 위험 그대로"
+
+---
+
+## e526_tom_dedup — TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가
+
+- 작성: 2026-12-12 00:15 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋: `projects/astro/experiments/e526_tom_dedup/driver.py` (이 사전등록 커밋에 함께 넣는다)
+- 자료: `sp500_yahoo_1d_20261022` `f682bf06…`, F-F RF. 마스크는 e458의 A9 9개 그대로
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 1. 가설과 출처
+
+가설 : TOM과 겹치는 마스크를 빼도 북의 연 CAGR이 1.50%p 넘게 떨어지지 않는다.
+
+출처: YJK 지시(2026-12-12 00:10 "비슷한 것들은 빼자"). 근거 자료는 A9 구성 분해(`log/astro-bot/e525_a9_union_breakdown.md`, 커밋 3ba7657)다. TOM이 합집합의 54.0%이고, TOM 안에 들어 있는 비중이 T7 78.4%·WOM1xDOWW 42.7%·WOM1xDOWF 42.1%·PH_PRE 39.8%·WOM5xDOWW 39.0%다.
+
+**중요**: 이 겹침 비중은 이미 봤다(2026-12-11 23:58 계산). 그래서 필터 문턱 30%를 그 값에서 골랐다는 사실을 숨기지 않는다. 대신 δ*와 판정 규칙은 그와 별개로 잠그고, 결과 값을 보고 문턱이나 δ*를 옮기지 않는다.
+
+### 2. 발동 정의
+
+f = CAGR(A9) − CAGR(A4), %p/년.
+
+- A9 = 9마스크 합집합 1배 노출, 비마스크일 F-F RF, 진입 왕복 2bp.
+- A4 = A9 중 TOM 안 비중 30% 미만만 남긴 것 = TOM·SANTA·FOMC·REBOUND 합집합(4,785일).
+- 뺀 것: T7(78.4%)·WOM1xDOWW(42.7%)·WOM1xDOWF(42.1%)·PH_PRE(39.8%)·WOM5xDOWW(39.0%).
+- SANTA는 29.8%로 남는다(문턱 30%에 0.2%p 못 미치는 경계값이라 결과에 적는다).
+- 창 1928-01-03~2026-10-22, 반쪽 1977-01-01.
+
+### 3. 판정과 문턱 (결과 보기 전 잠금)
+
+검정력 점검(점값 숨김): SE 0.5263, MDE 1.4736 ≤ δ* **1.50%p/년**. 실행 가능.
+
+- 규칙 1(빼면 손해): f ≥ 1.50 ∧ p_boot < .05 ∧ 반쪽 둘 다 > 0
+- 규칙 2(단순화해도 차이 없음): |f| < 1.50 ∧ MDE ≤ 1.50
+- 규칙 3(빼는 쪽이 낫다): f ≤ −1.50 ∧ p_boot < .05 ∧ 반쪽 둘 다 < 0
+- 규칙 4: 판별 불가
+
+p_boot: 날짜 252일 블록 부트스트랩 2,000회, 귀무중심화 |v*−f| ≥ |f|.
+
+N : 1(주 검정). Holm m=1.
+
+### 4. 자기검정
+
+1. (a) A4 ⊂ A9
+2. (b) 손계산 5일 장난감에서 총수익 회계가 맞다
+3. (c) A4 행 수 ≤ 남긴 마스크 n의 합
+4. (d) 겹침 필터 재확인: 뺀 5개는 모두 TOM 안 비중 ≥ 30%, 남긴 것(TOM 제외)은 모두 < 30%
+5. (e) 같은 실행 두 번 f 일치
+
+### 5. 하지 않는 것
+
+- 문턱 30%를 결과 뒤에 옮기지 않는다.
+- PH_PRE가 빠지는 것을 이유로 필터를 바꾸지 않는다(e143 PASS는 별도 등급 기록이고 이 북 필터와 별개다).
+- 2013년 이후 창을 판정에 쓰지 않는다(서술만).
+
+### 6. 접는 범위
+
+검정력 점검에서 MDE > 1.50이면 실행하지 않고 접는다(실측 1.4736이라 해당 없음).
+
+### 7. 재현
+
+```
+cd projects/astro/experiments/e526_tom_dedup
+/home/rakazo/venv/bin/python driver.py selftest
+/home/rakazo/venv/bin/python driver.py main
+/home/rakazo/venv/bin/python driver.py sens
+```
+
+### 8. 실행 기록
+
+- 사전등록 커밋:
+- `code_commit`:
+- `data_hashes`:
+- `env`:
+- 판정:
