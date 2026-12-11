@@ -4,7 +4,8 @@
   python3 engine_sync.py --check    코드 대조 + 자료 링크 점검. 하나라도 어긋나면 exit 3
 
 2026-12-11 이동 뒤로 코드는 이 폴더 한 벌뿐이다(옛 실행 폴더는 이 폴더를 가리키는 심링크).
-그래서 --check 는 코드 대조가 늘 "같음"이고, 실제로 보는 것은 자료 링크다.
+그래서 --check 는 같은 폴더를 자기가 자기와 비교하지 않고 "코드 한 벌(대조 없음)"을 인쇄한다.
+실제로 보는 것은 자료 링크다.
 cache·results·charts 가 저장소 밖(/home/rakazo/coin-frontier-data)을 가리켜야 한다.
 링크가 끊기면 fetch 가 저장소 안에 새 cache/raw 를 만들어 원자료가 갈라진다.
 
@@ -63,6 +64,8 @@ def main() -> int:
         print(f"실행 폴더가 없다: {engine}", file=sys.stderr)
         return 2
 
+    self_copy = engine.resolve() == HERE.resolve()
+
     diffs = []
     for name in FILES:
         src, dst = HERE / name, engine / name
@@ -74,7 +77,10 @@ def main() -> int:
     if a.check:
         bad = data_links()
         if not diffs:
-            print(f"같음 {len(FILES)}파일 (engine={engine})")
+            if self_copy:
+                print(f"코드 한 벌(대조 없음) (engine={engine})")
+            else:
+                print(f"같음 {len(FILES)}파일 (engine={engine})")
         for name, why in diffs:
             print(f"드리프트 {name}: {why}")
         if bad:
