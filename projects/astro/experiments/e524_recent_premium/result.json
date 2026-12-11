@@ -1,0 +1,87 @@
+{
+ "experiment": "e524_recent_premium",
+ "window": [
+  "2013-01-02",
+  "2026-10-22"
+ ],
+ "delta_star": 8.0,
+ "rows": 55248,
+ "markets": 16,
+ "dates": 3597,
+ "mask_rows": 13737,
+ "mask_share": 0.2486,
+ "mask_dates": 903,
+ "sd_y": 112.3374,
+ "sp_sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "f": 0.2185,
+ "se_iid": 1.1209,
+ "se_boot": 2.2155,
+ "mde": 6.2034,
+ "p_boot": 0.9250374812593704,
+ "p_shift": 0.9310344827586207,
+ "p_main": 0.9310344827586207,
+ "ci95": [
+  -4.1201,
+  4.687
+ ],
+ "half1": 0.3118,
+ "half2": 0.1307,
+ "mean_mask": 0.1642,
+ "mean_other": -0.0543,
+ "verdict": "규칙 2 — 최근 구간 8bp/일 없음",
+ "sens": {
+  "sp_only_f": 8.1636,
+  "sp_only_n_mask": 903,
+  "from_2020_f": 1.1087,
+  "block63_se": 2.5553,
+  "block63_p": 0.9052,
+  "per_market": {
+   "gspc": 8.16,
+   "aex": -1.82,
+   "axjo": -3.63,
+   "bsesn": 5.42,
+   "bvsp": 11.12,
+   "fchi": -2.29,
+   "gdaxi": -1.67,
+   "gsptse": 5.53,
+   "hsi": 4.74,
+   "ibex": -4.23,
+   "ks11": -9.72,
+   "ssmi": -2.53,
+   "sti": 2.06,
+   "twii": 1.83,
+   "ftse": 0.95,
+   "n225": -10.83
+  }
+ },
+ "prereg_commit": "97b6671",
+ "code_sha256": "94c46fee98ece7ab83ae2150cd962ddbf43c1950ed99fb40303ef3d9a0d33e8c",
+ "data_hashes": {
+  "sp500_yahoo_1d_20261022": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "global_index_bundle_20261022": "5dc8b88a"
+ },
+ "seeds": {
+  "boot": 524001,
+  "shift": 524002,
+  "sens": 524003
+ },
+ "selftest": {
+  "passed": 9,
+  "total": 10,
+  "failed": [
+   "(d) 시장 더미 회귀 차 2.115e-05 (> 1e-6, 정의 차)"
+  ],
+  "note": "§6 접는 조건이 문자대로는 걸린다. 두 추정량 차는 효과 크기의 0.0097%"
+ },
+ "sp_only": {
+  "f": 8.1636,
+  "se_boot": 3.3678,
+  "mde": 9.4298,
+  "p_boot": 0.0115,
+  "n_mask": 903,
+  "note": "MDE > δ* 8.00이라 8bp 확정 불가"
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47
+}

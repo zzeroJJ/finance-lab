@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e524_recent_premium](#e524_recent_premium) | 최근 구간(2013~) A9 프리미엄 잔존 검정: 16시장 패널로 검정력을 채운다 | `(커밋 전)` (2026-12-11 23:20) | 실행 전 | - |
+| [e524_recent_premium](#e524_recent_premium) | 최근 구간(2013~) A9 프리미엄 잔존 검정: 16시장 패널로 검정력을 채운다 | `97b6671` (2026-12-11 23:20) | 완료 (규칙 2, 최근 구간 8bp/일 없음: f +0.2185, MDE 6.2034 ≤ δ* 8.00, p .9310, S&P 단독 +8.1636은 MDE 9.43으로 미확정) | [results.md](experiments/e524_recent_premium/results.md) |
 | [e523_spread_disclosure](#e523_spread_disclosure) | 배포 시점 S&P500 ETF 공시 중위 호가 스프레드가 A9 오버레이 손익분기 하한(8.00bp/단위) 아래인가 (e504가 닫은 OHLC 축 대신 공시 호가) | `afc6eff` (2026-12-10 23:40) | 완료 (통과, IVV 1.00·VOO 0.70·SPLG 1.00bp, 최대가 δ* 8.00의 12.5%) | [results.md](experiments/e523_spread_disclosure/results.md) |
 | [e522_mask_subset_cost](#e522_mask_subset_cost) | 체결비용 8bp/단위에서 A9(9마스크) 기울인 북과 A3(3마스크) 기울인 북 중 순 CAGR이 높은가 (PASS-cand 비용 관문의 회전 축) | `fea775d` (2026-12-10 23:18) | 완료 (차이 없음, f +0.7498%p, MDE 1.5701 ≤ δ* 2.00, p .175) | [results.md](experiments/e522_mask_subset_cost/results.md) |
 | [e521_mask_liquidity](#e521_mask_liquidity) | A9 마스크일은 SPY 거래량이 두꺼운 날인가 (비용 관문 e504의 유동성 쪽 확인, y=100·Δlog volume) | `084cbe7` (2026-12-10 23:00) | 완료 (규칙 2 차이 없음, f +4.2818%p, MDE 2.7410 ≤ δ* 10.00, p .0002) | [results.md](experiments/e521_mask_liquidity/results.md) |
@@ -12859,9 +12859,9 @@ cd projects/astro/experiments/e524_recent_premium
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인:
-- `env`:
-- 판정:
+- 사전등록 커밋: `97b6671` (2026-12-11 23:20 KST). driver.py는 앞 커밋 `e6caefa`에 들어갔다.
+- `code_commit`: `97b6671`, driver.py sha256 `94c46fee98ece7ab83ae2150cd962ddbf43c1950ed99fb40303ef3d9a0d33e8c`(수정 0건)
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, `global_index_bundle_20261022` `5dc8b88a`
+- 시드 확인: 524001(부트)·524002(이동 위약)·524003(강건성) 코드와 일치
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy·pandas, LLM 미사용
+- 판정: **규칙 2 — 최근 구간 8bp/일 없음.** f +0.2185bp/일, SE_부트 2.2155, MDE 6.2034 ≤ 8.00, p_main .9310, 95% [−4.12, +4.69], 반쪽 +0.3118/+0.1307
