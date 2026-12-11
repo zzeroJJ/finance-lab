@@ -1,7 +1,9 @@
-# 이 폴더에서 실수로 돌려도 자료·산출물은 커밋하지 않는다
-cache/
-results/
-results.bak-*/
-charts/
+# 이 폴더는 실행 폴더이고, 자료·산출물은 저장소 밖에 둔다
+# cache·results·charts 는 /home/rakazo/coin-frontier-data 로 가는 심링크다(2026-12-11 이동).
+# 심링크는 git 이 디렉터리로 안 보므로 슬래시 없이 적는다.
+cache
+results
+results.bak-*
+charts
 __pycache__/
 *.pyc

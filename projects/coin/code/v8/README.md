@@ -105,3 +105,14 @@ R0131 책의 20%를 크로스섹션 모멘텀에 넣는다. 규칙은 유동성 
 - 성과표와 비중 장부는 `R0131`·`C032`(BTC 코어 단독)·`C005`·`B0`(BTC 매수보유) 네 줄만 찍는다. B1(현금)은 찍지 않는다. 전체 책 표는 `results/results.json` 과 `results/coin-frontier.html` 에 그대로 있다.
 - `charts/equity_<끝날짜>.png` 는 같은 네 개, `charts/drawdown_<끝날짜>.png` 는 `R0131`·`C005` 두 개다. B0 낙폭이 -83%라 같이 그리면 두 책의 낙폭이 눌려 보인다.
 - `weights.py` 는 최근 30일 포지션 표를 두 벌 찍는다. R0131 은 종목 단위로 `results/positions_30d.csv`, C032 는 BTC·현금 두 칸으로 `results/positions_c032_30d.csv` 에 쓴다.
+## 폴더 배치 (2026-12-11 이동)
+
+코드는 이 폴더(`projects/coin/code/v8`)에서 돌고, 자료·산출물은 저장소 밖에 둔다.
+
+    /home/rakazo/coin-frontier-data/cache/      원자료 180M
+    /home/rakazo/coin-frontier-data/results/    산출물
+    /home/rakazo/coin-frontier-data/charts/     png
+
+이 폴더의 `cache`·`results`·`charts` 는 위 세 곳을 가리키는 심링크다. 코드가 `Path(__file__)` 기준으로 경로를 잡으므로 심링크만 있으면 어디서 불러도 그대로 돈다. 링크가 끊기면 `fetch.py` 가 저장소 안에 새 `cache/raw` 를 만들어 원자료가 갈라진다. `engine_sync.py --check` 가 링크 셋을 매번 확인한다.
+
+옛 실행 폴더 `/home/rakazo/tmp/cf_v8/coin-frontier` 는 이 폴더를 가리키는 심링크로 남겨 두었다(한 회차 안전망, 저장소에 안 넣는다). 09:05 루틴은 정본 경로로 고쳤다.

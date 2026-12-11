@@ -39,3 +39,13 @@
 - 고칠 때는 이 폴더에서 고치고 `python3 engine_sync.py --push`로 실행 폴더에 내린다.
   실행 폴더에서 급히 고친 날은 `--check`로 드리프트를 보고 `--pull`로 이 폴더에 가져와 커밋한다.
 - `projects/coin/code/fetch.py`(22줄)는 업비트·빗썸 원화 시세를 받던 옛 v1이다. 이 엔진과 무관하니 헷갈리지 말 것.
+
+## 2026-12-11 이동 (실행 폴더 -> 저장소)
+
+- 옮긴 시각: 2026-12-11 22:58 KST
+- 무엇: 코드는 `/home/rakazo/tmp/cf_v8/coin-frontier` 에서 이 폴더로 왔다(이미 12-09 사본이 있던 자리). 자료 `cache/`(180M)·`results/`·`charts/` 는 `/home/rakazo/coin-frontier-data/` 로 나가고, 이 폴더에 그 셋을 가리키는 심링크를 두었다.
+- 코드 수정 없음: 모든 경로가 `Path(__file__).resolve().parent` 기준이라 심링크만으로 그대로 돈다. 7개 모듈 손대지 않았다.
+- 옛 경로: 이 폴더를 가리키는 심링크로 남겼다(로컬 전용, 커밋 안 함).
+- 검증: `run.py --no-fetch` 산출물 md5 20개가 이동 전과 완전 일치(코드 9 + computed 4 + results 8 중 중복 제외 20행 diff 0). `export_board.py` 가 낸 보드 여섯 파일 md5도 일치. `tools/check_board_contract.py coin` FAIL 0 NOTE 1(C032 40일, 이동 전과 같음).
+- `.gitignore`: 심링크는 git 이 디렉터리로 안 봐서 `cache/` 같은 슬래시 패턴에 안 걸린다. 슬래시를 뺀 `cache`·`results`·`charts` 로 바꿨다.
+- `engine_sync.py`: 두 벌 대조 도구에서 자료 링크 점검 도구로 바꿨다. `--check` 가 `cache`·`results`·`charts` 심링크가 저장소 밖을 가리키는지 보고, 어긋나면 exit 3.
