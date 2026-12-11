@@ -59,6 +59,8 @@ LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
 LEV_BY_BOOK = {"EQ3T": 2.086, "LB1": 1.64}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
+# q188(2026-12-10 채택) 총노출 상한. weights.py 와 같은 식으로 T 다리 k를 자른다.
+GROSS_CAP = 1.65
 BOOKS = REPO / "projects/quant/knowledge/board/books.csv"
 BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart",
          "frontier", "source", "spec"]
@@ -114,7 +116,7 @@ def mix_spec(spec: str, book: str) -> dict:
 #   0 = 결정일 종가 (MOC, 2026-12-02 이후 정본)
 CHECK = {
     1: {"EQ3T": (15.33, -29.98), "LB1": (14.03, -29.82)},
-    0: {"EQ3T": (15.72, -28.64), "LB1": (16.39, -24.90)},  # LB1 은 2026-12-05 새 사양
+    0: {"EQ3T": (15.72, -28.64), "LB1": (16.25, -24.38)},  # LB1 은 2026-12-11 총노출 상한 1.65 사양
 }
 TOL = 0.02
 # q054 가 검증한 창 끝. 창을 늘려도 이 날까지의 구간은 같은 값을 내야 한다.
@@ -209,7 +211,21 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     vol36 = texm.rolling(36, min_periods=24).std() * np.sqrt(12.0)
     kk = (VOL_K_TGT / vol36).clip(upper=VOL_K_CAP)
     kk.index = pd.PeriodIndex(kk.index, freq="M")
-    kd = kk.shift(1).reindex(per_f).ffill().fillna(1.0)
+
+    # 총노출 상한(q188): 0.5*(S+B) + 0.5*k*Σ|wT| <= GROSS_CAP.
+    # 결정일(월말) 값으로 k를 자르고 다음 달에 적용한다(k 자체와 같은 지연).
+    Wt_m, _, _ = Q54.Q51.tsmom_weights(S.tb_month())
+    Wt_m.index = pd.PeriodIndex(Wt_m.index, freq="M")
+    gT_m = Wt_m.abs().sum(axis=1)
+    c0m = b0["C0"].copy()
+    c0m.index = pd.DatetimeIndex(c0m.index)
+    gC0 = c0m[["SPX", "B10"]].abs().sum(axis=1)
+    gC0_m = gC0.groupby(pd.PeriodIndex(gC0.index, freq="M")).last()
+    kk_m = (VOL_K_TGT / vol36).clip(upper=VOL_K_CAP)          # 결정일 값, 지연 전
+    lim_m = ((2.0 * GROSS_CAP - gC0_m.reindex(gT_m.index)) / gT_m.replace(0.0, np.nan))
+    k_eff_m = np.minimum(kk_m.reindex(gT_m.index), lim_m)
+    k_eff_m = k_eff_m.fillna(kk_m.reindex(gT_m.index))
+    kd = k_eff_m.shift(1).reindex(per_f).ffill().fillna(1.0)
     Kv = pd.Series(np.asarray(kd, dtype=float), index=full)
     D["T_k"] = tb_f + Kv * tex_f
 
