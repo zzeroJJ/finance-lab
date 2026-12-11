@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e526_tom_dedup](#e526_tom_dedup) | TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가 | `(커밋 전)` (2026-12-12 00:15) | 실행 전 | - |
+| [e526_tom_dedup](#e526_tom_dedup) | TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가 | `c7f9c8f` (2026-12-12 00:15) | 완료 (규칙 2, 단순화해도 차이 없음: A9 9.103%/−29.01% 대 A4 8.031%/−20.67%, f +1.0722, p .0395) | [results.md](experiments/e526_tom_dedup/results.md) |
 | [e525_panel73](#e525_panel73) | f×σ비 평면에 A9 합집합 한 행을 더해 73행으로 다시 그리기 | `6676055` (2026-12-11 23:50) | 완료 (73행 산출, A9 f +12.16·σ비 0.992, 사분면 수익↑위험↓ 27 / 수익↑위험↑ 14 / 수익↓위험↑ 13 / 수익↓위험↓ 10) | [results.md](experiments/e525_panel73/results.md) |
 | [e524_recent_premium](#e524_recent_premium) | 최근 구간(2013~) A9 프리미엄 잔존 검정: 16시장 패널로 검정력을 채운다 | `97b6671` (2026-12-11 23:20) | 완료 (규칙 2, 최근 구간 8bp/일 없음: f +0.2185, MDE 6.2034 ≤ δ* 8.00, p .9310, S&P 단독 +8.1636은 MDE 9.43으로 미확정) | [results.md](experiments/e524_recent_premium/results.md) |
 | [e523_spread_disclosure](#e523_spread_disclosure) | 배포 시점 S&P500 ETF 공시 중위 호가 스프레드가 A9 오버레이 손익분기 하한(8.00bp/단위) 아래인가 (e504가 닫은 OHLC 축 대신 공시 호가) | `afc6eff` (2026-12-10 23:40) | 완료 (통과, IVV 1.00·VOO 0.70·SPLG 1.00bp, 최대가 δ* 8.00의 12.5%) | [results.md](experiments/e523_spread_disclosure/results.md) |
@@ -13000,8 +13000,8 @@ cd projects/astro/experiments/e526_tom_dedup
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- 사전등록 커밋: `c7f9c8f` (2026-12-12 00:15 KST, 결과 계산 전 푸시)
+- `code_commit`: `c7f9c8f` 뒤 수정 1건(부트 연수 분모 고정, 판정 전). 최종 sha256은 result.json의 code_sha256
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy. LLM 미사용
+- 판정: **규칙 2 — 단순화해도 차이 없음.** f +1.0722%p/년, SE 0.5187, MDE 1.4523 ≤ 1.50, p_boot .0395, 95% [+0.035, +2.069], 반쪽 +0.9557/+1.1864

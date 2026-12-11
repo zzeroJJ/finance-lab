@@ -56,8 +56,9 @@ def yrs(d):
     return span.astype("timedelta64[D]").astype(int) / 365.25
 
 
-def cagr(g, d):
-    return (np.exp(np.sum(g / 1e4)) ** (1 / yrs(d)) - 1) * 100
+def cagr(g, Y):
+    """Y = 연수(고정). 부트 재표집에서도 분모를 고정한다."""
+    return (np.exp(np.sum(g / 1e4)) ** (1 / Y) - 1) * 100
 
 
 def mdd(g):
@@ -73,8 +74,9 @@ def main(mode="main"):
     d, r, m9, rfb, sha = load()
     U9 = union(m9, list(m9.keys()))
     U4 = union(m9, A4)
+    Y = yrs(d)
     g9, g4 = gross(r, U9, rfb), gross(r, U4, rfb)
-    f = cagr(g9, d) - cagr(g4, d)
+    f = cagr(g9, Y) - cagr(g4, Y)
 
     n = len(r)
     nb = int(np.ceil(n / BLOCK))
@@ -83,15 +85,15 @@ def main(mode="main"):
     for _ in range(B_BOOT):
         st = rng.integers(0, nb, size=nb)
         idx = np.concatenate([np.arange(s * BLOCK, min(s * BLOCK + BLOCK, n)) for s in st])
-        vals.append(cagr(g9[idx], d[idx]) - cagr(g4[idx], d[idx]))
+        vals.append(cagr(g9[idx], Y) - cagr(g4[idx], Y))
     vals = np.array(vals)
     se = float(vals.std(ddof=1))
     p_boot = float((np.sum(np.abs(vals - f) >= abs(f)) + 1) / (len(vals) + 1))
     ci = [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
 
     h = d < np.datetime64(HALF)
-    f1 = cagr(g9[h], d[h]) - cagr(g4[h], d[h])
-    f2 = cagr(g9[~h], d[~h]) - cagr(g4[~h], d[~h])
+    f1 = cagr(g9[h], yrs(d[h])) - cagr(g4[h], yrs(d[h]))
+    f2 = cagr(g9[~h], yrs(d[~h])) - cagr(g4[~h], yrs(d[~h]))
 
     mde = K_MDE * se
     if f >= DELTA and p_boot < .05 and f1 > 0 and f2 > 0:
@@ -107,9 +109,9 @@ def main(mode="main"):
            "cost_bp": COST, "dropped": DROPPED, "kept": A4,
            "n_days": int(n), "u9": int(U9.sum()), "u4": int(U4.sum()),
            "u4_share": round(float(U4.mean()), 4),
-           "a9": {"cagr": round(float(cagr(g9, d)), 4), "mdd": round(mdd(g9), 2),
+           "a9": {"cagr": round(float(cagr(g9, Y)), 4), "mdd": round(mdd(g9), 2),
                   "turnover": round(turnover(U9, d), 3)},
-           "a4": {"cagr": round(float(cagr(g4, d)), 4), "mdd": round(mdd(g4), 2),
+           "a4": {"cagr": round(float(cagr(g4, Y)), 4), "mdd": round(mdd(g4), 2),
                   "turnover": round(turnover(U4, d), 3)},
            "f": round(float(f), 4), "se": round(se, 4), "mde": round(mde, 4),
            "p_boot": p_boot, "ci95": [round(x, 4) for x in ci],
@@ -119,20 +121,20 @@ def main(mode="main"):
         rec = d >= np.datetime64(RECENT)
         out = {}
         for c in (0.0, 2.0, 5.0, 10.0):
-            a = cagr(gross(r, U9, rfb, c), d)
-            b = cagr(gross(r, U4, rfb, c), d)
+            a = cagr(gross(r, U9, rfb, c), Y)
+            b = cagr(gross(r, U4, rfb, c), Y)
             out[f"cost_{int(c)}bp"] = {"a9": round(float(a), 3), "a4": round(float(b), 3),
                                        "f": round(float(a - b), 3)}
-        out["recent_1990"] = {"a9": round(float(cagr(g9[rec], d[rec])), 3),
-                              "a4": round(float(cagr(g4[rec], d[rec])), 3),
-                              "f": round(float(cagr(g9[rec], d[rec]) - cagr(g4[rec], d[rec])), 3),
+        out["recent_1990"] = {"a9": round(float(cagr(g9[rec], yrs(d[rec]))), 3),
+                              "a4": round(float(cagr(g4[rec], yrs(d[rec]))), 3),
+                              "f": round(float(cagr(g9[rec], yrs(d[rec])) - cagr(g4[rec], yrs(d[rec]))), 3),
                               "a9_mdd": round(mdd(g9[rec]), 2), "a4_mdd": round(mdd(g4[rec]), 2)}
         # 마스크 하나씩 A4에 더해 보기(서술)
         add = {}
         for k in DROPPED:
             U = union(m9, A4 + [k])
             g = gross(r, U, rfb)
-            add[k] = {"f_vs_a4": round(float(cagr(g, d) - cagr(g4, d)), 3),
+            add[k] = {"f_vs_a4": round(float(cagr(g, Y) - cagr(g4, Y)), 3),
                       "mdd": round(mdd(g), 2), "n_add": int((U & ~U4).sum())}
         out["add_back"] = add
         # A4의 평면 좌표(서술)
@@ -154,10 +156,12 @@ def selftest():
     out = {}
     out["a_u4_subset"] = bool((U4 & ~U9).sum() == 0)
     # (b) 손계산: 5일 장난감
-    rr = np.array([10., 20., -5., 3., 7.]); UU = np.array([1, 1, 0, 0, 0], bool); rf0 = np.zeros(5)
+    rr = np.array([10., 20., -5., 3., 7.]); UU = np.array([1, 1, 0, 0, 0], bool); rf0 = np.array([1., 2., 3., 4., 5.])
     g = gross(rr, UU, rf0, cost=0.0)
-    out["b_hand"] = float(g[0] - 10.0) + float(g[1] - 20.0 - 2.0) + float(g[2])
-    out["b_pass"] = bool(abs(out["b_hand"]) < 1e-9)
+    out["b_hand"] = round(float(np.sum(g)), 6)
+    out["b_pass"] = bool(abs(np.sum(g) - (10.0 + 20.0 + 3.0 + 4.0 + 5.0)) < 1e-9)
+    g2 = gross(rr, np.r_[0, UU[:-1]], rf0, cost=2.0)
+    out["b_cost"] = round(float(np.sum(g) - np.sum(g2)), 6)
     # (c) 노출 회계
     out["c_u4_rows"] = int(U4.sum())
     out["c_sum_kept"] = int(sum(int(np.asarray(m9[k], bool).sum()) for k in A4))
@@ -172,8 +176,9 @@ def selftest():
     out["d_pass"] = bool(all(shares[k] >= 0.30 for k in DROPPED) and all(shares[k] < 0.30 for k in A4 if k != "TOM"))
     # (e) 재실행 f 일치
     g9, g4 = gross(r, U9, rfb), gross(r, U4, rfb)
-    out["e_f"] = round(float(cagr(g9, d) - cagr(g4, d)), 6)
-    out["e_f_again"] = round(float(cagr(g9, d) - cagr(g4, d)), 6)
+    Y = yrs(d)
+    out["e_f"] = round(float(cagr(g9, Y) - cagr(g4, Y)), 6)
+    out["e_f_again"] = round(float(cagr(g9, Y) - cagr(g4, Y)), 6)
     out["e_pass"] = bool(out["e_f"] == out["e_f_again"])
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
