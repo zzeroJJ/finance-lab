@@ -1174,4 +1174,11 @@ datasets:
     frequency: daily
     unit: "USD"
     canonical: true
-    notes: "2,000행, date,close 2열. 2020년 이전 BTC 가격을 붙여 R0131 코어 규칙을 표본 밖에서 재기 위한 자료. 2012~2014는 유동성이 얇다(C090 민감도2에서만 쓴다)."
+    notes: "2,000행, date,close 2열. 2020년 이전 BTC 가격을 붙여 R0131 코어 규칙을 표본 밖에서 재기 위한 자료. 2012~2014는 유동성이 얇다(C090 민감도2에서만 쓴다)."- id: silso_sunspot_monthly_20261212
+  path: raw/silso_sunspot_monthly_20261212/snmtot.csv
+  source: SILSO (Royal Observatory of Belgium), https://www.sidc.be/SILSO/INFO/snmtotcsv.php
+  fetched: 2026-12-12
+  rows: 3335
+  span: 1749-01..2026-11
+  sha256: 89f7a2e6044d4b5f50d1d5fad1a0987d971b3bef5861b8244586319d5bfc1e79
+  note: 월별 총흑점수. 2026년 값은 잠정(prov=0).
