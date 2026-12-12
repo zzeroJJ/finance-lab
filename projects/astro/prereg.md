@@ -6,6 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
+| [e529_units_panel](#e529_units_panel) | 남은 달력 단위 네 개를 16시장 패널에서 다시 잰다 | `(커밋 전)` (2026-12-12 23:45) | 실행 전 | - |
 | [e528_moon](#e528_moon) | 달 위상(삭·보름) 창에서 S&P500 수익이 다른가 | `(커밋 전)` (2026-12-12 23:35) | 실행 전 | - |
 | [e527_sunspot](#e527_sunspot) | 흑점 활동이 높은 달에 S&P500 일별 수익이 더 높은가 | `77f4989` (2026-12-12 23:20) | 완료 (규칙 2, 4.5bp/일 차이 없음: f −0.0585, MDE 3.9284, p .9620) | [results.md](experiments/e527_sunspot/results.md) |
 | [e526_tom_dedup](#e526_tom_dedup) | TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가 | `c7f9c8f` (2026-12-12 00:15) | 완료 (규칙 2, 단순화해도 차이 없음: A9 9.103%/−29.01% 대 A4 8.031%/−20.67%, f +1.0722, p .0395) | [results.md](experiments/e526_tom_dedup/results.md) |
@@ -13150,6 +13151,80 @@ cd projects/astro/experiments/e528_moon
 /home/rakazo/venv/bin/python driver.py power
 /home/rakazo/venv/bin/python driver.py main
 /home/rakazo/venv/bin/python driver.py sens
+```
+
+### 8. 실행 기록
+
+- 사전등록 커밋:
+- `code_commit`:
+- `data_hashes`:
+- `env`:
+- 판정:
+
+---
+
+## e529_units_panel — 남은 달력 단위 네 개를 16시장 패널에서 다시 잰다
+
+- 작성: 2026-12-12 23:45 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋: `projects/astro/experiments/e529_units_panel/driver.py` (이 사전등록 커밋에 함께 넣는다)
+- 자료: `sp500_yahoo_1d_20261022` `f682bf06…`, `global_index_bundle_20261022`. 마스크는 e354의 `masks()` 그대로(각 시장 자기 달력)
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 1. 가설과 출처
+
+가설 : S&P 단독으로는 검정력이 모자랐던 달력 단위 넷이 16시장 패널에서는 8.00bp/일 문턱에서 판별된다.
+
+출처: YJK 지시(2026-12-12 23:27 "일단 다 해봐"). e519가 달력 92칸을 Holm m=92로 훑어 통과 0을 냈고, 남은 단위(U01·U04·U09·U11·U19·U22·U29)는 "46년 밖 표본이 없으면 더 못 민다"로 닫혀 있었다. 이 실험은 표본을 46년 밖으로 늘리는 대신 시장을 늘린다.
+
+**자료 없는 둘**: U19(항공 참사 다음 날)는 사건표가, U29(음력설 직전)는 음력 달력이 이 컴퓨터에 없다. 뺀다.
+
+### 2. 발동 정의
+
+f = mean(y | 단위일) − mean(y | 나머지), 시장 평균 제거, bp/일.
+
+- U01 PH_PRE: 직전 거래일과의 달력 간격 ≥ 4인 날의 하루 전(각 시장 자기 달력).
+- U09 DOM: 1·2·19일.
+- U11 HALLOWEEN: 11~4월.
+- U22 MIDTERM: 연도 % 4 == 2 이고 4~9월.
+- 패널: S&P500 + 비미국 15지수, 창 1928-01-03~2026-10-22, 반쪽 1977-01-01.
+
+### 3. 판정과 문턱 (결과 보기 전 잠금)
+
+검정력 점검(점값 숨김): U01 MDE 6.4129, U09 6.2974, U11 4.0869, U22 5.7494로 넷 다 δ* **8.00** 이하. **U04(SANTA)는 MDE 9.3811 > 8.00이라 §6에 따라 실행하지 않고 접는다.**
+
+- 규칙 1(효과 있음): f ≥ 8.00 ∧ p_holm < .05 ∧ 반쪽 둘 다 > 0
+- 규칙 2(차이 없음): |f| < 8.00 ∧ MDE ≤ 8.00
+- 규칙 3(반대): f ≤ −8.00 ∧ p_holm < .05 ∧ 반쪽 둘 다 < 0
+- 규칙 4: 판별 불가
+
+p_boot: 날짜 21일 블록 부트스트랩 2,000회, 귀무중심화 |v*−f| ≥ |f|. Holm m=4.
+
+N : 4(U01·U09·U11·U22). U04는 검정력 폐기.
+
+### 4. 자기검정
+
+1. 손계산 5일 장난감
+2. 시장 평균 제거 후 0
+3. 각 단위의 S&P 단독 n과 비중이 e354 정의와 맞는다(U01 약 575, U09 약 2,388, U11 약 12,158, U22 약 3,174)
+
+### 5. 하지 않는 것
+
+- U04를 결과 뒤에 되살리지 않는다.
+- Holm m을 4에서 바꾸지 않는다.
+- e519의 92칸 등급을 건드리지 않는다.
+
+### 6. 접는 범위
+
+검정력 점검에서 MDE > 8.00인 단위는 실행하지 않고 폐기로 적는다(U04).
+
+### 7. 재현
+
+```
+cd projects/astro/experiments/e529_units_panel
+/home/rakazo/venv/bin/python driver.py selftest
+/home/rakazo/venv/bin/python driver.py power
+/home/rakazo/venv/bin/python driver.py main
 ```
 
 ### 8. 실행 기록
