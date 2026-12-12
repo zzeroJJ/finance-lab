@@ -1,0 +1,39 @@
+{
+ "experiment": "C107",
+ "prereg": "c826c15",
+ "kind": "timing",
+ "grade": null,
+ "window": [
+  "2022-03-01",
+  "2026-12-11"
+ ],
+ "half": "2024-06-01",
+ "n_days": 1747,
+ "book": {
+  "cagr": -0.071237,
+  "mdd": -0.433989,
+  "calmar": -0.164144,
+  "n": 1747
+ },
+ "control": {
+  "cagr": -0.036124,
+  "mdd": -0.454218,
+  "calmar": -0.07953,
+  "n": 1747
+ },
+ "d_calmar": -0.0846,
+ "d_mdd_pp": 2.0229,
+ "d_cagr_pp": -3.5113,
+ "p": 0.8565,
+ "mde": 0.2913,
+ "halves": [
+  -0.0539,
+  -0.1538
+ ],
+ "mean_w": 0.4622,
+ "verdict": "미달",
+ "trial": {
+  "trial_from": 515,
+  "trial_to": 516
+ }
+}
