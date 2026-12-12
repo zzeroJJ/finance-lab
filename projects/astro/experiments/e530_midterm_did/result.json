@@ -1,0 +1,42 @@
+{
+ "experiment": "e530_midterm_did",
+ "window": [
+  "1928-01-03",
+  "2026-10-22"
+ ],
+ "delta_star": 4.0,
+ "rows": 166082,
+ "dates": 25342,
+ "n_mid_years": 173,
+ "n_non_years": 496,
+ "mid_year_mean": -9.427,
+ "non_year_mean": -0.376,
+ "f": -9.0508,
+ "se": 4.1951,
+ "mde": 11.7464,
+ "p_boot": 0.033483258370814596,
+ "shift_k1_k3": [
+  4.367,
+  3.438
+ ],
+ "half1": -13.3705,
+ "half2": -8.6041,
+ "verdict": "규칙 1 — 중간선거 해 4~9월이 실제로 더 약하다",
+ "prereg_commit": "4e9e362",
+ "code_sha256": "b5fe3cbc6dfafaced47a795b4ce386ec509734253d27196697599ad327cbcf7a",
+ "status": "검정력 폐기(사후 기록)",
+ "post_hoc": true,
+ "leak": "첫 검정력 점검에서 코드 버그로 f −9.0508이 출력됐다. 값을 본 뒤라 사후 기록으로만 남긴다.",
+ "verdict_field_invalid": true,
+ "sens": {
+  "us": -12.839,
+  "nonus": -8.392,
+  "era_1928_1969": -8.952,
+  "era_1970_2026": -9.019,
+  "raw_u22_all_years": -3.162,
+  "raw_u22_mid_only": -11.012
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47
+}
