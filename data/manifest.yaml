@@ -641,14 +641,14 @@ datasets:
   - id: cboe_vix_history
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
     path: data/raw/cboe_vix_history.csv
-    sha256: "2a21208b9e9f61ad60e4d6b028bb9afc85483e4b0b94b69d2f0b1922dfd96820"
+    sha256: "78d57dbee431ece410b33312b85854152107f072e2ccf743a3a12abe3112eb06"
     period_start: 1990-01-02
-    period_end: 11/12/2026
+    period_end: 12/11/2026
     timezone: America/New_York
     unit: index_points
     frequency: daily
     canonical: true
-    notes: "헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값은 소수 6자리 표기, LF. 데이터행 9,315(1990-01-02~2026-11-12), 중복 날짜 0. 가공하지 않은 벤더 바이트라 zip이 아니라 원본 그대로 등록한다. 쓰기 전에 알아야 할 것 둘. 첫째, 이 파일에도 휴장일 행이 있다. S&P500 거래일 달력(sp500_tr_yahoo_1d)과 대조하면 거래일이 아닌 날이 34행이고 그 안에 2026-05-25와 2026-09-07이 들어 있다. 연도별로 2004년 1, 2022년 5, 2023년 7, 2024년 7, 2025년 8, 2026년 6이다. 그래서 vix_yahoo_1d의 휴장일 행 2개를 없애려고 이 파일로 바꾸면 없어지지 않고 34행으로 늘어난다. 휴장일 제거는 벤더 선택이 아니라 거래일 달력으로 걸러야 한다(R1). 둘째, 겹치는 9,283행 중 14행은 값이 1e-4 넘게 다르다(예: 2008-11-28 55.84 대 55.28, 2009-11-27 24.85 대 24.74). 조기 마감일이라 어느 쪽을 쓰는지 실험마다 적어야 한다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group vix."
+    notes: "헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값은 소수 6자리 표기, LF. 데이터행 9,336(1990-01-02~2026-12-11), 중복 날짜 0. 2026-12-12 23:32 KST 전 기간 재수집으로 끝을 2026-12-11까지 늘렸다(아래 휴장일 34행·값 차이 14행 수치는 2026-11-14 판 기준). 가공하지 않은 벤더 바이트라 zip이 아니라 원본 그대로 등록한다. 쓰기 전에 알아야 할 것 둘. 첫째, 이 파일에도 휴장일 행이 있다. S&P500 거래일 달력(sp500_tr_yahoo_1d)과 대조하면 거래일이 아닌 날이 34행이고 그 안에 2026-05-25와 2026-09-07이 들어 있다. 연도별로 2004년 1, 2022년 5, 2023년 7, 2024년 7, 2025년 8, 2026년 6이다. 그래서 vix_yahoo_1d의 휴장일 행 2개를 없애려고 이 파일로 바꾸면 없어지지 않고 34행으로 늘어난다. 휴장일 제거는 벤더 선택이 아니라 거래일 달력으로 걸러야 한다(R1). 둘째, 겹치는 9,283행 중 14행은 값이 1e-4 넘게 다르다(예: 2008-11-28 55.84 대 55.28, 2009-11-27 24.85 대 24.74). 조기 마감일이라 어느 쪽을 쓰는지 실험마다 적어야 한다. 2026-11-14 Finance-lab-Manager 등록. 재현은 data/fetch/fetch_manager_q003.py --group vix."
   - id: french_49_industry_daily
     source: "Ken French Data Library 49_Industry_Portfolios_daily_CSV.zip (벤더 원본 zip 바이트, 가공 없음). This file was created using the 202609 CRSP database. Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
     path: data/raw/french_49_industry_daily.zip
@@ -840,13 +840,13 @@ datasets:
   - id: vix9d_cboe_1d
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
     path: data/raw/vix9d_cboe_1d.csv
-    sha256: "c29cb0795e2ab676e5d1fdc42cb3f53d8e66c3daf36a492ec0192f033e690874"
+    sha256: "71cb821e9e37f878789291aa6076ff97443c583ffa97112a274a99ce498e70a8"
     period_start: 2011-01-04
-    period_end: 11/13/2026
+    period_end: 12/11/2026
     timezone: America/Chicago
     unit: index_annualized_vol
     frequency: daily
-    notes: "CBOE 9일 변동성지수 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 3,990(2011-01-04~2026-11-13), 날짜 중복 0, 빈 값 0. 같은 벤더의 VIX_History.csv에 있는 휴장일 행이 이 파일에는 없다(S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-11-13 하나뿐이다). cboe_vix_history와 겹치는 3,989일에서 VIX9D/VIX 비율 중앙값 0.9415이고 VIX9D가 VIX보다 높은 날이 1,046일(26.2%)이다. 그 1,046일이 단기 역전 구간이다. CBOE가 2011-01-04 이전 값을 주지 않으므로 1990~2010 구간은 이 파일로 만들 수 없다. 요청: exchange/requests/recession-bot/20261116-2235-vix-term-structure.md 2번."
+    notes: "CBOE 9일 변동성지수 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 4,009(2011-01-04~2026-12-11), 날짜 중복 0, 빈 값 0. 2026-12-12 재수집 판에서 VIX9D가 VIX보다 높은 날은 1,062일(26.5%)이다. 같은 벤더의 VIX_History.csv에 있는 휴장일 행이 이 파일에는 없다(S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-11-13 하나뿐이다). cboe_vix_history와 겹치는 3,989일에서 VIX9D/VIX 비율 중앙값 0.9415이고 VIX9D가 VIX보다 높은 날이 1,046일(26.2%)이다. 그 1,046일이 단기 역전 구간이다. CBOE가 2011-01-04 이전 값을 주지 않으므로 1990~2010 구간은 이 파일로 만들 수 없다. 요청: exchange/requests/recession-bot/20261116-2235-vix-term-structure.md 2번."
   - id: silso_sunspots_m
     source: "SIDC (Royal Observatory of Belgium) 월별 흑점수 https://www.sidc.be/SILSO/INFO/snmtotcsv.php (벤더 원본 바이트). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
     path: data/raw/silso_sunspots_m.csv
@@ -861,13 +861,13 @@ datasets:
   - id: vix3m_cboe_1d
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-16 22:50 KST 수집"
     path: data/raw/vix3m_cboe_1d.csv
-    sha256: "6fa2ba5f8b85bf62a98ba14acf5e03c712298dffe534d3c73998e21db1248a4b"
+    sha256: "b6a2ba8f75b00f9096b128a01597e62211088d1331f563303b982be0b4861e4d"
     period_start: 2009-09-18
-    period_end: 11/13/2026
+    period_end: 12/11/2026
     timezone: America/Chicago
     unit: index_annualized_vol
     frequency: daily
-    notes: "CBOE 3개월 변동성지수(VIX3M) 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 4,316(2009-09-18~2026-11-13), 날짜 중복 0, 빈 값 0, S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-11-13 하나뿐이다(휴장일 행 없음). 요청서에 없던 계열이지만 vxvcls_fred_1d와 같은 지수임을 확인하고 함께 등록한다. 겹치는 4,315일에서 두 파일 종가 차이가 최대 0.0(평균 0.0, 1e-2 넘는 날 0)이다. VXVCLS(FRED, 2007-12-04~, 휴장일 177행)보다 이 파일이 2년 길고 깨끗하므로 3개월 축은 이쪽을 정본으로 쓴다. VIX9D·VIX·VIX3M 세 점이 모두 있는 날은 3,989일(2011-01-04~2026-11-12)이고, 그 표본에서 9일>30일이 1,046일(26.2%), 30일>3개월이 301일(7.5%), 9일>30일>3개월 완전 역전이 272일(6.8%)이다. 평균 수준은 VIX9D 17.47, VIX 18.14, VIX3M 20.05다. VIX_History.csv의 휴장일 34행은 이 계열에 없고 교집합에서도 빠진다. 재현은 data/fetch/fetch_manager_recession_r008.py."
+    notes: "CBOE 3개월 변동성지수(VIX3M) 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 4,335(2009-09-18~2026-12-11), 날짜 중복 0, 빈 값 0, S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-12-11 하나뿐이다(휴장일 행 없음). 2026-12-12 재수집 판에서 vxvcls_fred_1d와 겹치는 4,334일 종가 차이가 최대 0.0임을 다시 확인했다. 요청서에 없던 계열이지만 vxvcls_fred_1d와 같은 지수임을 확인하고 함께 등록한다. 겹치는 4,315일에서 두 파일 종가 차이가 최대 0.0(평균 0.0, 1e-2 넘는 날 0)이다. VXVCLS(FRED, 2007-12-04~, 휴장일 177행)보다 이 파일이 2년 길고 깨끗하므로 3개월 축은 이쪽을 정본으로 쓴다. VIX9D·VIX·VIX3M 세 점이 모두 있는 날은 3,989일(2011-01-04~2026-11-12)이고, 그 표본에서 9일>30일이 1,046일(26.2%), 30일>3개월이 301일(7.5%), 9일>30일>3개월 완전 역전이 272일(6.8%)이다. 평균 수준은 VIX9D 17.47, VIX 18.14, VIX3M 20.05다. VIX_History.csv의 휴장일 34행은 이 계열에 없고 교집합에서도 빠진다. 재현은 data/fetch/fetch_manager_recession_r008.py."
   - id: unrate_alfred_vintages_20261116
     source: "FRED ALFRED UNRATE 공개 downloaddata (https://alfred.stlouisfed.org/series/downloaddata?seid=UNRATE POST, API 키 없음). Finance-lab-Manager가 2026-11-16 22:56 KST 수집"
     path: data/raw/unrate_alfred_vintages_20261116.csv
@@ -1174,11 +1174,81 @@ datasets:
     frequency: daily
     unit: "USD"
     canonical: true
-    notes: "2,000행, date,close 2열. 2020년 이전 BTC 가격을 붙여 R0131 코어 규칙을 표본 밖에서 재기 위한 자료. 2012~2014는 유동성이 얇다(C090 민감도2에서만 쓴다)."- id: silso_sunspot_monthly_20261212
-  path: raw/silso_sunspot_monthly_20261212/snmtot.csv
-  source: SILSO (Royal Observatory of Belgium), https://www.sidc.be/SILSO/INFO/snmtotcsv.php
-  fetched: 2026-12-12
-  rows: 3335
-  span: 1749-01..2026-11
-  sha256: 89f7a2e6044d4b5f50d1d5fad1a0987d971b3bef5861b8244586319d5bfc1e79
-  note: 월별 총흑점수. 2026년 값은 잠정(prov=0).
+    notes: "2,000행, date,close 2열. 2020년 이전 BTC 가격을 붙여 R0131 코어 규칙을 표본 밖에서 재기 위한 자료. 2012~2014는 유동성이 얇다(C090 민감도2에서만 쓴다)."
+
+  - id: silso_sunspot_monthly_20261212
+    source: "SILSO (Royal Observatory of Belgium) 월별 총흑점수 https://www.sidc.be/SILSO/INFO/snmtotcsv.php (벤더 원본 바이트). astro-bot이 2026-12-12 수집"
+    path: data/raw/silso_sunspot_monthly_20261212/snmtot.csv
+    sha256: "89f7a2e6044d4b5f50d1d5fad1a0987d971b3bef5861b8244586319d5bfc1e79"
+    period_start: 1749-01-01
+    period_end: 2026-11-01
+    timezone: UTC
+    unit: sunspot_number_monthly_total
+    frequency: monthly
+    notes: "월별 총흑점수 3,335행(1749-01~2026-11). 세미콜론 구분, 헤더 없음, 열 7개(연, 월, 소수연도, 총흑점수, 표준편차, 관측일수, 확정플래그). silso_sunspots_m(월평균)과 다른 계열이다. 2026년 값은 잠정치(prov=0). astro-bot이 2026-12-12 등록했고, 매니저가 항목 형식을 매니페스트 규약(period_start/end, data/raw 경로)으로 맞췄다."
+
+  - id: vix6m_cboe_1d
+    source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX6M_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
+    path: data/raw/vix6m_cboe_1d.csv
+    sha256: "8bafab6322a274a30f6d90b26f822a900a871e61b19f5f9b7848e314cae7c3b1"
+    period_start: 2008-01-02
+    period_end: 12/11/2026
+    timezone: America/Chicago
+    unit: index_annualized_vol
+    frequency: daily
+    canonical: true
+    notes: "CBOE 6개월 변동성지수(VIX6M) 일별 OHLC. 헤더 DATE,OPEN,HIGH,LOW,CLOSE, 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 4,767(2008-01-02~2026-12-11), 날짜 중복 0, 빈 값 0, 휴장일 행 0(S&P500 달력에 없는 날짜는 달력 마지막 날 다음인 2026-12-11 하나뿐). CBOE가 2008-01-02 이전 값을 주지 않으므로 요청(2007-01-03~)의 앞 한 해는 만들 수 없다. VIX·VIX9D·VIX3M·VIX6M 네 점이 모두 있는 날은 4,009일(2011-01-04~2026-12-11)이고 그 표본에서 9일>30일 1,062일(26.5%), 30일>3개월 309일(7.7%), 3개월>6개월 259일(6.5%)이다. 평균 수준은 VIX9D 17.50, VIX 18.17, VIX3M 20.07, VIX6M 21.53으로 만기가 길수록 높다. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 1번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."
+  - id: skew_cboe_1d
+    source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
+    path: data/raw/skew_cboe_1d.csv
+    sha256: "c5511d74e32cc23d73f8feabe9c80db9ebd0975664afd29c309e659cded16b1f"
+    period_start: 1990-01-02
+    period_end: 12/11/2026
+    timezone: America/Chicago
+    unit: index_points
+    frequency: daily
+    canonical: true
+    notes: "CBOE SKEW 지수 일별 종가. 헤더 DATE,SKEW 두 열뿐이고 OHLC가 없다. 날짜 MM/DD/YYYY, 값 소수 6자리. 데이터행 9,289(1990-01-02~2026-12-11), 날짜 중복 0, 빈 값 0. 범위 101.23(1991-03-19)~183.12(2025-02-18), 최근 2026-12-11 140.92. 요청 1번 중 2007-01-03부터 값을 가진 유일한 계열이다. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 1번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."
+  - id: move_yahoo_1d
+    source: "Yahoo Finance v8 chart ^MOVE 일별 종가. 이 컴퓨터 IP가 Yahoo에 429를 받아(2026-12-12 확인, 쿠키를 붙여도 같음) r.jina.ai 리더 프록시를 거쳐 받았다. Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
+    path: data/raw/move_yahoo_1d.csv
+    sha256: "9f22fb731dbae0ccb059754601308edc39933d2920c8d7f01cb22b738f7568ee"
+    period_start: 2002-11-12
+    period_end: 2026-12-11
+    timezone: America/New_York
+    unit: index_points
+    frequency: daily
+    canonical: true
+    notes: "ICE BofA MOVE 지수(금리 변동성) 일별 종가. 5,955행, 헤더 date,close,adjclose 3열, 값 소수 6자리, 빈 칸 0, 날짜 중복 0. 지수라 adjclose가 close와 같다. 범위 36.62(2020-09-29)~264.60(2008-10-10), 최근 2026-12-11 87.59. Yahoo가 주는 첫 날이 2002-11-12라 요청의 2004-01-02 이전 1년여가 더 있다. 이 파일의 날짜 5,955일이 전부 cboe_vix_history 날짜 안에 있고(밖 0일) 두 계열 일별 변화 상관은 0.2861(n=5,954)이다. 리더 프록시를 쓰므로 재현 시 응답이 잘리지 않았는지 행 수로 확인해야 한다. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 3번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."
+  - id: vnq_yahoo_1d
+    source: "Yahoo Finance v8 chart VNQ 일별 종가·조정종가 (r.jina.ai 리더 프록시 경유, 429 때문). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
+    path: data/raw/vnq_yahoo_1d.csv
+    sha256: "e787b0254337e2c3720dad693ea13a0544c8b1f19986469b5f909bc4fcd884a9"
+    period_start: 2004-09-29
+    period_end: 2026-12-11
+    timezone: America/New_York
+    unit: usd
+    frequency: daily
+    canonical: true
+    notes: "Vanguard REIT ETF(VNQ) 일별 종가·조정종가. 5,587행, 헤더 date,close,adjclose, 빈 칸 0, 날짜 중복 0. 상장일 2004-09-29이 첫 행이다. 조정종가는 배당 재투자를 반영해 2004-09-29 close 49.85 대 adjclose 19.33이고 2026-07-28 최고 100.08, 2009-03-06 최저 10.36이다. adjclose는 마지막 봉에서 close와 같아진다(2026-12-11 둘 다 94.86). 교차확인: 2025-12-11 adjclose 86.295860이 stockanalysis.com 86.29666과 0.0008 차이다. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 4번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."
+  - id: vnqi_yahoo_1d
+    source: "Yahoo Finance v8 chart VNQI 일별 종가·조정종가 (r.jina.ai 리더 프록시 경유, 429 때문). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
+    path: data/raw/vnqi_yahoo_1d.csv
+    sha256: "3ea3d2be5d18380407272bdbffcd503c212a99243679228647b994c07ab494eb"
+    period_start: 2010-11-01
+    period_end: 2026-12-11
+    timezone: America/New_York
+    unit: usd
+    frequency: daily
+    canonical: true
+    notes: "Vanguard Global ex-US Real Estate ETF(VNQI) 일별 종가·조정종가. 4,053행, 헤더 date,close,adjclose, 빈 칸 0, 날짜 중복 0. 첫 행 2010-11-01(adjclose 26.94)이라 요청의 2004-09-29은 만들 수 없고 VNQ보다 6년 짧다. 범위 21.59(2011-10-03)~50.76(2026-02-26), 최근 2026-12-11 42.68. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 4번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."
+  - id: ig_oas_fred_1d
+    source: "FRED API / BAMLC0A0CM (미국 투자등급 회사채 OAS). Finance-lab-Manager가 2026-12-12 23:33 KST 수집"
+    path: data/raw/ig_oas_fred_1d.csv
+    sha256: "548315f0a72dfc9b253cf2ea2906e208270ae4267458cf8010945f9876a5a6fc"
+    period_start: 2023-12-12
+    period_end: 2026-12-10
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    notes: "ICE BofA 미국 투자등급 회사채 옵션조정스프레드 일별. 785행, 헤더 date,value. FRED가 이 계열도 최근 3년만 준다(hy_oas_fred와 같은 제한, 2026-12-12 확인: 원 요청 1997-01-02~에 대해 2023-12-12부터 785행). 그래서 1997~2023 구간은 이 파일로 만들 수 없다. 범위 0.73(2026-01-22)~1.21(2025-04-09), 최근 2026-12-10 0.97. 하이일드 쪽은 이미 등록된 hy_oas_fred.csv(2023-11-28~)를 쓰고 이 파일과 합치지 않는다. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 5번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."

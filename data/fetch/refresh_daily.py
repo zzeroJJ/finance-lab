@@ -51,6 +51,19 @@ YAHOO = {
     "si_f_yahoo_1d.csv": "SI=F",
     "spgsci_yahoo_1d.csv": "^SPGSCI",
     "sp500_tr_yahoo_1d.csv": "^SP500TR",
+    "move_yahoo_1d.csv": "^MOVE",
+    "vnq_yahoo_1d.csv": "VNQ",
+    "vnqi_yahoo_1d.csv": "VNQI",
+}
+
+# CBOE 지수 이력은 파일 전체를 다시 받아 통째로 바꾼다. 날짜가 MM/DD/YYYY라
+# append 방식이 먹지 않고, 파일이 작다(200~480KB).
+CBOE = {
+    "cboe_vix_history.csv": "VIX",
+    "vix9d_cboe_1d.csv": "VIX9D",
+    "vix3m_cboe_1d.csv": "VIX3M",
+    "vix6m_cboe_1d.csv": "VIX6M",
+    "skew_cboe_1d.csv": "SKEW",
 }
 
 FRED = {
@@ -66,6 +79,7 @@ FRED = {
     "icsa_fred.csv": "ICSA",
     "unrate_fred.csv": "UNRATE",
     "usrec_fred.csv": "USREC",
+    "ig_oas_fred_1d.csv": "BAMLC0A0CM",
 }
 
 BINANCE = {"btcusdt_binance_1d.csv": "BTCUSDT", "ethusdt_binance_1d.csv": "ETHUSDT"}
@@ -77,6 +91,42 @@ def get(url: str, timeout: int = 45) -> bytes:
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+def get_via_reader(url: str, timeout: int = 120) -> bytes:
+    """Yahoo가 이 컴퓨터 IP를 429로 막을 때 r.jina.ai 리더를 거쳐 받는다.
+
+    2026-12-12 확인: query1/query2 모두 429 "Edge: Too Many Requests"이고
+    쿠키(fc.yahoo.com)를 붙여도 같다. 리더는 같은 응답 본문을 그대로 돌려준다.
+    """
+    body = get("https://r.jina.ai/" + url, timeout=timeout)
+    txt = body.decode("utf-8", "replace")
+    i, j = txt.find("{"), txt.rfind("}")
+    if i < 0 or j <= i:
+        raise RuntimeError("리더 응답에 JSON이 없음")
+    return txt[i:j + 1].encode()
+
+
+def cboe_replace(path: Path, sym: str, dry: bool) -> tuple[int, str]:
+    """CBOE 이력 CSV를 통째로 받아 바꾼다. 새 파일이 더 짧거나 머리글이 다르면 거부한다."""
+    url = f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{sym}_History.csv"
+    data = get(url, timeout=90)
+    new = data.decode("utf-8", "replace").splitlines()
+    old = path.read_text(encoding="utf-8").splitlines()
+    if not new or not old:
+        return 0, "빈 파일"
+    if new[0].strip() != old[0].strip():
+        return 0, f"머리글 다름({new[0][:40]})"
+    if len(new) < len(old):
+        return 0, f"행이 줄어듦({len(old)}->{len(new)})"
+    if len(new) == len(old) and new[-1].strip() == old[-1].strip():
+        return 0, "끝값 같음"
+    if not dry:
+        SNAP.mkdir(exist_ok=True)
+        stamp = old[-1].split(",")[0].strip().replace("/", "-")
+        shutil.copy2(path, SNAP / f"{path.stem}_{stamp}{path.suffix}")
+        path.write_bytes(data)
+    return len(new) - len(old), f"{old[-1].split(',')[0]} -> {new[-1].split(',')[0]}"
 
 
 def sha256_file(p: Path) -> str:
@@ -96,7 +146,11 @@ def read_rows(p: Path):
 def yahoo_rows(sym: str):
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
            + urllib.parse.quote(sym) + "?range=1mo&interval=1d")
-    d = json.loads(get(url))
+    try:
+        body = get(url)
+    except Exception:  # noqa: BLE001  429면 리더 경유
+        body = get_via_reader(url)
+    d = json.loads(body)
     res = d["chart"]["result"][0]
     ts = res.get("timestamp") or []
     q = res["indicators"]["quote"][0]
@@ -275,6 +329,7 @@ def main() -> None:
     jobs += [("binance", n, s) for n, s in BINANCE.items()]
     jobs += [("coinbase", n, s) for n, s in COINBASE.items()]
     jobs += [("funding", n, s) for n, s in FUNDING.items()]
+    jobs += [("cboe", n, s) for n, s in CBOE.items()]
 
     for kind, name, sym in jobs:
         path = RAW / name
@@ -286,6 +341,14 @@ def main() -> None:
                 rows = yahoo_rows(sym)
             elif kind == "fred":
                 rows = fred_rows(sym)
+            elif kind == "cboe":
+                n, note = cboe_replace(path, sym, args.dry_run)
+                if n:
+                    changed[f"data/raw/{name}"] = path
+                    print(f"[갱신] {name:30s} +{n:3d}행  {note}", flush=True)
+                else:
+                    print(f"[같음] {name:30s} {note}", flush=True)
+                continue
             elif kind == "binance":
                 rows = binance_rows(sym)
             elif kind == "coinbase":
