@@ -6,8 +6,8 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e529_units_panel](#e529_units_panel) | 남은 달력 단위 네 개를 16시장 패널에서 다시 잰다 | `(커밋 전)` (2026-12-12 23:45) | 실행 전 | - |
-| [e528_moon](#e528_moon) | 달 위상(삭·보름) 창에서 S&P500 수익이 다른가 | `(커밋 전)` (2026-12-12 23:35) | 실행 전 | - |
+| [e529_units_panel](#e529_units_panel) | 남은 달력 단위 네 개를 16시장 패널에서 다시 잰다 | `e758dde` (2026-12-12 23:45) | 완료 (U01 +15.73·U09 +8.08 규칙 1, U22 −8.84 규칙 3, U11 +5.15 규칙 2, U04 폐기) | [results.md](experiments/e529_units_panel/results.md) |
+| [e528_moon](#e528_moon) | 달 위상(삭·보름) 창에서 S&P500 수익이 다른가 | `4fabe91` (2026-12-12 23:35) | 완료 (규칙 2 두 셀: 삭 +4.5946 p_holm .0333, 보름 −0.1479) | [results.md](experiments/e528_moon/results.md) |
 | [e527_sunspot](#e527_sunspot) | 흑점 활동이 높은 달에 S&P500 일별 수익이 더 높은가 | `77f4989` (2026-12-12 23:20) | 완료 (규칙 2, 4.5bp/일 차이 없음: f −0.0585, MDE 3.9284, p .9620) | [results.md](experiments/e527_sunspot/results.md) |
 | [e526_tom_dedup](#e526_tom_dedup) | TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가 | `c7f9c8f` (2026-12-12 00:15) | 완료 (규칙 2, 단순화해도 차이 없음: A9 9.103%/−29.01% 대 A4 8.031%/−20.67%, f +1.0722, p .0395) | [results.md](experiments/e526_tom_dedup/results.md) |
 | [e525_panel73](#e525_panel73) | f×σ비 평면에 A9 합집합 한 행을 더해 73행으로 다시 그리기 | `6676055` (2026-12-11 23:50) | 완료 (73행 산출, A9 f +12.16·σ비 0.992, 사분면 수익↑위험↓ 27 / 수익↑위험↑ 14 / 수익↓위험↑ 13 / 수익↓위험↓ 10) | [results.md](experiments/e525_panel73/results.md) |
@@ -13155,11 +13155,11 @@ cd projects/astro/experiments/e528_moon
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- 사전등록 커밋: `4fabe91` (2026-12-12 23:35 KST, 결과 계산 전 푸시)
+- `code_commit`: `4fabe91` 뒤 수정 2건(위상 창 비중첩 처리, sens 날짜 dtype), 판정 전. 최종 sha256은 result.json
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, 천문 표 `/home/rakazo/tmp/eph21_e336.npz`(e336 생성)
+- `env`: Debian trixie, Python 3.11, numpy·pandas·ephem 4.2.1. LLM 미사용
+- 판정: **규칙 2(8bp/일 차이 없음) 두 셀.** 삭 f +4.5946(SE 1.3097, MDE 3.6673, p_holm .0333, 반쪽 +0.0572/+5.0543), 보름 f −0.1479(SE 1.3416, MDE 3.7563, p_holm .9401)
 
 ---
 
@@ -13229,8 +13229,8 @@ cd projects/astro/experiments/e529_units_panel
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- 사전등록 커밋: `e758dde` (2026-12-12 23:45 KST, 결과 계산 전 푸시)
+- `code_commit`: `e758dde` 뒤 수정 1건(반쪽 비교 날짜 dtype), 판정 전. 최종 sha256은 result.json
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, `global_index_bundle_20261022`
+- `env`: Debian trixie, Python 3.11, numpy·pandas. LLM 미사용
+- 판정: **U01 +15.7309·U09 +8.0753 규칙 1, U22 −8.8432 규칙 3, U11 +5.1467 규칙 2.** Holm m=4 p_holm 전부 .0020. U04는 검정력 폐기

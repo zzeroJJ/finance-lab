@@ -121,7 +121,7 @@ def main(mode="main"):
         v = boot(y, m, di, nD, B_BOOT, SEED_B)
         se = float(np.std(v, ddof=1))
         p_boot = float((np.sum(np.abs(v - f) >= abs(f)) + 1) / (len(v) + 1))
-        h = dates < np.datetime64(HALF)
+        h = dates < np.datetime64(HALF, "D").astype(int)
         f1, _ = f_stat(y[h], m[h])
         f2, _ = f_stat(y[~h], m[~h])
         out[uid] = {"key": key, "mask_rows": int(m.sum()), "share": round(float(m.mean()), 4),

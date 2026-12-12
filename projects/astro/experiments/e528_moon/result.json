@@ -1,0 +1,51 @@
+{
+ "experiment": "e528_moon",
+ "window": [
+  "1928-01-03",
+  "2026-10-22"
+ ],
+ "delta_star": 8.0,
+ "rows": 166082,
+ "markets": 16,
+ "dates": 25342,
+ "tests": {
+  "new": {
+   "mask_rows": 50876,
+   "share": 0.3063,
+   "f": 4.5946,
+   "se": 1.3097,
+   "mde": 3.6673,
+   "p_boot": 0.0004997501249375312,
+   "p_shift": 0.016638935108153077,
+   "p_main": 0.016638935108153077,
+   "half1": 0.0572,
+   "half2": 5.0543,
+   "p_holm": 0.0333,
+   "verdict": "규칙 2 — 8bp/일 차이 없음"
+  },
+  "full": {
+   "mask_rows": 50354,
+   "share": 0.3032,
+   "f": -0.1479,
+   "se": 1.3416,
+   "mde": 3.7563,
+   "p_boot": 0.920039980009995,
+   "p_shift": 0.940099833610649,
+   "p_main": 0.940099833610649,
+   "half1": -3.4283,
+   "half2": 0.1865,
+   "p_holm": 0.9401,
+   "verdict": "규칙 2 — 8bp/일 차이 없음"
+  }
+ },
+ "N": 2,
+ "prereg_commit": "4fabe91",
+ "code_sha256": "6b8ec7b4151215a2ec5c43422dfae288a01057c35810f5736c475160aa823024",
+ "selftest": {
+  "passed": 6,
+  "total": 6
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47
+}

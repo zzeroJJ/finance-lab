@@ -195,7 +195,7 @@ def main(mode="main"):
                                "sp_n": int(m.sum())}
         # 각도 ±3°(e336 정의) 재현
         E, CAL0 = eph()
-        d = sp.date.to_numpy()
+        d = sp.date.to_numpy().astype("datetime64[D]")
         ii = d.astype("int64") - CAL0
         dlt = (E["Moon"][ii] - E["Sun"][ii]) % 360
         for nm, mm in (("new_deg3", np.minimum(dlt, 360 - dlt) <= 3.0),
