@@ -1,0 +1,45 @@
+{
+ "experiment": "C106",
+ "prereg": "015c911",
+ "kind": "overlay",
+ "grade": null,
+ "window": [
+  "2022-03-01",
+  "2026-12-11"
+ ],
+ "half": "2024-06-01",
+ "n_days": 1747,
+ "book": {
+  "cagr": 0.295457,
+  "mdd": -0.591211,
+  "calmar": 0.499748,
+  "n": 1747
+ },
+ "control": {
+  "cagr": 0.294597,
+  "mdd": -0.62491,
+  "calmar": 0.471423,
+  "n": 1747
+ },
+ "d_calmar": 0.0283,
+ "d_mdd_pp": 3.3699,
+ "d_cagr_pp": 0.086,
+ "p": 0.537,
+ "mde": 0.4049,
+ "halves": [
+  0.0254,
+  -0.4809
+ ],
+ "mean_h": 0.8981,
+ "verdict": "미달",
+ "rule": {
+  "d_calmar": 0.15,
+  "d_mdd_pp": 2.0,
+  "d_cagr_pp": -2.0,
+  "p": 0.1
+ },
+ "trial": {
+  "trial_from": 514,
+  "trial_to": 515
+ }
+}

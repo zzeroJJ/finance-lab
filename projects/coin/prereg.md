@@ -95,7 +95,7 @@
 | [C103](#c103) | 3일 모멘텀이 모멘텀 슬리브와 다른 알파를 내는가 (C102 의 거울, 사후 발상 명시) | `0741292` | 완료 (미달) | [results.md](experiments/C103_short_mom/results.md) |
 | [C104](#c104) | 옵션 내재변동성이 실현변동성보다 비쌀 때 코어 노출을 줄이는가 (VRP 게이트, DVOL 첫 시험) | `4cc2f54` | 완료 (미달) | [results.md](experiments/C104_vrp_gate/results.md) |
 | [C105](#c105) | DVOL 백분위가 극단으로 높을 때 노출을 키우는가 (변동성 급등 역추세) | `46229ce` | 완료 (미달) | [results.md](experiments/C105_vol_spike/results.md) |
-| [C106](#c106) | 옵션 내재변동성이 높을 때 알트 슬리브 gross 를 줄이면 낙폭이 줄고 수익은 크게 줄지 않는가 (슬리브 위험 오버레이) | (이 절 커밋) | 실행 전 (사전등록) | [results.md](experiments/C106_sleeve_vix/results.md) |
+| [C106](#c106) | 옵션 내재변동성이 높을 때 알트 슬리브 gross 를 줄이면 낙폭이 줄고 수익은 크게 줄지 않는가 (슬리브 위험 오버레이) | `015c911` | 완료 (미달) | [results.md](experiments/C106_sleeve_vix/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
