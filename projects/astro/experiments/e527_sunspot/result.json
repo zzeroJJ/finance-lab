@@ -1,0 +1,41 @@
+{
+ "experiment": "e527_sunspot",
+ "window": [
+  "1928-01-03",
+  "2026-10-22"
+ ],
+ "delta_star": 4.5,
+ "n_days": 24818,
+ "hi_days": 12206,
+ "hi_share": 0.4918,
+ "f": -0.0585,
+ "se_iid": 1.5113,
+ "se_boot": 1.403,
+ "mde": 3.9284,
+ "p_boot": 0.9620189905047476,
+ "p_shift": 0.9600199900049975,
+ "p_main": 0.9620189905047476,
+ "ci95": [
+  -2.8262,
+  2.6179
+ ],
+ "half1": -0.0697,
+ "half2": -0.1616,
+ "mean_hi": 2.415,
+ "mean_lo": 2.4735,
+ "verdict": "규칙 2 — 4.5bp/일 차이 없음",
+ "prereg_commit": "77f4989",
+ "code_sha256": "0985590df82991ee45967095f05bf6c15fc70759e9be7831c60f9ceb2467ac75",
+ "data_hashes": {
+  "silso_sunspot_monthly_20261212": "89f7a2e6044d4b5f50d1d5fad1a0987d971b3bef5861b8244586319d5bfc1e79",
+  "sp500_yahoo_1d_20261022": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b"
+ },
+ "selftest": {
+  "passed": 6,
+  "total": 6
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47,
+ "note": "사이클 7개로는 판별 불가라 사이클 안 대비로 쟀다. 국면(상승) +1.59bp는 t 1.7로 미확정."
+}

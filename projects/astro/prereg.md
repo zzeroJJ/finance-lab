@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e527_sunspot](#e527_sunspot) | 흑점 활동이 높은 달에 S&P500 일별 수익이 더 높은가 | `(커밋 전)` (2026-12-12 23:20) | 실행 전 | - |
+| [e527_sunspot](#e527_sunspot) | 흑점 활동이 높은 달에 S&P500 일별 수익이 더 높은가 | `77f4989` (2026-12-12 23:20) | 완료 (규칙 2, 4.5bp/일 차이 없음: f −0.0585, MDE 3.9284, p .9620) | [results.md](experiments/e527_sunspot/results.md) |
 | [e526_tom_dedup](#e526_tom_dedup) | TOM과 겹치는 마스크(TOM 안 비중 30% 이상)를 빼면 북이 무너지는가 | `c7f9c8f` (2026-12-12 00:15) | 완료 (규칙 2, 단순화해도 차이 없음: A9 9.103%/−29.01% 대 A4 8.031%/−20.67%, f +1.0722, p .0395) | [results.md](experiments/e526_tom_dedup/results.md) |
 | [e525_panel73](#e525_panel73) | f×σ비 평면에 A9 합집합 한 행을 더해 73행으로 다시 그리기 | `6676055` (2026-12-11 23:50) | 완료 (73행 산출, A9 f +12.16·σ비 0.992, 사분면 수익↑위험↓ 27 / 수익↑위험↑ 14 / 수익↓위험↑ 13 / 수익↓위험↓ 10) | [results.md](experiments/e525_panel73/results.md) |
 | [e524_recent_premium](#e524_recent_premium) | 최근 구간(2013~) A9 프리미엄 잔존 검정: 16시장 패널로 검정력을 채운다 | `97b6671` (2026-12-11 23:20) | 완료 (규칙 2, 최근 구간 8bp/일 없음: f +0.2185, MDE 6.2034 ≤ δ* 8.00, p .9310, S&P 단독 +8.1636은 MDE 9.43으로 미확정) | [results.md](experiments/e524_recent_premium/results.md) |
@@ -13078,8 +13078,8 @@ cd projects/astro/experiments/e527_sunspot
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- 사전등록 커밋: `77f4989` (2026-12-12 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `77f4989` 뒤 수정 1건(자기검정 (b) 비교식 반올림, 판정 전). 최종 sha256은 result.json의 code_sha256
+- `data_hashes`: `silso_sunspot_monthly_20261212` `89f7a2e6…`, `sp500_yahoo_1d_20261022` `f682bf06…`
+- `env`: Debian trixie, Python 3.11(`/home/rakazo/venv/bin/python`), numpy·pandas. LLM 미사용
+- 판정: **규칙 2 — 4.5bp/일 차이 없음.** f −0.0585bp/일, SE_부트 1.403, MDE 3.9284 ≤ 4.50, p_main .9620, 95% [−2.83, +2.62], 반쪽 −0.0697/−0.1616
