@@ -96,11 +96,11 @@ datasets:
   - id: btcusdt_spot_binance_1h
     source: "Binance /api/v3/klines BTCUSDT 1h"
     path: data/raw/btcusdt_spot_1h.csv
-    sha256: "c92b7f394f5be734737f1ef59666dd01ca5cfd9d6765b7c3005e194a86abb7e6"
+    sha256: "fe65799af1d0d1613b6779f5919c797191d38df463ac2b5f2a11952f8a7dbd6a"
     period_start: 2020-01-01
-    period_end: 2026-11-21 13:00:00
+    period_end: 2026-12-10 13:00:00
     timezone: UTC
-    notes: "08:00 UTC 종가를 C020 현물 다리로 쓴다(분기물과 같은 시계)."
+    notes: "08:00 UTC 종가를 C020 현물 다리로 쓴다(분기물과 같은 시계). 2026-12-12 코인봇 실험으로 2026-12-10 13:00까지 덧붙어 해시가 바뀐 것을 매니저가 반영했다."
   - id: dtb3_fred
     source: "FRED DTB3 (3개월 미국 T-bill 이자율, 연율 %)"
     path: data/raw/dtb3_fred.csv
