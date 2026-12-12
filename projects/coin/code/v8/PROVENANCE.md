@@ -49,3 +49,10 @@
 - 검증: `run.py --no-fetch` 산출물 md5 20개가 이동 전과 완전 일치(코드 9 + computed 4 + results 8 중 중복 제외 20행 diff 0). `export_board.py` 가 낸 보드 여섯 파일 md5도 일치. `tools/check_board_contract.py coin` FAIL 0 NOTE 1(C032 40일, 이동 전과 같음).
 - `.gitignore`: 심링크는 git 이 디렉터리로 안 봐서 `cache/` 같은 슬래시 패턴에 안 걸린다. 슬래시를 뺀 `cache`·`results`·`charts` 로 바꿨다.
 - `engine_sync.py`: 두 벌 대조 도구에서 자료 링크 점검 도구로 바꿨다. `--check` 가 `cache`·`results`·`charts` 심링크가 저장소 밖을 가리키는지 보고, 어긋나면 exit 3.
+
+## 옵션 자료 (2026-12-13 신설)
+
+- `fetch_opt.py`: Deribit 공개 API(키 없음)에서 DVOL 일별 OHLC 와 옵션 체인 스냅숏을 받는다.
+- `cache/raw/btc_dvol_daily.csv`: 2021-03-24 ~ 2026-12-12, 2,090행. 한 호출에 1000행까지만 주므로 해마다 끊어 부른다.
+- `cache/raw/opt_chain/YYYY-MM-DD.csv`: 하루 한 장. mark_iv·mark_price·미결제약정·거래량.
+- 스큐와 기간구조는 과거 공개 이력이 없다. 체인 스냅숏을 오늘부터 쌓아야 나중에 잴 수 있다.
