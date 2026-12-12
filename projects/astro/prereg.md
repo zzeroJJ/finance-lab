@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e531_dom_split](#e531_dom_split) | U09(1·2·19일)를 날별로 가른다 | `(커밋 전)` (2026-12-13 00:25) | 검정력 폐기 | - |
+| [e531_dom_split](#e531_dom_split) | U09(1·2·19일)를 날별로 가른다 | `6f6e57b` (2026-12-13 00:25) | 검정력 폐기 (MDE 9.21~10.63, 점값 미계산) | [results.md](experiments/e531_dom_split/results.md) |
 | [e530_midterm_did](#e530_midterm_did) | 중간선거 해 4~9월 약세를 차분의 차분으로 가른다 [사후 기록] | `4e9e362` (2026-12-13 00:05) | 검정력 폐기 (MDE 11.7464 > 4.00, f 유출로 사후 기록) | [results.md](experiments/e530_midterm_did/results.md) |
 | [e529_units_panel](#e529_units_panel) | 남은 달력 단위 네 개를 16시장 패널에서 다시 잰다 | `e758dde` (2026-12-12 23:45) | 완료 (U01 +15.73·U09 +8.08 규칙 1, U22 −8.84 규칙 3, U11 +5.15 규칙 2, U04 폐기) | [results.md](experiments/e529_units_panel/results.md) |
 | [e528_moon](#e528_moon) | 달 위상(삭·보름) 창에서 S&P500 수익이 다른가 | `4fabe91` (2026-12-12 23:35) | 완료 (규칙 2 두 셀: 삭 +4.5946 p_holm .0333, 보름 −0.1479) | [results.md](experiments/e528_moon/results.md) |
@@ -13366,8 +13366,8 @@ cd projects/astro/experiments/e531_dom_split
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- `env`:
+- 사전등록 커밋: `6f6e57b` (2026-12-13 00:25 KST)
+- `code_commit`: `6f6e57b`. 최종 sha256은 result.json
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, `global_index_bundle_20261022`
+- `env`: Debian trixie, Python 3.11, numpy·pandas. LLM 미사용
 - 판정: 검정력 폐기(셋 다 MDE 9.21~10.63 > δ* 8.00). 점값 미계산

@@ -1,0 +1,31 @@
+{
+ "experiment": "e531_dom_split",
+ "status": "검정력 폐기",
+ "f_computed": false,
+ "prereg_commit": "6f6e57b",
+ "code_sha256": "4973815dca681033b5a69da8dfbcb1cd52f90ed33f32fb5966f4a1266aaf3391",
+ "delta_star": 8.0,
+ "mde": {
+  "DOM1": 10.3556,
+  "DOM2": 9.2147,
+  "DOM19": 10.6298
+ },
+ "rows": {
+  "DOM1": 4684,
+  "DOM2": 5335,
+  "DOM19": 5572
+ },
+ "tom_overlap": {
+  "DOM1": 1.0,
+  "DOM2": 1.0,
+  "DOM19": 0.0
+ },
+ "structural": "1일·2일은 TOM 안에 100% 들어가 U09는 TOM의 재측정이다. 독립 단위로 못 쓴다.",
+ "selftest": {
+  "passed": 5,
+  "total": 5
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47
+}
