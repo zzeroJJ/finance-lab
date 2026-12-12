@@ -1,0 +1,88 @@
+{
+ "experiment": "C102",
+ "prereg": "ebfefcb",
+ "kind": "screen",
+ "grade": null,
+ "window": [
+  "2020-01-01",
+  "2026-12-11"
+ ],
+ "half": "2023-06-22",
+ "base": {
+  "cagr": 0.48242,
+  "mdd": -0.684414,
+  "calmar": 0.704866,
+  "n": 2537
+ },
+ "families": {
+  "S1 3일 반전": {
+   "solo": {
+    "cagr": -0.419959,
+    "mdd": -0.987915,
+    "calmar": -0.425096,
+    "n": 2537
+   },
+   "d_calmar": -1.13,
+   "p": 1.0,
+   "mde": 2.1617,
+   "halves": [
+    -0.8616,
+    -2.0092
+   ],
+   "corr": -0.214,
+   "mix": {
+    "cagr": -0.010661,
+    "mdd": -0.545318,
+    "calmar": -0.019549,
+    "n": 2537
+   },
+   "d_calmar_mix": -0.7244,
+   "p_mix": 0.9975,
+   "halves_mix": [
+    -0.5469,
+    -1.4308
+   ],
+   "ok_solo": false,
+   "ok_mix": false
+  },
+  "S2 7일 펀딩": {
+   "solo": {
+    "cagr": 0.320984,
+    "mdd": -0.633299,
+    "calmar": 0.506845,
+    "n": 2537
+   },
+   "d_calmar": -0.198,
+   "p": 0.679,
+   "mde": 2.5931,
+   "halves": [
+    3.5304,
+    -1.837
+   ],
+   "corr": 0.1096,
+   "mix": {
+    "cagr": 0.465731,
+    "mdd": -0.503259,
+    "calmar": 0.92543,
+    "n": 2537
+   },
+   "d_calmar_mix": 0.2206,
+   "p_mix": 0.2555,
+   "halves_mix": [
+    1.8669,
+    -1.0192
+   ],
+   "ok_solo": false,
+   "ok_mix": false
+  }
+ },
+ "advanced": [],
+ "rule": {
+  "d_calmar": 0.15,
+  "p": 0.025
+ },
+ "trial": {
+  "trial_from": 509,
+  "trial_to": 511
+ }
+}
