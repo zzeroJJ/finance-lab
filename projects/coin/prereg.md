@@ -92,7 +92,7 @@
 | [C100](#c100) | 알트 슬리브에서 최근 급변동(하루 25% 이상) 종목의 비중을 연속으로 줄이면 낙폭이 줄고 수익은 줄지 않는가 (슬리브 규칙 첫 시험, 측정) | `e00f3bd` (2026-12-12 23:15) | 완료 (**미달**, 다섯 조건 전부 아니오) | [results.md](experiments/C100_sleeve_taper/results.md) |
 | [C101](#c101) | 판별 불가로 남긴 C087·C089·C090 을 짝지은 순열 귀무로 다시 읽으면 어느 것이 뒤집히는가 (계측기 교체 판, 등급 변경 없음) | `b58f4bc` | 완료 (C090 만 뒤집힘) | [results.md](experiments/C101_paired_rule/results.md) |
 | [C102](#c102) | 새 신호 가족 첫 탐색: 알트 패널 횡단면에서 단기 반전과 펀딩 캐리가 모멘텀 슬리브와 다른 알파를 내는가 (탐색 판) | `ebfefcb` | 완료 (미달, 올릴 가족 없음) | [results.md](experiments/C102_new_family/results.md) |
-| [C103](#c103) | 3일 모멘텀이 모멘텀 슬리브와 다른 알파를 내는가 (C102 의 거울, 사후 발상 명시) | (이 절 커밋) | 실행 전 (사전등록) | [results.md](experiments/C103_short_mom/results.md) |
+| [C103](#c103) | 3일 모멘텀이 모멘텀 슬리브와 다른 알파를 내는가 (C102 의 거울, 사후 발상 명시) | `0741292` | 완료 (미달) | [results.md](experiments/C103_short_mom/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 

@@ -1,0 +1,54 @@
+{
+ "experiment": "C103",
+ "prereg": "0741292",
+ "kind": "screen",
+ "grade": null,
+ "window": [
+  "2020-01-01",
+  "2026-12-11"
+ ],
+ "half": "2023-06-22",
+ "base": {
+  "cagr": 0.48242,
+  "mdd": -0.684414,
+  "calmar": 0.704866,
+  "n": 2537
+ },
+ "book": {
+  "cagr": 0.282958,
+  "mdd": -0.772961,
+  "calmar": 0.366071,
+  "n": 2537
+ },
+ "d_calmar": -0.3388,
+ "p": 0.745,
+ "mde": 2.3372,
+ "halves": [
+  0.0049,
+  -1.0529
+ ],
+ "corr_mom": 0.2144,
+ "mix": {
+  "cagr": 0.436385,
+  "mdd": -0.630322,
+  "calmar": 0.692321,
+  "n": 2537
+ },
+ "d_calmar_mix": -0.0125,
+ "p_mix": 0.3805,
+ "halves_mix": [
+  0.4547,
+  -0.44
+ ],
+ "ok_solo": false,
+ "ok_mix": false,
+ "mirror_corr": -0.9997,
+ "rule": {
+  "d_calmar": 0.15,
+  "p": 0.05
+ },
+ "trial": {
+  "trial_from": 511,
+  "trial_to": 512
+ }
+}
