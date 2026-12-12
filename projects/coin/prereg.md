@@ -96,6 +96,7 @@
 | [C104](#c104) | 옵션 내재변동성이 실현변동성보다 비쌀 때 코어 노출을 줄이는가 (VRP 게이트, DVOL 첫 시험) | `4cc2f54` | 완료 (미달) | [results.md](experiments/C104_vrp_gate/results.md) |
 | [C105](#c105) | DVOL 백분위가 극단으로 높을 때 노출을 키우는가 (변동성 급등 역추세) | `46229ce` | 완료 (미달) | [results.md](experiments/C105_vol_spike/results.md) |
 | [C106](#c106) | 옵션 내재변동성이 높을 때 알트 슬리브 gross 를 줄이면 낙폭이 줄고 수익은 크게 줄지 않는가 (슬리브 위험 오버레이) | `015c911` | 완료 (미달) | [results.md](experiments/C106_sleeve_vix/results.md) |
+| [C107](#c107) | ETH 내재변동성이 BTC 대비 쌀 때 ETH/BTC 비중을 키우는가 (상대 변동성) | (이 절 커밋) | 실행 전 (사전등록) | [results.md](experiments/C107_eth_btc_vol/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -4916,3 +4917,30 @@ N : 설정 1개. 시행 514 → 515.
 - h=1 고정이면 C102 슬리브 계열과 같아야 한다(최대차 0).
 - 대조 책의 평균 h 가 주 책과 1% 안에서 같아야 한다.
 - 백분위에 당일 DVOL 을 넣지 않는다(shift 1 확인).
+
+## C107 — ETH 내재변동성이 BTC 대비 쌀 때 ETH/BTC 비중을 키우기 (상대 변동성)
+
+- 작성: 2026-12-13 00:55 Asia/Seoul (KST), Coin-bot
+- 실행 코드: `experiments/C107_eth_btc_vol/run.py`
+- 자료: `cache/raw/btc_dvol_daily.csv`, `cache/raw/eth_dvol_daily.csv` (둘 다 Deribit, 2021-03-24~2026-12-12), 현물 `spot_ethusdt_binance_1d.csv`·`spot_btcusdt_binance_1d.csv`, `cash_DTB3.csv`
+
+### 1. C107 다섯 줄
+
+가설 : 절대 변동성 수준은 노출 배율을 못 정했지만(C104~C106 실패), 두 자산의 상대 변동성은 ETH/BTC 상대 성과를 가른다. ETH 내재변동성이 BTC 대비 쌀 때 ETH 비중을 키우면 CAGR 이 오르고 낙폭은 늘지 않는다.
+
+발동 정의 : q_t = 각 DVOL 의 직전 252일 백분위(shift 1). s_t = q_eth − q_btc. ETH/BTC 비중 w_t = clip(0.5 − s_t, 0, 1). 수익 = w_{t−1}·r_ethbtc,t + (1 − w_{t−1})·r_cash,t, r_ethbtc = (1+r_eth)/(1+r_btc) − 1. 대조 = 같은 평균 w 를 상수로 쓴 책.
+
+판정 : ΔCalmar ≥ 0.15, ΔMDD ≥ 0, ΔCAGR ≥ 0, 짝지은 블록 부트 p < .10, 반쪽 둘 다 ΔCalmar > 0.
+
+N : 설정 1개. 시행 515 → 516.
+
+특이사항 : 절대 IV 오버레이는 여섯 번 실패했다. 이 판은 수준이 아니라 두 자산의 차이를 쓴다. ETH DVOL 이 2021-03-24 부터라 252일 워밍업 뒤인 2022-03-01 부터 잰다.
+
+### 2. 접는 범위
+
+미달이면 126 창, 문턱 이분법, w 범위 확대(0~1 대신 0.2~0.8), ETH/BTC 대신 알트 지수로 재시험하지 않는다. 상대 변동성 가족을 접는다.
+
+### 3. 자기검정
+
+- w 를 상수 0.5 로 고정하면 50/50 ETH/BTC·현금 책과 같아야 한다(최대차 0).
+- 두 백분위 모두 shift(1).
