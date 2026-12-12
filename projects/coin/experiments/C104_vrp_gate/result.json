@@ -1,0 +1,48 @@
+{
+ "experiment": "C104",
+ "prereg": "4cc2f54",
+ "kind": "gate",
+ "grade": null,
+ "window": [
+  "2021-09-01",
+  "2026-12-11"
+ ],
+ "n_days": 1928,
+ "half": "2024-05-02",
+ "lam": 0.5,
+ "main": {
+  "cagr": 0.379601,
+  "mdd": -0.231025,
+  "calmar": 1.643119
+ },
+ "ctrl": {
+  "cagr": 0.384291,
+  "mdd": -0.238807,
+  "calmar": 1.609211
+ },
+ "d_calmar": 0.0339,
+ "d_mdd_pp": 0.7782,
+ "d_cagr_pp": -0.469,
+ "p": 0.39,
+ "mde": 0.3488,
+ "halves": [
+  0.0295,
+  -0.0468
+ ],
+ "p_paired": 0.26,
+ "null_mean": -0.0582,
+ "null_sd": 0.156,
+ "mean_m": 1.0977,
+ "mean_mb": 1.1002,
+ "cond": {
+  "dcalmar": false,
+  "dmdd": true,
+  "p": false,
+  "halves": false
+ },
+ "verdict": "미달",
+ "trial": {
+  "trial_from": 512,
+  "trial_to": 513
+ }
+}

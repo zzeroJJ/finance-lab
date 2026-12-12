@@ -93,8 +93,8 @@
 | [C101](#c101) | 판별 불가로 남긴 C087·C089·C090 을 짝지은 순열 귀무로 다시 읽으면 어느 것이 뒤집히는가 (계측기 교체 판, 등급 변경 없음) | `b58f4bc` | 완료 (C090 만 뒤집힘) | [results.md](experiments/C101_paired_rule/results.md) |
 | [C102](#c102) | 새 신호 가족 첫 탐색: 알트 패널 횡단면에서 단기 반전과 펀딩 캐리가 모멘텀 슬리브와 다른 알파를 내는가 (탐색 판) | `ebfefcb` | 완료 (미달, 올릴 가족 없음) | [results.md](experiments/C102_new_family/results.md) |
 | [C103](#c103) | 3일 모멘텀이 모멘텀 슬리브와 다른 알파를 내는가 (C102 의 거울, 사후 발상 명시) | `0741292` | 완료 (미달) | [results.md](experiments/C103_short_mom/results.md) |
-| [C104](#c104) | 옵션 내재변동성이 실현변동성보다 비쌀 때 코어 노출을 줄이는가 (VRP 게이트, DVOL 첫 시험) | (이 절 커밋) | 실행 전 (사전등록) | [results.md](experiments/C104_vrp_gate/results.md) |
-| [C105](#c105) | DVOL 백분위가 극단으로 높을 때 노출을 키우는가 (변동성 급등 역추세) | (이 절 커밋) | 실행 전 (사전등록) | [results.md](experiments/C105_vol_spike/results.md) |
+| [C104](#c104) | 옵션 내재변동성이 실현변동성보다 비쌀 때 코어 노출을 줄이는가 (VRP 게이트, DVOL 첫 시험) | `4cc2f54` | 완료 (미달) | [results.md](experiments/C104_vrp_gate/results.md) |
+| [C105](#c105) | DVOL 백분위가 극단으로 높을 때 노출을 키우는가 (변동성 급등 역추세) | `46229ce` | 완료 (미달) | [results.md](experiments/C105_vol_spike/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
