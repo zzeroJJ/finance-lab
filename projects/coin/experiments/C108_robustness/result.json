@@ -1,0 +1,45 @@
+{
+ "experiment": "C108",
+ "prereg": "a0eb5c1",
+ "kind": "measurement",
+ "grade": null,
+ "window": [
+  "2020-01-01",
+  "2026-12-12"
+ ],
+ "n_days": 2538,
+ "base": {
+  "cagr": 0.4432,
+  "mdd": -0.2105
+ },
+ "boot": {
+  "cagr_q05": 0.2109,
+  "cagr_med": 0.4367,
+  "cagr_q95": 0.7383,
+  "p_neg": 0.0002,
+  "mdd_med": -0.258,
+  "mdd_q05": -0.3927,
+  "reps": 5000,
+  "block": 20,
+  "seed": 20261213
+ },
+ "start_sens": {
+  "n": 1096,
+  "med": 0.4184,
+  "min": 0.3246,
+  "max": 0.5225,
+  "n_below_20pct": 0,
+  "worst_start": "2021-04-14",
+  "best_start": "2022-12-31"
+ },
+ "ex_top10": {
+  "cagr": 0.2811,
+  "mdd": -0.2607,
+  "contribution_pp": 16.21
+ },
+ "verdict": "취약",
+ "trial": {
+  "trial_from": 516,
+  "trial_to": 516
+ }
+}
