@@ -33,7 +33,7 @@ B_PERM = 2000
 SEED, SEED2, SEED3 = 547001, 547002, 547003
 MDEK = 2.8
 MIN_EVE, MIN_ROWS = 100, 2000
-# δ* 는 검정력 점검(SE·MDE만) 뒤 아래 값을 잠근다. prereg.md e545 §3.
+# δ* 는 검정력 점검(SE·MDE만) 뒤 아래 값을 잠근다. prereg.md e547 §3.
 DSTAR = 5.00
 
 
