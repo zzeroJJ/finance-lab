@@ -101,7 +101,7 @@
 | [C109](#c109) | R0131 의 꼬리 10일은 BTC 자체의 꼬리인가, 꼬리 밖에서 코어가 B0 를 이기는가 (귀속 분해 측정) | `7e06019` (2026-12-13 23:52) | 완료 (판별 불가) | [results.md](experiments/C109_tail_attrib/results.md) |
 | [C110](#c110) | BTC 30일 실현 왜도가 높을 때(복권형) 노출을 줄이면 낙폭 대비 수익이 개선되는가 (실현 왜도 타이밍, 지도 4번) | `a07d165` (2026-12-13 23:57) | 완료 (판별 불가) | [results.md](experiments/C110_skew_timing/results.md) |
 | [C111](#c111) | 알트 슬리브 수익은 소수 날짜·종목·시기 한쪽에 실려 있는가 (견고성 측정) | `57c2208` (2026-12-14 00:1x) | 완료 (분산) | [results.md](experiments/C111_sleeve_robust/results.md) |
-| [C113](#c113) | 코어 규칙(w29 × 난이도 게이트)이 2020년 이전 8년 표본에서도 B0를 이기는가 (표본 밖 측정) | `TBD` (2026-12-14 01:0x) | 실행 전 (사전등록) | [results.md](experiments/C113_oos_pre2020/results.md) |
+| [C113](#c113) | 코어 규칙(w29 × 난이도 게이트)이 2020년 이전 8년 표본에서도 B0를 이기는가 (표본 밖 측정) | `5194a20` (2026-12-14 01:05) | 완료 (판별 불가) | [results.md](experiments/C113_oos_pre2020/results.md) |
 | [C112](#c112) | 코어 규칙의 성과가 신호일 종가 체결 가정에 얼마나 기대는가 (체결 시차 측정) | `8bf4771` (2026-12-14 00:41) | 완료 (취약) | [results.md](experiments/C112_exec_lag/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
@@ -5291,9 +5291,11 @@ N : 측정 1건(f 하나), 민감도 3칸(가격 원천 바이낸스만, 시작 
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `TBD`
-- `code_commit`: `TBD`
-- `data_hashes`: `TBD`
-- 시드 확인: `TBD`
-- 두 실행 `result.json` md5: `TBD`
+- 사전등록 커밋: `5194a20` (2026-12-14 01:05 KST)
+- `code_commit`: `TBD` (`experiments/C113_oos_pre2020/res.py`, `prep.py`)
+- `data_hashes` (실측 sha256): `btc_spot_bitstamp_1d` 8ddaf02cbf741c99db40e90b535380acf50412540da23b7fd6299cb2eb6a0da6, `btcusd_coinbase_1d` 6fcb490bdf1287e89519a5dcee202d1a02c3a5799e115408d9c924b50ac5adb1, `btc_difficulty_blockchain` 0782334da7da980f886a31de90ff1ca024694ea9d1edc004516c066de9ef9352. 창 끝 날짜는 파일 실측 2019-12-31(판정 창), 자료는 2026-12-12 까지 있다.
+- 시드 확인(사전등록과 양방향 일치): 20261214, 20일 블록 5,000회
+- 두 실행 `result.json` md5 `79a871bbab056b6bf0d770e3b777e606` 동일
+- `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1. 순수 pandas 계산, LLM 미사용
+- 사후 정정 1건: §3 의 p 정의가 두 갈래로 읽혀 p_boot(짝지은 재표본에서 f ≤ 0 비율)와 p_null(평균 제거 귀무에서 f 이상 비율)을 둘 다 적었다(0.4871 / 0.8736). 둘 다 .05 를 넘어 판정에 영향이 없다.
 - `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1. 순수 pandas 계산, LLM 미사용
