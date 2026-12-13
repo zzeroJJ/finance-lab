@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e562_mask_nextday](#e562_mask_nextday) | A9 9마스크 마스크일 프리미엄은 마스크 다음 관측일로 이월되는가 | `PENDING` (2026-12-14 07:30) | 진행 | [results.md](experiments/e562_mask_nextday/results.md) |
+| [e562_mask_nextday](#e562_mask_nextday) | A9 9마스크 마스크일 프리미엄은 마스크 다음 관측일로 이월되는가 | `94e64d4` (2026-12-14 07:30) | 완료 (규칙 2 하루짜리, 이월 없음: f +0.2850bp, MDE 7.4551 ≤ δ\* 8.00, p .9220, 반쪽 +6.6612/−5.7331) | [results.md](experiments/e562_mask_nextday/results.md) |
 | [e561_mask_gap_split](#e561_mask_gap_split) | A9 9마스크 마스크일 프리미엄은 시가 갭과 장중 중 어디에 실리는가 | `9b9aa82` (2026-12-14 07:10) | 완료 (규칙 2 고른 분배: f +0.1516bp, MDE 4.6942 ≤ δ\* 10.00, p .9315, 갭 +5.9750 대 장중 +6.1266) | [results.md](experiments/e561_mask_gap_split/results.md) |
 | [e560_mask_vol](#e560_mask_vol) | A9 9마스크 마스크일 프리미엄이 직전 21거래일 실현변동성 분위를 맞춰도 남는가 | `78994e1` (2026-12-14 06:48) | 완료 (규칙 1 변동성 통제 후에도 남음: f +12.1016bp, MDE 4.7253 ≤ δ\* 5.00, p <.0005, 반쪽 +15.2300/+9.0630) | [results.md](experiments/e560_mask_vol/results.md) |
 | [e559_fomc_presession_gap](#e559_fomc_presession_gap) | FOMC 결정일 당일 세션(발표 전)의 시가 갭이 그 밖의 날보다 큰가 | `ec383d5` (2026-12-14 06:22) | 완료 (규칙 1 발표 전 갭 있음: f +5.0393bp, MDE 3.0676 ≤ δ\* 4.00, p <.0005, 반쪽 +3.9996/+6.0756) | [results.md](experiments/e559_fomc_presession_gap/results.md) |
@@ -16020,12 +16020,12 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `PENDING` (2026-12-14 07:30 KST, 결과 계산 전)
-- `code_commit`: driver.py sha256 `832c4d18f2197d92c3a23c93b44ae946dbf98a76eaa1baad5384ded9f59fae51`
+- 사전등록 커밋: `94e64d4` (2026-12-14 07:30 KST, 결과 계산 전)
+- `code_commit`: driver.py sha256 `832c4d18f2197d92c3a23c93b44ae946dbf98a76eaa1baad5384ded9f59fae51` (실행 판본), `1d2b12f8342be94bf686058228aeab1bda2d4ec93805f97ba98ae582fe9648c2` (DELTA 표시 상수 8.00 수정 뒤, 같은 커밋)
 - `data_hashes`: `sp500_yahoo_1d` `f682bf06d886cd1f…` (e560과 같은 판본), `fomc_dates_1936_2026_20261119`, `dff_fred_1d`, `tb3ms` 변경 없음
 - 시드 확인: 부트 562001·순열 562002, 코드 상수와 같다.
 - `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python`, pandas 3.1.1·numpy 2.4.6, 엔진은 e458 driver 경유(e560 모듈 구조 재사용). LLM 없음
-- 실행: 대기. power → main → sens → permask → selftest 순.
+- 실행: 2026-12-14 07:33 KST. power → main → sens → permask → selftest 순. 사전등록 커밋 뒤 점값 첫 열람은 main.
 - 검정력: 행 24,798·N일 3,081(12.4244%)·보통일 15,123·cell 55(30행 미만 3)·SD 130.8085, SE_부트 2.6625, MDE80 7.4551 → δ\* 8.00 잠금(§4 접는 범위 미발동).
-- 판정: 대기.
-- 과정: 대기.
+- 판정: **규칙 2 (하루짜리, 이월 없음).** f **+0.2850bp/일**, SE 2.6625, **MDE 7.4551 ≤ δ\* 8.00**, p_boot .9220·p_null .9095·p_main .9220, 95% [−4.8018,+5.6163], 반쪽(1977-01-01) **+6.6612(1,496일)/−5.7331(1,585일)**. 판정 밖: 원자료 N일 −1.6159 대 보통일 −2.1484bp, 민감도 9판 −2.5607~+0.5024, 마스크별 N 셀 PH_PRE −9.67(394) ~ SANTA +10.41(28).
+- 과정: 사전등록 뒤 코드 수정 1건(driver 상단 DELTA 상수 5.00 잔존으로 출력 delta_star 5.0, 판정은 사전등록 8.00, 상수만 고쳐 재실행해 f·SE·MDE·p 비트 동일 확인). 자기검정 9/11(실패 (b) cell 더미 WLS 계수 +0.3996 대 f +0.2850은 통제 정의 차이, (g) 순열 중앙값 +0.2043 > 허용폭 0.0570). 등급 변경 0, 새 후보 0, 후보 47건 그대로.
