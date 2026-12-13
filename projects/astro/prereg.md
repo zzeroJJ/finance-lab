@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e541_holiday_eve_yields](#e541_holiday_eve_yields) | 휴장 전일에 미국 10년 금리 변화율이 내려가는가 | `TBD` (2026-12-14 01:40) | 진행 중 | TBD |
+| [e541_holiday_eve_yields](#e541_holiday_eve_yields) | 휴장 전일에 미국 10년 금리 변화율이 내려가는가 | `c9ab13c` (2026-12-14 01:40) | 완료 (규칙 없음·실행 전 폐기: MDE 0.6516 > δ* 0.50, eve 718일) | [results.md](experiments/e541_holiday_eve_yields/results.md) |
 | [e540_bigdrop_panel](#e540_bigdrop_panel) | 대폭락(−5% 이하) 다음 날 반등이 비미국 15지수 패널에도 있는가 | `926c86a` (2026-12-14 01:52) | 완료 (규칙 4 판별 불가·검정력 부족: f +63.0045bp, MDE 40.9833 > δ* 40.00, 반쪽 +22.14/+100.96) | [results.md](experiments/e540_bigdrop_panel/results.md) |
 | [e539_me_yields_panel](#e539_me_yields_panel) | 월말 마지막 관측일 하루에 미국 2년·30년 국채 금리가 내리는가 | `e3a47b1` (2026-12-14 01:20) | 완료 (규칙 1 금리도 내린다: f −1.2653bp, MDE 0.7248 ≤ δ* 1.00, p <.0005, 반쪽 −1.0864/−1.4321) | [results.md](experiments/e539_me_yields_panel/results.md) |
 | [e538_tom_yields](#e538_tom_yields) | TOM(월말·월초 3관측일)에 미국 10년 국채 금리가 내리는가 | `fa32c94` (2026-12-14 00:55) | 완료 (규칙 2 금리에는 없음: f −0.2730bp, MDE 0.3735 ≤ δ* 0.50, p .0735, 반쪽 −0.4469/−0.1045) | [results.md](experiments/e538_tom_yields/results.md) |
@@ -14131,8 +14131,8 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `TBD`
-- `data_hashes`: `fred_dgs10` sha256 앞 12자 `TBD`
+- 사전등록 커밋: `c9ab13c` (2026-12-14 01:40 KST, 결과 계산 전 푸시)
+- `data_hashes`: `fred_dgs10` sha256 앞 12자 `fdb087458a0b` (16,920관측, 1962-01-02~2026-12-10)
 - `env`: Debian trixie, Python 3.11, numpy·pandas. LLM 미사용
-- 검정력: TBD
-- 판정: TBD
+- 검정력: 행 **16,219**, eve **718**(4.4269%), SD 5.6674/eve 6.1405/그 밖 5.6442bp/일, SE_부트 **0.2327**, **MDE80 0.6516 > δ\* 0.50**. §6 첫 조항 발동으로 `main`·`sens`·`selftest`를 돌리지 않았다(셋 다 f를 계산한다).
+- 판정: **규칙 없음 — 실행 전 폐기(검정력 부족).** f 미계산. 마스크 감사(`mask_audit.py`): eve 718 중 결측 평일 1일 713·2일 5, eve 아닌 행 결측 0 아니면 4일 이상 0. S&P 달력 eve 590과 겹침 549(채권장 전용 휴장 169·NYSE 1968년 수요일 휴장 41)라 §4 자기검정 5번의 ±10%는 계기 설정이 틀렸다. δ* 0.50을 가리려면 eve 1,219일이 필요하다. 등급 변경 0, 새 후보 0, 후보 47건 그대로. 창 끝 2026-12-10(금리), 같은 구간 S&P500 사고보유 10,699.648%·CAGR 7.4926%/년·MDD −56.7754%(창 끝 2026-10-22).
