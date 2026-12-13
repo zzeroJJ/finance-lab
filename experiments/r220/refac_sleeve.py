@@ -16,7 +16,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+ROOT = os.path.dirname(os.path.dirname(HERE))  # experiments/r220 -> repo root
 RAW = os.path.join(ROOT, "data", "raw")
 OUT = HERE
 sys.path.insert(0, os.path.join(ROOT, "projects", "recession", "code"))
@@ -250,7 +250,7 @@ def main():
     out["selfcheck"]["calendar_tail"] = [P.ym(months[-1])]
     out["selfcheck"]["calendar_consecutive"] = bool(
         all(months[i + 1] - months[i] == 1 for i in range(len(months) - 1)))
-    out["selfcheck"]["calendar_1926_out"] = [P.ym(192611), P.ym(192612)]
+    out["selfcheck"]["calendar_1926_out"] = [P.ym(1926 * 12 + 11), P.ym(1926 * 12 + 12)]
     out["selfcheck"]["b0_sr_ex"] = float(sr_ex(e0))
     out["selfcheck"]["b0_cagr"] = float(P.cagr(rp0))
     out["selfcheck"]["b0_mdd"] = float(P.mdd(rp0))
