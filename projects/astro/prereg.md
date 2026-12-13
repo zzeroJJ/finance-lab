@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e566_mask_month](#e566_mask_month) | A9 9마스크 마스크일 프리미엄이 계절 월 구성을 맞춰도 남는가 | `<PREREG>` (2026-12-14 08:20) | 진행 중 | TBD |
+| [e566_mask_month](#e566_mask_month) | A9 9마스크 마스크일 프리미엄이 계절 월 구성을 맞춰도 남는가 | `1a8f4de` (2026-12-14 08:20) | 완료 (규칙 1 월 통제 후에도 남음: f +12.3391bp, MDE 4.8572 ≤ δ\* 8.00, p <.0005, 반쪽 +15.3664/+9.3950) | [results.md](experiments/e566_mask_month/results.md) |
 | [e565_overlap_additivity_resid](#e565_overlap_additivity_resid) | A9 겹침 프리미엄은 마스크 구성으로 설명되는가 | `19c4d06` (2026-12-14 07:50) | 완료 (규칙 2 구성으로 설명: f +5.9473bp/일, MDE 14.6672 ≤ δ\* 15.00, p .3104, 반쪽 +6.9917/+2.3283) | [results.md](experiments/e565_overlap_additivity_resid/results.md) |
 | [e564_mask_overlap](#e564_mask_overlap) | A9 9마스크 마스크일 프리미엄은 겹친 마스크 수에 비례하는가 | `ce8d3ca` (2026-12-14 07:33) | 완료 (규칙 1 비례·가산성: f +12.5712bp/마스크, MDE 6.7571 ≤ δ\* 8.00, p <.0005, 반쪽 +21.9053/+4.2999) | [results.md](experiments/e564_mask_overlap/results.md) |
 | [e563_mask_prevday](#e563_mask_prevday) | A9 9마스크 마스크일 프리미엄은 마스크 시작 하루 앞 관측일로 앞당겨 실리는가 | `7f012b6` (2026-12-14 07:22) | 완료 (규칙 2 없음, 마스크일 안에서만 실림: f −2.7632bp, MDE 7.8063 ≤ δ\* 8.00, p .3175, 반쪽 +0.5522/−5.8924) | [results.md](experiments/e563_mask_prevday/results.md) |
@@ -16394,4 +16394,11 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 실행 전. 실행 뒤에만 이 절을 채운다.
+- 코드: `code_commit` driver.py sha256 `52a387317bfe55613caa65aa5d8809ce1f05edb726f2673b11b00e6effdcb0d9` (사전등록 뒤 수정 3건 반영, 판정 불변 — results §7)
+- `data_hashes`: `sp500_yahoo_1d` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b` (e560~e565와 같은 판본), `fomc_dates_1936_2026_20261119`, `dff_fred_1d`, `tb3ms` 변경 없음
+- 시드 확인: 부트 566001·순열 566002, 코드 상수와 같다.
+- `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python`, pandas 3.1.1·numpy 2.4.6, 엔진은 e560 driver 경유. LLM 없음
+- 실행: 2026-12-14 08:30 KST. power → main → selftest → sens → permask 순. 사전등록 커밋 뒤 점값 첫 열람은 main.
+- 검정력: 행 24,819·mask 6,598(26.58%)·cell 132(30행 미만 2)·SD_r 119.0814, SE_부트 1.7047(수정 전 판 1.7874), MDE80 4.7732(수정 전 5.0048) → δ\* 8.00 잠금 유지(§4 접는 범위 미발동).
+- 판정: **규칙 1 (월 통제 후에도 남음).** f **+12.3391bp/일**, SE 1.7347, **MDE 4.8572 ≤ δ\* 8.00**, p_boot 0/2,000·p_null 0/2,000·p_main <.0005, 95% [+8.9488,+15.7905], 반쪽(1977-01-01) **+15.3664**(3,253일)/**+9.3950**(3,345일). e560 변동성 통제 +12.1016 대비 +0.2375. 판정 밖: 월별 잔차 +6.61(11월)~+18.18(7월) 전부 양수, 12월 마스크 비중 13.76%, 민감도 6판 +9.7426(1960~)~+12.3615(월만), 마스크별 PH_PRE +24.56 ~ FOMC +5.31. 창 끝 2026-10-22 B&H 433.9428배·CAGR 6.3602%·MDD −86.1896%.
+- 과정: 사전등록 뒤 코드 수정 3건(부트스트랩 부분표본 누락·MIN_CELL 기본 인자·selftest 키), f·판정·문턱 불변. 자기검정 10/10. 등급 변경 0, 새 후보 0, 후보 47건 그대로, A9 구성 관문(직전 수익·요일·변동성·계절 월) 닫음. 결과 experiments/e566_mask_month/results.md.

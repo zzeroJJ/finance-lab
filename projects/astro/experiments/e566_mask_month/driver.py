@@ -67,11 +67,12 @@ def build(use_decade=True, since=None, use_rf=True):
                 mask_all=int(U.sum()), core=dict(r_all=r, rfb=rfb))
 
 
-def ctrl_of(F, is_mask, min_cell=MIN_CELL):
+def ctrl_of(F, is_mask, min_cell=None):
+    min_cell = MIN_CELL if min_cell is None else min_cell
     return control_means(F["y"], F["q"], F["cell"], is_mask, F["nq_"], F["n_dec"], min_cell)
 
 
-def residuals(F, min_cell=MIN_CELL):
+def residuals(F, min_cell=None):
     ctrl, cnt_nm, ok = ctrl_of(F, F["U"], min_cell)
     return F["y"] - ctrl[F["cell"]], ctrl, cnt_nm, ok
 
@@ -80,12 +81,19 @@ def stat(F, is_mask):
     return stat_raw(F["y"], F["q"], F["cell"], is_mask, F["nq_"], F["n_dec"])
 
 
+def stat_sub(F, idx, is_mask=None):
+    """부분표본 idx 위에서 f를 다시 센다(부트스트랩용)."""
+    m = F["U"] if is_mask is None else is_mask
+    return stat_raw(F["y"][idx], F["q"][idx], F["cell"][idx], m[idx],
+                    F["nq_"], F["n_dec"])
+
+
 def _se(F, block=BLOCK, seed=SEED_B, b=B):
     U = F["U"]
     r, _, _, _ = residuals(F)
     f = float(r[U].mean())
     rng = np.random.default_rng(seed)
-    fs = np.array([stat(F, U[idx]) for idx in blocks_idx(rng, len(F["y"]), block=block, b=b)])
+    fs = np.array([stat_sub(F, idx) for idx in blocks_idx(rng, len(F["y"]), block=block, b=b)])
     return f, float(np.nanstd(fs, ddof=1)), fs
 
 
@@ -194,6 +202,7 @@ def selftest():
         err = max(err, abs(ctrl[c] - y[sel].mean()))
     out["a_cell_mean_err"] = float(err)
     a_ok = bool((~ok).sum() > 0 or err < 1e-9)
+    out["a_ok"] = a_ok
     r, _, _, _ = residuals(F)
     f = float(r[U].mean())
     ncell = F["nq_"] * F["n_dec"]
@@ -208,8 +217,8 @@ def selftest():
     out["c_inject_delta"] = float(stat_raw(y2, F["q"], cell, U, F["nq_"], F["n_dec"]) - f)
     rng = np.random.default_rng(SEED_B)
     idxs = blocks_idx(rng, n, b=50)
-    s1 = np.array([stat(F, U[i]) for i in idxs])
-    s2 = np.array([stat(F, U[i]) for i in idxs])
+    s1 = np.array([stat_sub(F, i) for i in idxs])
+    s2 = np.array([stat_sub(F, i) for i in idxs])
     out["d_bit_identical"] = bool(np.array_equal(s1, s2))
     out["d_se50"] = float(np.nanstd(s1, ddof=1))
     dates, r0, m0, rfb, sha_sp, miss = E.build()
