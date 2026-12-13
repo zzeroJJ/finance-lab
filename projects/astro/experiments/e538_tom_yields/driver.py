@@ -56,16 +56,16 @@ def f_stat(y, flag):
     return float(y[a].mean() - y[b].mean())
 
 
-def boot(y, Bn=B, seed=SEED_B, block=BLOCK):
+def boot(y, flag, Bn=B, seed=SEED_B, block=BLOCK):
+    """날짜(관측) 단위 21관측 이동 블록으로 (y, flag)를 함께 리샘플해 f*를 만든다."""
     rng = np.random.default_rng(seed)
     n = y.size
     nb = int(np.ceil(n / block))
+    idx = ((rng.integers(0, n, (Bn, nb))[:, :, None] + np.arange(block)[None, None, :]) % n)
     out = np.empty(Bn)
     for i in range(Bn):
-        st = rng.integers(0, n, nb)
-        ii = ((st[:, None] + np.arange(block)[None, :]) % n).ravel()[:n]
-        yy = y[ii]
-        out[i] = np.nanmean(yy) if False else _mean_ok(yy)
+        ii = idx[i].ravel()[:n]
+        out[i] = f_stat(y[ii], flag[ii])
     return out
 
 
@@ -104,8 +104,7 @@ def halves(dates, y, flag, split=SPLIT):
 def hac_se(y, flag, L=BLOCK):
     ok = np.isfinite(y)
     x = np.zeros(y.size)
-    x[flag & ok] = 1.0
-    x[~flag & ok] = -1.0
+    x[flag & ok] = 1.0          # 0/1 더미: 계수가 곧 f
     Z = np.column_stack([np.ones(ok.sum()), x[ok]])
     yy = y[ok]
     beta, *_ = np.linalg.lstsq(Z, yy, rcond=None)
@@ -122,7 +121,7 @@ def hac_se(y, flag, L=BLOCK):
 
 def power():
     dates, y, flag, ok = load()
-    bd = boot(y)
+    bd = boot(y, flag)
     se = float(np.nanstd(bd, ddof=1))
     out = dict(rows=int(y.size), n_tom=int((flag & ok).sum()), n_non=int((~flag & ok).sum()),
                pct_tom=round(100.0 * (flag & ok).sum() / ok.sum(), 4),
@@ -138,7 +137,7 @@ def power():
 def main():
     dates, y, flag, ok = load()
     f = f_stat(y, flag)
-    bd = boot(y)
+    bd = boot(y, flag)
     nd = p_null(y, flag)
     pb, pn = p_boot(bd, f), p_two(nd, f)
     se = float(np.nanstd(bd, ddof=1))
@@ -195,20 +194,20 @@ def selftest():
     f = f_stat(y, flag)
     tot = (flag & ok).sum() + (~flag & ok).sum()
     chk = []
-    chk.append(("cells_disjoint", bool(((flag & ok) & (~flag & ok)).sum() == 0)))
-    chk.append(("cells_cover", bool(tot == ok.sum())))
+    chk.append(["cells_disjoint", bool(((flag & ok) & (~flag & ok)).sum() == 0)])
+    chk.append(["cells_cover", bool(tot == ok.sum())])
     v = float(y[flag & ok].sum() / 1.0)
     brute = (y[flag & ok].sum() / (flag & ok).sum()) - (y[~flag & ok].sum() / (~flag & ok).sum())
-    chk.append(("mean_identity", abs(f - brute) < 1e-9))
+    chk.append(["mean_identity", bool(abs(f - brute) < 1e-9)])
     by_year = pd.Series(flag & ok).groupby(pd.Series(dates).dt.year).sum()
-    chk.append(("tom_per_year_range", f"{int(by_year.min())}~{int(by_year.max())}"))
+    chk.append(["tom_per_year_range", f"{int(by_year.min())}~{int(by_year.max())}"])
     rng = np.random.default_rng(SEED_T)
     hit = 0
     for _ in range(200):
         fi = np.zeros(y.size, bool)
         fi[rng.permutation(y.size)[:int((flag & ok).sum())]] = True
         hit += abs(f_stat(y, fi)) >= abs(f)
-    chk.append(("placebo_hit_rate", round(hit / 200.0, 4)))
+    chk.append(["placebo_hit_rate", round(hit / 200.0, 4)])
     print(json.dumps(chk, ensure_ascii=False, indent=1))
 
 
