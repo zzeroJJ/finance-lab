@@ -5147,7 +5147,7 @@ N : 측정 1건(f 하나), 민감도 2칸(상위 5일·상위 20일 몫, Holm �
 ### 8. 실행 기록 칸
 
 - 사전등록 커밋: `57c2208` (2026-12-14 00:1x KST)
-- `code_commit`: (다음 커밋에서 채운다)
+- `code_commit`: `487e6ad` (`projects/coin/experiments/C111_sleeve_robust/res.py`, 리베이스 뒤 해시)
 - `data_hashes` (`manifest.yaml`과 일치): `um_perp_klines_c004` e5a4065b65f675676dd9d36e091041e065c09a8db238c2eb747b183f3e4ad9dd (트리 해시, 파일 1,040개), `um_funding_c004` acaa7597838ac37a0e20a3772b33984016b8b4f3810f44e59fd559eeef9d55b2 (트리 해시, 파일 971개), `btc_difficulty_blockchain` 0782334da7da980f886a31de90ff1ca024694ea9d1edc004516c066de9ef9352
 - 시드 확인(사전등록과 양방향 일치): 20261214
 - `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1, numpy 2.4.x. 순수 pandas 계산, LLM 미사용
