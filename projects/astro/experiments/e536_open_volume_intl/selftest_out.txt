@@ -1,0 +1,49 @@
+{
+ "a_hand_calc": {
+  "f": -3.7894736842,
+  "hand": -3.7894736842,
+  "ok": true
+ },
+ "h_ols": {
+  "f": -3.7894736842,
+  "ols": -3.7894736842,
+  "ok": true
+ },
+ "b_whitenoise": {
+  "share": 1.0,
+  "ok": true
+ },
+ "c_inject": {
+  "base": 8.224682,
+  "inj": 18.224682,
+  "diff": 10.0,
+  "ok": true
+ },
+ "d_determinism": {
+  "ok": true
+ },
+ "e_structure": {
+  "mask_days": 2640,
+  "violations": 0,
+  "ok": true
+ },
+ "f_share": {
+  "share": 0.0334,
+  "ok": true
+ },
+ "g_placebo": {
+  "median": 0.0189,
+  "SD": 0.8746,
+  "ok": true
+ },
+ "i_halves": {
+  "n1": 24858,
+  "n2": 54186,
+  "total": 79044,
+  "ok": true
+ },
+ "j_zero": {
+  "rows_with_y0": 177
+ }
+}
+ALL_OK True
