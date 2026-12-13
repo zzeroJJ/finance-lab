@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e551_fomc_intraday_intl](#e551_fomc_intraday_intl) | FOMC 결정 뒤 그 시장의 첫 세션 장중 수익이 그 밖의 날보다 큰가 | (이 커밋) (2026-12-14 05:20) | 진행 | [driver](experiments/e551_fomc_intraday_intl/driver.py) |
+| [e551_fomc_intraday_intl](#e551_fomc_intraday_intl) | FOMC 결정 뒤 그 시장의 첫 세션 장중 수익이 그 밖의 날보다 큰가 | `585f164` (2026-12-14 05:20) | 완료 (규칙 1 장중 수익 있음: f +15.3770bp, MDE 4.7057 ≤ δ* 6.00, p <.0005, 반쪽 +17.5789/+13.2429) | [results.md](experiments/e551_fomc_intraday_intl/results.md) |
 | [e550_open_intraday_next](#e550_open_intraday_next) | 휴장 직후 첫 세션의 장중 우위는 다음 세션까지 이어지는가 | `8f69cf6` (2026-12-14 04:05) | 완료 (규칙 2 하루짜리: f +0.3244bp, MDE 4.8802 ≤ δ* 5.00, p .8570, 반쪽 −0.8642/+1.4711) | [results.md](experiments/e550_open_intraday_next/results.md) |
 | [e549_us_catchup_intl](#e549_us_catchup_intl) | 휴장 직후 첫 세션의 장중 수익은 휴장 중 미국장 이동의 따라잡기인가 | `bb55ac5` (2026-12-14 04:20) | 완료 (규칙 1 따라잡기로 설명되지 않음: f +7.6171bp, b 0.0489, MDE 5.4539 ≤ δ* 6.00, p <.0005, 반쪽 +11.9145/+3.3609) | [results.md](experiments/e549_us_catchup_intl/results.md) |
 | [e548_open_intraday_intl](#e548_open_intraday_intl) | 휴장 직후 첫 세션의 장중 수익이 그 밖의 날보다 큰가 | `d68c22b` (2026-12-14 03:20) | 완료 (규칙 1 장중 수익 있음: f +8.0636bp, MDE 5.6509 ≤ δ* 6.00, p <.0005, 반쪽 +12.7057/+3.5856) | [results.md](experiments/e548_open_intraday_intl/results.md) |
@@ -14992,4 +14992,7 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 실행: 2026-12-14 05:2x KST. power → main → selftest 순. 사전등록 커밋 뒤 점값 첫 열람.
+- 실행: 2026-12-14 05:25 KST. `driver.py` sha256 `f34a664ba27582e3…`. power → main → selftest 순. 사전등록 커밋 뒤 점값 첫 열람.
+- 검정력: 행 137,458·mask 4,395(3.1973%)·SD 1.1400, SE_iid 1.6495bp, SE_부트500 1.6740bp, MDE80 4.6872bp → δ* 6.00bp 잠금(§3). main에서 SE 1.6806·MDE 4.7057.
+- 판정: **규칙 1 (장중 수익 있음).** f **+15.3770bp**, SE 1.6806, **MDE 4.7057 ≤ δ\* 6.00**, p_boot 0/2,000·p_null 0/2,000·p_main **<.0005**, 95% [+11.9745,+18.5250], 반쪽 **+17.5789/+13.2429**, 15/15 시장 양수(bvsp +41.15 ~ twii +6.02), 원자료 mask +0.1357% 대 그 밖 −0.0181%. 판정 밖: 둘째 관측일 **−0.6550**, 아시아 +12.4635·유럽 +14.8963, 2000~ +17.6464·2010~ **+4.9427**, 연말제외 +16.0917, 균등 +15.5043, 연도SD +12.2004, 요일 통제 +14.4291·시장×요일 통제 +14.4940, S&P 참조 +17.0653(1998년 전 +18.6919·이후 +16.0266). 자기검정 10/11(실패 (h) 셀 최소 2행 ks11 1996-12).
+- 과정: 사전등록 뒤 코드 수정 0건. 셸 인터프리터를 `/home/rakazo/venv/bin/python`으로 썼다(AGENTS.md §환경). 결과 experiments/e551_fomc_intraday_intl/results.md.
