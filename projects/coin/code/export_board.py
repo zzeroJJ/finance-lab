@@ -169,13 +169,15 @@ def _spot_returns(raw, fname):
     return d['close'].astype(float).sort_index().pct_change()
 
 
-def _cash_returns(raw, alt=None):
+def _cash_returns(raw, alt=None, asof=None, cap=7):
     """measure.py cash_series 와 같은 식. DTB3 는 연율이라 365 로 나눈다.
 
     재무부 CSV(cash_DTB3.csv)는 fetch.py 의 sync_dtb3 하나로만 늘어나서, 재무부가
     응답하지 않은 날은 현금 이자가 하루 이틀 낡는다. alt(FRED DTB3 추출)가 있으면
     뒤에 빈 날만 그 계열로 채운다. 같은 계열인지 겹치는 날 값을 그대로 비교해
-    확인하고(1e-9), 하나라도 다르면 채우지 않는다.
+    확인하고(1e-9), 하나라도 다르면 채우지 않는다. asof 를 주면 마지막 관측을 그날까지
+    carry 하되 cap(기본 7일)을 넘으면 끊는다. ffill 은 이미 채운 날을 다시 쓰지 않으므로
+    과거 행은 그대로다.
     """
     d = pd.read_csv(raw / 'cash_DTB3.csv')
     d.columns = ['date', 'dtb3']
@@ -198,7 +200,20 @@ def _cash_returns(raw, alt=None):
                 t = pd.concat([t, add])
             else:
                 print(f'  B1 현금 계열 {t.index.max().date()} (보충할 날 없음)')
-    t = t.reindex(pd.date_range(t.index.min(), t.index.max(), freq='D')).ffill()
+    # 끝을 보드 asof 까지 늘려 마지막 관측을 carry 한다(2026-12-13). 재무부 고시가
+    # 토·일에는 없으므로 잘라 두면 곡선이 금요일에서 끊긴다. 실제로 12-11(금) 관측 뒤
+    # 12-12(토)가 빈칸으로 나갔다. 이미 채워진 날의 값은 ffill 이 다시 쓰지 않으므로
+    # 과거 3,406행은 그대로다(대조 최대차 0.0). 무응답이 길어질 때 낡은 금리를 영원히
+    # 굴리지 않도록 cap(기본 7일)까지만 늘리고, 넘으면 끊고 인쇄한다.
+    last = t.index.max()
+    end = last
+    if asof is not None:
+        want = min(pd.Timestamp(asof), last + pd.Timedelta(days=cap))
+        if pd.Timestamp(asof) > last + pd.Timedelta(days=cap):
+            print(f'  B1 현금 계열 {last.date()} 에서 끊는다: 보드 asof {pd.Timestamp(asof).date()} 가 '
+                  f'carry 상한 {cap}일을 넘는다')
+        end = max(last, want)
+    t = t.reindex(pd.date_range(t.index.min(), end, freq='D')).ffill()
     return t / 365.0
 
 
@@ -266,10 +281,13 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None, allow_reanchor=False):
     if pp.is_file():
         prev = pd.read_csv(pp, index_col=0, parse_dates=True)
 
-    rets = {'B0': _spot_returns(raw, 'spot_btcusdt_binance_1d.csv'),
-            'B2': _spot_returns(raw, 'spot_ethusdt_binance_1d.csv'),
-            'B1': _cash_returns(raw, cash_alt),
-            'R0131': _r0131_returns(raw)}
+    r_b0 = _spot_returns(raw, 'spot_btcusdt_binance_1d.csv')
+    r_b2 = _spot_returns(raw, 'spot_ethusdt_binance_1d.csv')
+    r_r0 = _r0131_returns(raw)
+    # 현금 계열은 관측일에만 값이 있으므로 보드 asof(다른 계열의 원자료 끝)까지 carry 한다.
+    asof = max(s.index[-1] for s in (r_b0, r_b2, r_r0) if len(s))
+    rets = {'B0': r_b0, 'B2': r_b2, 'B1': _cash_returns(raw, cash_alt, asof=asof),
+            'R0131': r_r0}
     out = eq.copy()
     ext_cols = {}
     for name in ('B0', 'B1', 'B2', 'R0131'):
