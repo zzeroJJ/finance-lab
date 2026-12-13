@@ -1,0 +1,60 @@
+{
+ "a_hand_calc": {
+  "f": -0.77272727,
+  "ols": -0.77272727,
+  "ok": true
+ },
+ "b_indep": {
+  "f": 0.13785523,
+  "within": 0.13785523,
+  "ok": true
+ },
+ "c_inject": {
+  "base": 0.137855,
+  "inj": 10.137855,
+  "diff": 10.0,
+  "ok": true
+ },
+ "d_determinism": {
+  "ok": true
+ },
+ "e_structure": {
+  "mask_days": 4016,
+  "violations": 0,
+  "missed": 0,
+  "ok": true
+ },
+ "f_share": {
+  "share": 0.0311,
+  "ok": true
+ },
+ "g_placebo": {
+  "median": -0.08006,
+  "SD": 1.664585,
+  "ok": true
+ },
+ "h_cells": {
+  "cells": 525,
+  "min": 2,
+  "median": 251,
+  "ok": false
+ },
+ "i_halves": {
+  "n1": 63262,
+  "n2": 65901,
+  "total": 129163,
+  "ok": true
+ },
+ "j_y": {
+  "nan": 0,
+  "p999": 5.494,
+  "ok": true
+ },
+ "k_decisions": {
+  "n": 377,
+  "first": "1980-01-09",
+  "last": "2026-09-16",
+  "ok": true
+ },
+ "ALL_OK": false
+}

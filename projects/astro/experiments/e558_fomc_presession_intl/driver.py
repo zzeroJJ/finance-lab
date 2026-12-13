@@ -64,9 +64,9 @@ def _mask_from_decisions(d, dec, mode="day"):
         if 0 <= j < n and j >= 1:
             m[j] = True
     if mode == "next_strict":
-        sd = set(int(x) for x in dec)
+        same = np.isin(d, dec)
         for i in np.where(m)[0]:
-            if int(d[i]) in sd:
+            if same[i]:
                 m[i] = False
                 if i + 1 < n:
                     m[i + 1] = True
@@ -362,18 +362,14 @@ def selftest():
     res["d_determinism"] = dict(ok=bool(np.array_equal(r1, r2)))
     # (e) 마스크 구조: 마스크 행의 날짜는 모두 FOMC 결정일이고, 결정일이 아닌 행에는 마스크가 없다.
     dec = decisions()
-    dset = set(int(x) for x in dec)
     bad = tot = nondec = 0
     for sym in keep:
         dd, yy, mm, gg = load_panel_market(sym, "day", dec)
         m_ = ~np.isnan(yy)
         tot += int((mm & m_).sum())
-        for i in np.where(mm & m_)[0]:
-            if int(dd[i]) not in dset:
-                bad += 1
-        for i in np.where(m_ & ~mm)[0]:
-            if int(dd[i]) in dset:
-                nondec += 1
+        dhit = np.isin(dd, dec)
+        bad += int((mm & m_ & ~dhit).sum())
+        nondec += int((m_ & ~mm & dhit).sum())
     res["e_structure"] = dict(mask_days=tot, violations=bad, missed=nondec,
                               ok=bool(bad == 0 and nondec == 0))
     sh = float(dfi["mask"].mean())

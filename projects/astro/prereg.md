@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e558_fomc_presession_intl](#e558_fomc_presession_intl) | FOMC 결정 발표 전 그 시장의 마지막 세션(결정일 당일) 장중 수익이 그 밖의 날보다 큰가 | `(아래 커밋)` | 진행 | [results.md](experiments/e558_fomc_presession_intl/results.md) |
+| [e558_fomc_presession_intl](#e558_fomc_presession_intl) | FOMC 결정 발표 전 그 시장의 마지막 세션(결정일 당일) 장중 수익이 그 밖의 날보다 큰가 | `0678cd7` (2026-12-14 06:10) | 완료 (규칙 1 발표 전 장중 수익 있음: f +13.7855bp, MDE 4.5904 ≤ δ\* 6.00, p <.0005, 반쪽 +15.8460/+11.7318) | [results.md](experiments/e558_fomc_presession_intl/results.md) |
 | [e557_me_gap_intl](#e557_me_gap_intl) | 월말 마지막 관측일의 시가 갭이 그 밖의 날보다 큰가 | `786bb32` (2026-12-14 05:55) | 완료 (규칙 2 차이 없음: f +1.2167bp, MDE 2.2536 ≤ δ\* 4.00, p .1775, 반쪽 +4.7837/−2.1846) | [results.md](experiments/e557_me_gap_intl/results.md) |
 | [e556_fomc_range_intl](#e556_fomc_range_intl) | FOMC 결정 뒤 그 시장의 첫 세션의 일중 고저 범위가 그 밖의 날보다 넓은가 | `ebfb849` (2026-12-14 05:32) | 완료 (규칙 2 차이 없음: f −0.0429, MDE 0.0356 ≤ δ\* 0.1000, p .0010, 반쪽 −0.0707/−0.0188) | [results.md](experiments/e556_fomc_range_intl/results.md) |
 | [e555_lny_gap_split](#e555_lny_gap_split) | 음력설 연휴 직전 3거래일의 프리미엄은 시가 갭에 실리는가, 장중에 실리는가 | `1da672d` (2026-12-14 05:40) | 완료 (규칙 2 고른 분배: f +6.6016bp, MDE 7.8827 ≤ δ\* 10.00, p .0280, 반쪽 +16.9500/−2.9900) | [results.md](experiments/e555_lny_gap_split/results.md) |
@@ -15650,7 +15650,7 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 실행: (실행 뒤 채운다)
-- 검정력: (실행 뒤 채운다)
-- 판정: (실행 뒤 채운다)
-- 과정: (실행 뒤 채운다)
+- 실행: 2026-12-14 06:20 KST. `driver.py` power → main → selftest 순. 사전등록 커밋 `0678cd7` 뒤 점값 첫 열람.
+- 검정력: 행 129,163·mask 4,016(3.1092%)·SD_y 1.0501, SE_iid 0.015921, SE_부트500 0.015524, MDE80 0.04347 → δ\* 0.0600 잠금(§3). main에서 SE 0.0164·MDE 0.0459.
+- 판정: **규칙 1 (발표 전 장중 수익 있음).** f **+13.7855bp**, SE 0.0164, **MDE 4.5904 ≤ δ\* 6.00**, p_boot 0/2,000·p_null 0/2,000·p_main <.0005, 95% [+10.6503,+17.0808], 반쪽(2008-01-01) **+15.8460/+11.7318**, 14/14 시장 양수. 판정 밖: 발표 뒤 첫 세션 장중 −1.3393, 브라질 포함 +15.5462, 1994-02-04 이전 +2.7375·이후 +15.4995, 아시아 +12.2718·유럽 +15.1317, 2010~ +4.1643, S&P 당일 세션 +17.0653.
+- 과정: 사전등록 뒤 코드 수정 1건(`next_strict` 분기의 `int(datetime.date)` TypeError, 점값 출력 전 중단 → `np.isin`으로 고침). 자기검정 10/11(실패 (h) 셀 최소 2행: ks11 1996-12). 결과 experiments/e558_fomc_presession_intl/results.md.
