@@ -98,7 +98,7 @@
 | [C106](#c106) | 옵션 내재변동성이 높을 때 알트 슬리브 gross 를 줄이면 낙폭이 줄고 수익은 크게 줄지 않는가 (슬리브 위험 오버레이) | `015c911` | 완료 (미달) | [results.md](experiments/C106_sleeve_vix/results.md) |
 | [C107](#c107) | ETH 내재변동성이 BTC 대비 쌀 때 ETH/BTC 비중을 키우는가 (상대 변동성) | `c826c15` | 완료 (미달) | [results.md](experiments/C107_eth_btc_vol/results.md) |
 | [C108](#c108) | R0131 의 48.99% 가 소수 날짜와 시작점에 기대는가 (견고성 측정) | `a0eb5c1` | 완료 (취약) | [results.md](experiments/C108_robustness/results.md) |
-| [C109](#c109) | R0131 의 꼬리 10일은 BTC 자체의 꼬리인가, 꼬리 밖에서 코어가 B0 를 이기는가 (귀속 분해 측정) | `TBD` (2026-12-13 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C109_tail_attrib/results.md) |
+| [C109](#c109) | R0131 의 꼬리 10일은 BTC 자체의 꼬리인가, 꼬리 밖에서 코어가 B0 를 이기는가 (귀속 분해 측정) | `7e06019` (2026-12-13 23:52) | 완료 (판별 불가) | [results.md](experiments/C109_tail_attrib/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
