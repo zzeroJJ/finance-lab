@@ -150,6 +150,9 @@ def main():
     FAC = np.array([mm[m] for m in MON])
     W = w0[keep]
 
+    # 폭 0 = 청산 단독 계좌(r223 기준선). 자기검정 기준값.
+    rp0, e0, turn0 = arm(X, RF, FAC, W, 1.0, 0.0)
+
     grid = {}
     for w in (0.10, 0.20, 0.30, 0.40, 0.50):
         rp, e, turn = arm(X, RF, FAC, W, 1.0 - w, w)
@@ -211,14 +214,14 @@ def main():
     # 민감도
     sens = {}
     for c in (0.0, 0.25, 0.50):
-        e30, _ = arm(X, RF, FAC, W, 0.70, 0.30, cost=c)
-        e20, _ = arm(X, RF, FAC, W, 0.80, 0.20, cost=c)
-        e40, _ = arm(X, RF, FAC, W, 0.60, 0.40, cost=c)
+        _, e30, _ = arm(X, RF, FAC, W, 0.70, 0.30, cost=c)
+        _, e20, _ = arm(X, RF, FAC, W, 0.80, 0.20, cost=c)
+        _, e40, _ = arm(X, RF, FAC, W, 0.60, 0.40, cost=c)
         sens["cost%.2f" % c] = {"R1": sr_ex(e30) - sr_ex(e20), "R2": sr_ex(e40) - sr_ex(e30)}
     for ic in (0.0, 0.0015, 0.0100):
-        e30, _ = arm(X, RF, FAC, W, 0.70, 0.30, int_cost=ic)
-        e20, _ = arm(X, RF, FAC, W, 0.80, 0.20, int_cost=ic)
-        e40, _ = arm(X, RF, FAC, W, 0.60, 0.40, int_cost=ic)
+        _, e30, _ = arm(X, RF, FAC, W, 0.70, 0.30, int_cost=ic)
+        _, e20, _ = arm(X, RF, FAC, W, 0.80, 0.20, int_cost=ic)
+        _, e40, _ = arm(X, RF, FAC, W, 0.60, 0.40, int_cost=ic)
         sens["int%.2f%%" % (ic * 100)] = {"R1": sr_ex(e30) - sr_ex(e20),
                                           "R2": sr_ex(e40) - sr_ex(e30)}
     for y0 in (1950, 1990):
@@ -245,8 +248,11 @@ def main():
 
     # 자기검정
     out["selfcheck"]["identity_same_width"] = float(grid[0.30]["sr_ex"] - sr_ex(grid[0.30]["e"]))
-    out["selfcheck"]["width_zero_sr_ex"] = float(grid[0.10]["sr_ex"])
-    out["selfcheck"]["repro_r223_r1"] = float(grid[0.20]["sr_ex"] - sr_ex(grid[0.10]["e"]))
+    out["selfcheck"]["width_zero_sr_ex"] = float(sr_ex(e0))
+    out["selfcheck"]["width_zero_cagr"] = float(P.cagr(rp0))
+    out["selfcheck"]["width_zero_mdd"] = float(P.mdd(rp0))
+    out["selfcheck"]["repro_r223_r1"] = float(grid[0.20]["sr_ex"] - sr_ex(e0))
+    out["selfcheck"]["repro_r223_r1_gap"] = float(grid[0.20]["sr_ex"] - sr_ex(e0) - 0.0923)
     ones = np.ones(len(MON))
     _, e_bh, _ = arm(X, RF, FAC, ones, 1.0, 0.0)
     out["selfcheck"]["buyhold_sr_ex"] = float(sr_ex(e_bh))
