@@ -1,0 +1,271 @@
+"""r224: 팩터 슬리브 9단계(폭 축) — 모멘텀 슬리브 20→30→40% 확대의 증분.
+
+사전등록 projects/recession/prereg.md ## r224.
+r_t = (1-w)*x_t + w*(Mom_t+rf_t) - 0.001*|dw| - (0.005/12)*w
+f   = SR_ex(계좌 w) - SR_ex(계좌 w-0.10)
+판정: A 두 행 f>0, B p_boot<.025(Holm m=2), C 반쪽 둘 다>0, D MDE80<=0.10
+"""
+import hashlib
+import json
+import os
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RAW = os.path.join(ROOT, "data", "raw")
+OUT = HERE
+import sys
+
+sys.path.insert(0, os.path.join(ROOT, "projects", "recession", "code"))
+import projx as P  # noqa: E402
+
+COST = 0.10
+INT_COST = 0.005
+BLOCK = 120
+REPS = 2000
+Z80 = 2.8016
+DELTA = 0.10
+START = 1927 * 12 + 0
+ROWS = {
+    "R1": dict(wf=0.30, ref=0.20, seed=224100),
+    "R2": dict(wf=0.40, ref=0.30, seed=224110),
+}
+GRID = (0.10, 0.20, 0.30, 0.40, 0.50)
+
+
+def sr_ex(e):
+    s = e.std(ddof=1)
+    return float(np.sqrt(12.0) * e.mean() / s) if s else 0.0
+
+
+def ymd_key(d):
+    d = d.strip()
+    if "-" in d:
+        y, m = d.split("-")[:2]
+        return int(y) * 12 + int(m) - 1
+    return int(d[:4]) * 12 + int(d[4:6]) - 1
+
+
+def daily_monthly(path, col):
+    by_m = {}
+    head = None
+    ci = None
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            c = line.strip().split(",")
+            if head is None:
+                h = [x.strip().lower() for x in c]
+                if col.lower() in h:
+                    head = c
+                    ci = h.index(col.lower())
+                continue
+            if len(c) <= ci:
+                continue
+            try:
+                v = float(c[ci])
+            except ValueError:
+                continue
+            if v in (-99.99, -999.0):
+                continue
+            by_m.setdefault(ymd_key(c[0]), []).append(v)
+    out = {}
+    for k, vals in by_m.items():
+        p = 1.0
+        for v in vals:
+            p *= 1.0 + v / 100.0
+        out[k] = 100.0 * (p - 1.0)
+    return out
+
+
+def account(wf, fac, cost=COST, int_cost=INT_COST, x=None, rf=None):
+    x = X if x is None else x
+    rf = RF if rf is None else rf
+    wm = 1.0 - wf
+    rp = np.empty(len(fac))
+    turn = np.empty(len(fac))
+    w_m = wm
+    w_f = wf
+    for i in range(len(fac)):
+        rp[i] = w_m * x[i] + w_f * (fac[i] + rf[i])
+        w_m = w_m * (1.0 + x[i] / 100.0) / (1.0 + rp[i] / 100.0)
+        w_f = 1.0 - w_m
+        dw = abs(w_m - wm) + abs(w_f - wf)
+        turn[i] = dw
+        rp[i] -= cost / 100.0 * dw
+        rp[i] -= (int_cost / 12.0) * wf
+        w_m, w_f = wm, wf
+    e = rp - rf
+    return rp, e, turn
+
+
+def cboot(er, eb, block=BLOCK, reps=REPS, seed=0):
+    n = len(er)
+    nb = n // block
+    rng = np.random.default_rng(seed)
+    out = np.empty(reps)
+    for j in range(reps):
+        st = rng.integers(0, n, nb)
+        idx = (st[:, None] + np.arange(block)[None, :]) % n
+        idx = idx.ravel()
+        out[j] = sr_ex(er[idx]) - sr_ex(eb[idx])
+    return out
+
+
+def evaluate(er, eb, seed):
+    f = sr_ex(er) - sr_ex(eb)
+    out = cboot(er, eb, seed=seed)
+    se = float(out.std(ddof=1))
+    h = len(er) // 2
+    return dict(n=int(len(er)), f=f, p=float((out <= 0.0).mean()), se=se, mde80=Z80 * se,
+                sr_ex=float(sr_ex(er)), sr_ex_ref=float(sr_ex(eb)),
+                half1=sr_ex(er[:h]) - sr_ex(eb[:h]), half2=sr_ex(er[h:]) - sr_ex(eb[h:])), out
+
+
+def verdict(ev):
+    A = ev["f"] > 0
+    B = ev["p"] < .025
+    C = ev["half1"] > 0 and ev["half2"] > 0
+    D = ev["mde80"] <= DELTA
+    if A and B and C and D:
+        v = "정보 있음"
+    elif A and B and C:
+        v = "정보 있음(판별 불가)"
+    elif not A:
+        v = "정보 없음"
+    else:
+        v = "미정"
+    return v, dict(A=bool(A), B=bool(B), C=bool(C), D=bool(D))
+
+
+def rho1(x):
+    x = x - x.mean()
+    return float((x[1:] * x[:-1]).sum() / (x * x).sum())
+
+
+def hac_ratio(x, L=12):
+    x = x - x.mean()
+    n = len(x)
+    g0 = float((x * x).sum() / n)
+    s = g0
+    for k in range(1, L + 1):
+        gk = float((x[k:] * x[:-k]).sum() / n)
+        s += 2.0 * (1.0 - k / (L + 1.0)) * gk
+    se_iid = np.sqrt(g0 / n)
+    return float(np.sqrt(max(s, 0.0) / n) / se_iid)
+
+
+MONTHS = None
+X = None
+RF = None
+
+
+def main():
+    global MONTHS, X, RF
+    s = P.us()
+    mk = list(s["month"])
+    xmap = {int(m): float(v) for m, v in zip(s["month"], s["x"])}
+    rfmap = {int(m): float(v) for m, v in zip(s["month"], s["cash"])}
+    mom = daily_monthly(os.path.join(RAW, "ff_momentum_daily.csv"), "Mom")
+
+    months = sorted(m for m in mk if m >= START and m in xmap and m in mom)
+    MONTHS = np.array(months)
+    X = np.array([xmap[m] for m in months])
+    RF = np.array([rfmap[m] for m in months])
+    momv = np.array([mom[m] for m in months])
+
+    _, e0, _ = account(0.0, momv)  # 시장 100%
+    out = {"prereg": "r224(사전등록 커밋)", "window": [P.ym(months[0]), P.ym(months[-1])],
+           "n_months": int(len(months)), "delta_star": DELTA, "cost_bp": COST,
+           "int_cost_annual": INT_COST, "rows": {}, "sens": {}, "grid": {}, "selfcheck": {}}
+
+    builds = {}
+    for key, cfg in ROWS.items():
+        rp, e, turn = account(cfg["wf"], momv)
+        _, er_, _ = account(cfg["ref"], momv)
+        builds[key] = (rp, e, turn)
+        ev, boot = evaluate(e, er_, cfg["seed"])
+        ev.update(wf=cfg["wf"], ref=cfg["ref"], cagr=float(P.cagr(rp)), mdd=float(P.mdd(rp)),
+                  cagr_ref=float(P.cagr(account(cfg["ref"], momv)[0])),
+                  mdd_ref=float(P.mdd(account(cfg["ref"], momv)[0])),
+                  turn_ann=float(turn.mean() * 12.0),
+                  p_holm=float(min(1.0, ev["p"] * 2)),
+                  ci95=[float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))],
+                  rho1=rho1(e), hac=hac_ratio(e))
+        v, flags = verdict(ev)
+        ev["verdict"] = v
+        ev["flags"] = flags
+        out["rows"][key] = ev
+        print(key, "w %.2f 대 %.2f f %.4f p %.4f mde %.4f halves %.4f %.4f sr %.4f 대 %.4f" % (
+            cfg["wf"], cfg["ref"], ev["f"], ev["p"], ev["mde80"], ev["half1"], ev["half2"],
+            ev["sr_ex"], ev["sr_ex_ref"]), v)
+
+    # 폭 격자(서술)
+    for w in GRID:
+        rp, e, turn = account(w, momv)
+        out["grid"]["w%.2f" % w] = dict(sr_ex=sr_ex(e), cagr=float(P.cagr(rp)),
+                                        mdd=float(P.mdd(rp)), turn=float(turn.mean() * 12.0),
+                                        sd_y=float(e.std(ddof=1) * np.sqrt(12.0)))
+
+    for key, cfg in ROWS.items():
+        rp, e, turn = builds[key]
+        _, er_, _ = account(cfg["ref"], momv)
+        d = {}
+        for c in (0.0, 0.25, 0.50):
+            _, e2, _ = account(cfg["wf"], momv, cost=c)
+            _, b2, _ = account(cfg["ref"], momv, cost=c)
+            d["cost%.2f" % c] = sr_ex(e2) - sr_ex(b2)
+        for ic in (0.0, 0.0015, 0.010):
+            _, e2, _ = account(cfg["wf"], momv, int_cost=ic)
+            _, b2, _ = account(cfg["ref"], momv, int_cost=ic)
+            d["int%.4f" % ic] = sr_ex(e2) - sr_ex(b2)
+        for st in (1950 * 12, 1990 * 12):
+            k = months.index(st)
+            d["from%d" % (st // 12)] = sr_ex(e[k:]) - sr_ex(er_[k:])
+        keep = ~np.array([1929 * 12 + 0 <= m <= 1933 * 12 + 11 for m in months])
+        d["no1929_33"] = sr_ex(e[keep]) - sr_ex(er_[keep])
+        sh = []
+        for sft in range(20, 20 + 40):
+            f2 = np.roll(momv, sft)
+            _, e2, _ = account(cfg["wf"], f2)
+            _, b2, _ = account(cfg["ref"], f2)
+            sh.append(sr_ex(e2) - sr_ex(b2))
+        sh = np.array(sh)
+        d["placebo_mean"] = float(sh.mean())
+        d["placebo_sd"] = float(sh.std(ddof=1))
+        d["placebo_pctile"] = float((sh < out["rows"][key]["f"]).mean())
+        out["sens"][key] = d
+
+    # 자기검정
+    _, e_same, _ = account(0.30, momv)
+    _, e_same2, _ = account(0.30, momv)
+    out["selfcheck"]["identity_same_width"] = float(sr_ex(e_same) - sr_ex(e_same2))
+    _, e_zero, _ = account(0.0, momv)
+    out["selfcheck"]["identity_zero_width_sr"] = float(sr_ex(e_zero))
+    _, e20, _ = account(0.20, momv)
+    out["selfcheck"]["repro_r220_R1"] = float(sr_ex(e20) - sr_ex(e0))
+    out["selfcheck"]["b0_sr_ex"] = float(sr_ex(e0))
+    out["selfcheck"]["b0_cagr"] = float(P.cagr(account(0.0, momv)[0]))
+    out["selfcheck"]["b0_mdd"] = float(P.mdd(account(0.0, momv)[0]))
+    out["selfcheck"]["calendar_n"] = int(len(months))
+    out["selfcheck"]["calendar_head"] = [P.ym(months[0]), P.ym(months[1])]
+    out["selfcheck"]["calendar_tail"] = [P.ym(months[-1])]
+    out["selfcheck"]["calendar_consecutive"] = bool(
+        all(months[i + 1] - months[i] == 1 for i in range(len(months) - 1)))
+    out["selfcheck"]["sr_ex_mom_alone"] = float(sr_ex(momv))
+    out["selfcheck"]["corr_mkt_mom"] = float(np.corrcoef(X[1:], momv[1:])[0, 1])
+    out["data_hashes"] = {n: hashlib.md5(open(os.path.join(RAW, f), "rb").read()).hexdigest()
+                          for n, f in (("ff_factors_daily", "ff_factors_daily.csv"),
+                                       ("ff_momentum_daily", "ff_momentum_daily.csv"),
+                                       ("tb3ms_fred", "tb3ms_fred.csv"))}
+    js = json.dumps(out, indent=1, ensure_ascii=False, default=float)
+    open(os.path.join(OUT, "result.json"), "w", encoding="utf-8").write(js)
+    print("md5", hashlib.md5(js.encode("utf-8")).hexdigest())
+    print("B0 SR_ex %.4f CAGR %.3f MDD %.2f n %d %s~%s" % (
+        sr_ex(e0), P.cagr(account(0.0, momv)[0]), P.mdd(account(0.0, momv)[0]),
+        len(months), P.ym(months[0]), P.ym(months[-1])))
+    print("grid", {k: round(v["sr_ex"], 4) for k, v in out["grid"].items()})
+
+
+if __name__ == "__main__":
+    main()
