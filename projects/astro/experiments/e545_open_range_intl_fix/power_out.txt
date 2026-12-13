@@ -1,0 +1,153 @@
+{
+ "mode": "power",
+ "markets_in": [
+  "aex",
+  "axjo",
+  "bsesn",
+  "bvsp",
+  "fchi",
+  "ftse",
+  "gdaxi",
+  "gsptse",
+  "hsi",
+  "ibex",
+  "ks11",
+  "n225",
+  "ssmi",
+  "sti",
+  "twii"
+ ],
+ "markets_out": [],
+ "rows": 130345,
+ "eve": 4083,
+ "share": 0.031325,
+ "SD_y": 1.072,
+ "SD_mask": 1.1137,
+ "SD_rest": 1.0705,
+ "SE_iid": 0.0177,
+ "SE_boot500": 0.014,
+ "MDE": 0.0391,
+ "DSTAR": 5.0,
+ "per_market": [
+  {
+   "sym": "aex",
+   "rows": 8681,
+   "eve": 124,
+   "start": "1992-10-12",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "axjo",
+   "rows": 6710,
+   "eve": 199,
+   "start": "1992-11-22",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "bsesn",
+   "rows": 7219,
+   "eve": 388,
+   "start": "1997-07-01",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "bvsp",
+   "rows": 8293,
+   "eve": 336,
+   "start": "1993-04-27",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "fchi",
+   "rows": 9305,
+   "eve": 174,
+   "start": "1990-03-01",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "ftse",
+   "rows": 10808,
+   "eve": 249,
+   "start": "1984-01-03",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "gdaxi",
+   "rows": 8326,
+   "eve": 148,
+   "start": "1987-12-30",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "gsptse",
+   "rows": 11738,
+   "eve": 402,
+   "start": "1980-01-02",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "hsi",
+   "rows": 9251,
+   "eve": 374,
+   "start": "1986-12-31",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "ibex",
+   "rows": 8434,
+   "eve": 168,
+   "start": "1993-07-12",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "ks11",
+   "rows": 7345,
+   "eve": 307,
+   "start": "1996-12-11",
+   "end": "2026-10-22",
+   "gap_bad": 2
+  },
+  {
+   "sym": "n225",
+   "rows": 9456,
+   "eve": 451,
+   "start": "1980-01-04",
+   "end": "2026-10-22",
+   "gap_bad": 2
+  },
+  {
+   "sym": "ssmi",
+   "rows": 9020,
+   "eve": 234,
+   "start": "1990-11-09",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "sti",
+   "rows": 8599,
+   "eve": 307,
+   "start": "1987-12-28",
+   "end": "2026-10-22",
+   "gap_bad": 1
+  },
+  {
+   "sym": "twii",
+   "rows": 7160,
+   "eve": 222,
+   "start": "1997-07-02",
+   "end": "2026-10-22",
+   "gap_bad": 22
+  }
+ ]
+}
