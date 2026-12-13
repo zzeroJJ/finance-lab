@@ -1,0 +1,294 @@
+{
+  "prereg": "5b86b2a",
+  "window": [
+    "2012-02-04",
+    "2026-12-12"
+  ],
+  "half": "2019-07-10",
+  "n_days": 5426,
+  "primary": "base lam=0.5",
+  "verdict": "판별 불가",
+  "core": {
+    "cagr": 0.638298,
+    "mdd": -0.515067,
+    "calmar": 1.239253
+  },
+  "B0": {
+    "cagr": 0.823839,
+    "mdd": -0.848579,
+    "calmar": 0.970845
+  },
+  "params": {
+    "lams": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "win_z": 504,
+    "cap": [
+      0.5,
+      1.5
+    ],
+    "borrow": 0.005,
+    "turn": 0.0005,
+    "block": 20,
+    "reps": 2000,
+    "seed": 20261214,
+    "hac_lag": 30,
+    "mde_undecided": 0.3
+  },
+  "cells": [
+    {
+      "lam": 0.25,
+      "form": "level",
+      "tag": "base",
+      "n": 5426,
+      "M": {
+        "cagr": 0.671989,
+        "mdd": -0.563491,
+        "calmar": 1.192548
+      },
+      "C": {
+        "cagr": 0.637141,
+        "mdd": -0.53833,
+        "calmar": 1.183552
+      },
+      "dcalmar": 0.009,
+      "dcagr": 0.0348,
+      "dmdd_pp": -2.5161,
+      "p": 0.568,
+      "mde": 0.2889,
+      "t_hac": 1.553,
+      "se_hac_ratio": 1.341,
+      "rho1": 0.0519,
+      "half": [
+        0.0043,
+        0.2584
+      ],
+      "mean_m": 1.034,
+      "mean_f": -0.136,
+      "frac_f_pos": 0.1649,
+      "frac_f_neg": 0.3258,
+      "frac_lo": 0.0,
+      "frac_hi": 0.0
+    },
+    {
+      "lam": 0.5,
+      "form": "level",
+      "tag": "base",
+      "n": 5426,
+      "M": {
+        "cagr": 0.700712,
+        "mdd": -0.609247,
+        "calmar": 1.150127
+      },
+      "C": {
+        "cagr": 0.635444,
+        "mdd": -0.560636,
+        "calmar": 1.133434
+      },
+      "dcalmar": 0.0167,
+      "dcagr": 0.0653,
+      "dmdd_pp": -4.8611,
+      "p": 0.6125,
+      "mde": 0.5009,
+      "t_hac": 1.553,
+      "se_hac_ratio": 1.341,
+      "rho1": 0.0519,
+      "half": [
+        0.0076,
+        0.1949
+      ],
+      "mean_m": 1.068,
+      "mean_f": -0.136,
+      "frac_f_pos": 0.1649,
+      "frac_f_neg": 0.3258,
+      "frac_lo": 0.0525,
+      "frac_hi": 0.0245
+    },
+    {
+      "lam": 0.75,
+      "form": "level",
+      "tag": "base",
+      "n": 5426,
+      "M": {
+        "cagr": 0.719912,
+        "mdd": -0.630724,
+        "calmar": 1.141406
+      },
+      "C": {
+        "cagr": 0.637582,
+        "mdd": -0.570086,
+        "calmar": 1.118396
+      },
+      "dcalmar": 0.023,
+      "dcagr": 0.0823,
+      "dmdd_pp": -6.0638,
+      "p": 0.642,
+      "mde": 0.5801,
+      "t_hac": 1.556,
+      "se_hac_ratio": 1.401,
+      "rho1": 0.0508,
+      "half": [
+        0.0456,
+        0.1618
+      ],
+      "mean_m": 1.095,
+      "mean_f": -0.136,
+      "frac_f_pos": 0.1649,
+      "frac_f_neg": 0.3258,
+      "frac_lo": 0.1039,
+      "frac_hi": 0.209
+    },
+    {
+      "lam": 0.25,
+      "form": "d20",
+      "tag": "sens_d20",
+      "n": 5426,
+      "M": {
+        "cagr": 0.655325,
+        "mdd": -0.506309,
+        "calmar": 1.294317
+      },
+      "C": {
+        "cagr": 0.643653,
+        "mdd": -0.523663,
+        "calmar": 1.229136
+      },
+      "dcalmar": 0.0652,
+      "dcagr": 0.0117,
+      "dmdd_pp": 1.7354,
+      "p": 0.466,
+      "mde": 0.3012,
+      "t_hac": 0.793,
+      "se_hac_ratio": 1.186,
+      "rho1": 0.0568,
+      "half": [
+        0.097,
+        0.0182
+      ],
+      "mean_m": 1.0015,
+      "mean_f": -0.0062,
+      "frac_f_pos": 0.1541,
+      "frac_f_neg": 0.1441,
+      "frac_lo": 0.0,
+      "frac_hi": 0.0
+    },
+    {
+      "lam": 0.5,
+      "form": "d20",
+      "tag": "sens_d20",
+      "n": 5426,
+      "M": {
+        "cagr": 0.669918,
+        "mdd": -0.498571,
+        "calmar": 1.343675
+      },
+      "C": {
+        "cagr": 0.648964,
+        "mdd": -0.532141,
+        "calmar": 1.219534
+      },
+      "dcalmar": 0.1241,
+      "dcagr": 0.021,
+      "dmdd_pp": 3.3569,
+      "p": 0.5195,
+      "mde": 0.5234,
+      "t_hac": 0.793,
+      "se_hac_ratio": 1.186,
+      "rho1": 0.0568,
+      "half": [
+        0.1833,
+        0.0304
+      ],
+      "mean_m": 1.0031,
+      "mean_f": -0.0062,
+      "frac_f_pos": 0.1541,
+      "frac_f_neg": 0.1441,
+      "frac_lo": 0.0346,
+      "frac_hi": 0.0219
+    },
+    {
+      "lam": 0.75,
+      "form": "d20",
+      "tag": "sens_d20",
+      "n": 5426,
+      "M": {
+        "cagr": 0.682177,
+        "mdd": -0.478999,
+        "calmar": 1.424174
+      },
+      "C": {
+        "cagr": 0.650708,
+        "mdd": -0.53663,
+        "calmar": 1.212582
+      },
+      "dcalmar": 0.2116,
+      "dcagr": 0.0315,
+      "dmdd_pp": 5.7632,
+      "p": 0.5295,
+      "mde": 0.6172,
+      "t_hac": 0.936,
+      "se_hac_ratio": 1.188,
+      "rho1": 0.0609,
+      "half": [
+        0.3108,
+        0.0223
+      ],
+      "mean_m": 1.0093,
+      "mean_f": -0.0062,
+      "frac_f_pos": 0.1541,
+      "frac_f_neg": 0.1441,
+      "frac_lo": 0.0933,
+      "frac_hi": 0.0794
+    },
+    {
+      "lam": 0.5,
+      "form": "level",
+      "tag": "sub2020",
+      "n": 2538,
+      "M": {
+        "cagr": 0.438379,
+        "mdd": -0.30665,
+        "calmar": 1.429574
+      },
+      "C": {
+        "cagr": 0.406433,
+        "mdd": -0.244728,
+        "calmar": 1.660756
+      },
+      "dcalmar": -0.2312,
+      "dcagr": 0.0319,
+      "dmdd_pp": -6.1922,
+      "p": NaN,
+      "mde": NaN,
+      "t_hac": 0.997,
+      "se_hac_ratio": 1.192,
+      "rho1": 0.0134,
+      "half": [
+        -0.3489,
+        -0.0323
+      ],
+      "mean_m": 1.076,
+      "mean_f": -0.1521,
+      "frac_f_pos": 0.102,
+      "frac_f_neg": 0.2782,
+      "frac_lo": 0.0303,
+      "frac_hi": 0.0209
+    }
+  ],
+  "hashes": {
+    "btc_usd_ext_1d": "b822a93f0edf9db7e7ecf2caad05dfa78f36b91aed9f600ee7ba30e5cc05cd5f",
+    "baa10y_fred": "1c55eb173dbb4429824c1cc566cdbcdb232668632fff514ff61879b68e1fb2e9",
+    "cash_DTB3": "eaf280320cf30d51c4d13ecec96f20f1fd12221183e691487a360727efdb758e"
+  },
+  "selftest": {
+    "lam0_identity_maxdiff": 1.734723475976807e-18,
+    "lag_one_day": true,
+    "null_p_paired_same": 1.0,
+    "core_vs_C113": {
+      "cagr": 0.638298,
+      "mdd": -0.515067
+    }
+  }
+}
