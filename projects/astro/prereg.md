@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e553_fomc_gap_second](#e553_fomc_gap_second) | FOMC 결정 뒤 그 시장의 둘째 관측일 시가 갭이 그 밖의 날보다 큰가 | `(이 커밋)` (2026-12-14 04:50) | 실행 전 | [results.md](experiments/e553_fomc_gap_second/results.md) |
+| [e553_fomc_gap_second](#e553_fomc_gap_second) | FOMC 결정 뒤 그 시장의 둘째 관측일 시가 갭이 그 밖의 날보다 큰가 | `fbba4a8` (2026-12-14 04:50) | 실행 전 | [results.md](experiments/e553_fomc_gap_second/results.md) |
 | [e552_fomc_gap_intl](#e552_fomc_gap_intl) | FOMC 결정 뒤 그 시장의 첫 세션 시가 갭이 그 밖의 날보다 큰가 | `0997cf7` (2026-12-14 06:05) | 완료 (규칙 1 갭에 실림: f +5.2297bp, MDE 2.9312 ≤ δ* 4.00, p <.0005, 반쪽 +4.6664/+5.7757) | [results.md](experiments/e552_fomc_gap_intl/results.md) |
 | [e551_fomc_intraday_intl](#e551_fomc_intraday_intl) | FOMC 결정 뒤 그 시장의 첫 세션 장중 수익이 그 밖의 날보다 큰가 | `585f164` (2026-12-14 05:20) | 완료 (규칙 1 장중 수익 있음: f +15.3770bp, MDE 4.7057 ≤ δ* 6.00, p <.0005, 반쪽 +17.5789/+13.2429) | [results.md](experiments/e551_fomc_intraday_intl/results.md) |
 | [e550_open_intraday_next](#e550_open_intraday_next) | 휴장 직후 첫 세션의 장중 우위는 다음 세션까지 이어지는가 | `8f69cf6` (2026-12-14 04:05) | 완료 (규칙 2 하루짜리: f +0.3244bp, MDE 4.8802 ≤ δ* 5.00, p .8570, 반쪽 −0.8642/+1.4711) | [results.md](experiments/e550_open_intraday_next/results.md) |
