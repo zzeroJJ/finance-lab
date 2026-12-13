@@ -121,7 +121,7 @@ def power():
 
 def main():
     d, r, U, m9, sha = load()
-    _, r2, U2 = window(d, r, U, START, END)
+    d2, r2, U2 = window(d, r, U, START, END)
     f = fstat(r2, U2)
     se_nw, _ = se_hac(r2, U2)
     dist = boot(r2, U2)
@@ -146,7 +146,7 @@ def main():
     else:
         rule = "규칙 4"
     res = {
-        "id": "e535_a9_pre1988", "window": [START, END, str(d[0]), str(d[-1])],
+        "id": "e535_a9_pre1988", "window": [START, END, str(d2[0]), str(d2[-1])],
         "days": int(len(r2)), "mask_days": int(U2.sum()), "mask_share": round(100 * float(U2.mean()), 4),
         "f_bp": round(f, 4), "mu_mask": round(mu, 4), "mu_other": round(mo, 4),
         "se_hac": round(se_nw, 4), "se_boot": round(se_bt, 4), "mde": round(mde, 4), "delta_star": DELTA,
