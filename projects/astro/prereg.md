@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e534_sep_vol](#e534_sep_vol) | 9월 변동성 프리미엄을 1871~2026 월별로 잰다 | (커밋 예정) | 사전등록 | [results.md](experiments/e534_sep_vol/results.md) |
+| [e534_sep_vol](#e534_sep_vol) | 9월 변동성 프리미엄을 1871~2026 월별로 잰다 | `b048a88` (2026-12-13 23:47) | 완료 (규칙 2 +2.9418%, p .8253, 실측 MDE 25.63 > δ* 20.00) | [results.md](experiments/e534_sep_vol/results.md) |
 | [e533_monthly_seasonal](#e533_monthly_seasonal) | 핼러윈·9월 계절을 1871~2026 월별로 재검 | `31598a0` (2026-12-13 21:40) | 완료 (핼러윈 규칙 2 +34.33, 9월 규칙 4 −54.46·전반기 +1.29) | [results.md](experiments/e533_monthly_seasonal/results.md) |
 | [e532_shiller_midterm](#e532_shiller_midterm) | 중간선거 4~9월 약세를 1871~1927 표본 밖에서 확인 | `f37b413` (2026-12-13 21:30) | 완료 (규칙 4: 전체 −141.51, 1871~1927 +69.78·1928~ −260.84) | [results.md](experiments/e532_shiller_midterm/results.md) |
 | [e531_dom_split](#e531_dom_split) | U09(1·2·19일)를 날별로 가른다 | `6f6e57b` (2026-12-13 00:25) | 검정력 폐기 (MDE 9.21~10.63, 점값 미계산) | [results.md](experiments/e531_dom_split/results.md) |
@@ -13590,7 +13590,7 @@ cd projects/astro/experiments/e534_sep_vol
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: 이 절을 담은 커밋 (해시는 결과 커밋에서 채운다)
+- 사전등록 커밋: `b048a88` (2026-12-13 23:47 KST, 결과 계산 전 푸시)
 - `data_hashes`: `shiller_ie_data_monthly`(1871-01~2026-10)
 - `env`: Debian trixie, Python 3.11, numpy·pandas. LLM 미사용
-- 판정: (결과 계산 뒤)
+- 판정: **규칙 2(차이 없음).** f **+2.9418%**(SD 417.84 대 405.73bp), p_perm **.8253**, p_boot .7465, 95% [−16.9337,+19.1518], 1871~1927 +1.079·1928~2026 +3.5351. 다만 실측 MDE **25.6341 > δ* 20.00**(검정력 단계 추정 16.0292가 낮았다: 달 라벨 치환이 연 단위 변동성 군집을 지웠다)라 20% 차이를 배제하지 못한다. 등급 변경 0
