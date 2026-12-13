@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from freq_daily import build, weights, sr, stats_from_daily  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "experiments", "r214")
+OUT = os.path.join(os.path.dirname(HERE), "experiments", "r214")
 COST = 0.001
 BLOCKM = 12
 REPS = 2000
@@ -103,11 +103,12 @@ def run():
     _, w_base = weights(level, BASE_MA, 1.0, False)
     e_base = series(w_base[d0:d1], x[d0:d1], COST)
 
-    rows, boot_store = {}, {}
+    rows, boot_store, daily = {}, {}, {}
     for name, cfg in ROWS.items():
         st = hyst_state(level, cfg["kind"], cfg["band"], cfg["slow"], cfg["fast"])
         w = to_weights(st, cfg["part"])
         e = series(w[d0:d1], x[d0:d1], COST)
+        daily[name] = e
         f = sr(e, 252) - sr(e_base, 252)
 
         # 월 그룹
@@ -209,7 +210,7 @@ def run():
 
     # 자기검정
     ident = {n: float(sr(series(w_base[d0:d1], x[d0:d1], COST), 252) - sr(e_base, 252)) for n in ROWS}
-    rowcorr = float(np.corrcoef([rows["R1"]["f"], rows["R2"]["f"]])[0, 1])
+    rowcorr = float(np.corrcoef(daily["R1"], daily["R2"])[0, 1])
     res = dict(rows=rows, sens=sens, subs=subs, identity=ident, window=dict(
         start=int(d[d0]), end=int(d[d1 - 1]), n_days=int(d1 - d0), n_months=int(len(mkeys))),
         base=dict(sr=sr(e_base, 252)), corr_rows=rowcorr)
