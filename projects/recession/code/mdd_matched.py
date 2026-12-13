@@ -104,7 +104,7 @@ def main():
 
     # 자기검정 1: s==1 -> f=0
     e_ones = rule_er(x, rf, b, np.ones(n))
-    res["identity_hold"] = float(abs(tr_pct(e_ones, rf) - tr_pct(const_block(x, rf, b)[:, -1], rf)))
+    res["identity_hold"] = float(abs(tr_pct(e_ones, rf) - tr_pct(const_block(x, rf, b)[:, -1] - rf, rf)))
 
     # B0 (상시 0.6)
     e_b0 = ALPHA * (x - rf) + BETA * (b - rf)

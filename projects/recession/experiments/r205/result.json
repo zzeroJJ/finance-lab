@@ -1,0 +1,104 @@
+{
+ "id": "r205",
+ "window": "1962-01~2026-09",
+ "n": 777,
+ "window_end": "2026-09",
+ "cost_bp": 0.1,
+ "block": 12,
+ "reps": 2000,
+ "delta_star": 0.5,
+ "start_lock": "1962-01",
+ "account": "60% Mkt total return + 40% 10y par bond; rule sells equity sleeve to T-bill; matched constant u* equity + 40% bond + cash",
+ "question": "같은 최대낙폭에서 이평선10 청산이 상시 축소보다 연 복리가 높은가",
+ "verdict": {
+  "R1": "미확정",
+  "R2": "미확정"
+ },
+ "flags": {
+  "R1": {
+   "A": 1,
+   "B": 0,
+   "C": 1,
+   "D": 0
+  },
+  "R2": {
+   "A": 1,
+   "B": 0,
+   "C": 1,
+   "D": 0
+  }
+ },
+ "f_definition": "f = CAGR(rule+rf) - CAGR(const(u*)+rf), %p/년",
+ "u_star": {
+  "R1": 0.3989,
+  "R2": 0.3962
+ },
+ "f": {
+  "R1": 0.6505,
+  "R2": 1.0325
+ },
+ "p": {
+  "R1": 0.2225,
+  "R2": 0.0935
+ },
+ "mde80": {
+  "R1": 2.9055,
+  "R2": 1.9102
+ },
+ "cagr": {
+  "R1": {
+   "rule": 8.372,
+   "matched": 7.7214
+  },
+  "R2": {
+   "rule": 8.736,
+   "matched": 7.7035
+  }
+ },
+ "mdd": {
+  "R1": {
+   "rule": -18.6706,
+   "matched": -18.6706
+  },
+  "R2": {
+   "rule": -18.504,
+   "matched": -18.5041
+  }
+ },
+ "b0": {
+  "cagr": 8.9854,
+  "mdd": -30.0951,
+  "sr_ex": 0.5013
+ },
+ "ess": {
+  "rho": 0.9033943562644434,
+  "ess": 1.0507544027424525
+ },
+ "selfcheck": {
+  "identity_hold": 0.0,
+  "repro_gap": {
+   "R1": {
+    "cagr": 3.290521888033027e-05,
+    "mdd": 0.000562207832917494
+   },
+   "R2": {
+    "cagr": 4.867666381969116e-05,
+    "mdd": 0.003963498131380305
+   },
+   "B0": {
+    "cagr": 0.00044406400925112166,
+    "mdd": 0.004906593609373289
+   }
+  },
+  "oracle": {
+   "f": 15.357134693406406,
+   "u_star": 0.065,
+   "sell_share": 0.40411840411840416,
+   "out_of_grid": true
+  },
+  "determinism": "두 실행 md5 cfbfb1c7 동일",
+  "false_positive": "미정의(사전등록 §6)"
+ },
+ "prereg_commit": "3ebb4461",
+ "code": "projects/recession/code/mdd_matched.py"
+}
