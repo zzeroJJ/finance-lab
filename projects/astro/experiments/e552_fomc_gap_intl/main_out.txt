@@ -1,0 +1,206 @@
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e552_fomc_gap_intl/driver.py:253: Pandas4Warning: Series.dt.weekday is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  wd = df["date"].dt.weekday
+{
+ "mode": "main",
+ "f_pct": 0.052297,
+ "f_bp": 5.2297,
+ "SE_bp": 1.0469,
+ "MDE_bp": 2.9312,
+ "DSTAR_bp": 4.0,
+ "p_boot": 0.0,
+ "p_null": 0.0,
+ "p_main": 0.0,
+ "ci_bp": [
+  3.1693,
+  7.2565
+ ],
+ "boot_median_bp": 5.1904,
+ "placebo_median_bp": -0.0744,
+ "halves": {
+  "h1": 4.6664,
+  "h2": 5.7757
+ },
+ "halves_n": {
+  "h1": {
+   "rows": 66895,
+   "mask": 2164
+  },
+  "h2": {
+   "rows": 70563,
+   "mask": 2231
+  }
+ },
+ "judge": "갭에 실림",
+ "markets": [
+  "aex",
+  "axjo",
+  "bsesn",
+  "bvsp",
+  "fchi",
+  "ftse",
+  "gdaxi",
+  "gsptse",
+  "hsi",
+  "ibex",
+  "ks11",
+  "n225",
+  "ssmi",
+  "sti",
+  "twii"
+ ],
+ "rows": 137458,
+ "mask": 4395,
+ "share": 0.031973,
+ "mask_a": 0.0931,
+ "mask_b": 0.0406,
+ "cells": 559,
+ "cell_min": 2,
+ "per_market": {
+  "aex": {
+   "n": 8683,
+   "mask": 272,
+   "a": 11.666,
+   "b": -0.377,
+   "d": 12.043
+  },
+  "axjo": {
+   "n": 8575,
+   "mask": 271,
+   "a": 2.127,
+   "b": -0.069,
+   "d": 2.196
+  },
+  "bsesn": {
+   "n": 7219,
+   "mask": 235,
+   "a": 0.392,
+   "b": -0.013,
+   "d": 0.405
+  },
+  "bvsp": {
+   "n": 8295,
+   "mask": 268,
+   "a": 1.152,
+   "b": -0.038,
+   "d": 1.191
+  },
+  "fchi": {
+   "n": 9307,
+   "mask": 293,
+   "a": 12.388,
+   "b": -0.403,
+   "d": 12.791
+  },
+  "ftse": {
+   "n": 10813,
+   "mask": 342,
+   "a": 2.148,
+   "b": -0.07,
+   "d": 2.218
+  },
+  "gdaxi": {
+   "n": 9815,
+   "mask": 310,
+   "a": 5.694,
+   "b": -0.186,
+   "d": 5.88
+  },
+  "gsptse": {
+   "n": 11753,
+   "mask": 377,
+   "a": 2.619,
+   "b": -0.087,
+   "d": 2.706
+  },
+  "hsi": {
+   "n": 9823,
+   "mask": 318,
+   "a": 9.307,
+   "b": -0.311,
+   "d": 9.619
+  },
+  "ibex": {
+   "n": 8434,
+   "mask": 266,
+   "a": 10.938,
+   "b": -0.356,
+   "d": 11.295
+  },
+  "ks11": {
+   "n": 7347,
+   "mask": 239,
+   "a": 6.911,
+   "b": -0.232,
+   "d": 7.143
+  },
+  "n225": {
+   "n": 11506,
+   "mask": 375,
+   "a": 0.398,
+   "b": -0.013,
+   "d": 0.411
+  },
+  "ssmi": {
+   "n": 9027,
+   "mask": 288,
+   "a": 4.322,
+   "b": -0.142,
+   "d": 4.464
+  },
+  "sti": {
+   "n": 9701,
+   "mask": 310,
+   "a": 6.559,
+   "b": -0.217,
+   "d": 6.776
+  },
+  "twii": {
+   "n": 7160,
+   "mask": 231,
+   "a": 0.147,
+   "b": -0.005,
+   "d": 0.151
+  }
+ },
+ "sens": {
+  "main_bp": 5.2297,
+  "second_session": 5.5305,
+  "asia": 3.9313,
+  "europe": 6.9293,
+  "y2000_up": 5.5167,
+  "y2010_up": 3.6699,
+  "equal_weight": 5.2859,
+  "per_market_f": {
+   "aex": 12.043,
+   "axjo": 2.196,
+   "bsesn": 0.405,
+   "bvsp": 1.191,
+   "fchi": 12.791,
+   "ftse": 2.218,
+   "gdaxi": 5.88,
+   "gsptse": 2.706,
+   "hsi": 9.619,
+   "ibex": 11.295,
+   "ks11": 7.143,
+   "n225": 0.411,
+   "ssmi": 4.464,
+   "sti": 6.776,
+   "twii": 0.151
+  },
+  "n_positive": 15,
+  "year_sd_norm": 8.0406,
+  "no_yearend": 5.4417,
+  "mask_weekday_share": {
+   "0": 0.0043,
+   "1": 0.3691,
+   "2": 0.5693,
+   "3": 0.0516,
+   "4": 0.0055
+  },
+  "wd_only": 4.4245,
+  "sym_wd": 4.3852,
+  "spx_ref": 3.1993,
+  "spx_pre1998": 0.3534,
+  "spx_post1998": 5.0166
+ }
+}

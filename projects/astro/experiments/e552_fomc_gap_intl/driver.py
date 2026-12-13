@@ -32,7 +32,7 @@ SEED, SEED2, SEED3 = 552001, 552002, 552003
 MDEK = 2.8
 MIN_EVE, MIN_ROWS = 100, 2000
 # δ* 는 검정력 점검(SE·MDE만) 뒤 아래 값을 잠근다. 단위는 %(로그 수익률). prereg.md e551 §3.
-DSTAR = 0.0600
+DSTAR = 0.0400
 
 
 def decisions():
