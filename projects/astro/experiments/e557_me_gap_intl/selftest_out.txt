@@ -1,0 +1,59 @@
+{
+ "a_hand_calc": {
+  "f": -0.77272727,
+  "ols": -0.77272727,
+  "ok": true
+ },
+ "b_indep": {
+  "f": 0.01216724,
+  "within": 0.01216724,
+  "ok": true
+ },
+ "c_inject": {
+  "base": 0.012167,
+  "inj": 10.012167,
+  "diff": 10.0,
+  "ok": true
+ },
+ "d_determinism": {
+  "ok": true
+ },
+ "e_structure": {
+  "mask_days": 6581,
+  "violations": 0,
+  "ok": true
+ },
+ "f_share": {
+  "share": 0.0479,
+  "ok": true
+ },
+ "g_placebo": {
+  "median": 0.00132,
+  "SD": 0.890021,
+  "ok": true
+ },
+ "h_cells": {
+  "cells": 559,
+  "min": 2,
+  "median": 250,
+  "ok": false
+ },
+ "i_halves": {
+  "n1": 66895,
+  "n2": 70563,
+  "total": 137458,
+  "ok": true
+ },
+ "j_y": {
+  "nan": 0,
+  "p999": 4.391,
+  "ok": true
+ },
+ "k_months": {
+  "months": 561,
+  "min_month_count": 2,
+  "min_market_mask": 345,
+  "ok": true
+ },
+ "ALL_OK": false
+}
