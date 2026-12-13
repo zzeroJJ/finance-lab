@@ -214,7 +214,7 @@ def sens():
         excl |= (dates >= np.datetime64(a, "D")) & (dates <= np.datetime64(z, "D"))
     keep = ~excl
     F3 = dict(F)
-    for k in ("y", "q", "cell", "K", "prior", "dates"):
+    for k in ("y", "q", "cell", "K", "M", "prior", "dates"):
         F3[k] = F[k][keep]
     out["crisis_out"] = _f_se(F3)
     return out

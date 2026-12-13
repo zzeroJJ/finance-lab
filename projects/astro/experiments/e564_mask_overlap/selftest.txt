@@ -1,0 +1,33 @@
+{
+ "a_cell_mean_err": 1.4210854715202004e-14,
+ "b_f": 12.571192294796457,
+ "b_mean_diff_k2_k1": 15.352311213880121,
+ "b_diff": 2.7811189190836636,
+ "c_inject_delta": 1.9727413979242527,
+ "d_bit_identical": true,
+ "d_se50": 2.3572020411612886,
+ "e_k_mismatch": 0,
+ "e_k_max": 4,
+ "e_k_ok": true,
+ "f_quintile_share": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2
+ ],
+ "f_ok": true,
+ "g_perm_median": 0.08940199821102202,
+ "g_ok": true,
+ "h_small_cells": 3,
+ "h_ok": true,
+ "i_n_h1": 3249,
+ "i_n_h2": 3345,
+ "i_ok": true,
+ "j_nan_y": 0,
+ "j_nan_prior": 0,
+ "j_ok": true,
+ "k_cells": 55,
+ "k_ok": true,
+ "all_ok": true
+}
