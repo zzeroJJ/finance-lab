@@ -58,8 +58,8 @@ def load_legs(dates_expected):
     o = d["Open"].values.astype(float)
     c = d["Close"].values.astype(float)
     assert (o > 0).all() and (c > 0).all(), "open/close 에 0 이하가 있다"
-    yg = 100.0 * np.log(o[1:] / c[:-1])
-    yi = 100.0 * np.log(c[1:] / o[1:])
+    yg = 1e4 * np.log(o[1:] / c[:-1])
+    yi = 1e4 * np.log(c[1:] / o[1:])
     dt1 = dt[1:]
     keep = dt1 <= int(np.datetime64(END_LABEL, "D").astype(int))
     yg, yi, dt1 = yg[keep], yi[keep], dt1[keep]
@@ -94,7 +94,7 @@ def build(volwin=VOLWIN, nq=Q_NQ, use_decade=True, use_rf=True, since=None, min_
     q = np.searchsorted(edges, pr, side="right")
     n_dec = len(decs) if use_decade else 1
     cell = q * n_dec + (dec_idx if use_decade else 0)
-    return dict(dates=ds, yg=ygs, yi=yis, U=us, prior=pr, q=q, cell=cell, nq_=nq,
+    return dict(dates=ds, yg=ygs, yi=yis, r_use=r[sel], rfb_use=rfb[sel], U=us, prior=pr, q=q, cell=cell, nq_=nq,
                 n_dec=n_dec, decs=decs, edges=edges, rf_miss=miss, sha_sp=sha_sp,
                 n_all=len(dates), mask_all=int(U.sum()), min_cell=min_cell)
 
@@ -255,6 +255,22 @@ def per_mask():
     return rows
 
 
+def bydecade():
+    F = build()
+    rg, ri, _, _ = legs(F)
+    U, ds = F["U"], F["dates"]
+    dec = (ds.astype("datetime64[Y]").astype(int) + 1970) // 10 * 10
+    rows = {}
+    for d in sorted(set(dec.tolist())):
+        sel = (dec == d) & U
+        if sel.sum() < 20:
+            continue
+        rows[str(d)] = dict(f=float(ri[sel].mean() - rg[sel].mean()),
+                            f_gap=float(rg[sel].mean()), f_intra=float(ri[sel].mean()),
+                            n=int(sel.sum()))
+    return rows
+
+
 def selftest():
     F = build()
     yg, yi, q, cell, U, ds = F["yg"], F["yi"], F["q"], F["cell"], F["U"], F["dates"]
@@ -271,12 +287,12 @@ def selftest():
     out["a_additivity_err"] = abs(f_g + f_i - f_t)
     out["a_ok"] = bool(out["a_additivity_err"] < 1e-9)
     # (b) cell 평균 손계산 대조(두 다리)
-    cg, ci = {}, {}
+    ctrlg = S.control_means(yg, q, cell, U, F["nq_"], F["n_dec"], F["min_cell"])[0]
+    ctrli = S.control_means(yi, q, cell, U, F["nq_"], F["n_dec"], F["min_cell"])[0]
     err = 0.0
     for c in np.where(ok)[0]:
         s = (cell == c) & (~U)
-        err = max(err, abs(S.control_means(yg, q, cell, U, F["nq_"], F["n_dec"], F["min_cell"])[0][c] - yg[s].mean()),
-                  abs(S.control_means(yi, q, cell, U, F["nq_"], F["n_dec"], F["min_cell"])[1][c] - yi[s].mean()))
+        err = max(err, abs(ctrlg[c] - yg[s].mean()), abs(ctrli[c] - yi[s].mean()))
     out["b_cell_mean_err"] = float(err)
     out["b_ok"] = bool(err < 1e-9)
     # (c) 주입: 장중 +10bp → f +10, 갭 +10bp → f −10
@@ -335,9 +351,10 @@ def selftest():
     # (k) cell 수
     out["k_cells"] = int(ncell)
     out["k_ok"] = bool(ncell == 55)
-    # (l) 항등: 총수익 = 두 다리
-    out["l_sum_err"] = float(np.max(np.abs((yg + yi) - (100.0 * np.log(np.exp((yg + yi) / 100.0))))))
-    out["l_ok"] = True
+    # (l) 항등: 두 다리 합 + 무위험 = 총수익
+    lerr = np.max(np.abs(yg + yi + F["rfb_use"] - F["r_use"]))
+    out["l_sum_err"] = float(lerr)
+    out["l_ok"] = bool(lerr < 1e-9)
     out["all_ok"] = bool(all([out["a_ok"], out["b_ok"], out["c_ok"], out["d_bit_identical"],
                               out["e_union_eq_or"], out["e_each_in_union"], out["f_ok"],
                               out["g_perm_ok"], out["i_ok"], out["j_ok"], out["k_ok"]]))
@@ -354,7 +371,9 @@ if __name__ == "__main__":
     elif mode == "sens":
         print(json.dumps(sens(), ensure_ascii=False, indent=1))
     elif mode == "permask":
-        print(json.dumps(permask(), ensure_ascii=False, indent=1))
+        print(json.dumps(per_mask(), ensure_ascii=False, indent=1))
+    elif mode == "bydecade":
+        print(json.dumps(bydecade(), ensure_ascii=False, indent=1))
     elif mode == "selftest":
         selftest()
     else:
