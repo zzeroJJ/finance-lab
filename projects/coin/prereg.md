@@ -5075,7 +5075,7 @@ N : 주 칸 1개(λ=0.50, 왜도 창 30일), 민감도 4칸(λ 0.25·0.75, 왜�
 ### 8. 실행 기록 칸
 
 - 사전등록 커밋: `a07d165` (2026-12-13 23:57 KST)
-- `code_commit`: `5c42b86` (`projects/coin/experiments/C110_skew_timing/run.py`)
+- `code_commit`: `1a87feb` (`projects/coin/experiments/C110_skew_timing/run.py`, 리베이스 뒤 해시)
 - `data_hashes` (`manifest.yaml`과 일치): `btcusdt_binance_1d` 6036f913b8843af8482e788de94ce4fd71c8b6266bc4a411e8bec337bf2bdd75 (2017-08-17~2026-12-12), `btcusdt_funding_binance_um` 3c7bb3b5d0d72df7a6cf25c531bb6d3f22a1b0cab30205582b038f076b35bd4c, `dtb3_fred` afedb1059cd7869677a2c17f2ad0174d7706c59ede1d429c8caa0e4acd6d1b7f
 - 시드 확인(사전등록과 양방향 일치): 20261213
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1, numpy 2.4.x. 순수 pandas 계산, LLM 미사용
