@@ -26,7 +26,7 @@ B = 2000
 K_MDE = 2.8
 SEED_B, SEED_P, SEED_S, SEED_T = 539001, 539002, 539003, 539004
 
-DELTA = None  # bp. e539 §3에서 검정력 점검 뒤 잠근다
+DELTA = 1.00     # bp. e539 §3에서 잠근다
 
 
 def load_series(tag):
@@ -221,6 +221,13 @@ def sens():
     out["spx"] = dict(start=str(g["Date"].iloc[0].date()), end=str(g["Date"].iloc[-1].date()),
                       bh=round((c[-1] / c[0] - 1) * 100, 4),
                       cagr=round(((c[-1] / c[0]) ** (1 / yrs) - 1) * 100, 4), mdd=round(mdd, 4))
+    gw = g[g["Date"] >= "1976-06-02"]
+    cw = gw["Close"].to_numpy()
+    yw = (gw["Date"].iloc[-1] - gw["Date"].iloc[0]).days / 365.25
+    out["spx_window"] = dict(start=str(gw["Date"].iloc[0].date()), end=str(gw["Date"].iloc[-1].date()),
+                             bh=round((cw[-1] / cw[0] - 1) * 100, 4),
+                             cagr=round(((cw[-1] / cw[0]) ** (1 / yw) - 1) * 100, 4),
+                             mdd=round(float((cw / np.maximum.accumulate(cw) - 1).min()) * 100, 4))
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
 
@@ -259,9 +266,11 @@ def selftest():
     chk.append(["m1_disjoint_by_series", bool(p.groupby(["tag", "mon"])["m1"].sum().max() == 1)])
     # 이중 잔차화와 더미 회귀 대조
     y = p["y"].to_numpy(float)
-    x = np.column_stack([(p["tag"] == "DGS2").to_numpy(float), p["m1"].to_numpy(float)])
+    x = np.column_stack([(p["tag"] == "DGS2").to_numpy(float),
+                         (p["tag"] == "DGS30").to_numpy(float),
+                         p["m1"].to_numpy(float)])
     beta, *_ = np.linalg.lstsq(x, y, rcond=None)
-    chk.append(["lstsq_gap", float(abs(beta[1] - f))])
+    chk.append(["lstsq_gap", float(abs(beta[2] - f))])
     # 월별 M1 행 수
     chk.append(["months", int(p["mon"].nunique()),
                 "m1_rows", int(p["m1"].sum())])
