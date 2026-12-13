@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e565_overlap_additivity_resid](#e565_overlap_additivity_resid) | A9 겹침 프리미엄은 마스크 구성으로 설명되는가 | `TBD` (2026-12-14 07:50) | 진행 중 | TBD |
+| [e565_overlap_additivity_resid](#e565_overlap_additivity_resid) | A9 겹침 프리미엄은 마스크 구성으로 설명되는가 | `19c4d06` (2026-12-14 07:50) | 완료 (규칙 2 구성으로 설명: f +5.9473bp/일, MDE 14.6672 ≤ δ\* 15.00, p .3104, 반쪽 +6.9917/+2.3283) | [results.md](experiments/e565_overlap_additivity_resid/results.md) |
 | [e564_mask_overlap](#e564_mask_overlap) | A9 9마스크 마스크일 프리미엄은 겹친 마스크 수에 비례하는가 | `ce8d3ca` (2026-12-14 07:33) | 완료 (규칙 1 비례·가산성: f +12.5712bp/마스크, MDE 6.7571 ≤ δ\* 8.00, p <.0005, 반쪽 +21.9053/+4.2999) | [results.md](experiments/e564_mask_overlap/results.md) |
 | [e563_mask_prevday](#e563_mask_prevday) | A9 9마스크 마스크일 프리미엄은 마스크 시작 하루 앞 관측일로 앞당겨 실리는가 | `7f012b6` (2026-12-14 07:22) | 완료 (규칙 2 없음, 마스크일 안에서만 실림: f −2.7632bp, MDE 7.8063 ≤ δ\* 8.00, p .3175, 반쪽 +0.5522/−5.8924) | [results.md](experiments/e563_mask_prevday/results.md) |
 | [e562_mask_nextday](#e562_mask_nextday) | A9 9마스크 마스크일 프리미엄은 마스크 다음 관측일로 이월되는가 | `94e64d4` (2026-12-14 07:30) | 완료 (규칙 2 하루짜리, 이월 없음: f +0.2850bp, MDE 7.4551 ≤ δ\* 8.00, p .9220, 반쪽 +6.6612/−5.7331) | [results.md](experiments/e562_mask_nextday/results.md) |
@@ -16295,8 +16295,11 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 (k) cell 수가 55개다.
 
 ### 8. 실행 기록
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- 시드 확인:
-- `env`:
+- 사전등록 커밋: `19c4d06` (2026-12-14 07:50 KST, 결과 계산 전)
+- `code_commit`: driver.py sha256 `ddaf25933754266102da651f3cd2ddabec460cf319301b11f3d29b68369657ac` (상수 `DELTA` 10.00→15.00 수정 뒤 판본, 판정 불변 — results §7)
+- `data_hashes`: `sp500_yahoo_1d` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b` (e560·e562·e563·e564와 같은 판본), `fomc_dates_1936_2026_20261119`, `dff_fred_1d`, `tb3ms` 변경 없음
+- 시드 확인: 부트 565001·자기검정 위약 565002, 코드 상수와 같다.
+- `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python`, pandas 3.1.1·numpy 2.4.6, 엔진은 e564 driver 경유. LLM 없음
+- 실행: 2026-12-14 07:56 KST. power → main → selftest → sens → desc 순. 사전등록 커밋 뒤 점값 첫 열람은 main.
+- 검정력: 행 24,798·겹침일 1,688(6.8070%)·cell 55(30행 미만 3)·SD_r(겹침) 124.3143·SD_e 124.5139, SE_부트 5.2383, MDE80 14.6672 → δ\* 15.00 잠금(§4 접는 범위 미발동).
+- 판정: **규칙 2 (구성으로 설명).** f **+5.9473bp/일**, SE 5.2383, **MDE 14.6672 ≤ δ\* 15.00**, p_boot .2575·p_null .3104·p_main .3104, 95% [−4.0319,+16.3453], 반쪽(1977-01-01) **+6.9917(837일)/+2.3283(851일)**. 구성 예측 평균 +17.8592 대 겹침일 잔차 +23.8065. k별 상호작용 +7.4007(k=2 1,410일)·−3.8521(k=3 243일)·+15.4301(k=4 35일). 판정 밖: 민감도 9판 +4.1514(1960~)~+7.3748(위기 제외), 이동 위약 1,179회 평균 +0.0151. 자기검정 11/11. 사전등록 뒤 코드 수정 1건(상수 `DELTA`, 판정 불변). 창 끝 2026-10-22 B&H 433.9428배·CAGR 6.3602%·MDD −86.1896%. 한계: a_m 단독 표본 오차로 SE 5.24, 겹침일 91%가 TOM 포함, 95% 상한 +16.35가 δ\* 초과.
