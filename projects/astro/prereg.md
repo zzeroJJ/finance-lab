@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e532_shiller_midterm](#e532_shiller_midterm) | 중간선거 4~9월 약세를 1871~1927 표본 밖에서 확인 | `(커밋 전)` (2026-12-13 21:30) | 실행 전 | - |
+| [e532_shiller_midterm](#e532_shiller_midterm) | 중간선거 4~9월 약세를 1871~1927 표본 밖에서 확인 | `f37b413` (2026-12-13 21:30) | 완료 (규칙 4: 전체 −141.51, 1871~1927 +69.78·1928~ −260.84) | [results.md](experiments/e532_shiller_midterm/results.md) |
 | [e531_dom_split](#e531_dom_split) | U09(1·2·19일)를 날별로 가른다 | `6f6e57b` (2026-12-13 00:25) | 검정력 폐기 (MDE 9.21~10.63, 점값 미계산) | [results.md](experiments/e531_dom_split/results.md) |
 | [e530_midterm_did](#e530_midterm_did) | 중간선거 해 4~9월 약세를 차분의 차분으로 가른다 [사후 기록] | `4e9e362` (2026-12-13 00:05) | 검정력 폐기 (MDE 11.7464 > 4.00, f 유출로 사후 기록) | [results.md](experiments/e530_midterm_did/results.md) |
 | [e529_units_panel](#e529_units_panel) | 남은 달력 단위 네 개를 16시장 패널에서 다시 잰다 | `e758dde` (2026-12-12 23:45) | 완료 (U01 +15.73·U09 +8.08 규칙 1, U22 −8.84 규칙 3, U11 +5.15 규칙 2, U04 폐기) | [results.md](experiments/e529_units_panel/results.md) |
@@ -13441,8 +13441,8 @@ cd projects/astro/experiments/e532_shiller_midterm
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- 사전등록 커밋: `f37b413` (2026-12-13 21:30 KST, 결과 계산 전 푸시)
+- `code_commit`: `f37b413`. 최종 sha256은 result.json
+- `data_hashes`: `shiller_ie_data_monthly`(1871-01~2026-10, sp_price·cpi)
+- `env`: Debian trixie, Python 3.11, numpy·pandas. LLM 미사용
+- 판정: **규칙 4(판별 불가).** 전체 f −141.51bp/월(p_boot .0005, MDE 110.018)이나 1871~1927이 +69.78로 부호 반대라 규칙 1의 두 구간 조건 불충족. 1928~2026은 −260.84(p .0005)

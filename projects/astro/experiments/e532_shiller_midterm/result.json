@@ -1,0 +1,47 @@
+{
+ "experiment": "e532_shiller_midterm",
+ "window": [
+  "1871-02-01",
+  "2026-10-01"
+ ],
+ "rows": 1869,
+ "delta_star": 120.0,
+ "n_mid_years": 39,
+ "n_non_years": 117,
+ "source": "shiller_ie_data_monthly (sp_price 월평균, cpi 실질)",
+ "mid_year_mean": -107.84,
+ "non_year_mean": 33.67,
+ "f": -141.51,
+ "se": 39.292,
+ "mde": 110.018,
+ "p_boot": 0.0004998750312421895,
+ "oos_pre1928": 69.779,
+ "n_mid_pre": 14,
+ "in_sample_1928plus": -260.838,
+ "n_mid_post": 25,
+ "placebo_shift2": 28.2,
+ "nominal_f": -133.413,
+ "verdict": "규칙 4 — 판별 불가",
+ "prereg_commit": "f37b413",
+ "code_sha256": "4bf04b9321f702be8c7bf3817b9fc97a8620a4d522ab60d56a26c4cb20080ff0",
+ "oos_detail": {
+  "pre1928": {
+   "f": 69.78,
+   "se": 49.62,
+   "mde": 138.93,
+   "p": 0.1609,
+   "mid_years": 14
+  },
+  "post1928": {
+   "f": -260.84,
+   "se": 46.69,
+   "mde": 130.73,
+   "p": 0.0005,
+   "mid_years": 25
+  }
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47,
+ "u22_status": "재검 후보에서 뺀다(현대 구간 한정)"
+}
