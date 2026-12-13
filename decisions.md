@@ -937,3 +937,14 @@
 - 검증: `check_board_contract.py` coin FAIL 0 NOTE 2(B1 3일·C032 36일), quant FAIL 0 NOTE 0. 범위 `f821499..HEAD` 위반 1건(fb266fa의 이 파일)뿐이다.
 - 남는 것: `knowledge/coin/summary.md` 70행과 `ideas/coin/2026-12-06-same-series-first.md`의 49.23/48.73은 +1 값이라 Coin-bot이 고친다. `f821499` 커밋 메시지도 +1 값이라 메시지는 고치지 않고 로그로 정정했다.
 - 결과: 이 결정, `projects/coin/code/export_board.py`, `projects/coin/knowledge/board/frontier.csv`, `tools/check_board_contract.py`, `log/coin-bot/2026-12-07-cagr-convention.md`, `weekly/2026-W49.md`.
+
+## D-0084 레버리지 총 상한은 2배로 고정하고, 그 아래에서 최적 배율을 다시 고른다 (2026-12-13)
+
+- 상태: 채택(구현 완료). 계기: YJK가 2026-12-13 한국 ETF 환경의 한도(2배)를 들어 총 상한을 2배로 고정하라고 지시했다. 2026-12-11 q191로 정한 1.95는 혼합(0.5 C0 + 0.5 T′)에 곱하는 상수이고 혼합 자체가 gross 2.12라 실제 책은 롱 2.57·gross 4.13이었다.
+- 구현: Quant-bot이 평균 gross가 2.0이 되는 배율로 내렸다. `LEV_BOOK = {"EQ3T": 1.761, "LB1": 0.903}`, `GROSS_CAP = None` 유지(`0196f2a`). 검산 잠금은 `equity_daily.CHECK[0]`에서 EQ3T 14.02/−23.65, LB1 10.97/−14.02(2026-08-31 창)이다.
+- 결과: 보드 곡선 LB1 17.90/−29.17/0.614 → **10.71/−14.02/0.764**, EQ3T 14.84/−28.64/0.518 → 13.28/−23.65/0.561. C0·B0·B1 불변. CAGR −7.19%p, MDD +15.15%p, Calmar +0.150이다.
+- 확인 1(부작용): 2026-11 결정의 T 다리 B10 가중이 0.107에서 0.000으로 바뀌었다. 직전 실행이 월말 전 가격을 썼고 12개월 창이 완결되면서 11월 10년물 초과수익이 모두 음수로 뒤집혔다. 곡선 영향 0.01%p이고 원인은 엔진이 그 시점에 최종이 아니던 가격을 읽은 것이다.
+- 확인 2(상한 아래 재선택은 열려 있다): q191의 격자는 상한이 없는 상태에서 돌았다. 0.903은 상한을 지키는 값이지 최적값이 아니다. Calmar가 0.764로 이번 주 최고인 점은 최적점이 이 근처일 수 있음을 시사하지만, 격자를 다시 돌기 전에는 최적값이라 부르지 않는다. [ideas/quant/2026-12-13-cap-and-optimum.md](ideas/quant/2026-12-13-cap-and-optimum.md).
+- 확인 3(매일 상한과 평균 상한은 다른 책): 매일 gross를 2.0으로 자르면 평균 gross 1.03, 7.52/−5.19다(계산만, 미채택). 지금 사양은 평균 2.0이라 스트레스 달에 최대 3.46까지 올라간다. 어느 쪽을 운용 사양으로 쓸지는 YJK 결정 사항으로 남긴다.
+- 검증: 보드 네 파일·운용 사양 반영. scope-check `--range d3a5c0b..HEAD` 위반 334건(이 결정 전 기준) 중 이 커밋 몫은 없다.
+- 결과: 이 결정, `projects/quant/engine-changes.md` 2026-12-13 항목, `projects/quant/knowledge/board/*`, `log/quant-bot/cap2.json`, `weekly/2026-W50.md`.

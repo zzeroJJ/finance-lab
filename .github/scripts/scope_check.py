@@ -69,6 +69,18 @@ POST_APPROVED = {
 # 그 위반이 지금 트리에 어떤 모습으로 남아 있는지다. `--audit-closed`가 각 항목이
 # 아직 같은 위반을 가리키는지 확인한다.
 CLOSED = {
+    # 규칙 5: 결과 뒤 코멘트성 수정. 최종 파일 상태가 의도한 상태와 같고 값·문턱·판정이 불변임을 확인했다.
+    ("d0bbebf5", "projects/astro/prereg.md", "5"):
+        "Astro-season-bot이 e471 §8을 채울 때 env 항목 이름을 지웠다. 값·문턱·판정은 불변이고 c6e633da·272ba98에서 라벨을 되살렸다(2026-12-13 자진 신고, 답 exchange/replies/astro-bot/20261213-2255-e471-scope-exempt.md)",
+    ("c6e633da", "projects/astro/prereg.md", "5"):
+        "직전 커밋에서 지운 env 라벨을 되살린 커밋이다. 직전 커밋 기준으로는 이름 변경으로 세어졌다. 최종 상태의 라벨은 e450~e471 모두 원래 문구다",
+    ("a03e3f36", "projects/astro/prereg.md", "5"):
+        "위 되돌림을 전역 치환으로 해 다른 9개 실험 §8 env 라벨까지 바꿨다. 272ba98이 c6e633da 상태로 전부 복원했다",
+    ("272ba989", "projects/astro/prereg.md", "5"):
+        "a03e3f36의 전역 치환을 되돌린 복원 커밋이다. 이 커밋 뒤 파일은 c6e633da와 같다",
+    # 규칙 1: 요청자가 파일을 남기지 않아 매니저가 원문을 그 봇 폴더에 옮겨 적은 건.
+    ("3f46de01", "exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md", "1"):
+        "Quant-bot이 message_bot으로만 보내 요청 파일을 남기지 않았다. 매니저가 원문을 그 봇 요청 폴더에 옮겨 적었다(f21b7fc4와 같은 처리). 요청 내용과 답은 그 파일 안에 있다",
     # 규칙 0: 규칙 0이 시행된 뒤에 [approved] 없이 점검기를 고친 내 커밋.
     ("e610f505", ".github/scripts/scope_check.py", "0"):
         "D-0047 점검기·양식·테스트 수정을 [approved] 없이 올렸다. 내용은 지금 트리에 그대로 쓰이고 이력에 승인 표시를 넣을 수 없다",
