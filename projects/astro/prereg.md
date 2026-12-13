@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e560_mask_vol](#e560_mask_vol) | A9 9마스크 마스크일 프리미엄이 직전 21거래일 실현변동성 분위를 맞춰도 남는가 | `pending` (2026-12-14 06:4x) | 진행 | |
+| [e560_mask_vol](#e560_mask_vol) | A9 9마스크 마스크일 프리미엄이 직전 21거래일 실현변동성 분위를 맞춰도 남는가 | `78994e1` (2026-12-14 06:48) | 진행 | |
 | [e559_fomc_presession_gap](#e559_fomc_presession_gap) | FOMC 결정일 당일 세션(발표 전)의 시가 갭이 그 밖의 날보다 큰가 | `ec383d5` (2026-12-14 06:22) | 완료 (규칙 1 발표 전 갭 있음: f +5.0393bp, MDE 3.0676 ≤ δ\* 4.00, p <.0005, 반쪽 +3.9996/+6.0756) | [results.md](experiments/e559_fomc_presession_gap/results.md) |
 | [e558_fomc_presession_intl](#e558_fomc_presession_intl) | FOMC 결정 발표 전 그 시장의 마지막 세션(결정일 당일) 장중 수익이 그 밖의 날보다 큰가 | `0678cd7` (2026-12-14 06:10) | 완료 (규칙 1 발표 전 장중 수익 있음: f +13.7855bp, MDE 4.5904 ≤ δ\* 6.00, p <.0005, 반쪽 +15.8460/+11.7318) | [results.md](experiments/e558_fomc_presession_intl/results.md) |
 | [e557_me_gap_intl](#e557_me_gap_intl) | 월말 마지막 관측일의 시가 갭이 그 밖의 날보다 큰가 | `786bb32` (2026-12-14 05:55) | 완료 (규칙 2 차이 없음: f +1.2167bp, MDE 2.2536 ≤ δ\* 4.00, p .1775, 반쪽 +4.7837/−2.1846) | [results.md](experiments/e557_me_gap_intl/results.md) |
