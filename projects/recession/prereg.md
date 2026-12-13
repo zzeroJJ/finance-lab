@@ -6562,3 +6562,8 @@ A~D 모두 참인 행: `정보 있음`. A·B·C 참·D 거짓: `미확정`. 그 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
 - 사전등록 커밋: `36db3ab2` (2026-12-14 02:5x KST), 실행 전 푸시 완료
+- `code_commit`: `projects/recession/code/gold_realrate.py` (이 커밋)
+- `data_hashes`: 새 파일을 만들지 않았다. `sp500_tr_yahoo_1d`, `F-F_Research_Data_Factors`, `DGS10`, `shiller_ie_data_monthly`, `lbma_gold_pm_1d` 기존 등록분 그대로.
+- 시드 확인(사전등록과 양방향 일치): 211100(R1), 211110(R2), 위약 211200~211239, 오라클 결정적. 코드와 사전등록 일치.
+- `env`: Debian trixie 컨테이너, Python 3, numpy. 엔진 `gold_realrate.py`, LLM 미사용.
+- 2026-12-14 02:5x KST 실행. 판정 **정보 없음**(두 행 A 거짓, D 참). R1 f −0.0082(p .4580, MDE80 0.0856, SR_ex 0.5408 대 상시 금 0.5490), R2 −0.0028(.4160, 0.0422, 0.5462). 684개월, 창 끝 2026-01, 금 보유 49.4%·전환 113회. 오라클 +0.2175, 위약 평균 −0.0284/−0.0128(분위 .925), 결정성 md5 `ca3d3a3af9db55e3ba2e11d4fdd70bbb`. 지연 2개월 +0.0124/+0.0072로 부호가 뒤집히는 정의 민감도는 민감도 표에만 적었다. 편차 2건(오라클 지연 1개월 오적용, 민감도 절 `sub()` 길이 오류). **접는 범위 발동(금 슬리브 시점 축 접음).** 결과 [experiments/r211/results.md](../experiments/r211/results.md).
