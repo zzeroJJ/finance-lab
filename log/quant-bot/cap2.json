@@ -1,0 +1,126 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "cap": 2.0,
+ "rows": {
+  "C0": {
+   "lev_now": 1.0,
+   "gross_mean_now": 1.0,
+   "now": {
+    "cagr": 13.04,
+    "mdd": -26.39,
+    "calmar": 0.494,
+    "n": 5764,
+    "mdd_trough": "2022-12-28"
+   },
+   "gross_max_now": 1.0,
+   "A": {
+    "lev": 2.0,
+    "gross_mean": 2.0,
+    "gross_max": 2.0,
+    "cagr": 20.43,
+    "mdd": -48.52,
+    "calmar": 0.421,
+    "n": 5764,
+    "mdd_trough": "2022-12-28"
+   },
+   "B": {
+    "gross_mean": 1.0,
+    "gross_max": 1.0,
+    "cut_pct": 0.0,
+    "lev_mean": 1.0,
+    "cagr": 13.04,
+    "mdd": -26.39,
+    "calmar": 0.494,
+    "n": 5764,
+    "mdd_trough": "2022-12-28"
+   }
+  },
+  "EQ3T": {
+   "lev_now": 2.086,
+   "gross_mean_now": 2.369,
+   "now": {
+    "cagr": 14.84,
+    "mdd": -28.64,
+    "calmar": 0.518,
+    "n": 5764,
+    "mdd_trough": "2023-10-05"
+   },
+   "gross_max_now": 3.829,
+   "A": {
+    "lev": 1.761,
+    "gross_mean": 2.0,
+    "gross_max": 3.233,
+    "cagr": 13.28,
+    "mdd": -23.66,
+    "calmar": 0.561,
+    "n": 5764,
+    "mdd_trough": "2023-10-05"
+   },
+   "B": {
+    "gross_mean": 0.959,
+    "gross_max": 0.959,
+    "cut_pct": 100.0,
+    "lev_mean": 0.953,
+    "cagr": 7.94,
+    "mdd": -15.46,
+    "calmar": 0.514,
+    "n": 5764,
+    "mdd_trough": "2022-12-28"
+   }
+  },
+  "LB1": {
+   "lev_now": 1.95,
+   "gross_mean_now": 4.318,
+   "now": {
+    "cagr": 17.92,
+    "mdd": -29.17,
+    "calmar": 0.614,
+    "n": 5764,
+    "mdd_trough": "2015-08-25"
+   },
+   "gross_max_now": 7.47,
+   "A": {
+    "lev": 0.903,
+    "gross_mean": 2.0,
+    "gross_max": 3.46,
+    "cagr": 10.71,
+    "mdd": -14.02,
+    "calmar": 0.764,
+    "n": 5764,
+    "mdd_trough": "2015-08-25"
+   },
+   "B": {
+    "gross_mean": 1.026,
+    "gross_max": 1.026,
+    "cut_pct": 100.0,
+    "lev_mean": 0.483,
+    "cagr": 7.52,
+    "mdd": -5.19,
+    "calmar": 1.45,
+    "n": 5764,
+    "mdd_trough": "2011-08-08"
+   }
+  },
+  "B0": {
+   "now": {
+    "cagr": 10.69,
+    "mdd": -55.25,
+    "calmar": 0.193,
+    "n": 5764,
+    "mdd_trough": "2009-03-09"
+   }
+  },
+  "B1": {
+   "now": {
+    "cagr": 7.9,
+    "mdd": -32.61,
+    "calmar": 0.242,
+    "n": 5764,
+    "mdd_trough": "2009-03-09"
+   }
+  }
+ }
+}
