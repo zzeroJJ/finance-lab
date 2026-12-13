@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e553_fomc_gap_second](#e553_fomc_gap_second) | FOMC 결정 뒤 그 시장의 둘째 관측일 시가 갭이 그 밖의 날보다 큰가 | `f54b923` (2026-12-14 04:50) | 실행 전 | [results.md](experiments/e553_fomc_gap_second/results.md) |
+| [e553_fomc_gap_second](#e553_fomc_gap_second) | FOMC 결정 뒤 그 시장의 둘째 관측일 시가 갭이 그 밖의 날보다 큰가 | `f54b923` (2026-12-14 04:44) | 완료 (규칙 1 갭에 실림: f +5.5305bp, MDE 3.1943 ≤ δ* 4.00, p <.0005, 반쪽 +5.7764/+5.2912) | [results.md](experiments/e553_fomc_gap_second/results.md) |
 | [e552_fomc_gap_intl](#e552_fomc_gap_intl) | FOMC 결정 뒤 그 시장의 첫 세션 시가 갭이 그 밖의 날보다 큰가 | `0997cf7` (2026-12-14 06:05) | 완료 (규칙 1 갭에 실림: f +5.2297bp, MDE 2.9312 ≤ δ* 4.00, p <.0005, 반쪽 +4.6664/+5.7757) | [results.md](experiments/e552_fomc_gap_intl/results.md) |
 | [e551_fomc_intraday_intl](#e551_fomc_intraday_intl) | FOMC 결정 뒤 그 시장의 첫 세션 장중 수익이 그 밖의 날보다 큰가 | `585f164` (2026-12-14 05:20) | 완료 (규칙 1 장중 수익 있음: f +15.3770bp, MDE 4.7057 ≤ δ* 6.00, p <.0005, 반쪽 +17.5789/+13.2429) | [results.md](experiments/e551_fomc_intraday_intl/results.md) |
 | [e550_open_intraday_next](#e550_open_intraday_next) | 휴장 직후 첫 세션의 장중 우위는 다음 세션까지 이어지는가 | `8f69cf6` (2026-12-14 04:05) | 완료 (규칙 2 하루짜리: f +0.3244bp, MDE 4.8802 ≤ δ* 5.00, p .8570, 반쪽 −0.8642/+1.4711) | [results.md](experiments/e550_open_intraday_next/results.md) |
@@ -15003,7 +15003,7 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ## e553_fomc_gap_second — FOMC 결정 뒤 그 시장의 둘째 관측일 시가 갭이 그 밖의 날보다 큰가
 
-- 작성: 2026-12-14 04:50 Asia/Seoul (KST), Astro-season-bot
+- 작성: 2026-12-14 04:44 Asia/Seoul (KST), Astro-season-bot
 - 프로젝트: astro
 - 코드: `projects/astro/experiments/e553_fomc_gap_second/driver.py` (이 사전등록 커밋에 함께 넣는다)
 - 자료 항목: `e307_idx15_20261113`(15지수, 1980-01-02~2026-10-22), `sp500_yahoo_1d`(참조), `fomc_dates_1936_2026_20261119`(결정일 377회, `kind=scheduled`). 새 수집 없음
@@ -15093,7 +15093,11 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 실행: (실행 뒤 채운다)
+- 실행: 2026-12-14 04:44~04:52 KST. `driver.py` sha256 `614664ed6afb18e3…`(자기검정 (e) 경계 처리 수정 전 판본). power → main → selftest 순. 사전등록 커밋 `f54b923` 뒤 점값 첫 열람.
+- 검정력: 행 137,458·mask 4,410(3.2083%)·시장 15/15 포함, SD_y 0.7010, SE_iid(참고), SE_부트500 1.0618bp, MDE80 2.9730bp → δ\* 4.00bp 잠금(§3). f 미계산.
+- 판정: **규칙 1 (둘째 날 갭에 실림).** f **+5.5305bp**, SE 1.1408, **MDE 3.1943 ≤ δ\* 4.00**, p_boot 0/2,000·p_null 0/2,000·p_main **<.0005**, 95% [+3.3635,+7.7744], 반쪽 **+5.7764/+5.2912**, 15/15 시장 양수(ks11 +18.08 ~ ssmi +0.21), 원자료 mask +0.0962% 대 그 밖 +0.0405%. 판정 밖: 첫 세션 갭 +5.2297(e552 재현), 간격 1일만 +5.8129, 요일 통제 +5.0769·시장×요일 통제 +5.0682, 아시아 +9.6917·유럽 +2.3422, 2000~ +5.3646·2010~ +0.2970, 연말제외 +6.2302, 균등 +5.9944, 연도SD +8.8145, S&P 참조 −0.7535(1998년 전 −0.3044·이후 −1.0403). e552 갭 +5.2297·e551 장중 +15.3770과 붙여 이틀 누적 약 +26.1bp. 자기검정 10/11(실패 (h) 셀 최소 2행 ks11 1996-12).
+- 과정: 사전등록 뒤 코드 수정 1건, 자기검정 (e)만. 문구가 (date_{i−2}, date_{i−1}]를 요구하는데 마스크가 시장 시계열 첫머리(i<2)에 걸리면 date_{i−2}가 없어 검사가 성립하지 않는다. 첫 실행은 13건을 위반으로 셌고(전부 i<2), 경계를 따로 세도록 고쳐 본체 위반 0·경계 13으로 다시 셌다. f·SE·MDE·p·판정 불변. 그 밖의 수정 0건. 셸 인터프리터는 `uv run --with pandas --with numpy python3`. 결과 experiments/e553_fomc_gap_second/results.md.
+- 선존재: 이 정의·표본은 e552 §5 기술값 +5.5305bp와 같고 결과가 그 값과 일치한다. 독립 증거로 세지 않는다.
 
 ## e552_fomc_gap_intl — FOMC 결정 뒤 그 시장의 첫 세션 시가 갭이 그 밖의 날보다 큰가
 

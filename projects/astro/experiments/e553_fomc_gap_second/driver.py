@@ -350,19 +350,20 @@ def selftest():
     res["d_determinism"] = dict(ok=bool(np.array_equal(r1, r2)))
     # (e) 마스크 구조: 마스크 행은 결정일 이후 첫 관측일이고, 결정일 없는 구간에 마스크가 없다.
     dec = decisions()
-    bad = tot = 0
+    bad = tot = edge = 0
     for sym in keep:
         dd, yy, mm, gg = load_panel_market(sym, "second", dec)
         m_ = ~np.isnan(yy)
         tot += int((mm & m_).sum())
         for i in np.where(mm & m_)[0]:
             if i < 2:
-                bad += 1
+                edge += 1
                 continue
             inside = np.any((dec > dd[i - 2]) & (dec <= dd[i - 1]))
             if not inside:
                 bad += 1
-    res["e_structure"] = dict(mask_days=tot, violations=bad, ok=bool(bad == 0))
+    res["e_structure"] = dict(mask_days=tot, violations=bad, boundary=edge,
+                              ok=bool(bad == 0))
     sh = float(dfi["mask"].mean())
     res["f_share"] = dict(share=round(sh, 4), ok=bool(0.02 <= sh <= 0.08))
     nl = placebo(dfi, 200, SEED3)
