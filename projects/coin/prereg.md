@@ -104,7 +104,7 @@
 | [C113](#c113) | 코어 규칙(w29 × 난이도 게이트)이 2020년 이전 8년 표본에서도 B0를 이기는가 (표본 밖 측정) | `5194a20` (2026-12-14 01:05) | 완료 (판별 불가) | [results.md](experiments/C113_oos_pre2020/results.md) |
 | [C112](#c112) | 코어 규칙의 성과가 신호일 종가 체결 가정에 얼마나 기대는가 (체결 시차 측정) | `8bf4771` (2026-12-14 00:41) | 완료 (취약) | [results.md](experiments/C112_exec_lag/results.md) |
 | [C114](#c114) | 게이트를 뺀 w29 단독 책이 전체 기간에서 게이트 코어보다 낙폭 대비 수익이 높은가 (책 후보 측정) | `3175943` (2026-12-14 01:5x) | 완료 (판별 불가) | [results.md](experiments/C114_no_gate_book/results.md) |
-| [C115](#c115) | 코어 규칙의 우위가 같은 평균 노출의 정적 BTC 부분투자를 넘는가 (측정) | `TBD` (2026-12-14 01:4x) | 실행 전 (사전등록) | [results.md](experiments/C115_static_exposure/results.md) |
+| [C115](#c115) | 코어 규칙의 우위가 같은 평균 노출의 정적 BTC 부분투자를 넘는가 (측정) | `3cdfa2e` (2026-12-14 01:44) | 완료 (판별 불가) | [results.md](experiments/C115_static_exposure/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -5440,7 +5440,10 @@ N : 측정 1건(f 하나), 민감도 3칸(2020-01-01~2026-12-12 창, w̄ 0.50 �
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `TBD` (2026-12-14 01:4x KST)
-- `code_commit`: `TBD` (`experiments/C115_static_exposure/res.py`)
+- 사전등록 커밋: `3cdfa2e` (2026-12-14 01:44 KST)
+- `code_commit`: `3cdfa2e` (`experiments/C115_static_exposure/res.py`)
 - 시드 확인: 20261214, 20일 블록 5,000회
-- 판정: TBD
+- 창 2012-02-04~2026-12-12 5,426일, 반쪽 2019-07-10. 코어 63.77/−51.51/1.2382 대 정적 37.79/−48.73/0.7756, f +46.2609, p_boot .0900, CI90 [−10.019,+136.651], MDE 127.417 → 판별 불가(§4 잠금).
+- 자기검정: 엔진 최대차 0.0, 정적 w̄1 대 BTC 최대차 0.0, 두 실행 `result.json` md5 `0f60fa296f9479f162685e2f8dc61b3c` 동일.
+- 자료 해시: `btc_usd_ext_1d` b822a93f0edf9db7e7ecf2caad05dfa78f36b91aed9f600ee7ba30e5cc05cd5f, `spot_btcusdt_binance_1d` f0c463e93a30b008820d251791ad75f2f24119adc8e066c0ef59da654b61b801.
+- `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1. 순수 pandas 계산, LLM 미사용
