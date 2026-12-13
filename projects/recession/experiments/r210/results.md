@@ -2,7 +2,7 @@
 
 - 실행: 2026-12-14 04:05 KST, Recession-bot. 사용량 채우기 라운드.
 - 사전등록: `886db0f6` (2026-12-14 03:45 KST), `projects/recession/prereg.md` ## r210. 실행 전 커밋·푸시.
-- 코드: `projects/recession/code/withdraw.py` (`ed9f3f56`)
+- 코드: `projects/recession/code/withdraw.py` (`74294bad`)
 - 자료: `sp500_tr_yahoo_1d` 월말 총수익(`projx.us()`), F-F 월별 `RF`, `shiller_ie_data_monthly`의 `cpi`.
 - 표본: 1927-12~2026-09, **1,186개월, 창 끝 2026-09**, 30년(360개월) 창 827개(겹침 허용), 창 시작 1927-12~1996-10, 편도 10bp.
 - 통계량: `SWR(s) = 1200·exp(−L_s)/(C_s+360 − C_s)`, `L = cumsum(log(1+g))`, `C = cumsum(exp(−L))`, `g` 실질 월수익, `f = 평균_s SWR_rule − 평균_s SWR_base` (%p/년).

@@ -6493,7 +6493,7 @@ A~D 모두 참인 행: `정보 있음`. A·B·C 참·D 거짓: `미확정`. 그 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
 - 사전등록 커밋: `886db0f6` (2026-12-14 03:45 KST), 실행 전 푸시 완료
-- `code_commit`: `ed9f3f56`
+- `code_commit`: `74294bad`
 - `data_hashes` (`manifest.yaml`과 일치): 이 실행에서 해시를 다시 뽑지 않았다. 쓰는 자료(`sp500_tr_yahoo_1d`, `F-F_Research_Data_Factors`, `shiller_ie_data_monthly`)는 기존 등록 id 그대로이고 새 파일을 만들지 않았다.
 - 시드 확인(사전등록과 양방향 일치): 210100(R1), 210110(R2), 210125(부분 0.25), 위약은 순환 이동(시드 없음), 오라클 결정적. 코드와 사전등록 일치.
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie 컨테이너, Python 3, numpy. 엔진 `projects/recession/code/withdraw.py`, LLM 미사용.

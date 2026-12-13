@@ -10,7 +10,7 @@
  "meta": {
   "block": 120,
   "closure": "두 행 다 A 거짓 → 인출 단계 축 접음",
-  "code_commit": "ed9f3f56",
+  "code_commit": "74294bad",
   "md5": "8ca2cf4933a325f515a22418c2e25e45",
   "prereg_commit": "886db0f6",
   "reps": 2000,
