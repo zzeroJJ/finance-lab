@@ -99,7 +99,7 @@
 | [C107](#c107) | ETH 내재변동성이 BTC 대비 쌀 때 ETH/BTC 비중을 키우는가 (상대 변동성) | `c826c15` | 완료 (미달) | [results.md](experiments/C107_eth_btc_vol/results.md) |
 | [C108](#c108) | R0131 의 48.99% 가 소수 날짜와 시작점에 기대는가 (견고성 측정) | `a0eb5c1` | 완료 (취약) | [results.md](experiments/C108_robustness/results.md) |
 | [C109](#c109) | R0131 의 꼬리 10일은 BTC 자체의 꼬리인가, 꼬리 밖에서 코어가 B0 를 이기는가 (귀속 분해 측정) | `7e06019` (2026-12-13 23:52) | 완료 (판별 불가) | [results.md](experiments/C109_tail_attrib/results.md) |
-| [C110](#c110) | BTC 30일 실현 왜도가 높을 때(복권형) 노출을 줄이면 낙폭 대비 수익이 개선되는가 (실현 왜도 타이밍, 지도 4번) | `TBD` | 진행 중 | TBD |
+| [C110](#c110) | BTC 30일 실현 왜도가 높을 때(복권형) 노출을 줄이면 낙폭 대비 수익이 개선되는가 (실현 왜도 타이밍, 지도 4번) | `a07d165` (2026-12-13 23:57) | 완료 (판별 불가) | [results.md](experiments/C110_skew_timing/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -5074,8 +5074,8 @@ N : 주 칸 1개(λ=0.50, 왜도 창 30일), 민감도 4칸(λ 0.25·0.75, 왜�
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋:
-- `code_commit`:
-- `data_hashes` (`manifest.yaml`과 일치):
+- 사전등록 커밋: `a07d165` (2026-12-13 23:57 KST)
+- `code_commit`: `5c42b86` (`projects/coin/experiments/C110_skew_timing/run.py`)
+- `data_hashes` (`manifest.yaml`과 일치): `btcusdt_binance_1d` 6036f913b8843af8482e788de94ce4fd71c8b6266bc4a411e8bec337bf2bdd75 (2017-08-17~2026-12-12), `btcusdt_funding_binance_um` 3c7bb3b5d0d72df7a6cf25c531bb6d3f22a1b0cab30205582b038f076b35bd4c, `dtb3_fred` afedb1059cd7869677a2c17f2ad0174d7706c59ede1d429c8caa0e4acd6d1b7f
 - 시드 확인(사전등록과 양방향 일치): 20261213
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1, numpy 2.4.x. 순수 pandas 계산, LLM 미사용
