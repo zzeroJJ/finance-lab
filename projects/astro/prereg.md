@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e555_lny_gap_split](#e555_lny_gap_split) | 음력설 연휴 직전 3거래일의 프리미엄은 시가 갭에 실리는가, 장중에 실리는가 | `(사전등록 커밋)` (2026-12-14 05:40) | 진행 중 | — |
+| [e555_lny_gap_split](#e555_lny_gap_split) | 음력설 연휴 직전 3거래일의 프리미엄은 시가 갭에 실리는가, 장중에 실리는가 | `1da672d` (2026-12-14 05:40) | 완료 (규칙 2 고른 분배: f +6.6016bp, MDE 7.8827 ≤ δ\* 10.00, p .0280, 반쪽 +16.9500/−2.9900) | [results.md](experiments/e555_lny_gap_split/results.md) |
 | [e554_me_intraday_intl](#e554_me_intraday_intl) | 월말 마지막 관측일의 장중(시가→종가) 수익이 그 밖의 날보다 큰가 | `a4519e3` (2026-12-14 07:05) | 완료 (규칙 2 차이 없음: f +4.7292bp, MDE 3.8240 ≤ δ* 5.00, p .0015, 반쪽 +10.1421/−0.4323) | [results.md](experiments/e554_me_intraday_intl/results.md) |
 | [e553_fomc_gap_second](#e553_fomc_gap_second) | FOMC 결정 뒤 그 시장의 둘째 관측일 시가 갭이 그 밖의 날보다 큰가 | `f54b923` (2026-12-14 04:44) | 완료 (규칙 1 갭에 실림: f +5.5305bp, MDE 3.1943 ≤ δ* 4.00, p <.0005, 반쪽 +5.7764/+5.2912) | [results.md](experiments/e553_fomc_gap_second/results.md) |
 | [e552_fomc_gap_intl](#e552_fomc_gap_intl) | FOMC 결정 뒤 그 시장의 첫 세션 시가 갭이 그 밖의 날보다 큰가 | `0997cf7` (2026-12-14 06:05) | 완료 (규칙 1 갭에 실림: f +5.2297bp, MDE 2.9312 ≤ δ* 4.00, p <.0005, 반쪽 +4.6664/+5.7757) | [results.md](experiments/e552_fomc_gap_intl/results.md) |
@@ -15377,4 +15377,7 @@ p_main = max(p_boot, p_null). p_boot는 21거래일 블록 부트 2,000회(귀�
 
 ### 8. 실행 기록
 
-- 실행: (사전등록 커밋 뒤 채운다)
+- 실행: 2026-12-14 05:45 KST. `driver.py` sha256 `6e64e88ed948cdab225d…`. power → main → selftest 순. 사전등록 커밋 뒤 점값 첫 열람.
+- 검정력: 행 137,458·mask 1,647(1.1982%)·SD_diff 1.2769, SE_iid 2.86bp, SE_부트200 3.10bp, MDE80 8.68bp → δ\* 10.00bp 잠금(§3). main에서 SE 2.8153·MDE 7.8827.
+- 판정: **규칙 2 (고른 분배).** f **+6.6016bp**, SE 2.8153, **MDE 7.8827 ≤ δ\* 10.00**, p_boot .0220·p_null .0280·p_main .0280, 95% [+1.0300,+12.1500], 반쪽 **+16.9500/−2.9900**, 장중 +13.4801·갭 +6.8785·합 +20.3586, 시장별 차이 9/15 양수. 판정 밖: 아시아 +10.4900·유럽 −0.3800, 2000~ +6.0900·2010~ −1.6200, S&P 참조 +5.5000.
+- 과정: 사전등록 뒤 코드 수정 1건(anchors 파싱, power 전, 수치 무관). 셸 인터프리터는 `/home/rakazo/venv/bin/python3`. 결과 experiments/e555_lny_gap_split/results.md.

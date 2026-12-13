@@ -1,0 +1,2 @@
+/home/rakazo/bots/cmwc4bsfib2bmx4s89cm8hrnc/finance-lab/projects/astro/experiments/e555_lny_gap_split/driver.py:224: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  out["sessions_only_gap1"] = round(main_f(df[df["date"].dt.dayofweek <= 3])[0], 4)
