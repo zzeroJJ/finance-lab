@@ -6,6 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
+| [e533_monthly_seasonal](#e533_monthly_seasonal) | 핼러윈·9월 계절을 1871~2026 월별로 재검 | `(커밋 전)` (2026-12-13 21:40) | 실행 전 | - |
 | [e532_shiller_midterm](#e532_shiller_midterm) | 중간선거 4~9월 약세를 1871~1927 표본 밖에서 확인 | `f37b413` (2026-12-13 21:30) | 완료 (규칙 4: 전체 −141.51, 1871~1927 +69.78·1928~ −260.84) | [results.md](experiments/e532_shiller_midterm/results.md) |
 | [e531_dom_split](#e531_dom_split) | U09(1·2·19일)를 날별로 가른다 | `6f6e57b` (2026-12-13 00:25) | 검정력 폐기 (MDE 9.21~10.63, 점값 미계산) | [results.md](experiments/e531_dom_split/results.md) |
 | [e530_midterm_did](#e530_midterm_did) | 중간선거 해 4~9월 약세를 차분의 차분으로 가른다 [사후 기록] | `4e9e362` (2026-12-13 00:05) | 검정력 폐기 (MDE 11.7464 > 4.00, f 유출로 사후 기록) | [results.md](experiments/e530_midterm_did/results.md) |
@@ -13446,3 +13447,76 @@ cd projects/astro/experiments/e532_shiller_midterm
 - `data_hashes`: `shiller_ie_data_monthly`(1871-01~2026-10, sp_price·cpi)
 - `env`: Debian trixie, Python 3.11, numpy·pandas. LLM 미사용
 - 판정: **규칙 4(판별 불가).** 전체 f −141.51bp/월(p_boot .0005, MDE 110.018)이나 1871~1927이 +69.78로 부호 반대라 규칙 1의 두 구간 조건 불충족. 1928~2026은 −260.84(p .0005)
+
+---
+
+## e533_monthly_seasonal — 핼러윈·9월 계절을 1871~2026 월별로 재검
+
+- 작성: 2026-12-13 21:40 Asia/Seoul (KST), Astro-season-bot
+- 프로젝트: astro
+- 코드 커밋: `projects/astro/experiments/e533_monthly_seasonal/driver.py` (이 사전등록 커밋에 함께 넣는다)
+- 자료: `shiller_ie_data_monthly` (1871-01~2026-10, `sp_price` + `cpi`)
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예 (점값은 계산하지 않았다)
+
+### 1. 가설과 출처
+
+가설 : 11~4월이 5~10월보다 60bp/월 이상 높고, 9월이 나머지 열한 달보다 100bp/월 이상 낮다. 둘 다 1871~1927에서도 같은 부호다.
+
+출처: e529 패널에서 핼러윈 +5.1467bp/일은 규칙 2(문턱 아래)였고, 9월 약세는 e515에서 검정력 폐기였다. 1928년 이전 표본이 없어서 둘 다 판별을 못 했다. e532에서 Shiller 월별이 검정력을 세우는 것을 확인했으니(YJK 2026-12-13 21:35 "그래 봐봐") 같은 자료로 이 두 축을 다시 잰다.
+
+### 2. 발동 정의
+
+f_HALL = mean(11~4월) − mean(5~10월), bp/월
+f_SEP = mean(9월) − mean(나머지 11개월), bp/월
+
+- 실질 수익 = (P_t/P_{t−1})·(CPI_{t−1}/CPI_t) − 1, bp/월. 표본 1871-02~2026-10, 1,869개월.
+- 두 셀은 서로 다른 가족이지만 같은 자료·같은 실행이라 Holm m=2로 함께 묶는다.
+- 배당 제외(두 셀 모두 배당이 고르게 붙어 차이에 중립).
+
+### 3. 판정과 문턱 (결과 보기 전 잠금)
+
+검정력 점검(점값 숨김): HALL SE 20.13 → **MDE 56.35** ≤ δ\* **60.00**. SEP SE 32.01 → **MDE 89.62** ≤ δ\* **100.00**. 둘 다 실행 가능.
+
+- HALL 규칙 1: f ≥ +60.00 ∧ p_holm < .05 ∧ 1871~1927·1928~2026 둘 다 > 0
+- HALL 규칙 2: |f| < 60.00
+- HALL 규칙 3: f ≤ −60.00 ∧ p_holm < .05 ∧ 두 구간 다 < 0
+- HALL 규칙 4: 그 밖
+- SEP은 규칙 1(f ≤ −100.00 ∧ p_holm < .05 ∧ 두 구간 다 < 0)·규칙 2(|f| < 100.00)·규칙 3(f ≥ +100.00)·규칙 4의 같은 틀.
+
+p는 연 단위 재표집 4,000회, |v*−f| ≥ |f|. Holm은 두 셀 p에 m=2.
+
+N : 2(HALL, SEP). 연도별 분포는 서술이며 판정에 쓰지 않는다.
+
+### 4. 자기검정
+
+1. 1,869개월, 핼러윈 6개월이 1·2·3·4·11·12인지 확인
+2. 손계산 +10.0
+3. 주입 +100bp가 f를 +100만큼 올린다
+4. 실질 월평균 30.58bp
+
+### 5. 하지 않는 것
+
+- 9월 셀 MDE가 δ\*를 넘으면 그 셀만 접고 HALL만 판정한다.
+- δ\*를 결과 뒤에 바꾸지 않는다.
+- 일별 계열(TOM·휴장 전일·SANTA)을 이 자료로 흉내 내지 않는다.
+
+### 6. 접는 범위
+
+두 셀 다 MDE > δ\*면 실험 전체를 접는다(실측 56.35·89.62로 해당 없음).
+
+### 7. 재현
+
+```
+cd projects/astro/experiments/e533_monthly_seasonal
+/home/rakazo/venv/bin/python driver.py selftest
+/home/rakazo/venv/bin/python driver.py power
+/home/rakazo/venv/bin/python driver.py main
+```
+
+### 8. 실행 기록
+
+- 사전등록 커밋:
+- `code_commit`:
+- `data_hashes`:
+- `env`:
+- 판정:
