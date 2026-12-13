@@ -103,7 +103,7 @@
 | [C111](#c111) | 알트 슬리브 수익은 소수 날짜·종목·시기 한쪽에 실려 있는가 (견고성 측정) | `57c2208` (2026-12-14 00:1x) | 완료 (분산) | [results.md](experiments/C111_sleeve_robust/results.md) |
 | [C113](#c113) | 코어 규칙(w29 × 난이도 게이트)이 2020년 이전 8년 표본에서도 B0를 이기는가 (표본 밖 측정) | `5194a20` (2026-12-14 01:05) | 완료 (판별 불가) | [results.md](experiments/C113_oos_pre2020/results.md) |
 | [C112](#c112) | 코어 규칙의 성과가 신호일 종가 체결 가정에 얼마나 기대는가 (체결 시차 측정) | `8bf4771` (2026-12-14 00:41) | 완료 (취약) | [results.md](experiments/C112_exec_lag/results.md) |
-| [C114](#c114) | 게이트를 뺀 w29 단독 책이 전체 기간에서 게이트 코어보다 낙폭 대비 수익이 높은가 (책 후보 측정) | `TBD` (2026-12-14 01:5x) | 실행 전 (사전등록) | `experiments/C114_no_gate_book/results.md` |
+| [C114](#c114) | 게이트를 뺀 w29 단독 책이 전체 기간에서 게이트 코어보다 낙폭 대비 수익이 높은가 (책 후보 측정) | `3175943` (2026-12-14 01:5x) | 완료 (판별 불가) | [results.md](experiments/C114_no_gate_book/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -5367,8 +5367,10 @@ N : 측정 1건(f 하나), 민감도 3칸(가격 원천 바이낸스만 2018-03-
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `TBD`
-- `code_commit`: `TBD`
-- `data_hashes`: `TBD`
+- 사전등록 커밋: `3175943` (2026-12-14 01:5x KST)
+- `code_commit`: `TBD` (`experiments/C114_no_gate_book/res.py`)
+- `data_hashes` (실측 sha256): `btc_spot_bitstamp_1d` 8ddaf02cbf741c99db40e90b535380acf50412540da23b7fd6299cb2eb6a0da6, `btcusd_coinbase_1d` 6fcb490bdf1287e89519a5dcee202d1a02c3a5799e115408d9c924b50ac5adb1, `btc_difficulty_blockchain` 0782334da7da980f886a31de90ff1ca024694ea9d1edc004516c066de9ef9352. 파생 계열 `btc_usd_ext_1d` 5,596행(2011-08-18~2026-12-12), 마지막 난이도 관측 2026-12-03.
 - 시드 확인: 20261214, 20일 블록 5,000회
+- 창 2012-02-04~2026-12-12 5,426일, 반쪽 2019-07-10. 단독 89.76/−48.80/1.8392 대 게이트 63.77/−51.51/1.2382, f +60.1055, p_boot .1112, MDE 44.5596 > 20.00 → 판별 불가(§4 잠금).
+- 자기검정: 바이낸스 원천 2020+ 코어 39.05/−22.70·게이트 고정 40.70/−35.57 = C112 공표 일치, 게이트 1칸 밀면 652일 뒤집힘, 두 실행 `result.json` md5 `b98e4fd89d584bbbf59b5acd1b84ea96` 동일.
 - `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1. 순수 pandas 계산, LLM 미사용
