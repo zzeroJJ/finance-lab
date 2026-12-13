@@ -101,7 +101,7 @@
 | [C109](#c109) | R0131 의 꼬리 10일은 BTC 자체의 꼬리인가, 꼬리 밖에서 코어가 B0 를 이기는가 (귀속 분해 측정) | `7e06019` (2026-12-13 23:52) | 완료 (판별 불가) | [results.md](experiments/C109_tail_attrib/results.md) |
 | [C110](#c110) | BTC 30일 실현 왜도가 높을 때(복권형) 노출을 줄이면 낙폭 대비 수익이 개선되는가 (실현 왜도 타이밍, 지도 4번) | `a07d165` (2026-12-13 23:57) | 완료 (판별 불가) | [results.md](experiments/C110_skew_timing/results.md) |
 | [C111](#c111) | 알트 슬리브 수익은 소수 날짜·종목·시기 한쪽에 실려 있는가 (견고성 측정) | `57c2208` (2026-12-14 00:1x) | 완료 (분산) | [results.md](experiments/C111_sleeve_robust/results.md) |
-| [C112](#c112) | 코어 규칙의 성과가 신호일 종가 체결 가정에 얼마나 기대는가 (체결 시차 측정) | `TBD` (2026-12-14 00:4x) | 실행 전 (사전등록) | [results.md](experiments/C112_exec_lag/results.md) |
+| [C112](#c112) | 코어 규칙의 성과가 신호일 종가 체결 가정에 얼마나 기대는가 (체결 시차 측정) | `8bf4771` (2026-12-14 00:41) | 완료 (취약) | [results.md](experiments/C112_exec_lag/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
 
@@ -5216,8 +5216,9 @@ N : 측정 1건(주 칸 k=2), 민감도 2칸(k=3·k=5, Holm 밖), 유효 시험 
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `TBD`
-- `code_commit`: `TBD`
-- `data_hashes` (`manifest.yaml`과 일치): `TBD`
+- 사전등록 커밋: `8bf4771` (2026-12-14 00:41 KST)
+- `code_commit`: `0681a16` (`projects/coin/experiments/C112_exec_lag/res.py`)
+- `data_hashes` (내 실측 sha256): `spot_btcusdt_binance_1d` f0c463e93a30b008820d251791ad75f2f24119adc8e066c0ef59da654b61b801, `btc_difficulty_blockchain` 2045f98b1a0a6180a534760f73f05956ee8600d5697d1322f4cdf00fb77c317f. `manifest.yaml` 에 적힌 값은 6036f913…·0782334d… 로 낡았다(파일이 그 뒤 갱신됨). 창 끝 날짜는 파일 실측 2026-12-12 로 맞췄다.
 - 시드 확인(사전등록과 양방향 일치): 해당 없음(결정적 계산)
+- 두 실행 `result.json` md5 `e0ba5155cb4d3945c43f0b44f103fbd4` 동일
 - `env`: Debian trixie 컨테이너, `/home/rakazo/venv/bin/python` 3.11.16, pandas 3.1.1. 순수 pandas 계산, LLM 미사용
