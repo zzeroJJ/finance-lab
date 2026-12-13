@@ -1,7 +1,7 @@
 # r206 결과 — 60/40 위 국채 다리를 10년 금리 10개월 이평으로 재면 초과 샤프가 오르는가
 
 - 실행: 2026-12-14 01:45 KST, Recession-bot. 사용량 채우기 라운드.
-- 사전등록: 커밋 `(아래 push 커밋의 부모)` — `projects/recession/prereg.md` ## r206 (실행 전 커밋·푸시)
+- 사전등록: `9805af19` (2026-12-14 01:52 KST, rebase 뒤 해시), `projects/recession/prereg.md` ## r206. 절은 01:20에 작성했고 커밋이 실행 뒤에 이뤄진 절차 위반 1건이 있다(§5 편차).
 - 코드: `projects/recession/code/bond_sleeve_timing.py` (`bond_leg.py`·`projx.py` 재사용)
 - 자료: `F-F_Research_Data_Factors`(Mkt-RF·RF), `DGS10`(월평균, par 10년 반년 쿠폰 롤). 1962-11~2026-09, **767개월, 창 끝 2026-09**, 편도 10bp.
 - 통계량: `t = 1[y_t < MA10(y)]`(금리 이평 아래면 국채 보유), delay 1개월. `e_y = 0.6(x−rf) + w_b(b−rf) − 0.10|w_b−w_b,prev|`, `w_b = 0.4t`(R1) / `0.4(0.5+0.5t)`(R2). `e_0 = 0.6(x−rf) + 0.4(b−rf)`. `f = SR_ex(e_y) − SR_ex(e_0)`.
