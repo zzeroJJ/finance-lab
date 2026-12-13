@@ -1,0 +1,74 @@
+{
+  "id": "e544_open_gap_intl",
+  "title": "휴장 직후 첫 세션의 시가 갭이 그 밖의 날보다 큰가",
+  "project": "astro",
+  "unit": "U03 (휴장 세션) 네 번째 축: 시가 갭",
+  "prereg_commit": "56b28d7",
+  "run_at_kst": "2026-12-14 02:30",
+  "window": {"start": "1980-01-02", "end": "2026-10-22", "half_split": "2008-01-01"},
+  "data": {
+    "panel": "e307_idx15_20261113",
+    "markets": 15,
+    "rows": 137458,
+    "mask_days": 4342,
+    "mask_share": 0.031588,
+    "cells_market_year": 559,
+    "cell_min_rows": 2
+  },
+  "definition": {
+    "y": "100*ln(Open_t/Close_{t-1})/gap_days (percent per calendar day; 1 percent = 100bp)",
+    "mask": "gap_days in {2} U [4,10]",
+    "fe": "market x year",
+    "f_percent": -0.006449,
+    "f_bp_per_day": -0.6449
+  },
+  "judgment": {
+    "rule": "규칙 2 (차이 없음)",
+    "dstar_bp_per_day": 2.0,
+    "f_bp_per_day": -0.6449,
+    "se_boot_bp": 0.5709,
+    "mde80_bp": 1.5986,
+    "p_boot": 0.267,
+    "p_null": 0.489,
+    "p_main": 0.489,
+    "ci95_bp": [-1.78, 0.46],
+    "halves_bp": {"h1": -0.87, "h2": -0.42},
+    "halves_rows": {"h1": [66895, 2129], "h2": [70563, 2213]}
+  },
+  "levels_bp_per_day": {"mask": 3.41, "rest": 3.73},
+  "per_market_f_bp": {
+    "aex": -1.3, "axjo": 0.3, "bsesn": -3.0, "bvsp": -4.0, "fchi": -0.1,
+    "ftse": -0.8, "gdaxi": 2.1, "gsptse": 2.3, "hsi": -1.2, "ibex": 1.2,
+    "ks11": -4.2, "n225": 2.0, "ssmi": -1.2, "sti": 1.4, "twii": -7.7
+  },
+  "per_market_negative": 9,
+  "sensitivity_bp": {
+    "gap_only_4to10": -1.31,
+    "asia": -1.11,
+    "europe": 0.57,
+    "y2000_up": -0.74,
+    "y2010_up": -1.36,
+    "equal_weight": -0.95,
+    "no_yearend": -0.97,
+    "intraday_same_session": 8.06,
+    "spx_ref": -0.85,
+    "spx_pre1998": 0.21,
+    "spx_post1998": -1.76
+  },
+  "selftest": {"passed": 8, "total": 10, "failed": ["e_structure_double_count_39", "h_cell_min_2"]},
+  "process_defects": [
+    "DSTAR 상수가 3.00으로 남아 첫 main 실행에 쓰였다(사전등록 2.00). 규칙 2로 판정 동일.",
+    "단위: prereg §2 식 y=100·ln(퍼센트)과 §3 δ*=2.00의 bp 서술이 어긋났다. 식 그대로 2.00%와 bp로 읽은 2.00bp 두 읽기 모두 규칙 2다.",
+    "자기검정 (e)의 이중 계수 계기가 과잉: 39건은 거래일 하루를 사이에 둔 별개 휴장이다.",
+    "자기검정 (h) 셀 최소 2행(ks11 1996-12 부분 연도). e543과 같은 실패."
+  ],
+  "benchmark": {
+    "sp500_buy_hold_window": "1980-01-02~2026-10-22",
+    "total_return_pct": 7146.0571,
+    "multiple": 72.4606,
+    "cagr_pct": 9.5829,
+    "mdd_pct": -56.7754
+  },
+  "grade_changes": 0,
+  "candidates": 47
+}
