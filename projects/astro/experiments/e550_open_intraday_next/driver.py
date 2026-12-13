@@ -71,8 +71,10 @@ def load_sp():
     with np.errstate(divide="ignore", invalid="ignore"):
         y[:] = 100.0 * np.log(c / o)
     y[~ok] = np.nan
-    post = (gap >= GAP_LO) & (gap <= GAP_HI) | (gap == 2)
-    post &= ok
+    reopen = (((gap >= GAP_LO) & (gap <= GAP_HI)) | (gap == 2)) & ok
+    post = np.zeros(n, dtype=bool)
+    post[1:] = reopen[:-1]
+    post &= ok & ~reopen
     return d, y, post
 
 
