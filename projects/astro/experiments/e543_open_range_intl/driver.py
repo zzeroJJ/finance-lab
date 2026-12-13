@@ -91,12 +91,13 @@ def build_panel(syms=None, gap_only=False):
             mask = np.zeros(len(d), bool)
             mask[1:] = (gap[:-1] >= GAP_LO) & (gap[:-1] <= GAP_HI)
         m = ~np.isnan(y)
+        yr = d[m].astype("datetime64[Y]").astype(int) + 1970 - 1970
+        loc = pd.factorize(yr)[0]
         rows.append(pd.DataFrame(dict(date=d[m], sym=sym, y=y[m], mask=mask[m],
-                                      cell=year_code(d[m], i))))
+                                      cell=loc + i * 1000)))
         info.append(dict(sym=sym, rows=int(m.sum()), eve=int((mask & m).sum()),
                          start=str(d[0]), end=str(d[-1]), gap_bad=int((~ok_gap(d, gap)).sum())))
     df = pd.concat(rows, ignore_index=True)
-    df["cell"] = pd.factorize(df["cell"])[0]        # 셀 번호를 촘촘하게
     return df, info
 
 
@@ -104,22 +105,21 @@ def ok_gap(d, gap):
     return gap <= GAP_HI
 
 
-def market_stat(y, mask, cell):
-    cnt = np.bincount(cell).astype(float)
-    ssum = np.bincount(cell, weights=y)
-    cm = ssum / cnt
-    r = y - cm[cell]
-    n = len(y)
-    p = mask.mean()
-    a = r[mask].mean()
-    b = r[~mask].mean() if (~mask).any() else np.nan
-    return dict(n=n, p=p, a=a, b=b, w=n * p * (1 - p))
+def cell_parts(y, mask, cell):
+    """셀별 S_c = sum_{mask in c}(y - ybar_c) 와 w_c = n_c p_c (1-p_c) 를 돌려준다.
 
-
-def f_stat(stats):
-    w = np.array([s["w"] for s in stats])
-    dv = np.array([s["a"] - s["b"] for s in stats])
-    return float(np.sum(w * dv) / np.sum(w))
+    f = sum_c S_c / sum_c w_c 는 셀 고정효과 회귀의 계수와 같다(FWL).
+    """
+    n_c = np.bincount(cell).astype(float)
+    k_c = np.bincount(cell, weights=mask.astype(float))
+    sy_c = np.bincount(cell, weights=y)
+    sm_c = np.bincount(cell, weights=y * mask)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ybar = sy_c / n_c
+        S = sm_c - k_c * ybar
+        w = k_c * (n_c - k_c) / n_c
+    ok = (n_c > 0) & (k_c > 0) & (n_c - k_c > 0)
+    return S[ok], w[ok]
 
 
 def cells(df):
@@ -127,9 +127,42 @@ def cells(df):
             for _, g in df.groupby("sym", sort=False)]
 
 
+def panel_parts(df):
+    return [cell_parts(y, m, c) for y, m, c in cells(df)]
+
+
+def f_from(parts):
+    S = np.concatenate([a for a, _ in parts])
+    w = np.concatenate([b for _, b in parts])
+    return float(S.sum() / w.sum())
+
+
+def cell_detail(df):
+    out = []
+    for sym, g in df.groupby("sym", sort=False):
+        for c, gg in g.groupby("cell", sort=False):
+            m = gg["mask"].values.astype(bool)
+            y = gg["y"].values
+            n = len(y)
+            k = int(m.sum())
+            if k == 0 or k == n:
+                out.append(dict(sym=sym, cell=int(c), n=n, k=k, a=np.nan, b=np.nan))
+                continue
+            ybar = y.mean()
+            out.append(dict(sym=sym, cell=int(c), n=n, k=k,
+                            a=float((y[m] - ybar).mean()), b=float((y[~m] - ybar).mean())))
+    return out
+
+
 def main_f(df):
-    st = [market_stat(y, m, c) for y, m, c in cells(df)]
-    return f_stat(st), st
+    parts = panel_parts(df)
+    det = cell_detail(df)
+    per_m = []
+    for sym, g in df.groupby("sym", sort=False):
+        per_m.append(dict(sym=sym, n=len(g), eve=int(g["mask"].sum()),
+                          a=float(g.loc[g["mask"], "y"].mean() - g["y"].mean()),
+                          b=float(g.loc[~g["mask"], "y"].mean() - g["y"].mean())))
+    return f_from(parts), per_m, det
 
 
 def boot_se(df, Bn, seed, block=BLOCK):
@@ -137,22 +170,30 @@ def boot_se(df, Bn, seed, block=BLOCK):
     cl = cells(df)
     fs = np.empty(Bn)
     for b in range(Bn):
-        st = []
+        parts = []
         for y, m, c in cl:
             n = len(y)
             nb = int(np.ceil(n / block))
             starts = rng.integers(0, n, nb)
             idx = np.concatenate([(np.arange(s, s + block) % n) for s in starts])[:n]
-            yy, mm, cc = y[idx], m[idx], c[idx]
-            with np.errstate(divide="ignore", invalid="ignore"):
-                cnt = np.bincount(cc).astype(float)
-                cm = np.bincount(cc, weights=yy) / cnt
-            r = yy - cm[cc]
-            p = mm.mean()
-            st.append(dict(n=n, p=p, a=r[mm].mean(),
-                           b=r[~mm].mean() if (~mm).any() else np.nan, w=n * p * (1 - p)))
-        fs[b] = f_stat(st)
+            parts.append(cell_parts(y[idx], m[idx].astype(float), c[idx]))
+        fs[b] = f_from(parts)
     return fs
+
+
+def placebo(df, Bn, seed):
+    rng = np.random.default_rng(seed)
+    cl = cells(df)
+    nulls = np.empty(Bn)
+    for b in range(Bn):
+        parts = []
+        for y, m, c in cl:
+            n = len(y)
+            off = int(rng.integers(20, n - 20))
+            mm = np.roll(m, off)
+            parts.append(cell_parts(y, mm.astype(float), c))
+        nulls[b] = f_from(parts)
+    return nulls
 
 
 def report_power():
@@ -180,35 +221,32 @@ def sens(df, f0):
     df2, _ = build_panel(gap_only=True)
     keep = list(df["sym"].unique())
     out["gap_only"] = round(main_f(df2[df2["sym"].isin(keep)])[0], 4)
-    for nm, s in [("asia", ASIA), ("europe", EUROPE)]:
-        out[nm] = round(main_f(df[df["sym"].isin(s)])[0], 4)
+    for nm, sset in [("asia", ASIA), ("europe", EUROPE)]:
+        out[nm] = round(main_f(df[df["sym"].isin(sset)])[0], 4)
     out["y2000_up"] = round(main_f(df[df["date"] >= np.datetime64("2000-01-01")])[0], 4)
     out["y2010_up"] = round(main_f(df[df["date"] >= np.datetime64("2010-01-01")])[0], 4)
-    st = [market_stat(y, m, c) for y, m, c in cells(df)]
-    out["equal_weight"] = round(float(np.mean([s["a"] - s["b"] for s in st])), 4)
-    out["per_market_f"] = {s: round(v, 3) for s, v in
-                           zip(df["sym"].unique(), [s["a"] - s["b"] for s in st])}
-    # 표준화 검사: 연도별 SD로 나눈 y
+    _, per_m, det = main_f(df)
+    out["equal_weight"] = round(float(np.mean([p["a"] - p["b"] for p in per_m])), 4)
+    out["per_market_f"] = {p["sym"]: round(p["a"] - p["b"], 3) for p in per_m}
+    # 연도 SD로 나눈 y
     d = df.copy()
-    yr = d["date"].values.astype("datetime64[Y]").astype(int) + 1970
-    d["yr"] = yr
+    d["yr"] = d["date"].values.astype("datetime64[Y]").astype(int) + 1970
     sd = d.groupby("yr")["y"].transform("std")
     d["y"] = d["y"] / sd
     out["year_sd_norm"] = round(main_f(d)[0], 4)
-    # 거래량 0 행 제외는 y 정의상 무관. 마스크일 중 연초 제외
-    d2 = df[~(((df["date"].values >= np.datetime64("2026-12-20"))) | (df["date"].values < np.datetime64("2026-01-03")))]
-    out["no_yearend"] = round(main_f(d2)[0], 4) if len(d2) else None
+    # 연말연시(12/20~1/3) 제외
+    md = ((d["date"].dt.month == 12) & (d["date"].dt.day >= 20)) | \
+         ((d["date"].dt.month == 1) & (d["date"].dt.day <= 3))
+    out["no_yearend"] = round(main_f(df[~md.values])[0], 4)
     # S&P 참조 (판정 밖)
     try:
         d_, y_, m_ = load_sp()
         good = ~np.isnan(y_)
-        dfsp = pd.DataFrame(dict(date=d_[good], sym="spx", y=y_[good], mask=m_[good],
-                                 cell=year_code(d_[good], 99)))
+        dfsp = pd.DataFrame(dict(date=d_[good], sym="spx", y=y_[good], mask=m_[good]))
+        dfsp["cell"] = pd.factorize(dfsp["date"].values.astype("datetime64[Y]").astype(int) + 1970)[0]
         out["spx_ref"] = round(main_f(dfsp)[0], 4)
-        sp_pre = dfsp[dfsp["date"] < np.datetime64("1998-01-01")]
-        sp_post = dfsp[dfsp["date"] >= np.datetime64("1998-01-01")]
-        out["spx_pre1998"] = round(main_f(sp_pre)[0], 4)
-        out["spx_post1998"] = round(main_f(sp_post)[0], 4)
+        out["spx_pre1998"] = round(main_f(dfsp[dfsp["date"] < np.datetime64("1998-01-01")])[0], 4)
+        out["spx_post1998"] = round(main_f(dfsp[dfsp["date"] >= np.datetime64("1998-01-01")])[0], 4)
     except Exception as e:  # pragma: no cover
         out["spx_ref"] = f"err:{e}"
     return out
@@ -218,25 +256,11 @@ def report_main():
     df, info = build_panel()
     keep = [s["sym"] for s in info if s["eve"] >= MIN_EVE and s["rows"] >= MIN_ROWS]
     dfi = df[df["sym"].isin(keep)].reset_index(drop=True)
-    f0, st = main_f(dfi)
+    f0, per_m, det = main_f(dfi)
     fs = boot_se(dfi, B, SEED)
     se = float(np.std(fs, ddof=1))
     p_boot = float(np.mean(np.abs(fs - np.median(fs)) >= abs(f0)))
-    rng = np.random.default_rng(SEED2)
-    cl = cells(dfi)
-    nulls = np.empty(B_PERM)
-    for b in range(B_PERM):
-        s2 = []
-        for y, m, c in cl:
-            n = len(y)
-            off = int(rng.integers(20, n - 20))
-            mm = np.roll(m, off)
-            p = mm.mean()
-            # 고정효과 잔차는 마스크 이동에 불변이므로 셀 평균만 뺀다
-            cnt = np.bincount(c).astype(float)
-            r = y - (np.bincount(c, weights=y) / cnt)[c]
-            s2.append(dict(n=n, p=p, a=r[mm].mean(), b=r[~mm].mean(), w=n * p * (1 - p)))
-        nulls[b] = f_stat(s2)
+    nulls = placebo(dfi, B_PERM, SEED2)
     p_null = float(np.mean(np.abs(nulls) >= abs(f0)))
     p_main = max(p_boot, p_null)
     lo, hi = np.percentile(fs, [2.5, 97.5])
@@ -253,52 +277,50 @@ def report_main():
         judge = "반대"
     else:
         judge = "판별 불가"
-    out = dict(mode="main", f=round(f0, 4), SE=round(se, 4), MDE=round(MDEK * se, 4), DSTAR=DSTAR,
+    out = dict(mode="main", f=round(f0, 6), SE=round(se, 6), MDE=round(MDEK * se, 6), DSTAR=DSTAR,
                p_boot=round(p_boot, 4), p_null=round(p_null, 4), p_main=round(p_main, 4),
                ci=[round(float(lo), 4), round(float(hi), 4)],
-               boot_median=round(float(np.median(fs)), 4),
-               placebo_median=round(float(np.median(nulls)), 4),
+               boot_median=round(float(np.median(fs)), 6),
+               placebo_median=round(float(np.median(nulls)), 6),
                halves=halves, halves_n=hv, judge=judge,
                markets=keep, rows=len(dfi), eve=int(dfi["mask"].sum()),
                share=round(float(dfi["mask"].mean()), 6),
                mask_a=round(float(dfi.loc[dfi["mask"], "y"].mean()), 4),
                mask_b=round(float(dfi.loc[~dfi["mask"], "y"].mean()), 4),
-               per_market={s["sym"]: dict(n=s["n"], eve=s["eve"], a=round(s["a"], 3),
-                                          b=round(s["b"], 3), d=round(s["a"] - s["b"], 3))
-                           for s in st})
+               cells=len(det), cell_min=min(d["n"] for d in det),
+               per_market={p["sym"]: dict(n=p["n"], eve=p["eve"], a=round(p["a"], 3),
+                                          b=round(p["b"], 3), d=round(p["a"] - p["b"], 3))
+                           for p in per_m})
     out["sens"] = sens(dfi, f0)
     return out
 
 
 def selftest():
     res = {}
-    rng = np.random.default_rng(SEED3)
     # (a) 손계산: 2시장 x 2년 장난감, 셀 더미 OLS 와 대조
     df = pd.DataFrame(dict(sym=["a"] * 8 + ["b"] * 6,
                            cell=[1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4],
                            y=[1., 2., 3., 4., 5., 6., 7., 8., 1.5, 2.5, 3.5, 1., 9., 10.],
                            mask=[True, False, False, False, False, True, False, False,
                                  False, True, False, False, True, False]))
-    st = [market_stat(g["y"].values, g["mask"].values.astype(bool), g["cell"].values.astype(int))
-          for _, g in df.groupby("sym", sort=False)]
+    f_toy = main_f(df)[0]
     X = pd.get_dummies(df["cell"]).values.astype(float)
     A = np.column_stack([df["mask"].values.astype(float), X])
     beta, *_ = np.linalg.lstsq(A, df["y"].values, rcond=None)
-    res["a_hand_calc"] = dict(f=round(f_stat(st), 8), ols=round(float(beta[0]), 8),
-                              ok=bool(abs(f_stat(st) - beta[0]) < 1e-9))
+    res["a_hand_calc"] = dict(f=round(f_toy, 8), ols=round(float(beta[0]), 8),
+                              ok=bool(abs(f_toy - beta[0]) < 1e-9))
     panel, info = build_panel()
     keep = [s["sym"] for s in info if s["eve"] >= MIN_EVE and s["rows"] >= MIN_ROWS]
     dfi = panel[panel["sym"].isin(keep)].reset_index(drop=True)
-    # (b) 독립 재계산: pandas 셀 평균 뺀 뒤 시장 더미 OLS
-    d = dfi.copy()
-    d["r"] = d["y"] - d.groupby("cell")["y"].transform("mean")
-    Xm = pd.get_dummies(d["sym"]).values.astype(float)
-    Am = np.column_stack([d["mask"].values.astype(float), Xm])
-    b2, *_ = np.linalg.lstsq(Am, d["r"].values, rcond=None)
+    # (b) 독립 재계산: pandas 셀 평균으로 y와 mask를 따로 이중 변환한 뒤 한 변수 회귀
     f1 = main_f(dfi)[0]
-    res["b_indep"] = dict(f=round(f1, 8), ols=round(float(b2[0]), 8),
-                          ok=bool(abs(f1 - b2[0]) < 1e-8))
-    # (c) 주입
+    d = dfi.copy()
+    d["rm"] = d["y"] - d.groupby("cell")["y"].transform("mean")
+    d["mm"] = d["mask"].astype(float) - d.groupby("cell")["mask"].transform("mean")
+    f_ind = float((d["rm"] * d["mm"]).sum() / (d["mm"] * d["mm"]).sum())
+    res["b_indep"] = dict(f=round(f1, 8), within=round(f_ind, 8),
+                          ok=bool(abs(f1 - f_ind) < 1e-9))
+    # (c) 주입: mask일에 +10
     d3 = dfi.copy()
     d3.loc[d3["mask"], "y"] += 10.0
     f2 = main_f(d3)[0]
@@ -323,22 +345,8 @@ def selftest():
     sh = float(dfi["mask"].mean())
     res["f_share"] = dict(share=round(sh, 4), ok=bool(0.02 <= sh <= 0.08))
     # (g) 위약 중앙값
-    cl = cells(dfi)
-    nl = []
-    rng2 = np.random.default_rng(SEED2)
-    for _ in range(200):
-        s2 = []
-        for y, m, c in cl:
-            n = len(y)
-            off = int(rng2.integers(20, n - 20))
-            mm = np.roll(m, off)
-            p = mm.mean()
-            cnt = np.bincount(c).astype(float)
-            r = y - (np.bincount(c, weights=y) / cnt)[c]
-            s2.append(dict(n=n, p=p, a=r[mm].mean(), b=r[~mm].mean(), w=n * p * (1 - p)))
-        nl.append(f_stat(s2))
-    nl = np.array(nl)
-    res["g_placebo"] = dict(median=round(float(np.median(nl)), 4), SD=round(float(np.std(nl, ddof=1)), 4),
+    nl = placebo(dfi, 200, SEED3)
+    res["g_placebo"] = dict(median=round(float(np.median(nl)), 6), SD=round(float(np.std(nl, ddof=1)), 6),
                             ok=bool(abs(np.median(nl)) <= max(0.2 * abs(f1), 0.05)))
     # (h) 셀 크기
     cs = dfi.groupby("cell").size()
@@ -349,7 +357,7 @@ def selftest():
     h2 = dfi[dfi["date"] >= np.datetime64(HALF)]
     res["i_halves"] = dict(n1=len(h1), n2=len(h2), total=len(dfi),
                            ok=bool(len(h1) + len(h2) == len(dfi)))
-    # (j) y 결측·음수 없음, 극단값 비중
+    # (j) y 결측·비양수 없음, 극단값
     res["j_y"] = dict(nan=int(dfi["y"].isna().sum()), neg=int((dfi["y"] <= 0).sum()),
                       p999=round(float(dfi["y"].quantile(.999)), 3),
                       ok=bool(dfi["y"].isna().sum() == 0 and (dfi["y"] <= 0).sum() == 0))
