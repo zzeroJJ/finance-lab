@@ -132,7 +132,9 @@ def f_control(y, mask, u, cell):
     uw = _demean(u, cell, ncell)
     uu = float(uw @ uw)
     if uu <= 1e-12:
-        return np.nan, np.nan
+        # u가 상수(전부 0)면 u 단계를 건너뛴다. 무통제 판 f 로 쓴다.
+        mm = float(mw @ mw)
+        return (float(mw @ yw) / mm if mm > 1e-12 else np.nan), np.nan
     by = float(uw @ yw) / uu
     bm = float(uw @ mw) / uu
     yr = yw - by * uw
@@ -140,7 +142,10 @@ def f_control(y, mask, u, cell):
     mm = float(mr @ mr)
     if mm <= 1e-12:
         return np.nan, by
-    return float(mr @ yr) / mm, by
+    f = float(mr @ yr) / mm
+    # b는 u의 편계수다. u만 넣은 단순 기울기(by)가 아니라 mask를 뺀 뒤의 기울기.
+    b = float(uw @ (yw - f * mw)) / uu
+    return f, b
 
 
 def panel_f(df, gap4_only=False, gap2_only=False):
@@ -332,14 +337,12 @@ def selftest():
     d["rm"] = d["y"] - d.groupby("cell")["y"].transform("mean")
     d["mm"] = d["mask"].astype(float) - d.groupby("cell")["mask"].transform("mean")
     d["um"] = d["u"] - d.groupby("cell")["u"].transform("mean")
-    b_y = float((d["um"] * d["rm"]).sum() / (d["um"] * d["um"]).sum())
-    b_m = float((d["um"] * d["mm"]).sum() / (d["um"] * d["um"]).sum())
-    yr = d["rm"] - b_y * d["um"]
-    mr = d["mm"] - b_m * d["um"]
-    f_ind = float((yr * mr).sum() / (mr * mr).sum())
+    X2 = np.column_stack([d["mm"].values, d["um"].values])
+    beta2, *_ = np.linalg.lstsq(X2, d["rm"].values, rcond=None)
+    f_ind, b_ind = float(beta2[0]), float(beta2[1])
     res["b_indep"] = dict(f=round(f1, 8), fwl=round(f_ind, 8),
-                          b=round(b1, 8), b_ols=round(b_y, 8),
-                          ok=bool(abs(f1 - f_ind) < 1e-9 and abs(b1 - b_y) < 1e-9))
+                          b=round(b1, 8), b_lstsq=round(b_ind, 8),
+                          ok=bool(abs(f1 - f_ind) < 1e-9 and abs(b1 - b_ind) < 1e-9))
     d3 = dfi.copy()
     d3.loc[d3["mask"], "y"] += 10.0
     f2, _ = panel_f(d3)

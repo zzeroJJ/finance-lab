@@ -1,0 +1,93 @@
+{
+ "a_hand_calc": {
+  "f": 0.5078511,
+  "ols": 0.5078511,
+  "b": 0.26149041,
+  "b_ols": 0.26149041,
+  "ok": true
+ },
+ "b_indep": {
+  "f": 0.07617129,
+  "fwl": 0.07617129,
+  "b": 0.04893613,
+  "b_lstsq": 0.04893613,
+  "ok": true
+ },
+ "c_inject": {
+  "base": 0.076171,
+  "inj": 10.076171,
+  "diff": 10.0,
+  "ok": true
+ },
+ "d_determinism": {
+  "ok": true
+ },
+ "e_structure": {
+  "mask_days": 4342,
+  "violations": 0,
+  "adjacent": 80,
+  "ok": true
+ },
+ "f_share": {
+  "share": 0.0316,
+  "ok": true
+ },
+ "g_placebo": {
+  "median": -0.279189,
+  "SD": 1.801034,
+  "ok": true
+ },
+ "h_cells": {
+  "cells": 559,
+  "min": 2,
+  "median": 250,
+  "ok": false
+ },
+ "i_halves": {
+  "n1": 66895,
+  "n2": 70563,
+  "total": 137458,
+  "ok": true
+ },
+ "j_y": {
+  "nan": 0,
+  "neg": 71326,
+  "ok": true
+ },
+ "k_u_align": {
+  "detail": {
+   "ftse_1984-04-24": {
+    "manual": -0.699076,
+    "got": -0.699076,
+    "ok": true
+   },
+   "ftse_1984-05-08": {
+    "manual": -1.078999,
+    "got": -1.078999,
+    "ok": true
+   },
+   "n225_1980-01-16": {
+    "manual": 1.103785,
+    "got": 1.103785,
+    "ok": true
+   },
+   "n225_1980-02-12": {
+    "manual": 0.719801,
+    "got": 0.719801,
+    "ok": true
+   },
+   "axjo_1992-12-28": {
+    "manual": -0.122718,
+    "got": -0.122718,
+    "ok": true
+   },
+   "axjo_1993-01-03": {
+    "manual": -0.519641,
+    "got": -0.519641,
+    "ok": true
+   }
+  },
+  "ok": true
+ },
+ "ALL_OK": false
+}
