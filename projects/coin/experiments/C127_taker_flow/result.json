@@ -1,0 +1,162 @@
+{
+ "experiment": "C127",
+ "prereg": "5c7e835",
+ "kind": "measurement",
+ "grade": null,
+ "window": [
+  "2020-09-09",
+  "2026-10-31"
+ ],
+ "half": "2023-10-06",
+ "n_days": 2244,
+ "primary": "lambda=0.5",
+ "lams": [
+  0.25,
+  0.5,
+  0.75
+ ],
+ "z_win": 252,
+ "tkr": "um/kl/BTCUSDT.csv",
+ "m_bounds": [
+  0.5,
+  1.5
+ ],
+ "floor_spread": 0.005,
+ "delta_calmar": 0.15,
+ "mdd_guard_pp": 0.5,
+ "mde_limit": 0.3,
+ "block": 20,
+ "reps": 2000,
+ "seed": 87,
+ "hac_lag": 30,
+ "taker_rows": 2496,
+ "validation": {
+  "lambda0_identity_max_abs": 3.469446951953614e-18,
+  "shift_violation": 0,
+  "manual_shift_max_abs": 0.0
+ },
+ "verdict": "undecidable",
+ "rows": [
+  {
+   "lam": 0.25,
+   "n": 2224,
+   "M": {
+    "cagr": 0.513961,
+    "mdd": -0.212316,
+    "calmar": 2.420735
+   },
+   "C": {
+    "cagr": 0.483327,
+    "mdd": -0.213045,
+    "calmar": 2.268659
+   },
+   "dcalmar": 0.1521,
+   "dcagr": 0.0306,
+   "dmdd_pp": 0.0729,
+   "p": 0.1295,
+   "mde": 0.5992,
+   "t_hac": 1.618,
+   "se_hac_ratio": 0.956,
+   "rho1": 0.1209,
+   "half": [
+    -0.0052,
+    0.3585
+   ],
+   "mean_m": 1.0017,
+   "max_m": 1.25,
+   "min_m": 0.75,
+   "mean_mbar": 1.007,
+   "frac_cap_hi": 0.0,
+   "frac_cap_lo": 0.0,
+   "mean_fin_pp": 11.571
+  },
+  {
+   "lam": 0.5,
+   "n": 2224,
+   "M": {
+    "cagr": 0.549817,
+    "mdd": -0.214618,
+    "calmar": 2.561839
+   },
+   "C": {
+    "cagr": 0.489333,
+    "mdd": -0.215588,
+    "calmar": 2.269762
+   },
+   "dcalmar": 0.2921,
+   "dcagr": 0.0605,
+   "dmdd_pp": 0.097,
+   "p": 0.163,
+   "mde": 1.1968,
+   "t_hac": 1.618,
+   "se_hac_ratio": 0.956,
+   "rho1": 0.1209,
+   "half": [
+    -0.0194,
+    0.7198
+   ],
+   "mean_m": 1.0035,
+   "max_m": 1.5,
+   "min_m": 0.5,
+   "mean_mbar": 1.014,
+   "frac_cap_hi": 0.031,
+   "frac_cap_lo": 0.0202,
+   "mean_fin_pp": 11.571
+  },
+  {
+   "lam": 0.75,
+   "n": 2224,
+   "M": {
+    "cagr": 0.554179,
+    "mdd": -0.213637,
+    "calmar": 2.594026
+   },
+   "C": {
+    "cagr": 0.491213,
+    "mdd": -0.216387,
+    "calmar": 2.270064
+   },
+   "dcalmar": 0.324,
+   "dcagr": 0.063,
+   "dmdd_pp": 0.275,
+   "p": 0.226,
+   "mde": 1.3901,
+   "t_hac": 1.439,
+   "se_hac_ratio": 0.919,
+   "rho1": 0.1209,
+   "half": [
+    -0.0427,
+    0.8683
+   ],
+   "mean_m": 1.0019,
+   "max_m": 1.5,
+   "min_m": 0.5,
+   "mean_mbar": 1.0151,
+   "frac_cap_hi": 0.0953,
+   "frac_cap_lo": 0.0863,
+   "mean_fin_pp": 11.571
+  }
+ ],
+ "sens": {
+  "z126": 0.2609,
+  "z504": 0.3229,
+  "nofin": 0.3967,
+  "rev": -0.5347
+ },
+ "R0131": {
+  "cagr": 0.483996,
+  "mdd": -0.210496,
+  "calmar": 2.299317
+ },
+ "B0": {
+  "cagr": 0.392946,
+  "mdd": -0.766293,
+  "calmar": 0.512789
+ },
+ "checks": {
+  "dcalmar": true,
+  "mdd": true,
+  "p": false,
+  "halves": false
+ }
+}
