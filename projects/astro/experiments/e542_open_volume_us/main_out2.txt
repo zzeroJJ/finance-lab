@@ -1,0 +1,53 @@
+{
+ "mode": "main",
+ "f": 6.2928,
+ "SE": 1.3324,
+ "MDE": 3.7307,
+ "DSTAR": 5.0,
+ "SE_HAC": 1.3466,
+ "p_boot": 0.0,
+ "p_null": 0.0015,
+ "p_main": 0.0015,
+ "ci": [
+  3.77,
+  8.9351
+ ],
+ "boot_median": 6.3463,
+ "halves": {
+  "h1": -1.0009,
+  "h2": 12.4189
+ },
+ "halves_mask": {
+  "h1": 198,
+  "h2": 237
+ },
+ "judge": "판별 불가",
+ "rows": 14355,
+ "mask": 435,
+ "share": 0.030303,
+ "mean_mask": 6.1422,
+ "mean_rest": -0.1506,
+ "median_mask": 5.1258,
+ "median_rest": -0.0904,
+ "up_mask": 0.6092,
+ "up_rest": 0.4959,
+ "placebo_median": -0.0167,
+ "placebo_SD": 1.1768,
+ "sens": {
+  "main": 6.2928,
+  "include_half": -2.4159,
+  "gap_only": 4.6347,
+  "1980_up": 8.0618,
+  "2000_up": 12.7109,
+  "ex_yearend": 6.0263,
+  "year_fe": 6.2952,
+  "gap2": {
+   "f": 12.8816,
+   "n": 83
+  },
+  "gap4": {
+   "f": 4.2622,
+   "n": 349
+  }
+ }
+}

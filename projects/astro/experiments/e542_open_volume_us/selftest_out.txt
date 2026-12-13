@@ -1,0 +1,45 @@
+{
+ "a_hand": {
+  "f": 6.2927969296,
+  "hand": 6.2927969296,
+  "ok": true
+ },
+ "b_ols": {
+  "ols": 6.2927969296,
+  "f": 6.2927969296,
+  "ok": true
+ },
+ "c_inject": {
+  "diff": 10.0,
+  "ok": true
+ },
+ "d_determinism": {
+  "ok": true
+ },
+ "e_structure": {
+  "mask_days": 435,
+  "violations": 0,
+  "ok": true
+ },
+ "f_share": {
+  "share": 0.0303,
+  "ok": true
+ },
+ "g_placebo": {
+  "median": -0.0192,
+  "ok": true
+ },
+ "i_halves": {
+  "ok": true,
+  "n1": 7076,
+  "n2": 7279
+ },
+ "j_zero": {
+  "zero_rows": 1
+ },
+ "k_years": {
+  "years": 57,
+  "ok": true
+ }
+}
+ALL_OK True

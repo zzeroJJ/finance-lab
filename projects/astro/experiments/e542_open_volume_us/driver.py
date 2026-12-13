@@ -25,7 +25,7 @@ SEED, SEED2, SEED3 = 542001, 542002, 542003
 MDEK = 2.8
 HAC_L = 30
 # δ* 는 검정력 점검(SE·MDE만) 뒤 잠근다. prereg.md e542 §3.
-DSTAR = 4.00
+DSTAR = 5.00
 
 
 def load():
