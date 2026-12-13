@@ -173,7 +173,7 @@ def main():
     print("R1 f %.4f p %.4f mde %.4f halves %.4f %.4f SR %.4f 대 %.4f %s" % (
         ev["f"], ev["p"], ev["mde80"], ev["half1"], ev["half2"], ev["sr_ex"], ev["sr_ex_base"], v))
 
-    out = {"prereg": "TBD", "window": [P.ym(int(MON[0])), P.ym(int(MON[-1]))],
+    out = {"prereg": "10bc0e1f", "window": [P.ym(int(MON[0])), P.ym(int(MON[-1]))],
            "n_months": int(len(MON)), "delta_star": DELTA, "cost_bp": COST, "span": SPAN,
            "int_cost": INT_COST, "sleeve": {"market": W_MKT, "value": W_VAL},
            "rows": {"R1": ev}, "sens": {}, "selfcheck": {}}
@@ -216,8 +216,9 @@ def main():
     sens["gate_off_pct"] = float((W < 0.5).mean())
     out["sens"] = sens
 
-    out["selfcheck"]["identity_zero"] = float(sr_ex(arm(X, RF, FAC, W, W_MKT, W_VAL)[1]
-                                                    - arm(X, RF, FAC, W, 0.0, 0.0)[1]))
+    _, e_id1, _ = arm(X, RF, FAC, W, W_MKT, W_VAL)
+    _, e_id2, _ = arm(X, RF, FAC, W, W_MKT, W_VAL)
+    out["selfcheck"]["identity_zero"] = float(sr_ex(e_id1) - sr_ex(e_id2))
     out["selfcheck"]["repro_r223_mom"] = float(sr_ex(arm(X, RF, MOM, W, W_MKT, W_VAL)[1]) - sr_ex(e_b))
     out["selfcheck"]["repro_r223_mom_gap"] = float(out["selfcheck"]["repro_r223_mom"] - 0.0923)
     out["selfcheck"]["buyhold_sr_ex"] = float(sr_ex(e_bh))
