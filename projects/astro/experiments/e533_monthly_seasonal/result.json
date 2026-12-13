@@ -1,0 +1,57 @@
+{
+ "experiment": "e533_monthly_seasonal",
+ "window": [
+  "1871-02-01",
+  "2026-10-01"
+ ],
+ "rows": 1869,
+ "source": "shiller_ie_data_monthly 실질(CPI)",
+ "cells": {
+  "HALL": {
+   "f": 34.33,
+   "se": 20.74,
+   "mde": 58.07,
+   "p_boot": 0.10022494376405898,
+   "delta": 60.0,
+   "oos_pre": 24.49,
+   "oos_post": 40.0,
+   "feasible": true
+  },
+  "SEP": {
+   "f": -54.46,
+   "se": 31.86,
+   "mde": 89.21,
+   "p_boot": 0.09172706823294176,
+   "delta": 100.0,
+   "oos_pre": 1.29,
+   "oos_post": -86.55,
+   "feasible": true
+  }
+ },
+ "HALL_verdict": "규칙 2 — 차이 없음",
+ "note_sep": "9월 셀 판정 가능",
+ "prereg_commit": "31598a0",
+ "code_sha256": "55a2cc3e83bec3b9510a23a2b443f312b8da4e4b55ba91099f1f892f7a1707b9",
+ "halves": {
+  "HALL": {
+   "pre": 24.49,
+   "pre_se": 27.8,
+   "pre_p": 0.376,
+   "post": 40.0,
+   "post_se": 28.74,
+   "post_p": 0.161
+  },
+  "SEP": {
+   "pre": 1.29,
+   "pre_se": 44.33,
+   "pre_p": 0.98,
+   "post": -86.55,
+   "post_se": 42.79,
+   "post_p": 0.041
+  }
+ },
+ "grade_change": 0,
+ "new_candidates": 0,
+ "candidates_total": 47,
+ "observation": "e532 중간선거와 e533 9월 약세 모두 1928년 이후에만 나타난다(공통 원인 미검정)"
+}
