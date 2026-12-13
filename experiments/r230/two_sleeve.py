@@ -45,17 +45,13 @@ def sr_ex(e):
 def ymd_key(d):
     d = d.strip()
     if "-" in d:
-        p = d.split("-")
-    elif "/" in d:
-        p = d.split("/")
-    else:
-        return None
-    if len(p) < 2:
-        return None
-    try:
-        return int(p[0]) * 12 + int(p[1]) - 1
-    except ValueError:
-        return None
+        y, m = d.split("-")[:2]
+        return int(y) * 12 + int(m) - 1
+    if "/" in d:
+        y, m = d.split("/")[:2]
+        return int(y) * 12 + int(m) - 1
+    d = d.strip('"')
+    return int(d[:4]) * 12 + int(d[4:6]) - 1
 
 
 def daily_monthly(path, col):
