@@ -215,7 +215,7 @@ def sp_reference():
     mask = month_masks(dd, "last") & ok
     m = ~np.isnan(y)
     yr = dd[m].astype("datetime64[Y]").astype(int) + 1970
-    d = pd.DataFrame(dict(date=dd[m], y=y[m], mask=mask[m], cell=pd.factorize(yr)[0]))
+    d = pd.DataFrame(dict(date=dd[m], sym="gspc", y=y[m], mask=mask[m], cell=pd.factorize(yr)[0]))
     out = dict(f_bp=round(panel_f(d) * 100, 4), rows=len(d), mask=int(d["mask"].sum()))
     for lo in ["1998-01-01"]:
         out[f"from_{lo[:4]}"] = round(panel_f(d[d["date"] >= np.datetime64(lo)]) * 100, 4)
