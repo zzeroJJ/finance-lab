@@ -1,0 +1,17 @@
+{
+ "a_manual_diff": 1.7763568394002505e-15,
+ "a_prem_bull": 10.560998959156384,
+ "a_prem_bear": 15.528014853870603,
+ "b_changed_labels_up_to_t": 0,
+ "c_drop_warm": 200,
+ "c_drop_mask": 44,
+ "c_mask_sum_check": 6598,
+ "d_cells": 22,
+ "d_small_cells": 0,
+ "d_nonmask_min": 30.0,
+ "e_boot_mean_minus_f": 0.4458742126131785,
+ "f_perm_median": -0.03420161582600123,
+ "g_n_bull": 16747,
+ "g_bull_share": 0.6802469637272026,
+ "g_first_day": "1928-10-18"
+}

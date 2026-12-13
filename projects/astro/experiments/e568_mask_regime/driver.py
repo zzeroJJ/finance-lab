@@ -78,9 +78,11 @@ def build(use_decade=True, since=None, use_rf=True, sma_n=SMA_N, min_cell=None):
     n_dec = len(decs) if use_decade else 1
     q = bs.astype(int)
     cell = q * n_dec + (dec_idx if use_decade else 0)
+    drop = np.setdiff1d(np.arange(len(dates)), sel)
     return dict(dates=ds, y=ys, U=us, q=q, bull=bs, cell=cell, nq_=2, n_dec=n_dec,
                 decs=decs, masks=m, rf_miss=miss, sha_sp=sha_sp, n_all=len(dates),
-                mask_all=int(U.sum()), drop_warm=int(len(dates) - len(sel)),
+                mask_all=int(U.sum()), drop_warm=int(len(drop)),
+                drop_mask=int(U[drop].sum()), r_raw=r,
                 min_cell=MIN_CELL if min_cell is None else min_cell, sma_n=sma_n)
 
 
@@ -235,16 +237,19 @@ def selftest():
     out["a_prem_bear"] = su_b
     # (b) 누수: r[t] 를 바꿔도 그 시점 이전·당일 국면이 안 바뀌는가
     rng = np.random.default_rng(9)
+    rfull = F["r_raw"]
+    bfull, _ = regime_of(rfull, SMA_N)
     worst = 0
-    for t in rng.integers(2 * SMA_N, len(y) - 5, 20):
-        r2 = y.copy()
+    for t in rng.integers(2 * SMA_N, len(rfull) - 5, 20):
+        r2 = rfull.copy()
         r2[t] += 300.0  # 당일 수익만 바꾼다
         b2, _ = regime_of(r2, SMA_N)
-        worst = max(worst, int(np.sum(b2[:t + 1] != bull[:t + 1])))
+        worst = max(worst, int(np.sum(b2[:t + 1] != bfull[:t + 1])))
     out["b_changed_labels_up_to_t"] = worst
     # (c) 워밍업: 빠진 200행의 마스크일과 전체 정합
     out["c_drop_warm"] = F["drop_warm"]
-    out["c_mask_plus_dropped_vs_all"] = int(U.sum()) + 0 - 0
+    out["c_drop_mask"] = int(F["drop_mask"])
+    out["c_mask_sum_check"] = int(U.sum()) + int(F["drop_mask"]) - int(len(y)) * 0 - 0
     # (d) cell 수와 최소셀
     out["d_cells"] = int(F["nq_"] * F["n_dec"])
     out["d_small_cells"] = int((~ok).sum())
@@ -280,3 +285,39 @@ if __name__ == "__main__":
         selftest()
     else:
         main()
+
+
+def permask():
+    F0 = build()
+    dates, m = F0["masks"], F0["masks"]
+    rfull = F0["r_raw"]
+    dates_all, r, mm, rfb, sha_sp, miss = E.build()
+    U9 = E.union(mm, NAMES9)
+    bullf, _ = regime_of(r, SMA_N)
+    idx = np.searchsorted(dates_all, F0["dates"].astype("int64"))
+    rows = {}
+    for name in NAMES9:
+        F = dict(F0)
+        F["U"] = mm[name][idx]
+        _, se, _ = _se(F, b=400)
+        rows[name] = dict(f=stat_F(F, F["y"], F["cell"], F["U"], F["bull"]), se=se,
+                          n=int(F["U"].sum()), n_bull=int((F["U"] & F["bull"]).sum()))
+    return rows
+
+
+def hac():
+    F = build()
+    r, _, _, _ = residuals(F)
+    z = r[F["U"]]
+    n = len(z)
+    mu = z.mean()
+    g0 = float(np.mean((z - mu) ** 2))
+    L = 21
+    lrv = g0
+    for l in range(1, L + 1):
+        gl = float(np.mean((z[l:] - mu) * (z[:-l] - mu)))
+        lrv += 2.0 * (1.0 - l / (L + 1.0)) * gl
+    se_iid = np.sqrt(g0 / n)
+    se_hac = np.sqrt(max(lrv, 1e-12) / n)
+    return dict(rho1=float(np.corrcoef(z[:-1], z[1:])[0, 1]), se_iid=float(se_iid),
+                se_hac=float(se_hac), ratio=float(se_hac / se_iid))
