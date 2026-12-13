@@ -1,0 +1,107 @@
+{
+ "id": "r206",
+ "window": "1962-11~2026-09",
+ "n": 767,
+ "window_end": "2026-09",
+ "cost_bp": 0.1,
+ "block": 120,
+ "reps": 2000,
+ "delta_star": 0.1,
+ "start_lock": "1962-11",
+ "account": "60% Mkt total return + 40% 10y par bond; rule times the bond sleeve with 10y yield vs its 10-month MA",
+ "question": "60/40 위 국채 다리를 10년 금리 10개월 이평으로 재면 초과 샤프가 오르는가",
+ "verdict": {
+  "R1": "정보 없음",
+  "R2": "정보 없음"
+ },
+ "flags": {
+  "R1": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 1
+  },
+  "R2": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 1
+  }
+ },
+ "f_definition": "f = SR_ex(rule) - SR_ex(constant 60/40), 연율 초과수익 샤프 차",
+ "f": {
+  "R1": -0.0165,
+  "R2": -0.0055
+ },
+ "p": {
+  "R1": 0.659,
+  "R2": 0.6125
+ },
+ "mde80": {
+  "R1": 0.0993,
+  "R2": 0.0504
+ },
+ "half": {
+  "R1": [
+   0.0065,
+   -0.0431
+  ],
+  "R2": [
+   0.0054,
+   -0.0184
+  ]
+ },
+ "sr_ex": {
+  "R1": [
+   0.5148,
+   0.5312
+  ],
+  "R2": [
+   0.5258,
+   0.5312
+  ]
+ },
+ "cagr": {
+  "R1": [
+   9.064,
+   9.301
+  ],
+  "R2": [
+   9.188,
+   9.301
+  ]
+ },
+ "mdd": {
+  "R1": [
+   -32.5,
+   -30.1
+  ],
+  "R2": [
+   -30.74,
+   -30.1
+  ]
+ },
+ "expo_bond": {
+  "R1": 0.4772,
+  "R2": 0.7386
+ },
+ "exit_months": 401,
+ "switches": 107,
+ "ess": 1.0026,
+ "ess_rho": 0.9948,
+ "dsr_used": false,
+ "selfcheck": {
+  "identity_ones": 0.0,
+  "identity_zeros": 0.0,
+  "repro_r204_sr_b0": 0.5012675,
+  "oracle_f": 0.1615,
+  "false_positive": {
+   "R1": 0.0,
+   "R2": 0.05
+  },
+  "determinism_md5": "ff5a6ddbee7baf61981f647b2af08fd1"
+ },
+ "closed_axis": "국채 다리 금리 추세 축 (사전등록 §3 접는 범위 발동)",
+ "grade_change": 0,
+ "pass_open": false
+}
