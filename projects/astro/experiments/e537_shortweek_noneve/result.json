@@ -1,0 +1,104 @@
+{
+  "id": "e537_shortweek_noneve",
+  "title": "휴장(단축) 주의 전일 아닌 거래일에도 프리미엄이 있는가",
+  "prereg_commit": "7958a93",
+  "prereg_time_kst": "2026-12-14 00:45",
+  "data": {
+    "series": "sp500_yahoo_1d",
+    "sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+    "start": "1928-01-03",
+    "end": "2026-10-22",
+    "n_days": 24819
+  },
+  "design": {
+    "f": "mean(r|W) - mean(r|B), bp/day",
+    "W": "short week (<=4 Mon-Fri trading days) and not eve",
+    "B": "not short week and not eve",
+    "eve": "a weekday market holiday inside the gap to the next trading day",
+    "half_split": "1977-01-01",
+    "delta_star": 8.0,
+    "N": 1
+  },
+  "cells": {
+    "W": {
+      "n": 3133,
+      "share": 0.12623,
+      "mean_bp": 4.5280835733114175
+    },
+    "B": {
+      "n": 20745,
+      "share": 0.83585,
+      "mean_bp": 1.1352063706494242
+    },
+    "eve": {
+      "n": 941,
+      "share": 0.03792,
+      "mean_bp": 24.434416309044646
+    },
+    "short_all": {
+      "n": 3729,
+      "share": 0.15025,
+      "mean_bp": 6.515439708098575
+    }
+  },
+  "result": {
+    "f": 3.3928772026619933,
+    "se_hac": 2.2058611689968264,
+    "mde80": 6.176411273191113,
+    "p_boot": 0.1375,
+    "p_null": 0.146,
+    "p_main": 0.146,
+    "halves": [
+      1.547755112661175,
+      5.528839628808225
+    ],
+    "rule": 2,
+    "rule_label": "전일 안에만 있음",
+    "short_all_f": 6.515439708098575,
+    "short_all_p_boot": 0.002,
+    "short_all_mde": 5.725225159598016,
+    "eve_only_f": 23.299209938395222,
+    "eve_only_mde": 9.833796088103579,
+    "shift_null_mean": -0.002256798465636855,
+    "shift_null_sd": 2.3060790865962564
+  },
+  "sensitivity": {
+    "pre1946": {
+      "f": 2.9593867702350383,
+      "n": 620
+    },
+    "post1946": {
+      "f": 3.614892195674676,
+      "n": 2513
+    },
+    "post1953": {
+      "f": 5.151926768196743,
+      "n": 2264
+    },
+    "post1990": {
+      "f": 6.345497372694849,
+      "n": 1150
+    },
+    "eve_outside_short_week": 345
+  },
+  "selftest": {
+    "passed": 5,
+    "total": 5
+  },
+  "independent_recompute": {
+    "f": 3.3928772026619933,
+    "n_W": 3133,
+    "n_B": 20745,
+    "n_eve": 941
+  },
+  "benchmark_bh": {
+    "start": "1928-01-03",
+    "end": "2026-10-22",
+    "total_pct": 43294.281993205004,
+    "cagr_pct": 6.33945717896176,
+    "mdd_pct": -86.1895794099184
+  },
+  "grade_changes": 0,
+  "new_candidates": 0,
+  "candidates_total": 47
+}

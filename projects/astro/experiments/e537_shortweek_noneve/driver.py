@@ -45,7 +45,7 @@ def cells(d):
     wd = (i + 3) % 7                      # 월=0
     mon = x - wd.astype("timedelta64[D]")
     n = len(x)
-    gap = np.full(n, 99, dtype=int)       # 다음 거래일까지의 간격(일). 마지막 날은 99(전일 아님)
+    gap = np.full(n, 1, dtype=int)        # 다음 거래일까지의 간격(일). 창 마지막 날은 다음 거래일이 없어 1(전일 아님)
     gap[:-1] = np.diff(i).astype(int)
     # eve[t] = t 다음에 평일(월~금) 휴장일이 있는가. 간격 안의 주말은 휴장으로 세지 않는다
     # (1945년 이전 토요일 거래와 정상 주말을 평일 휴장으로 오인하지 않기 위해서).
@@ -234,9 +234,8 @@ def selftest(d, r):
             hit += 1
     ok["e_placebo"] = bool(hit / 200 < .20)
     s, _ = X_of(W, B)
-    ok["f_eve_outside_short_reported"] = True
-    ok["f_eve_outside_short"] = int((eve & ~short).sum())
-    print(json.dumps(dict(tests=ok, passed=int(sum(ok.values())), total=len(ok)), indent=1, ensure_ascii=False))
+    n_eve_outside = int((eve & ~short).sum())
+    print(json.dumps(dict(tests=ok, passed=int(sum(ok.values())), total=len(ok), eve_outside_short=n_eve_outside), indent=1, ensure_ascii=False))
     return ok
 
 

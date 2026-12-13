@@ -1,0 +1,13 @@
+# data sha256 sp500: f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b
+{
+ "tests": {
+  "a_cells": true,
+  "b_short_per_year": true,
+  "c_eve_per_year": true,
+  "d_recompute": true,
+  "e_placebo": true
+ },
+ "passed": 5,
+ "total": 5,
+ "eve_outside_short": 345
+}
