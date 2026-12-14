@@ -390,7 +390,7 @@ f = CAGR(변형) − CAGR(현행 EQ3T). 문턱 +0.50%p, p(f*≤0) < 0.10, 반쪽
 | [q194_skew_gate](#q194_skew_gate) | SKEW 꼬리위험 게이트가 LB1 낙폭을 얕아지게 하는가 (N=2) | `7cf583f` (2026-12-12 23:5x) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q194_skew_gate/results.md) |
 | [q195_move_gate](#q195_move_gate) | MOVE 금리변동성 게이트가 채권 다리를 지켜 LB1 낙폭을 얕아지게 하는가 (N=2) | `0dd4939` (2026-12-13 00:1x) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q195_move_gate/results.md) |
 | [q196_borrow_cost_full](#q196_borrow_cost_full) | 조달 스프레드를 총차입 전액에 물리면 2배 상한 사양에서 LB1의 우위가 남는가 (N=2) | `6a7ecdc` (2026-12-13 23:5x) | 완료 (미달: p 0.1535) | [results.md](experiments/_harness/q196_borrow_cost_full/results.md) |
-| [q197_mix_under_cap](#q197_mix_under_cap) | 2배 롱 상한에서 C0·T′ 혼합 비중을 다시 고르면 Calmar가 오르는가 (N=4) | `PENDING` (2026-12-14 22:2x) | 진행 | — |
+| [q197_mix_under_cap](#q197_mix_under_cap) | 2배 롱 상한에서 C0·T′ 혼합 비중을 다시 고르면 Calmar가 오르는가 (N=4) | `726caab` (2026-12-14 22:2x) | 완료 (미달, 혼합 축 폐쇄) | [results.md](experiments/_harness/q197_mix_under_cap/results.md) |
 
 ---
 
@@ -10905,4 +10905,7 @@ N = 4(기준 포함 5칸). 파라미터 하나의 격자라 유효 시험 수 1,
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: 아래.
+- 사전등록 커밋: `726caab`.
+- 기준 w0.50(배율 1.467): 14.69/−22.44/0.655. 보드 14.73/−22.49와 0.04%p 차(롱 노출 되돌림 근사).
+- w0.35 13.19/−20.73/0.636(ΔCalmar −0.018, ΔMDD +1.70, p 0.337), w0.45 14.18/−21.84/0.649(−0.006, +0.60, 0.306), w0.55 15.22/−23.07/0.660(+0.005, −0.63, 0.738), w0.65 16.31/−27.15/0.601(−0.054, −4.71, 0.814).
+- 판정: 네 칸 전부 미달. 반쪽 둘 다 양수인 칸은 w0.35(앞 +0.292·뒤 +0.031)뿐이나 ΔCalmar가 음수다. 혼합 축 폐쇄. 폐기 0건.
