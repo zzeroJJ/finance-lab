@@ -391,7 +391,7 @@ f = CAGR(변형) − CAGR(현행 EQ3T). 문턱 +0.50%p, p(f*≤0) < 0.10, 반쪽
 | [q195_move_gate](#q195_move_gate) | MOVE 금리변동성 게이트가 채권 다리를 지켜 LB1 낙폭을 얕아지게 하는가 (N=2) | `0dd4939` (2026-12-13 00:1x) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q195_move_gate/results.md) |
 | [q196_borrow_cost_full](#q196_borrow_cost_full) | 조달 스프레드를 총차입 전액에 물리면 2배 상한 사양에서 LB1의 우위가 남는가 (N=2) | `6a7ecdc` (2026-12-13 23:5x) | 완료 (미달: p 0.1535) | [results.md](experiments/_harness/q196_borrow_cost_full/results.md) |
 | [q197_mix_under_cap](#q197_mix_under_cap) | 2배 롱 상한에서 C0·T′ 혼합 비중을 다시 고르면 Calmar가 오르는가 (N=4) | `726caab` (2026-12-14 22:2x) | 완료 (미달, 혼합 축 폐쇄) | [results.md](experiments/_harness/q197_mix_under_cap/results.md) |
-| [q198_leg_riskparity](#q198_leg_riskparity) | 다리 비중을 역변동성으로 두면 Calmar가 오르는가 (N=2) | `PENDING` (2026-12-14 22:3x) | 진행 | — |
+| [q198_leg_riskparity](#q198_leg_riskparity) | 다리 비중을 역변동성으로 두면 Calmar가 오르는가 (N=2) | `2892394` (2026-12-14 22:3x) | 완료 (미달, 축 닫음) | [results.md](experiments/_harness/q198_leg_riskparity/results.md) |
 
 ---
 
@@ -10947,4 +10947,10 @@ N = 2. 이웃 격자라 유효 시험 수 1, DSR 미사용. 창 길이는 결과
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: 아래.
+- 사전등록 커밋: `2892394`.
+- 기준 w=0.50(배율 1.467): 14.69/−22.44/0.655.
+- vol60(배율 1.446): 12.42/−21.40/0.580, ΔCalmar −0.075, p 0.818, 반쪽 +0.328/−0.129. 실패.
+- vol120(배율 1.455): 12.63/−21.05/0.600, ΔCalmar −0.055, p 0.717, 반쪽 +0.326/−0.062. 실패.
+- 비중 회전 연 0.6회. 비용 문제 아님, 신호 지연 문제.
+- 축소 계열 다섯 번째 실패(q189·q193·q194·q195·q198). 같은 모양: MDD +1%p대, CAGR −2%p대.
+- 같은 실행에서 조달 비용 사다리를 붙였다: c=1% 이하면 1.95배(17.37/−29.53/0.588)가 1.0배(0.667)와 비슷한 Calmar로 CAGR을 6.8%p 더 준다. c=2%면 1.47배가 1.0배보다 나쁘고, c=5%면 어떤 배율도 1.0배보다 나쁘다.
