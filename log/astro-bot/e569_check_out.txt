@@ -1,0 +1,4 @@
+rows 138490 mask_rows 34773 share 0.2511
+f_indep 10.46257
+per_market_d {'aex': 9.364, 'axjo': 2.619, 'bsesn': 14.647, 'bvsp': 23.836, 'fchi': 10.482, 'ftse': 10.454, 'gdaxi': 10.217, 'gspc': 9.601, 'gsptse': 10.503, 'hsi': 11.046, 'ibex': 8.018, 'ks11': 13.901, 'n225': 2.714, 'ssmi': 9.273, 'sti': 11.347, 'twii': 11.727}
+center_max 3.295943437417206e-15

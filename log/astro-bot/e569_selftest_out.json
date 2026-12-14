@@ -1,0 +1,19 @@
+{
+ "a_market_mean_max": 2.4745516783061106e-15,
+ "b_hand": 0.666667,
+ "b_ols": 0.666667,
+ "b_ok": true,
+ "c_delta": 10.0,
+ "c_ok": true,
+ "d_bit_identical": true,
+ "d_se40": 1.6899,
+ "e_mask_rows": 34779,
+ "e_mask_dates": 2433,
+ "f_n1": 63203,
+ "f_n2": 75294,
+ "f_total": 138497,
+ "f_ok": true,
+ "g_nan_rate": 0.0,
+ "f_base": 10.4746,
+ "sha": "f682bf06d886cd1f"
+}
