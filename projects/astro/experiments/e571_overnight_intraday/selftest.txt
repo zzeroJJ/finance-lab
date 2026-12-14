@@ -1,0 +1,12 @@
+{
+ "n": 16310,
+ "a_sum_identity": 3.218758592993254e-12,
+ "a_ok": true,
+ "b_inject": 5.0,
+ "b_ok": true,
+ "c_bit": true,
+ "d_first": "1962-01-03",
+ "d_ok": true,
+ "e_nan": 0,
+ "e_ok": true
+}

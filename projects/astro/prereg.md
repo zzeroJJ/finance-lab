@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 진행 중 | TBD |
+| [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 완료 (규칙 2 차이 없음: f +1.8632bp, MDE 1.9970 ≤ δ\* 3.00, p .0095) — 단 시가 채움 결함으로 해석 불가, 2012~ 깨끗한 창 f −0.16 | [results.md](experiments/e571_overnight_intraday/results.md) |
 | [e570_mask_breakdown](#e570_mask_breakdown) | 2013년 이후 붕괴가 어느 마스크에서 왔는가 (TOM 단독 DiD) | `9d277616` (2026-12-14 23:05) | 완료 (규칙 1 TOM 몫: f −19.2236bp, MDE 11.4457 ≤ δ\* 12.00, p .0005, 반쪽 −17.6334/−20.6198) | [results.md](experiments/e570_mask_breakdown/results.md) |
 | [e569_premium_1990](#e569_premium_1990) | 1990~ 구간 A9 9마스크 프리미엄 잔존 검정 | `f28e378c` (2026-12-14 22:25) | 완료 (규칙 1 잔존: f +10.4746bp, MDE 4.7459 ≤ δ\* 8.00, p .0005, 반쪽 +16.8676/+5.0460) | [results.md](experiments/e569_premium_1990/results.md) |
 | [e568_mask_regime](#e568_mask_regime) | A9 9마스크 마스크일 프리미엄이 시장 추세 국면(200일선 위/아래)에 따라 다른가 | `32840fd` (2026-12-14 08:55) | 완료 (규칙 2 국면 차이 없음: f −4.9670bp, MDE 13.0904 ≤ δ\* 14.00, p .2845, 반쪽 −2.4696/−6.3273) | [results.md](experiments/e568_mask_regime/results.md) |
@@ -16808,7 +16808,7 @@ MDE80 > 3.00이면 실행하지 않고 접는다(실측 1.9119로 해당 없음)
 ### 8. 실행 기록
 
 - 사전등록 커밋: `7ed13b19` (2026-12-14 23:15 KST, 결과 계산 전 푸시)
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- `code_commit`: driver.py (초판은 100·ln으로 % 단위였고 power에서 단위 오류를 잡아 1e4·ln(bp)으로 고쳤다. 고친 뒤 power → main)
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`
+- `env`: Debian trixie, `/home/rakazo/venv/bin/python`. LLM 미사용
+- 판정: **규칙 2(차이 없음).** 장중 +2.3669 대 야간 +0.5037bp, f **+1.8632**, SE 0.7132, **MDE 1.9970 ≤ δ\* 3.00**, p_boot .0095, 95% [+0.4481,+3.1979], 반쪽 +2.2914/+1.4456. **단 A1의 시가가 2012년 이전 전일 종가로 채워져 있어(1962~71 95.83%) 야간 다리가 인위적으로 0이다.** 깨끗한 2012~ 창에서 f **−0.160**(SE 1.239, p .8901)·2015~ −1.494로 차이가 없다. 자료 결함 때문에 이 실험은 해석 불가로 적는다. 감사는 notes/2026-12-14-ohlc-fill-audit.md. 자기검정 5/5. 등급 변경 0.

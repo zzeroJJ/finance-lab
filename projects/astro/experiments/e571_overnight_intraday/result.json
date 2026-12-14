@@ -1,0 +1,47 @@
+{
+ "experiment": "e571_overnight_intraday",
+ "window": [
+  "1962-01-03",
+  "2026-10-22"
+ ],
+ "rows": 16310,
+ "delta_star": 3.0,
+ "mean_intraday": 2.3669,
+ "mean_overnight": 0.5037,
+ "f": 1.8632,
+ "se": 0.7132,
+ "mde": 1.997,
+ "p_boot": 0.0094976255936016,
+ "ci": [
+  0.4481,
+  3.1979
+ ],
+ "half1": 2.2914,
+ "half2": 1.4456,
+ "half_split": "1994-01-01",
+ "n1": 8053,
+ "n2": 8257,
+ "judge": "규칙 2 — 차이 없음",
+ "clean_window": {
+  "2012plus": {
+   "n": 3723,
+   "intraday": 2.347,
+   "overnight": 2.507,
+   "f": -0.16,
+   "se": 1.239,
+   "p": 0.8901
+  },
+  "2015plus": {
+   "n": 2969,
+   "intraday": 1.466,
+   "overnight": 2.961,
+   "f": -1.494,
+   "se": 1.41,
+   "p": 0.2847
+  }
+ },
+ "data_defect": "A1 Open이 2012년 이전 전일 종가로 채워짐(1962~71 95.83%, 2002~11 45.77%, 2012~ 3.55%)",
+ "interpretable": false,
+ "audit": "projects/astro/notes/2026-12-14-ohlc-fill-audit.md",
+ "prereg_commit": "7ed13b19"
+}

@@ -1,0 +1,14 @@
+{
+ "experiment": "e571_overnight_intraday",
+ "window": [
+  "1962-01-03",
+  "2026-10-22"
+ ],
+ "rows": 16310,
+ "delta_star": 3.0,
+ "sd_diff": 96.638,
+ "se_iid": 0.7567,
+ "se_boot500": 0.6828,
+ "mde": 1.9119,
+ "feasible": true
+}
