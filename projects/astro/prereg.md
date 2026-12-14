@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e570_mask_breakdown](#e570_mask_breakdown) | 2013년 이후 붕괴가 어느 마스크에서 왔는가 (TOM 단독 DiD) | `PENDING` (2026-12-14 23:05) | 진행 중 | TBD |
+| [e570_mask_breakdown](#e570_mask_breakdown) | 2013년 이후 붕괴가 어느 마스크에서 왔는가 (TOM 단독 DiD) | `9d277616` (2026-12-14 23:05) | 진행 중 | TBD |
 | [e569_premium_1990](#e569_premium_1990) | 1990~ 구간 A9 9마스크 프리미엄 잔존 검정 | `f28e378c` (2026-12-14 22:25) | 완료 (규칙 1 잔존: f +10.4746bp, MDE 4.7459 ≤ δ\* 8.00, p .0005, 반쪽 +16.8676/+5.0460) | [results.md](experiments/e569_premium_1990/results.md) |
 | [e568_mask_regime](#e568_mask_regime) | A9 9마스크 마스크일 프리미엄이 시장 추세 국면(200일선 위/아래)에 따라 다른가 | `32840fd` (2026-12-14 08:55) | 완료 (규칙 2 국면 차이 없음: f −4.9670bp, MDE 13.0904 ≤ δ\* 14.00, p .2845, 반쪽 −2.4696/−6.3273) | [results.md](experiments/e568_mask_regime/results.md) |
 | [e567_mask_total_return](#e567_mask_total_return) | A9 9마스크 마스크일 프리미엄이 배당 포함 CRSP 시장수익에서도 남는가 | `PREREG_SHA` (2026-12-14 08:31) | 진행 중 | TBD |
@@ -16742,7 +16742,7 @@ f = [mean(y | m) − mean(y | ¬m)]_post − [같은 차이]_pre, bp/일.
 
 ### 8. 실행 기록
 
-- 사전등록 커밋:
+- 사전등록 커밋: `9d277616` (2026-12-14 23:05 KST, 결과 계산 전 푸시)
 - `code_commit`:
 - `data_hashes`:
 - `env`:
