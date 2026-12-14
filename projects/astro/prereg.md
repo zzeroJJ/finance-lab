@@ -6,12 +6,12 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e572_gap_clean_panel](#e572_gap_clean_panel) | 채움 오염 시장을 뺀 10지수에서 FOMC·재개장 갭을 다시 잰다 | `PENDING` (2026-12-14 23:40) | 진행 중 | TBD |
+| [e572_gap_clean_panel](#e572_gap_clean_panel) | 채움 오염 시장을 뺀 10지수에서 FOMC·재개장 갭을 다시 잰다 | `bf13aedb` (2026-12-14 23:40) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 완료 (규칙 2 차이 없음: f +1.8632bp, MDE 1.9970 ≤ δ\* 3.00, p .0095) — 단 시가 채움 결함으로 해석 불가, 2012~ 깨끗한 창 f −0.16 | [results.md](experiments/e571_overnight_intraday/results.md) |
 | [e570_mask_breakdown](#e570_mask_breakdown) | 2013년 이후 붕괴가 어느 마스크에서 왔는가 (TOM 단독 DiD) | `9d277616` (2026-12-14 23:05) | 완료 (규칙 1 TOM 몫: f −19.2236bp, MDE 11.4457 ≤ δ\* 12.00, p .0005, 반쪽 −17.6334/−20.6198) | [results.md](experiments/e570_mask_breakdown/results.md) |
 | [e569_premium_1990](#e569_premium_1990) | 1990~ 구간 A9 9마스크 프리미엄 잔존 검정 | `f28e378c` (2026-12-14 22:25) | 완료 (규칙 1 잔존: f +10.4746bp, MDE 4.7459 ≤ δ\* 8.00, p .0005, 반쪽 +16.8676/+5.0460) | [results.md](experiments/e569_premium_1990/results.md) |
 | [e568_mask_regime](#e568_mask_regime) | A9 9마스크 마스크일 프리미엄이 시장 추세 국면(200일선 위/아래)에 따라 다른가 | `32840fd` (2026-12-14 08:55) | 완료 (규칙 2 국면 차이 없음: f −4.9670bp, MDE 13.0904 ≤ δ\* 14.00, p .2845, 반쪽 −2.4696/−6.3273) | [results.md](experiments/e568_mask_regime/results.md) |
-| [e567_mask_total_return](#e567_mask_total_return) | A9 9마스크 마스크일 프리미엄이 배당 포함 CRSP 시장수익에서도 남는가 | `PREREG_SHA` (2026-12-14 08:31) | 진행 중 | TBD |
+| [e567_mask_total_return](#e567_mask_total_return) | A9 9마스크 마스크일 프리미엄이 배당 포함 CRSP 시장수익에서도 남는가 | `PREREG_SHA` (2026-12-14 08:31) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e566_mask_month](#e566_mask_month) | A9 9마스크 마스크일 프리미엄이 계절 월 구성을 맞춰도 남는가 | `1a8f4de` (2026-12-14 08:20) | 완료 (규칙 1 월 통제 후에도 남음: f +12.3391bp, MDE 4.8572 ≤ δ\* 8.00, p <.0005, 반쪽 +15.3664/+9.3950) | [results.md](experiments/e566_mask_month/results.md) |
 | [e565_overlap_additivity_resid](#e565_overlap_additivity_resid) | A9 겹침 프리미엄은 마스크 구성으로 설명되는가 | `19c4d06` (2026-12-14 07:50) | 완료 (규칙 2 구성으로 설명: f +5.9473bp/일, MDE 14.6672 ≤ δ\* 15.00, p .3104, 반쪽 +6.9917/+2.3283) | [results.md](experiments/e565_overlap_additivity_resid/results.md) |
 | [e564_mask_overlap](#e564_mask_overlap) | A9 9마스크 마스크일 프리미엄은 겹친 마스크 수에 비례하는가 | `ce8d3ca` (2026-12-14 07:33) | 완료 (규칙 1 비례·가산성: f +12.5712bp/마스크, MDE 6.7571 ≤ δ\* 8.00, p <.0005, 반쪽 +21.9053/+4.2999) | [results.md](experiments/e564_mask_overlap/results.md) |
@@ -16866,7 +16866,7 @@ FOMC SE 2.7633 → **MDE 7.7372 > δ\* 4.00**. 휴장 SE 2.6842 → **MDE 7.5157
 
 ### 7. 실행 기록
 
-- 사전등록 커밋:
+- 사전등록 커밋: `bf13aedb` (2026-12-14 23:40 KST, 결과 계산 전 푸시)
 - `code_commit`:
 - `data_hashes`:
 - `env`:
