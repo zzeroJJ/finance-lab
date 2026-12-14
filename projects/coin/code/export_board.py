@@ -132,12 +132,35 @@ def stamp(w, decision_date):
 
 
 def c032_returns():
+    """C032 = (r_R0131 - 0.2*r_sleeve)/0.8.
+
+    공표 구간은 동결본 두 개(2026-11-19-r0131-daily.csv, r3_ret.csv)로만 만든다.
+    r3_ret.csv 가 2026-11-01 뒤로 늘어나 있어(2026-12-14 C032 연장), 그 뒤는 보드에
+    이미 나간 R0131 곡선의 일별 수익을 R0131 다리로 쓴다. 공표 계열과 같은 빈티지를
+    쓰기 위해서다(엔진 재계산 계열은 공표본과 일별 최대 0.035 다르다).
+    동결본 구간 값은 한 자리도 바뀌지 않는다.
+    """
     r_pub = pd.read_csv(ROOT / 'log' / 'coin-bot' / '2026-11-19-r0131-daily.csv',
                         index_col=0, parse_dates=True).iloc[:, 0].astype(float)
     frozen = pd.read_csv(ROOT / 'projects' / 'coin' / 'code' / 'sleeve' / 'r3_ret.csv',
                          parse_dates=['date']).set_index('date')['ret'].astype(float)
     idx = r_pub.index.intersection(frozen.index)
-    return ((r_pub - W0 * frozen) / (1 - W0)).loc[idx]
+    base = ((r_pub - W0 * frozen) / (1 - W0)).loc[idx]
+
+    ext_dates = frozen.index.difference(base.index)
+    ext_dates = ext_dates[ext_dates > base.index.max()]
+    eq_path = OUT / 'equity_daily.csv'
+    if len(ext_dates) == 0 or not eq_path.exists():
+        return base
+    eq = pd.read_csv(eq_path, index_col='date', parse_dates=True)['R0131'].dropna()
+    r_ext = eq.pct_change(fill_method=None).reindex(ext_dates)
+    r3_ext = frozen.reindex(ext_dates)
+    ok = r_ext.notna() & r3_ext.notna()
+    if not ok.any():
+        return base
+    ext = (r_ext[ok] - W0 * r3_ext[ok]) / (1 - W0)
+    print(f"  C032 연장 {int(ok.sum())}행 {ext.index[0].date()}..{ext.index[-1].date()} (R0131 공표 곡선 다리)")
+    return pd.concat([base, ext])
 
 
 def build_equity(src):
@@ -266,7 +289,11 @@ SPLICE = ('R0131',)
 
 
 def extend_equity(eq, raw, tol=1e-5, cash_alt=None, allow_reanchor=False):
-    """공통 끝에서 잘린 곡선을 원자료 끝까지 잇는다. C032 는 붙이지 않는다.
+    """공통 끝에서 잘린 곡선을 원자료 끝까지 잇는다. C032 는 여기서 붙이지 않는다.
+
+    (2026-12-14) C032 는 c032_returns() 가 r3_ret.csv 끝까지 직접 만든다. r3_ret.csv 를
+    2026-11-01~12-13 로 늘려 C032 곡선도 결정일까지 온다. 공표 구간(10-31 까지) 값은
+    동결본 두 개로만 계산해 한 자리도 바뀌지 않는다.
 
     HI(measure.py)는 '모든 책이 겹치는 마지막 날'이라 여섯 책이 10-31 에서 끝나면
     곡선 전체가 거기서 잘린다. 보드가 그리는 B0·B1·B2·R0131 은 원자료가 그 뒤까지
