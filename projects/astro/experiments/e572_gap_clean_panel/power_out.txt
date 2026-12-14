@@ -1,0 +1,48 @@
+{
+ "experiment": "e572_gap_clean_panel",
+ "markets": [
+  "aex",
+  "bsesn",
+  "fchi",
+  "gdaxi",
+  "gsptse",
+  "hsi",
+  "ks11",
+  "n225",
+  "ssmi",
+  "twii"
+ ],
+ "excluded": [
+  "axjo",
+  "bvsp",
+  "ftse",
+  "ibex",
+  "sti"
+ ],
+ "window": [
+  "1980-01-02",
+  "2026-10-22"
+ ],
+ "rows": 91639,
+ "dates": 12180,
+ "cells": {
+  "FOMC": {
+   "mask_rows": 2942,
+   "rest_rows": 88697,
+   "share": 0.0321,
+   "se": 2.7633,
+   "mde": 7.7372,
+   "delta": 4.0,
+   "feasible": false
+  },
+  "REOPEN": {
+   "mask_rows": 2974,
+   "rest_rows": 88665,
+   "share": 0.0325,
+   "se": 2.6842,
+   "mde": 7.5157,
+   "delta": 2.0,
+   "feasible": false
+  }
+ }
+}
