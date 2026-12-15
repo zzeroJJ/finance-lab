@@ -144,7 +144,7 @@ def account_ind(R, W, rf):
     w = W / m
     e = np.sum(w * np.nan_to_num(R), axis=1) + (1.0 - w.sum(axis=1)) * rf
     prev = np.vstack([np.ones((1, m)) / m, w[:-1]])
-    turn = np.abs(w - prev).sum(axis=1) * m
+    turn = np.abs(w - prev).sum(axis=1)
     e = e - COST * turn
     return e - rf
 
