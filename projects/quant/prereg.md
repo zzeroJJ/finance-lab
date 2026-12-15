@@ -9926,7 +9926,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q182_country_momentum_sleeve](#q182_country_momentum_sleeve) | [사후 기록] C0 주식 슬리브 30·50%를 19개국 ETF 12-1 모멘텀 단면 북으로 바꾸면 정적 미국 외 배분(q177)보다 LB1 Calmar가 오르는가 (w 0.30·0.50, N=2) | `6904555` (2026-12-10 18:25, 리베이스 전 `1d67ee4`) | 폐기 (q127 중복 재시험, 등급 없음. 수치상 미달: ΔCalmar −0.047·−0.095, 롱숏 스프레드 연 +0.77% t 1.60) | [results.md](experiments/_harness/q182_country_momentum_sleeve/results.md) |
 | [q201_t_universe](#q201_t_universe) | T 다리 시장을 5개에서 24개로 늘리면 Calmar가 오르는가 (N=2) | `PENDING` (2026-12-14 23:2x) | 완료 (미달, 축은 q173에서 이미 닫힘) | [results.md](experiments/_harness/q201_t_universe/results.md) |
 | [q202_book_mix](#q202_book_mix) | EQ3T를 섞으면 같은 롱에서 Calmar가 오르는가 (N=4) | `d2745b6` (2026-12-15 21:3x) | 완료 (미달, 전반만 +) | [results.md](experiments/_harness/q202_book_mix/results.md) |
-| [q203_breadth](#q203_breadth) | 브레드스로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `PENDING` (2026-12-15 21:5x) | 진행 | — |
+| [q203_breadth](#q203_breadth) | 브레드스로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `1c89ed4` (2026-12-15 21:5x) | 완료 (미달, p 문턱만) | [results.md](experiments/_harness/q203_breadth/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11111,4 +11111,7 @@ N = 2(A·B). 유효 시험 수 1, DSR 미사용. 창 2004-01-02~2026-11-30(5,764
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: 아래.
+- 사전등록 커밋: `1c89ed4`.
+- 결과: A 15.54/−21.39/0.726(ΔCalmar +0.086, ΔMDD +3.09, p 1.000, 전반 +0.152, 후반 +0.020), B 14.12/−21.11/0.669(ΔCalmar +0.029, ΔMDD +3.37, p 0.026, 후반 −0.020). **미달.**
+- A는 ΔCalmar·ΔMDD·반쪽 셋을 통과하고 p 하나에서 떨어졌다. p는 일별 수익 차이를 검정하고 A의 CAGR이 0.14%p 낮다.
+- 첫 실행은 f를 일별 값으로 써서 시차 실수(당일 브레드스로 당일 수익 가중). 고친 값으로 판정.
