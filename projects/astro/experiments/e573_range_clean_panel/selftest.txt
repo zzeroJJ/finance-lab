@@ -1,0 +1,13 @@
+{
+ "rows": 88070,
+ "cells": 358,
+ "a_center": 9.277329242211835e-16,
+ "b_masks": {
+  "reopen": 2604,
+  "eve": 2605,
+  "fomc": 2747
+ },
+ "c_inject": 0.5,
+ "d_bit": true,
+ "e_nan": 0
+}

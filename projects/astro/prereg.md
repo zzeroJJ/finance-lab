@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e573_range_clean_panel](#e573_range_clean_panel) | 고저 오염 시장을 뺀 10지수에서 재개장·휴장 전일·FOMC 고저 범위 재측정 | `41399715` (2026-12-15 21:30) | 진행 중 | TBD |
+| [e573_range_clean_panel](#e573_range_clean_panel) | 고저 오염 시장을 뺀 10지수에서 재개장·휴장 전일·FOMC 고저 범위 재측정 | `41399715` (2026-12-15 21:30) | 완료 (휴장 전일 규칙 1' 음: f −0.1678%, p_holm .0015, 반쪽 −0.1842/−0.1530; 재개장·FOMC 규칙 2) | [results.md](experiments/e573_range_clean_panel/results.md) |
 | [e572_gap_clean_panel](#e572_gap_clean_panel) | 채움 오염 시장을 뺀 10지수에서 FOMC·재개장 갭을 다시 잰다 | `bf13aedb` (2026-12-14 23:40) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 완료 (규칙 2 차이 없음: f +1.8632bp, MDE 1.9970 ≤ δ\* 3.00, p .0095) — 단 시가 채움 결함으로 해석 불가, 2012~ 깨끗한 창 f −0.16 | [results.md](experiments/e571_overnight_intraday/results.md) |
 | [e570_mask_breakdown](#e570_mask_breakdown) | 2013년 이후 붕괴가 어느 마스크에서 왔는가 (TOM 단독 DiD) | `9d277616` (2026-12-14 23:05) | 완료 (규칙 1 TOM 몫: f −19.2236bp, MDE 11.4457 ≤ δ\* 12.00, p .0005, 반쪽 −17.6334/−20.6198) | [results.md](experiments/e570_mask_breakdown/results.md) |
@@ -16932,7 +16932,7 @@ MDE > 0.10인 셀이 있으면 그 셀만 접는다(점검에서 셋 다 0.10 �
 ### 8. 실행 기록
 
 - 사전등록 커밋: `41399715` (2026-12-15 21:30 KST, 결과 계산 전 푸시)
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- `code_commit`: driver.py (10지수·시장×연도 셀·δ* 0.10). 사전등록 뒤 코드 수정 0건
+- `data_hashes`: `e307_idx15_20261113`(10지수), `fomc_dates_1936_2026_20261119`
+- `env`: Debian trixie, `/home/rakazo/venv/bin/python`. LLM 미사용
+- 판정: **휴장 전일 규칙 1'(음)** f −0.1678%(SE 0.0215, MDE 0.0601, p_holm .0015, 반쪽 −0.1842/−0.1530). 재개장 +0.0402·FOMC −0.0541은 규칙 2. 2010년 이후 휴장 전일 −0.1218, 10시장 중 9개 음수. 자기검정 5/5. 등급 변경 0.

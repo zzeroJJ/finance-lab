@@ -1,0 +1,79 @@
+{
+ "experiment": "e573_range_clean_panel",
+ "markets": [
+  "aex",
+  "bsesn",
+  "bvsp",
+  "fchi",
+  "ftse",
+  "gsptse",
+  "ibex",
+  "ks11",
+  "ssmi",
+  "twii"
+ ],
+ "excluded": [
+  "axjo",
+  "gdaxi",
+  "hsi",
+  "n225",
+  "sti"
+ ],
+ "window": [
+  "1980-01-02",
+  "2026-10-22"
+ ],
+ "rows": 88070,
+ "dates": 12104,
+ "cells_total": 358,
+ "cells": {
+  "REOPEN": {
+   "mask_rows": 2604,
+   "share": 0.0296,
+   "se": 0.0226,
+   "mde": 0.0633,
+   "delta": 0.1,
+   "feasible": true,
+   "f": 0.0402,
+   "p_boot": 0.07746126936531735,
+   "ci": [
+    -0.0042,
+    0.0852
+   ],
+   "half1": 0.0115,
+   "half2": 0.0657
+  },
+  "EVE": {
+   "mask_rows": 2605,
+   "share": 0.0296,
+   "se": 0.0215,
+   "mde": 0.0601,
+   "delta": 0.1,
+   "feasible": true,
+   "f": -0.1678,
+   "p_boot": 0.0004997501249375312,
+   "ci": [
+    -0.2099,
+    -0.1252
+   ],
+   "half1": -0.1842,
+   "half2": -0.153
+  },
+  "FOMC": {
+   "mask_rows": 2747,
+   "share": 0.0312,
+   "se": 0.0291,
+   "mde": 0.0816,
+   "delta": 0.1,
+   "feasible": true,
+   "f": -0.0541,
+   "p_boot": 0.06646676661669165,
+   "ci": [
+    -0.1103,
+    0.0041
+   ],
+   "half1": -0.0818,
+   "half2": -0.029
+  }
+ }
+}

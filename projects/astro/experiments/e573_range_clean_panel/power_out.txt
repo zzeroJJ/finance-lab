@@ -1,0 +1,55 @@
+{
+ "experiment": "e573_range_clean_panel",
+ "markets": [
+  "aex",
+  "bsesn",
+  "bvsp",
+  "fchi",
+  "ftse",
+  "gsptse",
+  "ibex",
+  "ks11",
+  "ssmi",
+  "twii"
+ ],
+ "excluded": [
+  "axjo",
+  "gdaxi",
+  "hsi",
+  "n225",
+  "sti"
+ ],
+ "window": [
+  "1980-01-02",
+  "2026-10-22"
+ ],
+ "rows": 88070,
+ "dates": 12104,
+ "cells_total": 358,
+ "cells": {
+  "REOPEN": {
+   "mask_rows": 2604,
+   "share": 0.0296,
+   "se": 0.023,
+   "mde": 0.0645,
+   "delta": 0.1,
+   "feasible": true
+  },
+  "EVE": {
+   "mask_rows": 2605,
+   "share": 0.0296,
+   "se": 0.0221,
+   "mde": 0.062,
+   "delta": 0.1,
+   "feasible": true
+  },
+  "FOMC": {
+   "mask_rows": 2747,
+   "share": 0.0312,
+   "se": 0.0317,
+   "mde": 0.0887,
+   "delta": 0.1,
+   "feasible": true
+  }
+ }
+}
