@@ -134,12 +134,12 @@ def main():
     pos = {k: i for i, k in enumerate(mon)}
     err = np.array([rows[k] for k in ks])
 
-    keys = ks[:-1]                                    # 신호 달, 수익은 다음 달
-    sel = [pos[k] for k in keys if k in pos and (k + 1) in rows]
-    kk = [k for k in keys if k in pos and (k + 1) in rows]
+    kk = [k for k in ks if k in pos and (k + 1) in rows]   # 신호 달
+    rm = kk[1:]                                             # 수익 달(신호 달의 다음 달)
+    sel = [pos[k] for k in rm]
     e0 = x[sel] - rf[sel]
 
-    out = {"prereg": "d170081c", "window": [P.ym(kk[0]), P.ym(kk[-1])], "n": len(kk), "rows": {}}
+    out = {"prereg": "d170081c", "window": [P.ym(rm[0]), P.ym(rm[-1])], "n": len(rm), "rows": {}}
     for tag, k, seed in (("R1", 5, 237100), ("R2", 12, 237110)):
         a = basket(rows, kk, k, sign=-1)
         good = np.isfinite(a)
@@ -181,7 +181,7 @@ def main():
         g = np.isfinite(a)
         sens["losers12_cost%.2f" % k] = float(sr_ex(a[g]) - sr_ex(e0[g]))
     for y0 in (1950, 1990):
-        m = np.array([k >= y0 * 12 for k in kk])
+        m = np.array([k >= y0 * 12 for k in rm])
         a = basket(rows, kk, 12, sign=-1)
         g = m & np.isfinite(a)
         sens["losers12_from%d" % y0] = float(sr_ex(a[g]) - sr_ex(e0[g]))
@@ -193,7 +193,7 @@ def main():
     out["selfcheck"] = dict(
         identity_ew49=float(sr_ex(a_all[g]) - sr_ex(a_all[g])),
         buyhold_sr_ex=float(np.sqrt(12) * np.mean(e0) / np.std(e0, ddof=1)),
-        n_months=int(len(kk)), month_gap_max=int(np.max(np.diff(kk))),
+        n_months=int(len(rm)), month_gap_max=int(np.max(np.diff(rm))),
         ew49_sr_ex=float(sr_ex(a_all[g])),
     )
     out["data_hashes"] = {"french_49_industry_monthly": hashlib.md5(
