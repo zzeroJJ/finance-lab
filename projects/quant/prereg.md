@@ -9928,7 +9928,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q202_book_mix](#q202_book_mix) | EQ3T를 섞으면 같은 롱에서 Calmar가 오르는가 (N=4) | `d2745b6` (2026-12-15 21:3x) | 완료 (미달, 전반만 +) | [results.md](experiments/_harness/q202_book_mix/results.md) |
 | [q203_breadth](#q203_breadth) | 브레드스로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `1c89ed4` (2026-12-15 21:5x) | 완료 (미달, p 문턱만) | [results.md](experiments/_harness/q203_breadth/results.md) |
 | [q204_mtp_hmm](#q204_mtp_hmm) | 4상태 HMM 전환점 확률로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `a0d9072` (2026-12-16 23:0x) | 완료 (미달) | [results.md](experiments/_harness/q204_mtp_hmm/results.md) |
-| [q205_overnight](#q205_overnight) | SPY 주식 다리를 오버나이트 보유로 바꾸면 Calmar가 오르는가 (N=2) | `PENDING` (2026-12-16 23:2x) | 진행 | — |
+| [q205_overnight](#q205_overnight) | SPY 주식 다리를 오버나이트 보유로 바꾸면 Calmar가 오르는가 (N=2) | `368cc32` (2026-12-16 23:2x) | 완료 (미달, p 문턱) | [results.md](experiments/_harness/q205_overnight/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11196,4 +11196,6 @@ N = 2(A·B). 유효 시험 수 1에 가깝다. DSR 미사용. 창 2004-01-02~202
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: 아래.
+- 사전등록 커밋: `368cc32`.
+- 결과: A 13.23/−21.29/0.621(ΔCalmar −0.019, p 0.003), B 15.33/−22.95/0.668(ΔCalmar +0.028, ΔMDD +1.53, p 1.000, 전반 +0.064, 후반 +0.067). 둘 다 **미달**. 편도 2bp 스트레스는 A 10.56/−23.01/0.459, B 14.82/−22.98/0.645.
+- B f 평균 0.262.
