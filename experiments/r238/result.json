@@ -1,0 +1,40 @@
+{
+ "prereg": "b1ceb851",
+ "window": [
+  23544,
+  24308
+ ],
+ "n_months": 765,
+ "n_eval": 645,
+ "eval_first": 23664,
+ "eval_last": 24308,
+ "auc_T": 0.7447381826956592,
+ "auc_comp": 0.8151728021020458,
+ "f": 0.07043461940638662,
+ "p_boot": 0.0115,
+ "se_boot": 0.03704565522504137,
+ "mde80": 0.1037871076784759,
+ "half1": 0.05411877394636011,
+ "half2": 0.0992366412213741,
+ "flags": {
+  "A": true,
+  "B": true,
+  "C": true,
+  "D": false
+ },
+ "verdict": "정보 있음(판별 불가)",
+ "selfcheck": {
+  "identity_auc_diff_self": 0.0,
+  "n_months": 765,
+  "month_gap_max": 1,
+  "positives": 151,
+  "eval_n": 645
+ },
+ "sens": {
+  "auc_T_only": 0.7447381826956592,
+  "auc_comp": 0.8151728021020458,
+  "auc_sahm_raw_eval": 0.6881585650320401,
+  "min_train60": 0.07043461940638662,
+  "min_train180": 0.0889895738576727
+ }
+}
