@@ -1388,11 +1388,12 @@
 "n": 1524,
 "holm": null,
 "mde": 7.85,
-"grade": "채택",
+"grade": "WATCH(강) 상한",
 "quad": "ret+ vol+",
 "lab": "e376",
-"verdict": "accept",
-"big": "new"
+"verdict": "WATCH",
+"big": "new",
+"grade_fix": "2026-12-16: e376 채택 → WATCH(강) 상한 (e418·e419 미달: 2016~ −11.12bp, 교차자산 양수 하나)"
 },
 {
 "name": "FOMC-D0",
@@ -1403,11 +1404,12 @@
 "n": 827,
 "holm": null,
 "mde": 10.5,
-"grade": "채택",
+"grade": "WATCH(강) · e95와 같은 날",
 "quad": "ret+ vol-",
 "lab": "e375",
-"verdict": "accept",
-"big": "new"
+"verdict": "WATCH",
+"big": "new",
+"grade_fix": "2026-12-16: 채택 → WATCH(강) (e95 FOMC 결정일 후보와 같은 날이라 별도 후보 아님)"
 },
 {
 "name": "FOMC-PRE2",
@@ -1418,10 +1420,11 @@
 "n": 827,
 "holm": null,
 "mde": 10.5,
-"grade": "채택",
+"grade": "WATCH(강) 상한",
 "quad": "ret+ vol-",
 "lab": "e375",
-"verdict": "accept",
-"big": "new"
+"verdict": "WATCH",
+"big": "new",
+"grade_fix": "2026-12-16: e375 채택 → WATCH(강) 상한 (e415~e417 미달: 순열 p .051, 2016~ −2.78bp, 교차자산 셋 음수)"
 }
 ]
