@@ -20,7 +20,7 @@ REC = ROOT / "data/raw/usrec_fred.csv"
 
 START, END = "1976-06", "2025-12"
 HALF = "2000-01"
-DELTA = 30.00
+DELTA = 75.00
 K_MDE, BLOCK, B = 2.8, 12, 2000
 SEED_B = 576001
 

@@ -1,0 +1,14 @@
+{
+ "experiment": "e576_term_spread_recession",
+ "rows": 594,
+ "dates": [
+  "1976-06",
+  "2025-11"
+ ],
+ "rec_months": 124,
+ "share": 0.209,
+ "se_boot400": 25.349,
+ "mde": 70.977,
+ "delta": 30.0,
+ "feasible": false
+}
