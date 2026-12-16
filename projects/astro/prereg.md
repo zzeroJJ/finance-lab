@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 진행 중 | TBD |
+| [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 완료 (규칙 2 반전 없음: f +1.4880, MDE 4.0617 ≤ δ\* 5.00, p .3093) | [results.md](experiments/e574_st_reversal/results.md) |
 | [e573_range_clean_panel](#e573_range_clean_panel) | 고저 오염 시장을 뺀 10지수에서 재개장·휴장 전일·FOMC 고저 범위 재측정 | `41399715` (2026-12-15 21:30) | 완료 (휴장 전일 규칙 1' 음: f −0.1678%, p_holm .0015, 반쪽 −0.1842/−0.1530; 재개장·FOMC 규칙 2) | [results.md](experiments/e573_range_clean_panel/results.md) |
 | [e572_gap_clean_panel](#e572_gap_clean_panel) | 채움 오염 시장을 뺀 10지수에서 FOMC·재개장 갭을 다시 잰다 | `bf13aedb` (2026-12-14 23:40) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 완료 (규칙 2 차이 없음: f +1.8632bp, MDE 1.9970 ≤ δ\* 3.00, p .0095) — 단 시가 채움 결함으로 해석 불가, 2012~ 깨끗한 창 f −0.16 | [results.md](experiments/e571_overnight_intraday/results.md) |
@@ -16869,10 +16869,10 @@ FOMC SE 2.7633 → **MDE 7.7372 > δ\* 4.00**. 휴장 SE 2.6842 → **MDE 7.5157
 ### 7. 실행 기록
 
 - 사전등록 커밋: `bf13aedb` (2026-12-14 23:40 KST, 결과 계산 전 푸시)
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- `code_commit`: `43038337`
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`
+- `env`: Debian trixie, /home/rakazo/venv/bin/python
+- 판정: **규칙 2(반전 없음)** f +1.4880, SE 1.4506, MDE 4.0617 ≤ δ\* 5.00, p .3093, 95% [−1.1834,+4.3740], 반쪽 −0.9976/+4.7156. 판정 밖 1990~ +7.8820·2010~ +11.1876. 자기검정 통과. 사전등록 전 f 열람 1건 기록.
 
 ## e573_range_clean_panel — 고저 오염(H==L>5%) 시장을 뺀 10지수에서 세 축의 고저 범위를 다시 잰다
 
