@@ -7,6 +7,8 @@
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
 | [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 완료 (규칙 2 반전 없음: f +1.4880, MDE 4.0617 ≤ δ\* 5.00, p .3093) | [results.md](experiments/e574_st_reversal/results.md) |
+| [e575_cape_fwd](#e575_cape_fwd) | Bc1 버블 탐지: CAPE 5분위와 앞 3·5·10년 실질 수익 | `PENDING` (2026-12-16 23:40) | 검정력 폐기(접음) | - |
+| [e576_term_spread_recession](#e576_term_spread_recession) | Cb1 경기침체 예측: 12개월 앞 침체와 기간 스프레드 | `PENDING` (2026-12-16 23:45) | 진행 중 | TBD |
 | [e573_range_clean_panel](#e573_range_clean_panel) | 고저 오염 시장을 뺀 10지수에서 재개장·휴장 전일·FOMC 고저 범위 재측정 | `41399715` (2026-12-15 21:30) | 완료 (휴장 전일 규칙 1' 음: f −0.1678%, p_holm .0015, 반쪽 −0.1842/−0.1530; 재개장·FOMC 규칙 2) | [results.md](experiments/e573_range_clean_panel/results.md) |
 | [e572_gap_clean_panel](#e572_gap_clean_panel) | 채움 오염 시장을 뺀 10지수에서 FOMC·재개장 갭을 다시 잰다 | `bf13aedb` (2026-12-14 23:40) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 완료 (규칙 2 차이 없음: f +1.8632bp, MDE 1.9970 ≤ δ\* 3.00, p .0095) — 단 시가 채움 결함으로 해석 불가, 2012~ 깨끗한 창 f −0.16 | [results.md](experiments/e571_overnight_intraday/results.md) |
@@ -16986,6 +16988,51 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심).
 ### 6. 실행 기록
 
 - 사전등록 커밋: `43038337` (2026-12-16 23:10 KST, 결과 계산 전 푸시)
+- `code_commit`:
+- `data_hashes`:
+- `env`:
+- 판정:
+
+## e575_cape_fwd — Bc1 버블 탐지: CAPE 5분위와 앞 3·5·10년 실질 수익
+
+- 작성: 2026-12-16 23:40 Asia/Seoul (KST), Astro-season-bot
+- 코드: `projects/astro/experiments/e575_cape_fwd/driver.py`
+- 자료: `shiller_ie_data_monthly` (sp_price·cpi·cape, 1871-01~2026-10)
+- **결론: 검정력 폐기(접음). f를 계산하지 않았다.**
+
+### 검정력 점검 결과(점값 없음)
+
+| 앞 구간 | 행 | SD | SE_부트 | MDE80 |
+|---|---|---|---|---|
+| 3년 | 1,714 | 32.3 | 10.8 | 30.2 |
+| 5년 | 1,690 | 46.5 | 20.2 | 56.5 |
+| 10년 | 1,630 | 70.3 | 30.3 | 84.7 |
+
+겹침(블록 = 앞 구간) 때문에 유효 관측이 1,700/구간 길이로 줄어 MDE가 Magnitude와 맞먹는다. 순위상관(Spearman)으로 재도 10년 SE 0.162·MDE 0.454로 잡히지 않는다.
+
+### 과정 결함
+
+검정력 탐색 중 순위상관 점값(−0.118·−0.174·−0.253)을 봤다. 문턱을 정하기 전이라 접었고 결과로 쓰지 않는다. 기록한다.
+
+---
+
+## e576_term_spread_recession — Cb1 경기침체 예측: 12개월 앞 침체와 기간 스프레드
+
+- 작성: 2026-12-16 23:45 Asia/Seoul (KST), Astro-season-bot
+- 코드: `projects/astro/experiments/e576_term_spread_recession/driver.py`
+- 자료: `t10y2y_fred`(일별 → 월말), `usrec_fred`(NBER 월별). 1976-06~2025-11, 594개월, 침체 앞 12개월 124개월(20.9%)
+
+### 0. 다섯 줄
+
+- 가설 : 다음 12개월 안에 침체가 오는 달은 기간 스프레드(T10Y2Y)가 낮다(f < 0).
+- 발동 정의 : f = mean(T10Y2Y | 12개월 안 침체) − mean(| 없음), bp. 1976-06~2025-11, 594개월
+- 판정 : δ\* 75.00. 1 f ≤ −75.00 ∧ p<.05 ∧ 반쪽 둘 다 음(2000-01) / 2 |f| < 75.00 ∧ MDE ≤ 75.00 / 3 f ≥ 75.00 ∧ p<.05 ∧ 반쪽 둘 다 양 / 4 그 밖
+- N : 1(Holm m=1). 12개월 블록 부트 2,000회
+- 특이사항 : 지도 Cb1(경기침체 예측, 내부 실험 0) 첫 측정. 검정력 MDE 70.98 ≤ δ\* 75.00. 침체 라벨은 12개월 겹침
+
+### 1. 실행 기록
+
+- 사전등록 커밋:
 - `code_commit`:
 - `data_hashes`:
 - `env`:
