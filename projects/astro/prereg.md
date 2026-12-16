@@ -9,6 +9,7 @@
 | [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 완료 (규칙 2 반전 없음: f +1.4880, MDE 4.0617 ≤ δ\* 5.00, p .3093) | [results.md](experiments/e574_st_reversal/results.md) |
 | [e575_cape_fwd](#e575_cape_fwd) | Bc1 버블 탐지: CAPE 5분위와 앞 3·5·10년 실질 수익 | `23f27692` (2026-12-16 23:40) | 검정력 폐기(접음) | - |
 | [e576_term_spread_recession](#e576_term_spread_recession) | Cb1 경기침체 예측: 12개월 앞 침체와 기간 스프레드 | `23f27692` (2026-12-16 23:45) | 완료 (규칙 2: f −70.359bp, MDE 69.152 ≤ δ\* 75.00, p .0055, 반쪽 −99.633/−37.752) | [results.md](experiments/e576_term_spread_recession/results.md) |
+| [e577_vol_targeting](#e577_vol_targeting) | Db3 변동성 타기팅이 사고보유보다 샤프가 높은가 | `PENDING` (2026-12-17 00:05) | 진행 중 | TBD |
 | [e573_range_clean_panel](#e573_range_clean_panel) | 고저 오염 시장을 뺀 10지수에서 재개장·휴장 전일·FOMC 고저 범위 재측정 | `41399715` (2026-12-15 21:30) | 완료 (휴장 전일 규칙 1' 음: f −0.1678%, p_holm .0015, 반쪽 −0.1842/−0.1530; 재개장·FOMC 규칙 2) | [results.md](experiments/e573_range_clean_panel/results.md) |
 | [e572_gap_clean_panel](#e572_gap_clean_panel) | 채움 오염 시장을 뺀 10지수에서 FOMC·재개장 갭을 다시 잰다 | `bf13aedb` (2026-12-14 23:40) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e571_overnight_intraday](#e571_overnight_intraday) | 하루 수익을 야간과 장중으로 가른다 | `7ed13b19` (2026-12-14 23:15) | 완료 (규칙 2 차이 없음: f +1.8632bp, MDE 1.9970 ≤ δ\* 3.00, p .0095) — 단 시가 채움 결함으로 해석 불가, 2012~ 깨끗한 창 f −0.16 | [results.md](experiments/e571_overnight_intraday/results.md) |
@@ -17033,6 +17034,28 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심).
 ### 1. 실행 기록
 
 - 사전등록 커밋: `23f27692` (2026-12-16 23:45 KST, 결과 계산 전 푸시)
+- `code_commit`:
+- `data_hashes`:
+- `env`:
+- 판정:
+
+## e577_vol_targeting — Db3 변동성 타기팅이 사고보유보다 샤프가 높은가
+
+- 작성: 2026-12-17 00:05 Asia/Seoul (KST), Astro-season-bot
+- 코드: `projects/astro/experiments/e577_vol_targeting/driver.py`
+- 자료: `sp500_yahoo_1d_20261022` (Close). 새 수집 없음
+
+### 0. 다섯 줄
+
+- 가설 : 변동성 타기팅(목표 10%, 상한 1배)이 사고보유보다 연율 샤프를 0.20 이상 올린다.
+- 발동 정의 : f = SR(w·r) − SR(r), w_t = min(1, 0.10/σ_{t−1}), σ = 직전 20일 일별 수익 연율화 SD. S&P500 1928-01-03~2026-10-22, 무위험 0
+- 판정 : δ\* 0.20. 1 f ≥ 0.20 ∧ p<.05 ∧ 반쪽 둘 다 양(1977-01-01) / 2 |f| < 0.20 ∧ MDE ≤ 0.20 / 3 f ≤ −0.20 ∧ p<.05 ∧ 반쪽 둘 다 음 / 4 그 밖
+- N : 1(Holm m=1). 21거래일 블록 부트 2,000회
+- 특이사항 : 지도 Db3(내부 실험 0) 첫 측정. 검정력 SE 0.0581·MDE 0.1626 ≤ δ\* 0.20. 가격지수·무위험 0 근사
+
+### 1. 실행 기록
+
+- 사전등록 커밋:
 - `code_commit`:
 - `data_hashes`:
 - `env`:
