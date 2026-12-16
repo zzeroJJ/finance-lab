@@ -33,7 +33,7 @@ def load():
     d["r"] = d["Close"].pct_change()
     d = d[(d["gap"] <= 10)].dropna(subset=["r"]).reset_index(drop=True)
     d = d[(d["Date"] >= START) & (d["Date"] <= END)].reset_index(drop=True)
-    d["sig"] = d["r"].rolling(WIN).std() * np.sqrt(252)
+    d["sig"] = d["r"].rolling(WIN).std().shift(1) * np.sqrt(252)
     d["w"] = np.clip(TARGET / d["sig"], 0, 1)
     d = d.dropna(subset=["sig"]).reset_index(drop=True)
     return d

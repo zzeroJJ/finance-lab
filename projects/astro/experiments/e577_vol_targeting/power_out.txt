@@ -1,0 +1,8 @@
+{
+ "experiment": "e577_vol_targeting",
+ "rows": 24799,
+ "se_boot200": 0.0581,
+ "mde": 0.1626,
+ "delta": 0.2,
+ "feasible": true
+}
