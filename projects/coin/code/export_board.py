@@ -131,7 +131,7 @@ def stamp(w, decision_date):
     return w
 
 
-def c032_returns():
+def c032_returns(r0131=None):
     """C032 = (r_R0131 - 0.2*r_sleeve)/0.8.
 
     공표 구간은 동결본 두 개(2026-11-19-r0131-daily.csv, r3_ret.csv)로만 만든다.
@@ -149,11 +149,16 @@ def c032_returns():
 
     ext_dates = frozen.index.difference(base.index)
     ext_dates = ext_dates[ext_dates > base.index.max()]
-    eq_path = OUT / 'equity_daily.csv'
-    if len(ext_dates) == 0 or not eq_path.exists():
+    if len(ext_dates) == 0:
         return base
-    eq = pd.read_csv(eq_path, index_col='date', parse_dates=True)['R0131'].dropna()
-    r_ext = eq.pct_change(fill_method=None).reindex(ext_dates)
+    if r0131 is not None:
+        r_ext = r0131.pct_change(fill_method=None).reindex(ext_dates)
+    else:
+        eq_path = OUT / 'equity_daily.csv'
+        if not eq_path.exists():
+            return base
+        eq = pd.read_csv(eq_path, index_col='date', parse_dates=True)['R0131'].dropna()
+        r_ext = eq.pct_change(fill_method=None).reindex(ext_dates)
     r3_ext = frozen.reindex(ext_dates)
     ok = r_ext.notna() & r3_ext.notna()
     if not ok.any():
@@ -383,6 +388,39 @@ def extend_equity(eq, raw, tol=1e-5, cash_alt=None, allow_reanchor=False):
     return out[[c for c in eq.columns if c in out.columns]]
 
 
+def refresh_c032(eq):
+    """extend_equity 뒤 같은 실행의 R0131 곡선으로 C032 를 결정일까지 잇는다.
+
+    build_equity 안의 c032_returns() 는 보드에 이미 나간 R0131 곡선(전날 끝)을 다리로
+    쓰므로 새 날 하루만큼 C032 가 늘 뒤처진다(2026-12-17 Finance-lab-Manager 지적:
+    결정일 12-16 보드에서 C032 가 12-15 에서 멈춤). 여기서는 extend_equity 가 결정일까지
+    늘린 R0131 열의 일별 수익을 다리로 써 남은 날만 붙인다. 이미 나간 C032 값은
+    손대지 않고 새 날짜 행만 더한다.
+    """
+    if 'C032' not in eq.columns or 'R0131' not in eq.columns:
+        return eq
+    cur = eq['C032'].dropna()
+    if cur.empty:
+        return eq
+    frozen = pd.read_csv(ROOT / 'projects' / 'coin' / 'code' / 'sleeve' / 'r3_ret.csv',
+                         parse_dates=['date']).set_index('date')['ret'].astype(float)
+    r131 = eq['R0131'].dropna().pct_change(fill_method=None)
+    cand = r131.index[r131.index > cur.index[-1]]
+    cand = cand[cand.isin(frozen.index)]
+    r_ext = r131.reindex(cand).dropna()
+    r3_ext = frozen.reindex(r_ext.index)
+    if r_ext.empty:
+        return eq
+    ret = (r_ext - W0 * r3_ext) / (1 - W0)
+    ext = cur.iloc[-1] * (1 + ret).cumprod()
+    full = pd.concat([cur, ext])
+    out = eq.copy()
+    out['C032'] = full.reindex(out.index)
+    print(f'  C032 연장 {len(ext)}행 {ext.index[0].date()}..{ext.index[-1].date()} '
+          f'(같은 실행 R0131 곡선 다리)')
+    return out
+
+
 def build_sleeve(src):
     sl = pd.read_csv(src)
     for c in ('date', 'ticker', 'w', 'book_w'):
@@ -489,6 +527,7 @@ def main():
                           allow_reanchor=a.allow_reanchor)
     else:
         print('  --raw 없음: results 곡선 끝에서 그대로 쓴다')
+    eq = refresh_c032(eq)
     eq = _check_regression(eq, OUT / 'equity_daily.csv')
     eq.to_csv(OUT / 'equity_daily.csv', float_format='%.6f')
     print('equity_daily.csv', eq.index.min().date(), '~', eq.index.max().date(),
