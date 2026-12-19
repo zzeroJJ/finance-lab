@@ -58,7 +58,7 @@ LO = "2004-01-01"
 LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
 # 2026-12-13 YJK: 레버리지 총 상한 2배. 평균 gross 2.0이 되는 배율
-LEV_BY_BOOK = {"EQ3T": 1.761, "LB1": 1.61}
+LEV_BY_BOOK = {"LB1": 1.61, "LB1A": 1.61}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 # q188(2026-12-10 채택) 총노출 상한. weights.py 와 같은 식으로 T 다리 k를 자른다.
 GROSS_CAP = None   # q191(2026-12-11): 증거금 전제 철회로 상한 해제
@@ -66,7 +66,7 @@ BOOKS = REPO / "projects/quant/knowledge/board/books.csv"
 BCOLS = ["order", "book", "name", "kind", "color", "weights", "chart",
          "frontier", "source", "spec"]
 # 곡선을 만드는 다리. books.csv 의 mix spec 은 이 이름들을 가리킨다.
-LEGS = ["B0", "B1", "C0"]
+LEGS = ["B0", "B1", "C0", "C0A"]
 _CACHE = None
 
 
@@ -161,6 +161,21 @@ def load_q54():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+SEC = REPO / "data/raw/sector_spdr_1d_20261113"
+SECTORS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+
+
+def breadth(cal: pd.DatetimeIndex) -> pd.Series:
+    """q203 A 의 브레드스: 9개 SPDR 섹터 조정종가가 200일선 위인 비율."""
+    out = []
+    for c in SECTORS:
+        px = pd.read_csv(SEC / (c + ".csv"), parse_dates=["date"]).set_index("date")["adjclose"]
+        px = px.reindex(cal).ffill()
+        ma = px.rolling(200, min_periods=200).mean()
+        out.append((px > ma).astype(float).where(ma.notna()))
+    return pd.concat(out, axis=1).mean(axis=1)
 
 
 def metrics(r: np.ndarray, tb: np.ndarray) -> tuple[float, float]:
@@ -258,6 +273,26 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
         cagr, mdd = metrics(r, tb)
         diag["books"][nm] = {"cagr": cagr, "mdd": mdd, "lev": lev, "days": int(len(r))}
 
+    # LB1A (q203 A, 2026-12-20 보드 올림): LB1 + 1/2(C0' − C0).
+    # C0' 는 주식 wS×f, 10년물 1−wS×f. q203 run.py 와 같은 정렬(월말 결정일 값이
+    # 결정일 수익부터 적용, ffill)으로 일별 수익을 만든다.
+    if "LB1A" in set(b["book"]):
+        cal = pd.DatetimeIndex(A.CAL)
+        f_all = breadth(cal)
+        dts = pd.DatetimeIndex(b0["C0"].index)
+        f_dec = f_all.reindex(dts).ffill().fillna(0.5).to_numpy(float)
+        wS_dec = b0["C0"]["SPX"].to_numpy(float)
+        wn = pd.Series(wS_dec * f_dec, index=dts)
+        rS_all = pd.Series(np.asarray(A.R_SPX, float), index=cal)
+        rB_all = pd.Series(np.asarray(A.R_B10, float), index=cal)
+        wd = wn.reindex(idx, method="ffill").fillna(0.5).to_numpy(float)
+        r_c0a = (wd * rS_all.reindex(idx).fillna(0.0).to_numpy(float)
+                 + (1.0 - wd) * rB_all.reindex(idx).fillna(0.0).to_numpy(float))
+        legs["LB1A"] = legs["LB1"] + 0.5 * (r_c0a - legs["C0"])
+        cagr, mdd = metrics(legs["LB1A"], tb)
+        diag["books"]["LB1A"] = {"cagr": cagr, "mdd": mdd,
+                                 "lev": LEV_BY_BOOK["LB1A"], "days": int(len(idx))}
+
     # 검산: q054 창 끝(2026-08-31)까지 잘라 낸 값이 발표값과 같아야 한다. 창을 늘려도
     # 이 구간은 그대로다. 어긋나면 여기서 멈춘다.
     k = int(idx.searchsorted(pd.Timestamp(ANCHOR), side="right")) - 1
@@ -265,6 +300,8 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     if k >= 0:
         worst = 0.0
         for nm, ref in CHECK.get(EXE_LAG, {}).items():
+            if nm not in legs:
+                continue
             cagr, mdd = metrics(legs[nm][:k + 1], tb[:k + 1])
             d = max(abs(cagr - ref[0]), abs(mdd - ref[1]))
             worst = max(worst, d)

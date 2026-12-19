@@ -152,7 +152,7 @@ def main() -> int:
         ED.write(frame, path)
         print("저장 " + str(path) + "  %s~%s  %d행"
               % (diag["window"][0], diag["window"][1], diag["days"]))
-        for nm in ("B0", "B1", "C0", "EQ3T", "LB1"):
+        for nm in ED.books()["book"]:
             v = diag["books"].get(nm, {})
             print("  %-4s CAGR %6.2f  MDD %7.2f" % (nm, v.get("cagr", float("nan")),
                                                    v.get("mdd", float("nan"))))
