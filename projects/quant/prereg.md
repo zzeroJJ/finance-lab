@@ -9929,7 +9929,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q203_breadth](#q203_breadth) | 브레드스로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `1c89ed4` (2026-12-15 21:5x) | 완료 (미달, p 문턱만) | [results.md](experiments/_harness/q203_breadth/results.md) |
 | [q204_mtp_hmm](#q204_mtp_hmm) | 4상태 HMM 전환점 확률로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `a0d9072` (2026-12-16 23:0x) | 완료 (미달) | [results.md](experiments/_harness/q204_mtp_hmm/results.md) |
 | [q205_overnight](#q205_overnight) | SPY 주식 다리를 오버나이트 보유로 바꾸면 Calmar가 오르는가 (N=2) | `368cc32` (2026-12-16 23:2x) | 완료 (미달, p 문턱) | [results.md](experiments/_harness/q205_overnight/results.md) |
-| [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `53f9df4` (2026-12-20 01:0x) | 진행 중 | [results.md](experiments/_harness/q206_breadth_check/results.md) |
+| [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `53f9df4` (2026-12-20 01:0x) | 완료 (미달, 5bp ΔCAGR −0.22) | [results.md](experiments/_harness/q206_breadth_check/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11233,4 +11233,9 @@ N = 1(q203 A 하나). 유효 시험 수 1, DSR 미사용. 창 2004-01-02~2026-11
 - 11연속 미달 계열의 후보 하나라 사전 확률은 낮게 본다.
 
 ### 6. 실행 기록
+
+- 사전등록 커밋: `53f9df4`. 실행: `run.py`, `result.json`.
+- 결과(비용 0bp): 15.54/−21.39 (ΔCAGR −0.14, ΔMDD +3.09). 반쪽 H1 −0.08/+2.70, H2 −0.19/+1.00 둘 다 통과.
+- 결과(판정 5bp): 15.46/−21.55 (ΔCAGR −0.22, ΔMDD +2.94). 반쪽 H1 17.16/−15.97(Δ −0.16/+2.70 통과), H2 13.76/−21.55(Δ −0.28/+0.84 미달). **미달.**
+- 10bp: 15.37/−21.70 (ΔCAGR −0.30, ΔMDD +2.78). 추가 회전 연 1.43.
 
