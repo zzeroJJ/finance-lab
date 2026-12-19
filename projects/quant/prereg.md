@@ -9929,7 +9929,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q203_breadth](#q203_breadth) | 브레드스로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `1c89ed4` (2026-12-15 21:5x) | 완료 (미달, p 문턱만) | [results.md](experiments/_harness/q203_breadth/results.md) |
 | [q204_mtp_hmm](#q204_mtp_hmm) | 4상태 HMM 전환점 확률로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `a0d9072` (2026-12-16 23:0x) | 완료 (미달) | [results.md](experiments/_harness/q204_mtp_hmm/results.md) |
 | [q205_overnight](#q205_overnight) | SPY 주식 다리를 오버나이트 보유로 바꾸면 Calmar가 오르는가 (N=2) | `368cc32` (2026-12-16 23:2x) | 완료 (미달, p 문턱) | [results.md](experiments/_harness/q205_overnight/results.md) |
-| [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `(이 커밋)` (2026-12-20 01:0x) | 진행 중 | [results.md](experiments/_harness/q206_breadth_check/results.md) |
+| [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `53f9df4` (2026-12-20 01:0x) | 진행 중 | [results.md](experiments/_harness/q206_breadth_check/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
