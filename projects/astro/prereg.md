@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e612_cb3_recession_composite](#e612_cb3_recession_composite) | Cb3 경기침체 예측 종합: 기간스프레드·실업률 변화·신규 실업수당 청구 변화의 확장창 z 종합 점수가 침체 앞 12개월에 높은가 | `TBD` (2026-12-21 04:59) | 진행 중 | TBD |
+| [e612_cb3_recession_composite](#e612_cb3_recession_composite) | Cb3 경기침체 예측 종합: 기간스프레드·실업률 변화·신규 실업수당 청구 변화의 확장창 z 종합 점수가 침체 앞 12개월에 높은가 | `229cf91f` (2026-12-21 05:00) | 완료 (규칙 1: f +0.7589, MDE 0.3248 ≤ δ\* 0.50, p .0005) | [results](experiments/e612_cb3_recession_composite/results.md) |
 | [e611_bb2_oil_roll_yield](#e611_bb2_oil_roll_yield) | Bb2 롤·크러시: 원유(USO)의 63거래일 실현 롤수익(USO−WTI 현물)이 높을수록 다음 21거래일 USO 수익이 높은가 | `5f58ba1d` (2026-12-21 04:52) | 완료 (검정력 폐기: MDE 10.6781 > δ\* 10.50, f −6.3756, 판정 없음) | [results](experiments/e611_bb2_oil_roll_yield/results.md) |
 | [e610_ea1_expanding_forecast](#e610_ea1_expanding_forecast) | Ea1 예측 모형: 기간스프레드와 12개월 모멘텀의 확장창 OLS가 다음 달 S&P 500 수익을 역사적 평균보다 표본 밖에서 예측하는가 | `f62b5c22` (2026-12-21 04:50) | 완료 (규칙 2: f −1.3173, MDE 3.487 ≤ δ\* 3.50, p .2840) | [results](experiments/e610_ea1_expanding_forecast/results.md) |
 | [e609_cd2_weekday_slope](#e609_cd2_weekday_slope) | Cd2 달력·요일: S&P 500 일별 수익이 주중이 진행될수록(월→금) 높은가 | `0969c503` (2026-12-21 04:33) | 완료 (규칙 3: f +2.2636, MDE 1.6111 ≤ δ\* 1.50, p <.0005) | [results](experiments/e609_cd2_weekday_slope/results.md) |
@@ -19464,8 +19464,8 @@ p는 63일 블록 부트 2,000회(시드 611001)에서 재뽑은 표본의 기�
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `TBD`
-- `code_commit`: `TBD`
+- 사전등록 커밋: `229cf91f` (2026-12-21 04:59 KST, 결과 계산 전 푸시)
+- `code_commit`: `67e59d40`
 - `data_hashes`: `t10y2y_fred` `127d52b829e3…` · `unrate_fred` `b38f97534d0f…` · `icsa_fred` `46b02b00bedb…` · `usrec_fred` `30b9e2eab8ed…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy
-- 판정: `TBD`
+- 판정: **규칙 1** f +0.7589, SE 0.1160, MDE 0.3248 ≤ δ\* 0.50, p .0005, 95% [+0.5356,+0.9999], 반쪽 +0.7788/+0.7585. 사전등록 뒤 driver.py 수정 0건
