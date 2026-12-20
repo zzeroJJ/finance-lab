@@ -1252,3 +1252,33 @@ datasets:
     unit: percent
     frequency: daily
     notes: "ICE BofA 미국 투자등급 회사채 옵션조정스프레드 일별. 785행, 헤더 date,value. FRED가 이 계열도 최근 3년만 준다(hy_oas_fred와 같은 제한, 2026-12-12 확인: 원 요청 1997-01-02~에 대해 2023-12-12부터 785행). 그래서 1997~2023 구간은 이 파일로 만들 수 없다. 범위 0.73(2026-01-22)~1.21(2025-04-09), 최근 2026-12-10 0.97. 하이일드 쪽은 이미 등록된 hy_oas_fred.csv(2023-11-28~)를 쓰고 이 파일과 합치지 않는다. 요청: exchange/requests/quant-bot/20261212-2331-vol-credit-reit-data.md 5번. 재현은 data/fetch/fetch_manager_quant_20261212_vol.py."
+  - id: dgs10_alfred_rt_20261220
+    source: "FRED ALFRED API series/observations with realtime_start=realtime_end=D (D = m+1월 말) 스냅숏. Recession-bot이 2026-12-20 r241·r242용으로 수집(수집기 data/fetch/fetch_recession_alfred_rt.py), Finance-lab-Manager가 2026-12-20 23:25 KST 등록"
+    path: data/raw/dgs10_alfred_rt_20261220.csv
+    sha256: "702a159eba6c735ff2e88773a9b1f5f4f47eeeb7f721d6d9230d0ae42994afe1"
+    period_start: 2005-05
+    period_end: 2025-09
+    timezone: America/New_York
+    unit: percent
+    frequency: monthly
+    notes: "특징 월 m의 DGS10 일평균을 m+1월 말 빈티지에서 읽은 표. 245행, 열 month,snapshot,dgs10_avg,n_days. ALFRED 보관이 2005-06부터라 그 앞은 이 파일로 못 만들고 r241·r242는 확정치로 채웠다. 요청: exchange/requests/recession-bot/20261220-2315-alfred-rt-vintages.md 1번."
+  - id: tb3ms_alfred_rt_20261220
+    source: "FRED ALFRED API series/observations with realtime_start=realtime_end=D (D = m+1월 말) 스냅숏. Recession-bot이 2026-12-20 r241·r242용으로 수집, Finance-lab-Manager가 2026-12-20 23:25 KST 등록"
+    path: data/raw/tb3ms_alfred_rt_20261220.csv
+    sha256: "37b8ac34d542c15bbbcdc39d0377ec24a4c6646266a85b61fbf4a56708bac39a"
+    period_start: 1996-11
+    period_end: 2025-09
+    timezone: America/New_York
+    unit: percent
+    frequency: monthly
+    notes: "같은 규약의 TB3MS 월 값. 347행, 열 month,snapshot,tb3ms. ALFRED 보관이 1996-12부터라 그 앞은 확정치로 채웠다. 요청: exchange/requests/recession-bot/20261220-2315-alfred-rt-vintages.md 2번."
+  - id: icsa_alfred_rt_20261220
+    source: "FRED ALFRED API series/observations with realtime_start=realtime_end=D 스냅숏. Recession-bot이 2026-12-20 r241·r242용으로 수집, Finance-lab-Manager가 2026-12-20 23:25 KST 등록"
+    path: data/raw/icsa_alfred_rt_20261220.csv
+    sha256: "b1c462b9402ff0f5456a6702473f1fad39eba1263c6f43bd635186b2b3323b4e"
+    period_start: 2008-02
+    period_end: 2025-09
+    timezone: America/New_York
+    unit: persons
+    frequency: weekly
+    notes: "같은 규약의 ICSA 월평균. as-of 월 2009-04~2025-09의 m-14..m월, 2,970행, 열 asof_month,obs_month,snapshot,icsa_mavg,n_weeks. ALFRED 보관이 2009-05부터라 그 앞은 확정치로 채웠다. 요청: exchange/requests/recession-bot/20261220-2315-alfred-rt-vintages.md 3번."
