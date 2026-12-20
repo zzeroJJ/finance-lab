@@ -1,0 +1,14 @@
+{
+ "experiment": "e586_db2_intl_diversification",
+ "rows": 6607,
+ "n_etfs": 19,
+ "dates": [
+  "2000-07-17",
+  "2026-10-22"
+ ],
+ "half_candidate": "2013-09-04",
+ "se_boot400": 0.0242,
+ "mde": 0.0677,
+ "delta": 0.15,
+ "feasible": true
+}
