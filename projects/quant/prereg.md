@@ -9966,7 +9966,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q240_thirtyyear_yield_gate](#q240_thirtyyear_yield_gate) | 30년물 국채금리(DGS30) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `3a6b18b7` (2026-12-21 04:55) | 완료 (채택 κ=0.25, ΔMDD +0.56·ΔCAGR −0.16) | [results.md](experiments/_harness/q240_thirtyyear_yield_gate/results.md) |
 | [q241_two_plus_thirty_yield_gate](#q241_two_plus_thirty_yield_gate) | 2년물·30년물 국채금리 63거래일 급등 확장창 z의 평균이 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `542a162b` (2026-12-21 04:55) | 완료 (채택 κ=0.50, ΔMDD +0.69·ΔCAGR +0.02) | [results.md](experiments/_harness/q241_two_plus_thirty_yield_gate/results.md) |
 | [q242_corp_profit_gate](#q242_corp_profit_gate) | 기업이익(CPROFIT) 4분기 로그 변화 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `9d5b8bbd` (2026-12-21 05:05) | 완료 (미달, ΔMDD +0.06·ΔCAGR −1.05) | [results.md](experiments/_harness/q242_corp_profit_gate/results.md) |
-| [q243_yield_gate_equity_leg](#q243_yield_gate_equity_leg) | 금리 급등 게이트를 LB1A 주식 다리 축소·단기채 전환으로 적용하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `TBD` (2026-12-21 05:15) | 진행 중 | TBD |
+| [q243_yield_gate_equity_leg](#q243_yield_gate_equity_leg) | 금리 급등 게이트를 LB1A 주식 다리 축소·단기채 전환으로 적용하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `f6585522` (2026-12-21 05:15) | 완료 (미달, ΔMDD +0.28·ΔCAGR −0.09) | [results.md](experiments/_harness/q243_yield_gate_equity_leg/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12944,5 +12944,5 @@ N=2 (κ=0.50·1.00). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `TBD`
-- 결과: TBD
+- 사전등록 커밋: `f6585522`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.50 15.46/−21.11/0.732(ΔCAGR −0.09, ΔMDD +0.28, H1 −0.18/+0.24, H2 +0.01/+3.49), κ=1.00 15.36/−20.93/0.734(ΔCAGR −0.19, ΔMDD +0.46, H1 −0.37/+0.49, H2 −0.01/+3.63). 5bp 15.33/−21.20·15.08/−21.11, 회전 연 2.39·4.78, 줄인 SPX 가중 평균 0.053·0.1061·최대 0.3672·0.7343. f 일별 평균 0.117·f>0 57.0%·최대 1.0·에피소드 125개, 2022-10-12 f 0.713이나 wS 0.000, 2015-08-24 f 0.000·2020-03-23 f 0.000·2024-08-05 f 0.000. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 미달이므로 적용 다리 축 접음. 사전등록 `f6585522` 결과 experiments/_harness/q243_yield_gate_equity_leg
