@@ -9955,7 +9955,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q229_claims_gate](#q229_claims_gate) | 주간 신규 실업수당 청구 4주 평균의 전년 대비 증가(확장창 z)가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d9608833` (2026-12-21 02:58) | 완료 (미달, ΔMDD +0.01, ΔCAGR −0.86/−1.73) | [results.md](experiments/_harness/q229_claims_gate/results.md) |
 | [q230_housing_permit_gate](#q230_housing_permit_gate) | 건축 허가(PERMIT) 전년 대비 감소의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `47d4ad92` (2026-12-21 03:07) | 완료 (미달, ΔMDD +0.08, ΔCAGR −0.73/−1.47) | [results.md](experiments/_harness/q230_housing_permit_gate/results.md) |
 | [q231_dollar_gate](#q231_dollar_gate) | 달러 인덱스(DXY) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `73db20d5` (2026-12-21 03:15) | 완료 (미달, ΔMDD +0.76/+1.45, ΔCAGR −0.60/−1.21) | [results.md](experiments/_harness/q231_dollar_gate/results.md) |
-| [q232_tenyear_yield_gate](#q232_tenyear_yield_gate) | 10년 국채금리(DGS10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `(이 커밋)` (2026-12-21 03:25) | 진행 | [results.md](experiments/_harness/q232_tenyear_yield_gate/results.md) |
+| [q232_tenyear_yield_gate](#q232_tenyear_yield_gate) | 10년 국채금리(DGS10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `926e7d9e` (2026-12-21 03:25) | 완료 (미달, ΔMDD +0.45/+0.82) | [results.md](experiments/_harness/q232_tenyear_yield_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12415,5 +12415,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `(이 커밋)`
-- 결과:
+- 사전등록 커밋: `926e7d9e`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.44/−20.94/0.737(ΔCAGR −0.11, ΔMDD +0.45, H1 −0.15/+0.14, H2 −0.08/+3.26), κ=0.50 15.32/−20.57/0.745(−0.23, +0.82, H1 −0.30/+0.27, H2 −0.17/+3.62). 5bp 15.35/−20.98·15.13/−20.65, 회전 연 1.57·3.15. f 일별 평균 0.143·f>0 51.8%·에피소드 157개, 2022-10-12 f 0.849, 2015·2020·2024 f 0.000. 후보 최대낙폭 구간 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 10년 금리 급등 게이트 축을 접음.
