@@ -1,0 +1,16 @@
+{
+ "rows": 9037,
+ "first": "1990-12-31",
+ "last": "2026-11-18",
+ "window_end": "2026-12-18",
+ "f_direct": 1.1962,
+ "f_slope": 1.1962,
+ "match": true,
+ "x_min": -5.57,
+ "x_max": 4.75,
+ "y_min": -189.5389,
+ "y_max": 107.3667,
+ "toy_inject_df": 0.5,
+ "first_signal_x": -3.01,
+ "first_signal_date": "1990-12-31"
+}

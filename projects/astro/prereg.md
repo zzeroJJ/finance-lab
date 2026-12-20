@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e607_cc1_policy_tightening](#e607_cc1_policy_tightening) | Cc1 중앙은행: 연방기금 실효금리(DFF) 12개월 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `pending` (2026-12-21 04:08) | 사전등록 | - |
+| [e607_cc1_policy_tightening](#e607_cc1_policy_tightening) | Cc1 중앙은행: 연방기금 실효금리(DFF) 12개월 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `4cdff7c8` (2026-12-21 04:08) | 완료 (규칙 2: f +1.1962, MDE 2.1106 ≤ δ\* 2.50, p .1175) | [results.md](experiments/e607_cc1_policy_tightening/results.md) |
 | [e606_bc2_skew_crash_risk](#e606_bc2_skew_crash_risk) | Bc2 함정·무력: CBOE SKEW 지수(꼬리 위험 내재 가격)가 높을수록 다음 21거래일 S&P 500 수익이 낮은가 | `1d5b185e` (2026-12-21 03:57) | 완료 (규칙 2: f −0.2732, MDE 1.9978 ≤ δ\* 2.50, p .7305) | [results.md](experiments/e606_bc2_skew_crash_risk/results.md) |
 | [e605_ab2_gold_silver_pair](#e605_ab2_gold_silver_pair) | Ab2 페어·유동성: 금/은(GLD·SLV) 비율의 63거래일 이탈이 다음 21거래일 상대수익으로 되돌아오는가 | `6a272a68` (2026-12-21 03:41) | 완료 (규칙 2: f −0.1345, MDE 2.1258 ≤ δ\* 2.50, p .8640, 반쪽 +0.1984/−0.4440) | [results.md](experiments/e605_ab2_gold_silver_pair/results.md) |
 | [e604_ec1_state_dependence](#e604_ec1_state_dependence) | Ec1 상태의존 추정: 10년 금리의 12개월 변화가 클수록 월말 주식-채권 63일 상관이 높은가 | `2a39876b` (2026-12-21 03:30) | 완료 (규칙 2: f +0.06983, MDE 0.1016 ≤ δ\* 0.12, p .0540) | [results](experiments/e604_ec1_state_dependence/results.md) |
@@ -19122,9 +19122,9 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `pending` (2026-12-21 04:08 KST, 결과 계산 전 푸시)
-- `code_commit`: `pending` (driver.py·power_out.txt·delta.json 포함)
+- 사전등록 커밋: `4cdff7c8` (2026-12-21 04:08 KST, 결과 계산 전 푸시)
+- `code_commit`: `4cdff7c8` (driver.py·power_out.txt·delta.json 포함)
 - `data_hashes` (`manifest.yaml`과 일치): `dff_fred_1d` `15cdf3b9…`, `sp500_tr_yahoo_1d` `322925bb…`
 - 시드 확인(사전등록과 양방향 일치): 607001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, /home/rakazo/venv/bin/python, numpy. LLM 없음
-- 판정: 사전등록 커밋 뒤 채움
+- 판정: **규칙 2 — 차이 없음** f +1.1962, SE 0.7538, MDE 2.1106 ≤ δ\* 2.50, p .1175, 95% [−0.2115,+2.8086], 반쪽 +2.1870/−0.6880(방향은 가설과 반대). 사전등록 뒤 코드 수정 0건

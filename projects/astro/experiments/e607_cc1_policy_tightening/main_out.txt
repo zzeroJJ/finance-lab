@@ -1,0 +1,38 @@
+{
+ "experiment": "e607_cc1_policy_tightening",
+ "rows": 9037,
+ "f": 1.1962,
+ "se": 0.7538,
+ "mde": 2.1106,
+ "delta": 2.5,
+ "p": 0.1175,
+ "ci": [
+  -0.2115,
+  2.8086
+ ],
+ "half_split": "2008-12-02",
+ "half1": 2.187,
+ "half2": -0.688,
+ "mean_x": -0.1236,
+ "mean_y": 4.2067,
+ "x_min": -5.57,
+ "x_max": 4.75,
+ "y_min": -189.5389,
+ "y_max": 107.3667,
+ "n_top20": 1811,
+ "mean_top20": 5.1446,
+ "n_bottom20": 1828,
+ "mean_bottom20": 2.1769,
+ "first_signal": "1990-12-31",
+ "last_signal": "2026-11-18",
+ "window_end": "2026-12-18",
+ "bh_total_return": {
+  "multiple": 44.6605,
+  "cagr_pct": 11.1416,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1990-12-31",
+   "2026-12-18"
+  ]
+ }
+}
