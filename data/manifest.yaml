@@ -23,17 +23,17 @@ datasets:
   - id: btcusdt_binance_spot_1d
     source: "Binance 현물 BTCUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/btcusdt_binance_1d.csv
-    sha256: "4c5560626ace06eed0e175e4a61dbcd0fc759605e328202224fd7851ab99c527"
+    sha256: "2788a43da2846c714d94af726c43f06b9209b2dc61d436bfb1b9d6040dddfc0f"
     period_start: 2017-08-17
-    period_end: 2026-12-18
+    period_end: 2026-12-19
     timezone: UTC
     notes: "OHLCV, UTC 00:00 마감 봉, 종가는 조정 없음(현물). 2026-11-12 수집."
   - id: ethusdt_binance_spot_1d
     source: "Binance 현물 ETHUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/ethusdt_binance_1d.csv
-    sha256: "a0883614f3c254ed018b7bfc921240cb401c522d6f5342e3262629a8e5e36e26"
+    sha256: "cf9223c60be773518a459e998cf5ae2139fd2c577cd9e6d716abea7f1cdcc9ca"
     period_start: 2017-08-17
-    period_end: 2026-12-18
+    period_end: 2026-12-19
     timezone: UTC
     notes: "OHLCV, UTC 00:00 마감 봉, 조정 없음."
   - id: gold_gcf_yahoo_1d
@@ -48,17 +48,17 @@ datasets:
   - id: btcusdt_funding_binance_um
     source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/btcusdt_funding.csv
-    sha256: "814f9d3561170f4c5cc159ce5ac6a30b6a2edf2005f717f759001ac241b92ee3"
+    sha256: "850c6926e309001275ff1775ae44f133c998e9ef0ff74b0583623b15ba1ae64d"
     period_start: 2019-09-10
-    period_end: 2026-12-19 00:00:00.002
+    period_end: 2026-12-20 00:00:00.000
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: ethusdt_funding_binance_um
     source: "Binance UM ETHUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/ethusdt_funding.csv
-    sha256: "7b9f9e4787eb7dbc5fc6d71c0db9ca37b3462e457645ca4cc9bb4e8834bd9f8a"
+    sha256: "1689e4e657bb0b7a469aeda7d61a8b09f7fbd1eecfc10023220786bb48d0c59f"
     period_start: 2019-11-27
-    period_end: 2026-12-19 00:00:00.002
+    period_end: 2026-12-20 00:00:00.000
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: aave_usdt_apy_1d
@@ -641,9 +641,9 @@ datasets:
   - id: cboe_vix_history
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
     path: data/raw/cboe_vix_history.csv
-    sha256: "b26d29df34e815becf4af0c5f76b59673a90dbffe0f8c8f0afb148dd0cbfc482"
+    sha256: "f54fe722794a70702b1bce883bdf1abf827fb88d4123acf2cf8f7ed06408f586"
     period_start: 1990-01-02
-    period_end: 12/17/2026
+    period_end: 12/18/2026
     timezone: America/New_York
     unit: index_points
     frequency: daily
@@ -723,9 +723,9 @@ datasets:
   - id: btcusd_coinbase_1d
     source: "Coinbase Exchange BTC-USD 일봉 (api.exchange.coinbase.com /products/BTC-USD/candles, granularity=86400). Finance-lab-Manager가 2026-11-14 01:20 KST 수집"
     path: data/raw/btcusd_coinbase_1d.csv
-    sha256: "ef7eda393fb72dd958e24a3d2a8063f88ad17d27b72b32ed947973689876fc47"
+    sha256: "948f11bc0fee1ff4467d791756d54c4019bf438cbc4c38afcc6bb68724097a62"
     period_start: 2015-07-20
-    period_end: 2026-12-18
+    period_end: 2026-12-19
     timezone: UTC
     frequency: daily
     canonical: true
@@ -1201,9 +1201,9 @@ datasets:
   - id: skew_cboe_1d
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
     path: data/raw/skew_cboe_1d.csv
-    sha256: "58429dd82a29cbdeda284d472daf367c55dd61a26106cac5b815480da0d5984a"
+    sha256: "d4aec4ea5059516377c3d28b1ba3b50aa61dd46c61ce2c69b9f432428bf1f21f"
     period_start: 1990-01-02
-    period_end: 12/17/2026
+    period_end: 12/18/2026
     timezone: America/Chicago
     unit: index_points
     frequency: daily
@@ -1212,9 +1212,9 @@ datasets:
   - id: move_yahoo_1d
     source: "Yahoo Finance v8 chart ^MOVE 일별 종가. 이 컴퓨터 IP가 Yahoo에 429를 받아(2026-12-12 확인, 쿠키를 붙여도 같음) r.jina.ai 리더 프록시를 거쳐 받았다. Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
     path: data/raw/move_yahoo_1d.csv
-    sha256: "ea680b5ae1cc3bdac50448a4ade15dc97ba109f052e2f734cff32741b369d043"
+    sha256: "a75f35422a6df972db3f0363cd301c399d011c4d258db134b7b2070b16ca969c"
     period_start: 2002-11-12
-    period_end: 2026-12-17
+    period_end: 2026-12-18
     timezone: America/New_York
     unit: index_points
     frequency: daily
