@@ -1,0 +1,96 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727
+ },
+ "dec_months": 275,
+ "dec_f_nonzero_after_lag": 26,
+ "z_mean": -0.427,
+ "z_max": 2.586,
+ "z_max_date": "2008-11-28",
+ "f_mean_dec": 0.036,
+ "cells": {
+  "k=0.25": {
+   "f_mean_daily": 0.036,
+   "f_pos_share_daily": 0.094,
+   "g_mean": 0.991,
+   "cagr": 15.33,
+   "mdd": -21.39,
+   "calmar": 0.717,
+   "dcagr": -0.21,
+   "dmdd": -0.0,
+   "h1": {
+    "dcagr": -0.42,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.01,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "turnover_yr": 0.1,
+   "cost5bp": {
+    "cagr": 15.33,
+    "mdd": -21.39
+   },
+   "pass": false
+  },
+  "k=0.50": {
+   "f_mean_daily": 0.036,
+   "f_pos_share_daily": 0.094,
+   "g_mean": 0.982,
+   "cagr": 15.12,
+   "mdd": -21.39,
+   "calmar": 0.707,
+   "dcagr": -0.43,
+   "dmdd": -0.0,
+   "h1": {
+    "dcagr": -0.85,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.02,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "turnover_yr": 0.19,
+   "cost5bp": {
+    "cagr": 15.11,
+    "mdd": -21.39
+   },
+   "pass": false
+  }
+ },
+ "selftest_f0_maxdiff": 0.0,
+ "verdict": "미달"
+}
