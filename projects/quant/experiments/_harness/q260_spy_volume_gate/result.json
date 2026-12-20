@@ -1,0 +1,142 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727,
+  "mdd_span": [
+   "2021-11-24",
+   "2023-10-30"
+  ]
+ },
+ "signal": {
+  "asset": "log(mean vol t-20..t / mean vol t-251..t) expanding z",
+  "window_short": 21,
+  "window_long": 252,
+  "min_obs": 252,
+  "data_start": "1993-01-29",
+  "data_end": "2026-12-18",
+  "data_rows": 8531,
+  "signal_days": 8029,
+  "z_mean": -0.262,
+  "z_min": -2.685,
+  "z_max": 3.524,
+  "f_mean_daily": 0.118,
+  "f_gt0_share_daily": 0.358,
+  "f_mean": 0.09,
+  "f_gt0_share": 0.299,
+  "f_max": 1.0,
+  "episodes": 58,
+  "key_days": {
+   "2015-08-24": {
+    "z": 0.26,
+    "f": 0.13,
+    "f_prev": 0.0
+   },
+   "2020-03-23": {
+    "z": 3.503,
+    "f": 1.0,
+    "f_prev": 1.0
+   },
+   "2022-10-12": {
+    "z": 0.032,
+    "f": 0.016,
+    "f_prev": 0.05
+   },
+   "2024-08-05": {
+    "z": -0.827,
+    "f": 0.0,
+    "f_prev": 0.0
+   }
+  }
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.72,
+   "mdd": -21.97,
+   "calmar": 0.67,
+   "dcagr": -0.83,
+   "dmdd": -0.58,
+   "h1": {
+    "dcagr": -0.94,
+    "dmdd": 0.88,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.72,
+    "dmdd": -0.58,
+    "ok": false
+   },
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "cost5bp": {
+    "cagr": 14.69,
+    "mdd": -22.02
+   },
+   "turn_per_yr": 0.53,
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 13.88,
+   "mdd": -22.55,
+   "calmar": 0.616,
+   "dcagr": -1.66,
+   "dmdd": -1.16,
+   "h1": {
+    "dcagr": -1.89,
+    "dmdd": 1.76,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -1.45,
+    "dmdd": -1.16,
+    "ok": false
+   },
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "cost5bp": {
+    "cagr": 13.82,
+    "mdd": -22.65
+   },
+   "turn_per_yr": 1.05,
+   "pass": false
+  }
+ },
+ "self_test_max_diff": 0.0,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "pass_any": false
+}
