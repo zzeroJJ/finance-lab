@@ -9968,7 +9968,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q242_corp_profit_gate](#q242_corp_profit_gate) | 기업이익(CPROFIT) 4분기 로그 변화 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `9d5b8bbd` (2026-12-21 05:05) | 완료 (미달, ΔMDD +0.06·ΔCAGR −1.05) | [results.md](experiments/_harness/q242_corp_profit_gate/results.md) |
 | [q243_yield_gate_equity_leg](#q243_yield_gate_equity_leg) | 금리 급등 게이트를 LB1A 주식 다리 축소·단기채 전환으로 적용하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `f6585522` (2026-12-21 05:15) | 완료 (미달, ΔMDD +0.28·ΔCAGR −0.09) | [results.md](experiments/_harness/q243_yield_gate_equity_leg/results.md) |
 | [q244_commodity_surge_gate](#q244_commodity_surge_gate) | 원자재지수(S&P GSCI) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4e4f6ad2` (2026-12-21 05:25) | 완료 (미달, ΔMDD +0.49·ΔCAGR −0.64) | [results.md](experiments/_harness/q244_commodity_surge_gate/results.md) |
-| [q245_eq3t_yield_gate](#q245_eq3t_yield_gate) | 채택된 금리 급등 게이트(q241)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `<sha>` (2026-12-21 05:36) | 진행 중 | TBD |
+| [q245_eq3t_yield_gate](#q245_eq3t_yield_gate) | 채택된 금리 급등 게이트(q241)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `84bb6a77` (2026-12-21 05:36) | 완료 (채택 κ=0.25, ΔMDD +1.31·ΔCAGR −0.01) | [results.md](experiments/_harness/q245_eq3t_yield_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13038,5 +13038,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (사전등록 후 기입)
-- 결과: 실행 전
+- 사전등록 커밋: `84bb6a77`
+- 결과: **채택(κ=0.25)**. 기준 보드 EQ3T 13.28/−23.65/0.561 대 κ=0.25 13.27/−22.34/0.594(ΔCAGR −0.01, ΔMDD +1.31, H1 −0.14/+0.23, H2 +0.13/+3.12, 통과), κ=0.50 13.27/−22.11/0.600(ΔCAGR −0.01, ΔMDD +1.54, H1 −0.28/+0.47, H2 +0.25/+6.10, 미달). 5bp 13.21/−22.38·13.13/−22.19, 회전 연 1.20·2.40. f 일별 평균 0.119·f>0 51.6%·최대 1.0·에피소드 125개, 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.713·2024-08-05 f 0.000. 후보 최대낙폭 구간 두 칸 다 2008-03-18~2008-10-23. 자기검정 0.0, 신규 자료 0, 폐기 0건. 금리 급등 게이트의 EQ3T 적용 축 유지, 보드 반영은 YJK 결정. 사전등록 `84bb6a77` 결과 experiments/_harness/q245_eq3t_yield_gate
