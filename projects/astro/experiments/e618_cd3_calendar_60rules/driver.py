@@ -17,7 +17,7 @@ SP = ROOT / "data/raw/sp500_yahoo_1d_20261022.csv"
 START, END = "1928-01-03", "2026-10-22"
 K_MDE, BLOCK, B = 2.8, 63, 2000
 SEED = 618001
-DELTA = None  # 검정력 확인 뒤 잠금
+DELTA = 15.00  # 검정력 확인 뒤 잠금
 
 
 def load():

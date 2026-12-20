@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e618_cd3_calendar_60rules](#e618_cd3_calendar_60rules) | Cd3 천문·달력 > 데이터마이닝: S&P 500 월×요일 60개 캘린더 룰의 최고 셀 초과수익이 블록 부트스트랩 다중검정 문턱을 넘고 반쪽에서 남는가 | `pending` (2026-12-21 05:59) | 사전등록 | [results](experiments/e618_cd3_calendar_60rules/results.md) |
+| [e618_cd3_calendar_60rules](#e618_cd3_calendar_60rules) | Cd3 천문·달력 > 데이터마이닝: S&P 500 월×요일 60개 캘린더 룰의 최고 셀 초과수익이 블록 부트스트랩 다중검정 문턱을 넘고 반쪽에서 남는가 | `84bde1ed` (2026-12-21 06:02) | 완료 (규칙 3: f +18.1813, MDE 12.6380 ≤ δ\* 15.00, p .8085) | [results](experiments/e618_cd3_calendar_60rules/results.md) |
 | [e617_cc3_sunspot_yield_curve](#e617_cc3_sunspot_yield_curve) | Cc3 천문·달력(참고): 월별 흑점 활동 12개월 변화가 36개월 뒤 10년물-1년물 국채 기간스프레드 변화를 양의 방향으로 선행하는가 | `3ee2603a` (2026-12-21 05:58) | 완료 (규칙 2: f +0.8939, MDE 0.8481 ≤ δ\* 1.00, p .005) | [results](experiments/e617_cc3_sunspot_yield_curve/results.md) |
 | [e616_cd1_lunar_phase_slope](#e616_cd1_lunar_phase_slope) | Cd1 천체: 달 위상각(달-태양 황경차)의 cos이 클수록(삭 부근) S&P 500 일별 수익이 높은가 | `455f48f7` (2026-12-21 05:50) | 완료 (규칙 2: f +0.9451, MDE 2.6363 ≤ δ\* 3.00, p .3255) | [results](experiments/e616_cd1_lunar_phase_slope/results.md) |
 | [e615_bb3_btc_funding_carry](#e615_bb3_btc_funding_carry) | Bb3 캐리 · 롤수익 > 크립토 캐리: BTC 무기한 펀딩비(직전 21일 연환산 평균)가 높을수록 다음 21거래일 BTCUSDT 현물 수익이 낮은가 | `59176051` (2026-12-21 05:33) | 완료 (규칙 2: f −0.3299, MDE 1.9724 ≤ δ\* 2.00, p .605) | [results](experiments/e615_bb3_btc_funding_carry/results.md) |
@@ -19881,9 +19881,9 @@ p는 36개월 블록 부트 2,000회(시드 617001)에서 재뽑은 표본의 �
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `pending`
-- `code_commit`: `pending`
+- 사전등록 커밋: `84bde1ed`
+- `code_commit`: `84bde1ed`
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886…`
 - 시드 확인(사전등록과 양방향 일치): 618001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, python3, numpy. LLM 없음
-- 판정: (실행 뒤 기입)
+- 판정: **규칙 3 — 문턱은 넘었지만 다중검정 p 미달(데이터마이닝 잔존 아님)** (f +18.1813 ≥ δ\* 15.00, MDE 12.6380 ≤ 15.00, p .8085). 최고 셀 11월 목요일 평균 +20.6282bp(초과 +18.1813), 반쪽 +25.1236/+11.3488. 사전등록 뒤 코드 수정 1건(`DELTA` 상수, main 불변)

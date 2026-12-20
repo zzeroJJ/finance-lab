@@ -1,0 +1,66 @@
+{
+ "experiment": "e618_cd3_calendar_60rules",
+ "rows": 24819,
+ "window": [
+  "1928-01-03",
+  "2026-10-22"
+ ],
+ "window_end": "2026-10-22",
+ "f": 18.1813,
+ "se": 4.5136,
+ "mde": 12.638,
+ "delta": 15.0,
+ "p": 0.8085,
+ "ci": [
+  15.1522,
+  32.2898
+ ],
+ "best_cell": {
+  "month": 11,
+  "weekday": 3,
+  "n": 319,
+  "mean_bp": 20.6282,
+  "excess_bp": 18.1813
+ },
+ "top5": [
+  {
+   "month": 11,
+   "weekday": 3,
+   "mean_bp": 20.6282
+  },
+  {
+   "month": 7,
+   "weekday": 2,
+   "mean_bp": 15.6522
+  },
+  {
+   "month": 4,
+   "weekday": 3,
+   "mean_bp": 15.348
+  },
+  {
+   "month": 4,
+   "weekday": 2,
+   "mean_bp": 14.6496
+  },
+  {
+   "month": 3,
+   "weekday": 1,
+   "mean_bp": 13.8846
+  }
+ ],
+ "half_split": "1977-08-01",
+ "half1": 25.1236,
+ "half2": 11.3488,
+ "y_min": -2289.9723,
+ "y_max": 1536.6132,
+ "bh": {
+  "multiple": 431.4994,
+  "cagr_pct": 6.3334,
+  "mdd_pct": -86.1896,
+  "window": [
+   "1928-01-03",
+   "2026-10-22"
+  ]
+ }
+}
