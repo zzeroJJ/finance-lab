@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e620_eb1_harvey_gate](#e620_eb1_harvey_gate) | Eb1 검정 통제: Fama-French 49개 산업 개발 구간 최고 t 산업의 확인 구간 초과수익 | `pending` (2026-12-21 06:35) | 사전등록 | [results](experiments/e620_eb1_harvey_gate/results.md) |
+| [e620_eb1_harvey_gate](#e620_eb1_harvey_gate) | Eb1 검정 통제: Fama-French 49개 산업 개발 구간 최고 t 산업의 확인 구간 초과수익 | `8af3a69d` (2026-12-21 06:35) | 완료 (규칙 2: f −2.1377, MDE 3.1152 ≤ δ\* 4.00, p .0605, 반쪽 −1.2327/−3.0426) | [results](experiments/e620_eb1_harvey_gate/results.md) |
 | [e619_ac3_umich_sentiment](#e619_ac3_umich_sentiment) | Ac3 뉴스·센티먼트: 미시간 소비자심리지수(UMCSENT) 12개월 변화가 다음 달 S&P 500 수익을 양의 방향으로 예측하는가 | `f73346d3` (2026-12-21 06:18) | 완료 (검정력 폐기: MDE 80.8464 > δ\* 80.00, 판정 없음) | [results](experiments/e619_ac3_umich_sentiment/results.md) |
 | [e618_cd3_calendar_60rules](#e618_cd3_calendar_60rules) | Cd3 천문·달력 > 데이터마이닝: S&P 500 월×요일 60개 캘린더 룰의 최고 셀 초과수익이 블록 부트스트랩 다중검정 문턱을 넘고 반쪽에서 남는가 | `84bde1ed` (2026-12-21 06:02) | 완료 (규칙 3: f +18.1813, MDE 12.6380 ≤ δ\* 15.00, p .8085) | [results](experiments/e618_cd3_calendar_60rules/results.md) |
 | [e617_cc3_sunspot_yield_curve](#e617_cc3_sunspot_yield_curve) | Cc3 천문·달력(참고): 월별 흑점 활동 12개월 변화가 36개월 뒤 10년물-1년물 국채 기간스프레드 변화를 양의 방향으로 선행하는가 | `3ee2603a` (2026-12-21 05:58) | 완료 (규칙 2: f +0.8939, MDE 0.8481 ≤ δ\* 1.00, p .005) | [results](experiments/e617_cc3_sunspot_yield_curve/results.md) |
@@ -20024,8 +20024,9 @@ p는 21일 원형 블록 부트 2,000회(시드 620001)에서 v가 |v−f| ≥ |
 > 결과를 낸 뒤에 이 칸을 채우는 것은 기준 변경이 아니다. 점검기도 §8 안에서 항목 이름을 그대로 두고 값만 채우거나 고친 수정은 규칙 5 위반으로 세지 않는다(D-0047).
 > 항목 이름을 바꾸거나 이 칸의 기존 줄을 지우거나 §1~§7을 함께 고치면 예외가 아니다.
 
-- 사전등록 커밋: `pending`
-- `code_commit`: `pending`
+- 사전등록 커밋: `8af3a69d`
+- `code_commit`: `8af3a69d`
 - `data_hashes` (`manifest.yaml`과 일치): `french_49_industry_daily` `b9d36d571e96…`, `sp500_yahoo_1d_20261022` `f682bf06d886…`
 - 시드 확인(사전등록과 양방향 일치): 620001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, python3, numpy. LLM 없음
+- 판정: **규칙 2 — 차이 없음** (|f| 2.1377 < δ\* 4.00, MDE 3.1152 ≤ 4.00). f −2.1377 bp/일, SE 1.1126, p .0605, 95% [−4.2544,+0.1535], 반쪽(2012-05-15) −1.2327/−3.0426. 사전등록 뒤 코드 수정 0건
