@@ -37,7 +37,7 @@ OUT = HERE / "results"
 LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
 # 2026-12-13 YJK: 레버리지 총 상한 2배. 배율은 평균 gross가 2.0이 되는 값
-LEV_BOOK = {"LB1": 1.61, "LB1A": 1.61}
+LEV_BOOK = {"EQ3T": 1.761, "LB1": 1.61, "LB1A": 1.61}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 # q188(2026-12-10 채택) 총노출 상한. 1.64배에서 30% 증거금 하한을 지키는 값.
 # 상한은 T 다리 k에만 걸고(수익도 k'로 같이 줄어 일관), C0·G는 건드리지 않는다.
@@ -167,6 +167,8 @@ def main() -> int:
             return gm, {k: round(v, 6) for k, v in o.items()}
 
         gm0, o0 = _mk(c0, 1.0)
+        eq3t = {k: (c0[k] + g[k] + t[k]) / 3.0 for k in COLS}
+        gmE, oE = _mk(eq3t, LEV_BOOK["EQ3T"])
         gm1, o1 = _mk(lb1, LEV_BOOK["LB1"])
         # LB1A (q203 A, 2026-12-20 보드 올림): LB1 + 1/2(C0' − C0),
         # C0' = 주식 wS×f, 10년물 1−wS×f. 겹침은 레버 안 걸린 1/2 다리라
@@ -179,7 +181,7 @@ def main() -> int:
         gmA = 0.5 * 1.0 + 0.5 * kv * g_t
 
         for bk, lev, gm, out in (("C0", 1.0, gm0, o0),
-                                 ("LB1", LEV_BOOK["LB1"], gm1, o1),
+                                 ("EQ3T", LEV_BOOK["EQ3T"], gmE, oE),
                                  ("LB1A", LEV_BOOK["LB1A"], gmA, {k: round(v, 6) for k, v in oA.items()})):
             rows.append({"decision_date": d.strftime("%Y-%m-%d"),
                          "applies_from": (pm + 1).strftime("%Y-%m"),
@@ -198,8 +200,8 @@ def main() -> int:
 
     L = []
     L.append("목표 비중 장부  결정일 " + last_date + "  다음 달(" + str(last["applies_from"].iloc[0]) + ") 적용")
-    L.append("배율 LB1 %.2f · LB1A %.2f (LB1A = LB1 + 1/2(C0'−C0), C0' 주식 wS×f), 조달 2.0%%/yr 가정"
-                % (LEV_BOOK["LB1"], LEV_BOOK["LB1A"]))
+    L.append("배율 EQ3T %.3f · LB1A %.2f (LB1A = LB1 + 1/2(C0'−C0), C0' 주식 wS×f), 조달 2.0%%/yr 가정"
+                % (LEV_BOOK["EQ3T"], LEV_BOOK["LB1A"]))
     L.append("")
     L.append("책        " + "".join(f"{c:>9s}" for c in SH) + "   총노출")
     for _, r in last.iterrows():
@@ -217,9 +219,9 @@ def main() -> int:
     L.append("TSMOM 부호 f: " + " ".join("%s %.2f" % (TICK[k], float(f.loc[pmL, k])) for k in f.columns))
     L.append("TSMOM 가중:  " + " ".join("%s %.3f" % (TICK[k], float(Wt.loc[pmL, k])) for k in Wt.columns))
     L.append("")
-    L.append("최근 6개 결정일 (LB1, %)")
+    L.append("최근 6개 결정일 (EQ3T, %)")
     for d in sorted(full["decision_date"].unique())[-6:]:
-        r = full[(full["decision_date"] == d) & (full["book"] == "LB1")].iloc[0]
+        r = full[(full["decision_date"] == d) & (full["book"] == "EQ3T")].iloc[0]
         L.append(f"{d}  " + "  ".join(f"{c} {r[c] * 100:6.2f}" for c in SH))
     L.append("")
     res = OUT / "results.json"
@@ -234,7 +236,7 @@ def main() -> int:
                         float(w_c0.loc[pd.Timestamp(last_date), "B10"])))
         except Exception:  # noqa: BLE001
             pass
-    L.append("C0 만 사전등록 판정을 통과한 실전 책이다. LB1 은 후보이고, LB1A 는 2026-12-20 YJK 지시로 EQ3T 자리에 올렸다.")
+    L.append("C0 만 사전등록 판정을 통과한 실전 책이다. EQ3T 는 후보이고, LB1A 는 2026-12-20 YJK 지시로 보드에 올렸다.")
     L.append("배율 2.086 은 Sharpe 최대(1.00)가 아니라 CAGR 을 사는 선택이다.")
 
     (OUT / "weights_latest.txt").write_text("\n".join(L) + "\n", encoding="utf-8")

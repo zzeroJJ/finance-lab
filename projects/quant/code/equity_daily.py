@@ -58,7 +58,7 @@ LO = "2004-01-01"
 LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
 # 2026-12-13 YJK: 레버리지 총 상한 2배. 평균 gross 2.0이 되는 배율
-LEV_BY_BOOK = {"LB1": 1.61, "LB1A": 1.61}
+LEV_BY_BOOK = {"EQ3T": 1.761, "LB1": 1.61, "LB1A": 1.61}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 # q188(2026-12-10 채택) 총노출 상한. weights.py 와 같은 식으로 T 다리 k를 자른다.
 GROSS_CAP = None   # q191(2026-12-11): 증거금 전제 철회로 상한 해제
@@ -258,6 +258,9 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     b = books()
     mixes = {r.book: mix_spec(r.spec, r.book)
              for r in b.itertuples() if r.source == "mix"}
+    # LB1 은 보드 책에서 빠졌지만 LB1A 가 그 다리를 쓴다(2026-12-20). 안 보이게 계산만 한다.
+    if "LB1" not in mixes and "LB1A" in set(b["book"]):
+        mixes["LB1"] = mix_spec("C0=1/2;T_k=1/2", "LB1")
     for bk in b.loc[b["source"] == "curve", "book"]:
         if bk not in legs:
             raise SystemExit("books.csv 의 %s 를 만드는 코드가 없습니다" % bk)
