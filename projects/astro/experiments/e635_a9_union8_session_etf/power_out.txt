@@ -1,0 +1,17 @@
+{
+ "experiment": "e635_a9_union8_session_etf",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 69758,
+ "dates": 3488,
+ "markets": 20,
+ "n_u8": 12180,
+ "sha": "f682bf06d886cd1f",
+ "se": 3.7163,
+ "mde": 10.4057,
+ "n_u8_post": 12180,
+ "n_non_post": 57578,
+ "f_hidden": true
+}

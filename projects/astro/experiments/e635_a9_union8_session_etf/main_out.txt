@@ -1,0 +1,30 @@
+{
+ "experiment": "e635_a9_union8_session_etf",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 69758,
+ "dates": 3488,
+ "markets": 20,
+ "n_u8": 12180,
+ "sha": "f682bf06d886cd1f",
+ "f": -1.872,
+ "se": 3.8803,
+ "mde": 10.8647,
+ "p_boot": 0.6282,
+ "n_u8_post": 12180,
+ "n_non_post": 57578,
+ "ci95": [
+  -9.6466,
+  5.6601
+ ],
+ "f_intraday": 6.9002,
+ "se_intraday": 2.1647,
+ "f_overnight": 8.7722,
+ "se_overnight": 3.0829,
+ "half": [
+  5.8082,
+  -8.6272
+ ]
+}
