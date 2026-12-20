@@ -9988,7 +9988,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q262_copper_decline_gate](#q262_copper_decline_gate) | COMEX 구리(HG=F) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b5790768` (2026-12-21 08:26) | 완료 (미달, ΔMDD +0.92/+1.84·ΔCAGR −0.76/−1.52) | [results.md](experiments/_harness/q262_copper_decline_gate/results.md) |
 | [q263_mortgage_rate_gate](#q263_mortgage_rate_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `76e3d026` (2026-12-21 08:45) | 완료 (채택 κ=0.25, ΔMDD +0.57·ΔCAGR −0.07 / κ=0.50 미달) | [results.md](experiments/_harness/q263_mortgage_rate_gate/results.md) |
 | [q264_fed_funds_shock_gate](#q264_fed_funds_shock_gate) | 연방기금 실효금리(DFF) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b1625c8` (2026-12-21 08:50) | 완료 (미달, ΔMDD +0.64·ΔCAGR −0.18 / H1 CAGR −0.40) | [results.md](experiments/_harness/q264_fed_funds_shock_gate/results.md) |
-| [q265_wti_crash_gate](#q265_wti_crash_gate) | WTI 원유(USO) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | (커밋 예정) (2026-12-21 08:57) | 진행 중 | TBD |
+| [q265_wti_crash_gate](#q265_wti_crash_gate) | WTI 원유(USO) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `f6c40f64` (2026-12-21 08:57) | 완료 (미달, ΔMDD +0.34·ΔCAGR −0.67 / κ0.50 ΔMDD +0.68·ΔCAGR −1.35) | [results.md](experiments/_harness/q265_wti_crash_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13993,5 +13993,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (커밋 예정)
-- 결과: TBD
+- 사전등록 커밋: `f6c40f64`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.88/−21.05/0.707(ΔCAGR −0.67, ΔMDD +0.34, H1 −0.87/+0.37, H2 −0.48/+0.34: 미달), κ=0.50 14.19/−20.71/0.685(−1.35, +0.68, H1 −1.75/+0.74, H2 −0.96/+0.68: 미달). 5bp 14.82/−21.15·14.09/−20.90, 회전 연 0.95·1.89. USO 2006-04-10~2026-12-18 5,207행, z 평균 +0.089(최소 −7.221·최대 3.137), f 일별 평균 0.128·f>0 37.4%·최대 1.0·에피소드 118개. 2015-08-24 f 0.974·2020-03-23 f 1.000·2022-10-12 f 0.000·2024-08-05 f 0.000. 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 0, 폐기 0건. WTI 원유(USO) 급락 게이트 축을 접음. 사전등록 `f6c40f64` 결과 experiments/_harness/q265_wti_crash_gate
