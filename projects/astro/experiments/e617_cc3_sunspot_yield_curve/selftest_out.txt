@@ -1,0 +1,34 @@
+{
+ "checks": [
+  [
+   "polyfit",
+   true
+  ],
+  [
+   "rows_dates",
+   true
+  ],
+  [
+   "finite",
+   true
+  ],
+  [
+   "toy_0.2",
+   true
+  ],
+  [
+   "continuous_months",
+   true
+  ],
+  [
+   "spread_diff",
+   true
+  ],
+  [
+   "rerun",
+   true
+  ]
+ ],
+ "passed": 7,
+ "total": 7
+}

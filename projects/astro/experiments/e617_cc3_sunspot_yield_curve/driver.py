@@ -245,9 +245,6 @@ def do_sens():
         m = (ym >= y0 * 12) & (ym <= y1 * 12 + 11)
         out[name] = {"n": int(m.sum()), "f": round(slope(y[m], x[m]), 4)}
     # exclude crisis months
-    crisis = np.zeros(len(ym), bool)
-    for y, m in ((2008, 9), (2009, 6), (2020, 2), (2020, 6)):
-        pass
     def in_crisis(k):
         return (2008 * 12 + 8 <= k <= 2009 * 12 + 5) or (2020 * 12 + 1 <= k <= 2020 * 12 + 5)
     crisis = np.array([in_crisis(int(k)) for k in ym])
@@ -282,6 +279,7 @@ def do_selftest():
     checks.append(("spread_diff", abs((spread2[yk] - spread[yk]) - y[100]) < 1e-6))
     # (f) rerun slope equality
     checks.append(("rerun", abs(slope(y, x) - f) < 1e-12))
+    checks=[(n,bool(o)) for n,o in checks]
     out = {"checks": checks, "passed": int(sum(1 for _, ok in checks if ok)), "total": len(checks)}
     (D / "selftest_out.txt").write_text(json.dumps(out, ensure_ascii=False) + "\n")
     print(json.dumps(out, ensure_ascii=False, indent=1))
