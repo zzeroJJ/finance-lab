@@ -1,0 +1,98 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727
+ },
+ "signal": {
+  "win": 60,
+  "f_mean": 0.055,
+  "f_gt0_share": 0.25,
+  "f_max": 0.672,
+  "rho_mean": -0.243,
+  "rho_pos_share": 0.25,
+  "rho_min": -0.845,
+  "rho_max": 0.672
+ },
+ "sleeve_unit": {
+  "cagr": -1.75,
+  "mdd": -51.63,
+  "vol": 6.72
+ },
+ "variants": {
+  "h_0.10": {
+   "cagr": 15.54,
+   "mdd": -21.28,
+   "calmar": 0.73,
+   "dcagr": -0.01,
+   "dmdd": 0.11,
+   "h1": {
+    "dcagr": -0.01,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "h2": {
+    "dcagr": -0.01,
+    "dmdd": 0.18,
+    "ok": true
+   },
+   "cost5bp": {
+    "cagr": 15.53,
+    "mdd": -21.28
+   },
+   "pass": false
+  },
+  "h_0.20": {
+   "cagr": 15.52,
+   "mdd": -21.25,
+   "calmar": 0.731,
+   "dcagr": -0.03,
+   "dmdd": 0.14,
+   "h1": {
+    "dcagr": -0.03,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "h2": {
+    "dcagr": -0.02,
+    "dmdd": 0.37,
+    "ok": true
+   },
+   "cost5bp": {
+    "cagr": 15.51,
+    "mdd": -21.25
+   },
+   "pass": false
+  }
+ },
+ "selftest_f0_maxdiff": 0.0,
+ "pass": false,
+ "verdict": "미달"
+}

@@ -9939,7 +9939,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q213_daily_stress_gate](#q213_daily_stress_gate) | 일별 복합 스트레스 지수(VIX·MOVE·달러) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `987a130` (2026-12-21 00:2x) | 완료 (미달, ΔCAGR −0.88/−1.76) | [results.md](experiments/_harness/q213_daily_stress_gate/results.md) |
 | [q214_cb3_recession_prob_gate](#q214_cb3_recession_prob_gate) | 침체확률 종합(기간스프레드+Sahm 규칙 로지스틱)이 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | (이 커밋, 2026-12-21 00:3x) | 진행 중 | TBD |
 | [q215_vnq_tsmom](#q215_vnq_tsmom) | TSMOM 유니버스에 부동산(REIT, VNQ)을 더하면 LB1A의 CAGR·MDD가 나아지는가 (N=1) | `3349e718` (2026-12-21 00:3x) | 완료 (미달 · ΔCAGR −0.62, ΔMDD −2.56) | [results.md](experiments/_harness/q215_vnq_tsmom/results.md) |
-| [q216_sb_corr_bond_short](#q216_sb_corr_bond_short) | 주식·채권 60일 상관이 양수일 때 장기채 숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `PENDING` (2026-12-21 00:4x) | 진행 중 | TBD |
+| [q216_sb_corr_bond_short](#q216_sb_corr_bond_short) | 주식·채권 60일 상관이 양수일 때 장기채 숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `ec51ce50` (2026-12-21 00:4x) | 완료 (미달 · ΔMDD +0.11/+0.14, ΔCAGR −0.01/−0.03) | [results.md](experiments/_harness/q216_sb_corr_bond_short/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11677,5 +11677,5 @@ N=2 (h=0.10·0.20). 판정 창 2004-01-02~2026-11-30(5,764일). IEF 자료는 20
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `PENDING`
-- 결과: TBD
+- 사전등록 커밋: `ec51ce50`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 h=0.10 15.54/−21.28/0.730(ΔCAGR −0.01, ΔMDD +0.11), h=0.20 15.52/−21.25/0.731(−0.03, +0.14). 반쪽 h=0.10 −0.01/0.00·−0.01/+0.18, h=0.20 −0.03/0.00·−0.02/+0.37로 문턱 안. 5bp h=0.10 15.53/−21.28·h=0.20 15.51/−21.25. 신호: ρ 평균 −0.243·범위 −0.845~0.672, ρ>0 25.0%, f 평균 0.055·최대 0.672. 슬리브 단위 연 −1.75%·−51.63%·변동 6.72%. 자기검정 f≡0 최대차 0.0. 신규 자료 0, 폐기 0건. 축 접음.
