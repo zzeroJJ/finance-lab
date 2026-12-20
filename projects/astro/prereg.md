@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e617_cc3_sunspot_yield_curve](#e617_cc3_sunspot_yield_curve) | Cc3 천문·달력(참고): 월별 흑점 활동 12개월 변화가 36개월 뒤 10년물-1년물 국채 기간스프레드 변화를 양의 방향으로 선행하는가 | `PENDING` (2026-12-21 05:58) | 진행 중 | TBD |
+| [e617_cc3_sunspot_yield_curve](#e617_cc3_sunspot_yield_curve) | Cc3 천문·달력(참고): 월별 흑점 활동 12개월 변화가 36개월 뒤 10년물-1년물 국채 기간스프레드 변화를 양의 방향으로 선행하는가 | `3ee2603a` (2026-12-21 05:58) | 진행 중 | TBD |
 | [e616_cd1_lunar_phase_slope](#e616_cd1_lunar_phase_slope) | Cd1 천체: 달 위상각(달-태양 황경차)의 cos이 클수록(삭 부근) S&P 500 일별 수익이 높은가 | `455f48f7` (2026-12-21 05:50) | 완료 (규칙 2: f +0.9451, MDE 2.6363 ≤ δ\* 3.00, p .3255) | [results](experiments/e616_cd1_lunar_phase_slope/results.md) |
 | [e615_bb3_btc_funding_carry](#e615_bb3_btc_funding_carry) | Bb3 캐리 · 롤수익 > 크립토 캐리: BTC 무기한 펀딩비(직전 21일 연환산 평균)가 높을수록 다음 21거래일 BTCUSDT 현물 수익이 낮은가 | `59176051` (2026-12-21 05:33) | 완료 (규칙 2: f −0.3299, MDE 1.9724 ≤ δ\* 2.00, p .605) | [results](experiments/e615_bb3_btc_funding_carry/results.md) |
 | [e614_ea3_turning_point](#e614_ea3_turning_point) | Ea3 머신러닝·전환점: S&P 500의 21거래일 추세 반전 여부를 직전 21일 수익·실현변동성·200일선 거리·12개월 수익의 확장창 로지스틱 모형이 표본 밖 AUC 0.5보다 잘 예측하는가 | `2724d949` (2026-12-21 05:35) | 완료 (규칙 1: f +0.0879, MDE 0.0318 ≤ δ\* 0.05, p .0005) | [results](experiments/e614_ea3_turning_point/results.md) |
@@ -19814,8 +19814,8 @@ p는 36개월 블록 부트 2,000회(시드 617001)에서 재뽑은 표본의 �
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `3ee2603a`
+- `code_commit`: `3ee2603a`
 - `data_hashes` (`manifest.yaml`과 일치): `silso_sunspots_m` `1cf8a1f6f28f…`, `fred_dgs10`, `fred_dgs1_20261220` `1e7eddae17af…`, `sp500_yahoo_1d_20261022` `f682bf06d886…`
 - 시드 확인(사전등록과 양방향 일치): 617001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, python3, numpy. LLM 없음
