@@ -43,7 +43,7 @@ def mdd_span(r, idx):
 
 def curve_signal():
     df = pd.read_csv(GAS)
-    df["date"] = pd.to_datetime(df["date"])
+    df["date"] = pd.to_datetime(df["observation_date"])
     df["value"] = pd.to_numeric(df["DHHNGSP"], errors="coerce")
     df = df.dropna(subset=["value"]).drop_duplicates("date", keep="first").sort_values("date")
     s = df.set_index("date")["value"].astype(float)
