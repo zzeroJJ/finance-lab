@@ -9987,7 +9987,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q261_vnq_decline_gate](#q261_vnq_decline_gate) | REIT(VNQ) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `20dae22f` (2026-12-21 08:15) | 완료 (미달, ΔMDD +0.67/+1.25·ΔCAGR −0.73/−1.47) | [results.md](experiments/_harness/q261_vnq_decline_gate/results.md) |
 | [q262_copper_decline_gate](#q262_copper_decline_gate) | COMEX 구리(HG=F) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b5790768` (2026-12-21 08:26) | 완료 (미달, ΔMDD +0.92/+1.84·ΔCAGR −0.76/−1.52) | [results.md](experiments/_harness/q262_copper_decline_gate/results.md) |
 | [q263_mortgage_rate_gate](#q263_mortgage_rate_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `76e3d026` (2026-12-21 08:45) | 완료 (채택 κ=0.25, ΔMDD +0.57·ΔCAGR −0.07 / κ=0.50 미달) | [results.md](experiments/_harness/q263_mortgage_rate_gate/results.md) |
-| [q264_fed_funds_shock_gate](#q264_fed_funds_shock_gate) | 연방기금 실효금리(DFF) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 08:50) | 진행 | 결과 전 |
+| [q264_fed_funds_shock_gate](#q264_fed_funds_shock_gate) | 연방기금 실효금리(DFF) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b1625c8` (2026-12-21 08:50) | 완료 (미달, ΔMDD +0.64·ΔCAGR −0.18 / H1 CAGR −0.40) | [results.md](experiments/_harness/q264_fed_funds_shock_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13944,5 +13944,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: 실행 전
+- 사전등록 커밋: `2b1625c8`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.37/−20.76/0.740(ΔCAGR −0.18, ΔMDD +0.64, H1 −0.40/+0.58, H2 +0.03/+2.47: H1 CAGR 미달), κ=0.50 15.18/−20.20/0.751(−0.37, +1.19, H1 −0.81/+1.16, H2 +0.06/+4.13: 미달). 5bp 15.31/−20.77·15.07/−20.22, 회전 연 0.97·1.95. DFF 1990-01-01~2026-12-03 13,486행 중 주말 제외 9,634행, z 평균 +0.165(최소 −5.205·최대 4.326), f 일별 평균 0.177·f>0 78.5%·최대 1.0·에피소드 49개. 2015-08-24 f 0.105·2020-03-23 f 0.000·2022-10-12 f 1.000·2024-08-05 f 0.020. 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 연방기금 실효금리 급등 게이트 축을 접음. 사전등록 `2b1625c8` 결과 experiments/_harness/q264_fed_funds_shock_gate
