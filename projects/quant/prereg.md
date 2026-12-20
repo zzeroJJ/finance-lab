@@ -9971,7 +9971,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q245_eq3t_yield_gate](#q245_eq3t_yield_gate) | 채택된 금리 급등 게이트(q241)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `84bb6a77` (2026-12-21 05:36) | 완료 (채택 κ=0.25, ΔMDD +1.31·ΔCAGR −0.01) | [results.md](experiments/_harness/q245_eq3t_yield_gate/results.md) |
 | [q246_cpi_surprise_gate](#q246_cpi_surprise_gate) | CPI 12개월 상승률의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `43f69a17` (2026-12-21 05:55) | 완료 (미달, ΔMDD +0.08·ΔCAGR +0.08) | [results.md](experiments/_harness/q246_cpi_surprise_gate/results.md) |
 | [q247_c0_yield_gate](#q247_c0_yield_gate) | 채택된 금리 급등 게이트(q241)를 C0 책 전체 노출에 적용하면 C0 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b6d0acf` (2026-12-21 05:52) | 완료 (채택 κ=0.25, ΔMDD +2.57·ΔCAGR −0.08) | [results.md](experiments/_harness/q247_c0_yield_gate/results.md) |
-| [q248_cape_valuation_gate](#q248_cape_valuation_gate) | Shiller CAPE 밸류에이션 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | 이 커밋 (2026-12-21 06:15) | 진행 중 | TBD |
+| [q248_cape_valuation_gate](#q248_cape_valuation_gate) | Shiller CAPE 밸류에이션 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b235681e` (2026-12-21 06:15) | 완료 (미달, ΔCAGR −2.46/−4.95·ΔMDD +3.51/+7.05) | [results.md](experiments/_harness/q248_cape_valuation_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13180,5 +13180,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: 이 커밋
-- 결과: TBD
+- 사전등록 커밋: `b235681e`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 13.09/−17.88/0.732(ΔCAGR −2.46, ΔMDD +3.51, H1 −2.10/+1.58, H2 −2.81/+4.45, 미달), κ=0.50 10.59/−14.34/0.739(ΔCAGR −4.95, ΔMDD +7.05, H1 −4.22/+3.17, H2 −5.67/+9.02, 미달). 5bp 13.08/−17.88·10.58/−14.34, 회전 연 0.10·0.19. f 일별 평균 0.686·f>0 98.9%·최대 1.0·월별 f 변경 150회, z 평균 +0.228(1881년부터 확장창). 2015-08-24 f 0.686·2020-03-23 f 0.838·2022-10-12 f 0.793·2024-08-05 f 0.927. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 밸류에이션(CAPE) 게이트 축을 접음. 사전등록 `b235681e` 결과 experiments/_harness/q248_cape_valuation_gate
