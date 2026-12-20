@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e626_ac1_gap_reversal_intl](#e626_ac1_gap_reversal_intl) | Ac1 장중·시가종가 두 번째: 비미국 14개 지수에서 개장 갭이 그날 장중에 되돌려지는가 | `________` (2026-12-21 07:33) | 예정 | [results](experiments/e626_ac1_gap_reversal_intl/results.md) |
+| [e626_ac1_gap_reversal_intl](#e626_ac1_gap_reversal_intl) | Ac1 장중·시가종가 두 번째: 비미국 14개 지수에서 개장 갭이 그날 장중에 되돌려지는가 | `353c19c9` (2026-12-21 07:33) | 완료 (규칙 2: f −5.2413, MDE 3.4436 ≤ δ* 10.00, p .0005, 반쪽 −8.0167/−3.8573) | [results](experiments/e626_ac1_gap_reversal_intl/results.md) |
 | [e625_aa2_industry_momentum_alpha](#e625_aa2_industry_momentum_alpha) | Aa2 산업 모멘텀 알파: FF49 산업 12-1개월 상위−하위 스프레드가 4팩터(Mkt-RF·SMB·HML·Mom) 통제 뒤에도 양인가 | `eccf2cb3` (2026-12-21 07:22) | 완료 (규칙 2: f +1.3637, SE 0.4108, MDE 1.1502≤δ* 1.50, p .0020, 반쪽 +2.0375/+0.6456) |
 | [e624_aa2_industry_momentum_cost](#e624_aa2_industry_momentum_cost) | Aa2 산업 모멘텀 비용 후: FF49 산업 12-1개월 모멘텀 상위−하위 분위 스프레드가 편도 10bp 비용 뒤에도 양인가 | `bda0e1ab` (2026-12-21 07:06) | 완료 (규칙 1: f +2.9922, MDE 1.7251 ≤ δ\* 2.00, p .0005, 반쪽 +3.0883/+2.8882) | [results](experiments/e624_aa2_industry_momentum_cost/results.md) |
 | [e623_dc1_vrp_predict](#e623_dc1_vrp_predict) | Dc1 변동성 매도·프리미엄: VIX−직전 21일 실현변동성(VRP)이 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `fc4a0cd9` (2026-12-21 07:02) | 완료 (규칙 2: f +0.2646, MDE 0.8619 ≤ δ\* 1.00, p .4073, 반쪽 +0.4514/+0.2020) | [results](experiments/e623_dc1_vrp_predict/results.md) |
@@ -20469,9 +20469,9 @@ p는 63일 원형 블록 부트 2,000회(시드 621001)에서 v가 |v−f| ≥ |
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: (기록 예정)
-- `code_commit`: (기록 예정)
+- 사전등록 커밋: `353c19c9` (2026-12-21 07:33 KST, 결과 계산 전 푸시)
+- `code_commit`: `353c19c9`
 - `data_hashes` (`manifest.yaml`과 일치): `global_index_bundle_1d_20261113` `9a5dad55…`, `sp500_tr_yahoo_1d` `322925bb…`, `sp500_yahoo_1d` `4122e254…`
 - 시드 확인(사전등록과 양방향 일치): 626001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: (기록 예정)
+- 판정: **규칙 2 — δ* 10.00 안에서 차이 없음** (f −5.2413bp per 100bp gap, SE 1.2299, MDE 3.4436 ≤ δ* 10.00, p .0005, 95% [−7.5503,−2.7549], 반쪽 −8.0167/−3.8573, 창 끝 2026-11-13)

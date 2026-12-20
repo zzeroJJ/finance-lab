@@ -1,0 +1,57 @@
+{
+ "experiment": "e626_ac1_gap_reversal_intl",
+ "window": [
+  "1980-01-02",
+  "2026-11-13"
+ ],
+ "rows": 117337,
+ "dates": 12681,
+ "markets": 14,
+ "market_list": [
+  "aex",
+  "axjo",
+  "bsesn",
+  "bvsp",
+  "fchi",
+  "gdaxi",
+  "gsptse",
+  "hsi",
+  "ibex",
+  "ks11",
+  "n225",
+  "ssmi",
+  "sti",
+  "twii"
+ ],
+ "fills_dropped": 9547,
+ "delta_star": 10.0,
+ "block": 21,
+ "B": 2000,
+ "seed": 626001,
+ "f": -5.2413,
+ "se": 1.2299,
+ "mde": 3.4436,
+ "p_boot": 0.0005,
+ "ci95": [
+  -7.5503,
+  -2.7549
+ ],
+ "half": [
+  -8.0167,
+  -3.8573
+ ],
+ "sp500_tr_buy_hold": {
+  "start": "1988-01-04",
+  "end": "2026-11-13",
+  "multiple": 66.3135,
+  "cagr_pct": 11.3899,
+  "mdd_pct": -55.2502
+ },
+ "sp500_px_buy_hold": {
+  "start": "1980-01-02",
+  "end": "2026-11-13",
+  "multiple": 71.4984,
+  "cagr_pct": 9.5319,
+  "mdd_pct": -56.7754
+ }
+}
