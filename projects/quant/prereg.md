@@ -9982,7 +9982,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q256_stablecoin_supply_gate](#q256_stablecoin_supply_gate) | 스테이블코인 총공급 63일 축소의 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `813a35c3` (2026-12-21 07:28) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.17/−0.34) | [results.md](experiments/_harness/q256_stablecoin_supply_gate/results.md) |
 | [q257_nasdaq_rs_gate](#q257_nasdaq_rs_gate) | 나스닥/SPX 63거래일 상대강도 악화(확장창 z 음)일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `fa9f58c4` (2026-12-21 07:32) | 완료 (미달, ΔMDD +0.19/+0.29·ΔCAGR −0.50/−1.00) | [results.md](experiments/_harness/q257_nasdaq_rs_gate/results.md) |
 | [q258_vix_term_gate](#q258_vix_term_gate) | VIX/VIX3M 기간구조 역전(수준 확장창 z 양)일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `78c1ad6f` (2026-12-21 07:45) | 완료 (미달, ΔMDD −0.19/−0.39·ΔCAGR −1.03/−2.07) | [results.md](experiments/_harness/q258_vix_term_gate/results.md) |
-| [q259_natgas_surge_gate](#q259_natgas_surge_gate) | 헨리허브 천연가스 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | 이 커밋 (2026-12-21 07:58) | 실행 중 | — |
+| [q259_natgas_surge_gate](#q259_natgas_surge_gate) | 헨리허브 천연가스 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `0923efbe` (2026-12-21 07:58) | 완료 (미달, ΔMDD +0.04/−0.01·ΔCAGR −0.47/−0.96) | [results.md](experiments/_harness/q259_natgas_surge_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13700,4 +13700,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-TBD
+- 사전등록 커밋: `0923efbe`, 실행 코드 `750112eb`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.07/−21.35/0.706(ΔCAGR −0.47, ΔMDD +0.04, H1 −0.56/0.00, H2 −0.39/+1.89, 미달), κ=0.50 14.59/−21.40/0.682(ΔCAGR −0.96, ΔMDD −0.01, H1 −1.12/0.00, H2 −0.80/+3.46, 미달). 5bp 14.96/−21.37·14.36/−21.44, 회전 연 2.00·3.99. DHHNGSP 1997-01-07~2026-10-20 유효 관측 5,712행, z 평균 −0.045(최소 −7.628·최대 +7.383), f 일별 평균 0.150·f>0 47.4%·최대 1.0·에피소드 212개. 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.000·2024-08-05 f 0.144. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 천연가스 급등 게이트 축을 접음. 사전등록 `0923efbe` 결과 experiments/_harness/q259_natgas_surge_gate
