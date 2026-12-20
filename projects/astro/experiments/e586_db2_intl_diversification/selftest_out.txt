@@ -1,0 +1,30 @@
+{
+ "toy_diff": -1.297873,
+ "rows": 6607,
+ "first": "2000-07-17",
+ "last": "2026-10-22",
+ "n_etfs": 19,
+ "etfs": [
+  "EWA",
+  "EWC",
+  "EWD",
+  "EWG",
+  "EWH",
+  "EWI",
+  "EWJ",
+  "EWL",
+  "EWM",
+  "EWN",
+  "EWO",
+  "EWP",
+  "EWQ",
+  "EWS",
+  "EWT",
+  "EWU",
+  "EWW",
+  "EWY",
+  "EWZ"
+ ],
+ "turnover_total": 3.147
+}
+{"direct_f": -0.005639}

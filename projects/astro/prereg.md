@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e586_db2_intl_diversification](#e586_db2_intl_diversification) | Db2 분산: SPY 80% + 해외국가 ETF 19종 균등 20% 월 리밸런싱이 100% SPY보다 연율 샤프가 높은가 | `PREREG_SHA` (2026-12-21 00:29) | 실행 전 | - |
+| [e586_db2_intl_diversification](#e586_db2_intl_diversification) | Db2 분산: SPY 80% + 해외국가 ETF 19종 균등 20% 월 리밸런싱이 100% SPY보다 연율 샤프가 높은가 | `f7d3b3c7` (2026-12-21 00:29) | 완료 (규칙 2: f −0.0056, MDE 0.0676 ≤ δ\* 0.15, p .8056) | [results](experiments/e586_db2_intl_diversification/results.md) |
 | [e585_dc1_vrp](#e585_dc1_vrp) | Dc1 변동성 매도·프리미엄: VIX가 이후 21거래일 실현변동성보다 높은가 | `5632c2da` (2026-12-21 00:22) | 완료 (규칙 1: f +4.1035, MDE 0.9002 ≤ δ\* 2.00, p .0005, 반쪽 +4.6043/+3.6028) | [results.md](experiments/e585_dc1_vrp/results.md) |
 | [e584_dd1_gold_safe_haven](#e584_dd1_gold_safe_haven) | Dd1 금·안전자산: S&P 500 급락일(하위 5%)에 금 수익이 그 밖의 날보다 높은가 | `1813a9c0` (2026-12-21 00:12) | 완료 (규칙 2: f +4.384, MDE 23.809 ≤ δ\* 25.00, p .5932, 반쪽 +0.353/+10.596) | [results.md](experiments/e584_dd1_gold_safe_haven/results.md) |
 | [e583_cb2_unrate_change](#e583_cb2_unrate_change) | Cb2 대체 지표: 실업률 12개월 변화가 침체 앞 12개월에 높은가 | `3abff102` (2026-12-20 23:59) | 완료 | [results](experiments/e583_cb2_unrate_change/results.md) |
@@ -17680,9 +17680,9 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PREREG_SHA` (2026-12-21 00:29 KST, 결과 계산 전 푸시)
-- `code_commit`: `PREREG_SHA`
+- 사전등록 커밋: `f7d3b3c7` (2026-12-21 00:29 KST, 결과 계산 전 푸시)
+- `code_commit`: `f7d3b3c7`
 - `data_hashes`: `spy_yahoo_1d` `22ebeac8…` · `country_etf_20261210` `5f71513a…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- (결과 후 채움)
+- 판정: **규칙 2** f −0.0056, SE 0.0242, MDE 0.0676 ≤ δ\* 0.15, p .8056, 95% [−0.0515,+0.0431], 반쪽 +0.0386/−0.0494. 80/20 샤프 0.5067·CAGR 8.1348%·MDD −56.2034% 대 SPY 0.5123·8.2756%·−55.1894%. 사전등록 뒤 driver.py 기준·문턱 수정 0건
 
