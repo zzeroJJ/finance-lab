@@ -9985,7 +9985,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q259_natgas_surge_gate](#q259_natgas_surge_gate) | 헨리허브 천연가스 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `0923efbe` (2026-12-21 07:58) | 완료 (미달, ΔMDD +0.04/−0.01·ΔCAGR −0.47/−0.96) | [results.md](experiments/_harness/q259_natgas_surge_gate/results.md) |
 | [q260_spy_volume_gate](#q260_spy_volume_gate) | SPY 거래량 급증(21거래일 평균/252거래일 평균)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `1668fc32` (2026-12-21 08:05) | 완료 (미달, ΔMDD −0.58/−1.16·ΔCAGR −0.83/−1.66) | [results.md](experiments/_harness/q260_spy_volume_gate/results.md) |
 | [q261_vnq_decline_gate](#q261_vnq_decline_gate) | REIT(VNQ) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `20dae22f` (2026-12-21 08:15) | 완료 (미달, ΔMDD +0.67/+1.25·ΔCAGR −0.73/−1.47) | [results.md](experiments/_harness/q261_vnq_decline_gate/results.md) |
-| [q262_copper_decline_gate](#q262_copper_decline_gate) | COMEX 구리(HG=F) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 08:25) | 진행 중 | TBD |
+| [q262_copper_decline_gate](#q262_copper_decline_gate) | COMEX 구리(HG=F) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b5790768` (2026-12-21 08:26) | 완료 (미달, ΔMDD +0.92/+1.84·ΔCAGR −0.76/−1.52) | [results.md](experiments/_harness/q262_copper_decline_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13846,5 +13846,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `b5790768`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.79/−20.47/0.723(ΔCAGR −0.76, ΔMDD +0.92, H1 −1.11/+0.72, H2 −0.41/+0.92, 미달), κ=0.50 14.03/−19.55/0.718(−1.52, +1.84, H1 −2.22/+1.45, H2 −0.83/+1.84, 미달). 5bp 14.70/−20.64·13.84/−19.88, 회전 연 1.70·3.40. HG=F 2000-08-30~2026-12-20 6,607행, z 평균 0.074(최소 −5.555·최대 4.696), f 일별 평균 0.151·f>0 48.6%·최대 1.0·에피소드 165개. 2015-08-24 f 0.736·2020-03-23 f 0.992·2022-10-12 f 0.000·2024-08-05 f 0.527. 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 1, 폐기 0건. COMEX 구리 급락 게이트 축을 접음. 사전등록 `b5790768` 결과 experiments/_harness/q262_copper_decline_gate
