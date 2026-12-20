@@ -9951,7 +9951,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q225_breadth_destination](#q225_breadth_destination) | 브레드스로 줄인 C0′ 주식 몫의 도착지를 10년채에서 T-bill로 바꾸면 LB1A의 CAGR·MDD가 나아지는가 (θ 0.00·0.50, N=2) | `d48a4d89` (2026-12-21 02:14) | 완료 (미달, ΔCAGR −0.85/−0.43) | [results.md](experiments/_harness/q225_breadth_destination/results.md) |
 | [q226_bank_standards_gate](#q226_bank_standards_gate) | 은행 대출기준 긴축 강도(SLOOS DRTSCILM 확장창 z)가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `dfb278f8` (2026-12-21 02:25) | 완료 (미달, ΔMDD +0.08, ΔCAGR −0.90/−1.82) | [results.md](experiments/_harness/q226_bank_standards_gate/results.md) |
 | [q227_t_leg_breadth](#q227_t_leg_breadth) | LB1A의 T 다리 SPX 비중도 브레드스 b로 줄이면(κ 0.5·1.0) CAGR·MDD가 나아지는가 (N=2) | `5f3d984c` (2026-12-21 02:32) | 완료 (미달, ΔMDD −0.02/−0.03) | [results.md](experiments/_harness/q227_t_leg_breadth/results.md) |
-| [q228_smallcap_rs_gate](#q228_smallcap_rs_gate) | 소형주/대형주 상대강도(RUT/SPX 63거래일) 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | (이 커밋, 2026-12-21 02:50) | 진행 중 | TBD |
+| [q228_smallcap_rs_gate](#q228_smallcap_rs_gate) | 소형주/대형주 상대강도(RUT/SPX 63거래일) 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `c3e560ad` (2026-12-21 02:50) | 완료 (미달, ΔMDD +0.63/+1.19, ΔCAGR −0.54/−1.09) | [results.md](experiments/_harness/q228_smallcap_rs_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12213,5 +12213,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (실행 후 채움)
-- 결과: (실행 후 채움)
+- 사전등록 커밋: `c3e560ad`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.01/−20.76/0.723(ΔCAGR −0.54, ΔMDD +0.63, H1 −1.01/0.00, H2 −0.07/+1.01), κ=0.50 14.46/−20.20/0.716(−1.09, +1.19, H1 −2.03/−0.00, H2 −0.17/+1.83). 5bp 감독 14.89/−20.78·14.21/−20.24, 회전 연 2.16·4.31. f 평균 0.176·f>0 53.4%·에피소드 208개, 2020-03-23 f 1.000·2022-10-12 f 0.000. 후보 최대낙폭 구간 2015-04-10~2015-08-25. 자기검정 f≡0 최대차 0.0. 신규 자료 0, 폐기 0건. 소형주/대형주 상대강도 게이트 축을 접음.
