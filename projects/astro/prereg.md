@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e593_ab3_bubble_reversal](#e593_ab3_bubble_reversal) | Ab3 버블 반전 매매: S&P 500이 200일 이동평균보다 더 위로 벗어난 날일수록 다음 21거래일 수익이 낮은가 | (커밋 후 기입) | 진행 중 | TBD |
+| [e593_ab3_bubble_reversal](#e593_ab3_bubble_reversal) | Ab3 버블 반전 매매: S&P 500이 200일 이동평균보다 더 위로 벗어난 날일수록 다음 21거래일 수익이 낮은가 | `bdd87f0b` (2026-12-21 01:38) | 완료 (규칙 2: f +0.5484, MDE 3.7167 ≤ δ\* 5.00, p .6797) | [results](experiments/e593_ab3_bubble_reversal/results.md) |
 | [e592_ac2_short_pattern](#e592_ac2_short_pattern) | Ac2 단기 트렌드·패턴: S&P 500의 최근 5거래일 누적 수익이 높을수록 다음 날 수익이 높은가 | `79ea4f82` (2026-12-21 01:34) | 완료 (규칙 2: f −4.4229, MDE 12.9762 ≤ δ\* 15.00, p .3353) | [results](experiments/e592_ac2_short_pattern/results.md) |
 | [e591_aa1_ts_momentum](#e591_aa1_ts_momentum) | Aa1 시계열 추세: S&P 500의 과거 12-1개월 수익이 높을수록 다음 21거래일 수익이 높은가 | `6a4ba8ce` (2026-12-21 01:22) | 완료 (규칙 2: f +0.4884, MDE 2.32 ≤ δ\* 2.50, p .5512) | [results](experiments/e591_aa1_ts_momentum/results.md) |
 | [e590_da3_crisis_sequence](#e590_da3_crisis_sequence) | Da3 크라이시스·시퀀스: S&P500 고점 대비 10% 이상 하락한 월말 출발점에서 60/40 북의 향후 3년 CAGR이 그 밖의 출발점보다 높은가 | `3b86a32d` (2026-12-21 01:18) | 완료 (규칙 2: f −0.5249, MDE 4.0218 ≤ δ\* 4.50, p .7251) | [results](experiments/e590_da3_crisis_sequence/results.md) |
@@ -18163,8 +18163,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: (커밋 후 기입)
-- `code_commit`: (커밋 후 기입)
+- 사전등록 커밋: `bdd87f0b` (2026-12-21 01:38 KST, 결과 계산 전 푸시)
+- `code_commit`: `bdd87f0b`
 - `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: (실행 후 기입)
+- 판정: **규칙 2 — 차이 없음** f +0.5484bp/일 per 10%p, SE 1.3274, MDE 3.7167 ≤ δ\* 5.00, p .6797, 95% [−2.0883,+3.0435], 반쪽 +0.9236/−0.5730. 사전등록 뒤 코드 수정 0건.
