@@ -1,0 +1,12 @@
+{
+ "experiment": "e589_aa3_drawdown_rebound",
+ "rows": 24548,
+ "dates": [
+  "1929-01-02",
+  "2026-09-23"
+ ],
+ "se_boot400": 1.5408,
+ "mde": 4.3142,
+ "delta": 5.0,
+ "feasible": true
+}
