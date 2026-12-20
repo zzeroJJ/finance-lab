@@ -9963,7 +9963,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q237_twoyear_yield_gate](#q237_twoyear_yield_gate) | 2년물 국채금리(DGS2) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `7ed0229a` (2026-12-21 04:14) | 완료 (채택 κ=0.50, ΔMDD +0.66·ΔCAGR +0.28, κ=0.25 미달) | [results.md](experiments/_harness/q237_twoyear_yield_gate/results.md) |
 | [q238_short_rate_shock_gate](#q238_short_rate_shock_gate) | 3개월 단기금리(DTB3) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `5388adfb` (2026-12-21 04:30) | 완료 (미달, ΔMDD +0.13/+0.18·ΔCAGR +0.06/+0.11) | [results.md](experiments/_harness/q238_short_rate_shock_gate/results.md) |
 | [q239_credit_spread_gate](#q239_credit_spread_gate) | Baa−10년 회사채 스프레드(BAA10Y) 63거래일 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `af645278` (2026-12-21 04:33) | 완료 (미달, ΔMDD −0.34/−0.69·ΔCAGR −0.95/−1.89) | [results.md](experiments/_harness/q239_credit_spread_gate/results.md) |
-| [q240_thirtyyear_yield_gate](#q240_thirtyyear_yield_gate) | 30년물 국채금리(DGS30) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `PENDING` (2026-12-21 04:55) | 진행 중 | TBD |
+| [q240_thirtyyear_yield_gate](#q240_thirtyyear_yield_gate) | 30년물 국채금리(DGS30) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `3a6b18b7` (2026-12-21 04:55) | 완료 (채택 κ=0.25, ΔMDD +0.56·ΔCAGR −0.16) | [results.md](experiments/_harness/q240_thirtyyear_yield_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12801,4 +12801,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋:
+- 사전등록 커밋: `3a6b18b7`
+- 결과: **채택(κ=0.25)**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.39/−20.84/0.739(ΔCAGR −0.16, ΔMDD +0.56, H1 −0.12/+0.09, H2 −0.19/+2.45, 통과), κ=0.50 15.22/−20.37/0.747(ΔCAGR −0.32, ΔMDD +1.02, H1 −0.26/+0.18, H2 −0.39/+3.69, 미달). 5bp 15.30/−20.88·15.04/−20.46, 회전 연 1.57·3.14. f 일별 평균 0.137·f>0 49.1%·최대 1.0·에피소드 171개, 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.745·2024-08-05 f 0.000. 후보 최대낙폭 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 30년물 금리 급등 게이트 축 유지, 보드 반영은 YJK 결정. 사전등록 `3a6b18b7` 결과 experiments/_harness/q240_thirtyyear_yield_gate
