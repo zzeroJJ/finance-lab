@@ -1,0 +1,96 @@
+{
+ "experiment": "e605_ab2_gold_silver_pair",
+ "map_cell": "Ab2",
+ "rows": 5111,
+ "f": -0.1345,
+ "se": 0.7592,
+ "mde": 2.1258,
+ "delta": 2.5,
+ "p": 0.864,
+ "ci": [
+  -1.7984,
+  1.2038
+ ],
+ "half_split": "2016-09-20",
+ "half1": 0.1984,
+ "half2": -0.444,
+ "mean_x": -0.0186,
+ "mean_y": -0.2044,
+ "x_min": -3.1917,
+ "x_max": 3.7783,
+ "y_min": -34.6941,
+ "y_max": 33.6026,
+ "n_top20": 1023,
+ "mean_top20": 0.3425,
+ "n_bottom20": 1023,
+ "mean_bottom20": -0.0714,
+ "first_signal": "2006-07-27",
+ "last_signal": "2026-11-18",
+ "window_end": "2026-12-18",
+ "bh_total_return": {
+  "multiple": 8.5056,
+  "cagr_pct": 11.0674,
+  "mdd_pct": -55.2502,
+  "window": [
+   "2006-07-27",
+   "2026-12-18"
+  ]
+ },
+ "sens": {
+  "block21": {
+   "se": 0.8833,
+   "p": 0.895
+  },
+  "block63": {
+   "se": 0.7704,
+   "p": 0.861
+  },
+  "block126": {
+   "se": 0.7271,
+   "p": 0.848
+  },
+  "block252": {
+   "se": 0.5786,
+   "p": 0.799
+  },
+  "rank_f": 0.0001,
+  "z_f_per_sd": -0.0835,
+  "2006_2012": {
+   "n": 1619,
+   "f": 0.3837
+  },
+  "2013_2019": {
+   "n": 1762,
+   "f": -1.5635
+  },
+  "2020_2026": {
+   "n": 1730,
+   "f": -0.3612
+  },
+  "ex_crisis_f": -0.3169,
+  "ex_crisis_n": 4798,
+  "lookback126_f": -0.0945
+ },
+ "selftest": {
+  "rows": 5111,
+  "first": "2006-07-27",
+  "last": "2026-11-18",
+  "window_end": "2026-12-18",
+  "f_direct": -0.1345,
+  "f_slope": -0.1345,
+  "match": true,
+  "x_min": -3.1917,
+  "x_max": 3.7783,
+  "y_min": -34.6941,
+  "y_max": 33.6026,
+  "toy_inject_df": 0.5
+ },
+ "verdict": "규칙 2 — 차이 없음",
+ "prereg_commit": "6a272a68",
+ "data_hashes": {
+  "gld_yahoo_1d": "92d980d9bdbd4f2132e2b5d3da56bbae151c306a520a03a51bd539c0f6c46dfa",
+  "slv_yahoo_1d": "df32c0e7f5ae6248f2043e94ddda3a5b0dc5200fbac66a9dff7a964fbec6d20e",
+  "sp500_tr_yahoo_1d": "322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c"
+ },
+ "code_mod_after_prereg": 0
+}

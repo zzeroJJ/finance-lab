@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e605_ab2_gold_silver_pair](#e605_ab2_gold_silver_pair) | Ab2 페어·유동성: 금/은(GLD·SLV) 비율의 63거래일 이탈이 다음 21거래일 상대수익으로 되돌아오는가 | `pending` (2026-12-21 03:41) | 사전등록 | - |
+| [e605_ab2_gold_silver_pair](#e605_ab2_gold_silver_pair) | Ab2 페어·유동성: 금/은(GLD·SLV) 비율의 63거래일 이탈이 다음 21거래일 상대수익으로 되돌아오는가 | `6a272a68` (2026-12-21 03:41) | 완료 (규칙 2: f −0.1345, MDE 2.1258 ≤ δ\* 2.50, p .8640, 반쪽 +0.1984/−0.4440) | [results.md](experiments/e605_ab2_gold_silver_pair/results.md) |
 | [e604_ec1_state_dependence](#e604_ec1_state_dependence) | Ec1 상태의존 추정: 10년 금리의 12개월 변화가 클수록 월말 주식-채권 63일 상관이 높은가 | `2a39876b` (2026-12-21 03:30) | 완료 (규칙 2: f +0.06983, MDE 0.1016 ≤ δ\* 0.12, p .0540) | [results](experiments/e604_ec1_state_dependence/results.md) |
 | [e603_eb3_momentum_decay](#e603_eb3_momentum_decay) | Eb3 재현·감쇠: 모멘텀(UMD) 프리미엄이 1993년 게재 이후 감쇠했는가 | `79edda6f` (2026-12-21 03:21) | 완료 (검정력 폐기: MDE 9.2398 > δ\* 9.00, f −1.6250, p .6117) | [results](experiments/e603_eb3_momentum_decay/results.md) |
 | [e602_aa2_cross_sectional_momentum](#e602_aa2_cross_sectional_momentum) | Aa2 횡단면·로테이션: 49개 산업의 과거 12-1개월 수익 상위 20%가 하위 20%보다 다음 21거래일 수익이 높은가 | `d4c81deb` (2026-12-21 03:15) | 완료 (규칙 1: f +3.4157, MDE 1.7352 ≤ δ\* 3.00, p .0005) | [results](experiments/e602_aa2_cross_sectional_momentum/results.md) |
@@ -18990,8 +18990,9 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: pending
-- `code_commit`: pending
-- `data_hashes` (`manifest.yaml`과 일치): pending
+- 사전등록 커밋: `6a272a68` (2026-12-21 03:41 KST, 결과 계산 전 푸시; 03:44 rebase 후 6a272a68)
+- `code_commit`: `6a272a68` (driver.py·power_out.txt·delta.json 포함)
+- `data_hashes` (`manifest.yaml`과 일치): `gld_yahoo_1d` `92d980d9…`, `slv_yahoo_1d` `df32c0e7…`, `sp500_tr_yahoo_1d` `322925bb…`
 - 시드 확인(사전등록과 양방향 일치): 605001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, /home/rakazo/venv/bin/python, numpy. LLM 없음
+- 판정: **규칙 2 — 차이 없음** f −0.1345, SE 0.7592, MDE 2.1258 ≤ δ\* 2.50, p .8640, 95% [−1.7984,+1.2038], 반쪽 +0.1984/−0.4440. 사전등록 뒤 코드 수정 0건

@@ -1,0 +1,38 @@
+{
+ "experiment": "e605_ab2_gold_silver_pair",
+ "rows": 5111,
+ "f": -0.1345,
+ "se": 0.7592,
+ "mde": 2.1258,
+ "delta": 2.5,
+ "p": 0.864,
+ "ci": [
+  -1.7984,
+  1.2038
+ ],
+ "half_split": "2016-09-20",
+ "half1": 0.1984,
+ "half2": -0.444,
+ "mean_x": -0.0186,
+ "mean_y": -0.2044,
+ "x_min": -3.1917,
+ "x_max": 3.7783,
+ "y_min": -34.6941,
+ "y_max": 33.6026,
+ "n_top20": 1023,
+ "mean_top20": 0.3425,
+ "n_bottom20": 1023,
+ "mean_bottom20": -0.0714,
+ "first_signal": "2006-07-27",
+ "last_signal": "2026-11-18",
+ "window_end": "2026-12-18",
+ "bh_total_return": {
+  "multiple": 8.5056,
+  "cagr_pct": 11.0674,
+  "mdd_pct": -55.2502,
+  "window": [
+   "2006-07-27",
+   "2026-12-18"
+  ]
+ }
+}
