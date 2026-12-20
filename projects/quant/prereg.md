@@ -9948,7 +9948,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q222_spy_range_gate](#q222_spy_range_gate) | SPY 일중 고가–저가 범위(20거래일 평균) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `e4fd5e1b` (2026-12-21 01:45) | 완료 (미달, ΔMDD +0.09/+0.10) | [results.md](experiments/_harness/q222_spy_range_gate/results.md) |
 | [q223_breadth_band](#q223_breadth_band) | 브레드스 문턱 밴드(중심 0.5)로 q203 A의 C0′를 바꾸면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `9bb9257c` (2026-12-21 01:55) | 완료 (미달, ΔMDD −0.85/−0.26) | [results.md](experiments/_harness/q223_breadth_band/results.md) |
 | [q224_sector_corr_gate](#q224_sector_corr_gate) | 9개 SPDR 섹터 60거래일 평균 쌍별 상관의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d15ab77c` (2026-12-21 02:05) | 완료 (미달, ΔMDD +0.41/+0.74) | [results.md](experiments/_harness/q224_sector_corr_gate/results.md) |
-| [q225_breadth_destination](#q225_breadth_destination) | 브레드스로 줄인 C0′ 주식 몫의 도착지를 10년채에서 T-bill로 바꾸면 LB1A의 CAGR·MDD가 나아지는가 (θ 0.00·0.50, N=2) | (이 커밋, 2026-12-21 02:14) | 진행 중 | TBD |
+| [q225_breadth_destination](#q225_breadth_destination) | 브레드스로 줄인 C0′ 주식 몫의 도착지를 10년채에서 T-bill로 바꾸면 LB1A의 CAGR·MDD가 나아지는가 (θ 0.00·0.50, N=2) | `d48a4d89` (2026-12-21 02:14) | 완료 (미달, ΔCAGR −0.85/−0.43) | [results.md](experiments/_harness/q225_breadth_destination/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12067,4 +12067,5 @@ N=2 (θ=0.00·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (TBD)
+- 사전등록 커밋: `d48a4d89`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 θ=0.00 14.70/−21.83/0.673(ΔCAGR −0.85, ΔMDD −0.44, H1 −1.00/+0.37, H2 −0.71/+3.26), θ=0.50 15.12/−21.57/0.701(−0.43, −0.18, H1 −0.50/+0.19, H2 −0.35/+2.66). 5bp 14.64/−21.85·15.06/−21.59, 회전 연 1.04, 줄인 몫 평균 0.185(LB1A 0.093)·56% 날 양수, R_TB 1.80%·R_B10 2.75%. 연도별(θ=0.00/0.50) 2008 −8.29/−4.23, 2022 +7.01/+3.45, 2020 −2.93/−1.48, 2023 −2.88/−1.45. 최대낙폭 구간 2015-04-10~2015-08-25. 자기검정 θ=1.00 최대차 3.5e-18. 신규 자료 0, 폐기 0건. 브레드스 축소 몫의 도착지 축을 접음.
