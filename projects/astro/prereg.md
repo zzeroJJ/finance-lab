@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e597_ca3_oil_shock](#e597_ca3_oil_shock) | Ca3 충격 반응: 지난 21거래일 브렌트유 급등이 클수록 다음 21거래일 S&P 500 수익이 낮은가 | `` (2026-12-21 02:37) | 진행 | |
+| [e597_ca3_oil_shock](#e597_ca3_oil_shock) | Ca3 충격 반응: 지난 21거래일 브렌트유 급등이 클수록 다음 21거래일 S&P 500 수익이 낮은가 | `f965c4dd` (2026-12-21 02:20) | 완료 (규칙 2: f −1.0161, MDE 2.4991 ≤ δ\* 2.50, p .2519) | [results](experiments/e597_ca3_oil_shock/results.md) |
 | [e596_ca1_curve_slope](#e596_ca1_curve_slope) | Ca1 금리·곡선: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `7f39bc64` (2026-12-21 02:09) | 완료 (규칙 2: f +0.5030, MDE 1.6304 ≤ δ\* 2.00, p .3948) | [results](experiments/e596_ca1_curve_slope/results.md) |
 | [e595_ba2_factor_timing](#e595_ba2_factor_timing) | Ba2 팩터 타이밍·밸류: HML(밸류 팩터)의 과거 12-1개월 수익이 낮을수록 다음 21거래일 HML 수익이 높은가 | `61200055` (2026-12-21 01:58) | 완료 (규칙 2: f +0.5433, MDE 1.4290 ≤ δ\* 1.50, p .2964) | [results](experiments/e595_ba2_factor_timing/results.md) |
 | [e594_bb1_bond_carry](#e594_bb1_bond_carry) | Bb1 전통 캐리: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 미국 10년 국채 합성 수익이 높은가 | `8c86d5d4` (2026-12-21 01:55) | 완료 (규칙 2: f +0.9478, MDE 1.3405 ≤ δ\* 1.50, p .0435) | [results](experiments/e594_bb1_bond_carry/results.md) |
@@ -18439,7 +18439,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: (결과 커밋에서 채움)
-- `code_commit`: (결과 커밋에서 채움)
+- 사전등록 커밋: `f965c4dd` (2026-12-21 02:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `f965c4dd`
 - `data_hashes`: `brent_fred_1d_20261113` `24c21dce…`, `sp500_yahoo_1d_20261022` `f682bf06…`, `sp500_tr_yahoo_1d` `322925bb…`
-- 판정: (결과 커밋에서 채움)
+- `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
+- 판정: **규칙 2 — 차이 없음** f −1.0161bp/일 per 10%p, SE 0.8926, MDE 2.4991 ≤ δ\* 2.50, p .2519, 95% [−2.6550,+0.8826], 반쪽 −3.5960/+0.7007. 사전등록 뒤 코드 수정 0건

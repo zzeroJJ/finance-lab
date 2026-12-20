@@ -1,0 +1,42 @@
+{
+ "experiment": "e597_ca3_oil_shock",
+ "rows": 9890,
+ "f": -1.0161,
+ "se": 0.8926,
+ "mde": 2.4991,
+ "delta": 2.5,
+ "p": 0.2518740629685157,
+ "ci": [
+  -2.655,
+  0.8826
+ ],
+ "half1": -3.596,
+ "half2": 0.7007,
+ "mean_y_bp": 3.26,
+ "mean_x_pct": 0.37,
+ "mean_top20_bp": 1.6,
+ "mean_bottom20_bp": 4.04,
+ "n_top20": 1978,
+ "n_bottom20": 1978,
+ "first": "1987-06-19",
+ "last_signal": "2026-09-23",
+ "bh_price": {
+  "multiple": 27.5455,
+  "cagr_pct": 8.7772,
+  "mdd_pct": -56.7754,
+  "window": [
+   "1987-05-20",
+   "2026-10-22"
+  ]
+ },
+ "bh_total_return": {
+  "multiple": 67.4967,
+  "cagr_pct": 11.4963,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-23"
+  ]
+ },
+ "verdict": "규칙 2 — 차이 없음"
+}
