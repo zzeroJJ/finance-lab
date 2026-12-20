@@ -1,0 +1,13 @@
+{
+ "rows_train": 12264,
+ "rows_test": 12555,
+ "train_first": "1928-01-03",
+ "train_last": "1976-12-31",
+ "test_first": "1977-01-03",
+ "test_last": "2026-10-22",
+ "window_end": "2026-10-22",
+ "n_selected_test": 410,
+ "se_400": 5.7125,
+ "mde": 15.9949,
+ "y_sd_test": 110.3845
+}
