@@ -9977,7 +9977,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q251_twoyear_yield_decline_gate](#q251_twoyear_yield_decline_gate) | 2년물 국채금리(DGS2) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `ccf8a89d` (2026-12-21 06:35) | 완료 (미달, ΔMDD −0.09/−0.18·ΔCAGR −0.65/−1.31) | [results.md](experiments/_harness/q251_twoyear_yield_decline_gate/results.md) |
 | [q252_bis_credit_gap_gate](#q252_bis_credit_gap_gate) | 미국 민간신용/GDP 갭(BIS, 한쪽 HP λ=400,000)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `670adb7e` (2026-12-21 06:50) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −1.09/−2.21) | [results.md](experiments/_harness/q252_bis_credit_gap_gate/results.md) |
 | [q253_consumer_sentiment_gate](#q253_consumer_sentiment_gate) | 미시간대 소비자심리지수(UMCSENT) 12개월 악화의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b2f44ffe` (2026-12-21 07:10) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.72/−1.45) | [results.md](experiments/_harness/q253_consumer_sentiment_gate/results.md) |
-| [q254_excess_bond_premium_gate](#q254_excess_bond_premium_gate) | 연준 초과채권프리미엄(EBP) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 07:05) | 진행 중 | TBD |
+| [q254_excess_bond_premium_gate](#q254_excess_bond_premium_gate) | 연준 초과채권프리미엄(EBP) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `13e430fc` (2026-12-21 07:05) | 완료 (미달, ΔMDD −0.03/−0.07·ΔCAGR −0.47/−0.95) | [results.md](experiments/_harness/q254_excess_bond_premium_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13462,3 +13462,8 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 - 신규 자료 0. `ebp_fed_m.csv`는 저장소 기존 파일(manifest 미등재)이고 보드 파일도 등록분이다.
 - 전례: 신용 스프레드 계열 게이트(BAA10Y q239, BIS 신용/GDP 갭 q252)는 둘 다 미달, ΔMDD +0.08%p대에서 CAGR을 1%p 이상 깎았다. EBP는 수준이 아니라 부도 손실을 뺀 위험 프리미엄이라 다르지만, 전례를 감안해 사전 확률을 낮게 둔다.
 - 사전 확률 0.10. 미달이면 설계를 고치지 않고 축을 접는다. 결과 후에 절을 추가하지 않는다.
+
+### 6. 실행 기록
+
+- 사전등록 커밋: `13e430fc`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.08/−21.42(ΔCAGR −0.47, ΔMDD −0.03, H1 −0.67/+0.00, H2 −0.28/−0.03, 미달), κ=0.50 14.60/−21.46(ΔCAGR −0.95, ΔMDD −0.07, H1 −1.35/+0.00, H2 −0.55/−0.07, 미달). 5bp 15.07/−21.43·14.59/−21.47, 회전 연 0.10·0.20. f 일별 평균 0.092·f>0 19.7%·최대 1.0·에피소드 13개, z 평균 −0.053(최소 −2.712·최대 +6.632). 2015-08-24 z +0.083·f 0.042, 2020-03-23 z −0.613·f 0.000, 2022-10-12 z −0.191·f 0.000, 2024-08-05 f 0.000. 후보 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 0, 폐기 0건. 초과채권프리미엄(EBP) 게이트 축을 접음. 사전등록 `13e430fc` 결과 experiments/_harness/q254_excess_bond_premium_gate
