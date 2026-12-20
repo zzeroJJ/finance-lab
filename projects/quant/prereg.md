@@ -9956,7 +9956,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q230_housing_permit_gate](#q230_housing_permit_gate) | 건축 허가(PERMIT) 전년 대비 감소의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `47d4ad92` (2026-12-21 03:07) | 완료 (미달, ΔMDD +0.08, ΔCAGR −0.73/−1.47) | [results.md](experiments/_harness/q230_housing_permit_gate/results.md) |
 | [q231_dollar_gate](#q231_dollar_gate) | 달러 인덱스(DXY) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `73db20d5` (2026-12-21 03:15) | 완료 (미달, ΔMDD +0.76/+1.45, ΔCAGR −0.60/−1.21) | [results.md](experiments/_harness/q231_dollar_gate/results.md) |
 | [q232_tenyear_yield_gate](#q232_tenyear_yield_gate) | 10년 국채금리(DGS10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `926e7d9e` (2026-12-21 03:25) | 완료 (미달, ΔMDD +0.45/+0.82) | [results.md](experiments/_harness/q232_tenyear_yield_gate/results.md) |
-| [q233_silver_surge_gate](#q233_silver_surge_gate) | 은(SI=F) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `<pending>` (2026-12-21 03:45) | 진행 중 | TBD |
+| [q233_silver_surge_gate](#q233_silver_surge_gate) | 은(SI=F) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `eade791e` (2026-12-21 03:45) | 완료 (미달, ΔMDD +0.09/+0.10) | [results.md](experiments/_harness/q233_silver_surge_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12464,5 +12464,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `<pending>`
-- 결과: 대기.
+- 사전등록 커밋: `eade791e`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.80/−21.30/0.695(ΔCAGR −0.75, ΔMDD +0.09, H1 −0.76/+0.77, H2 −0.73/+0.15), κ=0.50 14.03/−21.30/0.659(−1.52, +0.10, H1 −1.56/+1.53, H2 −1.49/+0.29). 5bp 감독 14.68/−21.38·13.79/−21.39, 회전 연 2.13·4.25. f 일별 평균 0.220·f>0 50.9%·최대 1.0·에피소드 170개, 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.078·2024-08-05 f 0.015. 후보 최대낙폭 구간 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 은 급등 게이트 축을 접음.
