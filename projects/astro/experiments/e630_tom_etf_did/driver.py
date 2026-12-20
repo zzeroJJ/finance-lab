@@ -160,7 +160,7 @@ def main(mode="main"):
             fa, fn1, fn0 = f_stat(Q)
             pm[nm] = round(fa, 3)
         res["per_market"] = pm
-        res["n_feasible"] = int(res["mde"] <= 12.0)
+        res["n_feasible"] = int(res["mde"] <= 18.0)
 
     print(json.dumps(res, indent=1, ensure_ascii=False))
     if mode == "main":

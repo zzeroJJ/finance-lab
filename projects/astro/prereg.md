@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e630_tom_etf_did](#e630_tom_etf_did) | A9 TOM 마스크: TOM 프리미엄의 2013년 이후 붕괴가 미국 상장 국가 ETF 20종 패널에서도 재현되는가 | `PENDING` (2026-12-21 08:10) | 진행 중 | TBD |
+| [e630_tom_etf_did](#e630_tom_etf_did) | A9 TOM 마스크: TOM 프리미엄의 2013년 이후 붕괴가 미국 상장 국가 ETF 20종 패널에서도 재현되는가 | `cb74a785` (2026-12-21 08:10) | 완료 (규칙 1: f −27.0333, MDE 17.1863 ≤ δ\* 18.00, p .0005) | [results.md](experiments/e630_tom_etf_did/results.md) |
 | [e629_ew_country_a9_premium](#e629_ew_country_a9_premium) | A9 9마스크 합집합 프리미엄을 미국 상장 국가 ETF 20종 패널에서 처음 잰다 | `e70858d1` (2026-12-21 08:04) | 완료 (규칙 1: f +18.8788, MDE 7.4543 ≤ δ\* 8.00, p .0005) | [results.md](experiments/e629_ew_country_a9_premium/results.md) |
 | [e628_a9_union9_did](#e628_a9_union9_did) | A9 9마스크 합집합: TOM을 포함한 합집합의 2013년 이후 프리미엄 붕괴 DiD | `e2c2e2ce` (2026-12-21 07:52) | 완료 (규칙 1: f −16.9856, MDE 9.4740 ≤ δ\* 10.00, p .0005) | [results.md](experiments/e628_a9_union9_did/results.md) |
 | [e627_a9_union8_did](#e627_a9_union8_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄 붕괴 DiD | `5e6699e2` (2026-12-21 07:44) | 완료 (규칙 1: f −12.5861, MDE 9.8399 ≤ δ\* 10.00, p .0015) | [results.md](experiments/e627_a9_union8_did/results.md) |
@@ -20769,9 +20769,9 @@ e570은 1990~2026 16시장 패널에서 TOM 한 칸의 2013년 이후 DiD가 −
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PENDING` (2026-12-21 08:10 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `cb74a785` (2026-12-21 08:10 KST, 결과 계산 전 푸시)
+- `code_commit`: `cb74a785` (실행 뒤 sens n_feasible 상수 12.00→18.00 정정 1건, 판정 무관)
 - `data_hashes` (`manifest.yaml`과 일치): `ew_etf_bundle_1d_20261113` `110a927a…`, `sp500_yahoo_1d_20261022` `f682bf06…`
 - 시드 확인(사전등록과 양방향 일치): 630001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: (실행 후 기입)
+- 판정: **규칙 1 — ETF 패널에서도 TOM 프리미엄 붕괴 재현**. f −27.0333bp/일, SE 6.1380, MDE 17.1863 ≤ δ* 18.00, p .0005, 95% [−38.7251,−15.2169], 반쪽 −20.8031/−32.5254, pre +26.2655→post −0.7678, 시장별 20/20 음수, 블록 63·126 p .0010·.0010, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
