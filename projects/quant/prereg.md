@@ -9933,7 +9933,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q207_ml_ridge](#q207_ml_ridge) | 5개 시장 입력 릿지 예측으로 C0 주식 몫을 깎으면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `1ebc78f` (2026-12-20 22:0x) | 완료 (미달, ΔMDD 0.00) | [results.md](experiments/_harness/q207_ml_ridge/results.md) |
 | [q208_sector_pairs](#q208_sector_pairs) | 섹터 ETF 페어 3쌍 60일 스프레드 평균회귀 롱숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `14a9e7c` (2026-12-20 23:3x) | 진행 중 | [results.md](experiments/_harness/q208_sector_pairs/results.md) |
 | [q209_eq3t_breadth](#q209_eq3t_breadth) | EQ3T의 C0 다리에 브레드스 필터를 넣은 EQ3T′가 EQ3T보다 CAGR·MDD가 나아지는가 (N=1) | `c8619fd` (2026-12-20 23:2x) | 완료 (미달, ΔMDD +0.04·ΔCAGR −0.26) | [results.md](experiments/_harness/q209_eq3t_breadth/results.md) |
-| [q210_ac2_tsmom](#q210_ac2_tsmom) | 21일 시계열 추세(연속 z) 롱숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `__H__` (2026-12-20 23:5x) | 진행 중 | TBD |
+| [q210_ac2_tsmom](#q210_ac2_tsmom) | 21일 시계열 추세(연속 z) 롱숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `c30f3a4` (2026-12-20 23:5x) | 완료 (미달, ΔMDD −1.21·ΔCAGR −0.48) | [results.md](experiments/_harness/q210_ac2_tsmom/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11422,4 +11422,5 @@ N=2 (h=0.20, h=0.40). 판정 창 2004-01-02~2026-11-30(5,764일). f는 그 이�
 - 사전 확률: 월말 결정 게이트(q189·q193·q194·q195·q203·q205)가 연달아 미달했다. 이번은 일별 적용이라 급락 다음 날 노출을 줄일 수 있으나, 1개월 시계열 모멘텀의 초과수익은 이 표본에서 작을 것으로 미리 본다.
 
 ### 6. 실행 기록
-- 사전등록 커밋: `__H__`.
+- 사전등록 커밋: `c30f3a4`.
+- 결과: h=0.20 15.07/−22.60/0.667(ΔCAGR −0.48, ΔMDD −1.21), h=0.40 14.53/−23.85/0.609(−1.02, −2.46). **미달**. 반쪽 둘 다 미달, 5bp 14.76/−23.06·13.91/−24.75. 슬리브 1단위 연 −2.12%, 회전 27.1/yr, 자기검정 f≡0 최대차 0.0. 참고: 엔진 정렬 LB1A 15.21/−23.39 대비 h=0.20 −0.14/+0.79(판정 미사용).
