@@ -22,7 +22,7 @@ VX = ROOT / "data/raw/cboe_vix_history.csv"
 
 START, END = "1990-01-02", "2026-10-22"
 H = 21
-DELTA = None  # power 뒤 잠금
+DELTA = 1.00  # power 뒤 잠금(사전등록)
 K_MDE, BLOCK, B = 2.8, 63, 2000
 SEED = 623001
 
@@ -153,7 +153,8 @@ def main(mode="main"):
         "experiment": "e623_dc1_vrp_predict",
         "rows": n,
         "dates": [str(d["Date"].iloc[0].date()), str(d["Date"].iloc[-1].date())],
-        "window_end": str(d["Date"].iloc[-1].date()),
+        "signal_last_date": str(d["Date"].iloc[-1].date()),
+        "window_end": "2026-10-22",
         "f": round(f, 4), "se": round(se, 4), "mde": round(mde, 4),
         "delta": DELTA, "p_boot": round(p_boot, 4), "p_null": round(p_null, 4),
         "p_main": round(p_main, 4),

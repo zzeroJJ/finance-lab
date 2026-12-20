@@ -1,0 +1,13 @@
+{
+ "direct_slope": 0.264631,
+ "slope_fn": 0.264631,
+ "toy_recovered": 3.0016,
+ "perm_false_pos_rate": 0.0,
+ "rows": 9224,
+ "first": "1990-01-31",
+ "last": "2026-09-23",
+ "unique_dates": true,
+ "x_min": -50.324,
+ "x_max": 23.973,
+ "no_lookahead_rv": true
+}

@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e623_dc1_vrp_predict](#e623_dc1_vrp_predict) | Dc1 변동성 매도·프리미엄: VIX−직전 21일 실현변동성(VRP)이 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `9018edee` (2026-12-21 07:02) | 진행 중 | TBD |
+| [e623_dc1_vrp_predict](#e623_dc1_vrp_predict) | Dc1 변동성 매도·프리미엄: VIX−직전 21일 실현변동성(VRP)이 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `fc4a0cd9` (2026-12-21 07:02) | 완료 (규칙 2: f +0.2646, MDE 0.8619 ≤ δ\* 1.00, p .4073, 반쪽 +0.4514/+0.2020) | [results](experiments/e623_dc1_vrp_predict/results.md) |
 | [e622_nous_tom_collapse](#e622_nous_tom_collapse) | A9 TOM 프리미엄 2013년 이후 붕괴가 미국 밖 15개 시장에서도 같은가 | `3b29268d` (2026-12-21 06:49) | 완료 (규칙 1: f −19.9763, MDE 11.2347 ≤ δ\* 12.00, p .0005, 반쪽 −18.4218/−20.7801) | [results](experiments/e622_nous_tom_collapse/results.md) |
 | [e621_cc2_8k_disclosure](#e621_cc2_8k_disclosure) | Cc2 기업 공시: EDGAR 8-K 일별 공시 건수 급증이 다음 21거래일 S&P 500 수익을 낮추는가 | `0fa2225d` (2026-12-21 06:55) | 완료 (규칙 2: f −2.3014, MDE 43.5794 ≤ δ\* 45.00, p .8841, 반쪽 −26.2020/+21.1949) | [results](experiments/e621_cc2_8k_disclosure/results.md) |
 | [e620_eb1_harvey_gate](#e620_eb1_harvey_gate) | Eb1 검정 통제: Fama-French 49개 산업 개발 구간 최고 t 산업의 확인 구간 초과수익 | `8af3a69d` (2026-12-21 06:35) | 완료 (규칙 2: f −2.1377, MDE 3.1152 ≤ δ\* 4.00, p .0605, 반쪽 −1.2327/−3.0426) | [results](experiments/e620_eb1_harvey_gate/results.md) |
@@ -20248,8 +20248,9 @@ p는 63일 원형 블록 부트 2,000회(시드 621001)에서 v가 |v−f| ≥ |
 
 ### 9. 실행 기록
 
-- 사전등록 커밋:
-- `code_commit`:
+- 사전등록 커밋: `fc4a0cd9` (2026-12-21 07:02 KST, 결과 계산 전 푸시)
+- `code_commit`: `9018edee` (사전등록 뒤 δ* 상수·창 끝 필드 1건 수정, 판정 전)
 - `data_hashes` (`manifest.yaml`과 일치): `cboe_vix_history` `f54fe722794a…`, `sp500_yahoo_1d_20261022` `f682bf06d886…`
 - 시드 확인(사전등록과 양방향 일치): 623001
-- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도):
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
+- 판정: **규칙 2 — 차이 없음** (f +0.2646, SE 0.3078, MDE 0.8619 ≤ δ* 1.00, p_main .4073, 95% [−0.2454,+0.9068], 반쪽 +0.4514/+0.2020, 창 끝 2026-10-22). 사전등록 뒤 코드 수정 1건(δ* 상수 누락 입력, 판정 전)
