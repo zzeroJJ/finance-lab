@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e599_ca2_credit_spread](#e599_ca2_credit_spread) | Ca2 국면 예측: 기업 신용 스프레드(무디스 Baa−10년 국채)가 넓을수록 다음 21거래일 S&P 500 수익이 낮은가 | `<sha>` (2026-12-21 02:40) | 진행 중 | TBD |
+| [e599_ca2_credit_spread](#e599_ca2_credit_spread) | Ca2 국면 예측: 기업 신용 스프레드(무디스 Baa−10년 국채)가 넓을수록 다음 21거래일 S&P 500 수익이 낮은가 | `eda67e65` (2026-12-21 02:40) | 완료 (규칙 2: f −0.7615, MDE 5.5202 ≤ δ\* 6.00, p .7041) | [results](experiments/e599_ca2_credit_spread/results.md) |
 | [e597_ca3_oil_shock](#e597_ca3_oil_shock) | Ca3 충격 반응: 지난 21거래일 브렌트유 급등이 클수록 다음 21거래일 S&P 500 수익이 낮은가 | `f965c4dd` (2026-12-21 02:20) | 완료 (규칙 2: f −1.0161, MDE 2.4991 ≤ δ\* 2.50, p .2519) | [results](experiments/e597_ca3_oil_shock/results.md) |
 | [e596_ca1_curve_slope](#e596_ca1_curve_slope) | Ca1 금리·곡선: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `7f39bc64` (2026-12-21 02:09) | 완료 (규칙 2: f +0.5030, MDE 1.6304 ≤ δ\* 2.00, p .3948) | [results](experiments/e596_ca1_curve_slope/results.md) |
 | [e595_ba2_factor_timing](#e595_ba2_factor_timing) | Ba2 팩터 타이밍·밸류: HML(밸류 팩터)의 과거 12-1개월 수익이 낮을수록 다음 21거래일 HML 수익이 높은가 | `61200055` (2026-12-21 01:58) | 완료 (규칙 2: f +0.5433, MDE 1.4290 ≤ δ\* 1.50, p .2964) | [results](experiments/e595_ba2_factor_timing/results.md) |
@@ -18580,8 +18580,8 @@ p = 63거래일 블록 부트 2,000회, 시드 599001. 귀무중심화 |v*−f| 
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `<sha>` (2026-12-21 02:40 KST, 결과 계산 전 푸시)
-- `code_commit`: `<sha>`
-- `data_hashes`: `sp500_yahoo_1d_20261022` `<h1>`, `baa10y_fred` `9e0e726c…`, `sp500_tr_yahoo_1d` `<h3>`
+- 사전등록 커밋: `eda67e65` (2026-12-21 02:40 KST, 결과 계산 전 푸시)
+- `code_commit`: `eda67e65`
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, `baa10y_fred` `9e0e726c…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy
-- 판정: (실행 후)
+- 판정: **규칙 2 — 차이 없음** f −0.7615bp/일 per 1%p, SE 1.9715, MDE 5.5202 ≤ δ\* 6.00, p .7041, 95% [−4.2237,+3.2695], 반쪽 −2.2797/−0.1044. 사전등록 뒤 코드 수정 0건
