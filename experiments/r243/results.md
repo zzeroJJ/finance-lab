@@ -1,7 +1,7 @@
 # r243 — Cb1 노동·신용 증분: 기간스프레드+Sahm+청구 모형에 초과채권프리미엄(EBP)을 더하면 12개월 내 침체 AUC가 오르는가
 
 - 사전등록: `projects/recession/prereg.md` ## r243, 커밋 `b8074d87` (2026-12-20 23:22 KST)
-- 코드: `experiments/r243/ebp_incr.py`, 커밋 `6c8a7509`
+- 코드: `experiments/r243/ebp_incr.py`, 커밋 `85364631`(리베이스 후)
 - 판정: **미확정** (두 행 다 A 참, B·C 거짓)
 
 ## 결과

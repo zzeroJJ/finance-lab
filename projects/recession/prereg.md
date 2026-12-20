@@ -8447,7 +8447,7 @@ r218과 다른 점은 두 가지다. 달력이 정정됐고, 팩터 슬리브 �
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `b8074d87` (2026-12-20 23:22 KST)
-- `code_commit`: `6c8a7509`
+- `code_commit`: `85364631`
 - `data_hashes`: `ebp_fed_m.csv` caa16e06, `fred_dgs10_20261113.csv` 58b76913, `tb3ms_fred.csv` 44d6ea04, `unrate_fred.csv` b38f9753, `usrec_fred.csv` 30b9e2ea, `icsa_fred.csv` 46b02b00
 - 시드: 243000
 - `env`: Python 3.13.5, numpy 2.2.4, Linux WSL2
