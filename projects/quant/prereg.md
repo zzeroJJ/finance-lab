@@ -9973,7 +9973,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q247_c0_yield_gate](#q247_c0_yield_gate) | 채택된 금리 급등 게이트(q241)를 C0 책 전체 노출에 적용하면 C0 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b6d0acf` (2026-12-21 05:52) | 완료 (채택 κ=0.25, ΔMDD +2.57·ΔCAGR −0.08) | [results.md](experiments/_harness/q247_c0_yield_gate/results.md) |
 | [q248_cape_valuation_gate](#q248_cape_valuation_gate) | Shiller CAPE 밸류에이션 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b235681e` (2026-12-21 06:15) | 완료 (미달, ΔCAGR −2.46/−4.95·ΔMDD +3.51/+7.05) | [results.md](experiments/_harness/q248_cape_valuation_gate/results.md) |
 | [q249_skew_tail_risk_gate](#q249_skew_tail_risk_gate) | CBOE SKEW 꼬리위험 지수의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d862c9c9` (2026-12-21 06:16) | 완료 (미달, ΔCAGR −1.90/−3.86·ΔMDD +2.56/+4.23) | [results.md](experiments/_harness/q249_skew_tail_risk_gate/results.md) |
-| [q250_breakeven_inflation_gate](#q250_breakeven_inflation_gate) | 10년 기대인플레이션(DGS10−DFII10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | 이 커밋 (2026-12-21 06:25) | 진행 중 | |
+| [q250_breakeven_inflation_gate](#q250_breakeven_inflation_gate) | 10년 기대인플레이션(DGS10−DFII10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `6acb03f9` (2026-12-21 06:25) | 완료 (미달, ΔMDD +0.43/+0.64·ΔCAGR −0.33/−0.67) | [results.md](experiments/_harness/q250_breakeven_inflation_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13275,4 +13275,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (결과 기록에서 채움)
+- 사전등록 커밋: `6acb03f9`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.22/−20.96/0.726(ΔCAGR −0.33, ΔMDD +0.43, H1 −0.17/+0.06, H2 −0.48/+2.53, 미달), κ=0.50 14.88/−20.75/0.717(ΔCAGR −0.67, ΔMDD +0.64, H1 −0.35/+0.13, H2 −0.97/+3.35, 미달). 5bp 15.13/−20.99·14.70/−20.82, 회전 연 1.56·3.12. f 일별 평균 0.135·f>0 50.3%·최대 1.0·에피소드 144개, breakeven 평균 2.11%p·z 평균 −0.081. 2015-08-24 z −0.944·f 0.000, 2020-03-23 z −3.040·f 0.000, 2022-10-12 z −0.086·f 0.000, 2024-08-05 z −0.923·f 0.000. 후보 최대낙폭 구간 κ=0.25 2015-04-10~2015-08-25, κ=0.50 2015-03-20~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 기대인플레이션(breakeven) 급등 게이트 축을 접음. 사전등록 `6acb03f9` 결과 experiments/_harness/q250_breakeven_inflation_gate
