@@ -1,0 +1,22 @@
+{
+ "selftest_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "all_ok": true,
+ "n_train": 12264,
+ "n_test": 12555,
+ "train_first": "1928-01-03",
+ "train_last": "1976-12-31",
+ "test_first": "1977-01-03",
+ "test_last": "2026-10-22",
+ "selected_dom": 3,
+ "n_selected_test": 410,
+ "y_min": -2289.9723,
+ "y_max": 1095.7196,
+ "toy_df": 10.0
+}

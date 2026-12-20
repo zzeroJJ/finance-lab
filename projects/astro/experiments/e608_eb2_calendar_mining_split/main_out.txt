@@ -1,0 +1,53 @@
+{
+ "experiment": "e608_eb2_calendar_mining_split",
+ "rows_train": 12264,
+ "rows_test": 12555,
+ "train_window": [
+  "1928-01-03",
+  "1976-12-31"
+ ],
+ "test_window": [
+  "1977-01-03",
+  "2026-10-22"
+ ],
+ "window_end": "2026-10-22",
+ "selected_dom": 3,
+ "train_mean_selected": 21.7724,
+ "train_mean_other": 0.7845,
+ "train_f": 20.9879,
+ "f": -2.917,
+ "se": 5.431,
+ "mde": 15.2069,
+ "delta": 18.0,
+ "p": 0.5835,
+ "ci": [
+  -13.5642,
+  7.9568
+ ],
+ "half_split": "2001-11-08",
+ "half1": 2.7513,
+ "half2": -8.5854,
+ "n_selected_test": 410,
+ "mean_selected_test": 0.577,
+ "mean_other_test": 3.494,
+ "y_min": -2289.9723,
+ "y_max": 1095.7196,
+ "bh_test": {
+  "multiple": 71.6208,
+  "cagr_pct": 8.9559,
+  "mdd_pct": -56.7754,
+  "window": [
+   "1977-01-03",
+   "2026-10-22"
+  ]
+ },
+ "bh_full": {
+  "multiple": 431.4994,
+  "cagr_pct": 6.3334,
+  "mdd_pct": -86.1896,
+  "window": [
+   "1928-01-03",
+   "2026-10-22"
+  ]
+ }
+}

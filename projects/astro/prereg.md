@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e608_eb2_calendar_mining_split](#e608_eb2_calendar_mining_split) | Eb2 과적합·마이닝: 1928~1976년에서 고른 최고 달력일(월중 날짜) 프리미엄이 1977~2026년에도 남는가 | `(커밋 예정)` (2026-12-21 04:24) | 사전등록 (실행 전) | - |
+| [e608_eb2_calendar_mining_split](#e608_eb2_calendar_mining_split) | Eb2 과적합·마이닝: 1928~1976년에서 고른 최고 달력일(월중 날짜) 프리미엄이 1977~2026년에도 남는가 | `2f404780` (2026-12-21 04:24) | 완료 (규칙 2: f −2.9170, MDE 15.2069 ≤ δ\* 18.00, p .5835) | [results](experiments/e608_eb2_calendar_mining_split/results.md) |
 | [e607_cc1_policy_tightening](#e607_cc1_policy_tightening) | Cc1 중앙은행: 연방기금 실효금리(DFF) 12개월 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `4cdff7c8` (2026-12-21 04:08) | 완료 (규칙 2: f +1.1962, MDE 2.1106 ≤ δ\* 2.50, p .1175) | [results.md](experiments/e607_cc1_policy_tightening/results.md) |
 | [e606_bc2_skew_crash_risk](#e606_bc2_skew_crash_risk) | Bc2 함정·무력: CBOE SKEW 지수(꼬리 위험 내재 가격)가 높을수록 다음 21거래일 S&P 500 수익이 낮은가 | `1d5b185e` (2026-12-21 03:57) | 완료 (규칙 2: f −0.2732, MDE 1.9978 ≤ δ\* 2.50, p .7305) | [results.md](experiments/e606_bc2_skew_crash_risk/results.md) |
 | [e605_ab2_gold_silver_pair](#e605_ab2_gold_silver_pair) | Ab2 페어·유동성: 금/은(GLD·SLV) 비율의 63거래일 이탈이 다음 21거래일 상대수익으로 되돌아오는가 | `6a272a68` (2026-12-21 03:41) | 완료 (규칙 2: f −0.1345, MDE 2.1258 ≤ δ\* 2.50, p .8640, 반쪽 +0.1984/−0.4440) | [results.md](experiments/e605_ab2_gold_silver_pair/results.md) |
@@ -19188,9 +19188,9 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 검증 구�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: (실행 직후 채움)
-- `code_commit`: (실행 직후 채움)
+- 사전등록 커밋: `2f404780` (2026-12-21 04:24 KST, 결과 계산 전 푸시; 최초 `8318a07c` 뒤 다섯 줄 길이만 맞춤)
+- `code_commit`: `8318a07c` (driver.py·power_out.txt·delta.json 포함)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`
 - 시드 확인(사전등록과 양방향 일치): 608001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, /home/rakazo/venv/bin/python, numpy. LLM 없음
-- 판정: (실행 직후 채움)
+- 판정: **규칙 2 — 차이 없음** f −2.9170, SE 5.4310, MDE 15.2069 ≤ δ\* 18.00, p .5835, 95% [−13.5642,+7.9568], 반쪽 +2.7513/−8.5854. 사전등록 뒤 코드 수정 0건
