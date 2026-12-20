@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e584_dd1_gold_safe_haven](#e584_dd1_gold_safe_haven) | Dd1 금·안전자산: S&P 500 급락일(하위 5%)에 금 수익이 그 밖의 날보다 높은가 | `PREREG_SHA` (2026-12-21 00:12) | 실행 전 | - |
+| [e584_dd1_gold_safe_haven](#e584_dd1_gold_safe_haven) | Dd1 금·안전자산: S&P 500 급락일(하위 5%)에 금 수익이 그 밖의 날보다 높은가 | `1813a9c0` (2026-12-21 00:12) | 완료 (규칙 2: f +4.384, MDE 23.809 ≤ δ\* 25.00, p .5932, 반쪽 +0.353/+10.596) | [results.md](experiments/e584_dd1_gold_safe_haven/results.md) |
 | [e583_cb2_unrate_change](#e583_cb2_unrate_change) | Cb2 대체 지표: 실업률 12개월 변화가 침체 앞 12개월에 높은가 | `3abff102` (2026-12-20 23:59) | 완료 | [results](experiments/e583_cb2_unrate_change/results.md) |
 | [e582_dual_momentum_taa](#e582_dual_momentum_taa) | Da1 전략·전술 배분: S&P500 12개월 절대 모멘텀 전환이 60/40 월 리밸런싱보다 위험조정 성과가 높은가 | `8dfa92c0` (2026-12-20 23:55) | 완료 (규칙 2: f +0.0552, MDE 0.3050 ≤ δ\* 0.40, p .6240, 반쪽 +0.0792/+0.0347) | [results.md](experiments/e582_dual_momentum_taa/results.md) |
 | [e581_ac1_gap_reversal](#e581_ac1_gap_reversal) | Ac1 장중·시가종가: 개장 갭이 그날 장중에 되돌려지는가 | `a53bb46b` (2026-12-20 23:45) | 완료 (규칙 2: f −0.2661, MDE 9.2915 ≤ δ\* 10.00, p .9355, 반쪽 +2.7800/−2.9857) | [results.md](experiments/e581_ac1_gap_reversal/results.md) |
@@ -17538,8 +17538,8 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PREREG_SHA` (2026-12-21 00:12 KST, 결과 계산 전 푸시)
-- `code_commit`: `PREREG_SHA`
+- 사전등록 커밋: `1813a9c0` (2026-12-21 00:12 KST, 결과 계산 전 푸시)
+- `code_commit`: `1813a9c0`
 - `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…` · `gold_gcf_yahoo_1d_20261027` `59948ac6…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: (실행 뒤 기입)
+- 판정: **규칙 2** f +4.384, SE 8.503, MDE 23.809 ≤ δ\* 25.00, p .5932, 95% [−13.613,+20.511], 반쪽 +0.353/+10.596. 사전등록 뒤 driver.py 기준·문턱 수정 0건. 커밋 전 selftest 실행 실수로 f 직접 재계산 값이 한 번 출력됐으나 기준·문턱은 그 전에 정한 값 그대로이고 결과에도 영향 없다
