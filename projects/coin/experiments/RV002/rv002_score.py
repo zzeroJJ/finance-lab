@@ -220,6 +220,7 @@ def evaluate_window(series, btc, lo, hi):
                        mde_rec=gate_a(r),
                        n_flat_days=int((r == 0).sum()),
                        n_trailing_flat=int(len(r) - (np.flatnonzero(r.values != 0)[-1] + 1)) if len(r) and (r.values != 0).any() else int(len(r)),
+                       no_trade=bool(len(r) > 0 and float(r.abs().max()) == 0.0),
                        gates=dict(sign_positive=bool(f > 0),
                                   mdd_le_70pct=bool(abs(ms["mdd"]) <= 0.70 * abs(mb["mdd"])),
                                   cagr_ge_60pct=bool(ms["cagr"] >= 0.60 * mb["cagr"] if mb["cagr"] > 0 else ms["cagr"] >= mb["cagr"])))
@@ -228,6 +229,10 @@ def evaluate_window(series, btc, lo, hi):
         d = out[nm]
         d["holm"] = float(hv)
         g = d["gates"]
+        if d["no_trade"]:
+            # 잠근 규칙(2026-12-20 23:4x 추가): 판정 창에서 한 번도 거래하지 않아 수익이 전부 0이면 통과가 아니라 통과 불가.
+            d["pass"], d["fail"], d["verdict"] = False, False, "통과 불가"
+            continue
         d["pass"] = bool(d["f_dcalmar"] > 0 and d["p_main"] < ALPHA_LOOK and hv < ALPHA_LOOK
                          and g["mdd_le_70pct"] and g["cagr_ge_60pct"])
         d["fail"] = bool((d["f_dcalmar"] <= 0) or not (g["mdd_le_70pct"] and g["cagr_ge_60pct"]))
