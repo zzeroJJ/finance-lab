@@ -1,0 +1,37 @@
+{
+ "experiment": "e592_ac2_short_pattern",
+ "rows": 24814,
+ "f": -4.4229,
+ "se": 4.6344,
+ "mde": 12.9762,
+ "delta": 15.0,
+ "p": 0.3353323338330835,
+ "ci": [
+  -13.3972,
+  4.7457
+ ],
+ "half1": 7.1577,
+ "half2": -21.7981,
+ "mean_y_bp": 2.45,
+ "mean_top20_bp": 4.03,
+ "mean_bottom20_bp": -0.64,
+ "n_top20": 4963,
+ "n_bottom20": 4963,
+ "first": "1928-01-09",
+ "last_signal": "2026-10-21",
+ "bh_price": {
+  "multiple": 437.9103,
+  "cagr_pct": 6.3711,
+  "mdd_pct": -86.1896
+ },
+ "bh_total_return": {
+  "multiple": 67.4967,
+  "cagr_pct": 11.4963,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-23"
+  ]
+ },
+ "verdict": "규칙 2 — 차이 없음"
+}

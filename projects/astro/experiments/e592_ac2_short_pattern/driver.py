@@ -71,7 +71,7 @@ def bh(closes):
 
 
 def bh_tr(start, end):
-    tr = pd.read_csv(TR, parse_dates=["date"])["date", "adjclose"].dropna()
+    tr = pd.read_csv(TR, parse_dates=["date"])[["date", "adjclose"]].dropna()
     tr = tr.sort_values("date").drop_duplicates("date")
     tr = tr[(tr["date"] >= start) & (tr["date"] <= end)]
     closes = tr["adjclose"].to_numpy(float)

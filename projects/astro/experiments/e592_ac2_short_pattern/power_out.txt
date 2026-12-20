@@ -1,0 +1,6 @@
+{
+ "se_boot400": 4.5046,
+ "mde": 12.6129,
+ "rows": 24814,
+ "feasible": true
+}
