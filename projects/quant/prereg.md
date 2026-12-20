@@ -9960,7 +9960,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q234_move_daily_gate](#q234_move_daily_gate) | MOVE(금리변동성) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `c216a541` (2026-12-21 03:50) | 완료 (미달, ΔMDD +0.03/−0.02) | [results.md](experiments/_harness/q234_move_daily_gate/results.md) |
 | [q235_curve_flattening_gate](#q235_curve_flattening_gate) | 장단기 금리차(T10Y2Y) 63거래일 급격한 평탄화(확장창 z 음)가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `fcf2421f` (2026-12-21 03:53) | 완료 (미달, ΔMDD +0.80/+1.52·ΔCAGR −0.36/−0.73) | [results.md](experiments/_harness/q235_curve_flattening_gate/results.md) |
 | [q236_krw_weakness_gate](#q236_krw_weakness_gate) | 원/달러 환율(DEXKOUS) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `92937feb` (2026-12-21 04:06) | 완료 (미달, ΔMDD +1.92/+3.66·ΔCAGR −0.40/−0.81) | [results.md](experiments/_harness/q236_krw_weakness_gate/results.md) |
-| [q237_twoyear_yield_gate](#q237_twoyear_yield_gate) | 2년물 국채금리(DGS2) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `PENDING` (2026-12-21 04:14) | 진행 중 | TBD |
+| [q237_twoyear_yield_gate](#q237_twoyear_yield_gate) | 2년물 국채금리(DGS2) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `7ed0229a` (2026-12-21 04:14) | 완료 (채택 κ=0.50, ΔMDD +0.66·ΔCAGR +0.28, κ=0.25 미달) | [results.md](experiments/_harness/q237_twoyear_yield_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12661,5 +12661,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: PENDING
-- 결과: PENDING
+- 사전등록 커밋: `7ed0229a`
+- 결과: **채택(κ=0.50), κ=0.25 미달, 등급 없음(p 미사용)**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.69/−21.02/0.746(ΔCAGR +0.14, ΔMDD +0.37, H1 +0.02/+0.19, H2 +0.26/+2.94), κ=0.50 15.83/−20.73/0.764(ΔCAGR +0.28, ΔMDD +0.66, H1 +0.04/+0.37, H2 +0.52/+3.76). 5bp 15.64/−21.04·15.72/−20.76, 회전 연 0.97·1.94. f 일별 평균 0.117·f>0 55.1%·최대 1.0·에피소드 133개, 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.682·2024-08-05 f 0.000. 후보 최대낙폭 구간 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 2년물 금리 급등 게이트 축은 유지, 보드 반영은 YJK 결정 사항.
