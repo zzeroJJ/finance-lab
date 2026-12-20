@@ -9944,7 +9944,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q218_daily_breadth_gate](#q218_daily_breadth_gate) | 일별 섹터 브레드스(200일선 위 비율)가 과반 아래일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `7692de45` (2026-12-21 01:2x) | 완료 (미달, ΔCAGR −0.69/−1.39) | [results.md](experiments/_harness/q218_daily_breadth_gate/results.md) |
 | [q219_gold_decline_gate](#q219_gold_decline_gate) | 금(GLD) 20거래일 로그수익 확장창 z가 음(급락)일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `3f8b4a7e` (2026-12-21 01:1x) | 완료 (미달, ΔCAGR −1.01/−2.03) | [results.md](experiments/_harness/q219_gold_decline_gate/results.md) |
 | [q220_yen_carry_gate](#q220_yen_carry_gate) | 엔 급등(USDJPY 20거래일 로그수익 확장창 z가 음)이 캐리 청산일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `b1882376` (2026-12-21 01:25) | 완료 (미달, ΔCAGR −0.82/−1.65) | [results.md](experiments/_harness/q220_yen_carry_gate/results.md) |
-| [q221_breadth_weight](#q221_breadth_weight) | 브레드스 갱신 주기를 주간으로 줄이면(100·200일선) LB1A의 CAGR·MDD가 나아지는가 (N=2) | (이 커밋, 2026-12-21 02:1x) | 진행 중 | TBD |
+| [q221_breadth_weight](#q221_breadth_weight) | 브레드스 갱신 주기를 주간으로 줄이면(100·200일선) LB1A의 CAGR·MDD가 나아지는가 (N=2) | `e93dc7ea` (2026-12-21 02:1x) | 완료 (미달, ΔCAGR −0.43/−1.33) | [results.md](experiments/_harness/q221_breadth_week/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11884,5 +11884,5 @@ N=2 (N일선 100·200, 둘 다 주간 갱신). 판정 창 2004-01-02~2026-11-30(
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `(이 커밋)`
-- 결과: TBD
+- 사전등록 커밋: `e93dc7ea`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 200일선 주간 15.12/−21.67/0.698(ΔCAGR −0.43, ΔMDD −0.28), 100일선 주간 14.22/−23.62/0.602(−1.33, −2.23). 반쪽 200일선 H1 −0.26/+0.53·H2 −0.59/−0.28, 100일선 H1 −1.06/+2.19·H2 −1.58/−2.23로 모두 미달. 5bp 15.01/−21.83·14.05/−23.83, 회전 연 1.86·2.97, 200일선 f 평균 0.757·100일선 0.701, 자기검정 최대차 3.5e-18. 브레드스 갱신 주기 축을 접음.

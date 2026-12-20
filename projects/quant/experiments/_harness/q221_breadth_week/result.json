@@ -1,0 +1,113 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727,
+  "mdd_span": [
+   "2021-11-24",
+   "2023-10-30"
+  ]
+ },
+ "ref_lb1_reconstructed": {
+  "cagr": 15.69,
+  "mdd": -24.48
+ },
+ "daily_breadth200_mean": 0.757,
+ "monthly_f200_mean": 0.755,
+ "self_test_max_diff": 3.469446951953614e-18,
+ "variants": {
+  "n100_week": {
+   "cagr": 14.22,
+   "mdd": -23.62,
+   "calmar": 0.602,
+   "dcagr": -1.33,
+   "dmdd": -2.23,
+   "h1": {
+    "dcagr": -1.06,
+    "dmdd": 2.19,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -1.58,
+    "dmdd": -2.23,
+    "ok": false
+   },
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "cost5bp": {
+    "cagr": 14.05,
+    "mdd": -23.83
+   },
+   "turn_per_yr": 2.97,
+   "f_mean": 0.701,
+   "f_gt0_share": 0.948,
+   "wS_mean_eff": 0.741,
+   "pass": false
+  },
+  "n200_week": {
+   "cagr": 15.12,
+   "mdd": -21.67,
+   "calmar": 0.698,
+   "dcagr": -0.43,
+   "dmdd": -0.28,
+   "h1": {
+    "dcagr": -0.26,
+    "dmdd": 0.53,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.59,
+    "dmdd": -0.28,
+    "ok": false
+   },
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "cost5bp": {
+    "cagr": 15.01,
+    "mdd": -21.83
+   },
+   "turn_per_yr": 1.86,
+   "f_mean": 0.757,
+   "f_gt0_share": 0.962,
+   "wS_mean_eff": 0.809,
+   "pass": false
+  }
+ },
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "pass_any": false
+}
