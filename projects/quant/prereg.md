@@ -9986,7 +9986,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q260_spy_volume_gate](#q260_spy_volume_gate) | SPY 거래량 급증(21거래일 평균/252거래일 평균)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `1668fc32` (2026-12-21 08:05) | 완료 (미달, ΔMDD −0.58/−1.16·ΔCAGR −0.83/−1.66) | [results.md](experiments/_harness/q260_spy_volume_gate/results.md) |
 | [q261_vnq_decline_gate](#q261_vnq_decline_gate) | REIT(VNQ) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `20dae22f` (2026-12-21 08:15) | 완료 (미달, ΔMDD +0.67/+1.25·ΔCAGR −0.73/−1.47) | [results.md](experiments/_harness/q261_vnq_decline_gate/results.md) |
 | [q262_copper_decline_gate](#q262_copper_decline_gate) | COMEX 구리(HG=F) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b5790768` (2026-12-21 08:26) | 완료 (미달, ΔMDD +0.92/+1.84·ΔCAGR −0.76/−1.52) | [results.md](experiments/_harness/q262_copper_decline_gate/results.md) |
-| [q263_mortgage_rate_gate](#q263_mortgage_rate_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 08:45) | 진행 중 | TBD |
+| [q263_mortgage_rate_gate](#q263_mortgage_rate_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `76e3d026` (2026-12-21 08:45) | 완료 (채택 κ=0.25, ΔMDD +0.57·ΔCAGR −0.07 / κ=0.50 미달) | [results.md](experiments/_harness/q263_mortgage_rate_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13895,5 +13895,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `TBD`
-- 결과: `TBD`
+- 사전등록 커밋: `76e3d026`
+- 결과: **채택(κ=0.25, 등급 없음)**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.47/−20.83/0.743(ΔCAGR −0.07, ΔMDD +0.57, H1 0.00/+0.18, H2 −0.15/+2.16, 셋 다 통과), κ=0.50 15.39/−20.34/0.757(−0.16, +1.05, H1 0.00/+0.37, H2 −0.31/+4.34로 H2 CAGR 미달). 5bp 15.44/−20.84·15.32/−20.37, 회전 연 0.63·1.26. MORTGAGE30US 1971-04-02~2026-12-17 2,908행, z 평균 −0.010(최소 −6.604·최대 6.852), f 일별 평균 0.141·f>0 44.7%·최대 1.0·에피소드 84개. 2015-08-24 f 0.088·2020-03-23 f 0.000·2022-10-12 f 1.000·2024-08-05 f 0.000. 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 1, 폐기 0건. 30년 모기지 금리 급등 게이트 축을 유지함. 사전등록 `76e3d026` 결과 experiments/_harness/q263_mortgage_rate_gate
