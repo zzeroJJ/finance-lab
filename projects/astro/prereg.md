@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e610_ea1_expanding_forecast](#e610_ea1_expanding_forecast) | Ea1 예측 모형: 기간스프레드와 12개월 모멘텀의 확장창 OLS가 다음 달 S&P 500 수익을 역사적 평균보다 표본 밖에서 예측하는가 | `(커밋 전)` (2026-12-21 04:50) | 사전등록 | - |
+| [e610_ea1_expanding_forecast](#e610_ea1_expanding_forecast) | Ea1 예측 모형: 기간스프레드와 12개월 모멘텀의 확장창 OLS가 다음 달 S&P 500 수익을 역사적 평균보다 표본 밖에서 예측하는가 | `f62b5c22` (2026-12-21 04:50) | 완료 (규칙 2: f −1.3173, MDE 3.487 ≤ δ\* 3.50, p .2840) | [results](experiments/e610_ea1_expanding_forecast/results.md) |
 | [e609_cd2_weekday_slope](#e609_cd2_weekday_slope) | Cd2 달력·요일: S&P 500 일별 수익이 주중이 진행될수록(월→금) 높은가 | `0969c503` (2026-12-21 04:33) | 완료 (규칙 3: f +2.2636, MDE 1.6111 ≤ δ\* 1.50, p <.0005) | [results](experiments/e609_cd2_weekday_slope/results.md) |
 | [e608_eb2_calendar_mining_split](#e608_eb2_calendar_mining_split) | Eb2 과적합·마이닝: 1928~1976년에서 고른 최고 달력일(월중 날짜) 프리미엄이 1977~2026년에도 남는가 | `2f404780` (2026-12-21 04:24) | 완료 (규칙 2: f −2.9170, MDE 15.2069 ≤ δ\* 18.00, p .5835) | [results](experiments/e608_eb2_calendar_mining_split/results.md) |
 | [e607_cc1_policy_tightening](#e607_cc1_policy_tightening) | Cc1 중앙은행: 연방기금 실효금리(DFF) 12개월 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `4cdff7c8` (2026-12-21 04:08) | 완료 (규칙 2: f +1.1962, MDE 2.1106 ≤ δ\* 2.50, p .1175) | [results.md](experiments/e607_cc1_policy_tightening/results.md) |
@@ -19326,10 +19326,10 @@ p는 OOS 657개월의 (y, ŷ, ȳ)를 12개월 블록으로 다시 뽑아 같은 
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `(커밋 후 기입)`
-- `code_commit`: `(커밋 후 기입)`
-- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`, `fred_dgs10` `33d7069b…`, `dtb3_fred` `d5f77a07…`
+- 사전등록 커밋: `f62b5c22`
+- `code_commit`: `f62b5c22` (driver.py·power_out.txt·delta.json 포함)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886cd1f…`, `fred_dgs10` `33d7069b88efa18f…`, `dtb3_fred` `d5f77a07e784f68e…`
 - 시드 확인(사전등록과 양방향 일치): 610001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, /home/rakazo/venv/bin/python, numpy. LLM 없음
-- 판정: (실행 후 기입, 기준 변경 아님)
+- 판정: **규칙 2 — 차이 없음** f −1.3173 OOS R² %/월, SE 1.2453, MDE 3.487 ≤ δ\* 3.50, p .2840, 95% [−3.8747,+1.0331], 반쪽 −0.9412/−1.7036. 사전등록 뒤 코드 수정 0건
 

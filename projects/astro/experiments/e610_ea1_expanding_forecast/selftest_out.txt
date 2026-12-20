@@ -1,0 +1,1 @@
+{"a_ols_maxdiff": 2.4424906541753444e-15, "b_rows": 657, "b_first": "1972-02-29", "b_last": "2026-10-22", "b_dup": 0, "b_finite": true, "c_toy_f": 100.0, "f_main": -1.3173}
