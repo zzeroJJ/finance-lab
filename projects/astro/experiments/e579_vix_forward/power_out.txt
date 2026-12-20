@@ -1,0 +1,15 @@
+{
+ "experiment": "e579_vix_forward",
+ "rows": 8992,
+ "dates": [
+  "1991-01-02",
+  "2026-09-23"
+ ],
+ "n_top": 2161,
+ "n_bot": 2230,
+ "miss_vix": 4,
+ "se_boot400": 2.3795,
+ "mde": 6.6627,
+ "delta": 3.5,
+ "feasible": false
+}
