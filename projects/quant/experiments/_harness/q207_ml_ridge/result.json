@@ -1,0 +1,67 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727
+ },
+ "z_nonnull": 277,
+ "z_mean": 0.041,
+ "cells": {
+  "a=0.30": {
+   "g_mean": 0.98,
+   "cut_share": 0.329,
+   "cagr": 15.5,
+   "mdd": -21.39,
+   "calmar": 0.725,
+   "dcagr": -0.05,
+   "dmdd": 0.0,
+   "h1": {
+    "dcagr": -0.09,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "h2": {
+    "dcagr": -0.01,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "turnover_yr": 0.112,
+   "cost5bp": {
+    "cagr": 15.49,
+    "mdd": -21.39
+   },
+   "pass": false
+  },
+  "a=0.60": {
+   "g_mean": 0.96,
+   "cut_share": 0.329,
+   "cagr": 15.45,
+   "mdd": -21.38,
+   "calmar": 0.722,
+   "dcagr": -0.1,
+   "dmdd": 0.01,
+   "h1": {
+    "dcagr": -0.17,
+    "dmdd": 0.0,
+    "ok": true
+   },
+   "h2": {
+    "dcagr": -0.03,
+    "dmdd": 0.01,
+    "ok": true
+   },
+   "turnover_yr": 0.223,
+   "cost5bp": {
+    "cagr": 15.44,
+    "mdd": -21.38
+   },
+   "pass": false
+  }
+ },
+ "verdict": "미달"
+}

@@ -9930,7 +9930,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q204_mtp_hmm](#q204_mtp_hmm) | 4상태 HMM 전환점 확률로 C0 주식 비중을 조절하면 Calmar가 오르는가 (N=2) | `a0d9072` (2026-12-16 23:0x) | 완료 (미달) | [results.md](experiments/_harness/q204_mtp_hmm/results.md) |
 | [q205_overnight](#q205_overnight) | SPY 주식 다리를 오버나이트 보유로 바꾸면 Calmar가 오르는가 (N=2) | `368cc32` (2026-12-16 23:2x) | 완료 (미달, p 문턱) | [results.md](experiments/_harness/q205_overnight/results.md) |
 | [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `53f9df4` (2026-12-20 01:0x) | 완료 (미달, 5bp ΔCAGR −0.22) | [results.md](experiments/_harness/q206_breadth_check/results.md) |
-| [q207_ml_ridge](#q207_ml_ridge) | 5개 시장 입력 릿지 예측으로 C0 주식 몫을 깎으면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `1ebc78f` (2026-12-20 22:0x) | 진행 중 | [results.md](experiments/_harness/q207_ml_ridge/results.md) |
+| [q207_ml_ridge](#q207_ml_ridge) | 5개 시장 입력 릿지 예측으로 C0 주식 몫을 깎으면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `1ebc78f` (2026-12-20 22:0x) | 완료 (미달, ΔMDD 0.00) | [results.md](experiments/_harness/q207_ml_ridge/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11288,3 +11288,5 @@ N=2(a=0.30·0.60). 확장창 학습은 1998-01부터 보드 창 앞의 자료를
 - 미달이면 이 설계(입력 5·λ=10·확장창)를 조정해 다시 돌리지 않고 이 축을 접는다. 다른 입력으로 하려면 별도 사전등록.
 
 ### 6. 실행 기록
+- 사전등록 커밋: `1ebc78f`.
+- 결과: a=0.30 15.50/−21.39/0.725(ΔCAGR −0.05, ΔMDD 0.00, H1 −0.09/0.00, H2 −0.01/0.00), a=0.60 15.45/−21.38/0.722(−0.10, +0.01, H1 −0.17/0.00, H2 −0.03/+0.01). 둘 다 **미달**. g 평균 0.98·0.96, 깎은 날 33%, 회전 연 0.11·0.22.
