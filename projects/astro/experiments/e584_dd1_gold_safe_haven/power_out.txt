@@ -1,0 +1,18 @@
+{
+ "experiment": "e584_dd1_gold_safe_haven",
+ "rows": 6555,
+ "dates": [
+  "2000-08-31",
+  "2026-10-22"
+ ],
+ "events": 392,
+ "share": 0.06,
+ "half_candidate": "2013-10-07",
+ "sd_gold": 112.896,
+ "cut_2000": -162.357,
+ "cut_2026": -169.709,
+ "se_boot400": 8.179,
+ "mde": 22.901,
+ "delta": 25.0,
+ "feasible": true
+}
