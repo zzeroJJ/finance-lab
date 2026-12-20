@@ -1,0 +1,136 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727,
+  "mdd_span": [
+   "2021-11-24",
+   "2023-10-30"
+  ]
+ },
+ "signal": {
+  "asset": "ICSA 4wk avg yoy log change expanding z, lag 7d",
+  "min_obs_weeks": 156,
+  "data_start": "1967-01-07",
+  "data_end": "2026-12-12",
+  "signal_end": "2026-12-19",
+  "z_mean": -0.114,
+  "z_max": 15.178,
+  "f_mean": 0.113,
+  "f_gt0_share": 0.288,
+  "f_max": 1.0,
+  "episodes": 29,
+  "key_days": {
+   "2015-08-24": {
+    "z": -0.556,
+    "f": 0.0,
+    "f_prev": 0.0
+   },
+   "2020-03-23": {
+    "z": 0.288,
+    "f": 0.144,
+    "f_prev": 0.0
+   },
+   "2022-10-12": {
+    "z": -1.579,
+    "f": 0.0,
+    "f_prev": 0.0
+   },
+   "2024-08-05": {
+    "z": 0.065,
+    "f": 0.032,
+    "f_prev": 0.002
+   }
+  }
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.69,
+   "mdd": -21.38,
+   "calmar": 0.687,
+   "dcagr": -0.86,
+   "dmdd": 0.01,
+   "h1": {
+    "dcagr": -0.73,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.98,
+    "dmdd": 0.01,
+    "ok": false
+   },
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "cost5bp": {
+    "cagr": 14.68,
+    "mdd": -21.39
+   },
+   "turn_per_yr": 0.13,
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 13.81,
+   "mdd": -21.38,
+   "calmar": 0.646,
+   "dcagr": -1.73,
+   "dmdd": 0.01,
+   "h1": {
+    "dcagr": -1.48,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -1.98,
+    "dmdd": 0.01,
+    "ok": false
+   },
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "cost5bp": {
+    "cagr": 13.8,
+    "mdd": -21.39
+   },
+   "turn_per_yr": 0.26,
+   "pass": false
+  }
+ },
+ "self_test_max_diff": 0.0,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "pass_any": false
+}
