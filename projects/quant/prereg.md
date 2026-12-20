@@ -9931,7 +9931,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q205_overnight](#q205_overnight) | SPY 주식 다리를 오버나이트 보유로 바꾸면 Calmar가 오르는가 (N=2) | `368cc32` (2026-12-16 23:2x) | 완료 (미달, p 문턱) | [results.md](experiments/_harness/q205_overnight/results.md) |
 | [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `53f9df4` (2026-12-20 01:0x) | 완료 (미달, 5bp ΔCAGR −0.22) | [results.md](experiments/_harness/q206_breadth_check/results.md) |
 | [q207_ml_ridge](#q207_ml_ridge) | 5개 시장 입력 릿지 예측으로 C0 주식 몫을 깎으면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `1ebc78f` (2026-12-20 22:0x) | 완료 (미달, ΔMDD 0.00) | [results.md](experiments/_harness/q207_ml_ridge/results.md) |
-| [q208_sector_pairs](#q208_sector_pairs) | 섹터 ETF 페어 3쌍 60일 스프레드 평균회귀 롱숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `__H__` (2026-12-20 23:2x) | 진행 중 | [results.md](experiments/_harness/q208_sector_pairs/results.md) |
+| [q208_sector_pairs](#q208_sector_pairs) | 섹터 ETF 페어 3쌍 60일 스프레드 평균회귀 롱숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `14a9e7c` (2026-12-20 23:3x) | 진행 중 | [results.md](experiments/_harness/q208_sector_pairs/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11333,4 +11333,5 @@ N=2(h=0.20·0.40). 판정 창 2004-01-02~2026-11-30(5,764일). 신호 계산에 
 - 미달이면 이 설계(3쌍·60일 z·h 격자)를 조정해 다시 돌리지 않고 이 축을 접는다. 다른 쌍·창으로 하려면 별도 사전등록.
 
 ### 6. 실행 기록
-- 사전등록 커밋: `__H__`.
+- 사전등록 커밋: `14a9e7c`.
+- 결과: h=0.20 15.63/−21.61/0.723(ΔCAGR +0.08, ΔMDD −0.21, H1 −0.33/+0.34, H2 +0.48/−0.21), h=0.40 15.69/−23.29/0.673(+0.14, −1.90, H1 −0.68/+0.68, H2 +0.94/−1.90). 둘 다 **미달**. u 평균 절대값 0.542, 회전 연 13.87회, 5bp h=0.20 15.47/−21.74·h=0.40 15.36/−23.50.
