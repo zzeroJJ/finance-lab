@@ -9972,7 +9972,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q246_cpi_surprise_gate](#q246_cpi_surprise_gate) | CPI 12개월 상승률의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `43f69a17` (2026-12-21 05:55) | 완료 (미달, ΔMDD +0.08·ΔCAGR +0.08) | [results.md](experiments/_harness/q246_cpi_surprise_gate/results.md) |
 | [q247_c0_yield_gate](#q247_c0_yield_gate) | 채택된 금리 급등 게이트(q241)를 C0 책 전체 노출에 적용하면 C0 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b6d0acf` (2026-12-21 05:52) | 완료 (채택 κ=0.25, ΔMDD +2.57·ΔCAGR −0.08) | [results.md](experiments/_harness/q247_c0_yield_gate/results.md) |
 | [q248_cape_valuation_gate](#q248_cape_valuation_gate) | Shiller CAPE 밸류에이션 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b235681e` (2026-12-21 06:15) | 완료 (미달, ΔCAGR −2.46/−4.95·ΔMDD +3.51/+7.05) | [results.md](experiments/_harness/q248_cape_valuation_gate/results.md) |
-| [q249_skew_tail_risk_gate](#q249_skew_tail_risk_gate) | CBOE SKEW 꼬리위험 지수의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | 이 커밋 (2026-12-21 06:16) | 진행 중 | TBD |
+| [q249_skew_tail_risk_gate](#q249_skew_tail_risk_gate) | CBOE SKEW 꼬리위험 지수의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d862c9c9` (2026-12-21 06:16) | 완료 (미달, ΔCAGR −1.90/−3.86·ΔMDD +2.56/+4.23) | [results.md](experiments/_harness/q249_skew_tail_risk_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13227,5 +13227,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (실행 전 기입)
-- 결과: (실행 후 기입)
+- 사전등록 커밋: `d862c9c9`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 13.65/−18.83/0.725(ΔCAGR −1.90, ΔMDD +2.56, H1 −1.12/+3.10, H2 −2.67/+2.56, 미달), κ=0.50 11.69/−17.16/0.681(ΔCAGR −3.86, ΔMDD +4.23, H1 −2.28/+4.46, H2 −5.38/+4.23, 미달). 5bp 13.28/−19.12·10.98/−17.39, 회전 연 6.40·12.81. f 일별 평균 0.560·f>0 84.5%·최대 1.0·에피소드 196개, SKEW 확장창 z 평균 +0.763. 2015-08-24 z 1.892·f 0.946, 2020-03-23 z −0.329·f 0.000, 2022-10-12 z −0.101·f 0.000, 2024-08-05 z 2.360·f 1.0. 후보 최대낙폭 구간 κ=0.25 2022-03-08~2023-10-30, κ=0.50 2022-03-08~2023-02-24. 자기검정 0.0, 신규 자료 0, 폐기 0건. 꼬리위험(SKEW) 게이트 축을 접음. 사전등록 `d862c9c9` 결과 experiments/_harness/q249_skew_tail_risk_gate
