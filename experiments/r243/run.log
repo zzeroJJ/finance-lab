@@ -1,0 +1,4 @@
+R1_dEBP 미확정 AUC 0.8889->0.9063 f +0.0174 p 0.3230 holm 0.3230 half -0.0196 0.0582 mde(report) 0.0615
+R2_EBPlevel 미확정 AUC 0.8889->0.9295 f +0.0406 p 0.0900 holm 0.1800 half 0.0102 0.0800 mde(report) 0.0736
+eval 23808~24308 n=501 pos=80 months 621
+md5 8166ddf9127a398f8ee3df95c9c27358
