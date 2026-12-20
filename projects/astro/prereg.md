@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e588_dc2_vix_term_structure](#e588_dc2_vix_term_structure) | Dc2 옵션 구조: VIX/VIX3M 기간구조 역전(상위 20%) 다음 21거래일 S&P500 수익이 정상 기간구조(하위 20%)보다 높은가 | `PENDING` (2026-12-21 00:52) | 진행 중 | TBD |
+| [e588_dc2_vix_term_structure](#e588_dc2_vix_term_structure) | Dc2 옵션 구조: VIX/VIX3M 기간구조 역전(상위 20%) 다음 21거래일 S&P500 수익이 정상 기간구조(하위 20%)보다 높은가 | `20a12f82` (2026-12-21 00:52) | 완료 (검정력 폐기: MDE 7.1166 > δ\* 7.00, f +6.6083, p .0085) | [results](experiments/e588_dc2_vix_term_structure/results.md) |
 | [e587_dd2_gold_real_yield](#e587_dd2_gold_real_yield) | Dd2 금·원자재 > 전략적 가치: 10년 실질금리(DFII10)가 많이 오른 날 금 수익이 많이 내린 날보다 낮은가 | `9e89455a` (2026-12-21 00:45) | 완료 (규칙 1: f −53.7018, MDE 15.0979 ≤ δ\* 25.00, p .0005) | [results](experiments/e587_dd2_gold_real_yield/results.md) |
 | [e586_db2_intl_diversification](#e586_db2_intl_diversification) | Db2 분산: SPY 80% + 해외국가 ETF 19종 균등 20% 월 리밸런싱이 100% SPY보다 연율 샤프가 높은가 | `f7d3b3c7` (2026-12-21 00:29) | 완료 (규칙 2: f −0.0056, MDE 0.0676 ≤ δ\* 0.15, p .8056) | [results](experiments/e586_db2_intl_diversification/results.md) |
 | [e585_dc1_vrp](#e585_dc1_vrp) | Dc1 변동성 매도·프리미엄: VIX가 이후 21거래일 실현변동성보다 높은가 | `5632c2da` (2026-12-21 00:22) | 완료 (규칙 1: f +4.1035, MDE 0.9002 ≤ δ\* 2.00, p .0005, 반쪽 +4.6043/+3.6028) | [results.md](experiments/e585_dc1_vrp/results.md) |
@@ -17817,8 +17817,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63거래일 
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: PENDING
-- `code_commit`: PENDING
+- 사전등록 커밋: `20a12f82` (2026-12-21 00:52 KST, 결과 계산 전 푸시)
+- `code_commit`: `20a12f82`
 - `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…` · `cboe_vix_history` `f54fe722…` · `vix3m_cboe_1d` `fe6ecd6a…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: PENDING
+- 판정: **검정력 폐기 — 판정 없음** (MDE 7.1166 > δ\* 7.00, 접는 범위 발동). f +6.6083bp/일, SE 2.5417, p .0085, 95% [+1.6034,+11.3590], 반쪽 +4.9334/+8.1799. 상위 850일 +198.09 대 하위 1,161일 +59.31bp/21일. 사전등록 뒤 코드 수정 1건(sens 상위·하위 10%가 r21 분위를 읽던 버그를 ratio 분위로 고침, 판정 무관)

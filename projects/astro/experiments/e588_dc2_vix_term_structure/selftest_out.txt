@@ -1,0 +1,6 @@
+direct_recalc_f 6.608275
+rows 4206 first 2010-01-04 last 2026-09-23 top 850 bot 1161
+toy_top_plus21bp_delta 1.0
+toy_null_f -0.0144
+SPTR_BH_2010-01-04_2026-09-23 ('2026-09-23', np.float64(9.2555), np.float64(14.2374), np.float64(-33.7905))
+SPX_BH_2010-01-04_2026-09-23 ('2026-09-23', np.float64(6.8015), np.float64(12.1515), np.float64(-33.925))

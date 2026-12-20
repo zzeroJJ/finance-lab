@@ -1,0 +1,21 @@
+{
+ "experiment": "e588_dc2_vix_term_structure",
+ "rows": 4206,
+ "f": 6.6083,
+ "se": 2.5417,
+ "mde": 7.1166,
+ "delta": 7.0,
+ "p": 0.00849575212393803,
+ "ci": [
+  1.6034,
+  11.359
+ ],
+ "half1": 4.9334,
+ "half2": 8.1799,
+ "n_top": 850,
+ "n_bot": 1161,
+ "miss_ratio": 0,
+ "mean_top_bp": 198.09,
+ "mean_bot_bp": 59.31,
+ "verdict": "규칙 4 — 그 밖"
+}

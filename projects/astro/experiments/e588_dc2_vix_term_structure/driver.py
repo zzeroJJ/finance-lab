@@ -67,7 +67,7 @@ def load():
     r = d["ratio"].to_numpy(float)
     top = (r >= hi) & ~np.isnan(hi)
     bot = (r <= lo) & ~np.isnan(lo)
-    return d["Date"].to_numpy(), d["r21"].to_numpy(float), top, bot, miss
+    return d["Date"].to_numpy(), d["r21"].to_numpy(float), top, bot, miss, r
 
 
 def f_stat(r, top, bot):
@@ -87,7 +87,7 @@ def boot(r, top, bot, n, nb, seed, block=BLOCK):
 
 
 def main(mode="main"):
-    dates, r, top, bot, miss = load()
+    dates, r, top, bot, miss, ratio = load()
     n = len(r)
     n_top, n_bot = int(top.sum()), int(bot.sum())
     if mode == "power":
@@ -107,8 +107,8 @@ def main(mode="main"):
             f = f_stat(r, top, bot)
             out[f"block{blk}"] = {"se": round(float(np.nanstd(v, ddof=1)), 4),
                                   "p": round(float((np.sum(np.abs(v - f) >= abs(f)) + 1) / (len(v) + 1)), 4)}
-        q10, q90 = np.nanpercentile(r[(dates >= np.datetime64(START))], [10, 90])
-        t10 = r >= q90; b10 = r <= q10
+        q10, q90 = np.nanpercentile(ratio, [10, 90])
+        t10 = ratio >= q90; b10 = ratio <= q10
         out["top_bottom_10_global"] = {"f": round(f_stat(r, t10, b10), 4),
                                         "n_top": int(t10.sum()), "n_bot": int(b10.sum())}
         print(json.dumps(out, indent=1, ensure_ascii=False))
