@@ -404,7 +404,12 @@ def refresh_c032(eq):
         return eq
     frozen = pd.read_csv(ROOT / 'projects' / 'coin' / 'code' / 'sleeve' / 'r3_ret.csv',
                          parse_dates=['date']).set_index('date')['ret'].astype(float)
-    r131 = eq['R0131'].dropna().pct_change(fill_method=None)
+    # R0131 을 파일에 쓰는 정밀도(소수 6자리)로 맞춘 뒤 수익을 낸다(2026-12-20).
+    # extend_equity 가 붙인 새 날 R0131 은 원자료 정밀도라, 그대로 쓰면 그날 C032 가
+    # 다음 실행의 c032_returns(보드 파일의 6자리 R0131 을 읽는다)와 1e-7 어긋난다.
+    # 반올림 경계에 걸린 날은 6자리 칸이 한 자리 움직인다(12-18 C032 11.330433 ->
+    # 12-19 실행에서 11.330434). 여기서 미리 6자리로 맞춰 두 경로를 같게 만든다.
+    r131 = eq['R0131'].dropna().round(6).pct_change(fill_method=None)
     cand = r131.index[r131.index > cur.index[-1]]
     cand = cand[cand.isin(frozen.index)]
     r_ext = r131.reindex(cand).dropna()
