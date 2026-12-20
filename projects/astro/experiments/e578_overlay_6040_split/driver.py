@@ -205,7 +205,7 @@ def main(mode="main"):
         "w_base": WBASE, "w_mask": WMASK, "cost_bp_per_unit": COST,
         "delta_star": DELTA, "noeff": NOEFF, "mdd_tol": MDD_TOL, "split": SPLIT,
         "data_sha256_sp500": b["sha_sp"], "data_sha256_tr": b["sha_tr"],
-        "rf_missing": int(b["miss"]),
+        "rf_missing": len(b["miss"]),
         "turnover_per_year": float(np.abs(np.diff(np.r_[wT[0], wT])).sum() / yrs),
         "main": {
             "cagr_base": cagr_pp(R["gB"], yrs), "cagr_tilt": cagr_pp(R["gT"], yrs),
