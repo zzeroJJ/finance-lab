@@ -1,0 +1,16 @@
+{
+ "selftest_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "all_ok": true,
+ "rows": 572,
+ "first": "1979-01-31",
+ "last": "2026-08-31",
+ "y_match_max_diff": 0.0
+}
