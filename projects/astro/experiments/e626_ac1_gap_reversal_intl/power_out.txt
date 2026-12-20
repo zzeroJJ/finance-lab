@@ -1,0 +1,35 @@
+{
+ "experiment": "e626_ac1_gap_reversal_intl",
+ "window": [
+  "1980-01-02",
+  "2026-11-13"
+ ],
+ "rows": 117337,
+ "dates": 12681,
+ "markets": 14,
+ "market_list": [
+  "aex",
+  "axjo",
+  "bsesn",
+  "bvsp",
+  "fchi",
+  "gdaxi",
+  "gsptse",
+  "hsi",
+  "ibex",
+  "ks11",
+  "n225",
+  "ssmi",
+  "sti",
+  "twii"
+ ],
+ "fills_dropped": 9547,
+ "delta_star": 10.0,
+ "block": 21,
+ "B": 2000,
+ "seed": 626001,
+ "se_boot400": 1.1696,
+ "mde": 3.2749,
+ "feasible": true,
+ "f_hidden": true
+}
