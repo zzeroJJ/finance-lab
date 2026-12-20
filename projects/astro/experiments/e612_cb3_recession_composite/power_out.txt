@@ -1,0 +1,14 @@
+{
+ "experiment": "e612_cb3_recession_composite",
+ "rows": 533,
+ "dates": [
+  "1981-06",
+  "2025-11"
+ ],
+ "rec_months": 97,
+ "share": 0.182,
+ "se_boot400": 0.1116,
+ "mde": 0.3125,
+ "delta": 0.5,
+ "feasible": true
+}
