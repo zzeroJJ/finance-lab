@@ -1,0 +1,42 @@
+{
+ "experiment": "e624_aa2_industry_momentum_cost",
+ "f_bp_day": 2.9922,
+ "se_boot": 0.6161,
+ "mde": 1.7251,
+ "delta": 2.0,
+ "p_boot": 0.0005,
+ "ci95": [
+  1.7276,
+  4.1319
+ ],
+ "half": {
+  "split": "1977-01-01",
+  "f1": 3.0883,
+  "f2": 2.8882,
+  "n1": 13546,
+  "n2": 12536
+ },
+ "rows": 26082,
+ "periods": 1242,
+ "window": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "first_period_t": "1927-05-05",
+ "last_period_t": "2026-08-26",
+ "rho1": 0.0338,
+ "mean_spread_pct": 0.02992,
+ "avg_q": 8.59,
+ "avg_turnover": 0.8894,
+ "avg_n": 46.23,
+ "bh_total_return": {
+  "multiple": 67.0276,
+  "cagr_pct": 11.47,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-30"
+  ]
+ },
+ "rule": 1
+}

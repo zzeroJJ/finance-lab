@@ -1,0 +1,20 @@
+{
+ "direct_f": 2.9922,
+ "match": true,
+ "gross_f_0bp": 3.4157,
+ "gross_match_e602": true,
+ "toy_shift_delta_f": 1.0,
+ "toy_expected": 1.0,
+ "rows": 26082,
+ "periods": 1242,
+ "first": "1927-05-06",
+ "last": "2026-09-25",
+ "first_period_t": "1927-05-05",
+ "last_period_t": "2026-08-26",
+ "nan_spread": 0,
+ "min_n": 39,
+ "max_q": 9,
+ "nonoverlap_ok": true,
+ "spread_min": -8.9157,
+ "spread_max": 15.3527
+}

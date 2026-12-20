@@ -1,0 +1,13 @@
+{
+ "experiment": "e624_aa2_industry_momentum_cost",
+ "rows": 26082,
+ "periods": 1242,
+ "dates": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "se_boot400": 0.6764,
+ "mde": 1.8938,
+ "delta": 2.0,
+ "feasible": true
+}
