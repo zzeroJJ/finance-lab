@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40행 후보 CAGR·MDD 프론티어 (2026-12-20)</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #232b36; --text: #e6edf3;
+    --muted: #8b949e; --accent: #1f6feb; --alt: #f0883e; --good: #3fb950; --bad: #f85149;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --panel: #fff; --border: #d8dee4; --text: #1f2328; --muted: #59636e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 60px; background: var(--bg); color: var(--text);
+         font: 14px/1.55 -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+  .kpi .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi .d { font-size: 11px; color: var(--muted); opacity: .85; margin-top: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+  .card .cap { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 9px; margin-right: 6px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+       cursor: pointer; user-select: none; font-weight: 600; }
+  th:hover { color: var(--text); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.on td { font-weight: 600; }
+  tr.on td:first-child { box-shadow: inset 3px 0 0 var(--alt); }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.ok { background: #3fb95022; color: var(--good); border-color: #3fb95055; }
+  .tag.fr { border-color: var(--alt); color: var(--alt); }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+  ul { margin: 0; padding-left: 18px; } li { margin-bottom: 7px; font-size: 13px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>40행 후보 77점 CAGR·MDD 프론티어</h1>
+  <div class="sub">2004-01-02~2026-11-30 (5,764일) · 원장 87행 중 ΔMDD·ΔCAGR을 함께 기록한 40행의 후보 77칸 · 기준선·비용·배율은 행마다 다름 · 반올림 기록 숫자 그대로</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>산점도</h2>
+    <div class="cap">단위 %. 오른쪽이 낙폭 작음, 위가 수익 높음. 주황 큰 점이 지배되지 않는 프론티어 8점, 초록이 새 문턱(ΔMDD ≥ +0.5%p, ΔCAGR ≥ −0.20%p) 점추정 통과 6점.</div>
+    <svg id="scatter" viewBox="0 0 760 440" role="img" aria-label="CAGR 대 MDD 산점도"></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:#f0883e"></i>프론티어 (8점)</span>
+      <span><i class="dot" style="background:#3fb950"></i>문턱 점추정 통과 (6점)</span>
+      <span><i class="dot" style="background:#1f6feb"></i>후보 (나머지)</span>
+      <span>점선: 프론티어 연결</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>전체 77점</h2>
+    <div class="cap">열 머리를 누르면 정렬. Δ는 각 행 기준선 대비 %p(기록 숫자 기준). 기준선은 행마다 다르니 서로 다른 기준선의 Δ를 비교하지 말 것.</div>
+    <div class="scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="id">행</th>
+        <th data-k="label">칸</th>
+        <th data-k="cagr" class="num">CAGR %</th>
+        <th data-k="mdd" class="num">MDD %</th>
+        <th data-k="dcagr" class="num">ΔCAGR</th>
+        <th data-k="dmdd" class="num">ΔMDD</th>
+        <th data-k="ok">문턱</th>
+        <th data-k="front">프론티어</th>
+        <th data-k="base_cagr" class="num">기준 CAGR</th>
+        <th data-k="base_mdd" class="num">기준 MDD</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>같은 잣대만 (1.64배·5bp·USD·2004-01-02~2026-11-30)</h2>
+    <div class="cap">기준선이 15.03/−25.61인 행만 추린 프론티어 10점. 다른 기준선 점과 지배관계를 비교하지 말 것.</div>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>점</th><th>칸</th><th class="num">CAGR %</th><th class="num">MDD %</th></tr></thead>
+      <tbody>
+        <tr><td>q139_dd_governor</td><td>D0.20</td><td class="num">10.85</td><td class="num">-17.59</td></tr>
+        <tr><td>q139_dd_governor</td><td>D0.30</td><td class="num">11.89</td><td class="num">-18.86</td></tr>
+        <tr><td>q181_dual_stress_gate</td><td>B</td><td class="num">14.08</td><td class="num">-20.05</td></tr>
+        <tr><td>q181_dual_stress_gate</td><td>A</td><td class="num">14.33</td><td class="num">-22.74</td></tr>
+        <tr><td>q180_real_yield_gate</td><td>B</td><td class="num">14.74</td><td class="num">-23.39</td></tr>
+        <tr><td>q180_real_yield_gate</td><td>A</td><td class="num">14.86</td><td class="num">-24.50</td></tr>
+        <tr><td>q145_stock_overlap</td><td>c1.00</td><td class="num">15.22</td><td class="num">-24.63</td></tr>
+        <tr><td>q132_lookback_horizon</td><td>A {3,12}</td><td class="num">15.71</td><td class="num">-24.73</td></tr>
+        <tr><td>q186_leverage_cap_frontier</td><td>B 1.95/1.65</td><td class="num">16.01</td><td class="num">-27.41</td></tr>
+        <tr><td>q171_ey_lev_level</td><td>m2.00</td><td class="num">16.81</td><td class="num">-29.63</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>읽는 법</h2>
+      <ul>
+        <li>프론티어는 40행 후보 77점만의 지배관계다. 보드 책(LB1A 15.55/−21.39)이나 40행 밖 후보를 넣으면 바뀐다.</li>
+        <li>문턱 통과 6점은 점추정만 통과다. 반쪽 CAGR·MDD 기록은 어느 행에도 없다(반쪽은 ΔCalmar만).</li>
+        <li>q132 A와 q145 c1.00은 원장에 "p 하나에서 걸렸다"고 적힌 칸이고, q153 50%는 원화 기준, q168은 창 끝 2026-09-30·비용 0, q185 c1.65는 측정 칸이다.</li>
+        <li>프론티어는 위치이고 판정이 아니다. 등급을 붙이지 않는다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>한계</h2>
+      <ul>
+        <li>40행의 기준선·비용·배율이 제각각이다(5bp 1.64배 15.03/−25.61, 비용 0, 원화, 간이 하네스 롱 2.0 등). 한 평면에 놓은 것은 숫자 나열이지 같은 잣대 비교가 아니다.</li>
+        <li>숫자는 원장 기록 반올림값이라 Δ는 원장 표기와 0.01%p 다를 수 있다.</li>
+        <li>ΔMDD·ΔCAGR을 함께 기록한 행만 들어 있다. 압축 표기 행(q156·q202·q204·q205)과 보드 책은 빠졌다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">quant-bot · 2026-12-20 · 원자료 프로젝트/quant/knowledge/regrade40_2026-12-20.md · 창 끝 2026-11-30</div>
+</div>
+
+<script>
+const ROWS = [
+  {"id": "q201_t_universe", "label": "B24", "cagr": 12.26, "mdd": -39.84, "dcagr": 1.31, "dmdd": -12.8, "ok": false, "front": false, "base_cagr": 10.95, "base_mdd": -27.04},
+  {"id": "q131_vix_ts_gate", "label": "c0.20", "cagr": 15.44, "mdd": -33.36, "dcagr": 0.27, "dmdd": -7.98, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q179_52w_high", "label": "B", "cagr": 13.49, "mdd": -30.98, "dcagr": -1.54, "dmdd": -5.37, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q171_ey_lev_level", "label": "m2.00", "cagr": 16.81, "mdd": -29.63, "dcagr": 1.78, "dmdd": -4.02, "ok": false, "front": true, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q131_vix_ts_gate", "label": "c0.10", "cagr": 15.3, "mdd": -29.46, "dcagr": 0.13, "dmdd": -4.08, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q170_ml_tleg", "label": "ML 확률", "cagr": 12.99, "mdd": -29.02, "dcagr": -2.04, "dmdd": -3.41, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q177_intl_equity_sleeve", "label": "w0.50", "cagr": 13.79, "mdd": -28.79, "dcagr": -1.24, "dmdd": -3.18, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q142_tleg_ablation", "label": "USD", "cagr": 15.15, "mdd": -28.31, "dcagr": -0.02, "dmdd": -2.93, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q171_ey_lev_level", "label": "m1.75", "cagr": 15.93, "mdd": -27.61, "dcagr": 0.9, "dmdd": -2.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q177_intl_equity_sleeve", "label": "w0.30", "cagr": 14.3, "mdd": -27.52, "dcagr": -0.73, "dmdd": -1.91, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q142_tleg_ablation", "label": "BOND", "cagr": 15.46, "mdd": -27.51, "dcagr": 0.29, "dmdd": -2.13, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q161_sector_breadth", "label": "문턱0.75", "cagr": 13.21, "mdd": -27.41, "dcagr": -1.82, "dmdd": -1.8, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q186_leverage_cap_frontier", "label": "B 1.95/1.65", "cagr": 16.01, "mdd": -27.41, "dcagr": 1.14, "dmdd": -2.65, "ok": false, "front": false, "base_cagr": 14.87, "base_mdd": -24.76},
+  {"id": "q142_tleg_ablation", "label": "COM", "cagr": 14.79, "mdd": -27.03, "dcagr": -0.38, "dmdd": -1.65, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q132_lookback_horizon", "label": "B {6,12}", "cagr": 14.97, "mdd": -27.02, "dcagr": -0.2, "dmdd": -1.64, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q126_intl_equity_tsmom", "label": "6자산 EFA", "cagr": 15.51, "mdd": -26.95, "dcagr": -0.37, "dmdd": -2.05, "ok": false, "front": false, "base_cagr": 15.88, "base_mdd": -24.9},
+  {"id": "q142_tleg_ablation", "label": "GOLD", "cagr": 13.6, "mdd": -26.88, "dcagr": -1.57, "dmdd": -1.5, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q186_leverage_cap_frontier", "label": "A 1.75/1.65", "cagr": 15.56, "mdd": -26.76, "dcagr": 0.69, "dmdd": -2.0, "ok": false, "front": false, "base_cagr": 14.87, "base_mdd": -24.76},
+  {"id": "q161_sector_breadth", "label": "문턱0.60", "cagr": 13.62, "mdd": -26.61, "dcagr": -1.41, "dmdd": -1.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q186_leverage_cap_frontier", "label": "C 1.64/1.5", "cagr": 15.43, "mdd": -26.58, "dcagr": 0.56, "dmdd": -1.82, "ok": false, "front": false, "base_cagr": 14.87, "base_mdd": -24.76},
+  {"id": "q179_52w_high", "label": "A", "cagr": 15.6, "mdd": -26.56, "dcagr": 0.57, "dmdd": -0.95, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q163_carry_tilt", "label": "γ1.0", "cagr": 13.89, "mdd": -26.16, "dcagr": -1.14, "dmdd": -0.55, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q136_score_smoothing", "label": "λ0.75", "cagr": 14.55, "mdd": -25.99, "dcagr": -0.62, "dmdd": -0.61, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q167_leg_rotation", "label": "회전", "cagr": 14.35, "mdd": -25.73, "dcagr": -0.68, "dmdd": -0.12, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q157_global_breadth", "label": "breadth", "cagr": 12.46, "mdd": -25.61, "dcagr": -2.57, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q159_riskoff_destination", "label": "d1.0", "cagr": 14.44, "mdd": -25.61, "dcagr": -0.59, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q159_riskoff_destination", "label": "d0.5", "cagr": 14.76, "mdd": -25.61, "dcagr": -0.27, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q178_bond_trend_destination", "label": "B L126", "cagr": 14.77, "mdd": -25.61, "dcagr": -0.26, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q178_bond_trend_destination", "label": "A L252", "cagr": 14.78, "mdd": -25.61, "dcagr": -0.25, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q185_gross_cap_gap", "label": "c1.84", "cagr": 14.99, "mdd": -25.61, "dcagr": -0.04, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q149_lb1_risk_mix", "label": "동적", "cagr": 14.19, "mdd": -25.55, "dcagr": -0.98, "dmdd": -0.17, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q163_carry_tilt", "label": "γ0.5", "cagr": 14.54, "mdd": -25.53, "dcagr": -0.49, "dmdd": 0.08, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q143_downside_vol", "label": "W20", "cagr": 12.1, "mdd": -25.51, "dcagr": -3.07, "dmdd": -0.13, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q189_real_activity_gate", "label": "A κ0.30", "cagr": 13.72, "mdd": -25.46, "dcagr": -1.31, "dmdd": 0.15, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q132_lookback_horizon", "label": "C {1,3,6,12}", "cagr": 14.93, "mdd": -25.46, "dcagr": -0.24, "dmdd": -0.08, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q185_gross_cap_gap", "label": "c1.75", "cagr": 14.94, "mdd": -25.42, "dcagr": -0.09, "dmdd": 0.19, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q147_exec_lag", "label": "L=0 LB1", "cagr": 15.17, "mdd": -25.38, "dcagr": 0.0, "dmdd": 0.0, "ok": false, "front": false, "base_cagr": null, "base_mdd": null},
+  {"id": "q149_lb1_risk_mix", "label": "상수 위약", "cagr": 14.54, "mdd": -25.36, "dcagr": -0.63, "dmdd": 0.02, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q190_cot_crowding", "label": "A κ0.50", "cagr": 14.77, "mdd": -25.35, "dcagr": -0.26, "dmdd": 0.26, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q189_real_activity_gate", "label": "B κ0.60", "cagr": 13.53, "mdd": -25.31, "dcagr": -1.5, "dmdd": 0.3, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q153_krw_hedge", "label": "100% 헤지", "cagr": 16.25, "mdd": -25.12, "dcagr": 0.68, "dmdd": -0.25, "ok": false, "front": false, "base_cagr": 15.57, "base_mdd": -24.87},
+  {"id": "q160_daily_loss_cap", "label": "A", "cagr": 14.27, "mdd": -25.05, "dcagr": -0.76, "dmdd": 0.56, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q190_cot_crowding", "label": "B κ1.00", "cagr": 14.66, "mdd": -25.01, "dcagr": -0.37, "dmdd": 0.6, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q144_usd_tilt", "label": "달러 1.5배", "cagr": 14.83, "mdd": -25.0, "dcagr": -0.34, "dmdd": 0.38, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q143_downside_vol", "label": "W60", "cagr": 12.24, "mdd": -24.95, "dcagr": -2.93, "dmdd": 0.43, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q136_score_smoothing", "label": "λ0.50", "cagr": 14.87, "mdd": -24.93, "dcagr": -0.3, "dmdd": 0.45, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q185_gross_cap_gap", "label": "c1.65", "cagr": 14.87, "mdd": -24.76, "dcagr": -0.16, "dmdd": 0.85, "ok": true, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q160_daily_loss_cap", "label": "B", "cagr": 14.74, "mdd": -24.74, "dcagr": -0.29, "dmdd": 0.87, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q132_lookback_horizon", "label": "A {3,12}", "cagr": 15.71, "mdd": -24.73, "dcagr": 0.54, "dmdd": 0.65, "ok": true, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q148_ey_leverage", "label": "B안 1.5배", "cagr": 13.35, "mdd": -24.63, "dcagr": -1.82, "dmdd": 0.75, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q148_ey_leverage", "label": "섭동 1.2배", "cagr": 14.08, "mdd": -24.63, "dcagr": -1.09, "dmdd": 0.75, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q145_stock_overlap", "label": "c0.75", "cagr": 14.12, "mdd": -24.63, "dcagr": -1.05, "dmdd": 0.75, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q145_stock_overlap", "label": "c1.00", "cagr": 15.22, "mdd": -24.63, "dcagr": 0.05, "dmdd": 0.75, "ok": true, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q144_usd_tilt", "label": "달러 2.0배", "cagr": 14.43, "mdd": -24.53, "dcagr": -0.74, "dmdd": 0.85, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q180_real_yield_gate", "label": "A", "cagr": 14.86, "mdd": -24.5, "dcagr": -0.17, "dmdd": 1.11, "ok": true, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q168_style_factor", "label": "w0.10", "cagr": 16.3, "mdd": -24.46, "dcagr": 0.03, "dmdd": 0.44, "ok": false, "front": false, "base_cagr": 16.27, "base_mdd": -24.9},
+  {"id": "q164_speed_split", "label": "지평 분할", "cagr": 14.6, "mdd": -24.33, "dcagr": -0.43, "dmdd": 1.28, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q168_style_factor", "label": "w0.20", "cagr": 16.31, "mdd": -24.04, "dcagr": 0.04, "dmdd": 0.86, "ok": true, "front": true, "base_cagr": 16.27, "base_mdd": -24.9},
+  {"id": "q133_trend_quality_gate", "label": "τ1.5", "cagr": 14.31, "mdd": -23.98, "dcagr": -0.86, "dmdd": 1.4, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q151_intramonth_exit", "label": "월중 이탈", "cagr": 13.57, "mdd": -23.48, "dcagr": -1.46, "dmdd": 2.13, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q180_real_yield_gate", "label": "B", "cagr": 14.74, "mdd": -23.39, "dcagr": -0.29, "dmdd": 2.22, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q158_cadence", "label": "일간", "cagr": 13.44, "mdd": -23.27, "dcagr": -1.59, "dmdd": 2.34, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q158_cadence", "label": "주간", "cagr": 13.92, "mdd": -22.86, "dcagr": -1.11, "dmdd": 2.75, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q181_dual_stress_gate", "label": "A", "cagr": 14.33, "mdd": -22.74, "dcagr": -0.7, "dmdd": 2.87, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q153_krw_hedge", "label": "50% 헤지", "cagr": 16.07, "mdd": -22.5, "dcagr": 0.5, "dmdd": 2.37, "ok": true, "front": true, "base_cagr": 15.57, "base_mdd": -24.87},
+  {"id": "q175_tleg_stop", "label": "D0.15", "cagr": 12.66, "mdd": -22.28, "dcagr": -2.37, "dmdd": 3.33, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q142_tleg_ablation", "label": "SPX 제거", "cagr": 13.67, "mdd": -21.75, "dcagr": -1.5, "dmdd": 3.63, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q133_trend_quality_gate", "label": "τ2.5", "cagr": 13.03, "mdd": -21.55, "dcagr": -2.14, "dmdd": 3.83, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q207_ml_ridge", "label": "a=0.30", "cagr": 15.5, "mdd": -21.39, "dcagr": -0.05, "dmdd": 0.0, "ok": false, "front": true, "base_cagr": 15.55, "base_mdd": -21.39},
+  {"id": "q207_ml_ridge", "label": "a=0.60", "cagr": 15.45, "mdd": -21.38, "dcagr": -0.1, "dmdd": 0.01, "ok": false, "front": true, "base_cagr": 15.55, "base_mdd": -21.39},
+  {"id": "q133_trend_quality_gate", "label": "τ4.0", "cagr": 11.73, "mdd": -21.07, "dcagr": -3.44, "dmdd": 4.31, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q130_signed_tsmom", "label": "부호 양방향", "cagr": 13.48, "mdd": -20.95, "dcagr": -1.69, "dmdd": 4.43, "ok": false, "front": false, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q175_tleg_stop", "label": "D0.08", "cagr": 11.95, "mdd": -20.72, "dcagr": -3.08, "dmdd": 4.89, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q165_seasonal_leverage", "label": "h0.35", "cagr": 12.75, "mdd": -20.66, "dcagr": -2.28, "dmdd": 4.95, "ok": false, "front": false, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q181_dual_stress_gate", "label": "B", "cagr": 14.08, "mdd": -20.05, "dcagr": -0.95, "dmdd": 5.56, "ok": false, "front": true, "base_cagr": 15.03, "base_mdd": -25.61},
+  {"id": "q139_dd_governor", "label": "D0.30", "cagr": 11.89, "mdd": -18.86, "dcagr": -3.28, "dmdd": 6.52, "ok": false, "front": true, "base_cagr": 15.17, "base_mdd": -25.38},
+  {"id": "q139_dd_governor", "label": "D0.20", "cagr": 10.85, "mdd": -17.59, "dcagr": -4.32, "dmdd": 7.79, "ok": false, "front": true, "base_cagr": 15.17, "base_mdd": -25.38}
+];
+
+const CSS = getComputedStyle(document.documentElement);
+const C = {
+  text: CSS.getPropertyValue("--text").trim(),
+  muted: CSS.getPropertyValue("--muted").trim(),
+  border: CSS.getPropertyValue("--border").trim(),
+  accent: CSS.getPropertyValue("--accent").trim(),
+  alt: CSS.getPropertyValue("--alt").trim(),
+  good: CSS.getPropertyValue("--good").trim(),
+};
+const nOk = ROWS.filter(r => r.ok).length;
+const nFr = ROWS.filter(r => r.front).length;
+document.getElementById("kpis").innerHTML = [
+  { v: String(ROWS.length), l: "후보 점", d: "40행의 칸" },
+  { v: String(nFr), l: "프론티어 점", d: "40행 후보만" },
+  { v: String(nOk), l: "문턱 점추정 통과", d: "ΔMDD≥+0.5 · ΔCAGR≥−0.20" },
+  { v: "0", l: "반쪽 CAGR·MDD 기록", d: "반쪽은 ΔCalmar만" },
+  { v: "10", l: "같은 잣대 프론티어", d: "1.64배·5bp 행만" },
+].map(k => `<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div><div class="d">${k.d}</div></div>`).join("");
+
+
+(function draw() {
+  const W = 760, H = 440, PL = 54, PR = 18, PT = 16, PB = 46;
+  const X0 = -42, X1 = -15, Y0 = 10, Y1 = 17.5;
+  const sx = m => PL + ((m - X0) / (X1 - X0)) * (W - PL - PR);
+  const sy = c => PT + (1 - (c - Y0) / (Y1 - Y0)) * (H - PT - PB);
+  const el = document.getElementById("scatter");
+  const p = [];
+  for (let x = -40; x <= -15; x += 5) {
+    p.push(`<line x1="${sx(x)}" y1="${PT}" x2="${sx(x)}" y2="${H - PB}" stroke="${C.border}" stroke-width="1"/>`);
+    p.push(`<text x="${sx(x)}" y="${H - PB + 18}" fill="${C.muted}" font-size="11" text-anchor="middle">${x}</text>`);
+  }
+  for (let y = 10; y <= 17; y += 1) {
+    p.push(`<line x1="${PL}" y1="${sy(y)}" x2="${W - PR}" y2="${sy(y)}" stroke="${C.border}" stroke-width="1"/>`);
+    p.push(`<text x="${PL - 8}" y="${sy(y) + 4}" fill="${C.muted}" font-size="11" text-anchor="end">${y}</text>`);
+  }
+  p.push(`<text x="${(PL + W - PR) / 2}" y="${H - 8}" fill="${C.muted}" font-size="12" text-anchor="middle">MDD % (오른쪽이 낙폭 작음)</text>`);
+  p.push(`<text x="16" y="${(PT + H - PB) / 2}" fill="${C.muted}" font-size="12" text-anchor="middle" transform="rotate(-90 16 ${(PT + H - PB) / 2})">CAGR %</text>`);
+
+  const fr = ROWS.filter(r => r.front).slice().sort((a, b) => a.mdd - b.mdd);
+  p.push(`<polyline points="${fr.map(r => `${sx(r.mdd)},${sy(r.cagr)}`).join(" ")}" fill="none" stroke="${C.alt}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.8"/>`);
+
+  // 점을 먼저 장애물로 등록
+  const placed = [];
+  ROWS.forEach(r => {
+    const cx = sx(r.mdd), cy = sy(r.cagr), rad = r.front ? 8 : (r.ok ? 6.5 : 5.5);
+    placed.push({ x1: cx - rad, x2: cx + rad, y1: cy - rad, y2: cy + rad });
+  });
+  const hit = (b) => placed.some(o => !(b.x2 < o.x1 || b.x1 > o.x2 || b.y2 < o.y1 || b.y1 > o.y2));
+  const tryLab = (cx, cy, txt) => {
+    const w = txt.length * 5.6, h = 12;
+    const dyList = [0, -12, 12, -24, 24];
+    for (const dy of dyList) {
+      for (const side of [1, -1]) {
+        const c = side > 0
+          ? { x1: cx + 10, x2: cx + 10 + w, y1: cy + dy - 7, y2: cy + dy + 5, anchor: "start", dx: 10, dy: dy + 4 }
+          : { x1: cx - 10 - w, x2: cx - 10, y1: cy + dy - 7, y2: cy + dy + 5, anchor: "end", dx: -10, dy: dy + 4 };
+        if (c.x2 > W - PR + 1 || c.x1 < PL - 1 || c.y2 > H - PB - 1 || c.y1 < PT + 1) continue;
+        if (!hit(c)) { placed.push(c); return c; }
+      }
+    }
+    return null;
+  };
+  const labelled = ROWS.filter(r => r.front || r.ok).slice().sort((a, b) => b.cagr - a.cagr);
+  // 일반 점 먼저 그림
+  ROWS.filter(r => !(r.front || r.ok)).forEach(r => {
+    p.push(`<circle cx="${sx(r.mdd)}" cy="${sy(r.cagr)}" r="4.5" fill="${C.accent}" opacity="0.5"/>`);
+  });
+  ROWS.filter(r => r.ok && !r.front).forEach(r => {
+    p.push(`<circle cx="${sx(r.mdd)}" cy="${sy(r.cagr)}" r="6.5" fill="${C.good}" opacity="0.95"/>`);
+  });
+  ROWS.filter(r => r.front).forEach(r => {
+    p.push(`<circle cx="${sx(r.mdd)}" cy="${sy(r.cagr)}" r="8" fill="${C.alt}" opacity="1"/>`);
+  });
+  labelled.forEach(r => {
+    const cx = sx(r.mdd), cy = sy(r.cagr);
+    const txt = r.id.replace(/^q(\d+).*/, "q$1") + " " + r.label;
+    const lab = tryLab(cx, cy, txt);
+    if (lab) p.push(`<text x="${cx + lab.dx}" y="${cy + lab.dy}" fill="${r.front ? C.alt : C.good}" font-size="10.5" text-anchor="${lab.anchor}">${txt}</text>`);
+  });
+  el.innerHTML = p.join("");
+})();
+
+// ---- table
+const TB = document.querySelector("#tbl tbody");
+let sortK = null, asc = true;
+function render() {
+  let rows = ROWS.slice();
+  if (sortK) rows.sort((a, b) => {
+    let x = a[sortK], y = b[sortK];
+    if (typeof x === "string") { x = x + ""; y = y + ""; }
+    if (x === null || x === undefined) return 1;
+    if (y === null || y === undefined) return -1;
+    return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+  });
+  TB.innerHTML = rows.map(r => `
+    <tr class="${r.front ? 'on' : ''}">
+      <td>${r.id}</td>
+      <td>${r.label}</td>
+      <td class="num">${r.cagr.toFixed(2)}</td>
+      <td class="num">${r.mdd.toFixed(2)}</td>
+      <td class="num ${r.dcagr >= 0 ? 'pos' : 'neg'}">${(r.dcagr >= 0 ? '+' : '') + r.dcagr.toFixed(2)}</td>
+      <td class="num ${r.dmdd >= 0 ? 'pos' : 'neg'}">${(r.dmdd >= 0 ? '+' : '') + r.dmdd.toFixed(2)}</td>
+      <td>${r.ok ? '<span class="tag ok">통과</span>' : ''}</td>
+      <td>${r.front ? '<span class="tag fr">프론티어</span>' : ''}</td>
+      <td class="num">${r.base_cagr === null ? '진단' : r.base_cagr.toFixed(2)}</td>
+      <td class="num">${r.base_mdd === null ? '' : r.base_mdd.toFixed(2)}</td>
+    </tr>`).join("");
+}
+document.querySelectorAll("#tbl th").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.k;
+    if (sortK === k) asc = !asc; else { sortK = k; asc = true; }
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
