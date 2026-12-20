@@ -9969,7 +9969,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q243_yield_gate_equity_leg](#q243_yield_gate_equity_leg) | 금리 급등 게이트를 LB1A 주식 다리 축소·단기채 전환으로 적용하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `f6585522` (2026-12-21 05:15) | 완료 (미달, ΔMDD +0.28·ΔCAGR −0.09) | [results.md](experiments/_harness/q243_yield_gate_equity_leg/results.md) |
 | [q244_commodity_surge_gate](#q244_commodity_surge_gate) | 원자재지수(S&P GSCI) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4e4f6ad2` (2026-12-21 05:25) | 완료 (미달, ΔMDD +0.49·ΔCAGR −0.64) | [results.md](experiments/_harness/q244_commodity_surge_gate/results.md) |
 | [q245_eq3t_yield_gate](#q245_eq3t_yield_gate) | 채택된 금리 급등 게이트(q241)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `84bb6a77` (2026-12-21 05:36) | 완료 (채택 κ=0.25, ΔMDD +1.31·ΔCAGR −0.01) | [results.md](experiments/_harness/q245_eq3t_yield_gate/results.md) |
-| [q246_cpi_surprise_gate](#q246_cpi_surprise_gate) | CPI 12개월 상승률의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 05:55) | 진행 중 | TBD |
+| [q246_cpi_surprise_gate](#q246_cpi_surprise_gate) | CPI 12개월 상승률의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `43f69a17` (2026-12-21 05:55) | 완료 (미달, ΔMDD +0.08·ΔCAGR +0.08) | [results.md](experiments/_harness/q246_cpi_surprise_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13085,5 +13085,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (커밋 후 채움)
-- 결과: (실행 후 채움)
+- 사전등록 커밋: `43f69a17`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.63/−21.31/0.734(ΔCAGR +0.08, ΔMDD +0.08, H1 −0.09/+0.00, H2 +0.25/+3.07, 통과), κ=0.50 15.71/−21.31/0.737(ΔCAGR +0.16, ΔMDD +0.08, H1 −0.18/+0.00, H2 +0.50/+3.35, 통과). ΔMDD +0.08%p가 문턱 +0.5%p에 못 미쳤다. 5bp 15.63/−21.31·15.71/−21.31, 회전 연 0.04·0.09. f 일별 평균 0.061·f>0 20.0%·최대 0.943·에피소드 8개, 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.815·2024-08-05 f 0.000. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 인플레이션 가속 게이트 축 접음. 사전등록 `43f69a17` 결과 experiments/_harness/q246_cpi_surprise_gate
