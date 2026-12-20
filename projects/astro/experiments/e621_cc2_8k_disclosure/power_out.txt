@@ -1,0 +1,12 @@
+{
+ "experiment": "e621_cc2_8k_disclosure",
+ "rows": 5505,
+ "dates": [
+  "2005-01-03",
+  "2026-11-18"
+ ],
+ "se_boot400": 15.0029,
+ "mde": 42.008,
+ "delta": 45.0,
+ "feasible": true
+}
