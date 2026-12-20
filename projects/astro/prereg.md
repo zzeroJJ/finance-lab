@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e631_a9_union8_etf_did](#e631_a9_union8_etf_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄 붕괴 DiD가 미국 상장 국가 ETF 20종 패널에서도 재현되는가 | `PENDING` (2026-12-21 08:24) | 진행 중 | TBD |
+| [e631_a9_union8_etf_did](#e631_a9_union8_etf_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄 붕괴 DiD가 미국 상장 국가 ETF 20종 패널에서도 재현되는가 | `8af2822b` (2026-12-21 08:24) | 완료 (규칙 2: f −15.3008, MDE 17.6160 ≤ δ\* 18.00, p .0120) | [results.md](experiments/e631_a9_union8_etf_did/results.md) |
 | [e630_tom_etf_did](#e630_tom_etf_did) | A9 TOM 마스크: TOM 프리미엄의 2013년 이후 붕괴가 미국 상장 국가 ETF 20종 패널에서도 재현되는가 | `cb74a785` (2026-12-21 08:10) | 완료 (규칙 1: f −27.0333, MDE 17.1863 ≤ δ\* 18.00, p .0005) | [results.md](experiments/e630_tom_etf_did/results.md) |
 | [e629_ew_country_a9_premium](#e629_ew_country_a9_premium) | A9 9마스크 합집합 프리미엄을 미국 상장 국가 ETF 20종 패널에서 처음 잰다 | `e70858d1` (2026-12-21 08:04) | 완료 (규칙 1: f +18.8788, MDE 7.4543 ≤ δ\* 8.00, p .0005) | [results.md](experiments/e629_ew_country_a9_premium/results.md) |
 | [e628_a9_union9_did](#e628_a9_union9_did) | A9 9마스크 합집합: TOM을 포함한 합집합의 2013년 이후 프리미엄 붕괴 DiD | `e2c2e2ce` (2026-12-21 07:52) | 완료 (규칙 1: f −16.9856, MDE 9.4740 ≤ δ\* 10.00, p .0005) | [results.md](experiments/e628_a9_union9_did/results.md) |
@@ -20842,3 +20842,9 @@ e627은 1990~2026 16시장 패널에서 TOM을 뺀 A9 8마스크 합집합의 20
 `projects/astro/experiments/e631_a9_union8_etf_did/{results.md, result.json, power_out.txt, main_out.txt, sens_out.txt, selftest_out.txt}`
 
 ### 9. 실행 기록
+- 사전등록 커밋: `8af2822b` (2026-12-21 08:24 KST, 결과 계산 전 푸시)
+- `code_commit`: `8af2822b`
+- `data_hashes` (`manifest.yaml`과 일치): `ew_etf_bundle_1d_20261113` `110a927a…`, `sp500_yahoo_1d_20261022` `f682bf06…`
+- 시드 확인(사전등록과 양방향 일치): 631001
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
+- 판정: **규칙 2 — 잠근 18.00 문턱 안 차이**. f −15.3008bp/일, SE 6.2914, MDE 17.6160 ≤ δ* 18.00, p .0120, 95% [−27.5609,−2.9914], 반쪽 −18.9943/−12.1021, pre +30.9733→post +15.6725, 시장별 20/20 음수, 블록 63·126 p .0210·.0270, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
