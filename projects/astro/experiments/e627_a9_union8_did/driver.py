@@ -172,14 +172,15 @@ def main(mode="main"):
 
 def selftest():
     rng = np.random.default_rng(7)
-    n = 2400
-    P = pd.DataFrame({"date": np.repeat(pd.date_range("2000-01-01", periods=n // 4).values, 4),
-                      "market": np.tile(["a", "b", "c", "d"], n // 4),
+    days = pd.date_range("2000-01-01", periods=6000).values
+    n = 6000 * 4
+    P = pd.DataFrame({"date": np.repeat(days, 4),
+                      "market": np.tile(["a", "b", "c", "d"], 6000),
                       "u8": rng.random(n) < 0.25,
                       "y": rng.normal(0, 10, n)})
-    P["y"] = P["y"] + np.where(P["u8"], 0.0, 0.0)
-    P.loc[P["u8"] & (P["date"] >= np.datetime64("2013-01-01")), "y"] -= 8.0
-    P["post"] = P["date"] >= np.datetime64("2013-01-01")
+    post = P["date"] >= np.datetime64("2013-01-01")
+    P.loc[P["u8"] & post, "y"] -= 8.0 + 0.5
+    P["post"] = post
     f, _, _ = f_stat(P)
     print(json.dumps({"selftest_f": round(f, 4), "ok": bool(f < 0)}))
 
