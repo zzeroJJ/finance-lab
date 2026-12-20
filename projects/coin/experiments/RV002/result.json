@@ -1,8 +1,8 @@
 {
  "experiment": "RV002",
  "kind": "전향 확인(D-0085, 표본 밖)",
- "run_kst": "2026-12-20 23:09 KST",
- "repo_head": "9d66db84b3ac3e6bd79a961532bf0d59d11c3866",
+ "run_kst": "2026-12-20 23:23 KST",
+ "repo_head": "584f652e5ad747e0e0bdc6076667c51b1921a3e5",
  "prereg_commit": "9d66db84",
  "confirmation_start": "2026-12-21",
  "family": [

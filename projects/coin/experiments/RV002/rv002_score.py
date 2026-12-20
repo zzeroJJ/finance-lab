@@ -167,27 +167,38 @@ def band_len(n):
 
 
 def gate_a(r):
-    """RV001 관문 A와 같은 식(D-0048 지속성 규칙). 보고용."""
+    """RV001 관문 A와 같은 식(D-0048 지속성 규칙). 보고용.
+
+    수익이 전부 0이면(전략이 장 밖) 표준편차가 0이라 SE·MDE가 정의되지 않는다 → nan.
+    """
     r = pd.Series(r).astype(float)
     n = len(r)
-    r1d = float(r.autocorr(1))
-    L = band_len(n)
-    se_iid_d = float(r.std() / np.sqrt(n))
-    se_hac_d = nw_se(r.values, L)
+    sd = float(r.std()) if n > 1 else float("nan")
     mon = ((1.0 + r).resample("ME").prod() - 1.0).dropna()
+    if not np.isfinite(sd) or sd <= 0:
+        return dict(primary="n/a", rho1_daily=float("nan"), hac_ratio_daily=float("nan"),
+                    rho1_monthly=float("nan"), n_days=int(n), n_months=int(len(mon)),
+                    se_ann=float("nan"), se_iid_d=float("nan"), se_hac_d=float("nan"),
+                    std_daily=sd, mde=float("nan"))
+    r1d = float(r.autocorr(1)) if n > 2 else float("nan")
+    L = band_len(n)
+    se_iid_d = float(sd / np.sqrt(n))
+    se_hac_d = nw_se(r.values, L)
     r1m = float(mon.autocorr(1)) if len(mon) > 2 else float("nan")
     Lm = band_len(len(mon))
-    se_iid_m = float(mon.std() / np.sqrt(len(mon))) if len(mon) > 1 else float("nan")
     se_hac_m = nw_se(mon.values, Lm) if len(mon) > 1 else float("nan")
     persistent = bool((r1d > 0.2) or (se_hac_d / se_iid_d > 1.2))
-    if persistent:
-        mde = float(2.8 * se_hac_m * np.sqrt(12) / mon.std())
+    if persistent and len(mon) > 1 and mon.std() > 0:
+        se_ann = float(se_hac_m * np.sqrt(12) / mon.std())
         primary = "monthly"
     else:
-        mde = float(2.8 * se_hac_d * np.sqrt(A) / r.std())
+        se_ann = float(se_hac_d * np.sqrt(A) / sd)
         primary = "daily"
+    mde = float(2.8 * se_ann) if np.isfinite(se_ann) else float("nan")
     return dict(primary=primary, rho1_daily=r1d, hac_ratio_daily=float(se_hac_d / se_iid_d),
-                rho1_monthly=r1m, n_months=int(len(mon)), mde=mde)
+                rho1_monthly=r1m, n_days=int(n), n_months=int(len(mon)),
+                se_ann=se_ann, se_iid_d=se_iid_d, se_hac_d=se_hac_d,
+                std_daily=sd, mde=mde)
 
 
 def evaluate_window(series, btc, lo, hi):
@@ -206,6 +217,9 @@ def evaluate_window(series, btc, lo, hi):
                        strategy=ms, benchmark=mb, f_dcalmar=f, p_by_seed=p_by, p_main=p_main,
                        mdd_ratio=float(ms["mdd"] / mb["mdd"]) if mb["mdd"] < 0 else float("nan"),
                        cagr_ratio=float(ms["cagr"] / mb["cagr"]) if mb["cagr"] > 0 else None,
+                       mde_rec=gate_a(r),
+                       n_flat_days=int((r == 0).sum()),
+                       n_trailing_flat=int(len(r) - (np.flatnonzero(r.values != 0)[-1] + 1)) if len(r) and (r.values != 0).any() else int(len(r)),
                        gates=dict(sign_positive=bool(f > 0),
                                   mdd_le_70pct=bool(abs(ms["mdd"]) <= 0.70 * abs(mb["mdd"])),
                                   cagr_ge_60pct=bool(ms["cagr"] >= 0.60 * mb["cagr"] if mb["cagr"] > 0 else ms["cagr"] >= mb["cagr"])))
@@ -299,6 +313,11 @@ def main():
         print(f"판정일 {jd}: " + ", ".join(f"{nm} {j[nm]['verdict']}" for nm in FAMILY))
 
 
+def _fmt(v):
+    v = float(v)
+    return "nan" if not np.isfinite(v) else f"{v:.3f}"
+
+
 def _write(out, series, btc, n_fwd):
     with open(HERE / "result.json", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False, default=float)
@@ -318,28 +337,44 @@ def _write(out, series, btc, n_fwd):
     L.append(f"- 실행 {out['run_kst']} / 저장소 head `{out.get('repo_head')}` / 사전등록 커밋 `{out['prereg_commit']}`")
     L.append(f"- 확인 구간 시작 {out['confirmation_start']} / 자료 끝 {out['data_end']['BTC']} / 확인 구간 {out['n_forward_days']}일")
     L.append("- 판정일: 1차 2028-12-20, 2차 2029-12-20 (창 α .025, 가족 3계열 Holm). 판정일 전 숫자는 서술용이다.")
+    L.append("- 판정 창 MDE는 기록용이다(잠근 판정 규칙에 넣지 않았다). Finance-lab-Manager 요청 2026-12-20.")
     L.append("")
     if out.get("descriptive"):
         d = out["descriptive"]
         b0 = d["R0131"]["benchmark"]
         L.append(f"## 서술 채점 ({d['R0131']['window'][0]}~{d['R0131']['window'][1]}, {d['R0131']['n']}일)")
         L.append("")
-        L.append("| 계열 | CAGR | MDD | Calmar | f(ΔCalmar) | p_main | Holm | MDD비 | CAGR비 | 판정(잠금 전) |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        L.append("| 계열 | CAGR | MDD | Calmar | f(ΔCalmar) | p_main | Holm | MDD비 | CAGR비 | MDE(기록) | 판정(잠금 전) |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for nm in FAMILY:
             x = d[nm]
             L.append(f"| {nm} | {x['strategy']['cagr']*100:.2f}% | {x['strategy']['mdd']*100:.2f}% | "
                      f"{x['strategy']['calmar']:.3f} | {x['f_dcalmar']:+.3f} | {x['p_main']:.3f} | {x['holm']:.3f} | "
                      f"{x['mdd_ratio']*100:.1f}% | " +
                      (f"{x['cagr_ratio']*100:.1f}% | " if x['cagr_ratio'] is not None else "n/a | ") +
-                     f"{x['verdict']} |")
-        L.append(f"| BTC 바이앤홀드 | {b0['cagr']*100:.2f}% | {b0['mdd']*100:.2f}% | {b0['calmar']:.3f} | - | - | - | - | - | 벤치 |")
+                     f"{_fmt(x['mde_rec']['mde'])} | {x['verdict']} |")
+        L.append(f"| BTC 바이앤홀드 | {b0['cagr']*100:.2f}% | {b0['mdd']*100:.2f}% | {b0['calmar']:.3f} | - | - | - | - | - | - | 벤치 |")
+        L.append("")
+        flat_note = [f"{nm} 끝 {d[nm]['n_trailing_flat']}일 연속 수익 0(창 안 {d[nm]['n_flat_days']}일)"
+                     for nm in FAMILY if d[nm]["n_trailing_flat"] > 0]
+        if flat_note:
+            L.append("- 무거래 기록: " + ", ".join(flat_note) + ". 수익이 전부 0인 구간은 표준편차 0이라 Calmar·MDE가 정의되지 않는다(nan). 판정 규칙은 바꾸지 않았다.")
+            L.append("")
+        L.append("## 판정 창 자체 MDE (기록용, 판정에 쓰지 않음)")
+        L.append("")
+        L.append("D-0048 지속성 규칙(RV001 관문 A와 같은 식). MDE = 2.8·SE, SE는 연율 샤프 단위(주 통계량 기준). 판정에는 쓰지 않는다.")
+        L.append("")
+        L.append("| 계열 | n일 | 개월 | 주 통계량 | SE | MDE | δ* |")
+        L.append("|---|---|---|---|---|---|---|")
+        for nm in FAMILY:
+            g = d[nm]["mde_rec"]
+            L.append(f"| {nm} | {g['n_days']} | {g['n_months']} | {g['primary']} | {_fmt(g['se_ann'])} | {_fmt(g['mde'])} | 1.5 |")
         L.append("")
     if out.get("judgments"):
         L.append("## 잠근 판정일 결과")
         L.append("")
         for jd, j in out["judgments"].items():
-            L.append(f"- {jd}: " + ", ".join(f"{nm} {j[nm]['verdict']}(f {j[nm]['f_dcalmar']:+.3f}, p {j[nm]['p_main']:.3f}, Holm {j[nm]['holm']:.3f})" for nm in FAMILY))
+            L.append(f"- {jd}: " + ", ".join(f"{nm} {j[nm]['verdict']}(f {j[nm]['f_dcalmar']:+.3f}, p {j[nm]['p_main']:.3f}, Holm {j[nm]['holm']:.3f}, MDE {_fmt(j[nm]['mde_rec']['mde'])})" for nm in FAMILY))
         L.append("")
     if out.get("expanded_primary_report"):
         L.append("## 확장 주 표본(2023-01-01~자료 끝) 보고용")
@@ -354,6 +389,10 @@ def _write(out, series, btc, n_fwd):
         L.append("## 서술 채점")
         L.append("")
         L.append(f"- {out.get('status', '자료 없음')}")
+        L.append("")
+        L.append("## 판정 창 자체 MDE (기록용, 판정에 쓰지 않음)")
+        L.append("")
+        L.append(f"- 확인 구간 {out.get('n_forward_days', 0)}일, MDE 계산 불가(자료 없음). 자료가 쌓이면 매월 n일·SE·MDE(2.8·SE)를 적는다.")
         L.append("")
     (HERE / "scorecard.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
