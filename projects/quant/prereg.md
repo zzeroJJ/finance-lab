@@ -9978,7 +9978,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q252_bis_credit_gap_gate](#q252_bis_credit_gap_gate) | 미국 민간신용/GDP 갭(BIS, 한쪽 HP λ=400,000)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `670adb7e` (2026-12-21 06:50) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −1.09/−2.21) | [results.md](experiments/_harness/q252_bis_credit_gap_gate/results.md) |
 | [q253_consumer_sentiment_gate](#q253_consumer_sentiment_gate) | 미시간대 소비자심리지수(UMCSENT) 12개월 악화의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b2f44ffe` (2026-12-21 07:10) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.72/−1.45) | [results.md](experiments/_harness/q253_consumer_sentiment_gate/results.md) |
 | [q254_excess_bond_premium_gate](#q254_excess_bond_premium_gate) | 연준 초과채권프리미엄(EBP) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `13e430fc` (2026-12-21 07:05) | 완료 (미달, ΔMDD −0.03/−0.07·ΔCAGR −0.47/−0.95) | [results.md](experiments/_harness/q254_excess_bond_premium_gate/results.md) |
-| [q255_fed_balance_gate](#q255_fed_balance_gate) | 연준 총자산(WALCL) 13주 축소 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `<sha>` (2026-12-21 07:15) | 진행 중 | TBD |
+| [q255_fed_balance_gate](#q255_fed_balance_gate) | 연준 총자산(WALCL) 13주 축소 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4df80a86` (2026-12-21 07:15) | 완료 (미달, ΔMDD +0.83/+1.67·ΔCAGR −0.37/−0.74) | [results.md](experiments/_harness/q255_fed_balance_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13509,3 +13509,8 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 - 신규 자료 1: FRED WALCL 주간 1,253주를 2026-12-21 수집(`data/raw/walcl_fred_w_20261221.csv`, manifest 미등재). 보드 파일은 등록분이다.
 - 전례: 금리 급등 게이트(q237·q240·q241)는 통과, 신용(q239·q252·q254)·유동성 여건(q212)·심리(q253)·기업이익(q242) 게이트는 미달이었다. 대차대조표 축소는 금리 급등과 기전이 겹칠 수 있으나 신호가 별개라 새 축으로 본다.
 - 사전 확률 0.10. 미달이면 설계를 고치지 않고 축을 접는다. 결과 후에 절을 추가하지 않는다.
+
+### 6. 실행 기록
+
+- 사전등록 커밋: `4df80a86`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.18/−20.56(ΔCAGR −0.37, ΔMDD +0.83, H1 −0.38/+0.11, H2 −0.35/+0.83, 미달), κ=0.50 14.81/−19.72(ΔCAGR −0.74, ΔMDD +1.67, H1 −0.77/+0.22, H2 −0.71/+1.67, 미달). 5bp 15.13/−20.57·14.71/−19.74, 회전 연 0.85·1.69. f 일별 평균 0.148·f>0 67.9%·최대 1.0·에피소드 76개, z 평균 −0.036(최소 −3.496·최대 +13.263). 2015-08-24 z −0.348·f 0.174, 2020-03-23 z +0.261·f 0.000, 2022-10-12 z −0.449·f 0.224, 2024-08-05 z −0.531·f 0.265. 후보 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 1(FRED WALCL 주간 1,253주), 폐기 0건. 연준 대차대조표(WALCL) 게이트 축을 접음. 사전등록 `4df80a86` 결과 experiments/_harness/q255_fed_balance_gate
