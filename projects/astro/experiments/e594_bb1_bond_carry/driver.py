@@ -145,11 +145,11 @@ def main(mode="main"):
                                      "n_top": int((x >= hi).sum()), "n_bottom": int((x <= lo).sum()),
                                      "mean_top_bp": round(float(y[x >= hi].mean()), 2),
                                      "mean_bottom_bp": round(float(y[x <= lo].mean()), 2)}
-        yrs = __import__("pandas").to_datetime(dates).year.to_numpy()
+        yrs = __import__("pandas").to_datetime(dates, unit="D").year.to_numpy()
         for lo_y, hi_y in ((1962, 1979), (1980, 1999), (2000, 2026)):
             m = (yrs >= lo_y) & (yrs <= hi_y)
             out[f"{lo_y}_{hi_y}"] = {"f": round(f_stat(y[m], x[m]), 4)}
-        dt = __import__("pandas").to_datetime(dates)
+        dt = __import__("pandas").to_datetime(dates, unit="D")
         crisis = ((dt >= "1973-01-01") & (dt <= "1974-12-31")) | ((dt >= "2007-10-01") & (dt <= "2009-06-30")) | ((dt >= "2020-02-01") & (dt <= "2020-06-30"))
         cm = ~np.asarray(crisis)
         out["excl_crisis"] = {"f": round(f_stat(y[cm], x[cm]), 4)}

@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e594_bb1_bond_carry](#e594_bb1_bond_carry) | Bb1 전통 캐리: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 미국 10년 국채 합성 수익이 높은가 | `PREREG_SHA` (2026-12-21 01:55) | 진행 중 | TBD |
+| [e594_bb1_bond_carry](#e594_bb1_bond_carry) | Bb1 전통 캐리: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 미국 10년 국채 합성 수익이 높은가 | `8c86d5d4` (2026-12-21 01:55) | 완료 (규칙 2: f +0.9478, MDE 1.3405 ≤ δ\* 1.50, p .0435) | [results](experiments/e594_bb1_bond_carry/results.md) |
 | [e593_ab3_bubble_reversal](#e593_ab3_bubble_reversal) | Ab3 버블 반전 매매: S&P 500이 200일 이동평균보다 더 위로 벗어난 날일수록 다음 21거래일 수익이 낮은가 | `bdd87f0b` (2026-12-21 01:38) | 완료 (규칙 2: f +0.5484, MDE 3.7167 ≤ δ\* 5.00, p .6797) | [results](experiments/e593_ab3_bubble_reversal/results.md) |
 | [e592_ac2_short_pattern](#e592_ac2_short_pattern) | Ac2 단기 트렌드·패턴: S&P 500의 최근 5거래일 누적 수익이 높을수록 다음 날 수익이 높은가 | `79ea4f82` (2026-12-21 01:34) | 완료 (규칙 2: f −4.4229, MDE 12.9762 ≤ δ\* 15.00, p .3353) | [results](experiments/e592_ac2_short_pattern/results.md) |
 | [e591_aa1_ts_momentum](#e591_aa1_ts_momentum) | Aa1 시계열 추세: S&P 500의 과거 12-1개월 수익이 높을수록 다음 21거래일 수익이 높은가 | `6a4ba8ce` (2026-12-21 01:22) | 완료 (규칙 2: f +0.4884, MDE 2.32 ≤ δ\* 2.50, p .5512) | [results](experiments/e591_aa1_ts_momentum/results.md) |
@@ -18233,8 +18233,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PREREG_SHA` (2026-12-21 01:55 KST, 결과 계산 전 푸시)
-- `code_commit`: `PREREG_SHA`
+- 사전등록 커밋: `8c86d5d4` (2026-12-21 01:55 KST, 결과 계산 전 푸시)
+- `code_commit`: `8c86d5d4`
 - `data_hashes`: `fred_dgs10` `33d7069b…`, `dtb3_fred` `d5f77a07…`, `sp500_yahoo_1d_20261022` `f682bf06…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: (실행 후)
+- 판정: **규칙 2 — 차이 없음** f +0.9478bp/일 per 100bp, SE 0.4788, MDE 1.3405 ≤ δ\* 1.50, p .0435, 95% [−0.0231,+1.7990], 반쪽 +1.4569/+0.3499. 사전등록 뒤 코드 수정 1건(민감도 구간 날짜 단위, 주 판정 불변)
