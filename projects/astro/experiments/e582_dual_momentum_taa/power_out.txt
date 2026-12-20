@@ -1,0 +1,15 @@
+{
+ "experiment": "e582_dual_momentum_taa",
+ "stat": "sharpe_diff",
+ "full_rows": 9754,
+ "eval_rows": 9501,
+ "years": 37.7194,
+ "dates": [
+  "1989-02-01",
+  "2026-10-22"
+ ],
+ "first_signal_date": "1989-01-31",
+ "se_boot400": 0.1121,
+ "mde": 0.3138,
+ "delta_placeholder": 0.3
+}
