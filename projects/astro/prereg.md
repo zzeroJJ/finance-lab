@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e579_vix_forward](#e579_vix_forward) | Dc3 VIX 예측: VIX 상위 20% 날 다음 21거래일 수익이 하위 20%보다 높은가 | `c24772de` (2026-12-20 23:28) | 진행 중 | - |
+| [e579_vix_forward](#e579_vix_forward) | Dc3 VIX 예측: VIX 상위 20% 날 다음 21거래일 수익이 하위 20%보다 높은가 | `c24772de` (2026-12-20 23:28) | 완료 (규칙 2: f +4.6500, MDE 6.7646 ≤ δ\* 7.00, p .0530, 반쪽 +1.6743/+9.8741) | [results.md](experiments/e579_vix_forward/results.md) |
 | [e578_overlay_6040_split](#e578_overlay_6040_split) | 60/40 오버레이를 절단 앞 선택·확인 구간으로 다시 검증(e473 재확인, D-0085) | `74fc41b7` (2026-12-20 22:38) | 완료 (규칙 4 판별 불가: f +1.2252%p, MDE 1.9082 ≤ δ\* 2.00, p_main .0780, 반쪽 +0.7458/+1.7112) | [results.md](experiments/e578_overlay_6040_split/results.md) |
 | [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 완료 (규칙 2 반전 없음: f +1.4880, MDE 4.0617 ≤ δ\* 5.00, p .3093) | [results.md](experiments/e574_st_reversal/results.md) |
 | [e575_cape_fwd](#e575_cape_fwd) | Bc1 버블 탐지: CAPE 5분위와 앞 3·5·10년 실질 수익 | `23f27692` (2026-12-16 23:40) | 검정력 폐기(접음) | - |
@@ -17202,7 +17202,7 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63거래일 
 ### 6. 실행 기록
 
 - 사전등록 커밋: `c24772de` (2026-12-20 23:28 KST, 결과 계산 전 푸시)
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- `code_commit`: `c24772de`
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…` · `cboe_vix_history` `f54fe722…`
+- `env`: Debian trixie, /home/rakazo/venv/bin/python 3.11, numpy 2.4.6, pandas 3.1.1
+- 판정: **규칙 2** f +4.6500bp/일, SE 2.4159, MDE 6.7646 ≤ δ\* 7.00, p .0530, 95% [−0.1249,+9.2291], 반쪽 +1.6743/+9.8741. 상위 156.48 대 하위 58.83bp/21일.
