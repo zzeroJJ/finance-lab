@@ -9947,7 +9947,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q221_breadth_weight](#q221_breadth_weight) | 브레드스 갱신 주기를 주간으로 줄이면(100·200일선) LB1A의 CAGR·MDD가 나아지는가 (N=2) | `e93dc7ea` (2026-12-21 02:1x) | 완료 (미달, ΔCAGR −0.43/−1.33) | [results.md](experiments/_harness/q221_breadth_week/results.md) |
 | [q222_spy_range_gate](#q222_spy_range_gate) | SPY 일중 고가–저가 범위(20거래일 평균) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `e4fd5e1b` (2026-12-21 01:45) | 완료 (미달, ΔMDD +0.09/+0.10) | [results.md](experiments/_harness/q222_spy_range_gate/results.md) |
 | [q223_breadth_band](#q223_breadth_band) | 브레드스 문턱 밴드(중심 0.5)로 q203 A의 C0′를 바꾸면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `9bb9257c` (2026-12-21 01:55) | 완료 (미달, ΔMDD −0.85/−0.26) | [results.md](experiments/_harness/q223_breadth_band/results.md) |
-| [q224_sector_corr_gate](#q224_sector_corr_gate) | 9개 SPDR 섹터 60거래일 평균 쌍별 상관의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | 이 커밋 (2026-12-21 02:05) | 진행 중 | TBD |
+| [q224_sector_corr_gate](#q224_sector_corr_gate) | 9개 SPDR 섹터 60거래일 평균 쌍별 상관의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d15ab77c` (2026-12-21 02:05) | 완료 (미달, ΔMDD +0.41/+0.74) | [results.md](experiments/_harness/q224_sector_corr_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12018,5 +12018,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 격자 두 칸이 같�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (실행 후 기록)
-- 결과: (실행 후 기록)
+- 사전등록 커밋: `d15ab77c`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.00/−20.98/0.667(ΔCAGR −1.55, ΔMDD +0.41, H1 −2.49/+2.38, H2 −0.62/+0.60), κ=0.50 12.44/−20.65/0.603(−3.11, +0.74, H1 −4.98/+4.79, H2 −1.24/+1.20). 5bp 13.96/−21.00·12.36/−20.68, 회전 연 0.75·1.50, ρ 평균 0.576, z 평균 0.079, f 평균 0.246·f>0 59.0%·에피소드 43개, 최대낙폭 구간 2015-04-10~2015-08-25, 자기검정 최대차 0.0. 신규 자료 0, 폐기 0건. 섹터 상관 게이트 축을 접음.
