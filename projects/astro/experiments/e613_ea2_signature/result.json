@@ -1,0 +1,41 @@
+{
+ "experiment": "e613_ea2_signature",
+ "rows": 15766,
+ "f": 0.5522,
+ "se": 0.4387,
+ "mde": 1.2283,
+ "delta": 2.5,
+ "p": 0.20389805097451275,
+ "ci": [
+  -0.3148,
+  1.4213
+ ],
+ "half1": 0.6052,
+ "half2": 0.4484,
+ "n_top20": 3154,
+ "n_bottom20": 3154,
+ "mean_y_top20_bp": 3.35,
+ "mean_y_bottom20_bp": 2.63,
+ "first_signal": "1964-01-31",
+ "last_signal": "2026-09-23",
+ "window_end": "2026-10-22",
+ "bh_price": {
+  "multiple": 101.5966,
+  "cagr_pct": 7.6446,
+  "mdd_pct": -56.7754,
+  "window": [
+   "1964-01-02",
+   "2026-10-22"
+  ]
+ },
+ "bh_total_return": {
+  "multiple": 67.165,
+  "cagr_pct": 11.4561,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-10-22"
+  ]
+ },
+ "verdict": "규칙 2 — 차이 없음"
+}
