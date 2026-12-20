@@ -9950,7 +9950,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q224_sector_corr_gate](#q224_sector_corr_gate) | 9개 SPDR 섹터 60거래일 평균 쌍별 상관의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d15ab77c` (2026-12-21 02:05) | 완료 (미달, ΔMDD +0.41/+0.74) | [results.md](experiments/_harness/q224_sector_corr_gate/results.md) |
 | [q225_breadth_destination](#q225_breadth_destination) | 브레드스로 줄인 C0′ 주식 몫의 도착지를 10년채에서 T-bill로 바꾸면 LB1A의 CAGR·MDD가 나아지는가 (θ 0.00·0.50, N=2) | `d48a4d89` (2026-12-21 02:14) | 완료 (미달, ΔCAGR −0.85/−0.43) | [results.md](experiments/_harness/q225_breadth_destination/results.md) |
 | [q226_bank_standards_gate](#q226_bank_standards_gate) | 은행 대출기준 긴축 강도(SLOOS DRTSCILM 확장창 z)가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `dfb278f8` (2026-12-21 02:25) | 완료 (미달, ΔMDD +0.08, ΔCAGR −0.90/−1.82) | [results.md](experiments/_harness/q226_bank_standards_gate/results.md) |
-| [q227_t_leg_breadth](#q227_t_leg_breadth) | LB1A의 T 다리 SPX 비중도 브레드스 b로 줄이면(κ 0.5·1.0) CAGR·MDD가 나아지는가 (N=2) | (이 커밋, 2026-12-21 02:32) | 진행 중 | TBD |
+| [q227_t_leg_breadth](#q227_t_leg_breadth) | LB1A의 T 다리 SPX 비중도 브레드스 b로 줄이면(κ 0.5·1.0) CAGR·MDD가 나아지는가 (N=2) | `5f3d984c` (2026-12-21 02:32) | 완료 (미달, ΔMDD −0.02/−0.03) | [results.md](experiments/_harness/q227_t_leg_breadth/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12165,5 +12165,6 @@ N=2 (κ=0.50·1.00). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (이 커밋)
+- 사전등록 커밋: `5f3d984c`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.50 15.45/−21.41/0.721(ΔCAGR −0.10, ΔMDD −0.02, H1 −0.10/−0.03, H2 −0.10/−0.02), κ=1.00 15.33/−21.42/0.716(−0.22, −0.03, H1 −0.24/−0.05, H2 −0.20/−0.03). 5bp 감독 연 0.004·0.009%p, k 평균 2.613·2.619(기준 2.600), SPX 계수 평균 0.863·0.726, T 다리 SPX 비중 9.52·8.79%(기준 10.24%). 최대낙폭 구간 2021-11-24~2023-10-30 그대로. 자기검정 κ=0 15.55/−21.39·최대차 9.1e-07. 신규 자료 0, 폐기 0건. T 다리 SPX 브레드스 필터 축을 접음.
 
