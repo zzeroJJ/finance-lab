@@ -1,0 +1,19 @@
+{
+ "selftest_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "all_ok": true,
+ "rows": 24819,
+ "first": "1928-01-03",
+ "last": "2026-10-22",
+ "x_range": [
+  -1.0,
+  1.0
+ ],
+ "toy_df": 0.5
+}
