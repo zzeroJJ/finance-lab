@@ -1,0 +1,13 @@
+{
+ "experiment": "e602_aa2_cross_sectional_momentum",
+ "rows": 26082,
+ "periods": 1242,
+ "dates": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "se_boot400": 0.6124,
+ "mde": 1.7149,
+ "delta": 3.0,
+ "feasible": true
+}

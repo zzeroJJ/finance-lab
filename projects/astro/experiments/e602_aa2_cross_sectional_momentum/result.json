@@ -1,0 +1,41 @@
+{
+ "experiment": "e602_aa2_cross_sectional_momentum",
+ "f_bp_day": 3.4157,
+ "se_boot": 0.6197,
+ "mde": 1.7352,
+ "delta": 3.0,
+ "p_boot": 0.0005,
+ "ci95": [
+  2.1742,
+  4.6355
+ ],
+ "half": {
+  "split": "1977-01-01",
+  "f1": 3.5125,
+  "f2": 3.3111,
+  "n1": 13546,
+  "n2": 12536
+ },
+ "rows": 26082,
+ "periods": 1242,
+ "window": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "first_period_t": "1927-05-05",
+ "last_period_t": "2026-08-26",
+ "rho1": 0.0338,
+ "mean_spread_pct": 0.03416,
+ "avg_q": 8.59,
+ "avg_n": 46.23,
+ "bh_total_return": {
+  "multiple": 67.0276,
+  "cagr_pct": 11.47,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-30"
+  ]
+ },
+ "rule": 1
+}
