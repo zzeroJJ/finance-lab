@@ -1,0 +1,14 @@
+{
+ "direct_f": -1.625,
+ "match": true,
+ "toy_f": 0.895,
+ "toy_delta": 2.52,
+ "toy_expected": 2.52,
+ "rows": 26237,
+ "pre_n": 17996,
+ "post_n": 8241,
+ "first": "1926-11-03",
+ "last": "2026-09-30",
+ "mom_min": -18.53,
+ "mom_max": 7.12
+}

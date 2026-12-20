@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e603_eb3_momentum_decay](#e603_eb3_momentum_decay) | Eb3 재현·감쇠: 모멘텀(UMD) 프리미엄이 1993년 게재 이후 감쇠했는가 | `PENDING` (2026-12-21 03:21) | 진행 중 | TBD |
+| [e603_eb3_momentum_decay](#e603_eb3_momentum_decay) | Eb3 재현·감쇠: 모멘텀(UMD) 프리미엄이 1993년 게재 이후 감쇠했는가 | `79edda6f` (2026-12-21 03:21) | 완료 (검정력 폐기: MDE 9.2398 > δ\* 9.00, f −1.6250, p .6117) | [results](experiments/e603_eb3_momentum_decay/results.md) |
 | [e602_aa2_cross_sectional_momentum](#e602_aa2_cross_sectional_momentum) | Aa2 횡단면·로테이션: 49개 산업의 과거 12-1개월 수익 상위 20%가 하위 20%보다 다음 21거래일 수익이 높은가 | `d4c81deb` (2026-12-21 03:15) | 완료 (규칙 1: f +3.4157, MDE 1.7352 ≤ δ\* 3.00, p .0005) | [results](experiments/e602_aa2_cross_sectional_momentum/results.md) |
 | [e601_ba3_hml_decay](#e601_ba3_hml_decay) | Ba3 감쇠·편향: 밸류 팩터(HML) 프리미엄이 1992년 게재 이후 감쇠했는가 | `29bf4f26` (2026-12-21 03:10) | 완료 (규칙 2: f −2.1619, MDE 7.5029 ≤ δ\* 8.00, p .4083) | [results](experiments/e601_ba3_hml_decay/results.md) |
 | [e600_ba1_value_premium](#e600_ba1_value_premium) | Ba1 핵심 팩터: 밸류 팩터(HML) 프리미엄이 연 +4%p 이상으로 양인가 | `fbb5ba3d` (2026-12-21 02:52) | 완료 (규칙 2: f +3.7744, MDE 3.4158 ≤ δ\* 4.00, p .0035) | [results](experiments/e600_ba1_value_premium/results.md) |
@@ -18854,9 +18854,9 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 pre·post �
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `79edda6f` (2026-12-21 03:21 KST, 결과 계산 전 푸시)
+- `code_commit`: `79edda6f`
 - `data_hashes`: `ff_momentum_daily` `00b9291e…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: PENDING
+- 판정: **검정력 폐기 — 판정 없음** f −1.6250%p/년, SE 3.2999, MDE 9.2398 > δ\* 9.00, p .6117, 95% [−8.1127,+4.7829], 반쪽 +1.3248/−4.9948. 사전등록 뒤 코드 수정 0건
 
