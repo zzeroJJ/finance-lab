@@ -1,0 +1,17 @@
+{
+ "toy_auc_perfect": 1.0,
+ "toy_auc_reversed": 0.0,
+ "direct_f": 0.0879,
+ "auc_minus_half_match": true,
+ "rows": 21803,
+ "first": "1940-01-02",
+ "last": "2026-09-23",
+ "folds": 347,
+ "base_rate_flip": 0.4725,
+ "p_min": 0.2414,
+ "p_max": 0.914,
+ "finite": true,
+ "logit_grad_small_on_500": true,
+ "seed_check": 24568,
+ "selfcheck_repeat_same": true
+}

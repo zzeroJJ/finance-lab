@@ -1,0 +1,68 @@
+{
+ "block21": {
+  "se": 0.0106,
+  "p": 0.001
+ },
+ "block126": {
+  "se": 0.0121,
+  "p": 0.001
+ },
+ "block252": {
+  "se": 0.0123,
+  "p": 0.001
+ },
+ "block63": {
+  "se": 0.0121,
+  "p": 0.001
+ },
+ "yrs_1940_1979": {
+  "f_auc_minus_half": 0.063,
+  "auc": 0.563,
+  "n": 10026,
+  "base_rate": 0.4702
+ },
+ "yrs_1980_1999": {
+  "f_auc_minus_half": 0.1087,
+  "auc": 0.6087,
+  "n": 5056,
+  "base_rate": 0.4893
+ },
+ "yrs_2000_2026": {
+  "f_auc_minus_half": 0.1238,
+  "auc": 0.6238,
+  "n": 6721,
+  "base_rate": 0.4633
+ },
+ "top20_vs_bottom20_flip_rate": {
+  "top_auc_quintile_flip_rate": 0.62,
+  "bottom_auc_quintile_flip_rate": 0.3919,
+  "n_top": 4361,
+  "n_bottom": 4361,
+  "mean_prob_top": 0.5394,
+  "mean_prob_bottom": 0.4102
+ },
+ "variant_3feat": {
+  "f_auc_minus_half": 0.0865,
+  "rows": 21803
+ },
+ "base_rate_flip": 0.4725,
+ "pred_pos_share": 0.1803,
+ "bh_price": {
+  "multiple": 606.7641,
+  "cagr_pct": 7.6801,
+  "mdd_pct": -56.7754,
+  "window": [
+   "1940-01-02",
+   "2026-10-22"
+  ]
+ },
+ "bh_total_return": {
+  "multiple": 67.165,
+  "cagr_pct": 11.4561,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-10-22"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "experiment": "e614_ea3_turning_point",
+ "rows": 21803,
+ "f": 0.0879,
+ "auc": 0.5879,
+ "se": 0.0114,
+ "mde": 0.0318,
+ "delta": 0.05,
+ "p": 0.0004997501249375312,
+ "ci": [
+  0.0659,
+  0.1097
+ ],
+ "half1_f": 0.0638,
+ "half2_f": 0.1187,
+ "half1_auc": 0.5638,
+ "half2_auc": 0.6187,
+ "dates": [
+  "1940-01-02",
+  "2026-09-23"
+ ],
+ "folds": 347,
+ "base_rate_flip": 0.4725,
+ "top20_flip_rate": 0.62,
+ "bottom20_flip_rate": 0.3919,
+ "mean_prob_top20": 0.5394,
+ "mean_prob_bottom20": 0.4102,
+ "bh_price": {
+  "multiple": 606.7641,
+  "cagr_pct": 7.6801,
+  "mdd_pct": -56.7754,
+  "window": [
+   "1940-01-02",
+   "2026-10-22"
+  ]
+ },
+ "bh_total_return": {
+  "multiple": 67.165,
+  "cagr_pct": 11.4561,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-10-22"
+  ]
+ }
+}
