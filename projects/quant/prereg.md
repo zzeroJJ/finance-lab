@@ -9932,7 +9932,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q206_breadth_check](#q206_breadth_check) | 브레드스 q203 A가 반쪽 CAGR·MDD와 5bp 비용 뒤에도 통과하는가 (N=1) | `53f9df4` (2026-12-20 01:0x) | 완료 (미달, 5bp ΔCAGR −0.22) | [results.md](experiments/_harness/q206_breadth_check/results.md) |
 | [q207_ml_ridge](#q207_ml_ridge) | 5개 시장 입력 릿지 예측으로 C0 주식 몫을 깎으면 LB1A의 CAGR·MDD가 나아지는가 (N=2) | `1ebc78f` (2026-12-20 22:0x) | 완료 (미달, ΔMDD 0.00) | [results.md](experiments/_harness/q207_ml_ridge/results.md) |
 | [q208_sector_pairs](#q208_sector_pairs) | 섹터 ETF 페어 3쌍 60일 스프레드 평균회귀 롱숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `14a9e7c` (2026-12-20 23:3x) | 진행 중 | [results.md](experiments/_harness/q208_sector_pairs/results.md) |
-| [q209_eq3t_breadth](#q209_eq3t_breadth) | EQ3T의 C0 다리에 브레드스 필터를 넣은 EQ3T′가 EQ3T보다 CAGR·MDD가 나아지는가 (N=1) | `__H__` (2026-12-20 23:2x) | 진행 중 | [results.md](experiments/_harness/q209_eq3t_breadth/results.md) |
+| [q209_eq3t_breadth](#q209_eq3t_breadth) | EQ3T의 C0 다리에 브레드스 필터를 넣은 EQ3T′가 EQ3T보다 CAGR·MDD가 나아지는가 (N=1) | `c8619fd` (2026-12-20 23:2x) | 완료 (미달, ΔMDD +0.04·ΔCAGR −0.26) | [results.md](experiments/_harness/q209_eq3t_breadth/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11378,4 +11378,5 @@ N=1. 판정 창 2004-01-02~2026-11-30(5,764일). f·wS는 그 이전 자료로 �
 - 사전 확률: q203 A의 LB1 개선(ΔMDD +3.09, ΔCAGR −0.14)이 C0 다리 몫 비율(0.587 대 0.805)만큼 줄어 나타날 것으로 미리 예상한다.
 
 ### 6. 실행 기록
-- 사전등록 커밋: `__H__`.
+- 사전등록 커밋: `c8619fd`.
+- 결과(판정 판, q203 정렬): 13.02/−23.61/0.551(ΔCAGR −0.26, ΔMDD +0.04, H1 −0.18/+0.69 통과, H2 −0.33/+0.04 미달). **미달**. 엔진 정렬 진단 12.64/−25.89(−0.64, −2.24). 자기검정 f≡1 항등 최대차 0.0132 실패(고정가중 차분 드리프트) → 엔진 재구성 9.4e-7. 추가 회전 연 0.316, 5bp 감소 0.21%p. 부수 발견: 보드 LB1A의 f가 하루 앞섬, 엔진 정렬 LB1A 15.21/−23.39(보드 15.55/−21.39).

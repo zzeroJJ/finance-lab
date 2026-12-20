@@ -1,0 +1,112 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "f_mean": 0.755,
+ "wS_mean": 0.946,
+ "checks": {
+  "fixed_c0_recon_maxdiff": 0.02247721709006445,
+  "fixed_ident_eq3t_maxdiff": 0.013194126431867832,
+  "engine_c0_recon_maxdiff": 9.421798421449523e-07
+ },
+ "books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "primary_prereg_q203_alignment": {
+  "base_eq3t": {
+   "cagr": 13.28,
+   "mdd": -23.65,
+   "calmar": 0.561
+  },
+  "cand_eq3t_breadth": {
+   "cagr": 13.02,
+   "mdd": -23.61,
+   "calmar": 0.551,
+   "dcagr": -0.26,
+   "dmdd": 0.04
+  },
+  "halves": {
+   "h1": {
+    "cagr": 15.1,
+    "mdd": -21.88,
+    "dcagr": -0.18,
+    "dmdd": 0.69,
+    "ok": true
+   },
+   "h2": {
+    "cagr": 10.96,
+    "mdd": -23.61,
+    "dcagr": -0.33,
+    "dmdd": 0.04,
+    "ok": false
+   }
+  },
+  "vs_lb1a_dcagr": -2.53,
+  "vs_lb1a_dmdd": -2.22,
+  "pass": false
+ },
+ "diagnostic_engine_alignment": {
+  "cand": {
+   "cagr": 12.64,
+   "mdd": -25.89,
+   "calmar": 0.488,
+   "dcagr": -0.64,
+   "dmdd": -2.24
+  },
+  "halves": {
+   "h1": {
+    "cagr": 15.01,
+    "mdd": -21.84,
+    "dcagr": -0.27,
+    "dmdd": 0.74,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 10.3,
+    "mdd": -25.89,
+    "dcagr": -0.99,
+    "dmdd": -2.24,
+    "ok": false
+   }
+  },
+  "c0p_engine": [
+   12.06,
+   -25.24
+  ],
+  "lb1_implied": [
+   15.69,
+   -24.48
+  ],
+  "lb1a_engine_aligned": [
+   15.21,
+   -23.39
+  ]
+ },
+ "cost5bp_monitor": {
+  "extra_turnover_yr": 0.316,
+  "base_c0_turnover_yr": 1.807,
+  "cagr_drag_pctp": -0.212
+ },
+ "verdict": "미달"
+}
