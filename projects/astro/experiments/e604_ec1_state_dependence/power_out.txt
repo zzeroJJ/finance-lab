@@ -1,0 +1,13 @@
+{
+ "experiment": "e604_ec1_state_dependence",
+ "rows": 762,
+ "dates": [
+  "1963-04-30",
+  "2026-09-30"
+ ],
+ "sd_y": 0.3731,
+ "sd_x": 1.1486,
+ "se_boot400": 0.03482,
+ "mde": 0.0975,
+ "max_stale_dgs10": 4.0
+}
