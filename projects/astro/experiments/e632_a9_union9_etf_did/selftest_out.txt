@@ -1,0 +1,1 @@
+{"selftest_f": -8.2384, "ok": true}
