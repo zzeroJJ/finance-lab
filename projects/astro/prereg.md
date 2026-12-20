@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e628_a9_union9_did](#e628_a9_union9_did) | A9 9마스크 합집합: TOM을 포함한 합집합의 2013년 이후 프리미엄 붕괴 DiD | `PENDING` (2026-12-21 07:52) | 진행 중 | TBD |
+| [e628_a9_union9_did](#e628_a9_union9_did) | A9 9마스크 합집합: TOM을 포함한 합집합의 2013년 이후 프리미엄 붕괴 DiD | `e2c2e2ce` (2026-12-21 07:52) | 완료 (규칙 1: f −16.9856, MDE 9.4740 ≤ δ\* 10.00, p .0005) | [results.md](experiments/e628_a9_union9_did/results.md) |
 | [e627_a9_union8_did](#e627_a9_union8_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄 붕괴 DiD | `5e6699e2` (2026-12-21 07:44) | 완료 (규칙 1: f −12.5861, MDE 9.8399 ≤ δ\* 10.00, p .0015) | [results.md](experiments/e627_a9_union8_did/results.md) |
 | [e626_ac1_gap_reversal_intl](#e626_ac1_gap_reversal_intl) | Ac1 장중·시가종가 두 번째: 비미국 14개 지수에서 개장 갭이 그날 장중에 되돌려지는가 | `353c19c9` (2026-12-21 07:33) | 완료 (규칙 2: f −5.2413, MDE 3.4436 ≤ δ* 10.00, p .0005, 반쪽 −8.0167/−3.8573) | [results](experiments/e626_ac1_gap_reversal_intl/results.md) |
 | [e625_aa2_industry_momentum_alpha](#e625_aa2_industry_momentum_alpha) | Aa2 산업 모멘텀 알파: FF49 산업 12-1개월 상위−하위 스프레드가 4팩터(Mkt-RF·SMB·HML·Mom) 통제 뒤에도 양인가 | `eccf2cb3` (2026-12-21 07:22) | 완료 (규칙 2: f +1.3637, SE 0.4108, MDE 1.1502≤δ* 1.50, p .0020, 반쪽 +2.0375/+0.6456) |
@@ -20617,9 +20617,9 @@ e570은 TOM 한 칸의 2013년 이후 DiD가 −19.22bp/일임을 냈고, e627�
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PENDING` (2026-12-21 07:52 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `e2c2e2ce` (2026-12-21 07:52 KST, 결과 계산 전 푸시)
+- `code_commit`: `e2c2e2ce`
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`, `global_index_bundle_20261022` `5dc8b88a…`
 - 시드 확인(사전등록과 양방향 일치): 628001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: (실행 후)
+- 판정: **규칙 1 — A9 9마스크 합집합도 붕괴**. f −16.9856bp/일, SE 3.3836, MDE 9.4740 ≤ δ* 10.00, p .0005, 95% [−23.1180,−9.8722], 반쪽 −16.8995/−16.7574, pre +17.2076→post +0.2221, 시장별 16/16 음수, 블록 63·126 p .0010·.0010, 창 끝 2026-10-22. PASS 안 염·등급 변경 0·후보 47건.
