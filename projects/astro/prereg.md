@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e596_ca1_curve_slope](#e596_ca1_curve_slope) | Ca1 금리·곡선: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `` (2026-12-21 02:09) | 진행 | |
+| [e596_ca1_curve_slope](#e596_ca1_curve_slope) | Ca1 금리·곡선: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `7f39bc64` (2026-12-21 02:09) | 완료 (규칙 2: f +0.5030, MDE 1.6304 ≤ δ\* 2.00, p .3948) | [results](experiments/e596_ca1_curve_slope/results.md) |
 | [e595_ba2_factor_timing](#e595_ba2_factor_timing) | Ba2 팩터 타이밍·밸류: HML(밸류 팩터)의 과거 12-1개월 수익이 낮을수록 다음 21거래일 HML 수익이 높은가 | `61200055` (2026-12-21 01:58) | 완료 (규칙 2: f +0.5433, MDE 1.4290 ≤ δ\* 1.50, p .2964) | [results](experiments/e595_ba2_factor_timing/results.md) |
 | [e594_bb1_bond_carry](#e594_bb1_bond_carry) | Bb1 전통 캐리: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 미국 10년 국채 합성 수익이 높은가 | `8c86d5d4` (2026-12-21 01:55) | 완료 (규칙 2: f +0.9478, MDE 1.3405 ≤ δ\* 1.50, p .0435) | [results](experiments/e594_bb1_bond_carry/results.md) |
 | [e593_ab3_bubble_reversal](#e593_ab3_bubble_reversal) | Ab3 버블 반전 매매: S&P 500이 200일 이동평균보다 더 위로 벗어난 날일수록 다음 21거래일 수익이 낮은가 | `bdd87f0b` (2026-12-21 01:38) | 완료 (규칙 2: f +0.5484, MDE 3.7167 ≤ δ\* 5.00, p .6797) | [results](experiments/e593_ab3_bubble_reversal/results.md) |
@@ -18370,8 +18370,9 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: (결과 후 채움)
-- `code_commit`: 
-- `data_hashes`: 
+- 사전등록 커밋: `7f39bc64` (2026-12-21 02:09 KST, 결과 계산 전 푸시)
+- `code_commit`: `7f39bc64`
+- `data_hashes`: `fred_dgs10` `33d7069b…`, `dtb3_fred` `d5f77a07…`, `sp500_yahoo_1d_20261022` `f682bf06…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
+- 판정: **규칙 2 — 차이 없음** f +0.5030bp/일 per 100bp, SE 0.5823, MDE 1.6304 ≤ δ\* 2.00, p .3948, 95% [−0.6383,+1.5926], 반쪽 +2.0612/−1.3721. 사전등록 뒤 코드 수정 0건
 
