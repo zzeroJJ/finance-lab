@@ -102,7 +102,8 @@ def main(mode="main"):
             out[f"{lo_y}_{hi_y}"] = {"f": round(f_stat(r[m], x[m]), 4)}
         dt = pd.to_datetime(dates)
         crisis = ((dt >= "1973-01-01") & (dt <= "1974-12-31")) | ((dt >= "2007-10-01") & (dt <= "2009-06-30")) | ((dt >= "2020-02-01") & (dt <= "2020-06-30"))
-        out["excl_crisis"] = {"f": round(f_stat(r[~crisis.to_numpy()], x[~crisis.to_numpy()]), 4)}
+        cm = ~np.asarray(crisis)
+        out["excl_crisis"] = {"f": round(f_stat(r[cm], x[cm]), 4)}
         out["bh_price"] = bh(closes)
         print(json.dumps(out, indent=1, ensure_ascii=False))
         (D / "sens_out.txt").write_text(json.dumps(out, indent=1, ensure_ascii=False))
@@ -110,8 +111,9 @@ def main(mode="main"):
 
     if mode == "selftest":
         f = f_stat(r, x)
-        b = 0.10 * f * H
-        f_direct = 0.10 * b / H
+        xm = x - x.mean(); ym = r - r.mean()
+        b_direct = float((xm * ym).sum()) / float((xm * xm).sum())
+        f_direct = 0.10 * b_direct / H
         rt = r.copy(); rt += 21.0 * x  # adding 21bp per unit depth -> +1.00 per 10%p * 21 / H
         print(json.dumps({"direct_f": round(f, 4), "match": bool(abs(f - f_direct) < 1e-12),
                           "toy_shift_delta_f": round(f_stat(rt, x) - f, 4),

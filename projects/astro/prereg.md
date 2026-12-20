@@ -431,7 +431,7 @@
 
 | 표본 | 검정 | 원본 n | 원본 obs | 원본 p_main | 원본 Holm | 원본 MDE | 원본 등급 |
 |---|---|---|---|---|---|---|---|
-| [e589_aa3_drawdown_rebound](#e589_aa3_drawdown_rebound) | Aa3 전환점·크래시: S&P 500이 52주 고점 대비 더 깊게 빠진 날일수록 다음 21거래일 수익이 높은가 | `PENDING` | 진행 | [results](experiments/e589_aa3_drawdown_rebound/results.md) |
+| [e589_aa3_drawdown_rebound](#e589_aa3_drawdown_rebound) | Aa3 전환점·크래시: S&P 500이 52주 고점 대비 더 깊게 빠진 날일수록 다음 21거래일 수익이 높은가 | `d7723c4a` (2026-12-21 01:08) | 완료 (규칙 2: f −0.6930, MDE 4.1774 ≤ δ\* 5.00, p .6517) | [results](experiments/e589_aa3_drawdown_rebound/results.md) |
 | SP_OOS | A_PRE1 | 711 | +23.952 | .0001 | .0002 | 14.43 | PASS |
 | SP_OOS | A_PRE1_XNY | 575 | +24.433 | .0001 | .0002 | 14.61 | PASS |
 | SP_ALL | A_PRE1 | 941 | +22.854 | .0001 | .0002 | 11.67 | WATCH(강) |
@@ -17887,8 +17887,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63거래일 
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: PENDING (2026-12-21 01:08 KST, 결과 계산 전 푸시)
-- `code_commit`: PENDING
+- 사전등록 커밋: `d7723c4a` (2026-12-21 01:08 KST, 결과 계산 전 푸시)
+- `code_commit`: `d7723c4a`
 - `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: PENDING
+- 판정: **규칙 2 — 차이 없음** f −0.6930bp/일 per 10%p, SE 1.4919, MDE 4.1774 ≤ δ\* 5.00, p .6517, 95% [−3.3951,+2.4726], 반쪽 −1.0305/+0.8034. 사전등록 뒤 코드 수정 2건(sens 위기 제외·자기검정 재계산, 판정 불변)
