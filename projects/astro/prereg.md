@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e611_bb2_oil_roll_yield](#e611_bb2_oil_roll_yield) | Bb2 롤·크러시: 원유(USO)의 63거래일 실현 롤수익(USO−WTI 현물)이 높을수록 다음 21거래일 USO 수익이 높은가 | `TBD` (2026-12-21 04:52) | 진행 중 | TBD |
+| [e611_bb2_oil_roll_yield](#e611_bb2_oil_roll_yield) | Bb2 롤·크러시: 원유(USO)의 63거래일 실현 롤수익(USO−WTI 현물)이 높을수록 다음 21거래일 USO 수익이 높은가 | `5f58ba1d` (2026-12-21 04:52) | 완료 (검정력 폐기: MDE 10.6781 > δ\* 10.50, f −6.3756, 판정 없음) | [results](experiments/e611_bb2_oil_roll_yield/results.md) |
 | [e610_ea1_expanding_forecast](#e610_ea1_expanding_forecast) | Ea1 예측 모형: 기간스프레드와 12개월 모멘텀의 확장창 OLS가 다음 달 S&P 500 수익을 역사적 평균보다 표본 밖에서 예측하는가 | `f62b5c22` (2026-12-21 04:50) | 완료 (규칙 2: f −1.3173, MDE 3.487 ≤ δ\* 3.50, p .2840) | [results](experiments/e610_ea1_expanding_forecast/results.md) |
 | [e609_cd2_weekday_slope](#e609_cd2_weekday_slope) | Cd2 달력·요일: S&P 500 일별 수익이 주중이 진행될수록(월→금) 높은가 | `0969c503` (2026-12-21 04:33) | 완료 (규칙 3: f +2.2636, MDE 1.6111 ≤ δ\* 1.50, p <.0005) | [results](experiments/e609_cd2_weekday_slope/results.md) |
 | [e608_eb2_calendar_mining_split](#e608_eb2_calendar_mining_split) | Eb2 과적합·마이닝: 1928~1976년에서 고른 최고 달력일(월중 날짜) 프리미엄이 1977~2026년에도 남는가 | `2f404780` (2026-12-21 04:24) | 완료 (규칙 2: f −2.9170, MDE 15.2069 ≤ δ\* 18.00, p .5835) | [results](experiments/e608_eb2_calendar_mining_split/results.md) |
@@ -19395,9 +19395,9 @@ p는 63일 블록 부트 2,000회(시드 611001)에서 재뽑은 표본의 기�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `TBD`
-- `code_commit`: `TBD`
+- 사전등록 커밋: `5f58ba1d`
+- `code_commit`: `5f58ba1d` (driver.py·power_out.txt·delta.json 포함)
 - `data_hashes` (`manifest.yaml`과 일치): `uso_yahoo_1d` `c9759b0553ce2032…`, `dcoilwtico_fred_1d_20261113` `2bab6974f96b57b1…`, `sp500_tr_yahoo_1d` `322925bb91cca28b…`
 - 시드 확인(사전등록과 양방향 일치): 611001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, python3, numpy. LLM 없음
-- 판정: TBD
+- 판정: **검정력 폐기 — 판정 없음** (MDE 10.6781 > δ\* 10.50, 접는 범위 발동). f −6.3756bp/일 per 10%p 롤수익, SE 3.8136, p .096, 95% [−15.4228,−0.1746], 반쪽 −14.7003/−5.6849. 사전등록 뒤 코드 수정 0건

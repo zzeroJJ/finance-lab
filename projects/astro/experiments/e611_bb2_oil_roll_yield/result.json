@@ -1,0 +1,125 @@
+{
+  "experiment": "e611_bb2_oil_roll_yield",
+  "project": "astro",
+  "cell": "Bb2",
+  "date": "2026-12-21",
+  "verdict": "검정력 폐기 — 판정 없음 (MDE 10.6781 > δ* 10.50, 접는 범위 발동)",
+  "f": -6.3756,
+  "unit": "bp/일 per 10%p 롤수익",
+  "se": 3.8136,
+  "mde": 10.6781,
+  "delta_star": 10.5,
+  "p": 0.096,
+  "ci95": [
+    -15.4228,
+    -0.1746
+  ],
+  "halves": [
+    -14.7003,
+    -5.6849
+  ],
+  "half_split": "2016-09-07",
+  "rows": 5116,
+  "start": "2006-07-11",
+  "end": "2026-11-11",
+  "window_end": "2026-12-11",
+  "seed": 611001,
+  "block": 63,
+  "B": 2000,
+  "x": {
+    "mean": -0.1966,
+    "min": -12.6557,
+    "max": 4.0605
+  },
+  "y": {
+    "mean": -2.7268,
+    "min": -408.1382,
+    "max": 225.78
+  },
+  "top20": {
+    "n": 1024,
+    "mean": -2.8959
+  },
+  "bottom20": {
+    "n": 1024,
+    "mean": 3.4023
+  },
+  "max_wti_asof_gap_days": 7,
+  "sensitivity": {
+    "block21": {
+      "se": 3.0475,
+      "p": 0.047
+    },
+    "block63": {
+      "se": 3.7752,
+      "p": 0.097
+    },
+    "block126": {
+      "se": 3.5454,
+      "p": 0.079
+    },
+    "block252": {
+      "se": 3.4055,
+      "p": 0.069
+    },
+    "rank_f": -0.002,
+    "z_f_per_sd": -6.895,
+    "2006_2012": {
+      "n": 1631,
+      "f": -12.5597
+    },
+    "2013_2019": {
+      "n": 1762,
+      "f": -13.2166
+    },
+    "2020_2026": {
+      "n": 1723,
+      "f": -5.6122
+    },
+    "ex_crisis_f": -0.7353,
+    "ex_crisis_n": 4804,
+    "lookback21_f": -15.9315,
+    "lookback21_n": 5158,
+    "lookback126_f": -2.9055,
+    "lookback126_n": 5053
+  },
+  "selftest": {
+    "rows": 5116,
+    "first": "2006-07-11",
+    "last": "2026-11-11",
+    "window_end": "2026-12-11",
+    "f_direct": -6.3756,
+    "f_slope": -6.3756,
+    "match": true,
+    "x_min": -12.6557,
+    "x_max": 4.0605,
+    "y_min": -408.1382,
+    "y_max": 225.78,
+    "toy_inject_df": 0.5
+  },
+  "bh_uso": {
+    "multiple": 0.2299,
+    "cagr_pct": -6.9474,
+    "mdd_pct": -98.1869,
+    "window": [
+      "2006-07-11",
+      "2026-12-11"
+    ]
+  },
+  "bh_sp500_tr": {
+    "multiple": 8.173,
+    "cagr_pct": 10.8366,
+    "mdd_pct": -55.2502,
+    "window": [
+      "2006-07-11",
+      "2026-12-11"
+    ]
+  },
+  "data_hashes": {
+    "uso_yahoo_1d": "c9759b0553ce203227228b25718764ba85927569d8d1c1c9443d39b805986b05",
+    "dcoilwtico_fred_1d_20261113": "2bab6974f96b57b1fe1bdfe6fd2edd44ae041dc135060dddc479ef1994a02bc3",
+    "sp500_tr_yahoo_1d": "322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c"
+  },
+  "prereg_commit": "5f58ba1d",
+  "code_commit": "5f58ba1d"
+}

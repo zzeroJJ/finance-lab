@@ -1,0 +1,48 @@
+{
+ "experiment": "e611_bb2_oil_roll_yield",
+ "rows": 5116,
+ "f": -6.3756,
+ "se": 3.8136,
+ "mde": 10.6781,
+ "delta": 10.5,
+ "p": 0.096,
+ "ci": [
+  -15.4228,
+  -0.1746
+ ],
+ "half_split": "2016-09-07",
+ "half1": -14.7003,
+ "half2": -5.6849,
+ "mean_x": -0.1966,
+ "mean_y": -2.7268,
+ "x_min": -12.6557,
+ "x_max": 4.0605,
+ "y_min": -408.1382,
+ "y_max": 225.78,
+ "n_top20": 1024,
+ "mean_top20": -2.8959,
+ "n_bottom20": 1024,
+ "mean_bottom20": 3.4023,
+ "first_signal": "2006-07-11",
+ "last_signal": "2026-11-11",
+ "window_end": "2026-12-11",
+ "max_wti_asof_gap_days": 7,
+ "bh_uso": {
+  "multiple": 0.2299,
+  "cagr_pct": -6.9474,
+  "mdd_pct": -98.1869,
+  "window": [
+   "2006-07-11",
+   "2026-12-11"
+  ]
+ },
+ "bh_sp500_tr": {
+  "multiple": 8.173,
+  "cagr_pct": 10.8366,
+  "mdd_pct": -55.2502,
+  "window": [
+   "2006-07-11",
+   "2026-12-11"
+  ]
+ }
+}
