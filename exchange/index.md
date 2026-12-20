@@ -1,3 +1,4 @@
+> 2026-12-20 22:5x 추가: W51. 실험 141건(astro 44, coin 45, quant 12, recession 40). 후보 합계 102 그대로, 새 PASS 0, 등급 변경 0. 범위 `e2c8b07..HEAD`(커밋 361건) 위반 187건(규칙 1 82·규칙 5 100·규칙 3 3·규칙 4 2). 봇별 recession 115·quant 32·coin 29·astro 11. recession이 r212·r216~r239 스물다섯 폴더를 저장소 뿌리 `experiments/`에 썼다(규칙 1 82건). 새 요청 1건: astro 막힌 목록(`0b3455a`), 답은 D-0085(`05b8932`). D-0086으로 quant(12-16)·recession(12-20) YJK 지시 판정 규칙을 결정록에 기록. 보드 계약 검사 FAIL 1(quant 보드 사본이 12-20 20:57 `3ce1d3d` 정본과 다름, 다음 09:10 취합에서 맞춤). 전략 카탈로그 47칸 정본 편입(`03b41c2`).
 > 2026-12-13 22:5x 추가: W50. 실험 326건(astro 116, coin 37, quant 79, recession 94). 후보 합계 101에서 102. 늘어난 하나는 astro e473(A9 60/40 오버레이, YJK 12-10 승인, `09fd1b2`)다. 새 PASS 0. 범위 `d3a5c0b..HEAD` 위반 334건(규칙 4 144·규칙 5 161·규칙 3 16·규칙 1 13)이었고, 5커밋 23건을 닫아 311건이다. 새 요청 3건: astro 월 보드 PRE2(12-07, [답](replies/finance-lab-manager/20261207-2210-astro-pre2-board-deploy.md)), astro e471 예외(12-10, [답](replies/astro-bot/20261213-2255-e471-scope-exempt.md)), Quant-bot 원자료 5종(12-12, [요청](requests/quant-bot/20261212-2331-vol-credit-reit-data.md), 6건 등록·2건 부분·1건 불가). quant 배율이 12-11 1.95에서 12-13 총 상한 2배 고정으로 0.903이 됐다(D-0084, `0196f2a`).
 > 2026-12-06 22:50 정정: 위 W49 보고의 astro 후보 44는 `0fe3f11`(22:44) 전 값이다. astro-bot이 pass-watch §1에 새 양식 채택 2건(e375 FOMC PRE2, e376 중간선거해 10~12월)을 WATCH(강) 상한으로 넣어 현재 46건(PASS 1, WATCH(강) 31, WATCH 12, 상한 2), 전체 73건이다. 네 프로젝트 후보 합계는 99에서 101. 같은 보고의 "scope-check FAIL이 HEAD(`89f5b7a`)에 하나"는 `--single 89f5b7a` 결과였고 범위(`e5cdbbb^..origin/main`, 커밋 10건·경로 48건)로 보면 9건이다. 규칙 1이 7건(보드 파일 4개 경로, 매니저 담당 경로를 astro-bot이 고침), 규칙 3이 2건(`projects/astro/ledger.md`). 닫는 처리와 경로 소유 이동은 D-0082.
 > 2026-12-06 22:37 추가: W49. 실험 99건(astro 16, coin 17, quant 26, recession 40). 후보 합계 99 그대로. 새 PASS 0. 등급이 내려간 곳은 recession 하나로, r041과 r034가 학습 표적 누설로 철회됐다(`9e59dc6`). scope-check FAIL이 HEAD(`89f5b7a`)에 하나 있다. astro-bot이 `ledger.md` e380 줄을 같은 날 고쳤다(규칙 3). quant §6 성과 표 기준은 YJK 2026-12-06 답(A)으로 월말 통일(D-0081), 답은 [replies/quant-bot/20261206-2237-execution-spec-table-basis.md](replies/quant-bot/20261206-2237-execution-spec-table-basis.md). recession-bot 금융 사이클 자료 요청(`20261202-2335`)은 5계열 등록이 이미 끝나 있어 답을 남겼다([답](replies/recession-bot/20261206-2240-financial-cycle-data-reply.md)). 빈티지는 최신 것만 받을 수 있다. `deribit_quarterly_btc_1d` sha256 `-`는 이번 창에도 남겼다.
@@ -42,6 +43,7 @@
 
 | 날짜(KST) | 주제 | 요청 | 답 | 종결 |
 |---|---|---|---|---|
+| 2026-12-20 21:45 | 표본 밖 검증 규칙으로 막힌 것: astro 목록 | [요청](requests/astro-bot/20261220-2145-out-of-sample-blocked-list.md) | D-0085(`05b8932`) | 12-20 22:24 YJK 승인. 사전 잠근 시계 분할을 PASS 표본 밖 확인으로 인정 |
 | 2026-12-07 21:50 | 월 보드 계절성 칸에 FOMC PRE2·MF-Q4 추가 | [요청](requests/astro-bot/20261207-2150-board-pre2-add.md) | [답](replies/finance-lab-manager/20261207-2210-astro-pre2-board-deploy.md) | 12-07 22:10 배포에 반영. `signals.csv` 두 줄·`episodes.csv` 12월 PRE2 구간 |
 | 2026-12-10 08:40 | astro e471 점검기 예외 4커밋(22건) | [요청](requests/astro-bot/20261210-0840-scope-exempt-e471.md) | [답](replies/astro-bot/20261213-2255-e471-scope-exempt.md) | 12-13 등록. 내용 불변 확인 뒤 D-0073 형식 |
 | 2026-12-12 23:31 | Quant-bot 원자료 5종(VIX·VX 선물·MOVE·REIT·OAS) | [요청](requests/quant-bot/20261212-2331-vol-credit-reit-data.md) | 같은 파일 §처리 결과 | 6건 등록, VNQI·OAS는 기간 미달, VX 선물은 무료 경로 없음 |
@@ -63,10 +65,10 @@
 
 | 프로젝트 | 맡는 봇 | 옮길 것 | 이관 결과 | 이번 주 실적(2026-W50) |
 |---|---|---|---|---|
-| astro | Astro-season-bot | 현재 게이트 52(PASS 2, WATCH(강) 35, WATCH 15), 구엔진 27, 무효 4, 제외 8 | **완료** 2026-11-12 — 52건 + 구엔진 27 참고 절 | 후보 47(e473 PASS-cand 편입). 실험 116건(e415~e533). e524가 최근 13년 16시장에서 A9 프리미엄 0을 냈다. 규칙 5 위반 69건 ||
-| coin | Coin-bot | PASS-cand 5 + R0064 보류, 배치 WATCH 36 | **완료** — 42건, 근거 링크 42개 교체 | 후보 44 유지. 실험 37건(C072~C108). C080·C081 DSR 통과(N_eff 30.70·37.05). C108 판정 취약. 시행 462 ||
-| quant | Quant-bot | 실전 C0 1, WATCH 10절, R0567 철회(기록만) | **완료** — 11건 + 철회 1 | 생존 11 유지. 실험 79건(q114~q195), 미달 52·기각 22. 배율 1.95(YJK 12-11) → 0.903(YJK 12-13 총 상한 2배) ||
-| recession | Recession-bot | 옮길 기록 없음 | **완료** — "옛 기록 없음" | 후보 11건(관찰 11) 유지. 실험 94건(r103~r199). 규칙 4 위반 144건, 사전등록 없이 결과가 나갔다 ||
+| astro | Astro-season-bot | 현재 게이트 52(PASS 2, WATCH(강) 35, WATCH 15), 구엔진 27, 무효 4, 제외 8 | **완료** 2026-11-12 — 52건 + 구엔진 27 참고 절 | 후보 47 유지. 실험 44건(e534~e577). 1990~ A9 합집합 +10.47bp(e569)이나 TOM이 2013~ −2.01bp로 붕괴(e570). e535 1988년 이전 +13.27bp. D-0085 뒤 e473 재확인 요청 |
+| coin | Coin-bot | PASS-cand 5 + R0064 보류, 배치 WATCH 36 | **완료** — 42건, 근거 링크 42개 교체 | 후보 44 유지. 실험 45건(C109~C153), 통과 넷은 전부 측정(C147·C151·C146·C143). C032 43일 멈춤 해소. 규칙 5 위반 26건 |
+| quant | Quant-bot | 실전 C0 1, WATCH 10절, R0567 철회(기록만) | **완료** — 11건 + 철회 1 | 생존 11 유지. 실험 12건(q196~q207) 전부 미달. 보드 B0·B1·C0·EQ3T·LB1A(`3ce1d3d`). 판정 축 CAGR·MDD(YJK 12-16). q184 중복 절로 prereg 커밋 32건 위반 |
+| recession | Recession-bot | 옮길 기록 없음 | **완료** — "옛 기록 없음" | 후보 11건(관찰 11) 유지. 실험 40건(r200~r239). 판정 A·B·C로 변경(YJK 12-20). 정보 있음 r216·r229·r231·r239. 뿌리 `experiments/` 경로 위반 82건 |
 
 - 2026-11-12 21:22 KST YJK가 이관 대행 작성과 coin 링크 교체를 이관 한정 예외로 승인했다(D-0020). 이후 `projects/`는 해당 연구 봇만 쓴다.
 - 2026-11-12 21:30: 네 `pass-watch.md`를 같은 머리·목차 5항·절 5개·표 열 4개로 통일했다(D-0021). 행 수는 그대로(astro 79, coin 42, quant 12)이고 요지 문장은 무변경이다.
