@@ -1,0 +1,38 @@
+{
+ "experiment": "e582_dual_momentum_taa",
+ "stat": "sharpe_diff",
+ "full_rows": 9754,
+ "rows": 9501,
+ "years": 37.7194,
+ "window": [
+  "1989-02-01",
+  "2026-10-22"
+ ],
+ "first_signal_date": "1989-01-31",
+ "f": 0.0552,
+ "se": 0.1089,
+ "mde": 0.305,
+ "delta": 0.4,
+ "p": 0.624,
+ "ci": [
+  -0.1414,
+  0.2769
+ ],
+ "half1": 0.0792,
+ "half2": 0.0347,
+ "sharpe_timing": 0.7547,
+ "sharpe_6040": 0.6994,
+ "cagr_timing": 11.1276,
+ "cagr_6040": 7.6915,
+ "cagr_diff_pp": 3.4361,
+ "mdd_timing": -33.7905,
+ "mdd_6040": -38.5199,
+ "switches": 24,
+ "trail": 252,
+ "cost_bp": 2.0,
+ "equity_day_share": 0.8176,
+ "delta_star": 0.4,
+ "sha_sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "sha_tr": "322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c",
+ "verdict": "규칙 2 — 차이 없음"
+}

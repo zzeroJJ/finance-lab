@@ -1,0 +1,44 @@
+{
+ "selftest": [
+  [
+   "a_toy_always_equity",
+   true
+  ],
+  [
+   "b_toy_always_cash",
+   true
+  ],
+  [
+   "c_rows",
+   9754,
+   9501,
+   253,
+   9501
+  ],
+  [
+   "c_first_eval",
+   "1989-02-01",
+   "first_signal",
+   "1989-01-31"
+  ],
+  [
+   "d_f_diff",
+   0.0
+  ],
+  [
+   "e_no_lookahead_prefix_equal",
+   true
+  ],
+  [
+   "f_switches",
+   0,
+   24
+  ],
+  [
+   "g_weight_values",
+   [
+    1.0
+   ]
+  ]
+ ]
+}

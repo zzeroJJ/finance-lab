@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e582_dual_momentum_taa](#e582_dual_momentum_taa) | Da1 전략·전술 배분: S&P500 12개월 절대 모멘텀 전환이 60/40 월 리밸런싱보다 위험조정 성과가 높은가 | `TBD` (2026-12-20 23:55) | 진행 중 | TBD |
+| [e582_dual_momentum_taa](#e582_dual_momentum_taa) | Da1 전략·전술 배분: S&P500 12개월 절대 모멘텀 전환이 60/40 월 리밸런싱보다 위험조정 성과가 높은가 | `8dfa92c0` (2026-12-20 23:55) | 완료 (규칙 2: f +0.0552, MDE 0.3050 ≤ δ\* 0.40, p .6240, 반쪽 +0.0792/+0.0347) | [results.md](experiments/e582_dual_momentum_taa/results.md) |
 | [e581_ac1_gap_reversal](#e581_ac1_gap_reversal) | Ac1 장중·시가종가: 개장 갭이 그날 장중에 되돌려지는가 | `a53bb46b` (2026-12-20 23:45) | 완료 (규칙 2: f −0.2661, MDE 9.2915 ≤ δ\* 10.00, p .9355, 반쪽 +2.7800/−2.9857) | [results.md](experiments/e581_ac1_gap_reversal/results.md) |
 | [e580_rebalance_freq](#e580_rebalance_freq) | Db1 리밸런싱 빈도: 60/40 매월 말 리밸런싱이 연 1회 리밸런싱보다 연율 CAGR이 높은가 | `9363ee8c` (2026-12-20 23:30) | 완료 (규칙 2: f −0.1416, MDE 0.2386 ≤ δ\* 0.50, p .095, 반쪽 −0.1050/−0.1761) | [results.md](experiments/e580_rebalance_freq/results.md) |
 | [e579_vix_forward](#e579_vix_forward) | Dc3 VIX 예측: VIX 상위 20% 날 다음 21거래일 수익이 하위 20%보다 높은가 | `c24772de` (2026-12-20 23:28) | 완료 (규칙 2: f +4.6500, MDE 6.7646 ≤ δ\* 7.00, p .0530, 반쪽 +1.6743/+9.8741) | [results.md](experiments/e579_vix_forward/results.md) |
@@ -17400,8 +17400,8 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: TBD
-- `code_commit`: TBD
+- 사전등록 커밋: `8dfa92c0` (2026-12-20 23:55 KST, 결과 계산 전 푸시)
+- `code_commit`: `8dfa92c0`
 - `data_hashes`: `sp500_tr_yahoo_1d` `322925bb…` · `sp500_yahoo_1d_20261022` `f682bf06…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python 3.11, numpy 2.4.6
-- 판정: TBD
+- 판정: **규칙 2** f +0.0552, SE 0.1089, MDE 0.3050 ≤ δ\* 0.40, p .6240, 95% [−0.1414,+0.2769], 반쪽 +0.0792/+0.0347. 타이밍 샤프 0.7547·CAGR 11.1276%·MDD −33.79% 대 60/40 0.6994·7.6915%·−38.52%, 전환 24회. 사전등록 뒤 driver.py 수정 0건.
