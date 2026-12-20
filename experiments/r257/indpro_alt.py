@@ -8,6 +8,7 @@ M1 = T+S+C. 확장 창 로지스틱(최소 120개월), f = AUC(M1+F) - AUC(M1)
 판정: A f>0, B 블록(24) 부트스트랩 Holm m=2 p<.025, C 반쪽 둘 다>0, D MDE80은 보고만
 """
 
+import hashlib
 import json
 import os
 import numpy as np
