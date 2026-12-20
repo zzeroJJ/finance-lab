@@ -209,11 +209,16 @@ def main():
         a2 = auc(p2, ye)
         f = a2 - a1
         bseeds = []
-        diffs = np.empty(REPS)
+        dl = []
         for j in range(REPS):
             st = rng.integers(0, n - BLOCK, nb)
             ii = (st[:, None] + np.arange(BLOCK)[None, :]).ravel()
-            diffs[j] = auc(p2[ii], ye[ii]) - auc(p1[ii], ye[ii])
+            a2b = auc(p2[ii], ye[ii]); a1b = auc(p1[ii], ye[ii])
+            if np.isnan(a2b) or np.isnan(a1b):
+                continue  # 양성 0 또는 전부인 재표집은 버림(편차 1건)
+            dl.append(a2b - a1b)
+        diffs = np.array(dl)
+        nboot_valid = len(dl)
         p_boot = float(np.mean(diffs <= 0))
         se = float(np.std(diffs, ddof=1))
         h = n // 2
@@ -223,6 +228,7 @@ def main():
         verdict = "정보 있음" if (A and Bc and Cc) else "미확정" if A else "정보 없음"
         rows.append(dict(row=name, auc_M1=a1, auc_M2=a2, f=f, p_boot=p_boot,
                          holm=min(1.0, 2.0 * p_boot), se_boot=se, mde80=Z80 * se,
+                         n_boot_valid=nboot_valid,
                          half1=half1, half2=half2,
                          flags=dict(A=A, B=Bc, C=Cc, D_report_only=bool(Z80 * se <= DELTA)),
                          verdict=verdict, auc_feature_alone=auc(feat[idx], ye)))
