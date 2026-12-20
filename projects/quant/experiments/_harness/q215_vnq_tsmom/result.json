@@ -1,0 +1,67 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727
+ },
+ "candidate": {
+  "cagr": 14.93,
+  "mdd": -23.96,
+  "calmar": 0.623,
+  "dcagr": -0.62,
+  "dmdd": -2.56,
+  "h1": {
+   "dcagr": 0.14,
+   "dmdd": -1.11,
+   "ok": false
+  },
+  "h2": {
+   "dcagr": -1.36,
+   "dmdd": -2.56,
+   "ok": false
+  }
+ },
+ "vnq_weight": {
+  "mean": 0.062,
+  "max": 0.252,
+  "share_gt0": 0.819
+ },
+ "k_mean_5": 2.6,
+ "k_mean_6": 2.44,
+ "corr_tk5_tk6": 0.938,
+ "selftest_vnq0_maxdiff": 0.0,
+ "diagnostic_vnq_weight_zeroed_after_norm_maxdiff": 0.0066,
+ "cost5bp": {
+  "cagr": 14.87,
+  "mdd": -24.04
+ },
+ "pass": false,
+ "verdict": "미달"
+}
