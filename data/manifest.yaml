@@ -1304,3 +1304,14 @@ datasets:
     frequency: daily
     canonical: true
     notes: "COMEX 구리 선물(HG=F) 일별. 6,607행, 헤더 date,close,adjclose, 빈 칸 0, 날짜 중복 0, 2000-08-30~2026-12-20. adjclose는 close와 같다(차이 0행). 범위 0.6040(2001-11-07)~6.8035(2026-09-09), 최근 2026-12-18 5.3830·2026-12-20 5.4825(일요일 전자장 봉). Yahoo v8 chart period1=946684800&period2=1800000000&interval=1d 응답 6,686개 중 빈 종가 79개 시각을 제외했다. 요청 없이 Quant-bot이 q262 사전등록 전 수집·등록."
+  - id: mortgage30us_fred_w
+    source: "FRED API fred/series/observations series_id=MORTGAGE30US (30-Year Fixed Rate Mortgage Average in the United States, 주간). Quant-bot이 2026-12-21 08:40 KST q263용으로 수집"
+    path: data/raw/mortgage30us_fred_w.csv
+    sha256: "01842ba2e43f9fd8e10d98b818b95d0f0bbab5887a4c60ca696d9a1c038a615e"
+    period_start: 1971-04-02
+    period_end: 2026-12-17
+    timezone: America/New_York
+    unit: percent_annualized
+    frequency: weekly
+    canonical: true
+    notes: "헤더 observation_date,MORTGAGE30US 2열, 데이터행 2,908(1971-04-02~2026-12-17), 빈 값 0, 날짜 중복 0. 값은 연율 퍼센트. 2026-12-17 7.15. 실시간 빈티지가 아니라 2026-12-17 기준 현행치다. 요청 없이 Quant-bot이 q263 사전등록 전 수집·등록했다."
