@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e601_ba3_hml_decay](#e601_ba3_hml_decay) | Ba3 감쇠·편향: 밸류 팩터(HML) 프리미엄이 1992년 게재 이후 감쇠했는가 | `PENDING` (2026-12-21 03:10) | 진행 중 | TBD |
+| [e601_ba3_hml_decay](#e601_ba3_hml_decay) | Ba3 감쇠·편향: 밸류 팩터(HML) 프리미엄이 1992년 게재 이후 감쇠했는가 | `29bf4f26` (2026-12-21 03:10) | 완료 (규칙 2: f −2.1619, MDE 7.5029 ≤ δ\* 8.00, p .4083) | [results](experiments/e601_ba3_hml_decay/results.md) |
 | [e600_ba1_value_premium](#e600_ba1_value_premium) | Ba1 핵심 팩터: 밸류 팩터(HML) 프리미엄이 연 +4%p 이상으로 양인가 | `fbb5ba3d` (2026-12-21 02:52) | 완료 (규칙 2: f +3.7744, MDE 3.4158 ≤ δ\* 4.00, p .0035) | [results](experiments/e600_ba1_value_premium/results.md) |
 | [e599_ca2_credit_spread](#e599_ca2_credit_spread) | Ca2 국면 예측: 기업 신용 스프레드(무디스 Baa−10년 국채)가 넓을수록 다음 21거래일 S&P 500 수익이 낮은가 | `eda67e65` (2026-12-21 02:40) | 완료 (규칙 2: f −0.7615, MDE 5.5202 ≤ δ\* 6.00, p .7041) | [results](experiments/e599_ca2_credit_spread/results.md) |
 | [e597_ca3_oil_shock](#e597_ca3_oil_shock) | Ca3 충격 반응: 지난 21거래일 브렌트유 급등이 클수록 다음 21거래일 S&P 500 수익이 낮은가 | `f965c4dd` (2026-12-21 02:20) | 완료 (규칙 2: f −1.0161, MDE 2.4991 ≤ δ\* 2.50, p .2519) | [results](experiments/e597_ca3_oil_shock/results.md) |
@@ -18716,8 +18716,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 pre·post �
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: PENDING (2026-12-21 03:10 KST, 결과 계산 전 푸시)
-- `code_commit`: PENDING
+- 사전등록 커밋: `29bf4f26` (2026-12-21 03:10 KST, 결과 계산 전 푸시)
+- `code_commit`: `29bf4f26`
 - `data_hashes`: `ff_factors_daily` `3f791050…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f −2.1619%p/년, SE 2.6796, MDE 7.5029 ≤ δ\* 8.00, p .4083, 95% [−7.1648,+3.1951], 반쪽 +1.5517/−6.0310. 사전등록 뒤 코드 수정 0건
