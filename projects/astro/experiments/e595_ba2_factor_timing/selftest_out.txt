@@ -1,0 +1,11 @@
+{
+ "direct_f": 0.5433,
+ "match": true,
+ "toy_shift_delta_f": 1.0,
+ "toy_expected": 1.0,
+ "rows": 26065,
+ "first": "1927-05-05",
+ "last": "2026-08-31",
+ "x_min": -46.6787,
+ "x_max": 54.6407
+}

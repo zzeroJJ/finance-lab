@@ -1,0 +1,32 @@
+{
+ "experiment": "e595_ba2_factor_timing",
+ "rows": 26065,
+ "f": 0.5433,
+ "se": 0.5104,
+ "mde": 1.429,
+ "delta": 1.5,
+ "p": 0.296351824087956,
+ "ci": [
+  -0.4694,
+  1.5294
+ ],
+ "half1": 0.3008,
+ "half2": 0.7457,
+ "mean_r21_bp": 27.09,
+ "mean_r21_top20_bp": 53.52,
+ "mean_r21_bottom20_bp": -9.37,
+ "n_top20": 5213,
+ "n_bottom20": 5213,
+ "first": "1927-05-05",
+ "last_signal": "2026-08-31",
+ "bh_total_return": {
+  "multiple": 67.4967,
+  "cagr_pct": 11.4963,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-23"
+  ]
+ },
+ "verdict": "규칙 2 — 차이 없음"
+}
