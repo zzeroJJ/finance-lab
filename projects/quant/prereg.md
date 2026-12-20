@@ -9976,7 +9976,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q250_breakeven_inflation_gate](#q250_breakeven_inflation_gate) | 10년 기대인플레이션(DGS10−DFII10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `6acb03f9` (2026-12-21 06:25) | 완료 (미달, ΔMDD +0.43/+0.64·ΔCAGR −0.33/−0.67) | [results.md](experiments/_harness/q250_breakeven_inflation_gate/results.md) |
 | [q251_twoyear_yield_decline_gate](#q251_twoyear_yield_decline_gate) | 2년물 국채금리(DGS2) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `ccf8a89d` (2026-12-21 06:35) | 완료 (미달, ΔMDD −0.09/−0.18·ΔCAGR −0.65/−1.31) | [results.md](experiments/_harness/q251_twoyear_yield_decline_gate/results.md) |
 | [q252_bis_credit_gap_gate](#q252_bis_credit_gap_gate) | 미국 민간신용/GDP 갭(BIS, 한쪽 HP λ=400,000)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `670adb7e` (2026-12-21 06:50) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −1.09/−2.21) | [results.md](experiments/_harness/q252_bis_credit_gap_gate/results.md) |
-| [q253_consumer_sentiment_gate](#q253_consumer_sentiment_gate) | 미시간대 소비자심리지수(UMCSENT) 12개월 악화의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 07:10) | 진행 중 |
+| [q253_consumer_sentiment_gate](#q253_consumer_sentiment_gate) | 미시간대 소비자심리지수(UMCSENT) 12개월 악화의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b2f44ffe` (2026-12-21 07:10) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.72/−1.45) | [results.md](experiments/_harness/q253_consumer_sentiment_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13417,4 +13417,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (결과 커밋에서 채움)
+- 사전등록 커밋: `b2f44ffe`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.83/−21.31(ΔCAGR −0.72, ΔMDD +0.08, H1 −0.56/+0.00, H2 −0.87/+3.07, 미달), κ=0.50 14.10/−21.31(ΔCAGR −1.45, ΔMDD +0.08, H1 −1.12/+0.00, H2 −1.77/+3.35, 미달). 5bp 14.82/−21.31·14.07/−21.31, 회전 연 0.27·0.54. f 일별 평균 0.233·f>0 50.6%·최대 1.0·에피소드 27개, x 평균 −0.913(최소 −53.649·최대 +38.922), z 평균 −0.046(최소 −3.907·최대 +2.803). 2015-08-24 z +1.128·f 0.000, 2020-03-23 z +0.684·f 0.000, 2022-10-12 z −1.328·f 0.664, 2024-08-05 z +0.470·f 0.000. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 소비자심리(UMCSENT) 게이트 축을 접음. 사전등록 `b2f44ffe` 결과 experiments/_harness/q253_consumer_sentiment_gate
