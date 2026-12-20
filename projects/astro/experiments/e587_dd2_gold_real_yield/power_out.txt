@@ -1,0 +1,15 @@
+{
+ "experiment": "e587_dd2_gold_real_yield",
+ "rows": 5392,
+ "dates": [
+  "2004-01-02",
+  "2026-02-25"
+ ],
+ "n_top": 1042,
+ "n_bot": 992,
+ "median_date": "2015-01-28",
+ "se_boot400": 5.4886,
+ "mde": 15.3682,
+ "delta": 25.0,
+ "feasible": true
+}
