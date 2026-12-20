@@ -9980,7 +9980,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q254_excess_bond_premium_gate](#q254_excess_bond_premium_gate) | 연준 초과채권프리미엄(EBP) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `13e430fc` (2026-12-21 07:05) | 완료 (미달, ΔMDD −0.03/−0.07·ΔCAGR −0.47/−0.95) | [results.md](experiments/_harness/q254_excess_bond_premium_gate/results.md) |
 | [q255_fed_balance_gate](#q255_fed_balance_gate) | 연준 총자산(WALCL) 13주 축소 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4df80a86` (2026-12-21 07:15) | 완료 (미달, ΔMDD +0.83/+1.67·ΔCAGR −0.37/−0.74) | [results.md](experiments/_harness/q255_fed_balance_gate/results.md) |
 | [q256_stablecoin_supply_gate](#q256_stablecoin_supply_gate) | 스테이블코인 총공급 63일 축소의 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `813a35c3` (2026-12-21 07:28) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.17/−0.34) | [results.md](experiments/_harness/q256_stablecoin_supply_gate/results.md) |
-| [q257_nasdaq_rs_gate](#q257_nasdaq_rs_gate) | 나스닥/SPX 63거래일 상대강도 악화(확장창 z 음)일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | 이 커밋 (2026-12-21 07:32) | 실행 중 | — |
+| [q257_nasdaq_rs_gate](#q257_nasdaq_rs_gate) | 나스닥/SPX 63거래일 상대강도 악화(확장창 z 음)일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `fa9f58c4` (2026-12-21 07:32) | 완료 (미달, ΔMDD +0.19/+0.29·ΔCAGR −0.50/−1.00) | [results.md](experiments/_harness/q257_nasdaq_rs_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13606,4 +13606,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (이 커밋)
+- 사전등록 커밋: `fa9f58c4`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.05/−21.20(ΔCAGR −0.50, ΔMDD +0.19, H1 −0.68/0.00, H2 −0.33/+0.32, 미달), κ=0.50 14.55/−21.10(ΔCAGR −1.00, ΔMDD +0.29, H1 −1.35/0.00, H2 −0.66/+0.61, 미달). 5bp 14.98/−21.23·14.42/−21.10, 회전 연 1.14·2.27. z 평균 +0.039(최소 −2.090), f 일별 평균 0.099·f>0 44.5%·최대 1.0·에피소드 155개. 2015-08-24 z −0.084·f 0.042, 2020-03-23 z +1.648·f 0.000, 2022-10-12 z −0.419·f 0.209, 2024-08-05 z −0.243·f 0.121. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 나스닥/SPX 상대강도 게이트 축을 접음. 사전등록 `fa9f58c4` 결과 experiments/_harness/q257_nasdaq_rs_gate
