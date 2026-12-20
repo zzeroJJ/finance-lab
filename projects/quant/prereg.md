@@ -9941,7 +9941,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q215_vnq_tsmom](#q215_vnq_tsmom) | TSMOM 유니버스에 부동산(REIT, VNQ)을 더하면 LB1A의 CAGR·MDD가 나아지는가 (N=1) | `3349e718` (2026-12-21 00:3x) | 완료 (미달 · ΔCAGR −0.62, ΔMDD −2.56) | [results.md](experiments/_harness/q215_vnq_tsmom/results.md) |
 | [q216_sb_corr_bond_short](#q216_sb_corr_bond_short) | 주식·채권 60일 상관이 양수일 때 장기채 숏 슬리브를 LB1A에 얹으면 CAGR·MDD가 나아지는가 (N=2) | `ec51ce50` (2026-12-21 00:4x) | 완료 (미달 · ΔMDD +0.11/+0.14, ΔCAGR −0.01/−0.03) | [results.md](experiments/_harness/q216_sb_corr_bond_short/results.md) |
 | [q217_brent_shock_gate](#q217_brent_shock_gate) | 브렌트유 63거래일 급등 z가 양일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | (이 커밋, 2026-12-21 01:0x) | 진행 중 | TBD |
-| [q218_daily_breadth_gate](#q218_daily_breadth_gate) | 일별 섹터 브레드스(200일선 위 비율)가 과반 아래일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | (이 커밋, 2026-12-21 01:2x) | 진행 중 | TBD |
+| [q218_daily_breadth_gate](#q218_daily_breadth_gate) | 일별 섹터 브레드스(200일선 위 비율)가 과반 아래일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (N=2) | `7692de45` (2026-12-21 01:2x) | 완료 (미달, ΔCAGR −0.69/−1.39) | [results.md](experiments/_harness/q218_daily_breadth_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -11757,5 +11757,5 @@ N=2 (κ=0.25·0.50). 판정 창 2004-01-02~2026-11-30(5,764일). 섹터 자료�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `7692de45`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.86/−20.09(ΔCAGR −0.69, ΔMDD +1.30), κ=0.50 14.16/−20.23(−1.39, +1.16). 반쪽 κ=0.25 H1 −0.96/0.00·H2 −0.43/+1.64, κ=0.50 −1.93/0.00·−0.86/+3.32로 ΔCAGR 모두 미달. 5bp 14.79/−20.10·14.02/−20.38, 회전 연 1.24·2.48. 신호 b 평균 0.757, f 평균 0.096·f>0 18.1%·최대 1.0·에피소드 106개. 자기검정 f≡0 최대차 0.0. 신규 자료 0, 폐기 0건. 일별 섹터 브레드스 게이트 축 접음.
