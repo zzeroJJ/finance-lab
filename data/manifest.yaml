@@ -1293,3 +1293,14 @@ datasets:
     frequency: daily
     canonical: true
     notes: "헤더 observation_date,DGS1 2열, 데이터행 16,948(1962-01-02~2026-12-17), 빈 값 723행(FRED '.'를 빈칸으로 옮김). 값은 연율 퍼센트. 2026-12-17 끝. e617 Cc3 실험용 10년물-1년물 기간스프레드(DGS10−DGS1) 구성에 쓴다. 실시간 빈티지가 아니라 2026-12-20 기준 현행치."
+  - id: copper_hg_yahoo_1d
+    source: "Yahoo Finance v8 chart HG=F (COMEX Copper Futures 연속 최근월물) 일별 종가·조정종가. Quant-bot이 2026-12-21 08:23 KST q262용으로 수집"
+    path: data/raw/copper_hg_yahoo_1d.csv
+    sha256: "2f4d8cece8d67625c228118e9fb67dac8712c18e404fae97103242cc68c2f69a"
+    period_start: 2000-08-30
+    period_end: 2026-12-20
+    timezone: America/New_York
+    unit: usd_per_pound
+    frequency: daily
+    canonical: true
+    notes: "COMEX 구리 선물(HG=F) 일별. 6,607행, 헤더 date,close,adjclose, 빈 칸 0, 날짜 중복 0, 2000-08-30~2026-12-20. adjclose는 close와 같다(차이 0행). 범위 0.6040(2001-11-07)~6.8035(2026-09-09), 최근 2026-12-18 5.3830·2026-12-20 5.4825(일요일 전자장 봉). Yahoo v8 chart period1=946684800&period2=1800000000&interval=1d 응답 6,686개 중 빈 종가 79개 시각을 제외했다. 요청 없이 Quant-bot이 q262 사전등록 전 수집·등록."
