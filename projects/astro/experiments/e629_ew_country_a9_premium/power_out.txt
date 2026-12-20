@@ -1,0 +1,18 @@
+{
+ "rows": 151058,
+ "markets": 20,
+ "dates": 7714,
+ "mask_rows": 39464,
+ "mask_dates": 2015,
+ "mask_share": 0.2613,
+ "sd_y": 168.8404,
+ "sp_sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "se_iid": 0.9667,
+ "se_boot400": 2.7041,
+ "se_ratio": 2.797,
+ "mde_iid": 2.7067,
+ "mde_boot": 7.5716,
+ "delta_star": 8.0,
+ "feasible": true,
+ "f_hidden": true
+}
