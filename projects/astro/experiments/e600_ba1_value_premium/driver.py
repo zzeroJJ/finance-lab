@@ -110,7 +110,7 @@ def main(mode="main"):
     if mode == "selftest":
         f = f_stat(r)
         f_direct = 252.0 * float(r.sum()) / n
-        rt = r + 1.0  # +1bp/day
+        rt = r + 0.01  # +1bp/day
         out = {"direct_f": round(f, 4), "match": bool(abs(f - f_direct) < 1e-12),
                "toy_shift_delta_f": round(f_stat(rt) - f, 4), "toy_expected": 2.52,
                "rows": n, "first": str(dates[0].astype("datetime64[D]")),

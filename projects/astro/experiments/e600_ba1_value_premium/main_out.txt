@@ -1,0 +1,29 @@
+{
+ "experiment": "e600_ba1_value_premium",
+ "rows": 26338,
+ "f": 3.7744,
+ "se": 1.2199,
+ "mde": 3.4158,
+ "delta": 4.0,
+ "p": 0.0034982508745627187,
+ "ci": [
+  1.4779,
+  6.2125
+ ],
+ "half1": 4.5853,
+ "half2": 2.882,
+ "mean_daily_bp": 1.4978,
+ "positive_share_pct": 50.06,
+ "first": "1926-07-01",
+ "last": "2026-09-30",
+ "bh_total_return": {
+  "multiple": 67.4967,
+  "cagr_pct": 11.4963,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-23"
+  ]
+ },
+ "verdict": "규칙 2 — 차이 없음"
+}

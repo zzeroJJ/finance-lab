@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e600_ba1_value_premium](#e600_ba1_value_premium) | Ba1 핵심 팩터: 밸류 팩터(HML) 프리미엄이 연 +4%p 이상으로 양인가 | `TBD` (2026-12-21 02:55) | 진행 중 | TBD |
+| [e600_ba1_value_premium](#e600_ba1_value_premium) | Ba1 핵심 팩터: 밸류 팩터(HML) 프리미엄이 연 +4%p 이상으로 양인가 | `fbb5ba3d` (2026-12-21 02:52) | 완료 (규칙 2: f +3.7744, MDE 3.4158 ≤ δ\* 4.00, p .0035) | [results](experiments/e600_ba1_value_premium/results.md) |
 | [e599_ca2_credit_spread](#e599_ca2_credit_spread) | Ca2 국면 예측: 기업 신용 스프레드(무디스 Baa−10년 국채)가 넓을수록 다음 21거래일 S&P 500 수익이 낮은가 | `eda67e65` (2026-12-21 02:40) | 완료 (규칙 2: f −0.7615, MDE 5.5202 ≤ δ\* 6.00, p .7041) | [results](experiments/e599_ca2_credit_spread/results.md) |
 | [e597_ca3_oil_shock](#e597_ca3_oil_shock) | Ca3 충격 반응: 지난 21거래일 브렌트유 급등이 클수록 다음 21거래일 S&P 500 수익이 낮은가 | `f965c4dd` (2026-12-21 02:20) | 완료 (규칙 2: f −1.0161, MDE 2.4991 ≤ δ\* 2.50, p .2519) | [results](experiments/e597_ca3_oil_shock/results.md) |
 | [e596_ca1_curve_slope](#e596_ca1_curve_slope) | Ca1 금리·곡선: 기간스프레드(10년물−3개월물)가 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `7f39bc64` (2026-12-21 02:09) | 완료 (규칙 2: f +0.5030, MDE 1.6304 ≤ δ\* 2.00, p .3948) | [results](experiments/e596_ca1_curve_slope/results.md) |
@@ -18645,3 +18645,11 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 63일 블록
 ### 8. 결과 파일
 
 `projects/astro/experiments/e600_ba1_value_premium/{results.md, result.json, power_out.txt, sens_out.txt}`
+
+### 9. 실행 기록
+
+- 사전등록 커밋: `fbb5ba3d` (2026-12-21 02:52 KST, 결과 계산 전 푸시)
+- `code_commit`: `fbb5ba3d`
+- `data_hashes`: `ff_factors_daily` `3f791050…`, `sp500_tr_yahoo_1d` `322925bb…`
+- `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
+- 판정: **규칙 2 — 차이 없음** f +3.7744%p/년, SE 1.2199, MDE 3.4158 ≤ δ\* 4.00, p .0035, 95% [+1.4779,+6.2125], 반쪽 +4.5853/+2.8820. 사전등록 뒤 코드 수정 1건(자기검정 단위, 결과 영향 0)
