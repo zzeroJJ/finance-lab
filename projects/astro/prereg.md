@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e609_cd2_weekday_slope](#e609_cd2_weekday_slope) | Cd2 달력·요일: S&P 500 일별 수익이 주중이 진행될수록(월→금) 높은가 | `PENDING` (2026-12-21 04:33) | 진행 중 | TBD |
+| [e609_cd2_weekday_slope](#e609_cd2_weekday_slope) | Cd2 달력·요일: S&P 500 일별 수익이 주중이 진행될수록(월→금) 높은가 | `0969c503` (2026-12-21 04:33) | 진행 중 | TBD |
 | [e608_eb2_calendar_mining_split](#e608_eb2_calendar_mining_split) | Eb2 과적합·마이닝: 1928~1976년에서 고른 최고 달력일(월중 날짜) 프리미엄이 1977~2026년에도 남는가 | `2f404780` (2026-12-21 04:24) | 완료 (규칙 2: f −2.9170, MDE 15.2069 ≤ δ\* 18.00, p .5835) | [results](experiments/e608_eb2_calendar_mining_split/results.md) |
 | [e607_cc1_policy_tightening](#e607_cc1_policy_tightening) | Cc1 중앙은행: 연방기금 실효금리(DFF) 12개월 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `4cdff7c8` (2026-12-21 04:08) | 완료 (규칙 2: f +1.1962, MDE 2.1106 ≤ δ\* 2.50, p .1175) | [results.md](experiments/e607_cc1_policy_tightening/results.md) |
 | [e606_bc2_skew_crash_risk](#e606_bc2_skew_crash_risk) | Bc2 함정·무력: CBOE SKEW 지수(꼬리 위험 내재 가격)가 높을수록 다음 21거래일 S&P 500 수익이 낮은가 | `1d5b185e` (2026-12-21 03:57) | 완료 (규칙 2: f −0.2732, MDE 1.9978 ≤ δ\* 2.50, p .7305) | [results.md](experiments/e606_bc2_skew_crash_risk/results.md) |
@@ -19257,7 +19257,7 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 24,819일을
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `PENDING`
+- 사전등록 커밋: `0969c503`
 - `code_commit`: `c3dd319d` (driver.py·power_out.txt·delta.json 포함)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06…`
 - 시드 확인(사전등록과 양방향 일치): 609001
