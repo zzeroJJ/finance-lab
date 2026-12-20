@@ -9974,7 +9974,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q248_cape_valuation_gate](#q248_cape_valuation_gate) | Shiller CAPE 밸류에이션 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b235681e` (2026-12-21 06:15) | 완료 (미달, ΔCAGR −2.46/−4.95·ΔMDD +3.51/+7.05) | [results.md](experiments/_harness/q248_cape_valuation_gate/results.md) |
 | [q249_skew_tail_risk_gate](#q249_skew_tail_risk_gate) | CBOE SKEW 꼬리위험 지수의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d862c9c9` (2026-12-21 06:16) | 완료 (미달, ΔCAGR −1.90/−3.86·ΔMDD +2.56/+4.23) | [results.md](experiments/_harness/q249_skew_tail_risk_gate/results.md) |
 | [q250_breakeven_inflation_gate](#q250_breakeven_inflation_gate) | 10년 기대인플레이션(DGS10−DFII10) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `6acb03f9` (2026-12-21 06:25) | 완료 (미달, ΔMDD +0.43/+0.64·ΔCAGR −0.33/−0.67) | [results.md](experiments/_harness/q250_breakeven_inflation_gate/results.md) |
-| [q251_twoyear_yield_decline_gate](#q251_twoyear_yield_decline_gate) | 2년물 국채금리(DGS2) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 06:35) | 진행 중 | TBD |
+| [q251_twoyear_yield_decline_gate](#q251_twoyear_yield_decline_gate) | 2년물 국채금리(DGS2) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `ccf8a89d` (2026-12-21 06:35) | 완료 (미달, ΔMDD −0.09/−0.18·ΔCAGR −0.65/−1.31) | [results.md](experiments/_harness/q251_twoyear_yield_decline_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13322,4 +13322,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (결과 커밋에서 채움)
+- 사전등록 커밋: `ccf8a89d`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.89/−21.48(ΔCAGR −0.65, ΔMDD −0.09, H1 −0.76/+0.09, H2 −0.55/−0.09, 미달), κ=0.50 14.24/−21.58(ΔCAGR −1.31, ΔMDD −0.18, H1 −1.52/+0.17, H2 −1.10/−0.18, 미달). 5bp 14.85/−21.54·14.16/−21.68, 회전 연 0.69·1.39. f 일별 평균 0.110·f>0 44.9%·최대 0.919·에피소드 132개, z 평균 0.012(최소 −5.93·최대 +4.791). 2015-08-24 z −0.011·f 0.006, 2020-03-23 z −1.510·f 0.755, 2022-10-12 z +1.364·f 0.000, 2024-08-05 z −1.071·f 0.535. 후보 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 0, 폐기 0건. 2년물 금리 급락 게이트 축을 접음. 사전등록 `ccf8a89d` 결과 experiments/_harness/q251_twoyear_yield_decline_gate
