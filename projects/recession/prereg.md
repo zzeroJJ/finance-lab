@@ -254,7 +254,7 @@
 | [r245](#r245) | Cb2 대체 지표 첫 시험: 기간스프레드+Sahm+청구 모형에 VIX(R1 수준·R2 12개월 변화)를 더하면 12개월 내 침체 AUC가 오르는가 | `6645eff3` (2026-12-20 23:43) | 완료 (미확정) | [results.md](experiments/r245/results.md) |
 | [r246](#r246) | Cb2 대체 지표 두 번째 시험: 기간스프레드+Sahm+청구 모형에 NFCI(R1 수준·R2 3개월 평균 12개월 차이)를 더하면 12개월 내 침체 AUC가 오르는가 | `17707e8f` (2026-12-20 23:53) | 완료 (정보 있음) | [results.md](experiments/r246/results.md) |
 | [r247](#r247) | Cb2 대체 지표 세 번째 시험: 기간스프레드+Sahm+청구 모형에 CBOE SKEW(R1 수준·R2 3개월 평균 12개월 변화)를 더하면 12개월 내 침체 AUC가 오르는가 | `9bab5e8d` (2026-12-21 00:01) | 완료 (미확정) | [results.md](experiments/r247/results.md) |
-| [r248](#r248) | Cb2 대체 지표 네 번째 시험: 기간스프레드+Sahm+청구 모형에 브렌트유(R1 12개월 변화·R2 3개월 변화)를 더하면 12개월 내 침체 AUC가 오르는가 | `TBD` (2026-12-21 00:15) | 진행 중 | TBD |
+| [r248](#r248) | Cb2 대체 지표 네 번째 시험: 기간스프레드+Sahm+청구 모형에 브렌트유(R1 12개월 변화·R2 3개월 변화)를 더하면 12개월 내 침체 AUC가 오르는가 | `11313cf4` (2026-12-21 00:15) | 완료 (미확정) | [results.md](experiments/r248/results.md) |
 
 ---
 
@@ -8647,9 +8647,9 @@ r218과 다른 점은 두 가지다. 달력이 정정됐고, 팩터 슬리브 �
 - 민감도(판정 밖): 최소 훈련 60/180개월, 브렌트유 특징 단독 AUC, 평가 2010-01~ 구간.
 
 ### 5. 실행 기록 칸
-- 사전등록 커밋: `TBD`
-- `code_commit`: `TBD`
-- `data_hashes`: `brent_fred_1d_20261113.csv` TBD, `fred_dgs10_20261113.csv` bdb529df, `tb3ms_fred.csv` 159ea351, `unrate_fred.csv` 456052c3, `usrec_fred.csv` b03e211a, `icsa_fred.csv` 422e102f (md5sum 앞 8자리)
+- 사전등록 커밋: `11313cf4` (2026-12-21 00:15 KST)
+- `code_commit`: `95a10059`
+- `data_hashes`: `brent_fred_1d_20261113.csv` c6c88070, `fred_dgs10_20261113.csv` bdb529df, `tb3ms_fred.csv` 159ea351, `unrate_fred.csv` 456052c3, `usrec_fred.csv` b03e211a, `icsa_fred.csv` 422e102f (md5sum 앞 8자리)
 - 시드: 248000
 - `env`: Python 3.13.5 (`/usr/bin/python3`), numpy 2.2.4, Linux WSL2
-- 실행: TBD
+- 실행. 창 1988-07~2025-09 447개월, 평가 1998-07~2025-09 327개월(양성 61). AUC M1 0.8847 → R1(12개월 로그 변화) 0.9093 f **+0.0246**(p_boot .1721, Holm .3442, 반쪽 +0.0283/−0.0428, 보고용 MDE80 0.0643), R2(3개월 로그 변화) 0.8956 f **+0.0109**(p_boot .2683, Holm .5365, 반쪽 +0.0060/−0.0023, 보고용 MDE80 0.0261). 판정 `미확정`(두 행 다 A 참, B·C 거짓). 접는 범위 미발동. md5 `c9e46d94`, 편차 1건(부트스트랩 nan 재표집 제외). PASS 안 염(같은 자료 재사용).
