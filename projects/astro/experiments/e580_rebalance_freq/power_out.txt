@@ -1,0 +1,15 @@
+{
+ "experiment": "e580_rebalance_freq",
+ "rows": 9754,
+ "years": 38.7187,
+ "dates": [
+  "1988-02-02",
+  "2026-10-22"
+ ],
+ "month_ends": 465,
+ "year_ends": 39,
+ "se_boot400": 0.0847,
+ "mde": 0.2371,
+ "delta": 0.5,
+ "feasible": true
+}

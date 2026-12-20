@@ -1,0 +1,15 @@
+{
+ "bh": {
+  "cagr": 9.8817,
+  "mdd": -47.9237,
+  "end_w": 0.9703,
+  "f_month_minus_bh": -2.0088
+ },
+ "quarterly": {
+  "cagr": 7.9525,
+  "f_quarterly_minus_annual": -0.0621,
+  "f_month_minus_quarterly": -0.0795
+ },
+ "no_cost_month": 7.875,
+ "no_cost_annual": 8.0154
+}

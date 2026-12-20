@@ -6,6 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
+| [e580_rebalance_freq](#e580_rebalance_freq) | Db1 리밸런싱 빈도: 60/40 매월 말 리밸런싱이 연 1회 리밸런싱보다 연율 CAGR이 높은가 | `9363ee8c` (2026-12-20 23:30) | 완료 (규칙 2: f −0.1416, MDE 0.2386 ≤ δ\* 0.50, p .095, 반쪽 −0.1050/−0.1761) | [results.md](experiments/e580_rebalance_freq/results.md) |
 | [e579_vix_forward](#e579_vix_forward) | Dc3 VIX 예측: VIX 상위 20% 날 다음 21거래일 수익이 하위 20%보다 높은가 | `c24772de` (2026-12-20 23:28) | 완료 (규칙 2: f +4.6500, MDE 6.7646 ≤ δ\* 7.00, p .0530, 반쪽 +1.6743/+9.8741) | [results.md](experiments/e579_vix_forward/results.md) |
 | [e578_overlay_6040_split](#e578_overlay_6040_split) | 60/40 오버레이를 절단 앞 선택·확인 구간으로 다시 검증(e473 재확인, D-0085) | `74fc41b7` (2026-12-20 22:38) | 완료 (규칙 4 판별 불가: f +1.2252%p, MDE 1.9082 ≤ δ\* 2.00, p_main .0780, 반쪽 +0.7458/+1.7112) | [results.md](experiments/e578_overlay_6040_split/results.md) |
 | [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 완료 (규칙 2 반전 없음: f +1.4880, MDE 4.0617 ≤ δ\* 5.00, p .3093) | [results.md](experiments/e574_st_reversal/results.md) |
@@ -18,7 +19,7 @@
 | [e570_mask_breakdown](#e570_mask_breakdown) | 2013년 이후 붕괴가 어느 마스크에서 왔는가 (TOM 단독 DiD) | `9d277616` (2026-12-14 23:05) | 완료 (규칙 1 TOM 몫: f −19.2236bp, MDE 11.4457 ≤ δ\* 12.00, p .0005, 반쪽 −17.6334/−20.6198) | [results.md](experiments/e570_mask_breakdown/results.md) |
 | [e569_premium_1990](#e569_premium_1990) | 1990~ 구간 A9 9마스크 프리미엄 잔존 검정 | `f28e378c` (2026-12-14 22:25) | 완료 (규칙 1 잔존: f +10.4746bp, MDE 4.7459 ≤ δ\* 8.00, p .0005, 반쪽 +16.8676/+5.0460) | [results.md](experiments/e569_premium_1990/results.md) |
 | [e568_mask_regime](#e568_mask_regime) | A9 9마스크 마스크일 프리미엄이 시장 추세 국면(200일선 위/아래)에 따라 다른가 | `32840fd` (2026-12-14 08:55) | 완료 (규칙 2 국면 차이 없음: f −4.9670bp, MDE 13.0904 ≤ δ\* 14.00, p .2845, 반쪽 −2.4696/−6.3273) | [results.md](experiments/e568_mask_regime/results.md) |
-| [e567_mask_total_return](#e567_mask_total_return) | A9 9마스크 마스크일 프리미엄이 배당 포함 CRSP 시장수익에서도 남는가 | `9363ee8c` (2026-12-14 08:31) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
+| [e567_mask_total_return](#e567_mask_total_return) | A9 9마스크 마스크일 프리미엄이 배당 포함 CRSP 시장수익에서도 남는가 | `PREREG_SHA` (2026-12-14 08:31) | 완료 (검정력 폐기: FOMC MDE 7.7372 > δ* 4.00, 휴장 7.5157 > 2.00, f 미계산) | [results.md](experiments/e572_gap_clean_panel/results.md) |
 | [e566_mask_month](#e566_mask_month) | A9 9마스크 마스크일 프리미엄이 계절 월 구성을 맞춰도 남는가 | `1a8f4de` (2026-12-14 08:20) | 완료 (규칙 1 월 통제 후에도 남음: f +12.3391bp, MDE 4.8572 ≤ δ\* 8.00, p <.0005, 반쪽 +15.3664/+9.3950) | [results.md](experiments/e566_mask_month/results.md) |
 | [e565_overlap_additivity_resid](#e565_overlap_additivity_resid) | A9 겹침 프리미엄은 마스크 구성으로 설명되는가 | `19c4d06` (2026-12-14 07:50) | 완료 (규칙 2 구성으로 설명: f +5.9473bp/일, MDE 14.6672 ≤ δ\* 15.00, p .3104, 반쪽 +6.9917/+2.3283) | [results.md](experiments/e565_overlap_additivity_resid/results.md) |
 | [e564_mask_overlap](#e564_mask_overlap) | A9 9마스크 마스크일 프리미엄은 겹친 마스크 수에 비례하는가 | `ce8d3ca` (2026-12-14 07:33) | 완료 (규칙 1 비례·가산성: f +12.5712bp/마스크, MDE 6.7571 ≤ δ\* 8.00, p <.0005, 반쪽 +21.9053/+4.2999) | [results.md](experiments/e564_mask_overlap/results.md) |
@@ -17258,3 +17259,6 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 
 - 사전등록 커밋: `9363ee8c` (2026-12-20 KST, 결과 계산 전 푸시)
 - `code_commit`: `9363ee8c`
+- `data_hashes`: `sp500_tr_yahoo_1d` `322925bb…` · `sp500_yahoo_1d_20261022` `f682bf06…`
+- `env`: Debian trixie, /home/rakazo/venv/bin/python 3.11, numpy 2.4.6
+- 판정: **규칙 2** f −0.1416%p/년(월 7.8729 대 연 8.0146), SE 0.0852, MDE 0.2386 ≤ δ\* 0.50, p .095, 95% [−0.3185,+0.0224], 반쪽 −0.1050/−0.1761, MDD −38.52 대 −36.93, 회전 0.5289 대 0.4872단위/년. 사전등록 뒤 driver.py 수정 0건.

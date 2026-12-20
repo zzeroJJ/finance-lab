@@ -1,0 +1,33 @@
+{
+ "experiment": "e580_rebalance_freq",
+ "rows": 9754,
+ "years": 38.7187,
+ "window": [
+  "1988-02-02",
+  "2026-10-22"
+ ],
+ "f": -0.1416,
+ "se": 0.0852,
+ "mde": 0.2386,
+ "delta": 0.5,
+ "p": 0.095,
+ "ci": [
+  -0.3185,
+  0.0224
+ ],
+ "half1": -0.105,
+ "half2": -0.1761,
+ "cagr_month": 7.8729,
+ "cagr_annual": 8.0146,
+ "mdd_month": -38.5199,
+ "mdd_annual": -36.9339,
+ "turnover_month_per_year": 0.5289,
+ "turnover_annual_per_year": 0.4872,
+ "month_ends": 465,
+ "year_ends": 39,
+ "cost_bp": 2.0,
+ "delta_star": 0.5,
+ "sha_sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "sha_tr": "322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c",
+ "verdict": "규칙 2 — 차이 없음"
+}
