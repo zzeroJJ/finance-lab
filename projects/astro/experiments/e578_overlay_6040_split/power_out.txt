@@ -1,0 +1,59 @@
+{
+  "cut": "2000-01-01",
+  "split": "2013-01-01",
+  "n_days": 6742,
+  "years": 26.80082135523614,
+  "mask_share": 0.23835657075051914,
+  "mask_days": 1607,
+  "n_candidates": 456,
+  "picks": [
+    {
+      "name": "PH_PRE",
+      "n_train": 394,
+      "family": "UNIT"
+    },
+    {
+      "name": "SANTA",
+      "n_train": 380,
+      "family": "UNIT"
+    },
+    {
+      "name": "WOM5xDOWF",
+      "n_train": 286,
+      "family": "C-WOMxDOW"
+    },
+    {
+      "name": "DECAN-27",
+      "n_train": 432,
+      "family": "A-DECAN"
+    },
+    {
+      "name": "DOM-01",
+      "n_train": 551,
+      "family": "C-DOM"
+    },
+    {
+      "name": "EDGE-F2",
+      "n_train": 864,
+      "family": "C-EDGE"
+    },
+    {
+      "name": "WOM1xDOWF",
+      "n_train": 817,
+      "family": "C-WOMxDOW"
+    },
+    {
+      "name": "DECAN-10",
+      "n_train": 469,
+      "family": "A-DECAN"
+    },
+    {
+      "name": "TOM",
+      "n_train": 2595,
+      "family": "UNIT"
+    }
+  ],
+  "n_train": 18077,
+  "se": 0.6814923218889932,
+  "mde": 1.908178501289181
+}

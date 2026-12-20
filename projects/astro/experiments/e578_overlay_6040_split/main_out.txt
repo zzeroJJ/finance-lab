@@ -1,0 +1,150 @@
+{
+  "exp_id": "e578_overlay_6040_split",
+  "cut": "2000-01-01",
+  "window": [
+    "10959",
+    "20748"
+  ],
+  "dev_window": [
+    "1928-01-03",
+    "1999-12-31"
+  ],
+  "n_days": 6742,
+  "years": 26.80082135523614,
+  "picks": [
+    {
+      "name": "PH_PRE",
+      "f_train_bp": 30.87853452343785,
+      "n_train": 394,
+      "family": "UNIT"
+    },
+    {
+      "name": "SANTA",
+      "f_train_bp": 24.145404873823285,
+      "n_train": 380,
+      "family": "UNIT"
+    },
+    {
+      "name": "WOM5xDOWF",
+      "f_train_bp": 18.88462127384478,
+      "n_train": 286,
+      "family": "C-WOMxDOW"
+    },
+    {
+      "name": "DECAN-27",
+      "f_train_bp": 18.141187835279187,
+      "n_train": 432,
+      "family": "A-DECAN"
+    },
+    {
+      "name": "DOM-01",
+      "f_train_bp": 17.438141041697968,
+      "n_train": 551,
+      "family": "C-DOM"
+    },
+    {
+      "name": "EDGE-F2",
+      "f_train_bp": 16.775413735042896,
+      "n_train": 864,
+      "family": "C-EDGE"
+    },
+    {
+      "name": "WOM1xDOWF",
+      "f_train_bp": 16.655102237779943,
+      "n_train": 817,
+      "family": "C-WOMxDOW"
+    },
+    {
+      "name": "DECAN-10",
+      "f_train_bp": 15.766305455564499,
+      "n_train": 469,
+      "family": "A-DECAN"
+    },
+    {
+      "name": "TOM",
+      "f_train_bp": 14.81340583564345,
+      "n_train": 2595,
+      "family": "UNIT"
+    }
+  ],
+  "n_candidates": 456,
+  "mask_days": 1607,
+  "mask_share": 0.23835657075051914,
+  "episodes": 549,
+  "seeds": [
+    578001,
+    578002,
+    578003
+  ],
+  "block": 21,
+  "B": 2000,
+  "B_perm": 1000,
+  "w_base": 0.6,
+  "w_mask": 1.0,
+  "cost_bp_per_unit": 2.0,
+  "delta_star": 2.0,
+  "noeff": 0.3,
+  "mdd_tol": -2.0,
+  "split": "2013-01-01",
+  "data_sha256_sp500": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+  "data_sha256_tr": "322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c",
+  "rf_missing": 0,
+  "turnover_per_year": 16.357707631014403,
+  "main": {
+    "cagr_base": 5.724170505886983,
+    "cagr_tilt": 6.949402057659526,
+    "f": 1.2252315517725432,
+    "p_boot": 0.078,
+    "p_null": 0.061938061938061936,
+    "p_main": 0.078,
+    "p_holm": 0.078,
+    "se": 0.6814923218889932,
+    "mde": 1.908178501289181,
+    "ci": [
+      -0.11049339912988354,
+      2.56095650267497
+    ],
+    "halves": [
+      0.7458122105223008,
+      1.7112340595315754
+    ],
+    "mdd_base": -37.66735437962403,
+    "mdd_tilt": -39.8950404167343,
+    "calmar_base": 0.1519663538935308,
+    "calmar_tilt": 0.17419212977522247,
+    "d_mdd": -2.227686037110267,
+    "mean_expo_base": 0.5999999999999999,
+    "mean_expo_tilt": 0.6953426283002075,
+    "verdict": "규칙 4 — 판별 불가"
+  },
+  "bh_equity": {
+    "cagr": 8.315755986756312,
+    "mdd": -55.25024106969598
+  },
+  "robust": {
+    "cost_0bp": {
+      "f": 1.575693925328281,
+      "p_boot": 0.019,
+      "p_null": 0.061938061938061936
+    },
+    "cost_5bp": {
+      "f": 0.7016830952701669,
+      "p_boot": 0.301,
+      "p_null": 0.061938061938061936
+    },
+    "cost_10bp": {
+      "f": -0.16520848132843824,
+      "p_boot": 0.815,
+      "p_null": 0.061938061938061936
+    },
+    "block63": {
+      "f": 1.2252315517725432,
+      "p_boot": 0.083,
+      "se": 0.7231094954559635
+    },
+    "seed_swap": {
+      "f": 1.2252315517725432,
+      "p_boot": 0.068
+    }
+  }
+}

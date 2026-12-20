@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e578_overlay_6040_split](#e578_overlay_6040_split) | 60/40 오버레이를 절단 앞 선택·확인 구간으로 다시 검증(e473 재확인, D-0085) | `74fc41b7` (2026-12-20 22:38) | 진행 중 | - |
+| [e578_overlay_6040_split](#e578_overlay_6040_split) | 60/40 오버레이를 절단 앞 선택·확인 구간으로 다시 검증(e473 재확인, D-0085) | `74fc41b7` (2026-12-20 22:38) | 완료 (규칙 4 판별 불가: f +1.2252%p, MDE 1.9082 ≤ δ\* 2.00, p_main .0780, 반쪽 +0.7458/+1.7112) | [results.md](experiments/e578_overlay_6040_split/results.md) |
 | [e574_st_reversal](#e574_st_reversal) | Ab1 단기 반전을 S&P 일별 98년으로 잰다 | `43038337` (2026-12-16 23:10) | 완료 (규칙 2 반전 없음: f +1.4880, MDE 4.0617 ≤ δ\* 5.00, p .3093) | [results.md](experiments/e574_st_reversal/results.md) |
 | [e575_cape_fwd](#e575_cape_fwd) | Bc1 버블 탐지: CAPE 5분위와 앞 3·5·10년 실질 수익 | `23f27692` (2026-12-16 23:40) | 검정력 폐기(접음) | - |
 | [e576_term_spread_recession](#e576_term_spread_recession) | Cb1 경기침체 예측: 12개월 앞 침체와 기간 스프레드 | `23f27692` (2026-12-16 23:45) | 완료 (규칙 2: f −70.359bp, MDE 69.152 ≤ δ\* 75.00, p .0055, 반쪽 −99.633/−37.752) | [results.md](experiments/e576_term_spread_recession/results.md) |
@@ -17146,8 +17146,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심).
 
 ### 8. 실행 기록
 
-- 사전등록 커밋: `74fc41b7` (2026-12-20 22:38 KST, 결과 계산 전 푸시)
-- `code_commit`:
-- `data_hashes`:
-- `env`:
-- 판정:
+- 사전등록 커밋: `74fc41b7` (2026-12-20 22:38 KST, 결과 계산 전 푸시). 해시 기입 커밋 `60b8eadf`.
+- `code_commit`: `75aed5dc`. `experiments/e578_overlay_6040_split/driver.py` sha256 `f4b26233f72fabaa0c76c2deb4d99a81108b022e6610dbe36d25f9f58a07b2e2`. 사전등록 뒤 코드 수정 1건(`rf_missing` int(list) TypeError → len, 결과 dict 작성 전 중단으로 수치 미출력·무관).
+- `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b`, `sp500_tr_yahoo_1d` `322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c`, `ff_factors_daily`(`RF`) manifest 항목 그대로. 새 자료 없음.
+- `env`: Debian trixie, `/home/rakazo/venv/bin/python`(Python 3.11.16, numpy 2.4.6·pandas 3.1.1·scipy 1.17.1). LLM 안 씀.
+- 판정: **규칙 4 (판별 불가), D-0085 확인 미달.** 확인 구간 2000-01-04~2026-10-22(6,742일, 26.80년, 마스크일 1,607·23.84%, 에피소드 549, 연 회전 16.36단위)에서 기준선 60/40 5.724%/−37.67%(Calmar 0.152) 대 마스크일 100% 북 6.949%/−39.90%(0.174), 같은 창 S&P 총수익 사고보유 8.316%/−55.25%다. f **+1.2252%p/년**, SE 0.6815, MDE 1.9082 ≤ δ* 2.00, p_boot .0780·p_null .0619·p_main .0780, Holm(m=1) .0780, 95% [−0.1105,+2.5610], 반쪽(2013-01-01) +0.7458/+1.7112, 낙폭 악화 −2.228%p(허용 −2.00 초과). 선택은 개발 구간 n≥200 후보 456개 중 상위 9개(PH_PRE·SANTA·WOM5xDOWF·DECAN-27·DOM-01·EDGE-F2·WOM1xDOWF·DECAN-10·TOM)다. 비용 0bp +1.576(p_boot .019)·5bp +0.702(p .301)·10bp −0.165(p .815), 블록 63일 p_boot .083, 시드 교체 .068. 자기검정 7/7((a) true, 파일 pass_count는 키 접미 탓 6/6), 접은 실행 0·버린 변형 0. 등급 변경 0, 새 후보 0, 후보 47건 그대로.

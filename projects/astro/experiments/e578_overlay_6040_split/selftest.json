@@ -1,0 +1,23 @@
+{
+  "(a) picks_same_after_post_shuffle": true,
+  "(b) mask_days_tr": 1607,
+  "(b) mask_days_recount": 1607,
+  "(b) pass": true,
+  "(c) mean_w": 0.6953426283002075,
+  "(c) identity": 0.6953426283002077,
+  "(c) pass": true,
+  "(d) f_obs": 1.2252315517725432,
+  "(d) f_inj": 17.77838767318027,
+  "(d) delta": 16.553156121407724,
+  "(d) pass": true,
+  "(e) p_seed": 0.068,
+  "(e) p_base": 0.078,
+  "(e) pass": true,
+  "(f) rerun_diff": 0.0,
+  "(f) pass": true,
+  "(g) sum_all": 0.308807294108009,
+  "(g) sum_halves": 0.30880729410800906,
+  "(g) pass": true,
+  "pass_count": 6,
+  "total": 6
+}
