@@ -1,0 +1,188 @@
+"""e630 — TOM 마스크 프리미엄의 2013년 이후 붕괴(DiD)가 미국 상장 국가 ETF 20종 패널에서도 재현되는가.
+
+f = [mean(y|TOM)−mean(y|¬TOM)]_post − [같은 차이]_pre, bp/일.
+TOM = e458 A9 9마스크의 TOM 하나(월 마지막 거래일).
+pre = 1996-03-18~2012-12-31, post = 2013-01-02~2026-11-12.
+y = 1e4·Δlog(Close), 시장 평균 제거, 미국 상장 국가 ETF 20종 패널(e629와 같은 표본), 간격 10일 초과·|y|>2500 결측.
+
+사용: /home/rakazo/venv/bin/python driver.py [power|main|sens|selftest]
+power 모드는 SE·MDE·행 수만 출력하고 f 점값은 내지 않는다.
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+D = Path(__file__).parent
+ROOT = D.parents[3]
+BUNDLE = ROOT / "data/raw/e307_ew_20261113"
+E458 = D.parent / "e458_phpre_book_marginal"
+
+START, PRE_END, POST_START, HALF_CUT, END = "1996-03-18", "2012-12-31", "2013-01-02", "2019-07-01", "2026-11-12"
+K_MDE, BLOCK, B_BOOT = 2.8, 21, 2000
+SEED_B = 630001
+GAPMAX, RCLIP = 10, 2500.0
+NAMES = ["EWA", "EWC", "EWD", "EWG", "EWH", "EWI", "EWJ", "EWK", "EWL", "EWM",
+         "EWN", "EWO", "EWP", "EWQ", "EWS", "EWT", "EWU", "EWW", "EWY", "EWZ"]
+M9 = ["TOM"]
+
+
+def rets(path):
+    df = pd.read_csv(path, parse_dates=["Date"])
+    df = df[["Date", "Close"]].dropna().sort_values("Date")
+    d = df["Date"].values.astype("datetime64[D]")
+    c = df["Close"].values.astype(float)
+    gap = np.r_[99, np.diff(d.astype("int64"))]
+    y = np.r_[np.nan, 1e4 * np.diff(np.log(c))]
+    ok = (gap <= GAPMAX) & np.isfinite(y) & (np.abs(np.nan_to_num(y)) <= RCLIP)
+    return d[ok], y[ok]
+
+
+def union9():
+    spec = importlib.util.spec_from_file_location("e458", E458 / "driver.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    dates, r, mm, rfb, sha, miss = m.build()
+    dates = np.asarray(dates)
+    if dates.dtype.kind == "i":
+        dates = dates.astype("datetime64[D]")
+    U = np.zeros(len(dates), bool)
+    for k in M9:
+        U |= np.asarray(mm[k], bool)
+    return pd.Series(U, index=pd.DatetimeIndex(dates)), sha
+
+
+def build(names=NAMES):
+    U9, sha = union9()
+    frames = []
+    for nm in names:
+        p = BUNDLE / f"{nm}.csv"
+        d, y = rets(p)
+        k = (d >= np.datetime64(START)) & (d <= np.datetime64(END))
+        d, y = d[k], y[k]
+        f = pd.DataFrame({"date": d, "market": nm, "y": y})
+        f["u9"] = U9.reindex(pd.DatetimeIndex(d)).fillna(False).to_numpy(bool)
+        frames.append(f)
+    P = pd.concat(frames, ignore_index=True)
+    P["y"] = P["y"] - P.groupby("market")["y"].transform("mean")
+    P["post"] = P["date"] >= np.datetime64(POST_START)
+    return P, sha
+
+
+def diff_mean(P):
+    a = P[P["u9"].to_numpy(bool)]
+    b = P[~P["u9"].to_numpy(bool)]
+    pa = a["post"].to_numpy(bool)
+    pb = b["post"].to_numpy(bool)
+    return (a["y"].to_numpy()[pa].mean() - b["y"].to_numpy()[pb].mean(),
+            a["y"].to_numpy()[~pa].mean() - b["y"].to_numpy()[~pb].mean(),
+            int(pa.sum()), int((~pa).sum()), int((~pb).sum()))
+
+
+def f_stat(P):
+    p, q, n1, n0, nb = diff_mean(P)
+    return float(p - q), n1, n0
+
+
+def boot(P, B, seed, block=BLOCK):
+    rng = np.random.default_rng(seed)
+    dates = np.unique(P["date"].to_numpy())
+    n = len(dates)
+    nb = int(np.ceil(n / block))
+    pos = {d: i for i, d in enumerate(dates)}
+    di = P["date"].map(pos).to_numpy()
+    out = []
+    for _ in range(B):
+        st = rng.integers(0, nb, nb)
+        keep = np.zeros(n, bool)
+        for s in st:
+            keep[s * block:min(s * block + block, n)] = True
+        Q = P[keep[di]]
+        if Q.empty:
+            continue
+        f, _, _ = f_stat(Q)
+        if np.isfinite(f):
+            out.append(f)
+    return np.array(out)
+
+
+def main(mode="main"):
+    P, sha = build()
+    res = {"experiment": "e630_tom_etf_did", "window": [START, END],
+           "pre": [START, PRE_END], "post": [POST_START, END],
+           "rows": int(len(P)), "dates": int(P["date"].nunique()),
+           "markets": len(NAMES), "n_u9": int(P["u9"].sum()), "sha": sha[:16] if isinstance(sha, str) else sha}
+
+    if mode == "power":
+        v = boot(P, 400, SEED_B)
+        se = float(v.std(ddof=1)) if len(v) > 5 else float("nan")
+        n1 = int(P[(P["u9"]) & P["post"]].shape[0])
+        n0 = int(P[(P["u9"]) & ~P["post"]].shape[0])
+        res.update({"se": round(se, 4), "mde": round(K_MDE * se, 4) if np.isfinite(se) else None,
+                    "n_u9_post": n1, "n_u9_pre": n0, "f_hidden": True})
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        return res
+
+    f, n1, n0 = f_stat(P)
+    v = boot(P, B_BOOT, SEED_B)
+    se = float(v.std(ddof=1))
+    p = float((np.sum(np.abs(v - f) >= abs(f)) + 1) / (len(v) + 1))
+    res.update({"f": round(f, 4), "se": round(se, 4), "mde": round(K_MDE * se, 4),
+                "p_boot": round(p, 4), "n_u9_post": n1, "n_u9_pre": n0,
+                "ci95": [round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4)]})
+
+    a = P[P["u9"].to_numpy(bool)]
+    b = P[~P["u9"].to_numpy(bool)]
+    pre_diff = a.loc[~a["post"], "y"].mean() - b.loc[~b["post"], "y"].mean()
+    half = []
+    for lo, hi in [(POST_START, HALF_CUT), (HALF_CUT, END)]:
+        am = (a["date"] >= np.datetime64(lo)) & (a["date"] < np.datetime64(hi))
+        bm = (b["date"] >= np.datetime64(lo)) & (b["date"] < np.datetime64(hi))
+        half.append(round(float(a.loc[am, "y"].mean() - b.loc[bm, "y"].mean() - pre_diff), 4))
+    res["half"] = half
+    res["post_diff"] = round(float(a.loc[a["post"], "y"].mean() - b.loc[b["post"], "y"].mean()), 4)
+    res["pre_diff"] = round(float(pre_diff), 4)
+
+    if mode == "sens":
+        blk = {}
+        for bk, sd in [(63, 630002), (126, 630003)]:
+            vv = boot(P, 1000, sd, block=bk)
+            blk[str(bk)] = {"se": round(float(vv.std(ddof=1)), 4),
+                            "p": round(float((np.sum(np.abs(vv - f) >= abs(f)) + 1) / (len(vv) + 1)), 4)}
+        res["blocks"] = blk
+        # per-market DiD
+        pm = {}
+        for nm in NAMES:
+            Q = P[P.market == nm]
+            fa, fn1, fn0 = f_stat(Q)
+            pm[nm] = round(fa, 3)
+        res["per_market"] = pm
+        res["n_feasible"] = int(res["mde"] <= 12.0)
+
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+    if mode == "main":
+        (D / "result.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
+def selftest():
+    rng = np.random.default_rng(7)
+    days = pd.date_range("2000-01-01", periods=6000).values
+    n = 6000 * 4
+    P = pd.DataFrame({"date": np.repeat(days, 4),
+                      "market": np.tile(["a", "b", "c", "d"], 6000),
+                      "u9": rng.random(n) < 0.25,
+                      "y": rng.normal(0, 10, n)})
+    post = P["date"] >= np.datetime64("2013-01-01")
+    P.loc[P["u9"] & post, "y"] -= 8.0 + 0.5
+    P["post"] = post
+    f, _, _ = f_stat(P)
+    print(json.dumps({"selftest_f": round(f, 4), "ok": bool(f < 0)}))
+
+
+if __name__ == "__main__":
+    m = sys.argv[1] if len(sys.argv) > 1 else "main"
+    selftest() if m == "selftest" else main(m)
