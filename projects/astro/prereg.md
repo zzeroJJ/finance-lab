@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e619_ac3_umich_sentiment](#e619_ac3_umich_sentiment) | Ac3 뉴스·센티먼트: 미시간 소비자심리지수(UMCSENT) 12개월 변화가 다음 달 S&P 500 수익을 양의 방향으로 예측하는가 | `pending` (2026-12-21 06:18) | 사전등록 | [results](experiments/e619_ac3_umich_sentiment/results.md) |
+| [e619_ac3_umich_sentiment](#e619_ac3_umich_sentiment) | Ac3 뉴스·센티먼트: 미시간 소비자심리지수(UMCSENT) 12개월 변화가 다음 달 S&P 500 수익을 양의 방향으로 예측하는가 | `f73346d3` (2026-12-21 06:18) | 완료 (검정력 폐기: MDE 80.8464 > δ\* 80.00, 판정 없음) | [results](experiments/e619_ac3_umich_sentiment/results.md) |
 | [e618_cd3_calendar_60rules](#e618_cd3_calendar_60rules) | Cd3 천문·달력 > 데이터마이닝: S&P 500 월×요일 60개 캘린더 룰의 최고 셀 초과수익이 블록 부트스트랩 다중검정 문턱을 넘고 반쪽에서 남는가 | `84bde1ed` (2026-12-21 06:02) | 완료 (규칙 3: f +18.1813, MDE 12.6380 ≤ δ\* 15.00, p .8085) | [results](experiments/e618_cd3_calendar_60rules/results.md) |
 | [e617_cc3_sunspot_yield_curve](#e617_cc3_sunspot_yield_curve) | Cc3 천문·달력(참고): 월별 흑점 활동 12개월 변화가 36개월 뒤 10년물-1년물 국채 기간스프레드 변화를 양의 방향으로 선행하는가 | `3ee2603a` (2026-12-21 05:58) | 완료 (규칙 2: f +0.8939, MDE 0.8481 ≤ δ\* 1.00, p .005) | [results](experiments/e617_cc3_sunspot_yield_curve/results.md) |
 | [e616_cd1_lunar_phase_slope](#e616_cd1_lunar_phase_slope) | Cd1 천체: 달 위상각(달-태양 황경차)의 cos이 클수록(삭 부근) S&P 500 일별 수익이 높은가 | `455f48f7` (2026-12-21 05:50) | 완료 (규칙 2: f +0.9451, MDE 2.6363 ≤ δ\* 3.00, p .3255) | [results](experiments/e616_cd1_lunar_phase_slope/results.md) |
@@ -19951,9 +19951,9 @@ p는 24개월 블록 부트 2,000회(시드 619001)에서 재뽑은 표본의 �
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `pending`
-- `code_commit`: `pending`
+- 사전등록 커밋: `f73346d3`
+- `code_commit`: `f73346d3`
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d_20261022` `f682bf06d886…`, `umcsent_fred_m_20261220` `f610f46cf319…`(manifest 미등록, sha256 직접 계산)
 - 시드 확인(사전등록과 양방향 일치): 619001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, python3, numpy. LLM 없음
-- 판정: (실행 뒤 기입)
+- 판정: **검정력 폐기 — 판정 없음** (MDE 80.8464 > δ\* 80.00, 접는 범위 발동). f +4.8103bp/월 per 1 SD, SE 28.8737, p .8710, 95% [−52.9251,+59.0348], 반쪽(2002-11-29) −30.2710/+28.9000. 사전등록 뒤 코드 수정 0건
