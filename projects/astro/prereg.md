@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e581_ac1_gap_reversal](#e581_ac1_gap_reversal) | Ac1 장중·시가종가: 개장 갭이 그날 장중에 되돌려지는가 | `a53bb46b` (2026-12-20 23:45) | 진행 중 | TBD |
+| [e581_ac1_gap_reversal](#e581_ac1_gap_reversal) | Ac1 장중·시가종가: 개장 갭이 그날 장중에 되돌려지는가 | `a53bb46b` (2026-12-20 23:45) | 완료 (규칙 2: f −0.2661, MDE 9.2915 ≤ δ\* 10.00, p .9355, 반쪽 +2.7800/−2.9857) | [results.md](experiments/e581_ac1_gap_reversal/results.md) |
 | [e580_rebalance_freq](#e580_rebalance_freq) | Db1 리밸런싱 빈도: 60/40 매월 말 리밸런싱이 연 1회 리밸런싱보다 연율 CAGR이 높은가 | `9363ee8c` (2026-12-20 23:30) | 완료 (규칙 2: f −0.1416, MDE 0.2386 ≤ δ\* 0.50, p .095, 반쪽 −0.1050/−0.1761) | [results.md](experiments/e580_rebalance_freq/results.md) |
 | [e579_vix_forward](#e579_vix_forward) | Dc3 VIX 예측: VIX 상위 20% 날 다음 21거래일 수익이 하위 20%보다 높은가 | `c24772de` (2026-12-20 23:28) | 완료 (규칙 2: f +4.6500, MDE 6.7646 ≤ δ\* 7.00, p .0530, 반쪽 +1.6743/+9.8741) | [results.md](experiments/e579_vix_forward/results.md) |
 | [e578_overlay_6040_split](#e578_overlay_6040_split) | 60/40 오버레이를 절단 앞 선택·확인 구간으로 다시 검증(e473 재확인, D-0085) | `74fc41b7` (2026-12-20 22:38) | 완료 (규칙 4 판별 불가: f +1.2252%p, MDE 1.9082 ≤ δ\* 2.00, p_main .0780, 반쪽 +0.7458/+1.7112) | [results.md](experiments/e578_overlay_6040_split/results.md) |
@@ -17331,5 +17331,5 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 - `code_commit`: `a53bb46b`
 - `data_hashes`: `spy_yahoo_1d` `22ebeac8…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python 3.11, numpy 2.4.6, pandas 3.1.1
-- 판정: (결과 뒤 기록)
+- 판정: **규칙 2** f −0.2661bp per 100bp gap, SE 3.3184, MDE 9.2915 ≤ δ\* 10.00, p .9355, 95% [−6.4270,+6.4292], 반쪽 +2.7800/−2.9857. 사전등록 뒤 driver.py 수정 1건(반쪽 라벨·자기검정 (e) 비교 기준, 결과 출력 전, f·판정 불변).
 

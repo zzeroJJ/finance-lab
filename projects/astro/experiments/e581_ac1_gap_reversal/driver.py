@@ -75,11 +75,13 @@ def selftest(d):
     f_toy = f_stat(x, y - 0.05 * x)
     # (d) 장난감: 순수 잡음
     f_null = f_stat(x, rng.normal(0, 80, len(x)))
+    full, _, _ = load(drop_fill=False)
+    cc = 1e4 * np.log(full["adjclose"] / full["adjclose"].shift(1))
     res = {"f_direct_diff": abs(f0 - direct),
            "toy_shift_plus5": f_toy - f0,
            "toy_null_f": round(f_null, 4),
            "gap_plus_intra_equals_cc": float(np.max(np.abs(
-               d["gap"] + d["intra"] - 1e4 * np.log(d["adjclose"] / d["adjclose"].shift(1))))) }
+               (full["gap"] + full["intra"] - cc).iloc[1:]))) }
     print(json.dumps(res, indent=1, ensure_ascii=False))
     (D / "selftest.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     return res
@@ -136,7 +138,7 @@ def main(mode="main"):
     se = float(np.nanstd(v, ddof=1))
     p = float((np.sum(np.abs(v - f) >= abs(f)) + 1) / (len(v) + 1))
     h = dates < np.datetime64(HALF)
-    h1 = f_stat(x[~h], y[~h]); h2 = f_stat(x[h], y[h])
+    h1 = f_stat(x[h], y[h]); h2 = f_stat(x[~h], y[~h])
     res = {**base, "f": round(f, 4), "se": round(se, 4), "mde": round(K_MDE * se, 4),
            "delta": DELTA, "p": p,
            "ci": [round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4)],
