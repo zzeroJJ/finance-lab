@@ -1,0 +1,43 @@
+{
+ "experiment": "e633_a9_union8_post16",
+ "window": [
+  "2013-01-02",
+  "2026-10-22"
+ ],
+ "rows": 55248,
+ "dates": 3597,
+ "markets": 16,
+ "n_u8": 9284,
+ "sha": "f682bf06d886cd1f",
+ "f": 4.4987,
+ "se": 2.5223,
+ "mde": 7.0626,
+ "p_boot": 0.071,
+ "n_u8_post": 9284,
+ "n_non_post": 45964,
+ "ci95": [
+  -0.2482,
+  9.381
+ ],
+ "half": [
+  4.5924,
+  4.4097
+ ],
+ "verdict": "규칙 2 — TOM 제거 뒤 2013년 이후 8bp/일 프리미엄 없음",
+ "delta_star": 8.0,
+ "baseline": {
+  "window": [
+   "2013-01-02",
+   "2026-10-22"
+  ],
+  "price_bh_x": 5.2402,
+  "price_cagr_pct": 12.7512,
+  "price_mdd_pct": -33.925,
+  "tr_bh_x": 6.6947,
+  "tr_cagr_pct": 14.7701,
+  "tr_mdd_pct": -33.7905
+ },
+ "selftest_f": 8.6835,
+ "prereg_commit": "73edfa4c",
+ "code_commit": "73edfa4c"
+}
