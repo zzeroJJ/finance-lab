@@ -9967,7 +9967,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q241_two_plus_thirty_yield_gate](#q241_two_plus_thirty_yield_gate) | 2년물·30년물 국채금리 63거래일 급등 확장창 z의 평균이 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `542a162b` (2026-12-21 04:55) | 완료 (채택 κ=0.50, ΔMDD +0.69·ΔCAGR +0.02) | [results.md](experiments/_harness/q241_two_plus_thirty_yield_gate/results.md) |
 | [q242_corp_profit_gate](#q242_corp_profit_gate) | 기업이익(CPROFIT) 4분기 로그 변화 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `9d5b8bbd` (2026-12-21 05:05) | 완료 (미달, ΔMDD +0.06·ΔCAGR −1.05) | [results.md](experiments/_harness/q242_corp_profit_gate/results.md) |
 | [q243_yield_gate_equity_leg](#q243_yield_gate_equity_leg) | 금리 급등 게이트를 LB1A 주식 다리 축소·단기채 전환으로 적용하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `f6585522` (2026-12-21 05:15) | 완료 (미달, ΔMDD +0.28·ΔCAGR −0.09) | [results.md](experiments/_harness/q243_yield_gate_equity_leg/results.md) |
-| [q244_commodity_surge_gate](#q244_commodity_surge_gate) | 원자재지수(S&P GSCI) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 05:25) | 진행 중 | TBD |
+| [q244_commodity_surge_gate](#q244_commodity_surge_gate) | 원자재지수(S&P GSCI) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4e4f6ad2` (2026-12-21 05:25) | 완료 (미달, ΔMDD +0.49·ΔCAGR −0.64) | [results.md](experiments/_harness/q244_commodity_surge_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12991,5 +12991,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `TBD`
-- 결과: TBD
+- 사전등록 커밋: `4e4f6ad2`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.91/−20.90/0.713(ΔCAGR −0.64, ΔMDD +0.49, H1 −0.26/+0.38, H2 −1.02/+1.86), κ=0.50 14.24/−20.50/0.695(ΔCAGR −1.31, ΔMDD +0.89, H1 −0.55/+0.76, H2 −2.05/+2.90). 5bp 14.77/−20.96·13.97/−20.61, 회전 연 2.34·4.68. f 일별 평균 0.234·f>0 56.1%·최대 1.0·에피소드 149개, 2015-08-24 z −2.332 f 0.000·2020-03-23 z −4.629 f 0.000·2022-10-12 z −0.173 f 0.000·2024-08-05 z −0.751 f 0.000. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 미달이므로 원자재 급등 게이트 축 접음. 사전등록 `4e4f6ad2` 결과 experiments/_harness/q244_commodity_surge_gate
