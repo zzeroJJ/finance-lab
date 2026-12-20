@@ -1,0 +1,9 @@
+{
+ "a_centered_max_abs": 4.596444217377327e-15,
+ "a_ok": true,
+ "b_counts_ok": true,
+ "c_toy_positive_f": 5.083958444375549,
+ "c_ok": true,
+ "d_deterministic_boot60": true,
+ "e_union_exact": true
+}

@@ -1,0 +1,32 @@
+{
+ "experiment": "e629_ew_country_a9_premium",
+ "window": [
+  "1996-03-18",
+  "2026-11-12"
+ ],
+ "delta_star": 8.0,
+ "rows": 151058,
+ "markets": 20,
+ "dates": 7714,
+ "mask_rows": 39464,
+ "mask_dates": 2015,
+ "mask_share": 0.2613,
+ "sd_y": 168.8404,
+ "sp_sha256": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "f": 18.8788,
+ "se_iid": 0.9667,
+ "se_boot": 2.6622,
+ "mde": 7.4543,
+ "p_boot": 0.0004997501249375312,
+ "p_shift": 0.0004997501249375312,
+ "p_main": 0.0004997501249375312,
+ "ci95": [
+  13.6898,
+  24.17
+ ],
+ "half1": 30.2261,
+ "half2": 8.0794,
+ "mean_mask": 13.9467,
+ "mean_other": -4.9321,
+ "verdict": "규칙 1 — 국가 ETF 패널에서 8bp/일 이상 양"
+}
