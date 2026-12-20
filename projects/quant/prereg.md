@@ -9979,7 +9979,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q253_consumer_sentiment_gate](#q253_consumer_sentiment_gate) | 미시간대 소비자심리지수(UMCSENT) 12개월 악화의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b2f44ffe` (2026-12-21 07:10) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.72/−1.45) | [results.md](experiments/_harness/q253_consumer_sentiment_gate/results.md) |
 | [q254_excess_bond_premium_gate](#q254_excess_bond_premium_gate) | 연준 초과채권프리미엄(EBP) 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `13e430fc` (2026-12-21 07:05) | 완료 (미달, ΔMDD −0.03/−0.07·ΔCAGR −0.47/−0.95) | [results.md](experiments/_harness/q254_excess_bond_premium_gate/results.md) |
 | [q255_fed_balance_gate](#q255_fed_balance_gate) | 연준 총자산(WALCL) 13주 축소 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4df80a86` (2026-12-21 07:15) | 완료 (미달, ΔMDD +0.83/+1.67·ΔCAGR −0.37/−0.74) | [results.md](experiments/_harness/q255_fed_balance_gate/results.md) |
-| [q256_stablecoin_supply_gate](#q256_stablecoin_supply_gate) | 스테이블코인 총공급 63일 축소의 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `<sha>` (2026-12-21 07:2x) | 진행 중 | TBD | [results.md](experiments/_harness/q256_stablecoin_supply_gate/results.md) |
+| [q256_stablecoin_supply_gate](#q256_stablecoin_supply_gate) | 스테이블코인 총공급 63일 축소의 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `813a35c3` (2026-12-21 07:28) | 완료 (미달, ΔMDD +0.08/+0.08·ΔCAGR −0.17/−0.34) | [results.md](experiments/_harness/q256_stablecoin_supply_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -13556,3 +13556,8 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 - 신규 자료 0. `stablecoin_supply_llama_1d.csv`는 저장소 기존 파일(manifest 미등재)이고 보드 파일도 등록분이다.
 - 전례: 게이트 계열(q212~q255) 연속 미달이 많고 통과는 금리 급등 계열뿐이다. 스테이블코인 공급은 Quant-bot에서 처음 시험하는 축이고 이력 제약(2019년부터 유효)이 있어 사전 확률 0.05.
 - 미달이면 설계를 고치지 않고 축을 접는다. 결과 후에 절을 추가하지 않는다.
+
+### 6. 실행 기록
+
+- 사전등록 커밋: `813a35c3`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.38/−21.31(ΔCAGR −0.17, ΔMDD +0.08, H1 0.00/0.00 통과·신호 전 구간, H2 −0.33/+0.99 미달), κ=0.50 15.21/−21.31(ΔCAGR −0.34, ΔMDD +0.08, H1 0.00/0.00, H2 −0.67/+1.99, 미달). 5bp 15.38/−21.31·15.20/−21.31, 회전 연 0.06·0.13. f 일별 평균 0.053·f>0 34.4%·최대 0.308·에피소드 3개(신호일 f 평균 0.149·f>0 96.9%), z 평균 −0.286(최소 −0.616·최대 +0.793). 2015-08-24 신호 이전 f 0.000, 2020-03-23 z −0.438·f 0.219, 2022-10-12 z −0.445·f 0.223, 2024-08-05 z −0.326·f 0.163. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 스테이블코인 공급 게이트 축을 접음. 사전등록 `813a35c3` 결과 experiments/_harness/q256_stablecoin_supply_gate
