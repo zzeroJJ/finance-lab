@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e587_dd2_gold_real_yield](#e587_dd2_gold_real_yield) | Dd2 금·원자재 > 전략적 가치: 10년 실질금리(DFII10)가 많이 오른 날 금 수익이 많이 내린 날보다 낮은가 | `PREREG_SHA` (2026-12-21 00:45) | 실행 전 | - |
+| [e587_dd2_gold_real_yield](#e587_dd2_gold_real_yield) | Dd2 금·원자재 > 전략적 가치: 10년 실질금리(DFII10)가 많이 오른 날 금 수익이 많이 내린 날보다 낮은가 | `9e89455a` (2026-12-21 00:45) | 완료 (규칙 1: f −53.7018, MDE 15.0979 ≤ δ\* 25.00, p .0005) | [results](experiments/e587_dd2_gold_real_yield/results.md) |
 | [e586_db2_intl_diversification](#e586_db2_intl_diversification) | Db2 분산: SPY 80% + 해외국가 ETF 19종 균등 20% 월 리밸런싱이 100% SPY보다 연율 샤프가 높은가 | `f7d3b3c7` (2026-12-21 00:29) | 완료 (규칙 2: f −0.0056, MDE 0.0676 ≤ δ\* 0.15, p .8056) | [results](experiments/e586_db2_intl_diversification/results.md) |
 | [e585_dc1_vrp](#e585_dc1_vrp) | Dc1 변동성 매도·프리미엄: VIX가 이후 21거래일 실현변동성보다 높은가 | `5632c2da` (2026-12-21 00:22) | 완료 (규칙 1: f +4.1035, MDE 0.9002 ≤ δ\* 2.00, p .0005, 반쪽 +4.6043/+3.6028) | [results.md](experiments/e585_dc1_vrp/results.md) |
 | [e584_dd1_gold_safe_haven](#e584_dd1_gold_safe_haven) | Dd1 금·안전자산: S&P 500 급락일(하위 5%)에 금 수익이 그 밖의 날보다 높은가 | `1813a9c0` (2026-12-21 00:12) | 완료 (규칙 2: f +4.384, MDE 23.809 ≤ δ\* 25.00, p .5932, 반쪽 +0.353/+10.596) | [results.md](experiments/e584_dd1_gold_safe_haven/results.md) |
@@ -17749,8 +17749,8 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PREREG_SHA` (2026-12-21 00:45 KST, 결과 계산 전 푸시)
-- `code_commit`: `PREREG_SHA`
+- 사전등록 커밋: `9e89455a` (2026-12-21 00:45 KST, 결과 계산 전 푸시)
+- `code_commit`: `9e89455a`
 - `data_hashes`: `lbma_gold_pm_1d` `d4ca10e1…` · `dfii10_fred` `49fffcad…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy, pandas
-- 판정: TBD
+- 판정: **규칙 1** f −53.7018bp/일, SE 5.3921, MDE 15.0979 ≤ δ\* 25.00, p .0005, 95% [−63.9314,−43.3372], 반쪽 −42.6257/−66.2076. 상위일 금 −22.79bp 대 하위일 +30.91bp. 사전등록 뒤 driver.py 기준·문턱 수정 0건
