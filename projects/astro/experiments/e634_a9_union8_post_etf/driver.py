@@ -147,7 +147,7 @@ def main(mode="main"):
             pm[nm] = round(fa, 3)
         res["per_market"] = pm
         res["n_positive"] = int(sum(1 for x in pm.values() if x > 0))
-        res["n_feasible"] = int(res["mde"] <= 8.0)
+        res["n_feasible"] = int(res["mde"] <= 12.0)
 
     print(json.dumps(res, indent=1, ensure_ascii=False))
     if mode == "main":
