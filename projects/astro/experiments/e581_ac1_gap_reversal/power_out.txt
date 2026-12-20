@@ -1,0 +1,15 @@
+{
+ "experiment": "e581_ac1_gap_reversal",
+ "n_before_fill_drop": 8530,
+ "n_fill": 159,
+ "fill_rate": 0.0186,
+ "rows": 8371,
+ "dates": [
+  "1993-02-01",
+  "2026-12-18"
+ ],
+ "se_boot400": 3.3718,
+ "mde": 9.4409,
+ "delta": 10.0,
+ "feasible": true
+}
