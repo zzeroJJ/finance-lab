@@ -1,0 +1,41 @@
+{
+ "experiment": "e625_aa2_industry_momentum_alpha",
+ "delta_star": 1.5,
+ "rows": 26082,
+ "periods": 1242,
+ "dates": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "f_alpha_bp_day": 1.3637,
+ "se_boot": 0.4108,
+ "mde": 1.1502,
+ "p_boot": 0.002,
+ "ci95": [
+  0.5585,
+  2.1688
+ ],
+ "halves": {
+  "cut": "1977-01-01",
+  "first": 2.0375,
+  "second": 0.6456
+ },
+ "betas": {
+  "mkt": 0.0593,
+  "smb": -0.0883,
+  "hml": -0.0761,
+  "mom": 0.81
+ },
+ "seed": 625001,
+ "block": 63,
+ "B": 2000,
+ "bh_total_return": {
+  "multiple": 67.0276,
+  "cagr_pct": 11.47,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-30"
+  ]
+ }
+}

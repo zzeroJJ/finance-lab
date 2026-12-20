@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e625_aa2_industry_momentum_alpha](#e625_aa2_industry_momentum_alpha) | Aa2 산업 모멘텀 알파: FF49 산업 12-1개월 상위−하위 스프레드가 4팩터(Mkt-RF·SMB·HML·Mom) 통제 뒤에도 양인가 | `________` (2026-12-21 07:22) | 예정 |
+| [e625_aa2_industry_momentum_alpha](#e625_aa2_industry_momentum_alpha) | Aa2 산업 모멘텀 알파: FF49 산업 12-1개월 상위−하위 스프레드가 4팩터(Mkt-RF·SMB·HML·Mom) 통제 뒤에도 양인가 | `eccf2cb3` (2026-12-21 07:22) | 완료 (규칙 2: f +1.3637, SE 0.4108, MDE 1.1502≤δ* 1.50, p .0020, 반쪽 +2.0375/+0.6456) |
 | [e624_aa2_industry_momentum_cost](#e624_aa2_industry_momentum_cost) | Aa2 산업 모멘텀 비용 후: FF49 산업 12-1개월 모멘텀 상위−하위 분위 스프레드가 편도 10bp 비용 뒤에도 양인가 | `bda0e1ab` (2026-12-21 07:06) | 완료 (규칙 1: f +2.9922, MDE 1.7251 ≤ δ\* 2.00, p .0005, 반쪽 +3.0883/+2.8882) | [results](experiments/e624_aa2_industry_momentum_cost/results.md) |
 | [e623_dc1_vrp_predict](#e623_dc1_vrp_predict) | Dc1 변동성 매도·프리미엄: VIX−직전 21일 실현변동성(VRP)이 높을수록 다음 21거래일 S&P 500 수익이 높은가 | `fc4a0cd9` (2026-12-21 07:02) | 완료 (규칙 2: f +0.2646, MDE 0.8619 ≤ δ\* 1.00, p .4073, 반쪽 +0.4514/+0.2020) | [results](experiments/e623_dc1_vrp_predict/results.md) |
 | [e622_nous_tom_collapse](#e622_nous_tom_collapse) | A9 TOM 프리미엄 2013년 이후 붕괴가 미국 밖 15개 시장에서도 같은가 | `3b29268d` (2026-12-21 06:49) | 완료 (규칙 1: f −19.9763, MDE 11.2347 ≤ δ\* 12.00, p .0005, 반쪽 −18.4218/−20.7801) | [results](experiments/e622_nous_tom_collapse/results.md) |
@@ -20399,9 +20399,9 @@ p는 63일 원형 블록 부트 2,000회(시드 621001)에서 v가 |v−f| ≥ |
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: (기록 예정)
-- `code_commit`: (기록 예정)
+- 사전등록 커밋: `eccf2cb3` (2026-12-21 07:22 KST, 결과 계산 전 푸시)
+- `code_commit`: (결과 커밋에 포함)
 - `data_hashes` (`manifest.yaml`과 일치): `french_49_industry_daily` `b9d36d57…`, `ff_factors_daily` `3f791050…`, `ff_momentum_daily` `00b9291e…`, `sp500_tr_yahoo_1d` `322925bb…`
 - 시드 확인(사전등록과 양방향 일치): 625001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: (기록 예정)
+- 판정: **규칙 2 — δ* 안에서 차이 없음** (f +1.3637bp/일, SE 0.4108, MDE 1.1502 ≤ δ* 1.50, p .0020, 95% [+0.5585,+2.1688], 반쪽 +2.0375/+0.6456, 창 끝 2026-09-25. 사전등록 뒤 코드 수정은 δ* 상수 정렬과 datetime 접근 버그, 판정 기준·주 통계량 변경 없음)

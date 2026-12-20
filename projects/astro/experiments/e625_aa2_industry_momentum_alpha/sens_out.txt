@@ -1,0 +1,68 @@
+{
+ "alpha_bp": 1.3637,
+ "block21": {
+  "se": 0.4129,
+  "p": 0.001
+ },
+ "block126": {
+  "se": 0.4022,
+  "p": 0.002
+ },
+ "block252": {
+  "se": 0.4547,
+  "p": 0.003
+ },
+ "block63": {
+  "se": 0.41,
+  "p": 0.001
+ },
+ "first_half": {
+  "alpha_bp": 2.0375,
+  "rows": 13546
+ },
+ "second_half": {
+  "alpha_bp": 0.6456,
+  "rows": 12536
+ },
+ "1927_1959": {
+  "alpha_bp": 1.454,
+  "rows": 9288
+ },
+ "1960_1979": {
+  "alpha_bp": 2.2186,
+  "rows": 5015
+ },
+ "1980_1999": {
+  "alpha_bp": 0.2582,
+  "rows": 5056
+ },
+ "2000_2026": {
+  "alpha_bp": 0.9262,
+  "rows": 6723
+ },
+ "excl_crisis_alpha_bp": 0.9126,
+ "cost10_alpha_bp": 0.9401,
+ "cost10_rows": 26082,
+ "factors_mean_pct": {
+  "Mkt-RF": 0.0309,
+  "SMB": 0.004,
+  "HML": 0.0149,
+  "Mom": 0.0249
+ },
+ "spread_mean_bp": 3.4157,
+ "spread_rho1": 0.0338,
+ "_dates": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "_bh_total_return": {
+  "multiple": 67.0276,
+  "cagr_pct": 11.47,
+  "mdd_pct": -55.2502,
+  "window": [
+   "1988-01-04",
+   "2026-09-30"
+  ]
+ },
+ "_bh_same_window_note": "S&P 총수익 자료 시작 1988-01-04"
+}

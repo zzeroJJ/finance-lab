@@ -24,7 +24,7 @@ FF3 = ROOT / "data/raw/ff_factors_daily.csv"
 MOM = ROOT / "data/raw/ff_momentum_daily.csv"
 TR = ROOT / "data/raw/sp500_tr_yahoo_1d.csv"
 
-DELTA = 2.00
+DELTA = 1.50
 K_MDE, BLOCK, B = 2.8, 63, 2000
 SEED_B = 625001
 HALF = "1977-01-01"
@@ -165,10 +165,10 @@ def main(mode="main"):
         for lab, m in (("first_half", ds < HALF), ("second_half", ds >= HALF)):
             out[lab] = {"alpha_bp": round(f_stat(y[m], X[m]), 4), "rows": int(m.sum())}
         for lo_y, hi_y in ((1927, 1959), (1960, 1979), (1980, 1999), (2000, 2026)):
-            m = ((ds.dt.year >= lo_y) & (ds.dt.year <= hi_y)).to_numpy()
+            m = (np.asarray((ds.year >= lo_y) & (ds.year <= hi_y)))
             out[f"{lo_y}_{hi_y}"] = {"alpha_bp": round(f_stat(y[m], X[m]), 4), "rows": int(m.sum())}
         crisis = (((ds >= "1929-10-01") & (ds <= "1932-12-31")) | ((ds >= "1973-01-01") & (ds <= "1974-12-31"))
-                  | ((ds >= "2007-10-01") & (ds <= "2009-06-30")) | ((ds >= "2020-02-01") & (ds <= "2020-06-30"))).to_numpy()
+                  | ((ds >= "2007-10-01") & (ds <= "2009-06-30")) | ((ds >= "2020-02-01") & (ds <= "2020-06-30")))
         out["excl_crisis_alpha_bp"] = round(f_stat(y[~crisis], X[~crisis]), 4)
         # 10bp 비용 후 알파
         d2, y2, X2, _ = prepare(cost_bp=10.0)
@@ -189,7 +189,7 @@ def main(mode="main"):
         beta = alpha_of(y, X)
         f_direct = 100.0 * float(np.linalg.solve(X.T @ X, X.T @ y)[0])
         toy_X = X.copy()
-        toy_y = y + 0.5 * X[:, 4] * 0.01
+        toy_y = y + 0.01 * X[:, 4]
         b_toy = alpha_of(toy_y, toy_X)
         out = {"direct_f": round(f, 4), "solve_f": round(f_direct, 4), "match": bool(abs(f - f_direct) < 1e-9),
                "toy_shift_beta_mom": round(float(b_toy[4] - beta[4]), 6), "toy_expected": 0.01,
@@ -208,7 +208,7 @@ def main(mode="main"):
     se = float(np.nanstd(v, ddof=1))
     p = float((np.sum(np.abs(v - f) >= abs(f)) + 1) / (B + 1))
     mde = K_MDE * se
-    m1 = (ds < HALF).to_numpy()
+    m1 = np.asarray(ds < HALF)
     m2 = ~m1
     f1, f2 = f_stat(y[m1], X[m1]), f_stat(y[m2], X[m2])
     beta = alpha_of(y, X)

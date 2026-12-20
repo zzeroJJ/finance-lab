@@ -1,0 +1,11 @@
+{
+ "experiment": "e625_aa2_industry_momentum_alpha",
+ "rows": 26082,
+ "periods": 1242,
+ "dates": [
+  "1927-05-06",
+  "2026-09-25"
+ ],
+ "se_boot400": 0.4304,
+ "mde": 1.2051
+}
