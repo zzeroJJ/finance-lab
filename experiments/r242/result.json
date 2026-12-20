@@ -1,0 +1,86 @@
+{
+ "prereg": "0ada5066",
+ "code_commit": "d6e1aa68",
+ "seeds": {
+  "bootstrap": 242000,
+  "block": 24,
+  "reps": 2000
+ },
+ "window": [
+  "1968-03",
+  "2025-08"
+ ],
+ "n_months": 690,
+ "n_eval": 570,
+ "eval_first": "1978-03",
+ "eval_last": "2025-08",
+ "auc_M1": 0.7870678431939824,
+ "auc_M2": 0.8619448864458267,
+ "f": 0.0748770432518443,
+ "p_boot": 0.0015,
+ "se_boot": 0.027202037059728002,
+ "mde80": 0.07620922702653397,
+ "half1": 0.051724137931034475,
+ "half2": 0.10552616108171653,
+ "flags": {
+  "A": true,
+  "B": true,
+  "C": true,
+  "D_report_only": false
+ },
+ "verdict": "정보 있음",
+ "sources": {
+  "dgs_rt": 245,
+  "dgs_final": 446,
+  "tb3_rt": 347,
+  "tb3_final": 344,
+  "snap_mismatch": 0,
+  "icsa_rt_months": 198,
+  "icsa_final_months": 493
+ },
+ "selfcheck": {
+  "identity_f_self": 0.0,
+  "n_months": 690,
+  "month_gap_max": 1,
+  "positives": 124,
+  "eval_n": 570,
+  "reproduce_r239": {
+   "auc_M1": 0.7945081908060908,
+   "auc_M2": 0.8592227754925309,
+   "f": 0.06471458468644009,
+   "n_eval": 571
+  }
+ },
+ "sens": {
+  "eval_from_2010_05": {
+   "f": 0.042735042735042694,
+   "auc_M1": 0.8011695906432749,
+   "auc_M2": 0.8439046333783176,
+   "n_eval": 184
+  },
+  "min_train60": 0.0748770432518443,
+  "min_train180": 0.10287790697674426,
+  "auc_claims_raw_eval": 0.8396137711557934,
+  "auc_M1_eval": 0.7870678431939824
+ },
+ "data_hashes": {
+  "rt": {
+   "dgs10_alfred_rt_20261220.csv": "702a159eba6c735ff2e88773a9b1f5f4f47eeeb7f721d6d9230d0ae42994afe1",
+   "tb3ms_alfred_rt_20261220.csv": "37b8ac34d542c15bbbcdc39d0377ec24a4c6646266a85b61fbf4a56708bac39a",
+   "icsa_alfred_rt_20261220.csv": "b1c462b9402ff0f5456a6702473f1fad39eba1263c6f43bd635186b2b3323b4e"
+  },
+  "final": {
+   "fred_dgs10_20261113.csv": "58b7691336499c4e1f5674f62cec4d403fe5173428b090d238adfc433799cc13",
+   "tb3ms_fred.csv": "44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d",
+   "usrec_fred.csv": "30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c",
+   "unrate_alfred_vintages_20261116.csv": "16a31186400a1b335de626ca2427e7a58ec99564aaca43278d0225095fc9e61c",
+   "unrate_fred.csv": "b38f97534d0fe1093cbc6462e68993c65d1a4eb45677c52038f11d68c586b3d4",
+   "icsa_fred.csv": "46b02b00bedba37a54c08bd3c293e2a332e787fce803946ffbe9251a62d3ae16"
+  }
+ },
+ "env": {
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41"
+ }
+}

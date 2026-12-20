@@ -1,0 +1,83 @@
+{
+ "prereg": "0ada5066",
+ "code_commit": "d6e1aa68",
+ "seeds": {
+  "bootstrap": 241000,
+  "block": 24,
+  "reps": 2000
+ },
+ "window": [
+  "1962-01",
+  "2025-08"
+ ],
+ "n_months": 764,
+ "n_eval": 644,
+ "eval_first": "1972-01",
+ "eval_last": "2025-08",
+ "auc_T": 0.7451607269991806,
+ "auc_comp": 0.8040111226038714,
+ "f": 0.05885039560469085,
+ "p_boot": 0.0275,
+ "se_boot": 0.03604415233414867,
+ "mde80": 0.10098129717935092,
+ "half1": 0.04391762452107273,
+ "half2": 0.08535895986433018,
+ "flags": {
+  "A": true,
+  "B": false,
+  "C": true,
+  "D_report_only": false
+ },
+ "verdict": "미확정",
+ "sources": {
+  "dgs_rt": 245,
+  "dgs_final": 520,
+  "tb3_rt": 347,
+  "tb3_final": 418,
+  "snap_mismatch": 0,
+  "sahm_vintage": 764
+ },
+ "selfcheck": {
+  "identity_f_self": 0.0,
+  "n_months": 764,
+  "month_gap_max": 1,
+  "positives": 151,
+  "eval_n": 644,
+  "reproduce_r238": {
+   "auc_T": 0.7447381826956592,
+   "auc_comp": 0.8151728021020458,
+   "f": 0.07043461940638662,
+   "n_eval": 645
+  }
+ },
+ "sens": {
+  "eval_from_2005_07": {
+   "f": 0.11571428571428577,
+   "auc_T": 0.5569047619047619,
+   "auc_comp": 0.6726190476190477,
+   "n_eval": 242
+  },
+  "min_train60": 0.05885039560469085,
+  "min_train180": 0.07827840112201967,
+  "auc_sahm_raw_eval": 0.6347944064586328,
+  "auc_T_only_eval": 0.7451607269991806
+ },
+ "data_hashes": {
+  "rt": {
+   "dgs10_alfred_rt_20261220.csv": "702a159eba6c735ff2e88773a9b1f5f4f47eeeb7f721d6d9230d0ae42994afe1",
+   "tb3ms_alfred_rt_20261220.csv": "37b8ac34d542c15bbbcdc39d0377ec24a4c6646266a85b61fbf4a56708bac39a"
+  },
+  "final": {
+   "fred_dgs10_20261113.csv": "58b7691336499c4e1f5674f62cec4d403fe5173428b090d238adfc433799cc13",
+   "tb3ms_fred.csv": "44d6ea043509f3de6dcd410ebf4d91af7d8c4746ac36a8c5830a6e65ec1b462d",
+   "usrec_fred.csv": "30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c",
+   "unrate_alfred_vintages_20261116.csv": "16a31186400a1b335de626ca2427e7a58ec99564aaca43278d0225095fc9e61c",
+   "unrate_fred.csv": "b38f97534d0fe1093cbc6462e68993c65d1a4eb45677c52038f11d68c586b3d4"
+  }
+ },
+ "env": {
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41"
+ }
+}
