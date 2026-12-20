@@ -1,0 +1,16 @@
+{
+ "f_manual": 0.2481,
+ "match": true,
+ "toy_equal": 0.0,
+ "toy_plus1bp_delta": 0.3767,
+ "rows_eval": 9692,
+ "first": "1988-05-02",
+ "last": "2026-10-22",
+ "first_rebal": "1988-04-29",
+ "w_s_rp_min": 0.1305,
+ "w_s_rp_max": 0.5498,
+ "w_s_6040_min": 0.5148,
+ "w_s_6040_max": 0.6386,
+ "mean_ret_s_bp": 4.309,
+ "mean_rb_bp": 2.09
+}

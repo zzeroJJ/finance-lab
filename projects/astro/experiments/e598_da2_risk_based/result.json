@@ -1,0 +1,44 @@
+{
+ "experiment": "e598_da2_risk_based",
+ "stat": "sharpe_diff",
+ "eval_rows": 9692,
+ "years": 38.4723,
+ "dates": [
+  "1988-05-02",
+  "2026-10-22"
+ ],
+ "f": 0.2481,
+ "se": 0.1024,
+ "mde": 0.2868,
+ "delta": 0.3,
+ "p": 0.014,
+ "ci": [
+  0.0529,
+  0.447
+ ],
+ "half1": 0.3098,
+ "half2": 0.1407,
+ "perf_rp": {
+  "cagr_pct": 7.2874,
+  "mdd_pct": -19.6214,
+  "vol_pct": 6.6901,
+  "sharpe": 1.0517
+ },
+ "perf_6040": {
+  "cagr_pct": 8.8106,
+  "mdd_pct": -34.7373,
+  "vol_pct": 10.5107,
+  "sharpe": 0.8036
+ },
+ "avg_w_s_rp": 0.3285,
+ "first_rebal": "1988-04-29",
+ "turnover_rp_y": 0.6379,
+ "turnover_6040_y": 0.2055,
+ "bh_total_return": {
+  "window": [
+   "1988-01-04",
+   "2026-09-23"
+  ]
+ },
+ "verdict": "규칙 2 — 차이 없음"
+}

@@ -1,0 +1,13 @@
+{
+ "experiment": "e598_da2_risk_based",
+ "stat": "sharpe_diff",
+ "eval_rows": 9692,
+ "years": 38.4723,
+ "dates": [
+  "1988-05-02",
+  "2026-10-22"
+ ],
+ "se_boot400": 0.1038,
+ "mde": 0.2907,
+ "feasible_against_suggested_delta": null
+}
