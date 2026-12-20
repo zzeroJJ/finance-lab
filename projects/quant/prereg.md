@@ -9959,7 +9959,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q233_silver_surge_gate](#q233_silver_surge_gate) | 은(SI=F) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `eade791e` (2026-12-21 03:45) | 완료 (미달, ΔMDD +0.09/+0.10) | [results.md](experiments/_harness/q233_silver_surge_gate/results.md) |
 | [q234_move_daily_gate](#q234_move_daily_gate) | MOVE(금리변동성) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `c216a541` (2026-12-21 03:50) | 완료 (미달, ΔMDD +0.03/−0.02) | [results.md](experiments/_harness/q234_move_daily_gate/results.md) |
 | [q235_curve_flattening_gate](#q235_curve_flattening_gate) | 장단기 금리차(T10Y2Y) 63거래일 급격한 평탄화(확장창 z 음)가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `fcf2421f` (2026-12-21 03:53) | 완료 (미달, ΔMDD +0.80/+1.52·ΔCAGR −0.36/−0.73) | [results.md](experiments/_harness/q235_curve_flattening_gate/results.md) |
-| [q236_krw_weakness_gate](#q236_krw_weakness_gate) | 원/달러 환율(DEXKOUS) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `PENDING` (2026-12-21 04:06) | 진행 중 | TBD |
+| [q236_krw_weakness_gate](#q236_krw_weakness_gate) | 원/달러 환율(DEXKOUS) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `92937feb` (2026-12-21 04:06) | 완료 (미달, ΔMDD +1.92/+3.66·ΔCAGR −0.40/−0.81) | [results.md](experiments/_harness/q236_krw_weakness_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12612,5 +12612,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: PENDING
-- 결과: PENDING
+- 사전등록 커밋: `92937feb`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.15/−19.47/0.778(ΔCAGR −0.40, ΔMDD +1.92, H1 −0.60/+0.03, H2 −0.20/+1.92), κ=0.50 14.74/−17.73/0.831(−0.81, +3.66, H1 −1.21/+0.06, H2 −0.41/+3.66). 5bp 15.08/−19.63·14.60/−17.95, 회전 연 1.22·2.45. f 일별 평균 0.103·f>0 44.0%·최대 1.0·에피소드 156개, 2015-08-24 f 0.473·2020-03-23 f 0.579·2022-10-12 f 0.603·2024-08-05 f 0.000. 후보 최대낙폭 구간 2021-11-24~2023-10-30·2021-11-24~2023-02-24. 자기검정 0.0, 신규 자료 0, 폐기 0건. 원/달러 약세 게이트 축을 접음.
