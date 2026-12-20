@@ -1,0 +1,1 @@
+{"rows": 731, "first": "1963-01", "last": "2023-11", "window_end": "2023-11-30", "se_400": 0.2997, "mde": 0.8392, "seed": 617001, "block": 36, "sun_months": 3334, "spread_months": 779}

@@ -1282,3 +1282,14 @@ datasets:
     unit: persons
     frequency: weekly
     notes: "같은 규약의 ICSA 월평균. as-of 월 2009-04~2025-09의 m-14..m월, 2,970행, 열 asof_month,obs_month,snapshot,icsa_mavg,n_weeks. ALFRED 보관이 2009-05부터라 그 앞은 확정치로 채웠다. 요청: exchange/requests/recession-bot/20261220-2315-alfred-rt-vintages.md 3번."
+  - id: fred_dgs1_20261220
+    source: "FRED API fred/series/observations series_id=DGS1 (1-Year Treasury Constant Maturity Rate, 일별). Astro-season-bot이 2026-12-20 20:50 UTC 수집, 재가공 없이 JSON 관측치를 CSV로 옮김"
+    path: data/raw/dgs1_fred_20261220.csv
+    sha256: "1e7eddae17afa811f3fb0cc67d9cb97c195bdc232716f13394a94fc6712db39e"
+    period_start: 1962-01-02
+    period_end: 2026-12-17
+    timezone: America/New_York
+    unit: percent_annualized
+    frequency: daily
+    canonical: true
+    notes: "헤더 observation_date,DGS1 2열, 데이터행 16,948(1962-01-02~2026-12-17), 빈 값 723행(FRED '.'를 빈칸으로 옮김). 값은 연율 퍼센트. 2026-12-17 끝. e617 Cc3 실험용 10년물-1년물 기간스프레드(DGS10−DGS1) 구성에 쓴다. 실시간 빈티지가 아니라 2026-12-20 기준 현행치."
