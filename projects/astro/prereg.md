@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e590_da3_crisis_sequence](#e590_da3_crisis_sequence) | Da3 크라이시스·시퀀스: S&P500 고점 대비 10% 이상 하락한 월말 출발점에서 60/40 북의 향후 3년 CAGR이 그 밖의 출발점보다 높은가 | `<sha>` (2026-12-21 01:18) | 진행 중 | TBD |
+| [e590_da3_crisis_sequence](#e590_da3_crisis_sequence) | Da3 크라이시스·시퀀스: S&P500 고점 대비 10% 이상 하락한 월말 출발점에서 60/40 북의 향후 3년 CAGR이 그 밖의 출발점보다 높은가 | `3b86a32d` (2026-12-21 01:18) | 완료 (규칙 2: f −0.5249, MDE 4.0218 ≤ δ\* 4.50, p .7251) | [results](experiments/e590_da3_crisis_sequence/results.md) |
 | [e588_dc2_vix_term_structure](#e588_dc2_vix_term_structure) | Dc2 옵션 구조: VIX/VIX3M 기간구조 역전(상위 20%) 다음 21거래일 S&P500 수익이 정상 기간구조(하위 20%)보다 높은가 | `20a12f82` (2026-12-21 00:52) | 완료 (검정력 폐기: MDE 7.1166 > δ\* 7.00, f +6.6083, p .0085) | [results](experiments/e588_dc2_vix_term_structure/results.md) |
 | [e587_dd2_gold_real_yield](#e587_dd2_gold_real_yield) | Dd2 금·원자재 > 전략적 가치: 10년 실질금리(DFII10)가 많이 오른 날 금 수익이 많이 내린 날보다 낮은가 | `9e89455a` (2026-12-21 00:45) | 완료 (규칙 1: f −53.7018, MDE 15.0979 ≤ δ\* 25.00, p .0005) | [results](experiments/e587_dd2_gold_real_yield/results.md) |
 | [e586_db2_intl_diversification](#e586_db2_intl_diversification) | Db2 분산: SPY 80% + 해외국가 ETF 19종 균등 20% 월 리밸런싱이 100% SPY보다 연율 샤프가 높은가 | `f7d3b3c7` (2026-12-21 00:29) | 완료 (규칙 2: f −0.0056, MDE 0.0676 ≤ δ\* 0.15, p .8056) | [results](experiments/e586_db2_intl_diversification/results.md) |
@@ -17956,8 +17956,8 @@ p = 부트 분포에서 |v−f| ≥ |f| 비율(f 중심). 부트는 출발점 �
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `<sha>` (2026-12-21 01:18 KST, 결과 계산 전 푸시)
-- `code_commit`: `<sha>`
+- 사전등록 커밋: `3b86a32d` (2026-12-21 01:18 KST, 결과 계산 전 푸시)
+- `code_commit`: `3b86a32d`
 - `data_hashes`: `sp500_yahoo_1d_20261022` `f682bf06…`, `sp500_tr_yahoo_1d` `322925bb…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f −0.5249%p/년, SE 1.4364, MDE 4.0218 ≤ δ\* 4.50, p .7251, 반쪽 −3.0520/+2.3097. 사전등록 뒤 코드 수정 1건(δ* 상수 2.00→4.50, 판정 불변)

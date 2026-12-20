@@ -1,0 +1,18 @@
+{
+ "experiment": "e590_da3_crisis_sequence",
+ "n_starts": 428,
+ "n_crisis": 127,
+ "n_other": 301,
+ "date_first": "1988-02-29",
+ "date_last": "2023-09-29",
+ "cagr_date_first": "1988-02-29",
+ "date_last_cagr_start": "2023-09-29",
+ "sha_sp": "f682bf06d886cd1f1c986938a652ed10daac97bfb9abac6f1b5853d2e225f79b",
+ "sha_tr": "322925bb91cca28b9800fdd072a16d31fb5337b1076656ee679b0d370d0baf4c",
+ "se_boot400": 1.5032,
+ "mde": 4.2089,
+ "delta": 2.0,
+ "feasible": false,
+ "mean_y": null,
+ "f": null
+}
