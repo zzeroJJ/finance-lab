@@ -9965,7 +9965,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q239_credit_spread_gate](#q239_credit_spread_gate) | Baa−10년 회사채 스프레드(BAA10Y) 63거래일 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `af645278` (2026-12-21 04:33) | 완료 (미달, ΔMDD −0.34/−0.69·ΔCAGR −0.95/−1.89) | [results.md](experiments/_harness/q239_credit_spread_gate/results.md) |
 | [q240_thirtyyear_yield_gate](#q240_thirtyyear_yield_gate) | 30년물 국채금리(DGS30) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `3a6b18b7` (2026-12-21 04:55) | 완료 (채택 κ=0.25, ΔMDD +0.56·ΔCAGR −0.16) | [results.md](experiments/_harness/q240_thirtyyear_yield_gate/results.md) |
 | [q241_two_plus_thirty_yield_gate](#q241_two_plus_thirty_yield_gate) | 2년물·30년물 국채금리 63거래일 급등 확장창 z의 평균이 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `542a162b` (2026-12-21 04:55) | 완료 (채택 κ=0.50, ΔMDD +0.69·ΔCAGR +0.02) | [results.md](experiments/_harness/q241_two_plus_thirty_yield_gate/results.md) |
-| [q242_corp_profit_gate](#q242_corp_profit_gate) | 기업이익(CPROFIT) 4분기 로그 변화 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 05:05) | 진행 중 | TBD |
+| [q242_corp_profit_gate](#q242_corp_profit_gate) | 기업이익(CPROFIT) 4분기 로그 변화 확장창 z가 음일 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `9d5b8bbd` (2026-12-21 05:05) | 완료 (미달, ΔMDD +0.06·ΔCAGR −1.05) | [results.md](experiments/_harness/q242_corp_profit_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -12897,5 +12897,5 @@ N=2 (κ=0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `9d5b8bbd`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.50/−21.33/0.680(ΔCAGR −1.05, ΔMDD +0.06), κ=0.50 13.44/−21.31/0.631(ΔCAGR −2.11, ΔMDD +0.08). 반쪽 H1 −1.18/+0.00·−2.38/+0.00, H2 −0.92/+0.06·−1.84/+0.12로 미달. 5bp 14.49/−21.34·13.43/−21.31, 회전 연 0.11·0.21. f 일별 평균 0.160·f>0 53.5%·최대 1.0·분기 에피소드 11개, 2008-10 f 1.000·2015-08-24 f 0.000·2020-03-23 f 0.049·2022-10-12 f 0.000·2024-08-05 f 0.124. 자기검정 0.0, 신규 자료 0, 폐기 0건. 기업이익 사이클 게이트 축 접음. 사전등록 `9d5b8bbd` 결과 experiments/_harness/q242_corp_profit_gate
