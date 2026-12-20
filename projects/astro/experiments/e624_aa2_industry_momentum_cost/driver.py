@@ -138,7 +138,10 @@ def main(mode="main"):
         f = 100.0 * float(np.mean(s))
         f_direct = 100.0 * float(np.nansum(s) / np.sum(~np.isnan(s)))
         rt = s + 0.01  # +1bp/day (0.01 %)
+        _, s0, _ = build_series(V, cost_bp=0.0)
+        f0 = 100.0 * float(np.mean(s0))
         out = {"direct_f": round(f, 4), "match": bool(abs(f - f_direct) < 1e-10),
+               "gross_f_0bp": round(f0, 4), "gross_match_e602": bool(abs(f0 - 3.4157) < 0.01),
                "toy_shift_delta_f": round(100.0 * float(np.mean(rt)) - f, 4), "toy_expected": 1.0,
                "rows": n, "periods": len(periods),
                "first": str(dates_all.iloc[dates[0]].date()), "last": str(dates_all.iloc[dates[-1]].date()),
