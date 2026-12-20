@@ -1,0 +1,17 @@
+{
+ "experiment": "e633_a9_union8_post16",
+ "window": [
+  "2013-01-02",
+  "2026-10-22"
+ ],
+ "rows": 55248,
+ "dates": 3597,
+ "markets": 16,
+ "n_u8": 9284,
+ "sha": "f682bf06d886cd1f",
+ "se": 2.3548,
+ "mde": 6.5934,
+ "n_u8_post": 9284,
+ "n_non_post": 45964,
+ "f_hidden": true
+}
