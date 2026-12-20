@@ -1,0 +1,12 @@
+{
+ "experiment": "e614_ea3_turning_point",
+ "rows": 21803,
+ "dates": [
+  "1940-01-02",
+  "2026-09-23"
+ ],
+ "folds": 347,
+ "se_boot400": 0.0114,
+ "mde": 0.0318,
+ "feasible_against_suggested_delta": null
+}
