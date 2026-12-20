@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e583_cb2_unrate_change](#e583_cb2_unrate_change) | Cb2 대체 지표: 실업률 12개월 변화가 침체 앞 12개월에 높은가 | `PENDING` (2026-12-20 23:59) | 진행 중 | TBD |
+| [e583_cb2_unrate_change](#e583_cb2_unrate_change) | Cb2 대체 지표: 실업률 12개월 변화가 침체 앞 12개월에 높은가 | `3abff102` (2026-12-20 23:59) | 완료 | [results](experiments/e583_cb2_unrate_change/results.md) |
 | [e582_dual_momentum_taa](#e582_dual_momentum_taa) | Da1 전략·전술 배분: S&P500 12개월 절대 모멘텀 전환이 60/40 월 리밸런싱보다 위험조정 성과가 높은가 | `8dfa92c0` (2026-12-20 23:55) | 완료 (규칙 2: f +0.0552, MDE 0.3050 ≤ δ\* 0.40, p .6240, 반쪽 +0.0792/+0.0347) | [results.md](experiments/e582_dual_momentum_taa/results.md) |
 | [e581_ac1_gap_reversal](#e581_ac1_gap_reversal) | Ac1 장중·시가종가: 개장 갭이 그날 장중에 되돌려지는가 | `a53bb46b` (2026-12-20 23:45) | 완료 (규칙 2: f −0.2661, MDE 9.2915 ≤ δ\* 10.00, p .9355, 반쪽 +2.7800/−2.9857) | [results.md](experiments/e581_ac1_gap_reversal/results.md) |
 | [e580_rebalance_freq](#e580_rebalance_freq) | Db1 리밸런싱 빈도: 60/40 매월 말 리밸런싱이 연 1회 리밸런싱보다 연율 CAGR이 높은가 | `9363ee8c` (2026-12-20 23:30) | 완료 (규칙 2: f −0.1416, MDE 0.2386 ≤ δ\* 0.50, p .095, 반쪽 −0.1050/−0.1761) | [results.md](experiments/e580_rebalance_freq/results.md) |
@@ -17469,8 +17469,8 @@ p = 부트 분포에서 2·min(P(fb ≤ 0), P(fb ≥ 0))(e473 규약). (g_연, g
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: PENDING
-- `code_commit`: PENDING
+- 사전등록 커밋: `3abff102` (2026-12-20 23:59 KST, 결과 계산 전 푸시)
+- `code_commit`: `3abff102`
 - `data_hashes`: `unrate_fred` `b38f9753…` · `usrec_fred` `30b9e2ea…`
 - `env`: Debian trixie, /home/rakazo/venv/bin/python, numpy
-- 판정: PENDING
+- 판정: **규칙 1** f +65.699, SE 20.033, MDE 56.092 ≤ δ\* 60.00, p .0010, 95% [+24.835,+103.534], 반쪽 +61.561/+68.744. 사전등록 뒤 driver.py 수정 0건. 수준 변형은 부호 뒤집힘(−48.65)으로 후보 제외

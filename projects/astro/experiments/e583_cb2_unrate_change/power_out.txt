@@ -1,0 +1,15 @@
+{
+ "experiment": "e583_cb2_unrate_change",
+ "rows": 922,
+ "dates": [
+  "1949-01",
+  "2025-11"
+ ],
+ "rec_months": 243,
+ "share": 0.264,
+ "sd_resid": 142.476,
+ "se_boot400": 20.612,
+ "mde": 57.713,
+ "delta": 60.0,
+ "feasible": true
+}
