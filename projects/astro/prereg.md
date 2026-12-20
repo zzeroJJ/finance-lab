@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e615_bb3_btc_funding_carry](#e615_bb3_btc_funding_carry) | Bb3 캐리 · 롤수익 > 크립토 캐리: BTC 무기한 펀딩비(직전 21일 연환산 평균)가 높을수록 다음 21거래일 BTCUSDT 현물 수익이 낮은가 | `PENDING` (2026-12-21 05:30) | 사전등록 | - |
+| [e615_bb3_btc_funding_carry](#e615_bb3_btc_funding_carry) | Bb3 캐리 · 롤수익 > 크립토 캐리: BTC 무기한 펀딩비(직전 21일 연환산 평균)가 높을수록 다음 21거래일 BTCUSDT 현물 수익이 낮은가 | `59176051` (2026-12-21 05:33) | 완료 (규칙 2: f −0.3299, MDE 1.9724 ≤ δ\* 2.00, p .605) | [results](experiments/e615_bb3_btc_funding_carry/results.md) |
 | [e614_ea3_turning_point](#e614_ea3_turning_point) | Ea3 머신러닝·전환점: S&P 500의 21거래일 추세 반전 여부를 직전 21일 수익·실현변동성·200일선 거리·12개월 수익의 확장창 로지스틱 모형이 표본 밖 AUC 0.5보다 잘 예측하는가 | `2724d949` (2026-12-21 05:35) | 완료 (규칙 1: f +0.0879, MDE 0.0318 ≤ δ\* 0.05, p .0005) | [results](experiments/e614_ea3_turning_point/results.md) |
 | [e613_ea2_signature](#e613_ea2_signature) | Ea2 머신러닝·시그니처: S&P 500과 10년 국채 수익 경로의 리드-래그 시그니처(Lévy area)가 클수록 다음 21거래일 S&P 500 수익이 높은가 | `5783e90a` (2026-12-21 05:15) | 완료 (규칙 2: f +0.5522, MDE 1.2283 ≤ δ\* 2.50, p .2039) | [results](experiments/e613_ea2_signature/results.md) |
 | [e612_cb3_recession_composite](#e612_cb3_recession_composite) | Cb3 경기침체 예측 종합: 기간스프레드·실업률 변화·신규 실업수당 청구 변화의 확장창 z 종합 점수가 침체 앞 12개월에 높은가 | `229cf91f` (2026-12-21 05:00) | 완료 (규칙 1: f +0.7589, MDE 0.3248 ≤ δ\* 0.50, p .0005) | [results](experiments/e612_cb3_recession_composite/results.md) |
@@ -19675,9 +19675,9 @@ p는 63일 블록 부트 2,000회(시드 615001)에서 재뽑은 표본의 기�
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: (커밋 후 채움)
-- `code_commit`: (커밋 후 채움)
+- 사전등록 커밋: `59176051`
+- `code_commit`: `59176051` (driver.py·power_out.txt·delta.json 포함)
 - `data_hashes` (`manifest.yaml`과 일치): `btcusdt_binance_spot_1d` `2788a43da284…`, `btcusdt_funding_binance_um` `850c6926e309…`, `sp500_tr_yahoo_1d` `322925bb91cc…`
 - 시드 확인(사전등록과 양방향 일치): 615001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, python3, numpy. LLM 없음
-- 판정: (실행 후 채움)
+- 판정: **규칙 2 — 차이 없음** (MDE 1.9724 ≤ δ\* 2.00). f −0.3299bp/일 per 1 %/년 펀딩, SE 0.7044, p .605, 95% [−2.1277,+0.5530], 반쪽 −0.4374/−0.0748. 사전등록 뒤 코드 수정 0건

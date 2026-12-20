@@ -1,0 +1,13 @@
+{
+ "slope": -0.32985286,
+ "direct": -0.32985286,
+ "abs_diff": 0.0,
+ "rows": 2617,
+ "first_signal": "2019-09-30",
+ "last_signal": "2026-11-28",
+ "window_end": "2026-12-19",
+ "all_finite": true,
+ "toy_inject_delta": 0.5,
+ "first_close": "2019-09-30",
+ "last_close_end": "2026-12-19"
+}
