@@ -1,0 +1,40 @@
+/home/rakazo/bots/cmwc4bbtasl46f3m545nv0wfc/finance-lab/projects/coin/experiments/C201_wknd_qv_xs/run.py:41: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wd = C.index.dayofweek
+{
+ "id": "C201",
+ "prereg": "PENDING",
+ "main": {
+  "ann_pct": 2.4911283198012057,
+  "cagr": 0.0125498976018239,
+  "mdd": -0.47725113879388137,
+  "n": 2540,
+  "start": "2020-01-06",
+  "end": "2026-12-19",
+  "p": 0.39930034982508744,
+  "ci": [
+   -9.717988851789865,
+   13.05596602839619
+  ],
+  "f_h1": -3.492952033841511,
+  "f_h2": 8.475208673443921,
+  "gross_pct": 8.697452309505397,
+  "fund_pct": -3.0126239500417507,
+  "cost_pct": 22.20944038533224
+ },
+ "verdict": "판별 불가",
+ "sens": {
+  "w60": -0.5778683177229874,
+  "cost0": 5.684828359463647,
+  "sun_only": -0.32654338505683467
+ },
+ "checks": {
+  "rebal_days": 363,
+  "ann_identity": 0.0,
+  "btc_beta_of_book": -0.012179638690796623
+ },
+ "window": {
+  "start": "2020-01-06",
+  "end": "2026-12-19",
+  "n": 2540
+ }
+}
