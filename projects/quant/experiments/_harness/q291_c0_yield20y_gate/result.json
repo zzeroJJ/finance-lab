@@ -1,0 +1,167 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_c0": {
+  "cagr": 13.04,
+  "mdd": -26.39,
+  "calmar": 0.494,
+  "mdd_span": [
+   "2022-01-03",
+   "2022-12-28"
+  ]
+ },
+ "signal": {
+  "asset": "DGS20_t - DGS20_{t-63} expanding z",
+  "window_days": 63,
+  "min_obs": 252,
+  "sources": {
+   "dgs20": {
+    "start": "1962-01-02",
+    "end": "2026-12-17",
+    "rows": 14536
+   }
+  },
+  "signal_days": 14222,
+  "z_mean": 0.024,
+  "z_min": -7.394,
+  "z_max": 7.561,
+  "f_mean_daily": 0.196,
+  "f_gt0_share_daily": 0.508,
+  "f_mean": 0.143,
+  "f_gt0_share": 0.502,
+  "f_max": 1.0,
+  "episodes": 164,
+  "key_days": {
+   "2015-08-24": {
+    "z": -0.376,
+    "f": 0.0,
+    "f_prev": 0.0
+   },
+   "2020-03-23": {
+    "z": -1.969,
+    "f": 0.0,
+    "f_prev": 0.0
+   },
+   "2022-10-12": {
+    "z": 1.524,
+    "f": 0.762,
+    "f_prev": 0.753
+   },
+   "2024-08-05": {
+    "z": -1.088,
+    "f": 0.0,
+    "f_prev": 0.0
+   }
+  }
+ },
+ "overlap_with_adopted": {
+  "q290_dgs1": {
+   "f_prev_corr": 0.438,
+   "both_on_share": 0.375,
+   "either_on_share": 0.714
+  },
+  "q247_avg_dgs2_dgs30": {
+   "f_prev_corr": 0.926,
+   "both_on_share": 0.489,
+   "either_on_share": 0.583
+  },
+  "q237_dgs2": {
+   "f_prev_corr": 0.592,
+   "both_on_share": 0.439,
+   "either_on_share": 0.703
+  },
+  "q275_mortgage": {
+   "f_prev_corr": 0.743,
+   "both_on_share": 0.362,
+   "either_on_share": 0.58
+  }
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 12.72,
+   "mdd": -24.4,
+   "calmar": 0.521,
+   "dcagr": -0.31,
+   "dmdd": 1.99,
+   "h1": {
+    "dcagr": -0.33,
+    "dmdd": 0.04,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.29,
+    "dmdd": 1.99,
+    "ok": false
+   },
+   "mdd_span": [
+    "2022-01-03",
+    "2022-12-28"
+   ],
+   "cost5bp": {
+    "cagr": 12.63,
+    "mdd": -24.53
+   },
+   "turn_per_yr": 1.62,
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 12.4,
+   "mdd": -22.59,
+   "calmar": 0.549,
+   "dcagr": -0.63,
+   "dmdd": 3.8,
+   "h1": {
+    "dcagr": -0.67,
+    "dmdd": 0.09,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.6,
+    "dmdd": 4.03,
+    "ok": false
+   },
+   "mdd_span": [
+    "2010-04-23",
+    "2010-10-04"
+   ],
+   "cost5bp": {
+    "cagr": 12.22,
+    "mdd": -22.62
+   },
+   "turn_per_yr": 3.24,
+   "pass": false
+  }
+ },
+ "self_test_max_diff": 0.0,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "pass_any": false
+}
