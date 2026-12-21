@@ -10001,7 +10001,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q275_mortgage_c0_gate](#q275_mortgage_c0_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 C0 책 전체 수익을 연속 축소하면 C0 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e30e40c6` (2026-12-21 10:36) | 완료 (채택 κ=0.25, κ=0.50 미달: ΔMDD +2.46/+4.05·ΔCAGR −0.11/−0.24) | [results.md](experiments/_harness/q275_mortgage_c0_gate/results.md) |
 | [q276_mortgage_spread_gate](#q276_mortgage_spread_gate) | 모기지 스프레드(30년 고정 모기지 금리 − 10년 국채금리) 13주 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `7e0bd787` (2026-12-21 10:44) | 완료 (미달, ΔMDD +0.29/+0.57·ΔCAGR −0.44/−0.89) | [results.md](experiments/_harness/q276_mortgage_spread_gate/results.md) |
 | [q277_hashrate_capitulation_gate](#q277_hashrate_capitulation_gate) | BTC 해시레이트 63일 급락(마이너 항복)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e23b6d35` (2026-12-21 10:55) | 완료 (미달: ΔMDD +0.48/+0.96·ΔCAGR −0.62/−1.25) | [results.md](experiments/_harness/q277_hashrate_capitulation_gate/results.md) |
-| [q278_vix_tail_gate](#q278_vix_tail_gate) | VIX 수준(ln) 확장창 z 꼬리(z>1 램프 f=clip(z−1,0,1))가 극단일 때 다음 날 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `TBD` (2026-12-21 11:06) | 진행 중 | TBD |
+| [q278_vix_tail_gate](#q278_vix_tail_gate) | VIX 수준(ln) 확장창 z 꼬리(z>1 램프 f=clip(z−1,0,1))가 극단일 때 다음 날 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `7771bc10` (2026-12-21 11:06) | 완료 (미달: ΔMDD −0.87/−4.35·ΔCAGR −1.60/−3.24) | [results.md](experiments/_harness/q278_vix_tail_gate/results.md) |
 
 
 
@@ -14611,5 +14611,5 @@ N=2 (κ 0.50·1.00). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `TBD`
-- 결과: TBD
+- 사전등록 커밋: `7771bc10`
+- 결과: **미달 — VIX 수준 꼬리 게이트 축을 접었습니다**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.50 13.94/−22.26/0.626(ΔCAGR −1.60, ΔMDD −0.87, H1 −1.61/+0.68, H2 −1.59/+0.51: 미달), κ=1.00 12.31/−25.74/0.478(−3.24, −4.35, H1 −3.25/+0.02, H2 −3.22/−1.27: 미달). 5bp 13.81/−22.33·12.04/−25.88, 회전 연 2.44·4.88. 신호 9,062일, z 평균 −0.015(최소 −2.233·최대 4.508), f 일별 평균 0.096·f>0 18.6%·최대 1.0, 보드 창 f 평균 0.072·f>0 13.2%·에피소드 84개. 2015-08-24 f 0.189·2020-03-23 f 1.000·2022-10-12 f 0.723·2024-08-05 f 0.000. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-12-11. 자기검정 0.0, 신규 자료 0, 폐기 0건. 사전등록 `7771bc10` 결과 experiments/_harness/q278_vix_tail_gate/results.md
