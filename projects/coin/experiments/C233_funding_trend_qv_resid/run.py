@@ -93,7 +93,7 @@ def main() -> int:
         v = "판별 불가"
 
     r = C.pct_change(fill_method=None)
-    out = {"id": "C233", "prereg": "TBD233", "main": main_res, "verdict": v,
+    out = {"id": "C233", "prereg": "c9a51e98", "main": main_res, "verdict": v,
            "sens": {"w20": run(fslope(F, 20), qvlog(Q, 20), 10.0)[0]["ann_pct"],
                     "w60": run(fslope(F, 60), qvlog(Q, 60), 10.0)[0]["ann_pct"],
                     "cost0": run(S30, X30, 0.0)[0]["ann_pct"]},
