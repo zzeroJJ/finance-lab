@@ -1,0 +1,28 @@
+{
+ "experiment": "e649_a9_union8_drop_phpre",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "drop_mask": "PH_PRE",
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 515,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_drop_in_u8": 94,
+ "share_test_pct": 14.7649,
+ "sha": "f682bf06d886cd1f",
+ "f": 12.6879,
+ "se": 3.2077,
+ "mde": 8.9815,
+ "p_boot": 0.0005,
+ "ci95": [
+  6.1895,
+  18.9349
+ ],
+ "half": [
+  12.752,
+  12.6318
+ ]
+}
