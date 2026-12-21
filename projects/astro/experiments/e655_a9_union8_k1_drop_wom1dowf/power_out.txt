@@ -1,0 +1,20 @@
+{
+ "experiment": "e655_a9_union8_k1_drop_wom1dowf",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 385,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_single_in_u8": 523,
+ "n_overlap_in_u8": 86,
+ "n_drop_in_single": 138,
+ "share_test_pct": 11.0378,
+ "sha": "f682bf06d886cd1f",
+ "se": 3.3632,
+ "mde": 9.4169,
+ "f_hidden": true
+}
