@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e642_a9_union8_sp_tr_post](#e642_a9_union8_sp_tr_post) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 S&P 500 총수익 프리미엄이 12.00bp/일 이상 남는가 | `PENDING` (2026-12-21 10:09 KST) | 사전등록 | TBD |
+| [e642_a9_union8_sp_tr_post](#e642_a9_union8_sp_tr_post) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 S&P 500 총수익 프리미엄이 12.00bp/일 이상 남는가 | `26fef7f8` (2026-12-21 10:09 KST) | 완료 (규칙 1: f +16.1539, MDE 10.378 ≤ δ\* 12.00, p .0005) | [results](experiments/e642_a9_union8_sp_tr_post/results.md) |
 | [e641_a9_union8_spx_session_did](#e641_a9_union8_spx_session_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 S&P 500 프리미엄 장중·야간 구성이 2013년 이후 장중으로 옮겨갔는가 DiD | `2caae942` (2026-12-21 09:57 KST) | 완료 (규칙 2: f −9.8400, MDE 15.102 ≤ δ\* 16.00, p .071) | [results](experiments/e641_a9_union8_spx_session_did/results.md) |
 | [e640_a9_union8_spx_session](#e640_a9_union8_spx_session) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 S&P 500 프리미엄이 미국 장중에 더 실리는가 | `2ada17f6` (2026-12-21 09:48 KST) | 완료 (규칙 2: f +9.9807, MDE 7.928 ≤ δ\* 10.00, p .001) | [results](experiments/e640_a9_union8_spx_session/results.md) |
 | [e639_a9_union8_etf_spy_did](#e639_a9_union8_etf_spy_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 ETF−S&P 500 잔여 프리미엄이 2013년 이후 붕괴했는가 DiD | `a8afa6b2` (2026-12-21 09:41 KST) | 완료 (규칙 1: f −11.9599, MDE 9.3586 ≤ δ\* 10.00, p .0005) | [results](experiments/e639_a9_union8_etf_spy_did/results.md) |
@@ -21686,9 +21686,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: (실행 뒤 채움)
-- `code_commit`: (실행 뒤 채움)
-- `data_hashes` (`manifest.yaml`과 일치): (실행 뒤 채움)
+- 사전등록 커밋: `26fef7f8` (2026-12-21 10:09 KST, 결과 계산 전 푸시)
+- `code_commit`: `26fef7f8` (사전등록 뒤 코드 수정 0건; driver.py md5 `d6f355ddc0923041ec5d3173478e408d`)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `322925bb…`, `sp500_yahoo_1d` `4122e254…`(기준선)
 - 시드 확인(사전등록과 양방향 일치): 642001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: (실행 뒤 채움)
+- 판정: **규칙 1 — 12.00bp/일 프리미엄 남음**. f +16.1539bp/일, SE 3.7063, MDE 10.3775 ≤ δ* 12.00, p .0005, 95% [8.7993,23.1080], 반쪽 +13.6294/+18.3750. 같은 창 S&P 500 가격지수 +16.0252와 차 +0.1287(배당 몫), 2013~2019 +13.5346·2020~2026 +18.8473·2020 제외 +10.8304, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
