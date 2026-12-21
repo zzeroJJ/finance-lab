@@ -1,0 +1,19 @@
+{
+ "experiment": "e652_a9_union8_drop_t7",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "drop_mask": "T7",
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 572,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_drop_in_u8": 37,
+ "share_test_pct": 16.3991,
+ "sha": "f682bf06d886cd1f",
+ "se": 2.9967,
+ "mde": 8.3908,
+ "f_hidden": true
+}
