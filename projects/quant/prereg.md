@@ -9992,7 +9992,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q266_bis_house_price_gate](#q266_bis_house_price_gate) | BIS 미국 실질 주택가격 4분기 로그 변화의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `dfaaa6fd` (2026-12-21 09:03) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.93 / κ0.50 ΔMDD +0.08·ΔCAGR −1.89) | [results.md](experiments/_harness/q266_bis_house_price_gate/results.md) |
 | [q267_btc_crash_gate](#q267_btc_crash_gate) | BTC(Coinbase BTC-USD) 63일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d0c9ef6c` (2026-12-21 09:18) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.26 / κ0.50 ΔMDD +0.08·ΔCAGR −0.53) | [results.md](experiments/_harness/q267_btc_crash_gate/results.md) |
 | [q268_funding_rate_gate](#q268_funding_rate_gate) | BTC 무기한 펀딩레이트 7일 합의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4b86bae5` (2026-12-21 09:27) | 완료 (미달, ΔMDD 0.00·ΔCAGR −0.24 / κ0.50 ΔMDD 0.00·ΔCAGR −0.48) | [results.md](experiments/_harness/q268_funding_rate_gate/results.md) |
-| [q269_mortgage_eq3t_gate](#q269_mortgage_eq3t_gate) | 채택된 30년 모기지 금리 급등 게이트(q263)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `PRE` (2026-12-21 09:33) | 사전등록 | - |
+| [q269_mortgage_eq3t_gate](#q269_mortgage_eq3t_gate) | 채택된 30년 모기지 금리 급등 게이트(q263)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `932c2286` (2026-12-21 09:33) | 완료 (채택 κ0.25·0.50, ΔMDD +2.09/+3.10·ΔCAGR −0.03/−0.07) | [results.md](experiments/_harness/q269_mortgage_eq3t_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14182,4 +14182,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: PRE
+- 사전등록 커밋: `932c2286`
+- 결과: **채택(κ=0.25·0.50, 등급 없음)**. 기준 보드 EQ3T 13.28/−23.65/0.561 대 κ=0.25 13.24/−21.56/0.614(ΔCAGR −0.03, ΔMDD +2.09, H1 −0.06/+1.01, H2 −0.01/+2.73: 통과), κ=0.50 13.20/−20.55/0.643(−0.07, +3.10, H1 −0.12/+2.03, H2 −0.03/+5.30: 통과). 5bp 13.21/−21.60·13.13/−20.61, 회전 연 0.63·1.26. MORTGAGE30US 1971-04-02~2026-12-17 2,908행, z 평균 −0.010(최소 −6.604·최대 6.852), f 일별 평균 0.141·f>0 44.7%·최대 1.0·에피소드 84개, 보드 창 f 평균 0.124·f>0 44.0%. 2015-08-24 f 0.088·2020-03-23 f 0.000·2022-10-12 f 1.000·2024-08-05 f 0.000, 최대낙폭 구간 두 칸 다 2008-03-18~2008-10-23, 자기검정 0.0, 신규 자료 0, 폐기 0건. 30년 모기지 금리 급등 게이트의 EQ3T 적용 축 유지, 보드 반영은 YJK 결정. 사전등록 `932c2286` 결과 experiments/_harness/q269_mortgage_eq3t_gate
