@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e637_a9_union8_etf_spy_adj](#e637_a9_union8_etf_spy_adj) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 날 S&P 500 수익을 빼도 12.00bp/일 이상 남는가 | `PENDING` (2026-12-21 09:18 KST) | 사전등록 | TBD |
+| [e637_a9_union8_etf_spy_adj](#e637_a9_union8_etf_spy_adj) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 날 S&P 500 수익을 빼도 12.00bp/일 이상 남는가 | `37f76a1d` (2026-12-21 09:18 KST) | 규칙 2 | [results](experiments/e637_a9_union8_etf_spy_adj/results.md) |
 | [e636_etf_vs_local_u8](#e636_etf_vs_local_u8) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 나라 현지 지수보다 10.00bp/일 이상 큰가 | `3d651b85` (2026-12-21 09:06 KST) | 규칙 2 | [results](experiments/e636_etf_vs_local_u8/results.md) |
 | [e635_a9_union8_session_etf](#e635_a9_union8_session_etf) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 ETF 프리미엄이 미국 장중에 더 실리는가 | `PENDING` (2026-12-21 08:57) | 사전등록 | [results](experiments/e635_a9_union8_session_etf/results.md) |
 | [e633_a9_union8_post16](#e633_a9_union8_post16) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄이 16시장 패널에서 8.00bp/일 이상 남는가 | `PENDING` (2026-12-21 08:39) | 사전등록 | [results](experiments/e633_a9_union8_post16/results.md) |
@@ -21297,9 +21297,9 @@ e634는 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄이 
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `PENDING` (2026-12-21 09:18 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `37f76a1d` (2026-12-21 09:18 KST, 결과 계산 전 푸시)
+- `code_commit`: `37f76a1d` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `ew_etf_bundle_1d_20261113` `110a927a…`, `sp500_yahoo_1d` `4122e254…`, `sp500_tr_yahoo_1d` `322925bb…`
 - 시드 확인(사전등록과 양방향 일치): 637001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: PENDING
+- 판정: **규칙 2 — 12.00bp/일 차이 없음**. f −0.3318bp/일, SE 2.2024, MDE 6.1668 ≤ δ* 12.00, p .8866, 95% [−4.4845,+4.1033], 반쪽 −1.4000/+0.6065. 원 ETF 프리미엄 +15.6725 대 같은 날 S&P 500 프리미엄 +16.0043, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
