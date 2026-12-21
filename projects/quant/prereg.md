@@ -9990,7 +9990,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q264_fed_funds_shock_gate](#q264_fed_funds_shock_gate) | 연방기금 실효금리(DFF) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b1625c8` (2026-12-21 08:50) | 완료 (미달, ΔMDD +0.64·ΔCAGR −0.18 / H1 CAGR −0.40) | [results.md](experiments/_harness/q264_fed_funds_shock_gate/results.md) |
 | [q265_wti_crash_gate](#q265_wti_crash_gate) | WTI 원유(USO) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `f6c40f64` (2026-12-21 08:57) | 완료 (미달, ΔMDD +0.34·ΔCAGR −0.67 / κ0.50 ΔMDD +0.68·ΔCAGR −1.35) | [results.md](experiments/_harness/q265_wti_crash_gate/results.md) |
 | [q266_bis_house_price_gate](#q266_bis_house_price_gate) | BIS 미국 실질 주택가격 4분기 로그 변화의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `dfaaa6fd` (2026-12-21 09:03) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.93 / κ0.50 ΔMDD +0.08·ΔCAGR −1.89) | [results.md](experiments/_harness/q266_bis_house_price_gate/results.md) |
-| [q267_btc_crash_gate](#q267_btc_crash_gate) | BTC(Coinbase BTC-USD) 63일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `pending` (2026-12-21 09:18) | 진행 | - |
+| [q267_btc_crash_gate](#q267_btc_crash_gate) | BTC(Coinbase BTC-USD) 63일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d0c9ef6c` (2026-12-21 09:18) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.26 / κ0.50 ΔMDD +0.08·ΔCAGR −0.53) | [results.md](experiments/_harness/q267_btc_crash_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14088,5 +14088,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (이 커밋)
-- 결과: (실행 뒤)
+- 사전등록 커밋: `d0c9ef6c`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.29/−21.31/0.717(ΔCAGR −0.26, ΔMDD +0.08, H1 0.00/0.00, H2 −0.51/+0.79: 미달), κ=0.50 15.02/−21.31/0.705(−0.53, +0.08, H1 0.00/0.00, H2 −1.05/+1.57: 미달). 5bp 15.23/−21.31·14.90/−21.31, 회전 연 1.02·2.03. BTC 2015-07-20~2026-12-20 4,172행, 신호 3,858일, z 평균 −0.139(최소 −3.496·최대 +4.449), BTC 일별 f 평균 0.228·f>0 57.0%, 주식 일별 f 평균 0.102·f>0 26.2%·최대 1.0·에피소드 64개. 2015-08-24 f 0.000·2020-03-23 f 0.767·2022-10-12 f 0.421·2024-08-05 f 0.392. 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25(기준 2021-11-24~2023-10-30에서 이동). 자기검정 0.0, 신규 자료 0, 폐기 0건. BTC 급락 게이트 축 접음. 사전등록 `d0c9ef6c` 결과 experiments/_harness/q267_btc_crash_gate
