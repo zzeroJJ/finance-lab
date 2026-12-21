@@ -10000,7 +10000,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q274_m2_growth_gate](#q274_m2_growth_gate) | M2 통화량 6개월 연율 성장률의 확장창 z가 낮을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `897e5ab7` (2026-12-21 10:25) | 완료 (미달, ΔMDD +1.10/+2.12·ΔCAGR −0.76/−1.54) | [results.md](experiments/_harness/q274_m2_growth_gate/results.md) |
 | [q275_mortgage_c0_gate](#q275_mortgage_c0_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 C0 책 전체 수익을 연속 축소하면 C0 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e30e40c6` (2026-12-21 10:36) | 완료 (채택 κ=0.25, κ=0.50 미달: ΔMDD +2.46/+4.05·ΔCAGR −0.11/−0.24) | [results.md](experiments/_harness/q275_mortgage_c0_gate/results.md) |
 | [q276_mortgage_spread_gate](#q276_mortgage_spread_gate) | 모기지 스프레드(30년 고정 모기지 금리 − 10년 국채금리) 13주 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `7e0bd787` (2026-12-21 10:44) | 완료 (미달, ΔMDD +0.29/+0.57·ΔCAGR −0.44/−0.89) | [results.md](experiments/_harness/q276_mortgage_spread_gate/results.md) |
-| [q277_hashrate_capitulation_gate](#q277_hashrate_capitulation_gate) | BTC 해시레이트 63일 급락(마이너 항복)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `TBD` (2026-12-21 10:55) | 진행 중 | TBD |
+| [q277_hashrate_capitulation_gate](#q277_hashrate_capitulation_gate) | BTC 해시레이트 63일 급락(마이너 항복)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e23b6d35` (2026-12-21 10:55) | 완료 (미달: ΔMDD +0.48/+0.96·ΔCAGR −0.62/−1.25) | [results.md](experiments/_harness/q277_hashrate_capitulation_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14562,5 +14562,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `e23b6d35`
+- 결과: **미달 — BTC 해시레이트 급락 게이트 축을 접었습니다**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.93/−20.91/0.714(ΔCAGR −0.62, ΔMDD +0.48, H1 −0.43/0.00, H2 −0.81/+0.48: 미달), κ=0.50 14.30/−20.43/0.700(−1.25, +0.96, H1 −0.86/0.00, H2 −1.62/+0.96: 미달). 5bp 14.72/−21.40·13.89/−21.41, 회전 연 3.58·7.15. 신호 6,227일, z 평균 −0.315(최소 −2.187·최대 4.059), f 일별 평균 0.217·f>0 82.5%·최대 1.0·에피소드 89개, 보드 창 f 평균 0.161·f>0 61.4%. 2015-08-24 f 0.276·2020-03-23 f 0.384·2022-10-12 f 0.055·2024-08-05 f 0.216, 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 0, 폐기 0건. 사전등록 `e23b6d35` 결과 experiments/_harness/q277_hashrate_capitulation_gate
