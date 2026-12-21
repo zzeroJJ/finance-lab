@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [r321](#r321) | Cb2 대체 지표 일흔일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 제약(Fama-French 49업종 Drugs) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `pending` (2026-12-21 12:21) | 사전등록 | [results.md](experiments/r321/results.md) |
+| [r321](#r321) | Cb2 대체 지표 일흔일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 제약(Fama-French 49업종 Drugs) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `c27dd62b` (2026-12-21 12:21) | 완료 (R1 정보 없음·R2 미확정) | [results.md](experiments/r321/results.md) |
 | [r320](#r320) | Cb2 대체 지표 일흔여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 보험(Fama-French 49업종 Insur) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `841a2513` (2026-12-21 12:15) | 완료 (R1 미확정·R2 정보 없음) | [results.md](experiments/r320/results.md) |
 | [r319](#r319) | Cb2 대체 지표 일흔다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 완구(Fama-French 49업종 Toys) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `95ebe290` (2026-12-21 12:12) | 완료 (정보 없음) | [results.md](experiments/r319/results.md) |
 | [r318](#r318) | Cb2 대체 지표 일흔네 번째 시험: 기간스프레드+Sahm+청구 모형에 담배(Fama-French 49업종 Smoke) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `fa4e95be` (2026-12-21 11:55) | 완료 (R1 정보 없음·R2 미확정) | [results.md](experiments/r318/results.md) |
@@ -11884,9 +11884,9 @@ r218과 다른 점은 두 가지다. 달력이 정정됐고, 팩터 슬리브 �
 - 민감도(판정 밖): 최소 훈련 60/180개월, 특징 단독 AUC, 평가 2010-01~ 구간.
 
 ### 5. 실행 기록 칸
-- 사전등록 커밋: `pending`
-- 실행. (사후 기입)
-- 코드: `experiments/r321/drugs_alt.py` md5 `pending`, 두 번 실행 result.json md5 `pending`.
+- 사전등록 커밋: `c27dd62b`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1(Drugs 12개월 합) 0.8515 f −0.0077(p_boot .6790, Holm 1.0000, 반쪽 −0.0199/+0.0055, 보고용 MDE80 .0591, 정보 없음), R2(3개월 합) 0.8640 f +0.0047(p_boot .3360, Holm .6720, 반쪽 +0.0010/+0.0083, 보고용 MDE80 .0223, 미확정). R1 A 거짓·R2 A·C 참·B 거짓 → 접는 범위 미발동. 단독 AUC 0.5676/0.5435, 최소 훈련 60 −0.0077/+0.0047·180 −0.0105/+0.0008, 평가 2010~ −0.0026/−0.0044.
+- 코드: `experiments/r321/drugs_alt.py` md5 `d7dd9e20`, 두 번 실행 result.json md5 `147efcdd` 동일, prereg 필드 채운 최종본 `3ec05fca`. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2,000/2,000회). 등급 변경 0.
 - `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
 - 시드: 321000
 
