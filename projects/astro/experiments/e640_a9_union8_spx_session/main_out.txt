@@ -1,0 +1,29 @@
+{
+ "experiment": "e640_a9_union8_spx_session",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_u8": 609,
+ "sha": "f682bf06d886cd1f",
+ "f": 9.9807,
+ "se": 2.8314,
+ "mde": 7.928,
+ "p_boot": 0.001,
+ "n_u8_post": 609,
+ "n_non_post": 2879,
+ "ci95": [
+  4.3186,
+  15.2059
+ ],
+ "f_intraday": 13.0029,
+ "se_intraday": 2.9653,
+ "f_overnight": 3.0222,
+ "se_overnight": 1.5144,
+ "half": [
+  11.3418,
+  8.7857
+ ]
+}

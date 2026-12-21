@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e640_a9_union8_spx_session](#e640_a9_union8_spx_session) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 S&P 500 프리미엄이 미국 장중에 더 실리는가 | `PENDING` (2026-12-21 09:47) | 사전등록 | [results](experiments/e640_a9_union8_spx_session/results.md) |
+| [e640_a9_union8_spx_session](#e640_a9_union8_spx_session) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 S&P 500 프리미엄이 미국 장중에 더 실리는가 | `2ada17f6` (2026-12-21 09:48 KST) | 완료 (규칙 2: f +9.9807, MDE 7.928 ≤ δ\* 10.00, p .001) | [results](experiments/e640_a9_union8_spx_session/results.md) |
 | [e639_a9_union8_etf_spy_did](#e639_a9_union8_etf_spy_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 ETF−S&P 500 잔여 프리미엄이 2013년 이후 붕괴했는가 DiD | `a8afa6b2` (2026-12-21 09:41 KST) | 완료 (규칙 1: f −11.9599, MDE 9.3586 ≤ δ\* 10.00, p .0005) | [results](experiments/e639_a9_union8_etf_spy_did/results.md) |
 | [e638_a9_union8_post_etf_ex2020](#e638_a9_union8_post_etf_ex2020) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 ETF 20종 프리미엄이 2020년 급반등 구간을 빼도 12.00bp/일 이상 남는가 | `86e7b6cc` (2026-12-21 09:31 KST) | 규칙 2 | [results](experiments/e638_a9_union8_post_etf_ex2020/results.md) |
 | [e637_a9_union8_etf_spy_adj](#e637_a9_union8_etf_spy_adj) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 날 S&P 500 수익을 빼도 12.00bp/일 이상 남는가 | `37f76a1d` (2026-12-21 09:18 KST) | 규칙 2 | [results](experiments/e637_a9_union8_etf_spy_adj/results.md) |
@@ -21520,9 +21520,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `2ada17f6` (2026-12-21 09:48 KST, 결과 계산 전 푸시)
+- `code_commit`: `2ada17f6` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d` `4122e254…`, `sp500_tr_yahoo_1d` `322925bb…`
 - 시드 확인(사전등록과 양방향 일치): 640001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: 실행 전 (결과 계산 뒤 채움)
+- 판정: **규칙 2 — 10.00bp/일 차이 없음**. f +9.9807bp/일, SE 2.8314, MDE 7.9280 ≤ δ* 10.00, p .0010, 95% [+4.3186,+15.2059], 반쪽 +11.3418/+8.7857. 장중 +13.0029·야간 +3.0222(합 y +16.0252), 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.

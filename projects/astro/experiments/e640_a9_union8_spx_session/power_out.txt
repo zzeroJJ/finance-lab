@@ -1,0 +1,16 @@
+{
+ "experiment": "e640_a9_union8_spx_session",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_u8": 609,
+ "sha": "f682bf06d886cd1f",
+ "se": 2.9543,
+ "mde": 8.2719,
+ "n_u8_post": 609,
+ "n_non_post": 2879,
+ "f_hidden": true
+}
