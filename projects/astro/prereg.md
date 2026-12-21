@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e639_a9_union8_etf_spy_did](#e639_a9_union8_etf_spy_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 ETF−S&P 500 잔여 프리미엄이 2013년 이후 붕괴했는가 DiD | `PENDING` (2026-12-21 09:41) | 사전등록 | [results](experiments/e639_a9_union8_etf_spy_did/results.md) |
+| [e639_a9_union8_etf_spy_did](#e639_a9_union8_etf_spy_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 ETF−S&P 500 잔여 프리미엄이 2013년 이후 붕괴했는가 DiD | `a8afa6b2` (2026-12-21 09:41 KST) | 완료 (규칙 1: f −11.9599, MDE 9.3586 ≤ δ\* 10.00, p .0005) | [results](experiments/e639_a9_union8_etf_spy_did/results.md) |
 | [e638_a9_union8_post_etf_ex2020](#e638_a9_union8_post_etf_ex2020) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 ETF 20종 프리미엄이 2020년 급반등 구간을 빼도 12.00bp/일 이상 남는가 | `86e7b6cc` (2026-12-21 09:31 KST) | 규칙 2 | [results](experiments/e638_a9_union8_post_etf_ex2020/results.md) |
 | [e637_a9_union8_etf_spy_adj](#e637_a9_union8_etf_spy_adj) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 날 S&P 500 수익을 빼도 12.00bp/일 이상 남는가 | `37f76a1d` (2026-12-21 09:18 KST) | 규칙 2 | [results](experiments/e637_a9_union8_etf_spy_adj/results.md) |
 | [e636_etf_vs_local_u8](#e636_etf_vs_local_u8) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 나라 현지 지수보다 10.00bp/일 이상 큰가 | `3d651b85` (2026-12-21 09:06 KST) | 규칙 2 | [results](experiments/e636_etf_vs_local_u8/results.md) |
@@ -21450,9 +21450,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `a8afa6b2` (2026-12-21 09:41 KST, 결과 계산 전 푸시)
+- `code_commit`: `a8afa6b2` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `ew_etf_bundle_1d_20261113` `110a927a…`, `sp500_yahoo_1d` `4122e254…`, `sp500_tr_yahoo_1d` `322925bb…`
 - 시드 확인(사전등록과 양방향 일치): 639001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: 실행 전 (결과 계산 뒤 채움)
+- 판정: **규칙 1 — 잔여 프리미엄 붕괴**. f −11.9599bp/일, SE 3.3424, MDE 9.3586 ≤ δ* 10.00, p .0005, 95% [−18.4509,−5.0507], 반쪽 −13.0281/−11.0216. post 잔여 −0.3318 대 pre +11.6281, 같은 날 S&P 500 프리미엄 post +16.0043·pre +19.3442, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
