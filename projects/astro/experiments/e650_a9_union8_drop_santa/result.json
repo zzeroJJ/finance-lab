@@ -1,0 +1,28 @@
+{
+ "experiment": "e650_a9_union8_drop_santa",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "drop_mask": "SANTA",
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 539,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_drop_in_u8": 70,
+ "share_test_pct": 15.453,
+ "sha": "f682bf06d886cd1f",
+ "f": 14.649,
+ "se": 3.0857,
+ "mde": 8.64,
+ "p_boot": 0.0005,
+ "ci95": [
+  8.7711,
+  20.6646
+ ],
+ "half": [
+  13.6681,
+  15.5098
+ ]
+}
