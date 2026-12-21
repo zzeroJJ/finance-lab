@@ -10003,7 +10003,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q277_hashrate_capitulation_gate](#q277_hashrate_capitulation_gate) | BTC 해시레이트 63일 급락(마이너 항복)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e23b6d35` (2026-12-21 10:55) | 완료 (미달: ΔMDD +0.48/+0.96·ΔCAGR −0.62/−1.25) | [results.md](experiments/_harness/q277_hashrate_capitulation_gate/results.md) |
 | [q278_vix_tail_gate](#q278_vix_tail_gate) | VIX 수준(ln) 확장창 z 꼬리(z>1 램프 f=clip(z−1,0,1))가 극단일 때 다음 날 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `7771bc10` (2026-12-21 11:06) | 완료 (미달: ΔMDD −0.87/−4.35·ΔCAGR −1.60/−3.24) | [results.md](experiments/_harness/q278_vix_tail_gate/results.md) |
 | [q279_gold_surge_gate](#q279_gold_surge_gate) | 금(GLD) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `72bd03ee` (2026-12-21 11:15) | 완료 (미달: ΔMDD +0.08/+0.07·ΔCAGR −0.28/−0.59) | [results.md](experiments/_harness/q279_gold_surge_gate/results.md) |
-| [q280_tlt_crash_gate](#q280_tlt_crash_gate) | 장기채(TLT) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `PENDING` (2026-12-21 11:22) | 진행 중 | TBD |
+| [q280_tlt_crash_gate](#q280_tlt_crash_gate) | 장기채(TLT) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `11b8e8ca` (2026-12-21 11:22) | 완료 (미달: ΔMDD +0.69/+1.27·ΔCAGR −0.40/−0.82) | [results.md](experiments/_harness/q280_tlt_crash_gate/results.md) |
 
 
 
@@ -14707,5 +14707,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (실행 직후)
-- 결과: (실행 직후)
+- 사전등록 커밋: `11b8e8ca`
+- 결과: **미달 — TLT 급락 게이트 축을 접었습니다**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.15/−20.70/0.732(ΔCAGR −0.40, ΔMDD +0.69, H1 −0.22/+0.15, H2 −0.57/+3.05: CAGR 미달), κ=0.50 14.73/−20.12/0.732(−0.82, +1.27, H1 −0.46/+0.29, H2 −1.17/+4.01: CAGR 미달). 5bp 15.02/−20.78·14.47/−20.27, 회전 연 2.33·4.66. 신호 5,824일, z 평균 −0.088(최소 −3.685·최대 5.432), f 일별 평균 0.222·f>0 52.8%·최대 1.0, 보드 창 f 평균 0.224·f>0 53.1%·에피소드 156개. 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 1.000·2024-08-05 f 0.000. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 사전등록 `11b8e8ca` 결과 experiments/_harness/q280_tlt_crash_gate/results.md
