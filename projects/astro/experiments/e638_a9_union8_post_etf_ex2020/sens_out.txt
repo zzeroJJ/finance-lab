@@ -1,0 +1,154 @@
+{
+ "experiment": "e638_a9_union8_post_etf_ex2020",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "excluded": [
+  "2020-01-01",
+  "2020-12-31"
+ ],
+ "rows": 64699,
+ "dates": 3235,
+ "markets": 20,
+ "n_u8": 11240,
+ "sha": "f682bf06d886cd1f",
+ "f": 11.3929,
+ "se": 3.4893,
+ "mde": 9.7701,
+ "p_boot": 0.001,
+ "n_u8_post": 11240,
+ "n_non_post": 53459,
+ "ci95": [
+  4.8553,
+  18.6538
+ ],
+ "half": [
+  11.9789,
+  10.8029
+ ],
+ "blocks": {
+  "63": {
+   "se": 2.6251,
+   "p": 0.001
+  },
+  "126": {
+   "se": 2.5793,
+   "p": 0.001
+  }
+ },
+ "per_market": {
+  "EWA": 8.588,
+  "EWC": 11.294,
+  "EWD": 14.662,
+  "EWG": 5.614,
+  "EWH": 10.083,
+  "EWI": 7.311,
+  "EWJ": 14.011,
+  "EWK": 11.447,
+  "EWL": 5.437,
+  "EWM": 15.51,
+  "EWN": 9.044,
+  "EWO": 9.104,
+  "EWP": 5.341,
+  "EWQ": 8.048,
+  "EWS": 8.61,
+  "EWT": 15.163,
+  "EWU": 9.788,
+  "EWW": 22.937,
+  "EWY": 7.702,
+  "EWZ": 28.163
+ },
+ "n_positive": 20,
+ "mask_table": {
+  "PH_PRE": {
+   "n_rows": 1720,
+   "n_dates": 86,
+   "f": 9.4993,
+   "se": 6.2279,
+   "mde": 17.4381,
+   "folded": true
+  },
+  "T7": {
+   "n_rows": 700,
+   "n_dates": 35,
+   "f": 1.7544,
+   "se": 10.9398,
+   "mde": 30.6314,
+   "folded": true
+  },
+  "SANTA": {
+   "n_rows": 1280,
+   "n_dates": 64,
+   "f": 4.4961,
+   "se": 6.4787,
+   "mde": 18.1403,
+   "folded": true
+  },
+  "TOM": {
+   "n_rows": 9200,
+   "n_dates": 460,
+   "f": -0.5187,
+   "se": 3.5735,
+   "mde": 10.0057,
+   "folded": false
+  },
+  "WOM1xDOWF": {
+   "n_rows": 2880,
+   "n_dates": 144,
+   "f": 13.4668,
+   "se": 7.2324,
+   "mde": 20.2508,
+   "folded": true
+  },
+  "WOM1xDOWW": {
+   "n_rows": 3000,
+   "n_dates": 150,
+   "f": 10.954,
+   "se": 5.7612,
+   "mde": 16.1313,
+   "folded": true
+  },
+  "WOM5xDOWW": {
+   "n_rows": 1060,
+   "n_dates": 53,
+   "f": -9.492,
+   "se": 8.8256,
+   "mde": 24.7116,
+   "folded": true
+  },
+  "REBOUND": {
+   "n_rows": 160,
+   "n_dates": 8,
+   "f": -88.301,
+   "se": 114.6395,
+   "mde": 320.9905,
+   "folded": true
+  },
+  "FOMC": {
+   "n_rows": 2040,
+   "n_dates": 102,
+   "f": 8.339,
+   "se": 8.5852,
+   "mde": 24.0386,
+   "folded": true
+  }
+ },
+ "baseline_price": {
+  "rows": 3488,
+  "start": "2013-01-02",
+  "end": "2026-11-12",
+  "mult": 5.1917,
+  "cagr_pct": 12.6194,
+  "mdd_pct": -33.925
+ },
+ "baseline_tr": {
+  "rows": 3488,
+  "start": "2013-01-02",
+  "end": "2026-11-12",
+  "mult": 6.6358,
+  "cagr_pct": 14.6315,
+  "mdd_pct": -33.7905
+ },
+ "feasible": true
+}
