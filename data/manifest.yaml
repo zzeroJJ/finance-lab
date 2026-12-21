@@ -1337,3 +1337,14 @@ datasets:
     frequency: monthly
     canonical: true
     notes: "헤더 observation_date,M2SL 2열, 데이터행 814(1959-01-01~2026-10-01), 빈 값 0, 날짜 중복 0, 빠진 달 0. 값은 M2 통화량(계절조정, 십억 달러). 2026-10 값 23,532.8. 실시간 빈티지가 아니라 2026-11-24 기준 현행치다. 요청 없이 Quant-bot이 q274 사전등록 전 수집·등록했다."
+  - id: fred_dgs5_20261221
+    source: "FRED API fred/series/observations series_id=DGS5 (5-Year Treasury Constant Maturity Rate, 일별). Quant-bot이 2026-12-21 12:05 KST q284용으로 수집"
+    path: data/raw/dgs5_fred_20261221.csv
+    sha256: "b0f26415511ca9e812a2685f141c863404401d44ef367fa3f8877d8bf27b5f8f"
+    period_start: 1962-01-02
+    period_end: 2026-12-17
+    timezone: America/New_York
+    unit: percent_annualized
+    frequency: daily
+    canonical: true
+    notes: "헤더 observation_date,DGS5 2열, 데이터행 16,948(1962-01-02~2026-12-17), 빈 값 723행(FRED '.'를 빈칸으로 옮김). 값은 연율 퍼센트. 2026-12-17 4.82. 실시간 빈티지가 아니라 2026-12-18 기준 현행치다. 요청 없이 Quant-bot이 q284 사전등록 전 수집·등록했다."
