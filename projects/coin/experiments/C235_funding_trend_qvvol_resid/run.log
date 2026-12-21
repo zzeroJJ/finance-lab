@@ -1,0 +1,44 @@
+/home/rakazo/venv/lib/python3.11/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+/home/rakazo/venv/lib/python3.11/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+/home/rakazo/venv/lib/python3.11/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+{
+ "id": "C235",
+ "prereg": "4f9b40ec",
+ "main": {
+  "ann_pct": 10.510565241976751,
+  "cagr": 0.09814310583123786,
+  "mdd": -0.2825435518753766,
+  "n": 2540,
+  "start": "2020-01-06",
+  "end": "2026-12-19",
+  "p": 0.04097951024487756,
+  "ci": [
+   0.46467888407886004,
+   20.69277096244268
+  ],
+  "f_h1": 7.7847819797522355,
+  "f_h2": 13.23634850420127,
+  "gross_pct": 10.619513066494553,
+  "fund_pct": 4.843484654385257,
+  "cost_pct": 34.43991374788165
+ },
+ "verdict": "통과",
+ "sens": {
+  "w20": 19.95665818048361,
+  "w60": 5.8670167502933,
+  "cost0": 15.462997720879812
+ },
+ "checks": {
+  "rebal_days": 363,
+  "ann_identity": 0.0,
+  "btc_beta_of_book": -0.0017561441084172006
+ },
+ "window": {
+  "start": "2020-01-06",
+  "end": "2026-12-19",
+  "n": 2540
+ }
+}
