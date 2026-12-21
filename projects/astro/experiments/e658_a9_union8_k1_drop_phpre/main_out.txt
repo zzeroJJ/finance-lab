@@ -1,0 +1,29 @@
+{
+ "experiment": "e658_a9_union8_k1_drop_phpre",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 453,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_single_in_u8": 523,
+ "n_overlap_in_u8": 86,
+ "n_drop_in_single": 70,
+ "share_test_pct": 12.9874,
+ "sha": "f682bf06d886cd1f",
+ "f": 14.4477,
+ "se": 3.337,
+ "mde": 9.3435,
+ "p_boot": 0.0005,
+ "ci95": [
+  7.6,
+  20.9256
+ ],
+ "half": [
+  14.8262,
+  14.1126
+ ]
+}
