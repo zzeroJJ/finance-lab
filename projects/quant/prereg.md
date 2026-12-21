@@ -9994,7 +9994,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q268_funding_rate_gate](#q268_funding_rate_gate) | BTC 무기한 펀딩레이트 7일 합의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4b86bae5` (2026-12-21 09:27) | 완료 (미달, ΔMDD 0.00·ΔCAGR −0.24 / κ0.50 ΔMDD 0.00·ΔCAGR −0.48) | [results.md](experiments/_harness/q268_funding_rate_gate/results.md) |
 | [q269_mortgage_eq3t_gate](#q269_mortgage_eq3t_gate) | 채택된 30년 모기지 금리 급등 게이트(q263)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `932c2286` (2026-12-21 09:33) | 완료 (채택 κ0.25·0.50, ΔMDD +2.09/+3.10·ΔCAGR −0.03/−0.07) | [results.md](experiments/_harness/q269_mortgage_eq3t_gate/results.md) |
 | [q270_credit_spread_gate](#q270_credit_spread_gate) | 무디스 Baa 회사채−10년물 스프레드(BAA10Y) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `222ed988` (2026-12-21 09:53) | 완료 (미달, ΔMDD −0.34/−0.69·ΔCAGR −0.95/−1.89) | [results.md](experiments/_harness/q270_credit_spread_gate/results.md) |
-| [q271_stacked_yield_mortgage_gate](#q271_stacked_yield_mortgage_gate) | 채택된 두 금리 급등 게이트(q241 κ0.50 + q263 κ0.25)를 합성 f 하나로 함께 적용하면 LB1A의 CAGR·MDD가 나아지는가 (N=1) | `75e708f5` (2026-12-21 10:05) | 진행 중 | TBD |
+| [q271_stacked_yield_mortgage_gate](#q271_stacked_yield_mortgage_gate) | 채택된 두 금리 급등 게이트(q241 κ0.50 + q263 κ0.25)를 합성 f 하나로 함께 적용하면 LB1A의 CAGR·MDD가 나아지는가 (N=1) | `53c277be` (2026-12-21 10:05) | 진행 중 | TBD |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14278,5 +14278,5 @@ N=1 (고정 κ: 금리 게이트 0.50, 모기지 게이트 0.25). 창 2004-01-02
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: `75e708f5`
+- 사전등록 커밋: `53c277be`
 - 결과: TBD
