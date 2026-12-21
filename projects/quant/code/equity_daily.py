@@ -277,20 +277,24 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
         diag["books"][nm] = {"cagr": cagr, "mdd": mdd, "lev": lev, "days": int(len(r))}
 
     # LB1A (q203 A, 2026-12-20 보드 올림): LB1 + 1/2(C0' − C0).
-    # C0' 는 주식 wS×f, 10년물 1−wS×f. q203 run.py 와 같은 정렬(월말 결정일 값이
-    # 결정일 수익부터 적용, ffill)으로 일별 수익을 만든다.
+    # C0' 는 주식 wS×f, 10년물 1−wS×f. 2026-12-21 YJK 지시로 정렬을 엔진
+    # (c0_lib.simulate) 기준으로 고쳤다: 결정일 종가에 정한 목표 비중은 다음
+    # 거래일 수익부터 적용한다. 그 전에는 결정일 당일 수익에 f 를 먼저 적용하는
+    # 하루 앞섬이 있었고(q209 진단, 보드 15.55/−21.39 대 엔진 정렬 15.21/−23.39)
+    # 그 값으로 이번 밤 게이트들을 쟀다.
     if "LB1A" in set(b["book"]):
         cal = pd.DatetimeIndex(A.CAL)
         f_all = breadth(cal)
         dts = pd.DatetimeIndex(b0["C0"].index)
         f_dec = f_all.reindex(dts).ffill().fillna(0.5).to_numpy(float)
         wS_dec = b0["C0"]["SPX"].to_numpy(float)
-        wn = pd.Series(wS_dec * f_dec, index=dts)
-        rS_all = pd.Series(np.asarray(A.R_SPX, float), index=cal)
-        rB_all = pd.Series(np.asarray(A.R_B10, float), index=cal)
-        wd = wn.reindex(idx, method="ffill").fillna(0.5).to_numpy(float)
-        r_c0a = (wd * rS_all.reindex(idx).fillna(0.0).to_numpy(float)
-                 + (1.0 - wd) * rB_all.reindex(idx).fillna(0.0).to_numpy(float))
+        A.COST_BPS = 0.0
+        tgt = pd.DataFrame({"SPX": wS_dec * f_dec,
+                            "B10": np.clip(1.0 - wS_dec * f_dec, 0.0, None)}, index=dts)
+        c0p = A.simulate(Q6B.ASSETS[["SPX", "B10"]], tgt, fin_mode="tb")["r"]
+        c0p.index = pd.DatetimeIndex(c0p.index)
+        r_c0a = np.array(c0p.reindex(idx).to_numpy(float), dtype=float)
+        r_c0a[0] = 0.0
         legs["LB1A"] = legs["LB1"] + 0.5 * (r_c0a - legs["C0"])
         cagr, mdd = metrics(legs["LB1A"], tb)
         diag["books"]["LB1A"] = {"cagr": cagr, "mdd": mdd,
