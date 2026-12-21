@@ -31,7 +31,7 @@ def high_panel(C):
         d = pd.read_csv(f, header=None, usecols=[0, 2],
                         names=["t", "h"]).drop_duplicates("t")
         d["date"] = pd.to_datetime(d["t"], unit="ms", utc=True).dt.tz_localize(None).dt.normalize()
-        out[s] = d.set_index("date")["h"].astype(float)
+        out[s] = d.groupby("date")["h"].last().astype(float)
     H = pd.DataFrame(out).sort_index().reindex(index=C.index, columns=C.columns)
     pd.to_pickle({"high": H}, H_CACHE)
     return H
@@ -59,8 +59,8 @@ def main() -> int:
             if len(s) < 40:
                 return pd.Series(dtype=float)
             k = max(len(s) // 5, 1)
-            lo = s.nsmallest(k).index
             hi = s.nlargest(k).index
+            lo = s.drop(hi).nsmallest(k).index
             w = pd.Series(0.0, index=list(lo) + list(hi))
             w.loc[hi] = 0.5 / k
             w.loc[lo] = -0.5 / k
@@ -94,7 +94,7 @@ def main() -> int:
         v = "판별 불가"
 
     r = C.pct_change(fill_method=None)
-    out = {"id": "C220", "prereg": "TBD", "main": main_res, "verdict": v,
+    out = {"id": "C220", "prereg": "9808a157", "main": main_res, "verdict": v,
            "sens": {"w20": run(sig(20), 10.0)[0]["ann_pct"],
                     "w60": run(sig(60), 10.0)[0]["ann_pct"],
                     "cost0": run(S30, 0.0)[0]["ann_pct"]},
