@@ -1,0 +1,18 @@
+{
+ "experiment": "e654_a9_union8_single_mask",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 523,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_overlap_in_u8": 86,
+ "share_test_pct": 14.9943,
+ "sha": "f682bf06d886cd1f",
+ "se": 2.8964,
+ "mde": 8.1099,
+ "f_hidden": true
+}
