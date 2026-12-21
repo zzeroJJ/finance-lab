@@ -1,0 +1,28 @@
+{
+ "experiment": "e648_a9_union8_drop_wom1dowf",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "drop_mask": "WOM1xDOWF",
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 454,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_drop_in_u8": 155,
+ "share_test_pct": 13.0161,
+ "sha": "f682bf06d886cd1f",
+ "f": 13.3566,
+ "se": 3.2815,
+ "mde": 9.1882,
+ "p_boot": 0.0005,
+ "ci95": [
+  6.856,
+  19.8335
+ ],
+ "half": [
+  10.3343,
+  15.979
+ ]
+}
