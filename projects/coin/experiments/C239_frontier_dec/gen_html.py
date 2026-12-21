@@ -39,8 +39,8 @@ lev = [dict(k=float(k), c=round(v["cagr"] * 100, 2), m=round(v["mdd"] * 100, 2))
 fr = d["frontier"]; keep = d["halves"]["keep"]; w = d["window"]
 
 # ---------- 정적 SVG ----------
-L, T, W, HH = 62, 18, 1040, 430
-XLO, XHI, YLO, YHI = -95.0, 5.0, -2.0, 58.0
+L, T, W, HH = 62, 18, 1040, 560
+XLO, XHI, YLO, YHI = -95.0, 5.0, -2.0, 92.0
 
 
 def sx(v): return L + ((v - XLO) / (XHI - XLO)) * (W - 80 - L)
@@ -54,17 +54,22 @@ while v <= 0:
     svg.append(f'<line x1="{sx(v):.1f}" y1="{T}" x2="{sx(v):.1f}" y2="{HH-42}" stroke="#8b949e" stroke-opacity="0.18" stroke-dasharray="3 4"/>')
     svg.append(f'<text x="{sx(v):.1f}" y="{HH-24}" fill="#8b949e" font-size="10" text-anchor="middle">{v}</text>')
     v += 10
-for v in range(0, 60, 10):
+for v in range(0, 100, 10):
     svg.append(f'<line x1="{L}" y1="{sy(v):.1f}" x2="{W-80}" y2="{sy(v):.1f}" stroke="#8b949e" stroke-opacity="0.18" stroke-dasharray="3 4"/>')
     svg.append(f'<text x="{L-8}" y="{sy(v)+3:.1f}" fill="#8b949e" font-size="10" text-anchor="end">{v}</text>')
 svg.append(f'<text x="{(L+W-80)/2}" y="{HH-6}" fill="#8b949e" font-size="11" text-anchor="middle">MDD % (오른쪽이 얕음)</text>')
 svg.append(f'<text x="16" y="{(T+HH-42)/2}" fill="#8b949e" font-size="11" text-anchor="middle" transform="rotate(-90 16 {(T+HH-42)/2})">CAGR %</text>')
-lp = " ".join(f"{sx(l['m']):.1f},{sy(l['c']):.1f}" for l in lev)
-svg.append(f'<polyline points="{lp}" fill="none" stroke="#f0883e" stroke-width="1.4" stroke-dasharray="5 4"/>')
-for l in lev:
-    svg.append(f'<circle cx="{sx(l["m"]):.1f}" cy="{sy(l["c"]):.1f}" r="2.2" fill="#f0883e"/>')
-lastL = lev[-1]
-svg.append(f'<text x="{sx(lastL["m"])-4:.1f}" y="{sy(lastL["c"])-4:.1f}" fill="#f0883e" font-size="9" text-anchor="end">R0131 {lastL["k"]}x</text>')
+vis = [l for l in lev if l["c"] <= YHI]
+lp = " ".join(f"{sx(l['m']):.1f},{sy(l['c']):.1f}" for l in vis)
+svg.append(f'<polyline points="{lp}" fill="none" stroke="#f0883e" stroke-width="2.2" stroke-dasharray="6 4"/>')
+for l in vis:
+    svg.append(f'<circle cx="{sx(l["m"]):.1f}" cy="{sy(l["c"]):.1f}" r="3" fill="#f0883e"/>')
+lastL = vis[-1]
+svg.append(f'<text x="{sx(lastL["m"])+8:.1f}" y="{sy(lastL["c"])-4:.1f}" fill="#f0883e" font-size="10">R0131 {lastL["k"]}x</text>')
+off = [l for l in lev if l["c"] > YHI]
+if off:
+    note = "축 밖: " + ", ".join(f'{l["k"]:g}x {l["c"]:.1f}%/{l["m"]:.1f}%' for l in off)
+    svg.append(f'<text x="{W-84}" y="{T+14}" fill="#f0883e" font-size="10" text-anchor="end">{note}</text>')
 
 obst = [(sx(r["mdd"]), sy(r["cagr"])) for r in rows]
 placed = []
