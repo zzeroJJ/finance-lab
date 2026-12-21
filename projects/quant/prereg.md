@@ -9993,7 +9993,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q267_btc_crash_gate](#q267_btc_crash_gate) | BTC(Coinbase BTC-USD) 63일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d0c9ef6c` (2026-12-21 09:18) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.26 / κ0.50 ΔMDD +0.08·ΔCAGR −0.53) | [results.md](experiments/_harness/q267_btc_crash_gate/results.md) |
 | [q268_funding_rate_gate](#q268_funding_rate_gate) | BTC 무기한 펀딩레이트 7일 합의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4b86bae5` (2026-12-21 09:27) | 완료 (미달, ΔMDD 0.00·ΔCAGR −0.24 / κ0.50 ΔMDD 0.00·ΔCAGR −0.48) | [results.md](experiments/_harness/q268_funding_rate_gate/results.md) |
 | [q269_mortgage_eq3t_gate](#q269_mortgage_eq3t_gate) | 채택된 30년 모기지 금리 급등 게이트(q263)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `932c2286` (2026-12-21 09:33) | 완료 (채택 κ0.25·0.50, ΔMDD +2.09/+3.10·ΔCAGR −0.03/−0.07) | [results.md](experiments/_harness/q269_mortgage_eq3t_gate/results.md) |
-| [q270_credit_spread_gate](#q270_credit_spread_gate) | 무디스 Baa 회사채−10년물 스프레드(BAA10Y) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `222ed988` (2026-12-21 09:53) | 사전등록 | [results.md](experiments/_harness/q270_credit_spread_gate/results.md) |
+| [q270_credit_spread_gate](#q270_credit_spread_gate) | 무디스 Baa 회사채−10년물 스프레드(BAA10Y) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `222ed988` (2026-12-21 09:53) | 완료 (미달, ΔMDD −0.34/−0.69·ΔCAGR −0.95/−1.89) | [results.md](experiments/_harness/q270_credit_spread_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14231,4 +14231,4 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 ### 6. 실행 기록
 
 - 사전등록 커밋: `222ed988`
-- 결과: (실행 뒤 기록)
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.60/−21.73/0.672(ΔCAGR −0.95, ΔMDD −0.34, H1 −1.41/0.00, H2 −0.48/−0.34: 미달), κ=0.50 13.65/−22.08/0.618(−1.89, −0.69, H1 −2.83/+0.00, H2 −0.98/−0.69: 미달). 5bp 14.55/−21.84·13.56/−22.31, 회전 연 0.86·1.72. BAA10Y 1986-01-02~2026-12-17 10,240행(신규 등록, sha256 26ec321a 일치), z 평균 +0.034(최소 −6.103·최대 +8.051), f 일별 평균 0.157·f>0 45.8%·최대 1.0·에피소드 124개, 보드 창 f 평균 0.135·f>0 41.7%. 2015-08-24 f 0.506·2020-03-23 f 1.000·2022-10-12 f 0.000·2024-08-05 f 0.467, 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30(기준과 같음), 자기검정 0.0, 신규 자료 1, 폐기 0건. 신용스프레드 급등 게이트 축 접음. 사전등록 `222ed988` 결과 experiments/_harness/q270_credit_spread_gate

@@ -1,0 +1,2 @@
+/home/rakazo/bots/cmwc4awwnzdyavx4uu5l05d2p/finance-lab/projects/quant/experiments/_harness/q270_credit_spread_gate/run.py:50: Pandas4Warning: Series.dt.weekday is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  df = df[df["date"].dt.weekday < 5]
