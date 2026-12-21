@@ -9991,7 +9991,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q265_wti_crash_gate](#q265_wti_crash_gate) | WTI 원유(USO) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `f6c40f64` (2026-12-21 08:57) | 완료 (미달, ΔMDD +0.34·ΔCAGR −0.67 / κ0.50 ΔMDD +0.68·ΔCAGR −1.35) | [results.md](experiments/_harness/q265_wti_crash_gate/results.md) |
 | [q266_bis_house_price_gate](#q266_bis_house_price_gate) | BIS 미국 실질 주택가격 4분기 로그 변화의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `dfaaa6fd` (2026-12-21 09:03) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.93 / κ0.50 ΔMDD +0.08·ΔCAGR −1.89) | [results.md](experiments/_harness/q266_bis_house_price_gate/results.md) |
 | [q267_btc_crash_gate](#q267_btc_crash_gate) | BTC(Coinbase BTC-USD) 63일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `d0c9ef6c` (2026-12-21 09:18) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.26 / κ0.50 ΔMDD +0.08·ΔCAGR −0.53) | [results.md](experiments/_harness/q267_btc_crash_gate/results.md) |
-| [q268_funding_rate_gate](#q268_funding_rate_gate) | BTC 무기한 펀딩레이트 7일 합의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `PENDING` (2026-12-21 09:26) | 진행 중 | TBD |
+| [q268_funding_rate_gate](#q268_funding_rate_gate) | BTC 무기한 펀딩레이트 7일 합의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `4b86bae5` (2026-12-21 09:27) | 완료 (미달, ΔMDD 0.00·ΔCAGR −0.24 / κ0.50 ΔMDD 0.00·ΔCAGR −0.48) | [results.md](experiments/_harness/q268_funding_rate_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14134,5 +14134,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: 사전등록 커밋 해시
-- 결과: 실행 뒤 채움
+- 사전등록 커밋: `4b86bae5`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.31/−21.39/0.716(ΔCAGR −0.24, ΔMDD 0.00, H1 0.00/0.00, H2 −0.47/0.00: 미달), κ=0.50 15.07/−21.39/0.704(−0.48, 0.00, H1 0.00/0.00, H2 −0.95/0.00: 미달). 5bp 15.29/−21.39·15.04/−21.39, 회전 연 0.26·0.52. btcusdt_funding.csv(Binance UM BTCUSDT 8시간 펀딩, 2019-09-10~2026-12-21, 7,977행·2,660일, manifest sha256 6fff7445 일치) 일별 3회 합 R_d의 7일 합을 확장창 z(최소 180관측, ddof=0)로 표준화, f=clip(z,0,2)/2, 펀딩 날짜 < t 마지막 행·하루 지연. 신호 2,475일, z 평균 −0.227(최소 −2.875·최대 +5.328), 펀딩 일별 f 평균 0.061·f>0 14.8%·최대 1.0·에피소드 21개, 보드 창 주식 일별 f 평균 0.018·f>0 4.3%. 2015-08-24 신호 이전 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.000·2024-08-05 f 0.000. 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30(기준과 같음). 자기검정 0.0, 신규 자료 0, 폐기 0건. BTC 무기한 펀딩 과열 게이트 축 접음. 사전등록 `4b86bae5` 결과 experiments/_harness/q268_funding_rate_gate
