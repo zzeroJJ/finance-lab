@@ -9999,7 +9999,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q273_stacked_yield_mortgage_c0_gate](#q273_stacked_yield_mortgage_c0_gate) | 채택된 두 금리 급등 게이트 합성 f(q241 금리 κ0.50 + q263 모기지 κ0.25)를 C0 책에 적용하면 C0 CAGR·MDD가 나아지는가 (N=1) | `956712f7` (2026-12-21 10:12) | 완료 (미달: ΔCAGR −0.29, H1 −0.41) | [results.md](experiments/_harness/q273_stacked_yield_mortgage_c0_gate/results.md) |
 | [q274_m2_growth_gate](#q274_m2_growth_gate) | M2 통화량 6개월 연율 성장률의 확장창 z가 낮을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `897e5ab7` (2026-12-21 10:25) | 완료 (미달, ΔMDD +1.10/+2.12·ΔCAGR −0.76/−1.54) | [results.md](experiments/_harness/q274_m2_growth_gate/results.md) |
 | [q275_mortgage_c0_gate](#q275_mortgage_c0_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 C0 책 전체 수익을 연속 축소하면 C0 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e30e40c6` (2026-12-21 10:36) | 완료 (채택 κ=0.25, κ=0.50 미달: ΔMDD +2.46/+4.05·ΔCAGR −0.11/−0.24) | [results.md](experiments/_harness/q275_mortgage_c0_gate/results.md) |
-| [q276_mortgage_spread_gate](#q276_mortgage_spread_gate) | 모기지 스프레드(30년 고정 모기지 금리 − 10년 국채금리) 13주 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | TBD (2026-12-21 10:44) | 진행 중 | TBD |
+| [q276_mortgage_spread_gate](#q276_mortgage_spread_gate) | 모기지 스프레드(30년 고정 모기지 금리 − 10년 국채금리) 13주 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `7e0bd787` (2026-12-21 10:44) | 완료 (미달, ΔMDD +0.29/+0.57·ΔCAGR −0.44/−0.89) | [results.md](experiments/_harness/q276_mortgage_spread_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14515,5 +14515,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `7e0bd787`
+- 결과: **미달 — 모기지 스프레드 급확대 게이트 축을 접었습니다**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.11/−21.10/0.716(ΔCAGR −0.44, ΔMDD +0.29, H1 −0.54/+0.14, H2 −0.34/+0.29: 미달), κ=0.50 14.66/−20.82/0.704(ΔCAGR −0.89, ΔMDD +0.57, H1 −1.09/+0.27, H2 −0.68/+0.57: 반쪽 CAGR·ΔCAGR 미달). 5bp 15.05/−21.26·14.55/−21.14, 회전 연 0.97·1.94. 신호 2,740일, z 평균 0.003(최소 −5.900·최대 7.146), f 일별 평균 0.113·f>0 48.4%·최대 1.0·에피소드 155개, 보드 창 f 평균 0.096·f>0 47.4%. 2015-08-24 f 0.201·2020-03-23 f 0.802·2022-10-12 f 0.603·2024-08-05 f 0.107, 후보 최대낙폭 구간 두 칸 다 2021-11-24~2023-10-30. 자기검정 0.0, 신규 자료 0, 폐기 0건. 사전등록 `7e0bd787` 결과 experiments/_harness/q276_mortgage_spread_gate
