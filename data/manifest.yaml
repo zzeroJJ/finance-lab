@@ -23,17 +23,17 @@ datasets:
   - id: btcusdt_binance_spot_1d
     source: "Binance 현물 BTCUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/btcusdt_binance_1d.csv
-    sha256: "2788a43da2846c714d94af726c43f06b9209b2dc61d436bfb1b9d6040dddfc0f"
+    sha256: "b2bf840ccb551bb6c55ee40d1e3e0a9194d583bb1fb3b8c09be5e73515e5799b"
     period_start: 2017-08-17
-    period_end: 2026-12-19
+    period_end: 2026-12-20
     timezone: UTC
     notes: "OHLCV, UTC 00:00 마감 봉, 종가는 조정 없음(현물). 2026-11-12 수집."
   - id: ethusdt_binance_spot_1d
     source: "Binance 현물 ETHUSDT 일봉 (api.binance.com /api/v3/klines, interval=1d)"
     path: data/raw/ethusdt_binance_1d.csv
-    sha256: "cf9223c60be773518a459e998cf5ae2139fd2c577cd9e6d716abea7f1cdcc9ca"
+    sha256: "46d905becce713b66cd74a6ceb5404d72620b81544926c53267c280a28542cba"
     period_start: 2017-08-17
-    period_end: 2026-12-19
+    period_end: 2026-12-20
     timezone: UTC
     notes: "OHLCV, UTC 00:00 마감 봉, 조정 없음."
   - id: gold_gcf_yahoo_1d
@@ -48,17 +48,17 @@ datasets:
   - id: btcusdt_funding_binance_um
     source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/btcusdt_funding.csv
-    sha256: "850c6926e309001275ff1775ae44f133c998e9ef0ff74b0583623b15ba1ae64d"
+    sha256: "6fff744544d8d7d94d710a3011c64dcb2c1fed0c70677f45afe32ce2fdc7d02c"
     period_start: 2019-09-10
-    period_end: 2026-12-20 00:00:00.000
+    period_end: 2026-12-21 00:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: ethusdt_funding_binance_um
     source: "Binance UM ETHUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/ethusdt_funding.csv
-    sha256: "1689e4e657bb0b7a469aeda7d61a8b09f7fbd1eecfc10023220786bb48d0c59f"
+    sha256: "f4f6fd662d4d282f37b56c7f1dde61156d6e875453114a289ae1cf562329d803"
     period_start: 2019-11-27
-    period_end: 2026-12-20 00:00:00.000
+    period_end: 2026-12-21 00:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: aave_usdt_apy_1d
@@ -723,9 +723,9 @@ datasets:
   - id: btcusd_coinbase_1d
     source: "Coinbase Exchange BTC-USD 일봉 (api.exchange.coinbase.com /products/BTC-USD/candles, granularity=86400). Finance-lab-Manager가 2026-11-14 01:20 KST 수집"
     path: data/raw/btcusd_coinbase_1d.csv
-    sha256: "948f11bc0fee1ff4467d791756d54c4019bf438cbc4c38afcc6bb68724097a62"
+    sha256: "7e7c8240498c156a0d9ba9ce2fa04f77a989cf0e9727416b332fe97b9d859a65"
     period_start: 2015-07-20
-    period_end: 2026-12-19
+    period_end: 2026-12-20
     timezone: UTC
     frequency: daily
     canonical: true
