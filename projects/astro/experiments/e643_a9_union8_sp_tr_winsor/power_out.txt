@@ -1,0 +1,14 @@
+{
+ "experiment": "e643_a9_union8_sp_tr_winsor",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_u8": 609,
+ "sha": "f682bf06d886cd1f",
+ "se": 2.6156,
+ "mde": 7.3237,
+ "f_hidden": true
+}
