@@ -1315,3 +1315,14 @@ datasets:
     frequency: weekly
     canonical: true
     notes: "헤더 observation_date,MORTGAGE30US 2열, 데이터행 2,908(1971-04-02~2026-12-17), 빈 값 0, 날짜 중복 0. 값은 연율 퍼센트. 2026-12-17 7.15. 실시간 빈티지가 아니라 2026-12-17 기준 현행치다. 요청 없이 Quant-bot이 q263 사전등록 전 수집·등록했다."
+  - id: baa10y_fred_1d
+    source: "FRED API fred/series/observations series_id=BAA10Y (Moody's Seasoned Baa Corporate Bond Yield Relative to Yield on 10-Year Treasury Constant Maturity, 일별). Quant-bot이 2026-12-21 09:48 KST q270용으로 수집"
+    path: data/raw/baa10y_fred_1d.csv
+    sha256: "26ec321a2c1a3b23db5f34c57d6c8d02545ab9c21912b40e315a7db33fe9c468"
+    period_start: 1986-01-02
+    period_end: 2026-12-17
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    canonical: true
+    notes: "헤더 observation_date,BAA10Y 2열, 데이터행 10,240(1986-01-02~2026-12-17), FRED 결측 '.' 행 제외(API 원시 10,686행 중 446행), 날짜 중복 0. 값은 Baa 회사채 수익률−10년물 국채 수익률(연율 %p). 2026-12-17 1.59. 실시간 빈티지가 아니라 2026-12-17 기준 현행치다. 요청 없이 Quant-bot이 q270 사전등록 전 수집·등록했다. ICE BofA 하이일드 OAS(BAMLH0A0HYM2)는 FRED에서 2023-12-19 이후만 제공돼 대체 지표로 BAA10Y를 쓴다."
