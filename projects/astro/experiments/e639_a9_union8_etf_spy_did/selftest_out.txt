@@ -1,0 +1,1 @@
+{"selftest_f": -7.7384, "ok": true, "mean_resid": 4.596444217377327e-15, "rows_full": 151058, "dates_full": 7714, "n_u8_full": 26803, "u8_subset_of_u9": true, "boot_deterministic": true}
