@@ -1,0 +1,145 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "board_books": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1A": [
+   15.55,
+   -21.39
+  ]
+ },
+ "base_lb1a": {
+  "cagr": 15.55,
+  "mdd": -21.39,
+  "calmar": 0.727,
+  "mdd_span": [
+   "2021-11-24",
+   "2023-10-30"
+  ]
+ },
+ "signal": {
+  "asset": "M2SL 6m annualized log growth (%), expanding z (min 60m), f=clip(-z,0,2)/2, applied month+2, day lag",
+  "growth_months": 6,
+  "min_obs_months": 60,
+  "lag_months": 2,
+  "data_start": "1959-01-01",
+  "data_end": "2026-10-01",
+  "data_rows": 814,
+  "signal_months": 749,
+  "x_mean": 6.514,
+  "x_min": -6.695,
+  "x_max": 34.54,
+  "z_mean": -0.159,
+  "z_min": -3.404,
+  "z_max": 8.127,
+  "f_mean": 0.261,
+  "f_gt0_share": 0.619,
+  "f_mean_daily": 0.272,
+  "f_gt0_share_daily": 0.719,
+  "f_max_daily": 1.0,
+  "episodes": 14,
+  "key_days": {
+   "2015-08-24": {
+    "z": -0.52,
+    "f": 0.26,
+    "f_prev": 0.26
+   },
+   "2020-03-23": {
+    "z": 0.208,
+    "f": 0.0,
+    "f_prev": 0.0
+   },
+   "2022-10-12": {
+    "z": -1.999,
+    "f": 0.999,
+    "f_prev": 0.999
+   },
+   "2024-08-05": {
+    "z": -0.937,
+    "f": 0.469,
+    "f_prev": 0.469
+   }
+  }
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.79,
+   "mdd": -20.29,
+   "calmar": 0.729,
+   "dcagr": -0.76,
+   "dmdd": 1.1,
+   "h1": {
+    "dcagr": -0.89,
+    "dmdd": 2.49,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -0.63,
+    "dmdd": 2.46,
+    "ok": false
+   },
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "cost5bp": {
+    "cagr": 14.78,
+    "mdd": -20.3
+   },
+   "turn_per_yr": 0.18,
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 14.01,
+   "mdd": -19.27,
+   "calmar": 0.727,
+   "dcagr": -1.54,
+   "dmdd": 2.12,
+   "h1": {
+    "dcagr": -1.8,
+    "dmdd": 2.64,
+    "ok": false
+   },
+   "h2": {
+    "dcagr": -1.29,
+    "dmdd": 4.93,
+    "ok": false
+   },
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "cost5bp": {
+    "cagr": 13.99,
+    "mdd": -19.27
+   },
+   "turn_per_yr": 0.35,
+   "pass": false
+  }
+ },
+ "self_test_max_diff": 0.0,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "pass_any": false
+}

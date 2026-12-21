@@ -9997,7 +9997,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q271_stacked_yield_mortgage_gate](#q271_stacked_yield_mortgage_gate) | 채택된 두 금리 급등 게이트(q241 κ0.50 + q263 κ0.25)를 합성 f 하나로 함께 적용하면 LB1A의 CAGR·MDD가 나아지는가 (N=1) | `53c277be` (2026-12-21 10:05) | 완료 (채택, ΔMDD +1.15·ΔCAGR −0.10) | [results.md](experiments/_harness/q271_stacked_yield_mortgage_gate/results.md) |
 | [q272_stacked_yield_mortgage_eq3t_gate](#q272_stacked_yield_mortgage_eq3t_gate) | 채택된 두 금리 급등 게이트 합성 f(q241 금리 κ0.50 + q263 모기지 κ0.25)를 EQ3T 책에 적용하면 EQ3T CAGR·MDD가 나아지는가 (N=1) | `fa154f14` (2026-12-21 10:20) | 완료 (미달: H1 ΔCAGR −0.34) | [results.md](experiments/_harness/q272_stacked_yield_mortgage_eq3t_gate/results.md) |
 | [q273_stacked_yield_mortgage_c0_gate](#q273_stacked_yield_mortgage_c0_gate) | 채택된 두 금리 급등 게이트 합성 f(q241 금리 κ0.50 + q263 모기지 κ0.25)를 C0 책에 적용하면 C0 CAGR·MDD가 나아지는가 (N=1) | `956712f7` (2026-12-21 10:12) | 완료 (미달: ΔCAGR −0.29, H1 −0.41) | [results.md](experiments/_harness/q273_stacked_yield_mortgage_c0_gate/results.md) |
-| [q274_m2_growth_gate](#q274_m2_growth_gate) | M2 통화량 6개월 연율 성장률의 확장창 z가 낮을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | TBD (2026-12-21 10:25) | 진행 중 | TBD |
+| [q274_m2_growth_gate](#q274_m2_growth_gate) | M2 통화량 6개월 연율 성장률의 확장창 z가 낮을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `897e5ab7` (2026-12-21 10:25) | 완료 (미달, ΔMDD +1.10/+2.12·ΔCAGR −0.76/−1.54) | [results.md](experiments/_harness/q274_m2_growth_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14421,5 +14421,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `897e5ab7`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.79/−20.29/0.729(ΔCAGR −0.76, ΔMDD +1.10, H1 −0.89/+2.49, H2 −0.63/+2.46: 미달), κ=0.50 14.01/−19.27/0.727(−1.54, +2.12, H1 −1.80/+2.64, H2 −1.29/+4.93: 미달). 5bp 14.78/−20.30·13.99/−19.27, 회전 연 0.18·0.35. M2SL 1959-01-01~2026-10-01 814행(신규 등록, sha256 e5371cc7 일치), 신호 749개월, z 평균 −0.159(최소 −3.404·최대 8.127), f 월 평균 0.261·f>0 61.9%·에피소드 14개, 보드 창 f 평균 0.272·f>0 71.9%. 2015-08-24 f 0.260·2020-03-23 0.000·2022-10-12 0.999·2024-08-05 0.469, 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25, 자기검정 0.0, 신규 자료 1, 폐기 0건. M2 성장률 게이트 축 접음. 사전등록 `897e5ab7` 결과 experiments/_harness/q274_m2_growth_gate
