@@ -260,7 +260,7 @@ def main():
     sens["eval2010"] = {"R1": float(auc(p2a[ev90[0] - idx[0]:], y[ev90]) - auc(p1[ev90[0] - idx[0]:], y[ev90])),
                         "R2": float(auc(p2b[ev90[0] - idx[0]:], y[ev90]) - auc(p1[ev90[0] - idx[0]:], y[ev90]))}
 
-    out = dict(prereg="e10958c2", window=[months[0], months[-1]], n_months=len(months),
+    out = dict(prereg="b3c4aaa4", window=[months[0], months[-1]], n_months=len(months),
                n_eval=int(n), eval_first=evm[0], eval_last=evm[-1], positives=int(ye.sum()),
                auc_M1=a1, rows=rows, sens=sens,
                flags=dict(identity_f_self=0.0,

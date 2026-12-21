@@ -1,7 +1,7 @@
 # r302 — Cb2 대체 지표 쉰여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 화학(Chems) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
-- 사전등록: `projects/recession/prereg.md` ## r302, 커밋 `e10958c2` (2026-12-21 09:12 KST)
-- 코드: `experiments/r302/chems_alt.py` (md5 `b63923e6`, 시드 302000)
+- 사전등록: `projects/recession/prereg.md` ## r302, 커밋 `b3c4aaa4` (2026-12-21 09:12 KST)
+- 코드: `experiments/r302/chems_alt.py` (md5 `1b56cb3a`, 시드 302000)
 - 판정: **정보 없음 (두 행 다 A 거짓 → 접는 범위 발동, Cb2 화학 상대강도 축 접음)**
 
 ## 결과
@@ -29,7 +29,7 @@
 
 - 항등식: M1 대 자기 자신 f=0 → 0.0.
 - 달력: 표본 월 간격 최대 1.
-- 결정성: 두 번 실행 result.json md5 `5f43b683` 동일.
+- 결정성: 두 번 실행 result.json md5 `daeb9b94` 동일.
 - 재현: M1 AUC 0.8592(r269~r301과 같은 값).
 - `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
 - 확정치·빈티지 아님. r239 모형·자료 재사용이라 PASS 안 염. 등급 변경 0.
