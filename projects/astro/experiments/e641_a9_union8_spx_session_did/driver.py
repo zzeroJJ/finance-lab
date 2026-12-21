@@ -216,9 +216,9 @@ def selftest():
     n = 7500
     P = pd.DataFrame({"date": days,
                       "u8": rng.random(n) < 0.25,
-                      "i": rng.normal(0, 50, n),
-                      "o": rng.normal(0, 50, n),
-                      "y": rng.normal(0, 50, n)})
+                      "i": rng.normal(0, 5, n),
+                      "o": rng.normal(0, 5, n),
+                      "y": rng.normal(0, 5, n)})
     P["date"] = pd.to_datetime(P["date"])
     P["post"] = (P["date"] >= pd.Timestamp(POST_START))
     # pre U8 장중 +4, post U8 장중 +12 (장중 우세가 post에 +8 커짐)

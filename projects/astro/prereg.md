@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e641_a9_union8_spx_session_did](#e641_a9_union8_spx_session_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 S&P 500 프리미엄 장중·야간 구성이 2013년 이후 장중으로 옮겨갔는가 DiD | `PENDING` (2026-12-21 09:57 KST) | 사전등록 | TBD |
+| [e641_a9_union8_spx_session_did](#e641_a9_union8_spx_session_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 S&P 500 프리미엄 장중·야간 구성이 2013년 이후 장중으로 옮겨갔는가 DiD | `2caae942` (2026-12-21 09:57 KST) | 완료 (규칙 2: f −9.8400, MDE 15.102 ≤ δ\* 16.00, p .071) | [results](experiments/e641_a9_union8_spx_session_did/results.md) |
 | [e640_a9_union8_spx_session](#e640_a9_union8_spx_session) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 S&P 500 프리미엄이 미국 장중에 더 실리는가 | `2ada17f6` (2026-12-21 09:48 KST) | 완료 (규칙 2: f +9.9807, MDE 7.928 ≤ δ\* 10.00, p .001) | [results](experiments/e640_a9_union8_spx_session/results.md) |
 | [e639_a9_union8_etf_spy_did](#e639_a9_union8_etf_spy_did) | A9 8마스크 합집합: TOM을 뺀 합집합의 ETF−S&P 500 잔여 프리미엄이 2013년 이후 붕괴했는가 DiD | `a8afa6b2` (2026-12-21 09:41 KST) | 완료 (규칙 1: f −11.9599, MDE 9.3586 ≤ δ\* 10.00, p .0005) | [results](experiments/e639_a9_union8_etf_spy_did/results.md) |
 | [e638_a9_union8_post_etf_ex2020](#e638_a9_union8_post_etf_ex2020) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 ETF 20종 프리미엄이 2020년 급반등 구간을 빼도 12.00bp/일 이상 남는가 | `86e7b6cc` (2026-12-21 09:31 KST) | 규칙 2 | [results](experiments/e638_a9_union8_post_etf_ex2020/results.md) |
@@ -21603,9 +21603,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸 (실행 직전·직후 채움, 기준 변경 아님)
 
-- 사전등록 커밋: `PENDING` (2026-12-21 09:57 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING`
-- `data_hashes` (`manifest.yaml`과 일치): 미기입
-- 시드 확인(사전등록과 양방향 일치): 미기입
-- `env`: 미기입
-- 판정: 미기입
+- 사전등록 커밋: `2caae942` (2026-12-21 09:57 KST, 결과 계산 전 푸시)
+- `code_commit`: `2caae942` (사전등록 뒤 selftest 장난감 SD 50→5 수정 1건, 주 통계량·판정 불변; md5 `32fd1fdd`→`75972a56`)
+- `data_hashes` (`manifest.yaml`과 일치): `sp500_yahoo_1d` `4122e254…`, `sp500_tr_yahoo_1d` `322925bb…`
+- 시드 확인(사전등록과 양방향 일치): 641001
+- `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
+- 판정: **규칙 2 — 16.00bp/일 구성 변화 없음**. f −9.8400bp/일, SE 5.3936, MDE 15.1020 ≤ δ* 16.00, p .0710, 95% [−20.3134,+1.0677], 반쪽 −8.4789/−11.0351. pre 장중 +19.8751·야간 +0.0543 대 post 장중 +13.0029·야간 +3.0222, did_i −6.8721·did_o +2.9679·did_y −3.9042, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
