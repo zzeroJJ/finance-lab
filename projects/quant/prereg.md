@@ -9989,7 +9989,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q263_mortgage_rate_gate](#q263_mortgage_rate_gate) | 30년 고정 모기지 금리(MORTGAGE30US) 13주 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `76e3d026` (2026-12-21 08:45) | 완료 (채택 κ=0.25, ΔMDD +0.57·ΔCAGR −0.07 / κ=0.50 미달) | [results.md](experiments/_harness/q263_mortgage_rate_gate/results.md) |
 | [q264_fed_funds_shock_gate](#q264_fed_funds_shock_gate) | 연방기금 실효금리(DFF) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `2b1625c8` (2026-12-21 08:50) | 완료 (미달, ΔMDD +0.64·ΔCAGR −0.18 / H1 CAGR −0.40) | [results.md](experiments/_harness/q264_fed_funds_shock_gate/results.md) |
 | [q265_wti_crash_gate](#q265_wti_crash_gate) | WTI 원유(USO) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `f6c40f64` (2026-12-21 08:57) | 완료 (미달, ΔMDD +0.34·ΔCAGR −0.67 / κ0.50 ΔMDD +0.68·ΔCAGR −1.35) | [results.md](experiments/_harness/q265_wti_crash_gate/results.md) |
-| [q266_bis_house_price_gate](#q266_bis_house_price_gate) | BIS 미국 실질 주택가격 4분기 로그 변화의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | TBD (2026-12-21 09:03) | 진행 중 | TBD |
+| [q266_bis_house_price_gate](#q266_bis_house_price_gate) | BIS 미국 실질 주택가격 4분기 로그 변화의 확장창 z가 깊을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `dfaaa6fd` (2026-12-21 09:03) | 완료 (미달, ΔMDD +0.08·ΔCAGR −0.93 / κ0.50 ΔMDD +0.08·ΔCAGR −1.89) | [results.md](experiments/_harness/q266_bis_house_price_gate/results.md) |
 
 
 ## q180_real_yield_gate — 실질금리(DFII10) 3개월 급등에 C0 주식 노출을 연속 축소하면 LB1 CAGR이 오르고 MDD가 악화되지 않는가 (κ 0.35·0.70, N=2)
@@ -14040,5 +14040,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: TBD
-- 결과: TBD
+- 사전등록 커밋: `dfaaa6fd`
+- 결과: **미달**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.62/−21.31/0.686(ΔCAGR −0.93, ΔMDD +0.08, H1 −1.72/+1.57, H2 −0.15/+0.34: 미달), κ=0.50 13.66/−21.31/0.641(−1.89, +0.08, H1 −3.47/+3.15, H2 −0.31/+0.68: 미달). 5bp 14.61/−21.31·13.66/−21.31, 회전 연 0.04·0.09. BIS 실질 주택가격 1970-Q1~2026-Q2 226행, 신호 203분기, z 평균 +0.003(최소 −4.280·최대 +2.355), f 일별 평균 0.201·f>0 38.9%·최대 1.0·에피소드 3개. 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.000·2024-08-05 f 0.000. 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. BIS 미국 실질 주택가격 하락 게이트 축을 접음. 사전등록 `dfaaa6fd` 결과 experiments/_harness/q266_bis_house_price_gate
