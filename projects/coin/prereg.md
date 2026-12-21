@@ -222,7 +222,7 @@
 | [C231](#c231) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 실현변동성에 잔차화한 하위 20% 롱·상위 20% 숏 | `de201f73` (2026-12-21 11:57) | 완료 (판별 불가 +4.06%p) | [results.md](experiments/C231_funding_trend_vol_resid/results.md) |
 | [C232](#c232) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 펀딩레이트 표준편차(펀딩 변동성)에 잔차화한 하위 20% 롱·상위 20% 숏 | `f44dbc8e` (2026-12-21 12:1x) | 완료 (통과 +19.68%p) | [results.md](experiments/C232_funding_trend_fstd_resid/results.md) |
 | [C233](#c233) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 거래대금 수준(로그 평균)에 잔차화한 하위 20% 롱·상위 20% 숏 | `c9a51e98` (2026-12-21 12:2x) | 완료 (통과 +19.29%p) | [results.md](experiments/C233_funding_trend_qv_resid/results.md) |
-| [C234](#c234) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 거래대금 추세에 잔차화한 하위 20% 롱·상위 20% 숏 | `TBD` (2026-12-21 12:2x) | 실행 전 (사전등록) | [results.md](experiments/C234_funding_trend_qvtrend_resid/results.md) |
+| [C234](#c234) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 거래대금 추세에 잔차화한 하위 20% 롱·상위 20% 숏 | `66cc90d6` (2026-12-21 12:2x) | 완료 (통과 +11.64%p) | [results.md](experiments/C234_funding_trend_qvtrend_resid/results.md) |
 | [RV002](#rv002) | PASS-cand 3계열(R0131·R0192·R0189) 전향 확인 (D-0085 표본 밖 확인, 사전 잠금, 시행 수 불변) | `9d66db84` (2026-12-20 23:1x) | 실행 중 (전향 관찰, 판정 대기) | [results.md](experiments/RV002/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
@@ -10248,8 +10248,8 @@ N : 측정 1+민감도 3(창 20일, 창 60일, 비용 0bp). 시행 623→624.
 
 ### 4. 실행 기록
 
-- 실행: 2026-12-21 12:3x KST.
-- `code_commit`: TBD
+- 실행: 2026-12-21 12:3x KST. **통과.** 측정, 확인 구간 없음. 창 2020-01-06~2026-12-19, 2540일(끝 2026-12-19), 리밸런스 363회.
+- `code_commit`: 66cc90d6(사전등록), 결과 `experiments/C234_funding_trend_qvtrend_resid/run.py`
 - 시드 확인: 20261214
 - `env`: /home/rakazo/venv/bin/python, pandas 3.1.1, UM 일봉 캐시
-- 결과: TBD
+- 결과: f +11.6374%p, CI90 [1.3427,22.2168], p 0.0340, 반쪽 +3.55/+19.73, CAGR 10.93%/MDD -36.16%. 가격·그로스 12.74·펀딩 3.97·비용 35.33%p(누적). 민감도 창20 17.7561, 창60 2.2056, 비용 0bp 16.7171. BTC 베타 +0.010. 시행 623 → 624, 보드 불변, 등급 없음.
