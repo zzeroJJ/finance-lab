@@ -1,0 +1,29 @@
+{
+ "experiment": "e657_a9_union8_k1_drop_fomc",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 452,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_single_in_u8": 523,
+ "n_overlap_in_u8": 86,
+ "n_drop_in_single": 71,
+ "share_test_pct": 12.9587,
+ "sha": "f682bf06d886cd1f",
+ "f": 16.4957,
+ "se": 2.949,
+ "mde": 8.2571,
+ "p_boot": 0.0005,
+ "ci95": [
+  10.9806,
+  22.3126
+ ],
+ "half": [
+  16.2613,
+  16.7059
+ ]
+}
