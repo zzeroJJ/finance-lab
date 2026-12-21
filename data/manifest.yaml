@@ -1359,3 +1359,14 @@ datasets:
     frequency: daily
     canonical: true
     notes: "헤더 observation_date,DGS20 2열, 데이터행 16,948(1962-01-02~2026-12-17), 빈 값 2,412행(FRED '.'를 빈칸으로 옮김). 값은 연율 퍼센트. 2026-12-17 5.41. 실시간 빈티지가 아니라 2026-12-18 기준 현행치다. 요청 없이 Quant-bot이 q285 사전등록 전 수집·등록했다."
+  - id: fred_dgs7_20261221
+    source: "FRED API fred/series/observations series_id=DGS7 (7-Year Treasury Constant Maturity Rate, 일별). Quant-bot이 2026-12-21 12:32 KST q287용으로 수집"
+    path: data/raw/dgs7_fred_20261221.csv
+    sha256: "cfe8f7ca954c6f56406816c4fbe52c7c7fa48ca32bec788cdcdd069d138acaa8"
+    period_start: 1969-07-01
+    period_end: 2026-12-17
+    timezone: America/New_York
+    unit: percent_annualized
+    frequency: daily
+    canonical: true
+    notes: "헤더 observation_date,DGS7 2열, 데이터행 14,993(1969-07-01~2026-12-17), 빈 값 638행(FRED '.'를 빈칸으로 옮김). 값은 연율 퍼센트. 2026-12-17 4.89. 실시간 빈티지가 아니라 2026-12-18 기준 현행치다. 요청 없이 Quant-bot이 q287 사전등록 전 수집·등록했다."
