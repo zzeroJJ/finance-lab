@@ -1,0 +1,19 @@
+{
+ "experiment": "e651_a9_union8_drop_wom5doww",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "drop_mask": "WOM5xDOWW",
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 551,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_drop_in_u8": 58,
+ "share_test_pct": 15.797,
+ "sha": "f682bf06d886cd1f",
+ "se": 2.9703,
+ "mde": 8.3167,
+ "f_hidden": true
+}
