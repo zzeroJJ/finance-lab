@@ -1,0 +1,15 @@
+{
+ "experiment": "e636_etf_vs_local_u8",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 40119,
+ "dates": 3488,
+ "pairs": 12,
+ "n_u8_days": 609,
+ "sha": "f682bf06d886cd1f",
+ "se": 1.885,
+ "mde": 5.278,
+ "f_hidden": true
+}

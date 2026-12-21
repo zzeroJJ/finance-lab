@@ -1,0 +1,39 @@
+{
+ "experiment": "e636_etf_vs_local_u8",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "rows": 40119,
+ "dates": 3488,
+ "pairs": 12,
+ "n_u8_days": 609,
+ "sha": "f682bf06d886cd1f",
+ "f": 6.7207,
+ "se": 1.8606,
+ "mde": 5.2098,
+ "p_boot": 0.0005,
+ "ci95": [
+  3.0149,
+  10.0293
+ ],
+ "half": [
+  3.6014,
+  9.4251
+ ],
+ "per_pair": {
+  "EWA-axjo": 10.973,
+  "EWG-gdaxi": 2.081,
+  "EWH-hsi": 3.337,
+  "EWJ-n225": 11.947,
+  "EWL-ssmi": 4.076,
+  "EWN-aex": 3.369,
+  "EWP-ibex": 2.797,
+  "EWQ-fchi": 2.076,
+  "EWS-sti": 5.156,
+  "EWT-twii": 11.33,
+  "EWY-ks11": 13.264,
+  "EWZ-bvsp": 10.242
+ },
+ "n_pair_pos": 12
+}

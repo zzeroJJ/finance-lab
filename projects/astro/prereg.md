@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e636_etf_vs_local_u8](#e636_etf_vs_local_u8) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 나라 현지 지수보다 10.00bp/일 이상 큰가 | `PENDING` (2026-12-21 09:06 KST) | 사전등록 | [results](experiments/e636_etf_vs_local_u8/results.md) |
+| [e636_etf_vs_local_u8](#e636_etf_vs_local_u8) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 마스크일 프리미엄이 미국 상장 국가 ETF에서 같은 나라 현지 지수보다 10.00bp/일 이상 큰가 | `3d651b85` (2026-12-21 09:06 KST) | 규칙 2 | [results](experiments/e636_etf_vs_local_u8/results.md) |
 | [e635_a9_union8_session_etf](#e635_a9_union8_session_etf) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 ETF 프리미엄이 미국 장중에 더 실리는가 | `PENDING` (2026-12-21 08:57) | 사전등록 | [results](experiments/e635_a9_union8_session_etf/results.md) |
 | [e633_a9_union8_post16](#e633_a9_union8_post16) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄이 16시장 패널에서 8.00bp/일 이상 남는가 | `PENDING` (2026-12-21 08:39) | 사전등록 | [results](experiments/e633_a9_union8_post16/results.md) |
 | [e634_a9_union8_post_etf](#e634_a9_union8_post_etf) | A9 8마스크 합집합: TOM을 뺀 합집합의 2013년 이후 프리미엄이 미국 상장 국가 ETF 20종 패널에서 12.00bp/일 이상 남는가 | `PENDING` (2026-12-21 08:49) | 사전등록 | [results](experiments/e634_a9_union8_post_etf/results.md) |
@@ -21220,9 +21220,9 @@ e634는 TOM을 뺀 A9 8마스크 합집합의 2013년 이후 프리미엄이 미
 
 ### 9. 실행 기록
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: 사전등록 커밋과 같음
+- 사전등록 커밋: `3d651b85` (2026-12-21 09:06 KST, 결과 계산 전 푸시)
+- `code_commit`: `3d651b85` (사전등록 뒤 코드 수정 0건)
 - `data_hashes`: `ew_etf_bundle_1d_20261113` `110a927a…`, `global_index_bundle_1d_20261113` `9a5dad55…`, `sp500_yahoo_1d_20261022` `f682bf06…`
 - 시드 확인(사전등록과 양방향 일치): 636001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: (실행 후 기입)
+- 판정: **규칙 2 — 10.00bp/일 차이 없음**. f +6.7207bp/일, SE 1.8606, MDE 5.2098 ≤ δ* 10.00, p .0005, 95% [+3.0149,+10.0293], 반쪽 +3.6014/+9.4251, 12/12 양수, 블록 63·126 p .001·.001, 창 끝 2026-11-12. PASS 안 염·등급 변경 0·후보 47건.
