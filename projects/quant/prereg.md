@@ -10004,7 +10004,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q278_vix_tail_gate](#q278_vix_tail_gate) | VIX 수준(ln) 확장창 z 꼬리(z>1 램프 f=clip(z−1,0,1))가 극단일 때 다음 날 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `7771bc10` (2026-12-21 11:06) | 완료 (미달: ΔMDD −0.87/−4.35·ΔCAGR −1.60/−3.24) | [results.md](experiments/_harness/q278_vix_tail_gate/results.md) |
 | [q279_gold_surge_gate](#q279_gold_surge_gate) | 금(GLD) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `72bd03ee` (2026-12-21 11:15) | 완료 (미달: ΔMDD +0.08/+0.07·ΔCAGR −0.28/−0.59) | [results.md](experiments/_harness/q279_gold_surge_gate/results.md) |
 | [q280_tlt_crash_gate](#q280_tlt_crash_gate) | 장기채(TLT) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `11b8e8ca` (2026-12-21 11:22) | 완료 (미달: ΔMDD +0.69/+1.27·ΔCAGR −0.40/−0.82) | [results.md](experiments/_harness/q280_tlt_crash_gate/results.md) |
-| [q281_financial_crash_gate](#q281_financial_crash_gate) | 금융 섹터(SPDR XLF) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | (이 커밋, 2026-12-21 11:35) | 진행 중 | TBD |
+| [q281_financial_crash_gate](#q281_financial_crash_gate) | 금융 섹터(SPDR XLF) 63거래일 급락의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `b8d12ccd` (2026-12-21 11:35) | 완료 (미달: ΔMDD +0.21/+0.33·ΔCAGR −0.74/−1.48) | [results.md](experiments/_harness/q281_financial_crash_gate/results.md) |
 
 
 
@@ -14754,4 +14754,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋:
+- 사전등록 커밋: `b8d12ccd`
+- 결과: **미달 — 금융 섹터(XLF) 급락 게이트 축을 접었습니다**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 14.81/−21.19/0.699(ΔCAGR −0.74, ΔMDD +0.21, H1 −1.00/+0.00, H2 −0.48/+0.70: CAGR·MDD 미달), κ=0.50 14.07/−21.06/0.668(−1.48, +0.33, H1 −2.00/+0.00, H2 −0.97/+1.40: CAGR·MDD 미달). 5bp 14.73/−21.19·13.90/−21.07, 회전 연 1.50·2.99. 신호 6,702일, z 평균 0.042(최소 −7.638·최대 5.207), f 일별 평균 0.140·f>0 38.5%·최대 1.0, 보드 창 f 평균 0.134·f>0 38.2%·에피소드 172개, 자료 끝 2026-11-12(창 끝보다 11거래일 짧아 마지막 신호 유지). 2015-08-24 f 0.204·2020-03-23 f 1.000·2022-10-12 f 0.153·2024-08-05 f 0.000. 금리 게이트(q241) f_prev 상관 −0.041·둘 다 켜진 날 18.0%. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 사전등록 `b8d12ccd` 결과 experiments/_harness/q281_financial_crash_gate/results.md
