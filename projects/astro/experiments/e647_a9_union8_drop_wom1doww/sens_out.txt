@@ -1,0 +1,66 @@
+{
+ "experiment": "e647_a9_union8_drop_wom1doww",
+ "window": [
+  "2013-01-02",
+  "2026-11-12"
+ ],
+ "drop_mask": "WOM1xDOWW",
+ "rows": 3488,
+ "dates": 3488,
+ "n_test": 448,
+ "n_base": 2879,
+ "n_u8": 609,
+ "n_drop_in_u8": 161,
+ "share_test_pct": 12.844,
+ "sha": "f682bf06d886cd1f",
+ "f": 11.9376,
+ "se": 3.2471,
+ "mde": 9.092,
+ "p_boot": 0.001,
+ "ci95": [
+  5.4495,
+  18.1744
+ ],
+ "half": [
+  12.628,
+  11.3286
+ ],
+ "blocks": {
+  "63": {
+   "se": 2.8251,
+   "p": 0.001
+  },
+  "126": {
+   "se": 3.1655,
+   "p": 0.001
+  }
+ },
+ "periods": {
+  "2013_2019": 12.9671,
+  "2020_2026": 10.8697
+ },
+ "ex2020_f": 10.185,
+ "test_dates": 448,
+ "share_test_days_pct": 12.844,
+ "u8_dates": 609,
+ "drop_in_u8_dates": 161,
+ "bench": {
+  "spx_price": {
+   "rows": 3488,
+   "first": "2013-01-02",
+   "last": "2026-11-12",
+   "multiple": 5.1917,
+   "cagr_pct": 12.6194,
+   "mdd_pct": -33.925
+  },
+  "spx_tr": {
+   "rows": 3488,
+   "first": "2013-01-02",
+   "last": "2026-11-12",
+   "multiple": 6.6358,
+   "cagr_pct": 14.6315,
+   "mdd_pct": -33.7905
+  }
+ },
+ "feasible": true
+}

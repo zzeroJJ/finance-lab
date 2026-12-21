@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e647_a9_union8_drop_wom1doww](#e647_a9_union8_drop_wom1doww) | A9 8마스크 합집합: TOM을 뺀 U8에서 가장 많은 날을 덮는 WOM1xDOWW를 빼도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `PENDING` (2026-12-21 11:00 KST) | 사전등록 | TBD |
+| [e647_a9_union8_drop_wom1doww](#e647_a9_union8_drop_wom1doww) | A9 8마스크 합집합: TOM을 뺀 U8에서 가장 많은 날을 덮는 WOM1xDOWW를 빼도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `e8f8c22e` (2026-12-21 11:00 KST) | 완료 (규칙 1: f +11.9376, MDE 9.0920 ≤ δ\* 10.00, p .0010) | [results](experiments/e647_a9_union8_drop_wom1doww/results.md) |
 | [e646_a9_union7_fomc_excl](#e646_a9_union7_fomc_excl) | A9 7마스크 합집합: TOM과 FOMC를 뺀 U7의 2013년 이후 S&P 500 총수익 프리미엄이 FOMC 발표 전일을 표본에서 빼도 10.00bp/일 이상 남는가 | `179fb3b7` (2026-12-21 10:47 KST) | 완료 (검정력 폐기: MDE 10.0433 > δ\* 10.00, f +14.8658, 판정 없음) | [results](experiments/e646_a9_union7_fomc_excl/results.md) |
 | [e645_a9_union8_sp_tr_volctl](#e645_a9_union8_sp_tr_volctl) | A9 8마스크 합집합: TOM을 뺀 U8의 2013년 이후 S&P 500 총수익 프리미엄이 직전 21거래일 실현변동성 5분위·연도·요일 고정효과를 통제해도 10.00bp/일 이상 남는가 | `6876a87c` (2026-12-21 10:37 KST) | 완료 (규칙 1: f +14.6098, MDE 8.5689 ≤ δ\* 10.00, p .0005) | [results](experiments/e645_a9_union8_sp_tr_volctl/results.md) |
 | [e644_a9_union8_sp_tr_wkday](#e644_a9_union8_sp_tr_wkday) | A9 8마스크 합집합: TOM을 뺀 U8의 2013년 이후 S&P 500 총수익 프리미엄이 요일 고정효과를 통제해도 10.00bp/일 이상 남는가 | `8e5d0015` (2026-12-21 10:33 KST) | 완료 (규칙 1: f +14.4533, MDE 8.6174 ≤ δ\* 10.00, p .0005) | [results](experiments/e644_a9_union8_sp_tr_wkday/results.md) |
@@ -22114,9 +22114,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 > 결과를 낸 뒤에 이 칸을 채우는 것은 기준 변경이 아니다. 점검기도 §8 안에서 항목 이름을 그대로 두고 값만 채우거나 고친 수정은 규칙 5 위반으로 세지 않는다(D-0047).
 > 항목 이름을 바꾸거나 이 칸의 기존 줄을 지우거나 §1~§7을 함께 고치면 예외가 아니다.
 
-- 사전등록 커밋: `PENDING`
-- `code_commit`: `PENDING`
+- 사전등록 커밋: `e8f8c22e` (2026-12-21 11:00 KST, 결과 계산 전 푸시)
+- `code_commit`: `e8f8c22e` (사전등록 뒤 코드 수정 0건; driver.py md5 `8dd4b752ffdf45bed24a698689f8d73c`)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `322925bb…`, `sp500_yahoo_1d` `4122e254…`(기준선)
 - 시드 확인(사전등록과 양방향 일치): 647001
 - `env` (OS, 언어·패키지, 엔진. LLM을 쓰면 모델과 용도): Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: PENDING
+- 판정: **규칙 1 — 프리미엄 남음**(f +11.9376bp/일, SE_부트 3.2471, MDE 9.0920 ≤ δ* 10.00, p_boot .0010, 95% [+5.4495,+18.1744], 반쪽 +12.6280/+11.3286. 시험 448일·비마스크 2,879일, U8 609·WOM1xDOWW 161. 2013~2019 +12.9671·2020~2026 +10.8697·2020 제외 +10.1850, 블록 63·126 SE 2.8251·3.1655 p .001. 창 끝 2026-11-12, 같은 창 S&P 500 가격 5.1917배·CAGR 12.6194%·MDD −33.9250%, 총수익 6.6358배·14.6315%·−33.7905%. PASS 안 염·등급 변경 0·후보 47건 그대로·사전등록 `e8f8c22e`
