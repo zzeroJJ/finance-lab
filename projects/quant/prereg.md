@@ -10002,7 +10002,7 @@ N = 2(A·B). 두 칸이 같은 축(주식 신호의 형태)의 이웃이라 유�
 | [q276_mortgage_spread_gate](#q276_mortgage_spread_gate) | 모기지 스프레드(30년 고정 모기지 금리 − 10년 국채금리) 13주 확대의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `7e0bd787` (2026-12-21 10:44) | 완료 (미달, ΔMDD +0.29/+0.57·ΔCAGR −0.44/−0.89) | [results.md](experiments/_harness/q276_mortgage_spread_gate/results.md) |
 | [q277_hashrate_capitulation_gate](#q277_hashrate_capitulation_gate) | BTC 해시레이트 63일 급락(마이너 항복)의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `e23b6d35` (2026-12-21 10:55) | 완료 (미달: ΔMDD +0.48/+0.96·ΔCAGR −0.62/−1.25) | [results.md](experiments/_harness/q277_hashrate_capitulation_gate/results.md) |
 | [q278_vix_tail_gate](#q278_vix_tail_gate) | VIX 수준(ln) 확장창 z 꼬리(z>1 램프 f=clip(z−1,0,1))가 극단일 때 다음 날 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.50·1.00, N=2) | `7771bc10` (2026-12-21 11:06) | 완료 (미달: ΔMDD −0.87/−4.35·ΔCAGR −1.60/−3.24) | [results.md](experiments/_harness/q278_vix_tail_gate/results.md) |
-| [q279_gold_surge_gate](#q279_gold_surge_gate) | 금(GLD) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | (커밋 뒤) | 진행 중 | TBD |
+| [q279_gold_surge_gate](#q279_gold_surge_gate) | 금(GLD) 63거래일 급등의 확장창 z가 높을 때 LB1A 노출을 연속 축소하면 CAGR·MDD가 나아지는가 (κ 0.25·0.50, N=2) | `72bd03ee` (2026-12-21 11:15) | 완료 (미달: ΔMDD +0.08/+0.07·ΔCAGR −0.28/−0.59) | [results.md](experiments/_harness/q279_gold_surge_gate/results.md) |
 
 
 
@@ -14659,5 +14659,5 @@ N=2 (κ 0.25·0.50). 창 2004-01-02~2026-11-30(5,764일). 두 칸이 같은 신�
 
 ### 6. 실행 기록
 
-- 사전등록 커밋: (커밋 뒤 채움)
-- 결과: (실행 뒤 채움)
+- 사전등록 커밋: `72bd03ee`
+- 결과: **미달 — 금 급등 게이트 축을 접었습니다**. 기준 보드 LB1A 15.55/−21.39/0.727 대 κ=0.25 15.26/−21.32/0.716(ΔCAGR −0.28, ΔMDD +0.08, H1 −0.28/+0.58, H2 −0.29/+0.37: 미달), κ=0.50 14.96/−21.32/0.702(−0.59, +0.07, H1 −0.57/+1.15, H2 −0.61/+0.73: 미달). 5bp 15.16/−21.32·14.75/−21.32, 회전 연 1.83·3.66. 신호 5,242일, z 평균 −0.086(최소 −3.758·최대 3.589), f 일별 평균 0.177·f>0 46.8%·최대 1.0, 보드 창 f 평균 0.161·f>0 42.6%·에피소드 140개. 2015-08-24 f 0.000·2020-03-23 f 0.000·2022-10-12 f 0.000·2024-08-05 f 0.228. 후보 최대낙폭 구간 두 칸 다 2015-04-10~2015-08-25. 자기검정 0.0, 신규 자료 0, 폐기 0건. 사전등록 `72bd03ee` 결과 experiments/_harness/q279_gold_surge_gate/results.md
