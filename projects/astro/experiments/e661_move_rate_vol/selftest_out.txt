@@ -1,0 +1,10 @@
+{
+ "direct_f": -0.561,
+ "match": true,
+ "toy_shift_delta_f": 0.1,
+ "rows": 5940,
+ "first": "2002-11-12",
+ "last": "2026-11-19",
+ "x_min": 36.62,
+ "x_max": 264.6
+}

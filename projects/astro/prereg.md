@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e661_move_rate_vol](#e661_move_rate_vol) | 새 자료 MOVE(금리 변동성): 미국 금리 변동성이 높은 날일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `PENDING` (2026-12-22 22:26 KST) | 사전등록 | [results](experiments/e661_move_rate_vol/results.md) |
+| [e661_move_rate_vol](#e661_move_rate_vol) | 새 자료 MOVE(금리 변동성): 미국 금리 변동성이 높은 날일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `8bbac76c` (2026-12-22 22:26 KST) | 완료 (검정력 폐기·판정 없음: MDE 1.5190 > δ\* 1.50, 점값 f −0.5610) | [results](experiments/e661_move_rate_vol/results.md) |
 | [e660_a9_union8_k1_drop_wom5doww](#e660_a9_union8_k1_drop_wom5doww) | A9 8마스크 합집합: TOM을 뺀 U8의 단일 마스크일 523일 중 여섯째로 많은 WOM5xDOWW 30일을 빼고 남은 493일에도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `f24fc090` (2026-12-21 13:06 KST) | 완료 (규칙 1: f +14.9385, MDE 8.6801 ≤ δ\* 10.00, p .001) | [results](experiments/e660_a9_union8_k1_drop_wom5doww/results.md) |
 | [e659_a9_union8_k1_drop_santa](#e659_a9_union8_k1_drop_santa) | A9 8마스크 합집합: TOM을 뺀 U8의 단일 마스크일 523일 중 다섯째로 많은 SANTA 53일을 빼고 남은 470일에도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `c81d3c4e` (2026-12-21 12:59 KST) | 완료 (규칙 1: f +16.8170, MDE 8.6980 ≤ δ\* 10.00, p .0005) | [results](experiments/e659_a9_union8_k1_drop_santa/results.md) |
 | [e658_a9_union8_k1_drop_phpre](#e658_a9_union8_k1_drop_phpre) | A9 8마스크 합집합: TOM을 뺀 U8의 단일 마스크일 523일 중 넷째로 많은 PH_PRE 70일을 빼고 남은 453일에도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `17838e8a` (2026-12-21 12:55 KST) | 완료 (규칙 1: f +14.4477, MDE 9.3435 ≤ δ\* 10.00, p .0005) | [results](experiments/e658_a9_union8_k1_drop_phpre/results.md) |
@@ -23158,9 +23158,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: PENDING
-- `code_commit`: PENDING
+- 사전등록 커밋: `8bbac76c` (2026-12-22 22:26 KST, 결과 계산 전 푸시)
+- `code_commit`: `8bbac76c` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `move_yahoo_1d` `73da8a54…`, `sp500_tr_yahoo_1d` `da445a80…`, `sp500_yahoo_1d` `a2cfd8d7…`
 - 시드 확인(사전등록과 양방향 일치): 661001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: PENDING
+- 판정: **검정력 폐기 — 판정 없음**(MDE 1.5190 > δ\* 1.50, 사전등록 §4 접는 범위 발동). 점값 f −0.5610bp/일, SE_부트 0.5425, p_boot .3188, 95% [−1.5196,+0.5752], 반쪽 −1.1827/+0.3326. 블록 21·63·126·252 p .2408~.3936, 상위 10% 대 하위 10% −6.1725bp/일, 구간 2003~2012 −1.1097·2013~2019 +1.1725·2020~2026 +0.2663·위기 제외 +0.4362. 같은 창(2002-11-12~2026-11-19) S&P 500 가격 8.1271배·CAGR 9.1287%·MDD −56.7754%, 총수익 12.7699배·11.2043%·−55.2502%. PASS 안 염·등급 변경 0·후보 47건 그대로·사전등록 `8bbac76c`)
