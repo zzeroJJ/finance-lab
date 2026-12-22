@@ -1,0 +1,11 @@
+{
+ "direct_f": 0.9422,
+ "match": true,
+ "toy_delta_f": 2.52,
+ "toy_expected": 2.52,
+ "rows": 26338,
+ "first": "1926-07-01",
+ "last": "2026-09-30",
+ "smb_min": -11.6,
+ "smb_max": 8.18
+}

@@ -1,0 +1,13 @@
+{
+ "experiment": "e672_cb2_ebp_monthly",
+ "rows": 645,
+ "dates": [
+  "1973-02-01",
+  "2026-10-01"
+ ],
+ "x_sd": 0.5321,
+ "se_boot400": 0.5707,
+ "mde": 1.598,
+ "delta": 2.0,
+ "feasible": true
+}

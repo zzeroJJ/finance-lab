@@ -1,0 +1,13 @@
+{
+ "experiment": "e684_ac3_umich_monthly",
+ "rows": 606,
+ "dates": [
+  "1973-02-01",
+  "2026-10-01"
+ ],
+ "x_sd": 14.3828,
+ "se_boot400": 0.0144,
+ "mde": 0.0404,
+ "delta": 0.05,
+ "feasible": true
+}

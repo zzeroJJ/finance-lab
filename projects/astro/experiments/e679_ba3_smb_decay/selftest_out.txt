@@ -1,0 +1,10 @@
+{
+ "f": 1.2511,
+ "direct": true,
+ "rows": 26338,
+ "pre": 17844,
+ "post": 8494,
+ "first": "1926-07-01",
+ "last": "2026-09-30",
+ "toy_note": "constant shift 0"
+}

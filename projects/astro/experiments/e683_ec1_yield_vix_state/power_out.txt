@@ -1,0 +1,13 @@
+{
+ "experiment": "e683_ec1_yield_vix_state",
+ "rows": 9289,
+ "high_share": 0.3698,
+ "dates": [
+  "1990-01-02",
+  "2026-11-18"
+ ],
+ "se_boot400": 0.0483,
+ "mde": 0.1352,
+ "delta": 0.5,
+ "feasible": true
+}

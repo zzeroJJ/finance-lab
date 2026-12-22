@@ -1,0 +1,12 @@
+{
+ "experiment": "e677_ba1_smb_premium",
+ "rows": 26338,
+ "dates": [
+  "1926-07-01",
+  "2026-09-30"
+ ],
+ "se_boot400": 1.054,
+ "mde": 2.9511,
+ "delta": 4.0,
+ "feasible": true
+}

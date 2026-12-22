@@ -1,0 +1,13 @@
+{
+ "experiment": "e680_db3_voltarget_6040",
+ "rows": 9712,
+ "dates": [
+  "1988-04-29",
+  "2026-11-18"
+ ],
+ "se_boot400": 0.0456,
+ "mde": 0.1278,
+ "delta": 0.2,
+ "feasible": true,
+ "avg_scale": 0.9249
+}

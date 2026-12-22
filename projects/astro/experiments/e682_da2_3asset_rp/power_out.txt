@@ -1,0 +1,12 @@
+{
+ "experiment": "e682_da2_3asset_rp",
+ "rows": 5467,
+ "dates": [
+  "2005-02-28",
+  "2026-11-18"
+ ],
+ "se_boot400": 0.1884,
+ "mde": 0.5276,
+ "delta": 0.6,
+ "feasible": true
+}

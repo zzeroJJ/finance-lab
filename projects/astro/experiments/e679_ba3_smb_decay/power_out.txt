@@ -1,0 +1,14 @@
+{
+ "experiment": "e679_ba3_smb_decay",
+ "rows": 26338,
+ "pre": 17844,
+ "post": 8494,
+ "dates": [
+  "1926-07-01",
+  "2026-09-30"
+ ],
+ "se_boot400": 2.222,
+ "mde": 6.2216,
+ "delta": 8.0,
+ "feasible": true
+}
