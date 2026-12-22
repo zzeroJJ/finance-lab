@@ -1,0 +1,14 @@
+{
+ "experiment": "e663_vix9d_vix6m_ratio",
+ "rows": 3994,
+ "top": 682,
+ "bot": 1075,
+ "dates": [
+  "2011-01-04",
+  "2026-11-19"
+ ],
+ "se_400": 2.7749,
+ "mde": 7.7698,
+ "delta": 8.0,
+ "feasible": true
+}
