@@ -1,0 +1,18 @@
+{
+ "id": "C255",
+ "title": "C255 C227 알파의 BTC 실현변동성 국면 의존(측정)",
+ "main": {
+  "f": -17.9804,
+  "p": 0.9205,
+  "n_hi": 1267,
+  "n_lo": 1267,
+  "mean_hi": 10.7231,
+  "mean_lo": 28.7035,
+  "n": 2540,
+  "start": "2020-01-06",
+  "end": "2026-12-19"
+ },
+ "verdict": "판별 불가",
+ "sens": {},
+ "detail": "experiments/C255_c227_volregime/results.md"
+}

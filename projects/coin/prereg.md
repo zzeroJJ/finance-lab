@@ -228,26 +228,26 @@
 | [C237](#c237) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 평균 체결 규모(거래대금÷체결 건수)에 잔차화한 하위 20% 롱·상위 20% 숏 | `70ecc514` (2026-12-21 12:57) | 완료 (통과 +20.54%p) | [results.md](experiments/C237_funding_trend_tradesize_resid/results.md) |
 | [C238](#c238) | 알트 무기한 30일 펀딩레이트 OLS 기울기를 30일 BTC 베타에 잔차화한 하위 20% 롱·상위 20% 숏 | `46359bd6` (2026-12-21 13:04) | 완료 (통과 +12.26%p) | [results.md](experiments/C238_funding_trend_beta_resid/results.md) |
 | [C240](#c240) | 알트 무기한 30일 펀딩 추세 팩터(C227)의 팩터 모멘텀 타이밍(직전 60거래일 성과로 노출 조절) | `7af100a7` (2026-12-22 22:55) | 완료 (미달 −10.60%p) | [results.md](experiments/C240_factor_timing/results.md) |
-| [C241](#c241) | 알트 무기한 5일 누적 장중 로그수익 상위 20% 롱·하위 20% 숏 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C241_intraday5_xs/results.md) |
-| [C242](#c242) | 알트 무기한 전일 야간 갭 상위 20% 롱·하위 20% 숏 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C242_gap1_xs/results.md) |
-| [C243](#c243) | BTC 현물 5일 누적 장중 수익 반전 타이밍 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C243_btc_intraday_rev/results.md) |
-| [C244](#c244) | BTC·ETH 30일 로그비율 z 평균회귀 달러중립 페어 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C244_btceth_pair/results.md) |
-| [C245](#c245) | 알트 무기한 30일 BTC 베타 잔차 5일 반전 5분위 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C245_beta_resid_rev/results.md) |
-| [C246](#c246) | 알트 무기한 30일 수익 상위 5% 숏·하위 5% 롱 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C246_bubble_tail/results.md) |
-| [C247](#c247) | 알트 무기한 200일선 괴리도 상위 20% 숏·하위 20% 롱 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C247_ma200_stretch/results.md) |
-| [C248](#c248) | BTC 20일 −20% 급락 뒤 20일 수익 측정 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C248_btc_bubble_event/results.md) |
-| [C249](#c249) | C227 펀딩 추세 책 20일 실현변동성 역수 변동성 타깃 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C249_c227_voltarget/results.md) |
-| [C250](#c250) | C237 펀딩 추세 책 20일 실현변동성 역수 변동성 타깃 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C250_c237_voltarget/results.md) |
-| [C251](#c251) | C227 책 다리 내 30일 변동성 역수 가중 vs 동일가중 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C251_c227_invvol_wt/results.md) |
-| [C252](#c252) | C227·C237 두 책 50:50 합성 Calmar vs C227 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C252_c227_c237_mix/results.md) |
-| [C253](#c253) | C227 격주 리밸런스 vs 주간 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C253_c227_biweek/results.md) |
-| [C254](#c254) | C227 4주 리밸런스 vs 주간 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C254_c227_monthly/results.md) |
-| [C255](#c255) | C227 알파의 BTC 실현변동성 국면 의존(측정) | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C255_c227_volregime/results.md) |
-| [C256](#c256) | Ba1 알트 팩터 시험 p값 BH-FDR(10%) 통제 생존 수(측정) | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C256_ba1_bhfdr/results.md) |
-| [C257](#c257) | C227 알파 연도별 감쇠 측정 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C257_c227_yearly/results.md) |
-| [C258](#c258) | BTC 20일 −20% 급락 이후 20일 반등(측정) | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C258_btc_crash_rebound/results.md) |
-| [C259](#c259) | 알트 무기한 5일 단기 모멘텀 상위 20% 롱·하위 20% 숏 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C259_alt_mom5/results.md) |
-| [C260](#c260) | 옵션 스냅숏 OTM 풋−콜 IV 스큐 측정 | TBD (2026-12-22 23:5x) | 실행 전 (사전등록) | [results.md](experiments/C260_opt_skew/results.md) |
+| [C241](#c241) | 알트 무기한 5일 누적 장중 로그수익 상위 20% 롱·하위 20% 숏 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -7.29%p) | [results.md](experiments/C241_intraday5_xs/results.md) |
+| [C242](#c242) | 알트 무기한 전일 야간 갭 상위 20% 롱·하위 20% 숏 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -6.26%p) | [results.md](experiments/C242_gap1_xs/results.md) |
+| [C243](#c243) | BTC 현물 5일 누적 장중 수익 반전 타이밍 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -2.40%p) | [results.md](experiments/C243_btc_intraday_rev/results.md) |
+| [C244](#c244) | BTC·ETH 30일 로그비율 z 평균회귀 달러중립 페어 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -10.76%p) | [results.md](experiments/C244_btceth_pair/results.md) |
+| [C245](#c245) | 알트 무기한 30일 BTC 베타 잔차 5일 반전 5분위 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -7.91%p) | [results.md](experiments/C245_beta_resid_rev/results.md) |
+| [C246](#c246) | 알트 무기한 30일 수익 상위 5% 숏·하위 5% 롱 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -35.25%p) | [results.md](experiments/C246_bubble_tail/results.md) |
+| [C247](#c247) | 알트 무기한 200일선 괴리도 상위 20% 숏·하위 20% 롱 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -2.35%p) | [results.md](experiments/C247_ma200_stretch/results.md) |
+| [C248](#c248) | BTC 20일 −20% 급락 뒤 20일 수익 측정 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 +2.12%p) | [results.md](experiments/C248_btc_bubble_event/results.md) |
+| [C249](#c249) | C227 펀딩 추세 책 20일 실현변동성 역수 변동성 타깃 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 ΔCalmar -0.1254) | [results.md](experiments/C249_c227_voltarget/results.md) |
+| [C250](#c250) | C237 펀딩 추세 책 20일 실현변동성 역수 변동성 타깃 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 ΔCalmar -0.3020) | [results.md](experiments/C250_c237_voltarget/results.md) |
+| [C251](#c251) | C227 책 다리 내 30일 변동성 역수 가중 vs 동일가중 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 ΔCalmar -0.2741) | [results.md](experiments/C251_c227_invvol_wt/results.md) |
+| [C252](#c252) | C227·C237 두 책 50:50 합성 Calmar vs C227 | `e5e4a692` (2026-12-22 23:5x) | 완료 (판별 불가 ΔCalmar +0.2495) | [results.md](experiments/C252_c227_c237_mix/results.md) |
+| [C253](#c253) | C227 격주 리밸런스 vs 주간 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 ΔCalmar -0.5235) | [results.md](experiments/C253_c227_biweek/results.md) |
+| [C254](#c254) | C227 4주 리밸런스 vs 주간 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 ΔCalmar -0.8123) | [results.md](experiments/C254_c227_monthly/results.md) |
+| [C255](#c255) | C227 알파의 BTC 실현변동성 국면 의존(측정) | `e5e4a692` (2026-12-22 23:5x) | 완료 (판별 불가 f -17.98) | [results.md](experiments/C255_c227_volregime/results.md) |
+| [C256](#c256) | Ba1 알트 팩터 시험 p값 BH-FDR(10%) 통제 생존 수(측정) | `e5e4a692` (2026-12-22 23:5x) | 완료 (통과 ) | [results.md](experiments/C256_ba1_bhfdr/results.md) |
+| [C257](#c257) | C227 알파 연도별 감쇠 측정 | `e5e4a692` (2026-12-22 23:5x) | 완료 (감쇠 없음 ) | [results.md](experiments/C257_c227_yearly/results.md) |
+| [C258](#c258) | BTC 20일 −20% 급락 이후 20일 반등(측정) | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 f -0.72) | [results.md](experiments/C258_btc_crash_rebound/results.md) |
+| [C259](#c259) | 알트 무기한 5일 단기 모멘텀 상위 20% 롱·하위 20% 숏 | `e5e4a692` (2026-12-22 23:5x) | 완료 (미달 -7.09%p) | [results.md](experiments/C259_alt_mom5/results.md) |
+| [C260](#c260) | 옵션 스냅숏 OTM 풋−콜 IV 스큐 측정 | `e5e4a692` (2026-12-22 23:5x) | 완료 (측정 ) | [results.md](experiments/C260_opt_skew/results.md) |
 | [RV002](#rv002) | PASS-cand 3계열(R0131·R0192·R0189) 전향 확인 (D-0085 표본 밖 확인, 사전 잠금, 시행 수 불변) | `9d66db84` (2026-12-20 23:1x) | 실행 중 (전향 관찰, 판정 대기) | [results.md](experiments/RV002/results.md) |
 
 ### C007 다섯 줄 (목차 열람용)
@@ -10495,7 +10495,7 @@ N : 측정 1 + 민감도 3(창 20일, 창 60일, 비용 0bp). 시행 629→630.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C241_intraday5_xs/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C241_intraday5_xs/results.md`.
 
 ## C242 — 알트 무기한 전일 야간 갭 상위 20% 롱·하위 20% 숏
 ### 1. C242 다섯 줄
@@ -10524,7 +10524,7 @@ N : 측정 1 + 민감도 3(창 20일, 창 60일, 비용 0bp). 시행 630→631.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C242_gap1_xs/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C242_gap1_xs/results.md`.
 
 ## C243 — BTC 현물 5일 누적 장중 수익 반전 타이밍
 ### 1. C243 다섯 줄
@@ -10553,7 +10553,7 @@ N : 측정 1 + 민감도 3(창 10일, 창 20일, 비용 0bp). 시행 631→632.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C243_btc_intraday_rev/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C243_btc_intraday_rev/results.md`.
 
 ## C244 — BTC·ETH 30일 로그비율 z 평균회귀 달러중립 페어
 ### 1. C244 다섯 줄
@@ -10582,7 +10582,7 @@ N : 측정 1 + 민감도 3(창 15일, 창 60일, 비용 0bp). 시행 632→633.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C244_btceth_pair/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C244_btceth_pair/results.md`.
 
 ## C245 — 알트 무기한 30일 BTC 베타 잔차 5일 반전 5분위
 ### 1. C245 다섯 줄
@@ -10610,7 +10610,7 @@ N : 측정 1 + 민감도 3(창 20일, 창 60일, 비용 0bp). 시행 633→634.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C245_beta_resid_rev/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C245_beta_resid_rev/results.md`.
 
 ## C246 — 알트 무기한 30일 수익 상위 5% 숏·하위 5% 롱
 ### 1. C246 다섯 줄
@@ -10639,7 +10639,7 @@ N : 측정 1. 시행 634→635.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C246_bubble_tail/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C246_bubble_tail/results.md`.
 
 ## C247 — 알트 무기한 200일선 괴리도 상위 20% 숏·하위 20% 롱
 ### 1. C247 다섯 줄
@@ -10667,7 +10667,7 @@ N : 측정 1 + 민감도 3(창 100일, 창 400일, 비용 0bp). 시행 635→636
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C247_ma200_stretch/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C247_ma200_stretch/results.md`.
 
 ## C248 — BTC 20일 −20% 급락 뒤 20일 수익 측정
 ### 1. C248 다섯 줄
@@ -10695,7 +10695,7 @@ N : 측정 1. 시행 636→637.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C248_btc_bubble_event/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C248_btc_bubble_event/results.md`.
 
 ## C249 — C227 펀딩 추세 책 20일 실현변동성 역수 변동성 타깃
 ### 1. C249 다섯 줄
@@ -10723,7 +10723,7 @@ N : 측정 1. 시행 637→638.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C249_c227_voltarget/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C249_c227_voltarget/results.md`.
 
 ## C250 — C237 펀딩 추세 책 20일 실현변동성 역수 변동성 타깃
 ### 1. C250 다섯 줄
@@ -10751,7 +10751,7 @@ N : 측정 1. 시행 638→639.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C250_c237_voltarget/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C250_c237_voltarget/results.md`.
 
 ## C251 — C227 책 다리 내 30일 변동성 역수 가중 vs 동일가중
 ### 1. C251 다섯 줄
@@ -10779,7 +10779,7 @@ N : 측정 1. 시행 639→640.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C251_c227_invvol_wt/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C251_c227_invvol_wt/results.md`.
 
 ## C252 — C227·C237 두 책 50:50 합성 Calmar vs C227
 ### 1. C252 다섯 줄
@@ -10807,7 +10807,7 @@ N : 측정 1. 시행 640→641.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C252_c227_c237_mix/results.md`.
+- 실행: 2026-12-22 23:5x KST. **판별 불가.** 결과 `experiments/C252_c227_c237_mix/results.md`.
 
 ## C253 — C227 격주 리밸런스 vs 주간
 ### 1. C253 다섯 줄
@@ -10835,7 +10835,7 @@ N : 측정 1. 시행 641→642.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C253_c227_biweek/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C253_c227_biweek/results.md`.
 
 ## C254 — C227 4주 리밸런스 vs 주간
 ### 1. C254 다섯 줄
@@ -10863,7 +10863,7 @@ N : 측정 1. 시행 642→643.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C254_c227_monthly/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C254_c227_monthly/results.md`.
 
 ## C255 — C227 알파의 BTC 실현변동성 국면 의존(측정)
 ### 1. C255 다섯 줄
@@ -10891,7 +10891,7 @@ N : 측정 1. 시행 643→644.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C255_c227_volregime/results.md`.
+- 실행: 2026-12-22 23:5x KST. **판별 불가.** 결과 `experiments/C255_c227_volregime/results.md`.
 
 ## C256 — Ba1 알트 팩터 시험 p값 BH-FDR(10%) 통제 생존 수(측정)
 ### 1. C256 다섯 줄
@@ -10919,7 +10919,7 @@ N : 측정 1(기존 결과 재사용). 시행 644→645.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C256_ba1_bhfdr/results.md`.
+- 실행: 2026-12-22 23:5x KST. **통과.** 결과 `experiments/C256_ba1_bhfdr/results.md`.
 
 ## C257 — C227 알파 연도별 감쇠 측정
 ### 1. C257 다섯 줄
@@ -10947,7 +10947,7 @@ N : 측정 1. 시행 645→646.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C257_c227_yearly/results.md`.
+- 실행: 2026-12-22 23:5x KST. **감쇠 없음.** 결과 `experiments/C257_c227_yearly/results.md`.
 
 ## C258 — BTC 20일 −20% 급락 이후 20일 반등(측정)
 ### 1. C258 다섯 줄
@@ -10975,7 +10975,7 @@ N : 측정 1. 시행 646→647.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C258_btc_crash_rebound/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C258_btc_crash_rebound/results.md`.
 
 ## C259 — 알트 무기한 5일 단기 모멘텀 상위 20% 롱·하위 20% 숏
 ### 1. C259 다섯 줄
@@ -11003,7 +11003,7 @@ N : 측정 1 + 민감도 3(창 10일, 창 20일, 비용 0bp). 시행 647→648.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C259_alt_mom5/results.md`.
+- 실행: 2026-12-22 23:5x KST. **미달.** 결과 `experiments/C259_alt_mom5/results.md`.
 
 ## C260 — 옵션 스냅숏 OTM 풋−콜 IV 스큐 측정
 ### 1. C260 다섯 줄
@@ -11031,4 +11031,4 @@ N : 측정 1(스냅숏 9일). 시행 648→649.
 - 0/1 라벨·다수결을 쓰지 않는다. 새 자료를 받지 않는다. 보드 파일을 건드리지 않는다. 승격은 YJK 결정이다.
 
 ### 6. 실행 기록
-- 실행: 2026-12-22 23:4x KST (예정). 결과는 `experiments/C260_opt_skew/results.md`.
+- 실행: 2026-12-22 23:5x KST. **측정.** 결과 `experiments/C260_opt_skew/results.md`.

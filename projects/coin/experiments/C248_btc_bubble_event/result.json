@@ -1,0 +1,16 @@
+{
+ "id": "C248",
+ "title": "C248 BTC 20일 −20% 급락 뒤 20일 수익 측정",
+ "main": {
+  "ann_pct": 2.1177,
+  "f": -0.7221,
+  "p": 0.027,
+  "n": 229,
+  "start": "2017-09-14",
+  "end": "2026-11-29",
+  "base_mean": 2.8398
+ },
+ "verdict": "미달",
+ "sens": {},
+ "detail": "experiments/C248_btc_bubble_event/results.md"
+}

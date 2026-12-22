@@ -1,0 +1,15 @@
+{
+ "id": "C256",
+ "title": "C256 Ba1 알트 팩터 시험 p값 BH-FDR(10%) 통제 생존 수(측정)",
+ "main": {
+  "f": 4,
+  "m": 62,
+  "q": 0.1,
+  "p_min": 0.0005,
+  "start": "",
+  "end": ""
+ },
+ "verdict": "통과",
+ "sens": {},
+ "detail": "experiments/C256_ba1_bhfdr/results.md"
+}

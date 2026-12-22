@@ -1,0 +1,15 @@
+{
+ "id": "C260",
+ "title": "C260 옵션 스냅숏 OTM 풋−콜 IV 스큐 측정",
+ "main": {
+  "f": 15.369,
+  "n": 9,
+  "put_iv": 76.18,
+  "call_iv": 60.81,
+  "start": "2026-12-12",
+  "end": "2026-12-20"
+ },
+ "verdict": "측정",
+ "sens": {},
+ "detail": "experiments/C260_opt_skew/results.md"
+}

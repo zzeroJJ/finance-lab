@@ -1,0 +1,16 @@
+{
+ "id": "C258",
+ "title": "C258 BTC 20일 −20% 급락 이후 20일 반등(측정)",
+ "main": {
+  "f": -0.7221,
+  "p": 0.027,
+  "n": 229,
+  "ev_mean": 2.118,
+  "base_mean": 2.84,
+  "start": "2017-09-14",
+  "end": "2026-11-29"
+ },
+ "verdict": "미달",
+ "sens": {},
+ "detail": "experiments/C258_btc_crash_rebound/results.md"
+}
