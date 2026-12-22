@@ -37,7 +37,7 @@ OUT = HERE / "results"
 LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
 # 2026-12-13 YJK: 레버리지 총 상한 2배. 배율은 평균 gross가 2.0이 되는 값
-LEV_BOOK = {"EQ3T": 1.761, "LB1": 1.61, "LB1A": 1.61}
+LEV_BOOK = {"EQ3T": 1.761, "LB1": 1.61, "LB1A": 1.61, "LB1G": 1.61}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 # q188(2026-12-10 채택) 총노출 상한. 1.64배에서 30% 증거금 하한을 지키는 값.
 # 상한은 T 다리 k에만 걸고(수익도 k'로 같이 줄어 일관), C0·G는 건드리지 않는다.
@@ -81,6 +81,27 @@ def load_lib(end: str):
 
 SEC = "sector_spdr_1d_20261113"
 SECTORS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+
+
+# 1년물 금리 급등 게이트(q283 채택, 2026-12-22 YJK 지시로 보드 LB1G). 결정일 값.
+RATE_GATE = RAW / "dgs1_fred_20261220.csv"
+GATE_WIN, GATE_MINOBS, GATE_FFILL, GATE_K = 63, 252, 5, 0.50
+
+
+def rate_gate_dec(dates: pd.DatetimeIndex) -> pd.Series:
+    """DGS1 63거래일 차이 확장창 z(최소 252관측, ddof=0), f=clip(z,0,2)/2.
+    결정일까지 마지막 관측을 ffill(limit=5), 결측 0. 배율은 1-q283 κ f."""
+    df = pd.read_csv(RATE_GATE)
+    df["date"] = pd.to_datetime(df["observation_date"])
+    df["value"] = pd.to_numeric(df["DGS1"], errors="coerce")
+    df = df.dropna(subset=["value"]).drop_duplicates("date", keep="first").sort_values("date")
+    sr = df.set_index("date")["value"].astype(float)
+    x = sr - sr.shift(GATE_WIN)
+    mu = x.expanding(min_periods=GATE_MINOBS).mean()
+    sd = x.expanding(min_periods=GATE_MINOBS).std(ddof=0)
+    z = ((x - mu) / sd.replace(0.0, np.nan)).dropna()
+    f = np.clip(z, 0.0, 2.0) / 2.0
+    return f.reindex(dates).ffill(limit=GATE_FFILL).fillna(0.0)
 
 
 def breadth_dec(cal: pd.DatetimeIndex, dates: pd.DatetimeIndex) -> pd.Series:
@@ -141,6 +162,7 @@ def main() -> int:
 
     dts = pd.DatetimeIndex(w_c0.index)
     f_dec = breadth_dec(pd.DatetimeIndex(A.CAL), dts)
+    gate_dec = rate_gate_dec(dts)
 
     rows = []
     for d in dts:
@@ -179,10 +201,18 @@ def main() -> int:
         oa[TICK["CASH"]] = 1.0 - (oa[TICK["SPX"]] + oa[TICK["B10"]])
         oA = {k: o1[k] + 0.5 * (oa[k] - o0[k]) for k in SH}
         gmA = 0.5 * 1.0 + 0.5 * kv * g_t
+        # LB1G (2026-12-22 YJK 지시): LB1A × 1년물 금리 급등 게이트(q283 κ=0.50).
+        # 결정일 f 로 배율 g=1−0.50f 를 정해 다음 거래일부터 날마다 곱한다(곡선).
+        # 월간 장부 행은 결정일 g 로 LB1A 목표 비중을 통째로 줄이고 남는 몫을 현금에 더한다.
+        fg = float(gate_dec.get(d, 0.0))
+        g = 1.0 - GATE_K * fg
+        oG = {k: oA[k] * g for k in SH}
+        oG[TICK["CASH"]] = oG[TICK["CASH"]] + (1.0 - g)
+        gmG = g * gmA
 
         for bk, lev, gm, out in (("C0", 1.0, gm0, o0),
                                  ("EQ3T", LEV_BOOK["EQ3T"], gmE, oE),
-                                 ("LB1A", LEV_BOOK["LB1A"], gmA, {k: round(v, 6) for k, v in oA.items()})):
+                                 ("LB1G", LEV_BOOK["LB1G"], gmG, {k: round(v, 6) for k, v in oG.items()})):
             rows.append({"decision_date": d.strftime("%Y-%m-%d"),
                          "applies_from": (pm + 1).strftime("%Y-%m"),
                          "book": bk, "leverage": lev, "gross_mix": round(gm, 6),
@@ -200,8 +230,8 @@ def main() -> int:
 
     L = []
     L.append("목표 비중 장부  결정일 " + last_date + "  다음 달(" + str(last["applies_from"].iloc[0]) + ") 적용")
-    L.append("배율 EQ3T %.3f · LB1A %.2f (LB1A = LB1 + 1/2(C0'−C0), C0' 주식 wS×f), 조달 2.0%%/yr 가정"
-                % (LEV_BOOK["EQ3T"], LEV_BOOK["LB1A"]))
+    L.append("배율 EQ3T %.3f · LB1G %.2f (LB1G = LB1A × (1−0.50 f_DGS1), LB1A = LB1 + 1/2(C0'−C0)), 조달 2.0%%/yr 가정"
+                % (LEV_BOOK["EQ3T"], LEV_BOOK["LB1G"]))
     L.append("")
     L.append("책        " + "".join(f"{c:>9s}" for c in SH) + "   총노출")
     for _, r in last.iterrows():
@@ -236,7 +266,7 @@ def main() -> int:
                         float(w_c0.loc[pd.Timestamp(last_date), "B10"])))
         except Exception:  # noqa: BLE001
             pass
-    L.append("C0 만 사전등록 판정을 통과한 실전 책이다. EQ3T 는 후보이고, LB1A 는 2026-12-20 YJK 지시로 보드에 올렸다.")
+    L.append("C0 만 사전등록 판정을 통과한 실전 책이다. EQ3T 는 후보이고, LB1G 는 2026-12-22 YJK 지시로 보드에 올렸고, 1년물 금리 급등 게이트(q283)를 얹은 판이다.")
     L.append("배율 2.086 은 Sharpe 최대(1.00)가 아니라 CAGR 을 사는 선택이다.")
 
     (OUT / "weights_latest.txt").write_text("\n".join(L) + "\n", encoding="utf-8")

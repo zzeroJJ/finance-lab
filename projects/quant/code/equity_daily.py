@@ -58,7 +58,7 @@ LO = "2004-01-01"
 LEV = 2.086
 # 책별 배율. LB1 은 q074/q075 사양(T′ k, 배율 1.64)으로 2026-12-05 부터.
 # 2026-12-13 YJK: 레버리지 총 상한 2배. 평균 gross 2.0이 되는 배율
-LEV_BY_BOOK = {"EQ3T": 1.761, "LB1": 1.61, "LB1A": 1.61}
+LEV_BY_BOOK = {"EQ3T": 1.761, "LB1": 1.61, "LB1A": 1.61, "LB1G": 1.61}
 VOL_K_TGT, VOL_K_CAP = 0.08, 3.0
 # q188(2026-12-10 채택) 총노출 상한. weights.py 와 같은 식으로 T 다리 k를 자른다.
 GROSS_CAP = None   # q191(2026-12-11): 증거금 전제 철회로 상한 해제
@@ -178,6 +178,27 @@ def breadth(cal: pd.DatetimeIndex) -> pd.Series:
     return pd.concat(out, axis=1).mean(axis=1)
 
 
+RATE_GATE = REPO / "data/raw/dgs1_fred_20261220.csv"
+GATE_WIN, GATE_MINOBS, GATE_FFILL, GATE_K = 63, 252, 5, 0.50
+
+
+def rate_gate(idx: pd.DatetimeIndex) -> np.ndarray:
+    """q283 채택 1년물 금리 급등 게이트 f. DGS1 63거래일 차이 확장창 z(최소 252관측,
+    ddof=0), f=clip(z,0,2)/2, 거래일 격자 ffill(limit=5), 결측 0. 하루 지연은 부르는 쪽에서 건다."""
+    df = pd.read_csv(RATE_GATE)
+    df["date"] = pd.to_datetime(df["observation_date"])
+    df["value"] = pd.to_numeric(df["DGS1"], errors="coerce")
+    df = df.dropna(subset=["value"]).drop_duplicates("date", keep="first").sort_values("date")
+    sr = df.set_index("date")["value"].astype(float)
+    x = sr - sr.shift(GATE_WIN)
+    mu = x.expanding(min_periods=GATE_MINOBS).mean()
+    sd = x.expanding(min_periods=GATE_MINOBS).std(ddof=0)
+    z = ((x - mu) / sd.replace(0.0, np.nan)).dropna()
+    f = np.clip(z, 0.0, 2.0) / 2.0
+    out = f.reindex(idx).ffill(limit=GATE_FFILL)
+    return np.nan_to_num(out.to_numpy(float), nan=0.0)
+
+
 def metrics(r: np.ndarray, tb: np.ndarray) -> tuple[float, float]:
     eq = np.cumprod(1.0 + r)
     yrs = len(r) / 252.0
@@ -259,7 +280,7 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     mixes = {r.book: mix_spec(r.spec, r.book)
              for r in b.itertuples() if r.source == "mix"}
     # LB1 은 보드 책에서 빠졌지만 LB1A 가 그 다리를 쓴다(2026-12-20). 안 보이게 계산만 한다.
-    if "LB1" not in mixes and "LB1A" in set(b["book"]):
+    if "LB1" not in mixes and ("LB1A" in set(b["book"]) or "LB1G" in set(b["book"])):
         mixes["LB1"] = mix_spec("C0=1/2;T_k=1/2", "LB1")
     for bk in b.loc[b["source"] == "curve", "book"]:
         if bk not in legs:
@@ -282,7 +303,9 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
     # 거래일 수익부터 적용한다. 그 전에는 결정일 당일 수익에 f 를 먼저 적용하는
     # 하루 앞섬이 있었고(q209 진단, 보드 15.55/−21.39 대 엔진 정렬 15.21/−23.39)
     # 그 값으로 이번 밤 게이트들을 쟀다.
-    if "LB1A" in set(b["book"]):
+    need_lb1a = "LB1A" in set(b["book"])
+    need_lb1g = "LB1G" in set(b["book"])
+    if need_lb1a or need_lb1g:
         cal = pd.DatetimeIndex(A.CAL)
         f_all = breadth(cal)
         dts = pd.DatetimeIndex(b0["C0"].index)
@@ -296,9 +319,20 @@ def build(lo: str = LO, hi: str | None = None) -> tuple[pd.DataFrame, dict]:
         r_c0a = np.array(c0p.reindex(idx).to_numpy(float), dtype=float)
         r_c0a[0] = 0.0
         legs["LB1A"] = legs["LB1"] + 0.5 * (r_c0a - legs["C0"])
-        cagr, mdd = metrics(legs["LB1A"], tb)
-        diag["books"]["LB1A"] = {"cagr": cagr, "mdd": mdd,
-                                 "lev": LEV_BY_BOOK["LB1A"], "days": int(len(idx))}
+        if need_lb1a:
+            cagr, mdd = metrics(legs["LB1A"], tb)
+            diag["books"]["LB1A"] = {"cagr": cagr, "mdd": mdd,
+                                     "lev": LEV_BY_BOOK["LB1A"], "days": int(len(idx))}
+        if need_lb1g:
+            # LB1G (2026-12-22 YJK 지시): LB1A 에 1년물 금리 급등 게이트(q283, κ=0.50)를 얹는다.
+            # q283 정의 그대로: 거래일 t 의 f 는 t-1 까지의 값(f_{t-1}), 배율 1-0.50 f.
+            # 게이트를 켠 날의 줄어든 노출만큼은 현금(수익 0)으로 본다(q283·q292 계산과 같다).
+            f_g = rate_gate(idx)
+            f_prev = np.concatenate([[0.0], f_g[:-1]])
+            legs["LB1G"] = legs["LB1A"] * (1.0 - GATE_K * f_prev)
+            cagr, mdd = metrics(legs["LB1G"], tb)
+            diag["books"]["LB1G"] = {"cagr": cagr, "mdd": mdd,
+                                     "lev": LEV_BY_BOOK["LB1G"], "days": int(len(idx))}
 
     # 검산: q054 창 끝(2026-08-31)까지 잘라 낸 값이 발표값과 같아야 한다. 창을 늘려도
     # 이 구간은 그대로다. 어긋나면 여기서 멈춘다.
