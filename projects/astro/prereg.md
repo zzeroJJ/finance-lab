@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e662_sector_spdr_momentum](#e662_sector_spdr_momentum) | 새 자료 sector SPDR: 미국 섹터 9종의 12-1개월 모멘텀이 다음 달 섹터 횡단면 수익을 예측하는가 | `PENDING` (2026-12-22 22:40 KST) | 사전등록 | [results](experiments/e662_sector_spdr_momentum/results.md) |
+| [e662_sector_spdr_momentum](#e662_sector_spdr_momentum) | 새 자료 sector SPDR: 미국 섹터 9종의 12-1개월 모멘텀이 다음 달 섹터 횡단면 수익을 예측하는가 | `12f98af4` (2026-12-22 22:40 KST) | 완료 (규칙 2: f +0.2836, MDE 2.8331 ≤ δ\* 3.00, p .7756) | [results](experiments/e662_sector_spdr_momentum/results.md) |
 | [e661_move_rate_vol](#e661_move_rate_vol) | 새 자료 MOVE(금리 변동성): 미국 금리 변동성이 높은 날일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `8bbac76c` (2026-12-22 22:26 KST) | 완료 (검정력 폐기·판정 없음: MDE 1.5190 > δ\* 1.50, 점값 f −0.5610) | [results](experiments/e661_move_rate_vol/results.md) |
 | [e660_a9_union8_k1_drop_wom5doww](#e660_a9_union8_k1_drop_wom5doww) | A9 8마스크 합집합: TOM을 뺀 U8의 단일 마스크일 523일 중 여섯째로 많은 WOM5xDOWW 30일을 빼고 남은 493일에도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `f24fc090` (2026-12-21 13:06 KST) | 완료 (규칙 1: f +14.9385, MDE 8.6801 ≤ δ\* 10.00, p .001) | [results](experiments/e660_a9_union8_k1_drop_wom5doww/results.md) |
 | [e659_a9_union8_k1_drop_santa](#e659_a9_union8_k1_drop_santa) | A9 8마스크 합집합: TOM을 뺀 U8의 단일 마스크일 523일 중 다섯째로 많은 SANTA 53일을 빼고 남은 470일에도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `c81d3c4e` (2026-12-21 12:59 KST) | 완료 (규칙 1: f +16.8170, MDE 8.6980 ≤ δ\* 10.00, p .0005) | [results](experiments/e659_a9_union8_k1_drop_santa/results.md) |
@@ -23216,10 +23216,10 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: PENDING
-- `code_commit`: PENDING
+- 사전등록 커밋: `12f98af4` (2026-12-22 22:40 KST 표기, 결과 계산 전 푸시; 코드는 `279567c4`에 함께 있음)
+- `code_commit`: `279567c4` (사전등록 뒤 코드 수정 1건: 반쪽 분할 마스크 ndarray 변환, 결과 출력 전·판정 무관)
 - `data_hashes` (`manifest.yaml`과 일치): `sector_spdr_1d_20261113` `874b8fb5…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 662001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: PENDING
+- 판정: **규칙 2 — 차이 없음**(f +0.2836bp/일, SE_부트 1.0118, MDE 2.8331 ≤ δ\* 3.00, p_boot .7756, 95% [−1.7768,+2.1888], 반쪽 +0.8347/−0.1625. 블록 21·63·126·252 p .7253~.8222, 구간 2000~2011 +0.7297·2012~2019 −0.6224·2020~2026 +0.3739, 중앙값 +3.2122, 같은 창 S&P 500 총수익 10.4274배·CAGR 8.7854%·MDD −55.2502%. PASS 안 염·등급 변경 0·후보 47건 그대로·사전등록 `12f98af4`)
 - 특이사항: **사전등록 전 노출 1건.** power 점검 뒤 selftest를 먼저 돌려 direct_f(점값) +0.2836이 화면에 출력됐다. δ* 3.00·규칙은 power 점검에서 정해졌고 그 뒤 바꾸지 않았지만, 사전등록 전에 점값을 본 실험이므로 등급은 WATCH 상한이다(PASS를 열지 않는다).

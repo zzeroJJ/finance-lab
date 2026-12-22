@@ -144,7 +144,7 @@ def main(mode="main"):
     p = float((np.sum(np.abs(v - f) >= abs(f)) + 1) / (len(v) + 1))
     qlo, qhi = np.percentile(v - f, [2.5, 97.5])
     dd = pd.DatetimeIndex(dts[didx])
-    m1 = (dd < pd.Timestamp(HALF)).to_numpy()
+    m1 = np.asarray(dd < pd.Timestamp(HALF))
     m2 = ~m1
     f1 = 1e4 * float(np.mean(s[m1]))
     f2 = 1e4 * float(np.mean(s[m2]))
