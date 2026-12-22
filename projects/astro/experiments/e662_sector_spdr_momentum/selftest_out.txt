@@ -1,0 +1,22 @@
+{
+ "direct_f": 0.2836,
+ "toy_shift": 100.0,
+ "rows": 6762,
+ "periods": 322,
+ "first": "1999-12-23",
+ "last": "2026-11-11",
+ "first_period_t": "1999-12-22",
+ "last_period_t": "2026-10-13",
+ "nonoverlap_ok": true,
+ "sectors": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ]
+}
