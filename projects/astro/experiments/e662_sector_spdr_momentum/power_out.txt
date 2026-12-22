@@ -1,0 +1,13 @@
+{
+ "experiment": "e662_sector_spdr_momentum",
+ "rows": 6762,
+ "periods": 322,
+ "dates": [
+  "1999-12-23",
+  "2026-11-11"
+ ],
+ "se_400": 1.0434,
+ "mde": 2.9215,
+ "delta": 3.0,
+ "feasible": true
+}
