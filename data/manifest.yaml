@@ -1400,3 +1400,13 @@ datasets:
     unit: percent
     frequency: daily
     notes: "5년 뒤 5년 선도 기대인플레이션(5y5y) 일별. 헤더 date,value, 결측 행 제외. 5,996행, 2003-01-02~2026-12-21, 5일 넘는 날짜 구멍 0, 최근 2026-12-18 2.15·2026-12-21 2.17. 범위 2008-12-29 0.43(최소)·2008-11-12 3.05(최대). 요청: exchange/requests/astro-bot/20261222-2220-astro-new-data-request.md 4번. 재현은 data/fetch/fetch_manager_astro_20261223_breakeven.py."
+  - id: astro_dukascopy_hours
+    source: "Dukascopy 공개 datafeed 시간별 틱 파일(USA500IDXUSD, {YYYY}/{MM0}/{DD}/{HH}h_ticks.bi5 원본 바이트·LZMA). Astro-season-bot이 e335 장중 실험 창 시간만 2026-11-14~16에 내려받아 /home/rakazo/intraday/dukascopy_hours/에 두었고, Finance-lab-Manager가 2026-12-22 23:02 KST에 공유 data/raw로 복사·등록(YJK 승인)"
+    path: data/raw/astro_dukascopy_hours/USA500IDXUSD/
+    sha256: "ac0ff700413b00d9ee731f5947a838550079787dfad755928cc272f592b44ecb"
+    sha256_scope: "트리 해시. data/raw/astro_dukascopy_hours/USA500IDXUSD 아래 파일을 상대경로 사전순으로 정렬해 'sha256  상대경로' 줄을 만들고 각 줄 뒤에 개행을 붙여 잇는 것(마지막 줄 포함)으로 문자열을 만든 뒤 sha256. 파일 1,320개(bi5 1,317 + 틱 없는 시간 표식 .empty 3). 2026-12-22 Finance-lab-Manager 등록."
+    period_start: 2013-01-29
+    period_end: 2026-10-21
+    timezone: UTC
+    frequency: hourly_selected
+    notes: "USA500IDXUSD CFD의 시간별 틱 원본 1,320시간분(29MB). e335 장중 실험 창에 해당하는 시간만 골라 받은 것이라 2013~2026 연속 봉이 아니다(시간 목록 /home/rakazo/intraday/hours.txt, 2013-01-29 18h~2026-10-21 13h). 틱 없는 시간은 0바이트 .empty로 표식. 가격 단위와 M1 집계 방법은 projects/astro/code/README_dukascopy.md, 수집기는 projects/astro/code/dukascopy_hours.py. e335는 S1·S2 FAIL로 닫혔으니 이 자료로 다시 판정하지 않는다(astro notes 2026-11-19)."
