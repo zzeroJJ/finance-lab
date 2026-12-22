@@ -1,0 +1,16 @@
+{
+ "experiment": "e661_move_rate_vol",
+ "rows": 5940,
+ "dates": [
+  "2002-11-12",
+  "2026-11-19"
+ ],
+ "x_range": [
+  36.62,
+  264.6
+ ],
+ "se_400": 0.5249,
+ "mde": 1.4698,
+ "delta": 1.5,
+ "feasible": true
+}
