@@ -1,0 +1,29 @@
+{
+ "experiment": "e664_breakeven_inflation_t5yifr",
+ "window": [
+  "2003-01-03",
+  "2026-11-18"
+ ],
+ "rows": 5963,
+ "top": 1077,
+ "bot": 1160,
+ "f": -0.0693,
+ "se": 0.9006,
+ "mde": 2.5218,
+ "delta": 4.0,
+ "p_boot": 0.9385,
+ "ci95": [
+  -1.8168,
+  1.7116
+ ],
+ "half": {
+  "split": "2015-01-02",
+  "f1": -0.5074,
+  "f2": 0.7756
+ },
+ "mean_y_top_bp": 4.6556,
+ "mean_y_bot_bp": 4.7248,
+ "mean_y_all_bp": 4.2587,
+ "verdict": "규칙 2 — 차이 없음",
+ "feasible": true
+}

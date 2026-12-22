@@ -1,0 +1,15 @@
+{
+ "experiment": "e664_breakeven_inflation_t5yifr",
+ "rows": 5963,
+ "top": 1077,
+ "bot": 1160,
+ "dates": [
+  "2003-01-03",
+  "2026-11-18"
+ ],
+ "x_sd_bp": 4.9724,
+ "se_400": 0.9578,
+ "mde": 2.6819,
+ "delta": 8.0,
+ "feasible": true
+}
