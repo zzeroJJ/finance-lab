@@ -6,7 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e663_vix9d_vix6m_ratio](#e663_vix9d_vix6m_ratio) | 새 자료 VIX9D/VIX6M: 단기(9일) 변동성이 6개월 변동성보다 높은(역전) 날 다음 21거래일 S&P 500 총수익이 높은가 | `PENDING` (2026-12-22 22:50 KST) | 사전등록 | [results](experiments/e663_vix9d_vix6m_ratio/results.md) |
+| [e663_vix9d_vix6m_ratio](#e663_vix9d_vix6m_ratio) | 새 자료 VIX9D/VIX6M: 단기(9일) 변동성이 6개월 변동성보다 높은(역전) 날 다음 21거래일 S&P 500 총수익이 높은가 | `5c13dda7` (2026-12-22 22:50 KST) | 완료 (규칙 2: f +7.1520, MDE 7.5884 ≤ δ\* 8.00, p .0085) | [results](experiments/e663_vix9d_vix6m_ratio/results.md) |
 | [e662_sector_spdr_momentum](#e662_sector_spdr_momentum) | 새 자료 sector SPDR: 미국 섹터 9종의 12-1개월 모멘텀이 다음 달 섹터 횡단면 수익을 예측하는가 | `12f98af4` (2026-12-22 22:40 KST) | 완료 (규칙 2: f +0.2836, MDE 2.8331 ≤ δ\* 3.00, p .7756) | [results](experiments/e662_sector_spdr_momentum/results.md) |
 | [e661_move_rate_vol](#e661_move_rate_vol) | 새 자료 MOVE(금리 변동성): 미국 금리 변동성이 높은 날일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `8bbac76c` (2026-12-22 22:26 KST) | 완료 (검정력 폐기·판정 없음: MDE 1.5190 > δ\* 1.50, 점값 f −0.5610) | [results](experiments/e661_move_rate_vol/results.md) |
 | [e660_a9_union8_k1_drop_wom5doww](#e660_a9_union8_k1_drop_wom5doww) | A9 8마스크 합집합: TOM을 뺀 U8의 단일 마스크일 523일 중 여섯째로 많은 WOM5xDOWW 30일을 빼고 남은 493일에도 2013년 이후 S&P 500 총수익 프리미엄이 10.00bp/일 이상 남는가 | `f24fc090` (2026-12-21 13:06 KST) | 완료 (규칙 1: f +14.9385, MDE 8.6801 ≤ δ\* 10.00, p .001) | [results](experiments/e660_a9_union8_k1_drop_wom5doww/results.md) |
@@ -23277,9 +23277,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: PENDING
-- `code_commit`: PENDING
+- 사전등록 커밋: `5c13dda7` (2026-12-22 22:50 KST, 결과 계산 전 푸시)
+- `code_commit`: `5c13dda7` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `vix9d_cboe_1d` `d267141f…`, `vix6m_cboe_1d` `9b2b47ed…`, `sp500_tr_yahoo_1d` `da445a80…`, `sp500_yahoo_1d` `a2cfd8d7…`(기준선)
 - 시드 확인(사전등록과 양방향 일치): 663001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: PENDING
+- 판정: **규칙 2 — 차이 없음**(f +7.1520bp/일, SE_부트 2.7101, MDE 7.5884 ≤ δ\* 8.00, p_boot .0085, 95% [+1.8514,+12.3352], 반쪽 +4.5563/+9.1770. 상위 682일 평균 226.5322bp 대 하위 1,075일 76.3397bp. 블록 21·63·126·252 p .0170~.0050, 구간 2011~2015 +12.2507·2016~2020 +4.2603·2021~2026 +7.3443. 같은 창 S&P 500 총수익 7.5473배·CAGR 13.6015%·MDD −33.7905%. PASS 안 염·등급 변경 0·후보 47건 그대로·사전등록 `5c13dda7`)
