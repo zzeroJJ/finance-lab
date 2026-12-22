@@ -10,13 +10,16 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[0]))
 import qbatch_engine as E
 
 
 def signal(idx):
-    ff = pd.read_csv(E.RAW / "ff_factors_daily.csv", skiprows=3)
+    lines = open(E.RAW / "ff_factors_daily.csv", encoding="utf-8", errors="ignore").read().splitlines()
+    hidx = next(k for k, l in enumerate(lines) if "Mkt-RF" in l)
+    ff = pd.read_csv(E.RAW / "ff_factors_daily.csv", skiprows=hidx)
     ff = ff.rename(columns={ff.columns[0]: "ymd"})
+    ff = ff[ff["ymd"].astype(str).str.fullmatch(r"\d{8}")]
     ff["date"] = pd.to_datetime(ff["ymd"].astype(str), format="%Y%m%d")
     ff["HML"] = pd.to_numeric(ff["HML"], errors="coerce")
     hml = ff.dropna(subset=["HML"]).set_index("date")["HML"].sort_index()

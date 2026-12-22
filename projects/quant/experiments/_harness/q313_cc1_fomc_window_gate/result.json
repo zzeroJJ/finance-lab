@@ -1,0 +1,123 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 15.39,
+   "mdd": -20.66,
+   "calmar": 0.745,
+   "dcagr": -0.13,
+   "dmdd": 0.04,
+   "h1": {
+    "cagr": 16.82,
+    "mdd": -15.18,
+    "dcagr": -0.33,
+    "dmdd": 0.1,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.97,
+    "mdd": -17.37,
+    "dcagr": 0.07,
+    "dmdd": 0.78,
+    "ok": true
+   },
+   "cost5bp": {
+    "cagr": 15.16,
+    "mdd": -20.72
+   },
+   "turn_per_yr": 4.02,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 15.25,
+   "mdd": -20.62,
+   "calmar": 0.739,
+   "dcagr": -0.27,
+   "dmdd": 0.08,
+   "h1": {
+    "cagr": 16.47,
+    "mdd": -15.08,
+    "dcagr": -0.68,
+    "dmdd": 0.2,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 14.03,
+    "mdd": -17.43,
+    "dcagr": 0.13,
+    "dmdd": 0.72,
+    "ok": true
+   },
+   "cost5bp": {
+    "cagr": 14.79,
+    "mdd": -20.74
+   },
+   "turn_per_yr": 8.04,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "fomc_dates_1936_2026_20261119/fomc_dates.csv"
+  ],
+  "sha256": {
+   "fomc_dates_1936_2026_20261119/fomc_dates.csv": "705e645a455505a077c413456ae9f3ace4b2e4699e27c7186a56fe085d47fb89"
+  }
+ },
+ "signal": {
+  "def": "d_t=가장 가까운 FOMC 회의일까지의 거래일 거리(회의일 0), f_t=exp(−d_t/2), 지연 없이 r*=r_LB1G(1−κf_t), 비용 0.",
+  "f_mean_daily": 0.13,
+  "f_gt0_share_daily": 1.0,
+  "episodes": 1,
+  "lag": 1
+ }
+}

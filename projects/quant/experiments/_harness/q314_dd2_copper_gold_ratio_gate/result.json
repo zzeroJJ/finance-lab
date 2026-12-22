@@ -1,0 +1,125 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.78,
+   "mdd": -19.17,
+   "calmar": 0.771,
+   "dcagr": -0.74,
+   "dmdd": 1.53,
+   "h1": {
+    "cagr": 16.26,
+    "mdd": -14.47,
+    "dcagr": -0.89,
+    "dmdd": 0.81,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.3,
+    "mdd": -17.54,
+    "dcagr": -0.6,
+    "dmdd": 0.62,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.69,
+    "mdd": -19.2
+   },
+   "turn_per_yr": 1.54,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 14.03,
+   "mdd": -17.63,
+   "calmar": 0.796,
+   "dcagr": -1.49,
+   "dmdd": 3.08,
+   "h1": {
+    "cagr": 15.36,
+    "mdd": -13.66,
+    "dcagr": -1.79,
+    "dmdd": 1.62,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 12.69,
+    "mdd": -16.92,
+    "dcagr": -1.2,
+    "dmdd": 1.24,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 13.85,
+    "mdd": -17.67
+   },
+   "turn_per_yr": 3.09,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "copper_hg_yahoo_1d.csv",
+   "gld_yahoo_1d.csv"
+  ],
+  "sha256": {
+   "copper_hg_yahoo_1d.csv": "2f4d8cece8d67625c228118e9fb67dac8712c18e404fae97103242cc68c2f69a",
+   "gld_yahoo_1d.csv": "b18038ee407fd2e650648daeeec3b23c531a5a56f817c98a689ffb6b175649a5"
+  }
+ },
+ "signal": {
+  "def": "x_t=ln(HG_t/GLD_t), c_t=x_t−x_{t−63}, z=확장창 z(c, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.145,
+  "f_gt0_share_daily": 0.46,
+  "episodes": 184,
+  "lag": 1
+ }
+}
