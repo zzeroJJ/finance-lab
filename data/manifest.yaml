@@ -39,26 +39,26 @@ datasets:
   - id: gold_gcf_yahoo_1d
     source: "Yahoo Finance GC=F (COMEX 금 선물 연속) 일별 종가"
     path: data/raw/gold_gcf_yahoo_1d.csv
-    sha256: "2751b88d0786e12c07991b16ada0f5975e23392e5dc75dbcfc132783ed93c3e9"
+    sha256: "01a2c8aa9dda2578d1c1c0c2b18de8a29e4a6eb3b803885d52e3cf7d0292e2ed"
     period_start: 2016-01-04
-    period_end: 2026-12-18
+    period_end: 2026-12-21
     timezone: America/New_York
     canonical: true
     notes: "종가만 저장. 거래일만 있음. 선물 연속물이라 롤 조정 없음. 2016-01-04 이전 구간은 gold_gcf_yahoo_1d_20261027(2000-08-30~2015-12-31, 소수 1자리)을 쓴다(D-0042 결정 2)."
   - id: btcusdt_funding_binance_um
     source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/btcusdt_funding.csv
-    sha256: "26ae81eb0c7c1e429c94f88f0a97bc7e7679c4a8d9a594747d0b4d7d001a3752"
+    sha256: "e58f900cbc22b49ccb8f5fa8a32d481a04ed3dbedbefca060755bec754f62c4c"
     period_start: 2019-09-10
-    period_end: 2026-12-22 00:00:00.001
+    period_end: 2026-12-22 08:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: ethusdt_funding_binance_um
     source: "Binance UM ETHUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/ethusdt_funding.csv
-    sha256: "3cc7bc5e3b79d1e68d8719df65261b487a8629e15e864d41014bb4dbd43ce2c2"
+    sha256: "6085adcd525165d1344501c1ce0a6b07496319d76a0eef98a87d2337224d2d7d"
     period_start: 2019-11-27
-    period_end: 2026-12-22 00:00:00.001
+    period_end: 2026-12-22 08:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: aave_usdt_apy_1d
@@ -594,9 +594,9 @@ datasets:
   - id: si_f_yahoo_1d
     source: "Yahoo Finance chart API / SI=F (COMEX 은 선물 연속, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-13 수집"
     path: data/raw/si_f_yahoo_1d.csv
-    sha256: "2de11f9b390c28f2132f72461be4fc72cf3cd830cb24501ada7a70418413a285"
+    sha256: "fc20c907a647ee81e91b8ab2cb6ec2fc5e6ebe37b59ebcfff8cdf84c79065bb9"
     period_start: 2000-08-30
-    period_end: 2026-12-18
+    period_end: 2026-12-21
     timezone: America/New_York
     unit: usd_per_oz
     frequency: daily
@@ -641,9 +641,9 @@ datasets:
   - id: cboe_vix_history
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
     path: data/raw/cboe_vix_history.csv
-    sha256: "f54fe722794a70702b1bce883bdf1abf827fb88d4123acf2cf8f7ed06408f586"
+    sha256: "22b5c71763c0b6041999d890933e04fa9b3765d39f158c2f6a7bcf3ade7d47ad"
     period_start: 1990-01-02
-    period_end: 12/18/2026
+    period_end: 12/21/2026
     timezone: America/New_York
     unit: index_points
     frequency: daily
@@ -733,9 +733,9 @@ datasets:
   - id: spgsci_yahoo_1d
     source: "Yahoo Finance chart API v8 / ^SPGSCI (S&P GSCI 지수, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-14 01:50 KST 수집"
     path: data/raw/spgsci_yahoo_1d.csv
-    sha256: "0076f1132b087ffdb24a6c6a20612bca828aaacc8053ca08486b8c3a29d1f194"
+    sha256: "d366b81fa656f47c3285cdd67b3e1af77d908d2f7365965b5a374a435dc427a7"
     period_start: 1984-01-03
-    period_end: 2026-12-18
+    period_end: 2026-12-21
     timezone: America/New_York
     unit: index_points
     frequency: daily
@@ -1201,9 +1201,9 @@ datasets:
   - id: skew_cboe_1d
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
     path: data/raw/skew_cboe_1d.csv
-    sha256: "d4aec4ea5059516377c3d28b1ba3b50aa61dd46c61ce2c69b9f432428bf1f21f"
+    sha256: "bb635f12a05ea00067301f86ec31d656c269104282c488ffc8a2b2e08abd7d5f"
     period_start: 1990-01-02
-    period_end: 12/18/2026
+    period_end: 12/21/2026
     timezone: America/Chicago
     unit: index_points
     frequency: daily
@@ -1370,3 +1370,33 @@ datasets:
     frequency: daily
     canonical: true
     notes: "헤더 observation_date,DGS7 2열, 데이터행 14,993(1969-07-01~2026-12-17), 빈 값 638행(FRED '.'를 빈칸으로 옮김). 값은 연율 퍼센트. 2026-12-17 4.89. 실시간 빈티지가 아니라 2026-12-18 기준 현행치다. 요청 없이 Quant-bot이 q287 사전등록 전 수집·등록했다."
+  - id: t5yie_fred_1d
+    source: "FRED API / T5YIE (5년 기대인플레이션(5년물 명목−TIPS 실질)). Finance-lab-Manager가 2026-12-22 22:55 KST 수집"
+    path: data/raw/t5yie_fred_1d.csv
+    sha256: "22279b2f4d8fb8e9d1ec0c5ec8d67d1b7115f5a06a36021e3d41d5989f8cde8c"
+    period_start: 2003-01-02
+    period_end: 2026-12-21
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    notes: "5년 기대인플레이션(5년물 명목−TIPS 실질) 일별. 헤더 date,value, 결측 행 제외. 5,996행, 2003-01-02~2026-12-21, 5일 넘는 날짜 구멍 0, 최근 2026-12-18 2.13·2026-12-21 2.13. 범위 2008-11-28 -2.24(최소)·2022-03-25 3.59(최대). 요청: exchange/requests/astro-bot/20261222-2220-astro-new-data-request.md 4번. 재현은 data/fetch/fetch_manager_astro_20261223_breakeven.py."
+  - id: t10yie_fred_1d
+    source: "FRED API / T10YIE (10년 기대인플레이션(10년물 명목−TIPS 실질)). Finance-lab-Manager가 2026-12-22 22:55 KST 수집"
+    path: data/raw/t10yie_fred_1d.csv
+    sha256: "c49323c35d58f7ab0f47f15301fee86bbe9f26810af9fca50f534b17152eb23f"
+    period_start: 2003-01-02
+    period_end: 2026-12-21
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    notes: "10년 기대인플레이션(10년물 명목−TIPS 실질) 일별. 헤더 date,value, 결측 행 제외. 5,996행, 2003-01-02~2026-12-21, 5일 넘는 날짜 구멍 0, 최근 2026-12-18 2.14·2026-12-21 2.15. 범위 2008-11-20 0.04(최소)·2022-04-21 3.02(최대). 요청: exchange/requests/astro-bot/20261222-2220-astro-new-data-request.md 4번. 재현은 data/fetch/fetch_manager_astro_20261223_breakeven.py."
+  - id: t5yifr_fred_1d
+    source: "FRED API / T5YIFR (5년 뒤 5년 선도 기대인플레이션(5y5y)). Finance-lab-Manager가 2026-12-22 22:55 KST 수집"
+    path: data/raw/t5yifr_fred_1d.csv
+    sha256: "0130fcc9f2c39b3a52d96b606d70c84b43341746123eae792d8a01acba42b94d"
+    period_start: 2003-01-02
+    period_end: 2026-12-21
+    timezone: America/New_York
+    unit: percent
+    frequency: daily
+    notes: "5년 뒤 5년 선도 기대인플레이션(5y5y) 일별. 헤더 date,value, 결측 행 제외. 5,996행, 2003-01-02~2026-12-21, 5일 넘는 날짜 구멍 0, 최근 2026-12-18 2.15·2026-12-21 2.17. 범위 2008-12-29 0.43(최소)·2008-11-12 3.05(최대). 요청: exchange/requests/astro-bot/20261222-2220-astro-new-data-request.md 4번. 재현은 data/fetch/fetch_manager_astro_20261223_breakeven.py."

@@ -80,6 +80,9 @@ FRED = {
     "unrate_fred.csv": "UNRATE",
     "usrec_fred.csv": "USREC",
     "ig_oas_fred_1d.csv": "BAMLC0A0CM",
+    "t5yie_fred_1d.csv": "T5YIE",
+    "t10yie_fred_1d.csv": "T10YIE",
+    "t5yifr_fred_1d.csv": "T5YIFR",
 }
 
 BINANCE = {"btcusdt_binance_1d.csv": "BTCUSDT", "ethusdt_binance_1d.csv": "ETHUSDT"}
