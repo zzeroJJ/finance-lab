@@ -1,0 +1,29 @@
+{
+ "experiment": "e679_ba3_smb_decay",
+ "window": [
+  "1926-07-01",
+  "2026-09-30"
+ ],
+ "rows": 26338,
+ "pre_rows": 17844,
+ "post_rows": 8494,
+ "pre_annual": 1.3457,
+ "post_annual": 0.0946,
+ "f": 1.2511,
+ "se": 2.1651,
+ "mde": 6.0624,
+ "delta": 8.0,
+ "p_boot": 0.5782,
+ "ci95": [
+  -3.0184,
+  5.4758
+ ],
+ "half": {
+  "split": "1977-01-01",
+  "f1": NaN,
+  "f2": 2.4671
+ },
+ "verdict": "규칙 2 — 차이 없음",
+ "rule": "2",
+ "feasible": true
+}

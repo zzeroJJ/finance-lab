@@ -6,26 +6,26 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [e665_ca1_20y10y_slope](#e665_ca1_20y10y_slope) | Ca1 금리·곡선: 20년물−10년물 장기 스프레드가 넓을수록 다음 21거래일 S&P 500 총수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e666_ca2_nfci_level](#e666_ca2_nfci_level) | Ca2 국면 예측: Chicago Fed 금융여건지수(NFCI)가 긴축일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e667_ca3_copper_21d](#e667_ca3_copper_21d) | Ca3 충격 반응: 구리 21거래일 급등 뒤 다음 21거래일 S&P 500 총수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e668_ca3_gsci_21d](#e668_ca3_gsci_21d) | Ca3 충격 반응: S&P GSCI 원자재 21거래일 급등 뒤 다음 21거래일 S&P 500 총수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e669_dd2_t10yie_gold](#e669_dd2_t10yie_gold) | Dd2 금·원자재: 10년 기대인플레이션(T10YIE)이 21거래일 사이 오른 날 다음 21거래일 금(GLD) 수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e670_cc1_t5yie_12m](#e670_cc1_t5yie_12m) | Cc1 중앙은행: 5년 기대인플레이션(T5YIE)이 12개월 사이 오른 날일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e671_cb1_icsa_yoy](#e671_cb1_icsa_yoy) | Cb1 노동·신용: 신규 실업수당 청구 4주 평균의 전년대비 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e672_cb2_ebp_monthly](#e672_cb2_ebp_monthly) | Cb2 대체 지표: 초과회사채 프리미엄(EBP)이 높은 달일수록 다음 달 S&P 500 가격지수 수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e673_aa3_long_reversal](#e673_aa3_long_reversal) | Aa3 전환점·크래시: S&P 500의 과거 3년(756거래일) 수익이 높을수록 다음 21거래일 총수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e674_aa1_21d_momentum](#e674_aa1_21d_momentum) | Aa1 시계열 추세: S&P 500의 최근 21거래일 수익이 높을수록 다음 21거래일 총수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e675_ab1_5d_reversal](#e675_ab1_5d_reversal) | Ab1 단기 반전: S&P 500의 최근 5거래일 수익이 낮을수록 다음 5거래일 총수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e676_ab2_copper_gold_63d](#e676_ab2_copper_gold_63d) | Ab2 페어·유동성: 구리/금 비율의 63거래일 상승이 클수록 다음 21거래일 S&P 500 총수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e677_ba1_smb_premium](#e677_ba1_smb_premium) | Ba1 핵심 팩터: 소형주 프리미엄(SMB)이 1926~2026 일별 자료에서 연 +4%p 이상으로 양인가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e678_ba2_smb_timing](#e678_ba2_smb_timing) | Ba2 팩터 타이밍·밸류: SMB(소형주 팩터)의 과거 12-1개월 수익이 낮을수록 다음 21거래일 SMB 수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e679_ba3_smb_decay](#e679_ba3_smb_decay) | Ba3 감쇠·편향: 소형주 프리미엄(SMB)이 1993년 이후 이전보다 감쇠했는가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e680_db3_voltarget_6040](#e680_db3_voltarget_6040) | Db3 변동성 타깃: 60/40 월 리밸런싱 북에 63거래일 실현변동성 10% 타깃을 씌우면 연율 샤프가 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e681_dc3_vix_21d_change](#e681_dc3_vix_21d_change) | Dc3 VIX·예측: VIX가 21거래일 사이 급등한 뒤 다음 21거래일 S&P 500 총수익이 낮은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e682_da2_3asset_rp](#e682_da2_3asset_rp) | Da2 위험 기반: S&P500·미국 10년 국채·금 3자산 역변동성(위험균형) 월 리밸런싱이 60/40보다 연율 샤프가 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e683_ec1_yield_vix_state](#e683_ec1_yield_vix_state) | Ec1 상태의존: 10년 금리 상승 효과가 VIX 20 이상 국면에서 더 부정적인가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
-| [e684_ac3_umich_monthly](#e684_ac3_umich_monthly) | Ac3 뉴스·센티먼트: 미시간대 소비자심리(UMCSENT)의 12개월 로그변화가 클수록 다음 달 S&P 500 수익이 높은가 | `PENDING` (2026-12-22 23:20 KST) | 진행 중 | TBD |
+| [e665_ca1_20y10y_slope](#e665_ca1_20y10y_slope) | Ca1 금리·곡선: 20년물−10년물 장기 스프레드가 넓을수록 다음 21거래일 S&P 500 총수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 2.6582, MDE 11.3084 ≤ δ\* 12.0, p 0.4968) | [results](experiments/e665_ca1_20y10y_slope/results.md) |
+| [e666_ca2_nfci_level](#e666_ca2_nfci_level) | Ca2 국면 예측: Chicago Fed 금융여건지수(NFCI)가 긴축일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 1.4966, MDE 9.1206 ≤ δ\* 9.5, p 0.6417) | [results](experiments/e666_ca2_nfci_level/results.md) |
+| [e667_ca3_copper_21d](#e667_ca3_copper_21d) | Ca3 충격 반응: 구리 21거래일 급등 뒤 다음 21거래일 S&P 500 총수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 2.0098, MDE 11.5844 ≤ δ\* 12.0, p 0.6392) | [results](experiments/e667_ca3_copper_21d/results.md) |
+| [e668_ca3_gsci_21d](#e668_ca3_gsci_21d) | Ca3 충격 반응: S&P GSCI 원자재 21거래일 급등 뒤 다음 21거래일 S&P 500 총수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 1.2613, MDE 7.3249 ≤ δ\* 7.5, p 0.6252) | [results](experiments/e668_ca3_gsci_21d/results.md) |
+| [e669_dd2_t10yie_gold](#e669_dd2_t10yie_gold) | Dd2 금·원자재: 10년 기대인플레이션(T10YIE)이 21거래일 사이 오른 날 다음 21거래일 금(GLD) 수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f -1.9552, MDE 9.2192 ≤ δ\* 10.0, p 0.5662) | [results](experiments/e669_dd2_t10yie_gold/results.md) |
+| [e670_cc1_t5yie_12m](#e670_cc1_t5yie_12m) | Cc1 중앙은행: 5년 기대인플레이션(T5YIE)이 12개월 사이 오른 날일수록 다음 21거래일 S&P 500 총수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 2.8146, MDE 11.0056 ≤ δ\* 12.0, p 0.4623) | [results](experiments/e670_cc1_t5yie_12m/results.md) |
+| [e671_cb1_icsa_yoy](#e671_cb1_icsa_yoy) | Cb1 노동·신용: 신규 실업수당 청구 4주 평균의 전년대비 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (검정력 폐기 — 판정 없음(MDE > δ*): f -0.5013, MDE 9.039 ≤ δ\* 9.0, p 0.8786) | [results](experiments/e671_cb1_icsa_yoy/results.md) |
+| [e672_cb2_ebp_monthly](#e672_cb2_ebp_monthly) | Cb2 대체 지표: 초과회사채 프리미엄(EBP)이 높은 달일수록 다음 달 S&P 500 가격지수 수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 0.5592, MDE 1.581 ≤ δ\* 2.0, p 0.3078) | [results](experiments/e672_cb2_ebp_monthly/results.md) |
+| [e673_aa3_long_reversal](#e673_aa3_long_reversal) | Aa3 전환점·크래시: S&P 500의 과거 3년(756거래일) 수익이 높을수록 다음 21거래일 총수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f -3.1345, MDE 8.1518 ≤ δ\* 8.5, p 0.2854) | [results](experiments/e673_aa3_long_reversal/results.md) |
+| [e674_aa1_21d_momentum](#e674_aa1_21d_momentum) | Aa1 시계열 추세: S&P 500의 최근 21거래일 수익이 높을수록 다음 21거래일 총수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f -2.9138, MDE 6.6336 ≤ δ\* 7.0, p 0.2139) | [results](experiments/e674_aa1_21d_momentum/results.md) |
+| [e675_ab1_5d_reversal](#e675_ab1_5d_reversal) | Ab1 단기 반전: S&P 500의 최근 5거래일 수익이 낮을수록 다음 5거래일 총수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 1 — 가설 방향: f 8.5551, MDE 6.844 ≤ δ\* 7.0, p 0.0015) | [results](experiments/e675_ab1_5d_reversal/results.md) |
+| [e676_ab2_copper_gold_63d](#e676_ab2_copper_gold_63d) | Ab2 페어·유동성: 구리/금 비율의 63거래일 상승이 클수록 다음 21거래일 S&P 500 총수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 7.9047, MDE 9.802 ≤ δ\* 10.0, p 0.026) | [results](experiments/e676_ab2_copper_gold_63d/results.md) |
+| [e677_ba1_smb_premium](#e677_ba1_smb_premium) | Ba1 핵심 팩터: 소형주 프리미엄(SMB)이 1926~2026 일별 자료에서 연 +4%p 이상으로 양인가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 0.9422, MDE 2.8951 ≤ δ\* 4.0, p 0.3748) | [results](experiments/e677_ba1_smb_premium/results.md) |
+| [e678_ba2_smb_timing](#e678_ba2_smb_timing) | Ba2 팩터 타이밍·밸류: SMB(소형주 팩터)의 과거 12-1개월 수익이 낮을수록 다음 21거래일 SMB 수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 2.2391, MDE 3.6204 ≤ δ\* 4.0, p 0.0875) | [results](experiments/e678_ba2_smb_timing/results.md) |
+| [e679_ba3_smb_decay](#e679_ba3_smb_decay) | Ba3 감쇠·편향: 소형주 프리미엄(SMB)이 1993년 이후 이전보다 감쇠했는가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 1.2511, MDE 6.0624 ≤ δ\* 8.0, p 0.5782) | [results](experiments/e679_ba3_smb_decay/results.md) |
+| [e680_db3_voltarget_6040](#e680_db3_voltarget_6040) | Db3 변동성 타깃: 60/40 월 리밸런싱 북에 63거래일 실현변동성 10% 타깃을 씌우면 연율 샤프가 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 0.0612, MDE 0.1257 ≤ δ\* 0.2, p 0.1724) | [results](experiments/e680_db3_voltarget_6040/results.md) |
+| [e681_dc3_vix_21d_change](#e681_dc3_vix_21d_change) | Dc3 VIX·예측: VIX가 21거래일 사이 급등한 뒤 다음 21거래일 S&P 500 총수익이 낮은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f -1.4004, MDE 6.2105 ≤ δ\* 6.5, p 0.5207) | [results](experiments/e681_dc3_vix_21d_change/results.md) |
+| [e682_da2_3asset_rp](#e682_da2_3asset_rp) | Da2 위험 기반: S&P500·미국 10년 국채·금 3자산 역변동성(위험균형) 월 리밸런싱이 60/40보다 연율 샤프가 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f 0.2576, MDE 0.5388 ≤ δ\* 0.6, p 0.1769) | [results](experiments/e682_da2_3asset_rp/results.md) |
+| [e683_ec1_yield_vix_state](#e683_ec1_yield_vix_state) | Ec1 상태의존: 10년 금리 상승 효과가 VIX 20 이상 국면에서 더 부정적인가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f -0.0091, MDE 0.1348 ≤ δ\* 0.5, p 0.8421) | [results](experiments/e683_ec1_yield_vix_state/results.md) |
+| [e684_ac3_umich_monthly](#e684_ac3_umich_monthly) | Ac3 뉴스·센티먼트: 미시간대 소비자심리(UMCSENT)의 12개월 로그변화가 클수록 다음 달 S&P 500 수익이 높은가 | `bbdc2129` (2026-12-22 23:20 KST) | 완료 (규칙 2 — 차이 없음: f -0.0018, MDE 0.0409 ≤ δ\* 0.05, p 0.8991) | [results](experiments/e684_ac3_umich_monthly/results.md) |
 | [e664_breakeven_inflation_t5yifr](#e664_breakeven_inflation_t5yifr) | 새 자료 기대인플레이션 T5YIFR: 5년 선도 기대인플레이션이 하루 사이 많이 오른 날 다음 21거래일 S&P 500 총수익이 많이 내린 날보다 낮은가 | `076f9beb` (2026-12-22 23:05 KST) | 완료 (규칙 2: f −0.0693, MDE 2.5218 ≤ δ\* 4.00, p .9385) | [results](experiments/e664_breakeven_inflation_t5yifr/results.md) |
 | [e663_vix9d_vix6m_ratio](#e663_vix9d_vix6m_ratio) | 새 자료 VIX9D/VIX6M: 단기(9일) 변동성이 6개월 변동성보다 높은(역전) 날 다음 21거래일 S&P 500 총수익이 높은가 | `5c13dda7` (2026-12-22 22:50 KST) | 완료 (규칙 2: f +7.1520, MDE 7.5884 ≤ δ\* 8.00, p .0085) | [results](experiments/e663_vix9d_vix6m_ratio/results.md) |
 | [e662_sector_spdr_momentum](#e662_sector_spdr_momentum) | 새 자료 sector SPDR: 미국 섹터 9종의 12-1개월 모멘텀이 다음 달 섹터 횡단면 수익을 예측하는가 | `12f98af4` (2026-12-22 22:40 KST) | 완료 (규칙 2: f +0.2836, MDE 2.8331 ≤ δ\* 3.00, p .7756) | [results](experiments/e662_sector_spdr_momentum/results.md) |
@@ -23415,12 +23415,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `fred_dgs20_20261221` `ba69a353…`, `fred_dgs10` `4722a7e6…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 665001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 2.6582 (bp/일 per 1%p), SE 4.0387, MDE 11.3084 (δ* 12.0), p 0.4968, 95% [-5.5368, 10.3277], 반쪽(1994-01-03) -52.9225/2.6867. 42행 요약은 results.md.
 
 ## e666_ca2_nfci_level — Ca2 국면 예측: Chicago Fed 금융여건지수(NFCI)가 긴축일수록 다음 21거래일 S&P 500 총수익이 낮은가
 
@@ -23471,12 +23471,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `nfci_fred_w` `e1171660…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 666001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 1.4966 (bp/일 per 1 NFCI 포인트), SE 3.2573, MDE 9.1206 (δ* 9.5), p 0.6417, 95% [-5.5871, 7.2077], 반쪽(1998-01-02) -3.0092/2.8635. 42행 요약은 results.md.
 
 ## e667_ca3_copper_21d — Ca3 충격 반응: 구리 21거래일 급등 뒤 다음 21거래일 S&P 500 총수익이 높은가
 
@@ -23527,12 +23527,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `copper_hg_yahoo_1d` `2f4d8cec…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 667001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 2.0098 (bp/일), SE 4.1373, MDE 11.5844 (δ* 12.0), p 0.6392, 95% [-5.9855, 10.1586], 반쪽(2013-01-02) 5.2511/-0.4794. 42행 요약은 results.md.
 
 ## e668_ca3_gsci_21d — Ca3 충격 반응: S&P GSCI 원자재 21거래일 급등 뒤 다음 21거래일 S&P 500 총수익이 낮은가
 
@@ -23583,12 +23583,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `spgsci_yahoo_1d` `d366b81f…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 668001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 1.2613 (bp/일), SE 2.616, MDE 7.3249 (δ* 7.5), p 0.6252, 95% [-4.2575, 6.2443], 반쪽(2005-01-03) 5.6553/-1.9727. 42행 요약은 results.md.
 
 ## e669_dd2_t10yie_gold — Dd2 금·원자재: 10년 기대인플레이션(T10YIE)이 21거래일 사이 오른 날 다음 21거래일 금(GLD) 수익이 높은가
 
@@ -23639,12 +23639,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `t10yie_fred_1d` `c49323c3…`, `gld_yahoo_1d` `b18038ee…`
 - 시드 확인(사전등록과 양방향 일치): 669001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f -1.9552 (bp/일), SE 3.2926, MDE 9.2192 (δ* 10.0), p 0.5662, 95% [-8.2723, 4.477], 반쪽(2015-07-01) 3.5295/-8.0856. 42행 요약은 results.md.
 
 ## e670_cc1_t5yie_12m — Cc1 중앙은행: 5년 기대인플레이션(T5YIE)이 12개월 사이 오른 날일수록 다음 21거래일 S&P 500 총수익이 낮은가
 
@@ -23695,12 +23695,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `t5yie_fred_1d` `22279b2f…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 670001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 2.8146 (bp/일), SE 3.9306, MDE 11.0056 (δ* 12.0), p 0.4623, 95% [-4.8006, 10.7031], 반쪽(2015-01-02) 6.6937/4.5129. 42행 요약은 results.md.
 
 ## e671_cb1_icsa_yoy — Cb1 노동·신용: 신규 실업수당 청구 4주 평균의 전년대비 변화가 클수록 다음 21거래일 S&P 500 총수익이 낮은가
 
@@ -23751,12 +23751,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `icsa_fred` `46b02b00…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 671001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **검정력 폐기 — 판정 없음(MDE > δ*)** f -0.5013 (bp/일), SE 3.2282, MDE 9.039 (δ* 9.0), p 0.8786, 95% [-6.3795, 5.8491], 반쪽(1998-01-02) -1.2898/0.7299. 42행 요약은 results.md.
 
 ## e672_cb2_ebp_monthly — Cb2 대체 지표: 초과회사채 프리미엄(EBP)이 높은 달일수록 다음 달 S&P 500 가격지수 수익이 낮은가
 
@@ -23807,12 +23807,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `ebp_fed_m` `caa16e06…`, `sp500_yahoo_1d` `a2cfd8d7…`
 - 시드 확인(사전등록과 양방향 일치): 672001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 0.5592 (%p/월 per 1 EBP 포인트), SE 0.5646, MDE 1.581 (δ* 2.0), p 0.3078, 95% [-0.6711, 1.56], 반쪽(2000-01-01) -0.306/0.7712. 42행 요약은 results.md.
 
 ## e673_aa3_long_reversal — Aa3 전환점·크래시: S&P 500의 과거 3년(756거래일) 수익이 높을수록 다음 21거래일 총수익이 낮은가
 
@@ -23863,12 +23863,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 673001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f -3.1345 (bp/일), SE 2.9113, MDE 8.1518 (δ* 8.5), p 0.2854, 95% [-8.9988, 2.4514], 반쪽(2007-01-03) -5.9776/0.6069. 42행 요약은 results.md.
 
 ## e674_aa1_21d_momentum — Aa1 시계열 추세: S&P 500의 최근 21거래일 수익이 높을수록 다음 21거래일 총수익이 높은가
 
@@ -23919,12 +23919,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 674001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f -2.9138 (bp/일), SE 2.3691, MDE 6.6336 (δ* 7.0), p 0.2139, 95% [-7.2658, 1.807], 반쪽(2007-01-03) -3.3794/-2.4339. 42행 요약은 results.md.
 
 ## e675_ab1_5d_reversal — Ab1 단기 반전: S&P 500의 최근 5거래일 수익이 낮을수록 다음 5거래일 총수익이 높은가
 
@@ -23975,12 +23975,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 675001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 1 — 가설 방향** f 8.5551 (bp/일), SE 2.4443, MDE 6.844 (δ* 7.0), p 0.0015, 95% [3.8613, 13.4187], 반쪽(2007-01-03) 10.3602/6.8383. 42행 요약은 results.md.
 
 ## e676_ab2_copper_gold_63d — Ab2 페어·유동성: 구리/금 비율의 63거래일 상승이 클수록 다음 21거래일 S&P 500 총수익이 높은가
 
@@ -24031,12 +24031,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `copper_hg_yahoo_1d` `2f4d8cec…`, `gld_yahoo_1d` `b18038ee…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 676001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 7.9047 (bp/일), SE 3.5007, MDE 9.802 (δ* 10.0), p 0.026, 95% [1.2819, 15.0196], 반쪽(2015-07-01) 11.9278/2.3434. 42행 요약은 results.md.
 
 ## e677_ba1_smb_premium — Ba1 핵심 팩터: 소형주 프리미엄(SMB)이 1926~2026 일별 자료에서 연 +4%p 이상으로 양인가
 
@@ -24087,12 +24087,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `ff_factors_daily` `3f791050…`
 - 시드 확인(사전등록과 양방향 일치): 677001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 0.9422 (%p/년), SE 1.034, MDE 2.8951 (δ* 4.0), p 0.3748, 95% [-1.0178, 2.9482], 반쪽(1977-01-01) 0.9893/0.8905. 42행 요약은 results.md.
 
 ## e678_ba2_smb_timing — Ba2 팩터 타이밍·밸류: SMB(소형주 팩터)의 과거 12-1개월 수익이 낮을수록 다음 21거래일 SMB 수익이 높은가
 
@@ -24143,12 +24143,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `ff_factors_daily` `3f791050…`
 - 시드 확인(사전등록과 양방향 일치): 678001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 2.2391 (bp/일), SE 1.293, MDE 3.6204 (δ* 4.0), p 0.0875, 95% [-0.3368, 4.8183], 반쪽(1977-01-01) 3.7364/0.6444. 42행 요약은 results.md.
 
 ## e679_ba3_smb_decay — Ba3 감쇠·편향: 소형주 프리미엄(SMB)이 1993년 이후 이전보다 감쇠했는가
 
@@ -24199,12 +24199,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `ff_factors_daily` `3f791050…`
 - 시드 확인(사전등록과 양방향 일치): 679001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 1.2511 (%p/년), SE 2.1651, MDE 6.0624 (δ* 8.0), p 0.5782, 95% [-3.0184, 5.4758], 반쪽(1977-01-01) nan/2.4671. 42행 요약은 results.md.
 
 ## e680_db3_voltarget_6040 — Db3 변동성 타깃: 60/40 월 리밸런싱 북에 63거래일 실현변동성 10% 타깃을 씌우면 연율 샤프가 높은가
 
@@ -24255,12 +24255,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `da445a80…`, `fred_dgs10` `4722a7e6…`, `tb3ms_fred` `44d6ea04…`
 - 시드 확인(사전등록과 양방향 일치): 680001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 0.0612 (샤프 차), SE 0.0449, MDE 0.1257 (δ* 0.2), p 0.1724, 95% [-0.0233, 0.1478], 반쪽(2008-01-02) 0.0355/0.0668. 42행 요약은 results.md.
 
 ## e681_dc3_vix_21d_change — Dc3 VIX·예측: VIX가 21거래일 사이 급등한 뒤 다음 21거래일 S&P 500 총수익이 낮은가
 
@@ -24311,12 +24311,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `vix_yahoo_1d` `08056512…`, `sp500_tr_yahoo_1d` `da445a80…`
 - 시드 확인(사전등록과 양방향 일치): 681001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f -1.4004 (bp/일), SE 2.218, MDE 6.2105 (δ* 6.5), p 0.5207, 95% [-5.69, 3.1598], 반쪽(2008-01-02) -5.1106/1.412. 42행 요약은 results.md.
 
 ## e682_da2_3asset_rp — Da2 위험 기반: S&P500·미국 10년 국채·금 3자산 역변동성(위험균형) 월 리밸런싱이 60/40보다 연율 샤프가 높은가
 
@@ -24367,12 +24367,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `sp500_tr_yahoo_1d` `da445a80…`, `fred_dgs10` `4722a7e6…`, `gld_yahoo_1d` `b18038ee…`
 - 시드 확인(사전등록과 양방향 일치): 682001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f 0.2576 (샤프 차), SE 0.1924, MDE 0.5388 (δ* 0.6), p 0.1769, 95% [-0.1446, 0.6196], 반쪽(2015-01-02) 0.5043/0.047. 42행 요약은 results.md.
 
 ## e683_ec1_yield_vix_state — Ec1 상태의존: 10년 금리 상승 효과가 VIX 20 이상 국면에서 더 부정적인가
 
@@ -24423,12 +24423,12 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `fred_dgs10` `4722a7e6…`, `vix_yahoo_1d` `08056512…`
 - 시드 확인(사전등록과 양방향 일치): 683001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f -0.0091 (bp/일 per 100bp), SE 0.0481, MDE 0.1348 (δ* 0.5), p 0.8421, 95% [-0.103, 0.0908], 반쪽(2008-01-02) -0.0748/0.0605. 42행 요약은 results.md.
 
 ## e684_ac3_umich_monthly — Ac3 뉴스·센티먼트: 미시간대 소비자심리(UMCSENT)의 12개월 로그변화가 클수록 다음 달 S&P 500 수익이 높은가
 
@@ -24479,9 +24479,9 @@ e631은 TOM을 뺀 A9 8마스크 합집합 U8의 2013년 이후 프리미엄 붕
 
 ### 8. 실행 기록 칸
 
-- 사전등록 커밋: `PENDING` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
-- `code_commit`: `PENDING` (사전등록 뒤 코드 수정 0건)
+- 사전등록 커밋: `bbdc2129` (2026-12-22 23:20 KST, 결과 계산 전 푸시)
+- `code_commit`: `bbdc2129` (사전등록 뒤 코드 수정 0건)
 - `data_hashes` (`manifest.yaml`과 일치): `umcsent_fred_m_20261220` `f610f46c…`(manifest 미등록), `sp500_yahoo_1d` `a2cfd8d7…`
 - 시드 확인(사전등록과 양방향 일치): 684001
 - `env`: Debian trixie, Python 3.11.16, numpy 2.4.6, pandas 3.1.1, LLM 없음
-- 판정: TBD
+- 판정: **규칙 2 — 차이 없음** f -0.0018 (%p/월 per 1%p), SE 0.0146, MDE 0.0409 (δ* 0.05), p 0.8991, 95% [-0.0308, 0.0264], 반쪽(1990-01-01) -0.0353/0.014. 42행 요약은 results.md.

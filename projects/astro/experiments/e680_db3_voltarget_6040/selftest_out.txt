@@ -1,0 +1,11 @@
+{
+ "f": 0.0612,
+ "direct_ok": true,
+ "rows": 9712,
+ "first": "1988-04-29",
+ "last": "2026-11-18",
+ "sharpe_vt": 0.8548,
+ "sharpe_6040": 0.7935,
+ "avg_scale": 0.9249,
+ "min_scale": 0.2749
+}
