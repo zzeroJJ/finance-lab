@@ -7,12 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: network probe 4
+      - name: network probe 5 (binance fapi proxy)
         run: |
           set +e
-          for u in "https://fapi1.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2" "https://fapi1.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=2" "https://fapi1.binance.com/fapi/v1/exchangeInfo" "https://fapi2.binance.com/fapi/v1/exchangeInfo" "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=2" "https://mempool.space/api/v1/mining/difficulty-adjustments" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=1mo&interval=1d"; do
+          B="https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT%26limit=2"
+          for u in "https://r.jina.ai/https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=2" "https://api.allorigins.win/raw?url=https%3A%2F%2Ffapi.binance.com%2Ffapi%2Fv1%2FfundingRate%3Fsymbol%3DBTCUSDT%26limit%3D2" "https://api.codetabs.com/v1/proxy?quest=https://fapi.binance.com/fapi/v1/fundingRate%3Fsymbol%3DBTCUSDT%26limit%3D2" "https://corsproxy.io/?url=https%3A%2F%2Ffapi.binance.com%2Ffapi%2Fv1%2FfundingRate%3Fsymbol%3DBTCUSDT%26limit%3D2"; do
             code=$(curl -s -L -o /tmp/o -w '%{http_code}' --max-time 40 "$u")
             sz=$(wc -c < /tmp/o)
             echo "== $code $sz $u"
-            head -c 120 /tmp/o | tr '\n' ' '; echo
+            head -c 400 /tmp/o | tr '\n' ' '; echo
           done
