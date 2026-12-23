@@ -32,6 +32,9 @@ RAW = ROOT / "data" / "raw"
 SNAP = RAW / "snapshots"
 MANIFEST = ROOT / "data" / "manifest.yaml"
 UA = {"User-Agent": "Mozilla/5.0 (finance-lab refresh_daily)"}
+# GitHub Actions 러너(미국 IP)에서는 api/fapi.binance.com 이 451 이다. 환경변수로 바꾼다.
+BINANCE_API = os.environ.get("COIN_SAPI", "https://api.binance.com")
+FAPI_API = os.environ.get("COIN_FAPI", "https://fapi.binance.com")
 
 YAHOO = {
     "spy_yahoo_1d.csv": "SPY",
@@ -192,7 +195,7 @@ def fred_rows(series: str):
 def binance_rows(sym: str):
     out, end = [], None
     for _ in range(10):
-        url = f"https://api.binance.com/api/v3/klines?symbol={sym}&interval=1d&limit=1000"
+        url = f"{BINANCE_API}/api/v3/klines?symbol={sym}&interval=1d&limit=1000"
         if end:
             url += f"&endTime={end}"
         ks = json.loads(get(url))
@@ -220,7 +223,7 @@ def coinbase_rows(product: str):
 def funding_rows(sym: str, start_ms: int | None = None):
     out, start = [], start_ms
     for _ in range(20):
-        url = f"https://fapi.binance.com/fapi/v1/fundingRate?symbol={sym}&limit=1000"
+        url = f"{FAPI_API}/fapi/v1/fundingRate?symbol={sym}&limit=1000"
         if start:
             url += f"&startTime={start}"
         rows = json.loads(get(url))

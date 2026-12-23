@@ -20,6 +20,7 @@
 """
 import calendar
 import csv
+import os
 import re
 import io
 import json
@@ -31,8 +32,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / 'cache' / 'raw'
-FAPI = 'https://fapi.binance.com'
-SAPI = 'https://api.binance.com'
+FAPI = os.environ.get('COIN_FAPI', 'https://fapi.binance.com')
+SAPI = os.environ.get('COIN_SAPI', 'https://api.binance.com')
 CBA = 'https://api.exchange.coinbase.com'
 MEM = 'https://mempool.space'
 TRS = ('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/'
