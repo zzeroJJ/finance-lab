@@ -99,6 +99,14 @@ def get(url: str, timeout: int = 45) -> bytes:
         return r.read()
 
 
+def get_plain(url: str, timeout: int = 45) -> bytes:
+    """UA 헤더 없이 받는다. FRED 는 브라우저 비슷한 UA 를 30초 넘게 붙잡는다(2026-12-24 확인).
+    GitHub Actions 러너에서 fredgraph.csv 가 모두 TimeoutError 로 실패한 원인이었다."""
+    req = urllib.request.Request(url)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
 def get_via_reader(url: str, timeout: int = 120) -> bytes:
     """Yahoo가 이 컴퓨터 IP를 429로 막을 때 r.jina.ai 리더를 거쳐 받는다.
 
@@ -182,7 +190,7 @@ def fred_rows(series: str):
                if o["value"] not in ("", ".")]
         if out:
             return out
-    body = get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series, timeout=30)
+    body = get_plain("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series, timeout=45)
     lines = [x for x in body.decode("utf-8", "replace").splitlines() if x.strip()]
     out = []
     for ln in lines[1:]:

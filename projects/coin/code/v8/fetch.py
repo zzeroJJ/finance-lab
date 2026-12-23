@@ -295,7 +295,7 @@ def sync_dtb3():
     rows = {}
     for y in (2026, 2027):
         try:
-            text = _get(TRS.format(y=y), timeout=12, tries=1).decode('utf-8', 'ignore')
+            text = _get(TRS.format(y=y), timeout=30, tries=2).decode('utf-8', 'ignore')
         except Exception:  # noqa: BLE001
             continue
         for r in csv.DictReader(io.StringIO(text)):

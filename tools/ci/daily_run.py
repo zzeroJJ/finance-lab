@@ -7,7 +7,6 @@ Finance-lab-Manager 의 09:10 보드 취합·배포 루틴과 Coin-bot 의 08:50
 
 순서
   1. data/fetch/refresh_daily.py              공유 원자료 갱신 (manifest 포함)
-  2. v8/fetch_opt.py                          Deribit 옵션 체인·DVOL 스냅숏
   3. v8/fetch_vision.py                       바이낸스 선물 일봉·펀딩 (data.binance.vision)
   4. v8/fetch.py --only spot                  현물·Coinbase·난이도·DTB3
   5. trim_open_candle → check_raw_integrity → sleeve --series → run --no-fetch
@@ -102,8 +101,8 @@ def main() -> int:
     # 1. 공유 원자료
     run("원자료 갱신", [PY, ROOT / "data/fetch/refresh_daily.py"], check=False)
 
-    # 2. 옵션 스냅숏
-    run("옵션 체인", [PY, V8 / "fetch_opt.py"], cwd=V8, timeout=300, check=False)
+    # 2. 옵션 스냅숏은 여기서 돌리지 않는다. 그 계열은 매일 23:50 UTC 정시 표본이라
+    #    시각이 다른 CI 실행이 끼어들면 표본 규약이 깨진다(2026-12-24 확인).
 
     # 3. 바이낸스 선물 (vision)
     run("선물 일봉(vision)", [PY, V8 / "fetch_vision.py"], cwd=V8, timeout=1800)

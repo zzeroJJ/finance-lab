@@ -221,7 +221,7 @@ def sync_funding_vision(sym: str = 'BTCUSDT') -> tuple[int, str]:
 
 def main() -> int:
     t0 = time.time()
-    target = (int(time.time() // DAY) - 1) * DAY     # 어제 00:00 UTC
+    target = (int(time.time() // 86400) - 1) * DAY     # 어제 00:00 UTC (초/86400 = 일수, *DAY = ms)
     target_day = datetime.fromtimestamp(target / 1000, timezone.utc).strftime('%Y-%m-%d')
     print(f'[vision] 목표 {target_day} (어제 UTC)  {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC', flush=True)
     KL.mkdir(parents=True, exist_ok=True)
