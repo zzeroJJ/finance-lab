@@ -39,9 +39,9 @@ datasets:
   - id: gold_gcf_yahoo_1d
     source: "Yahoo Finance GC=F (COMEX 금 선물 연속) 일별 종가"
     path: data/raw/gold_gcf_yahoo_1d.csv
-    sha256: "01a2c8aa9dda2578d1c1c0c2b18de8a29e4a6eb3b803885d52e3cf7d0292e2ed"
+    sha256: "3459a3231a4af7fb75d813313d395c367072f761b84c8ad3acc5065e6ecca442"
     period_start: 2016-01-04
-    period_end: 2026-12-21
+    period_end: 2026-12-22
     timezone: America/New_York
     canonical: true
     notes: "종가만 저장. 거래일만 있음. 선물 연속물이라 롤 조정 없음. 2016-01-04 이전 구간은 gold_gcf_yahoo_1d_20261027(2000-08-30~2015-12-31, 소수 1자리)을 쓴다(D-0042 결정 2)."
@@ -594,9 +594,9 @@ datasets:
   - id: si_f_yahoo_1d
     source: "Yahoo Finance chart API / SI=F (COMEX 은 선물 연속, interval=1d, close + adjclose). Finance-lab-Manager가 2026-11-13 수집"
     path: data/raw/si_f_yahoo_1d.csv
-    sha256: "fc20c907a647ee81e91b8ab2cb6ec2fc5e6ebe37b59ebcfff8cdf84c79065bb9"
+    sha256: "f1b5074e3d2b80819a2391fee8e8ea0d915b02238b59af24cca8e0e776ed69b4"
     period_start: 2000-08-30
-    period_end: 2026-12-21
+    period_end: 2026-12-22
     timezone: America/New_York
     unit: usd_per_oz
     frequency: daily
@@ -641,9 +641,9 @@ datasets:
   - id: cboe_vix_history
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-11-14 00:47 KST 수집"
     path: data/raw/cboe_vix_history.csv
-    sha256: "22b5c71763c0b6041999d890933e04fa9b3765d39f158c2f6a7bcf3ade7d47ad"
+    sha256: "eee6753fa0f8f8d9e3263b55ac61e1a9eacc149b01f64a06e77d9e72a401462c"
     period_start: 1990-01-02
-    period_end: 12/21/2026
+    period_end: 12/22/2026
     timezone: America/New_York
     unit: index_points
     frequency: daily
@@ -1201,9 +1201,9 @@ datasets:
   - id: skew_cboe_1d
     source: "CBOE 공식 지수 이력 https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv (벤더 원본 바이트, 가공 없음). Finance-lab-Manager가 2026-12-12 23:32 KST 수집"
     path: data/raw/skew_cboe_1d.csv
-    sha256: "bb635f12a05ea00067301f86ec31d656c269104282c488ffc8a2b2e08abd7d5f"
+    sha256: "be37cffda26f19788ab8eb8ee2b6ddc27450afd345956e3399806cd1a3ca6ac5"
     period_start: 1990-01-02
-    period_end: 12/21/2026
+    period_end: 12/22/2026
     timezone: America/Chicago
     unit: index_points
     frequency: daily
