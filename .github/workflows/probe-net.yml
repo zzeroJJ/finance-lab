@@ -7,13 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: network probe 5 (binance fapi proxy)
+      - name: network probe 6 (binance 대체 도메인)
         run: |
           set +e
-          B="https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT%26limit=2"
-          for u in "https://r.jina.ai/https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=2" "https://api.allorigins.win/raw?url=https%3A%2F%2Ffapi.binance.com%2Ffapi%2Fv1%2FfundingRate%3Fsymbol%3DBTCUSDT%26limit%3D2" "https://api.codetabs.com/v1/proxy?quest=https://fapi.binance.com/fapi/v1/fundingRate%3Fsymbol%3DBTCUSDT%26limit%3D2" "https://corsproxy.io/?url=https%3A%2F%2Ffapi.binance.com%2Ffapi%2Fv1%2FfundingRate%3Fsymbol%3DBTCUSDT%26limit%3D2"; do
-            code=$(curl -s -L -o /tmp/o -w '%{http_code}' --max-time 40 "$u")
-            sz=$(wc -c < /tmp/o)
-            echo "== $code $sz $u"
-            head -c 400 /tmp/o | tr '\n' ' '; echo
+          for h in fapi.binance.vision fapi.binance.info api.binance.info www.binance.info fapi.binance.me api.binance.me fapi-lb.binance.com fapi.binance.cc fapi.binance.io; do
+            code=$(curl -s -o /tmp/o -w '%{http_code}' --max-time 12 "https://$h/fapi/v1/ping")
+            echo "== $code $(wc -c < /tmp/o) $h"
+            head -c 80 /tmp/o | tr '\n' ' '; echo
           done
