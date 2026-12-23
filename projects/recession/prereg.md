@@ -6,26 +6,26 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
-| [r346](#r346) | Cb2 대체 지표 백두 번째 시험: 기간스프레드+Sahm+청구 모형에 5년 국채 수익률(DGS5) 수준(R1)·12개월 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r346/results.md) |
-| [r345](#r345) | Cb2 대체 지표 백한 번째 시험: 기간스프레드+Sahm+청구 모형에 Baa 회사채 수익률(BAA) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r345/results.md) |
-| [r344](#r344) | Cb2 대체 지표 백 번째 시험: 기간스프레드+Sahm+청구 모형에 30년 고정 모기지 금리(MORTGAGE30US) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r344/results.md) |
-| [r343](#r343) | Cb2 대체 지표 아흔아홉 번째 시험: 기간스프레드+Sahm+청구 모형에 통화량(M2) 12개월 로그 변화(R1)·3개월 평균 12개월 로그 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r343/results.md) |
-| [r342](#r342) | Cb2 대체 지표 아흔여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 기타산업(Fama-French 49업종 Other) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r342/results.md) |
-| [r341](#r341) | Cb2 대체 지표 아흔일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 제지(Fama-French 49업종 Paper) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r341/results.md) |
-| [r340](#r340) | Cb2 대체 지표 아흔여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 실험장비(Fama-French 49업종 LabEq) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r340/results.md) |
-| [r339](#r339) | Cb2 대체 지표 아흔다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 소프트웨어(Fama-French 49업종 Softw) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r339/results.md) |
-| [r338](#r338) | Cb2 대체 지표 아흔네 번째 시험: 기간스프레드+Sahm+청구 모형에 컴퓨터하드웨어(Fama-French 49업종 Hardw) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r338/results.md) |
-| [r337](#r337) | Cb2 대체 지표 아흔세 번째 시험: 기간스프레드+Sahm+청구 모형에 기업서비스(Fama-French 49업종 BusSv) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r337/results.md) |
-| [r336](#r336) | Cb2 대체 지표 아흔두 번째 시험: 기간스프레드+Sahm+청구 모형에 개인서비스(Fama-French 49업종 PerSv) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r336/results.md) |
-| [r335](#r335) | Cb2 대체 지표 아흔한 번째 시험: 기간스프레드+Sahm+청구 모형에 광산(Fama-French 49업종 Mines) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r335/results.md) |
-| [r334](#r334) | Cb2 대체 지표 아흔 번째 시험: 기간스프레드+Sahm+청구 모형에 방산(Fama-French 49업종 Guns) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r334/results.md) |
-| [r333](#r333) | Cb2 대체 지표 여든아홉 번째 시험: 기간스프레드+Sahm+청구 모형에 조선(Fama-French 49업종 Ships) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r333/results.md) |
-| [r332](#r332) | Cb2 대체 지표 여든여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 금속가공(Fama-French 49업종 FabPr) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r332/results.md) |
-| [r331](#r331) | Cb2 대체 지표 여든일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 섬유(Fama-French 49업종 Txtls) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r331/results.md) |
-| [r330](#r330) | Cb2 대체 지표 여든여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 고무(Fama-French 49업종 Rubbr) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r330/results.md) |
-| [r329](#r329) | Cb2 대체 지표 여든다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 의류(Fama-French 49업종 Clths) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r329/results.md) |
-| [r328](#r328) | Cb2 대체 지표 여든네 번째 시험: 기간스프레드+Sahm+청구 모형에 가정용품(Fama-French 49업종 Hshld) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r328/results.md) |
-| [r327](#r327) | Cb2 대체 지표 여든세 번째 시험: 기간스프레드+Sahm+청구 모형에 서적(Fama-French 49업종 Books) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 사전등록 | [results.md](experiments/r327/results.md) |
+| [r346](#r346) | Cb2 대체 지표 백두 번째 시험: 기간스프레드+Sahm+청구 모형에 5년 국채 수익률(DGS5) 수준(R1)·12개월 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r346/results.md) |
+| [r345](#r345) | Cb2 대체 지표 백한 번째 시험: 기간스프레드+Sahm+청구 모형에 Baa 회사채 수익률(BAA) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·미확정) | [results.md](experiments/r345/results.md) |
+| [r344](#r344) | Cb2 대체 지표 백 번째 시험: 기간스프레드+Sahm+청구 모형에 30년 고정 모기지 금리(MORTGAGE30US) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r344/results.md) |
+| [r343](#r343) | Cb2 대체 지표 아흔아홉 번째 시험: 기간스프레드+Sahm+청구 모형에 통화량(M2) 12개월 로그 변화(R1)·3개월 평균 12개월 로그 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·미확정) | [results.md](experiments/r343/results.md) |
+| [r342](#r342) | Cb2 대체 지표 아흔여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 기타산업(Fama-French 49업종 Other) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r342/results.md) |
+| [r341](#r341) | Cb2 대체 지표 아흔일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 제지(Fama-French 49업종 Paper) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r341/results.md) |
+| [r340](#r340) | Cb2 대체 지표 아흔여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 실험장비(Fama-French 49업종 LabEq) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r340/results.md) |
+| [r339](#r339) | Cb2 대체 지표 아흔다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 소프트웨어(Fama-French 49업종 Softw) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·미확정) | [results.md](experiments/r339/results.md) |
+| [r338](#r338) | Cb2 대체 지표 아흔네 번째 시험: 기간스프레드+Sahm+청구 모형에 컴퓨터하드웨어(Fama-French 49업종 Hardw) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r338/results.md) |
+| [r337](#r337) | Cb2 대체 지표 아흔세 번째 시험: 기간스프레드+Sahm+청구 모형에 기업서비스(Fama-French 49업종 BusSv) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r337/results.md) |
+| [r336](#r336) | Cb2 대체 지표 아흔두 번째 시험: 기간스프레드+Sahm+청구 모형에 개인서비스(Fama-French 49업종 PerSv) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r336/results.md) |
+| [r335](#r335) | Cb2 대체 지표 아흔한 번째 시험: 기간스프레드+Sahm+청구 모형에 광산(Fama-French 49업종 Mines) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r335/results.md) |
+| [r334](#r334) | Cb2 대체 지표 아흔 번째 시험: 기간스프레드+Sahm+청구 모형에 방산(Fama-French 49업종 Guns) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·미확정) | [results.md](experiments/r334/results.md) |
+| [r333](#r333) | Cb2 대체 지표 여든아홉 번째 시험: 기간스프레드+Sahm+청구 모형에 조선(Fama-French 49업종 Ships) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r333/results.md) |
+| [r332](#r332) | Cb2 대체 지표 여든여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 금속가공(Fama-French 49업종 FabPr) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r332/results.md) |
+| [r331](#r331) | Cb2 대체 지표 여든일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 섬유(Fama-French 49업종 Txtls) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r331/results.md) |
+| [r330](#r330) | Cb2 대체 지표 여든여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 고무(Fama-French 49업종 Rubbr) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r330/results.md) |
+| [r329](#r329) | Cb2 대체 지표 여든다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 의류(Fama-French 49업종 Clths) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (정보 없음·정보 없음) | [results.md](experiments/r329/results.md) |
+| [r328](#r328) | Cb2 대체 지표 여든네 번째 시험: 기간스프레드+Sahm+청구 모형에 가정용품(Fama-French 49업종 Hshld) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·미확정) | [results.md](experiments/r328/results.md) |
+| [r327](#r327) | Cb2 대체 지표 여든세 번째 시험: 기간스프레드+Sahm+청구 모형에 서적(Fama-French 49업종 Books) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 있음) | [results.md](experiments/r327/results.md) |
 | [r326](#r326) | Cb2 대체 지표 여든두 번째 시험: 기간스프레드+Sahm+청구 모형에 의료기기(Fama-French 49업종 MedEq) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 (1968-03~2025-09 691개월, 평가 1978-03~2025-09 571개월, 양성 124, 창 끝 2025-09, N=2, Holm m=2) | `31c83c92` (2026-12-21 13:10) | 완료 (R1 미확정·R2 미확정) | [results.md](experiments/r326/results.md) |
 | [r325](#r325) | Cb2 대체 지표 여든한 번째 시험: 기간스프레드+Sahm+청구 모형에 부동산(Fama-French 49업종 RlEst) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 (1968-03~2025-09 691개월, 평가 1978-03~2025-09 571개월, 양성 124, 창 끝 2025-09, N=2, Holm m=2) | `55cf6c3e` (2026-12-21 13:05) | 완료 (R1 정보 없음·R2 미확정) | [results.md](experiments/r325/results.md) |
 | [r324](#r324) | Cb2 대체 지표 여든 번째 시험: 기간스프레드+Sahm+청구 모형에 요식·숙박(Fama-French 49업종 Meals) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가 (1968-03~2025-09 691개월, 평가 1978-03~2025-09 571개월, 양성 124, 창 끝 2025-09, N=2, Holm m=2) | `520ced31` (2026-12-21 12:52) | 완료 (R1 정보 없음·R2 정보 없음, 접는 범위 발동) | [results.md](experiments/r324/results.md) |
@@ -11920,6 +11920,10 @@ N : 2행(R1 DGS5 수준, R2 DGS5 12개월 변화), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0129 f +0.0129(p_boot .3415, Holm .6830, 반쪽 +0.0385/−0.0301, 보고용 MDE80 0.1048, 미확정), R2 −0.0023 f −0.0023(p_boot .5330, Holm 1.0000, 반쪽 +0.0211/−0.0371, 보고용 MDE80 0.0443, 정보 없음).
+- 코드: `projects/recession/experiments/r346/run.py` md5 `5da8c01e`, 두 번 실행 result.json md5 `335b4fb0` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f, dgs5_fred_20261221.csv 9f9c0933
+- 시드: 346000
 
 ## r345 — Cb2 대체 지표 백한 번째 시험: 기간스프레드+Sahm+청구 모형에 Baa 회사채 수익률(BAA) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -11969,6 +11973,10 @@ N : 2행(R1 BAA 수준, R2 BAA 12개월 차이), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0229 f +0.0229(p_boot .2350, Holm .4700, 반쪽 +0.0437/−0.0074, 보고용 MDE80 0.1022, 미확정), R2 +0.0169 f +0.0169(p_boot .1800, Holm .3600, 반쪽 +0.0322/−0.0060, 보고용 MDE80 0.0493, 미확정).
+- 코드: `projects/recession/experiments/r345/run.py` md5 `51711c21`, 두 번 실행 result.json md5 `2c546839` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f, baa_fred.csv 8b61ded4
+- 시드: 345000
 
 ## r344 — Cb2 대체 지표 백 번째 시험: 기간스프레드+Sahm+청구 모형에 30년 고정 모기지 금리(MORTGAGE30US) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12018,6 +12026,10 @@ N : 2행(R1 모기지금리 수준, R2 모기지금리 12개월 차이), Holm m=
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1972-04~2025-09 642개월(창 끝 2025-09), 평가 1982-04~2025-09 522개월(양성 87). AUC M1 0.8590 → R1 +0.0039 f +0.0039(p_boot .6773, Holm 1.0000, 반쪽 +0.0370/−0.0238, 보고용 MDE80 0.0554, 미확정), R2 −0.0078 f −0.0078(p_boot .5598, Holm 1.0000, 반쪽 +0.0071/−0.0253, 보고용 MDE80 0.0449, 정보 없음).
+- 코드: `projects/recession/experiments/r344/run.py` md5 `f698b5ab`, 두 번 실행 result.json md5 `2a97e50d` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8590. 편차 0(부트스트랩 유효 1999·1999회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f, mortgage30us_fred_w.csv 85a63fed
+- 시드: 344000
 
 ## r343 — Cb2 대체 지표 아흔아홉 번째 시험: 기간스프레드+Sahm+청구 모형에 통화량(M2) 12개월 로그 변화(R1)·3개월 평균 12개월 로그 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12067,6 +12079,10 @@ N : 2행(R1 M2 12개월 로그 변화, R2 M2 3개월 평균 12개월 로그 변�
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0083 f +0.0083(p_boot .1465, Holm .2930, 반쪽 +0.0088/+0.0076, 보고용 MDE80 0.0225, 미확정), R2 +0.0124 f +0.0124(p_boot .0690, Holm .1380, 반쪽 +0.0136/+0.0101, 보고용 MDE80 0.0241, 미확정).
+- 코드: `projects/recession/experiments/r343/run.py` md5 `383eac36`, 두 번 실행 result.json md5 `f4d228f5` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f, m2sl_fred_m.csv 7e5cc5e6
+- 시드: 343000
 
 ## r342 — Cb2 대체 지표 아흔여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 기타산업(Fama-French 49업종 Other) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12117,6 +12133,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0005 f +0.0005(p_boot .4680, Holm .9360, 반쪽 −0.0062/+0.0117, 보고용 MDE80 0.0121, 미확정), R2 −0.0012 f −0.0012(p_boot .8125, Holm 1.0000, 반쪽 −0.0030/+0.0017, 보고용 MDE80 0.0038, 정보 없음).
+- 코드: `projects/recession/experiments/r342/run.py` md5 `e18b6968`, 두 번 실행 result.json md5 `9f6f1926` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 342000
 
 ## r341 — Cb2 대체 지표 아흔일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 제지(Fama-French 49업종 Paper) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12167,6 +12187,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0047 f −0.0047(p_boot .7085, Holm 1.0000, 반쪽 −0.0097/+0.0024, 보고용 MDE80 0.0352, 정보 없음), R2 −0.0014 f −0.0014(p_boot .6925, Holm 1.0000, 반쪽 +0.0004/−0.0045, 보고용 MDE80 0.0144, 정보 없음).
+- 코드: `projects/recession/experiments/r341/run.py` md5 `f5c0b579`, 두 번 실행 result.json md5 `49b206cf` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 341000
 
 ## r340 — Cb2 대체 지표 아흔여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 실험장비(Fama-French 49업종 LabEq) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12217,6 +12241,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0020 f −0.0020(p_boot .6055, Holm 1.0000, 반쪽 −0.0179/+0.0157, 보고용 MDE80 0.0353, 정보 없음), R2 −0.0036 f −0.0036(p_boot .9175, Holm 1.0000, 반쪽 −0.0023/−0.0063, 보고용 MDE80 0.0059, 정보 없음).
+- 코드: `projects/recession/experiments/r340/run.py` md5 `4fb34cd3`, 두 번 실행 result.json md5 `71c094ef` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 340000
 
 ## r339 — Cb2 대체 지표 아흔다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 소프트웨어(Fama-French 49업종 Softw) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12267,6 +12295,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0040 f −0.0040(p_boot .7220, Holm 1.0000, 반쪽 −0.0046/−0.0036, 보고용 MDE80 0.0264, 정보 없음), R2 +0.0062 f +0.0062(p_boot .0515, Holm .1030, 반쪽 +0.0081/+0.0026, 보고용 MDE80 0.0127, 미확정).
+- 코드: `projects/recession/experiments/r339/run.py` md5 `c1effb01`, 두 번 실행 result.json md5 `795dac88` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 339000
 
 ## r338 — Cb2 대체 지표 아흔네 번째 시험: 기간스프레드+Sahm+청구 모형에 컴퓨터하드웨어(Fama-French 49업종 Hardw) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12317,6 +12349,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0077 f −0.0077(p_boot .8090, Holm 1.0000, 반쪽 −0.0093/−0.0077, 보고용 MDE80 0.0277, 정보 없음), R2 −0.0027 f −0.0027(p_boot .6410, Holm 1.0000, 반쪽 −0.0082/+0.0027, 보고용 MDE80 0.0196, 정보 없음).
+- 코드: `projects/recession/experiments/r338/run.py` md5 `66dc0b66`, 두 번 실행 result.json md5 `4077fc28` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 338000
 
 ## r337 — Cb2 대체 지표 아흔세 번째 시험: 기간스프레드+Sahm+청구 모형에 기업서비스(Fama-French 49업종 BusSv) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12367,6 +12403,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0218 f −0.0218(p_boot .9600, Holm 1.0000, 반쪽 −0.0238/−0.0241, 보고용 MDE80 0.0408, 정보 없음), R2 −0.0000 f −0.0000(p_boot .4220, Holm .8440, 반쪽 +0.0016/−0.0019, 보고용 MDE80 0.0088, 정보 없음).
+- 코드: `projects/recession/experiments/r337/run.py` md5 `a0696fdf`, 두 번 실행 result.json md5 `3ba1d4a2` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 337000
 
 ## r336 — Cb2 대체 지표 아흔두 번째 시험: 기간스프레드+Sahm+청구 모형에 개인서비스(Fama-French 49업종 PerSv) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12417,6 +12457,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0152 f −0.0152(p_boot .9740, Holm 1.0000, 반쪽 −0.0257/+0.0021, 보고용 MDE80 0.0260, 정보 없음), R2 −0.0086 f −0.0086(p_boot .9860, Holm 1.0000, 반쪽 −0.0132/−0.0005, 보고용 MDE80 0.0134, 정보 없음).
+- 코드: `projects/recession/experiments/r336/run.py` md5 `dbc6029d`, 두 번 실행 result.json md5 `80841f51` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 336000
 
 ## r335 — Cb2 대체 지표 아흔한 번째 시험: 기간스프레드+Sahm+청구 모형에 광산(Fama-French 49업종 Mines) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12467,6 +12511,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0131 f −0.0131(p_boot .7445, Holm 1.0000, 반쪽 −0.0219/−0.0046, 보고용 MDE80 0.0539, 정보 없음), R2 −0.0107 f −0.0107(p_boot .9485, Holm 1.0000, 반쪽 −0.0180/−0.0010, 보고용 MDE80 0.0182, 정보 없음).
+- 코드: `projects/recession/experiments/r335/run.py` md5 `bc903c84`, 두 번 실행 result.json md5 `60517a10` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 335000
 
 ## r334 — Cb2 대체 지표 아흔 번째 시험: 기간스프레드+Sahm+청구 모형에 방산(Fama-French 49업종 Guns) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12517,6 +12565,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0009 f +0.0009(p_boot .4745, Holm .9490, 반쪽 +0.0052/−0.0049, 보고용 MDE80 0.0246, 미확정), R2 +0.0057 f +0.0057(p_boot .3205, Holm .6410, 반쪽 +0.0087/+0.0048, 보고용 MDE80 0.0275, 미확정).
+- 코드: `projects/recession/experiments/r334/run.py` md5 `4ba4259d`, 두 번 실행 result.json md5 `2c421dd7` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 334000
 
 ## r333 — Cb2 대체 지표 여든아홉 번째 시험: 기간스프레드+Sahm+청구 모형에 조선(Fama-French 49업종 Ships) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12567,6 +12619,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0016 f +0.0016(p_boot .4260, Holm .8520, 반쪽 +0.0031/+0.0025, 보고용 MDE80 0.0195, 미확정), R2 −0.0001 f −0.0001(p_boot .5815, Holm 1.0000, 반쪽 +0.0013/−0.0021, 보고용 MDE80 0.0065, 정보 없음).
+- 코드: `projects/recession/experiments/r333/run.py` md5 `ab81a661`, 두 번 실행 result.json md5 `e61e9d7b` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 333000
 
 ## r332 — Cb2 대체 지표 여든여덟 번째 시험: 기간스프레드+Sahm+청구 모형에 금속가공(Fama-French 49업종 FabPr) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12617,6 +12673,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0050 f −0.0050(p_boot .8190, Holm 1.0000, 반쪽 −0.0047/−0.0043, 보고용 MDE80 0.0161, 정보 없음), R2 −0.0022 f −0.0022(p_boot .7600, Holm 1.0000, 반쪽 −0.0030/+0.0002, 보고용 MDE80 0.0109, 정보 없음).
+- 코드: `projects/recession/experiments/r332/run.py` md5 `312a448e`, 두 번 실행 result.json md5 `83d155e0` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 332000
 
 ## r331 — Cb2 대체 지표 여든일곱 번째 시험: 기간스프레드+Sahm+청구 모형에 섬유(Fama-French 49업종 Txtls) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12667,6 +12727,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0068 f −0.0068(p_boot .7035, Holm 1.0000, 반쪽 −0.0087/−0.0077, 보고용 MDE80 0.0373, 정보 없음), R2 −0.0024 f −0.0024(p_boot .7015, Holm 1.0000, 반쪽 −0.0034/−0.0023, 보고용 MDE80 0.0153, 정보 없음).
+- 코드: `projects/recession/experiments/r331/run.py` md5 `94db4ac1`, 두 번 실행 result.json md5 `84991fdf` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 331000
 
 ## r330 — Cb2 대체 지표 여든여섯 번째 시험: 기간스프레드+Sahm+청구 모형에 고무(Fama-French 49업종 Rubbr) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12717,6 +12781,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0072 f +0.0072(p_boot .2170, Holm .4340, 반쪽 +0.0068/−0.0004, 보고용 MDE80 0.0492, 미확정), R2 −0.0009 f −0.0009(p_boot .3955, Holm .7910, 반쪽 +0.0025/+0.0023, 보고용 MDE80 0.0217, 정보 없음).
+- 코드: `projects/recession/experiments/r330/run.py` md5 `99abf716`, 두 번 실행 result.json md5 `4f514ff0` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 330000
 
 ## r329 — Cb2 대체 지표 여든다섯 번째 시험: 기간스프레드+Sahm+청구 모형에 의류(Fama-French 49업종 Clths) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12767,6 +12835,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 −0.0253 f −0.0253(p_boot .9780, Holm 1.0000, 반쪽 −0.0418/−0.0094, 보고용 MDE80 0.0359, 정보 없음), R2 −0.0097 f −0.0097(p_boot .9070, Holm 1.0000, 반쪽 −0.0207/+0.0043, 보고용 MDE80 0.0209, 정보 없음).
+- 코드: `projects/recession/experiments/r329/run.py` md5 `63d812ef`, 두 번 실행 result.json md5 `35307bf0` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 329000
 
 ## r328 — Cb2 대체 지표 여든네 번째 시험: 기간스프레드+Sahm+청구 모형에 가정용품(Fama-French 49업종 Hshld) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12817,6 +12889,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0050 f +0.0050(p_boot .4460, Holm .8920, 반쪽 −0.0162/+0.0381, 보고용 MDE80 0.0501, 미확정), R2 +0.0011 f +0.0011(p_boot .4600, Holm .9200, 반쪽 −0.0055/+0.0087, 보고용 MDE80 0.0202, 미확정).
+- 코드: `projects/recession/experiments/r328/run.py` md5 `d2d770f8`, 두 번 실행 result.json md5 `372ee141` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 328000
 
 ## r327 — Cb2 대체 지표 여든세 번째 시험: 기간스프레드+Sahm+청구 모형에 서적(Fama-French 49업종 Books) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 
@@ -12867,6 +12943,10 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 
 ### 5. 실행 기록 칸
 - 사전등록 커밋: `e463c5ec`
+- 실행. 창 1968-03~2025-09 691개월(창 끝 2025-09), 평가 1978-03~2025-09 571개월(양성 124). AUC M1 0.8592 → R1 +0.0255 f +0.0255(p_boot .1435, Holm .2870, 반쪽 +0.0061/+0.0718, 보고용 MDE80 0.0592, 미확정), R2 +0.0279 f +0.0279(p_boot .0180, Holm .0360, 반쪽 +0.0109/+0.0601, 보고용 MDE80 0.0461, 정보 있음).
+- 코드: `projects/recession/experiments/r327/run.py` md5 `d5acf7f6`, 두 번 실행 result.json md5 `f3ce199b` 동일. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2000·2000회). 등급 변경 0.
+- `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
+- 시드: 327000
 ## r326 — Cb2 대체 지표 여든두 번째 시험: 기간스프레드+Sahm+청구 모형에 의료기기(Fama-French 49업종 MedEq) 상대강도 12개월 합(R1)·3개월 합(R2)을 더하면 12개월 내 침체 AUC가 오르는가
 - 작성: 2026-12-21 13:10 Asia/Seoul (KST), Recession-bot
 - 프로젝트: recession
