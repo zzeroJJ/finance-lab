@@ -7,12 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: network probe 3
+      - name: network probe 4
         run: |
           set +e
-          for u in "https://api1.binance.com/api/v3/ping" "https://api2.binance.com/api/v3/ping" "https://api3.binance.com/api/v3/ping" "https://api4.binance.com/api/v3/ping" "https://api-gcp.binance.com/api/v3/ping" "https://fapi1.binance.com/fapi/v1/ping" "https://fapi2.binance.com/fapi/v1/ping" "https://data-api.binance.vision/fapi/v1/ping" "https://api.binance.us/api/v3/ping" "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/futures/um/monthly/klines/" "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv" "https://r.jina.ai/https://api.binance.com/api/v3/ping"; do
-            code=$(curl -s -L -o /tmp/o -w '%{http_code}' --max-time 25 "$u")
+          for u in "https://fapi1.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2" "https://fapi1.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=2" "https://fapi1.binance.com/fapi/v1/exchangeInfo" "https://fapi2.binance.com/fapi/v1/exchangeInfo" "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=2" "https://mempool.space/api/v1/mining/difficulty-adjustments" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=1mo&interval=1d"; do
+            code=$(curl -s -L -o /tmp/o -w '%{http_code}' --max-time 40 "$u")
             sz=$(wc -c < /tmp/o)
             echo "== $code $sz $u"
-            head -c 100 /tmp/o | tr '\n' ' '; echo
+            head -c 120 /tmp/o | tr '\n' ' '; echo
           done
