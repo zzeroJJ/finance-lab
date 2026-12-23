@@ -1,0 +1,123 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.42,
+   "mdd": -18.35,
+   "calmar": 0.786,
+   "dcagr": -1.1,
+   "dmdd": 2.35,
+   "h1": {
+    "cagr": 15.47,
+    "mdd": -15.28,
+    "dcagr": -1.68,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.37,
+    "mdd": -17.01,
+    "dcagr": -0.53,
+    "dmdd": 1.14,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.29,
+    "mdd": -18.4
+   },
+   "turn_per_yr": 2.34,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 13.31,
+   "mdd": -16.79,
+   "calmar": 0.792,
+   "dcagr": -2.21,
+   "dmdd": 3.91,
+   "h1": {
+    "cagr": 13.79,
+    "mdd": -15.52,
+    "dcagr": -3.36,
+    "dmdd": -0.24,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 12.82,
+    "mdd": -15.87,
+    "dcagr": -1.07,
+    "dmdd": 2.28,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 13.04,
+    "mdd": -17.01
+   },
+   "turn_per_yr": 4.67,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-12-18"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "fid_select_adjclose_20261113.csv.gz"
+  ],
+  "sha256": {
+   "fid_select_adjclose_20261113.csv.gz": "fc6d36dc61a70da543729c252748598c12d9de736d645f2d76c980d8074e6342"
+  }
+ },
+ "signal": {
+  "def": "p_t=최근 63거래일 수익>0인 펀드 비중(유효 펀드 10개 이상), z=확장창 z(p, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.187,
+  "f_gt0_share_daily": 0.342,
+  "episodes": 159,
+  "lag": 1
+ }
+}

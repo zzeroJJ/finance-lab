@@ -1,0 +1,123 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.27,
+   "mdd": -20.04,
+   "calmar": 0.712,
+   "dcagr": -1.25,
+   "dmdd": 0.66,
+   "h1": {
+    "cagr": 15.63,
+    "mdd": -15.28,
+    "dcagr": -1.52,
+    "dmdd": 0.01,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 12.92,
+    "mdd": -18.17,
+    "dcagr": -0.98,
+    "dmdd": -0.01,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.16,
+    "mdd": -20.05
+   },
+   "turn_per_yr": 1.93,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 13.02,
+   "mdd": -19.38,
+   "calmar": 0.672,
+   "dcagr": -2.5,
+   "dmdd": 1.32,
+   "h1": {
+    "cagr": 14.12,
+    "mdd": -15.27,
+    "dcagr": -3.03,
+    "dmdd": 0.01,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 11.93,
+    "mdd": -18.19,
+    "dcagr": -1.97,
+    "dmdd": -0.04,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 12.81,
+    "mdd": -19.39
+   },
+   "turn_per_yr": 3.86,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "global_index_bundle_20261022/n225.csv"
+  ],
+  "sha256": {
+   "global_index_bundle_20261022/n225.csv": "28ffb6d4731ac7adc45ff7d0b80830c8c93ddb01f94efaaa790be73f654858e7"
+  }
+ },
+ "signal": {
+  "def": "s_t=ln(N225_t/N225_{t−63}), z=확장창 z(s, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.164,
+  "f_gt0_share_daily": 0.456,
+  "episodes": 145,
+  "lag": 1
+ }
+}

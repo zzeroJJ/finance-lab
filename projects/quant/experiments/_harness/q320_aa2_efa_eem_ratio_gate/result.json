@@ -1,0 +1,125 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 15.43,
+   "mdd": -20.7,
+   "calmar": 0.745,
+   "dcagr": -0.09,
+   "dmdd": 0.01,
+   "h1": {
+    "cagr": 17.14,
+    "mdd": -15.08,
+    "dcagr": -0.01,
+    "dmdd": 0.2,
+    "ok": true
+   },
+   "h2": {
+    "cagr": 13.72,
+    "mdd": -17.8,
+    "dcagr": -0.18,
+    "dmdd": 0.35,
+    "ok": true
+   },
+   "cost5bp": {
+    "cagr": 15.31,
+    "mdd": -20.7
+   },
+   "turn_per_yr": 2.04,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 15.32,
+   "mdd": -20.69,
+   "calmar": 0.74,
+   "dcagr": -0.2,
+   "dmdd": 0.01,
+   "h1": {
+    "cagr": 17.12,
+    "mdd": -14.88,
+    "dcagr": -0.03,
+    "dmdd": 0.4,
+    "ok": true
+   },
+   "h2": {
+    "cagr": 13.53,
+    "mdd": -17.45,
+    "dcagr": -0.37,
+    "dmdd": 0.71,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 15.08,
+    "mdd": -20.69
+   },
+   "turn_per_yr": 4.08,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "intl_equity_etf_20261204/EFA.csv",
+   "intl_equity_etf_20261204/EEM.csv"
+  ],
+  "sha256": {
+   "intl_equity_etf_20261204/EFA.csv": "19a9c4ce5ff652d51a297e2545c8445cc72b8b1b3462c5b695a1680f1ed955a7",
+   "intl_equity_etf_20261204/EEM.csv": "4ed55cb1e569bfbbb589848ecc72b887531a96b843ec6f0a055ac2f5a4836b79"
+  }
+ },
+ "signal": {
+  "def": "r_t=ln(EFA_t/EEM_t), s_t=r_t−r_{t−63}, z=확장창 z(s, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.131,
+  "f_gt0_share_daily": 0.414,
+  "episodes": 189,
+  "lag": 1
+ }
+}
