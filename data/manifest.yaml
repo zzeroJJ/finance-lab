@@ -830,9 +830,9 @@ datasets:
   - id: vxvcls_fred_1d
     source: "FRED / VXVCLS (fredgraph.csv, API 키 없음). Finance-lab-Manager가 2026-11-16 22:45 KST 수집"
     path: data/raw/vxvcls_fred_1d.csv
-    sha256: "df694044ba656bbb7e169f3dc9f083b97bb441fa4f69df029c3d227bfad9ac58"
+    sha256: "f46f0a94ec1e955d1ca1c02c53ea84ffff1ebb24c3e91bf7d51f8980d4b45d00"
     period_start: 2007-12-04
-    period_end: 2026-12-21
+    period_end: 2026-12-22
     timezone: America/Chicago
     unit: index_annualized_vol
     frequency: daily
