@@ -1,0 +1,20 @@
+name: probe-net
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe UA FRED treasury
+        run: |
+          set +e
+          echo "--- fredgraph default curl"
+          time curl -s -o /tmp/a -w '%{http_code} %{size_download}\n' --max-time 40 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+          echo "--- fredgraph refresh_daily UA"
+          time curl -s -A "Mozilla/5.0 (finance-lab refresh_daily)" -o /tmp/b -w '%{http_code} %{size_download}\n' --max-time 40 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+          echo "--- treasury coin-frontier UA timeout12"
+          time curl -s -A "coin-frontier/7" -o /tmp/c -w '%{http_code} %{size_download}\n' --max-time 12 "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv"
+          echo "--- treasury default UA timeout 30"
+          time curl -s -o /tmp/d -w '%{http_code} %{size_download}\n' --max-time 30 "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv"
