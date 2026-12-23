@@ -1,0 +1,40 @@
+"""r346: Cb2 대체 지표 백두 번째 시험 — Cb2 대체 지표 백두 번째 시험: 기간스프레드+Sahm+청구 모형에 5년 국채 수익률(DGS5) 수준(R1)·12개월 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가
+
+사전등록 projects/recession/prereg.md ## r346 (실행 전 커밋). 판정은 A·B·C만(2026-12-20 규칙 변경).
+공통 엔진 cb2_engine_20261222.run을 쓴다. 시드 346000.
+"""
+import hashlib
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
+sys.path.insert(0, os.path.join(ROOT, "projects", "recession", "code"))
+import cb2_engine_20261222 as E
+
+PREREG = "PENDING"
+RAW = E.RAW
+
+
+def features():
+    d5 = E.read_daily_monthly(os.path.join(RAW, "dgs5_fred_20261221.csv"), "DGS5")
+    F1 = {m: float(v) for m, v in d5.items()}
+    F2 = {m: float(d5[m] - d5[m - 12]) for m in sorted(d5) if (m - 12) in d5}
+    return F1, F2
+
+
+def main():
+    E.run("r346", 346000, features, HERE)
+    p = os.path.join(HERE, "result.json")
+    d = json.load(open(p, encoding="utf-8"))
+    d["prereg"] = PREREG
+    js = json.dumps(d, ensure_ascii=False, indent=1, default=float)
+    open(p, "w", encoding="utf-8").write(js)
+    print("final md5", hashlib.md5(js.encode()).hexdigest())
+
+
+if __name__ == "__main__":
+    main()
