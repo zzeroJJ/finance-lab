@@ -6,6 +6,7 @@
 
 | 실험 ID | 제목 | 사전등록 커밋 (KST) | 상태 | 결과 |
 |---|---|---|---|---|
+| [r347](#r347) | Cb2 지연 검증: Books·Beer 상대강도 3개월 합의 증분은 1개월 발표 지연 뒤에도 남는가 | `pending` (2026-12-23 22:42) | 사전등록 | - |
 | [r346](#r346) | Cb2 대체 지표 백두 번째 시험: 기간스프레드+Sahm+청구 모형에 5년 국채 수익률(DGS5) 수준(R1)·12개월 변화(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r346/results.md) |
 | [r345](#r345) | Cb2 대체 지표 백한 번째 시험: 기간스프레드+Sahm+청구 모형에 Baa 회사채 수익률(BAA) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·미확정) | [results.md](experiments/r345/results.md) |
 | [r344](#r344) | Cb2 대체 지표 백 번째 시험: 기간스프레드+Sahm+청구 모형에 30년 고정 모기지 금리(MORTGAGE30US) 수준(R1)·12개월 차이(R2)를 더하면 12개월 내 침체 AUC가 오르는가 | `e463c5ec` (2026-12-23 22:45) | 완료 (미확정·정보 없음) | [results.md](experiments/r344/results.md) |
@@ -13298,3 +13299,55 @@ N : 2행(R1 12개월 합, R2 3개월 합), Holm m=2.
 - 코드: `experiments/r319/toys_alt.py` md5 `caaad3af`, 두 번 실행 result.json md5 `a110cd41` 동일, prereg 필드 채운 최종본 `50d9ceaf`. 자기검정: 항등식 0.0, 달력 최대 간격 1, 재현 M1 AUC 0.8592. 편차 0(부트스트랩 유효 2,000/2,000회). 등급 변경 0.
 - `data_hashes`: french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f
 - 시드: 319000
+
+## r347 — Cb2 지연 검증: Books·Beer 상대강도 3개월 합의 증분은 1개월 발표 지연 뒤에도 남는가
+
+가설 : Books·Beer 업종 상대강도 3개월 합의 침체 AUC 증분은 산업 수익률 발표 지연 1개월을 반영해도 남는다.
+
+발동 정의 : y_t=1 if USREC in t+1..t+12, T=DGS10−TB3MS, S=Sahm, C=100·ln(ICSA 3개월 평균÷1년 전 3개월 평균), d_m=ln(1+X_m/100)−ln(1+49업종 등가평균_m/100), F_t=d_{t−1}+d_{t−2}+d_{t−3}, X=Beer(R1)·Books(R2), 확장 창 로지스틱(최소 120개월), f=AUC(M1+F)−AUC(M1), 표본 1968-06~2025-09.
+
+판정 : A f>0, B 블록(24) 부트스트랩 Holm m=2 p<.025, C 반쪽 둘 다 >0. D는 보고만.
+
+N : 2행(R1 Beer 지연, R2 Books 지연), Holm m=2.
+
+특이사항 : r312 Beer R2·r327 Books R2 통과 행의 1개월 발표 지연 재검. 새 자료 0. 접는 범위는 두 행 다 A 거짓일 때.
+
+- 작성: 2026-12-23 22:42 Asia/Seoul (KST), Recession-bot
+- 프로젝트: recession
+- 코드 커밋(실행에 쓸 해시): projects/recession/experiments/r347/run.py
+- 자료 항목: data/manifest.yaml 기존 항목(fred_dgs10, tb3ms_fred, unrate_fred, usrec_fred, icsa_fred, french_49_industry_monthly) 재사용
+- 이 문서를 결과 계산 전에 커밋·푸시했는가: 예
+
+### 1. 가설과 출처
+- 주장: 위 가설. 산업 월 수익률은 그 달이 끝난 뒤 다음 달 초에 공개되므로 t시점에는 t−1까지의 값만 쓸 수 있다.
+- 출처: r312 Beer R2(f +0.0217, Holm .0410)와 r327 Books R2(f +0.0279, Holm .0360) 통과를 발표 시점 기준으로 다시 본다. 2026-12-23 사용자 지적.
+- 반대: 1개월 지연으로 증분이 사라지면 실제로 쓸 수 있는 신호가 아니다. 산업 수익률은 개정 폭이 작아 지연 영향이 작을 수도 있다.
+- 범위: 경기침체 예측(Cb2)만 본다.
+
+### 2. 발동 정의
+- 표본: 공통 가용 월부터 2025-09. T·S·C·F1·F2·y가 모두 있는 달만 쓴다. y 계산에 m+12까지 USREC 필요.
+- T = DGS10 월평균 − TB3MS, S = Sahm(실업률 3개월 평균 − 직전 12개월 최소), C = 100·ln(ICSA 3개월 평균 ÷ 1년 전 3개월 평균). r239와 같다.
+- y_t = 1 if USREC in t+1..t+12(확정치 usrec_fred).
+- 원천: french_49_industry_monthly.csv, fred_dgs10_20261113.csv, unrate_fred.csv, usrec_fred.csv, icsa_fred.csv, tb3ms_fred.csv.
+- 특징: d_m = ln(1+X_m/100) − ln(1+49업종 등가평균_m/100), F_t = d_{t−1}+d_{t−2}+d_{t−3}. R1은 X=Beer, R2는 X=Books. 같은 달 t의 산업 수익률을 쓰지 않고 t−1부터 3개월 합만 쓴다.
+- M1 = T + S + C(r239의 모형, 동시점 확정치 그대로). R1: M2 = M1 + F1(Beer 지연). R2: M2 = M1 + F2(Books 지연).
+- 확장 창 로지스틱(최소 120개월), 평가 시작은 최소 훈련 120개월 뒤부터 2025-09. f = AUC(M2) − AUC(M1).
+- 판정: A f>0, B 블록(24) 부트스트랩 2,000회 Holm m=2 보정 후 p<.05(각 행 p<.025), C 반쪽 분할 둘 다 f>0. D(MDE80 = 2.8016·SE, δ* 0.02)는 보고만. N=2.
+- 접는 범위: 두 행 모두 A 거짓이면 Beer·Books 3개월 상대강도(1개월 지연) 축을 접는다.
+- 민감도(판정 밖): M1까지 전부 t−1로 밀어 다시 잰 값, 최소 훈련 60/180개월, 평가 2010-01~ 구간.
+
+### 3. 특이사항
+- 자료: 새 자료 0. 확정치, 빈티지 아님. french_49_industry_monthly.csv d5e15040, fred_dgs10_20261113.csv bdb529df, tb3ms_fred.csv 159ea351, unrate_fred.csv 456052c3, usrec_fred.csv b03e211a, icsa_fred.csv 422e102f.
+- r312 Beer R2와 r327 Books R2 통과 행만 재검한다. 두 행 다 같은 M1에 특징만 1개월 지연한 판이다.
+- 판정 규칙은 2026-12-20 고시(A·B·C, D는 보고만)를 따른다. r239 계보·같은 자료 재사용이라 PASS 안 염.
+
+### 4. 자기검정
+- 항등식: M1 대 자기 자신 f=0.
+- 달력: 표본 월 간격 최대 1.
+- 결정성: 두 번 실행 result.json md5 동일.
+- 재현: 같은 표본에서 M1 AUC를 적는다.
+- 민감도(판정 밖): 최소 훈련 60/180개월, 평가 2010-01~ 구간, M1까지 1개월 지연한 판.
+
+### 5. 실행 기록 칸
+- 사전등록 커밋: pending
+- 시드: 347000
