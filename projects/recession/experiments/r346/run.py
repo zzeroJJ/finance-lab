@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 sys.path.insert(0, os.path.join(ROOT, "projects", "recession", "code"))
 import cb2_engine_20261222 as E
 
-PREREG = "PENDING"
+PREREG = "e463c5ec"
 RAW = E.RAW
 
 
