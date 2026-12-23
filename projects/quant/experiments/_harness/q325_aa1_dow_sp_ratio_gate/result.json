@@ -1,0 +1,125 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 15.06,
+   "mdd": -18.62,
+   "calmar": 0.809,
+   "dcagr": -0.46,
+   "dmdd": 2.08,
+   "h1": {
+    "cagr": 16.61,
+    "mdd": -14.82,
+    "dcagr": -0.54,
+    "dmdd": 0.46,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.53,
+    "mdd": -16.75,
+    "dcagr": -0.37,
+    "dmdd": 1.41,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.94,
+    "mdd": -18.66
+   },
+   "turn_per_yr": 2.24,
+   "mdd_span": [
+    "2015-03-20",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 14.59,
+   "mdd": -16.6,
+   "calmar": 0.879,
+   "dcagr": -0.93,
+   "dmdd": 4.1,
+   "h1": {
+    "cagr": 16.05,
+    "mdd": -14.37,
+    "dcagr": -1.1,
+    "dmdd": 0.91,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.14,
+    "mdd": -16.6,
+    "dcagr": -0.76,
+    "dmdd": 1.56,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.34,
+    "mdd": -16.92
+   },
+   "turn_per_yr": 4.47,
+   "mdd_span": [
+    "2022-03-08",
+    "2023-10-30"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "dji_yahoo_1d_20261113.csv",
+   "sp500_tr_yahoo_1d.csv"
+  ],
+  "sha256": {
+   "dji_yahoo_1d_20261113.csv": "b0d42df1ffee322481970c51fcd16377a9487bdfca1e03a520c89bd9ab210dfb",
+   "sp500_tr_yahoo_1d.csv": "da445a8049518a3a198b110fe1ab527e9c59612e7211753dad39a6592a8c7f96"
+  }
+ },
+ "signal": {
+  "def": "r_t=ln(DJIA_t/SPX_t), s_t=r_t−r_{t−63}, z=확장창 z(s, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.211,
+  "f_gt0_share_daily": 0.607,
+  "episodes": 170,
+  "lag": 1
+ }
+}

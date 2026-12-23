@@ -1,0 +1,125 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 14.49,
+   "mdd": -19.71,
+   "calmar": 0.735,
+   "dcagr": -1.03,
+   "dmdd": 1.0,
+   "h1": {
+    "cagr": 15.92,
+    "mdd": -15.28,
+    "dcagr": -1.23,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.06,
+    "mdd": -18.15,
+    "dcagr": -0.84,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.39,
+    "mdd": -19.73
+   },
+   "turn_per_yr": 1.61,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 13.45,
+   "mdd": -18.7,
+   "calmar": 0.719,
+   "dcagr": -2.07,
+   "dmdd": 2.0,
+   "h1": {
+    "cagr": 14.69,
+    "mdd": -15.28,
+    "dcagr": -2.46,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 12.21,
+    "mdd": -18.16,
+    "dcagr": -1.69,
+    "dmdd": -0.0,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 13.27,
+    "mdd": -18.75
+   },
+   "turn_per_yr": 3.22,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "gld_yahoo_1d.csv",
+   "slv_yahoo_1d.csv"
+  ],
+  "sha256": {
+   "gld_yahoo_1d.csv": "c0af380300601b02cbf51b2a05dbb50310fb06c8d5792febca2854420739ab84",
+   "slv_yahoo_1d.csv": "388d1fb2108d855a3c6458e0984be94c3da3135b4b89662f60a4160a621a4233"
+  }
+ },
+ "signal": {
+  "def": "r_t=ln(SLV_t/GLD_t), s_t=r_t−r_{t−63}, z=확장창 z(s, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.145,
+  "f_gt0_share_daily": 0.449,
+  "episodes": 127,
+  "lag": 1
+ }
+}
