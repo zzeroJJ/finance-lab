@@ -7,14 +7,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: probe UA FRED treasury
+      - name: probe 8 UA variants via python urllib
         run: |
-          set +e
-          echo "--- fredgraph default curl"
-          time curl -s -o /tmp/a -w '%{http_code} %{size_download}\n' --max-time 40 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
-          echo "--- fredgraph refresh_daily UA"
-          time curl -s -A "Mozilla/5.0 (finance-lab refresh_daily)" -o /tmp/b -w '%{http_code} %{size_download}\n' --max-time 40 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
-          echo "--- treasury coin-frontier UA timeout12"
-          time curl -s -A "coin-frontier/7" -o /tmp/c -w '%{http_code} %{size_download}\n' --max-time 12 "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv"
-          echo "--- treasury default UA timeout 30"
-          time curl -s -o /tmp/d -w '%{http_code} %{size_download}\n' --max-time 30 "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv"
+          python3 - <<'EOF'
+          import urllib.request, time, traceback
+          u="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+          for ua in [None,"Mozilla/5.0","Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36","finance-lab/1.0","Mozilla/5.0 (finance-lab refresh_daily)","curl/8.5.0"]:
+              t=time.time()
+              try:
+                  req=urllib.request.Request(u) if ua is None else urllib.request.Request(u, headers={"User-Agent":ua})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      b=r.read()
+                  print(f"UA={ua!r} -> {r.status} {len(b)} {time.time()-t:.1f}s")
+              except Exception as e:
+                  print(f"UA={ua!r} -> ERR {type(e).__name__}: {e} {time.time()-t:.1f}s")
+          u2="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv"
+          req=urllib.request.Request(u2, headers={"User-Agent":"coin-frontier/7"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r: b=r.read()
+              print("treasury", r.status, len(b))
+          except Exception as e: print("treasury ERR", repr(e))
+          EOF
