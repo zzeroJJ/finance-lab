@@ -230,9 +230,9 @@ datasets:
   - id: icsa_fred
     source: "FRED / ICSA (fredgraph.csv, API 키 없음)"
     path: data/raw/icsa_fred.csv
-    sha256: "46b02b00bedba37a54c08bd3c293e2a332e787fce803946ffbe9251a62d3ae16"
+    sha256: "9ff70a77ec342de5a13bc93c0d60a1fa4655ed9c2f257b5fd51c06fb1952d2cc"
     period_start: 1967-01-07
-    period_end: 2026-12-12
+    period_end: 2026-12-19
     timezone: America/New_York
     notes: "신규 실업수당 청구건수 (계절조정). 2026-11-12 수집."
 
