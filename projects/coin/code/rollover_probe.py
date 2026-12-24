@@ -21,8 +21,9 @@ from datetime import datetime, timezone
 import requests
 
 UA = {'User-Agent': 'coin-bot rollover-probe/1.0'}
-BINANCE_KLINE = 'https://api.binance.com/api/v3/klines'
-BINANCE_TIME = 'https://api.binance.com/api/v3/time'
+_BINANCE = os.environ.get('ROLLOVER_BINANCE_BASE', 'https://api.binance.com').rstrip('/')
+BINANCE_KLINE = _BINANCE + '/api/v3/klines'
+BINANCE_TIME = _BINANCE + '/api/v3/time'
 COINBASE_CANDLE = 'https://api.exchange.coinbase.com/products/BTC-USD/candles'
 COINBASE_TIME = 'https://api.exchange.coinbase.com/time'
 

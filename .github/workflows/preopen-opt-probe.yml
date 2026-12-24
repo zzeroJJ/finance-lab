@@ -1,0 +1,73 @@
+name: preopen-opt-probe
+
+# 매일 08:50 KST 옵션 스냅숏, 08:57 KST 봉 도착 프로브를 시각 그대로 GitHub Actions 에서 돈다.
+# 23:35 UTC(08:35 KST)에 시작해서 절대 시각까지 안에서 기다린다(cron 지연 대비).
+#   23:50:00 UTC fetch_opt.py (Deribit) → 옵션 체인·DVOL 이 coin-frontier-data 에 쌓인다
+#   23:59:50 ~ 00:03:00 UTC rollover_probe.py 두 구간 + rollover_summary.py → log/coin-bot/<NEXT>-rollover 커밋
+# 상태(coin-frontier-data)는 성공하면 release data-state 의 state-coin.tar.gz 로 되올린다.
+on:
+  schedule:
+    - cron: "35 23 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/preopen-opt-probe.yml"
+      - "tools/ci/preopen.py"
+      - "projects/coin/code/rollover_probe.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-board
+  cancel-in-progress: false
+
+jobs:
+  preopen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install python packages
+        run: pip install -q requests
+
+      - name: Prepare coin data state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /home/rakazo
+          sudo chown -R "$USER" /home/rakazo
+          mkdir -p /tmp/state
+          gh release download data-state --repo "$GITHUB_REPOSITORY" --pattern 'state-coin.tar.gz' --dir /tmp/state --clobber
+          tar -C /home/rakazo -xzf /tmp/state/state-coin.tar.gz
+          for d in cache results charts; do
+            ln -sfn "/home/rakazo/coin-frontier-data/$d" "$GITHUB_WORKSPACE/projects/coin/code/v8/$d"
+          done
+          ls -la /home/rakazo/coin-frontier-data/cache/raw/opt_chain | tail -3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run preopen pipeline
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          python tools/ci/preopen.py
+
+      - name: Save coin data state (only after in-window run)
+        if: success() && env.PREOPEN_STATE == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/state-out && mkdir -p /tmp/state-out
+          tar -C /home/rakazo -czf /tmp/state-out/state-coin.tar.gz coin-frontier-data
+          ls -la /tmp/state-out
+          gh release upload data-state /tmp/state-out/state-coin.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
