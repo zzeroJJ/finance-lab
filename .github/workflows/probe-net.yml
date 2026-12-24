@@ -1,6 +1,6 @@
 name: probe-net
 
-# 임시: 미국 러너에서 바이낸스 선물 일봉을 00:05 UTC 언저리에 받을 수 있는 경로를 찾는다.
+# 임시: 미국 러너에서 www.binance.com 의 선물 엔드포인트(exchangeInfo·klines·fundingRate)가 되는지 본다.
 on:
   workflow_dispatch:
 
@@ -12,27 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: probe endpoints
+      - name: probe
         run: |
-          probe() {
-            name="$1"; url="$2"
-            out=$(curl -s -m 15 -o /tmp/body -w '%{http_code}' -A 'Mozilla/5.0' "$url" || echo err)
-            echo "=== $name $out $(date -u +%FT%TZ)"
-            head -c 260 /tmp/body | tr '\n' ' '
-            echo
-          }
-          probe fapi.binance.com 'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe fapi1.binance.com 'https://fapi1.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe fapi2.binance.com 'https://fapi2.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe fapi3.binance.com 'https://fapi3.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe api.binance.com 'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe api1.binance.com 'https://api1.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe www.binance.com-fapi 'https://www.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe data-api.binance.vision 'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe data-api-vision-fapi 'https://data-api.binance.vision/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
-          probe bybit 'https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=2'
-          probe okx 'https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1D&limit=2'
-          probe binance-vision-today 'https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-24.zip'
-          echo '--- spot daily close check'
-          curl -s -m 15 'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2' | head -c 400
-          echo
+          p() { name="$1"; url="$2"; n=$(curl -s -m 25 -o /tmp/b -w '%{http_code}' -A 'coin-frontier/7' "$url" || echo err); echo "=== $name $n $(wc -c </tmp/b)B $(date -u +%FT%TZ)"; head -c 300 /tmp/b | tr '\n' ' '; echo; }
+          p www-exchangeinfo 'https://www.binance.com/fapi/v1/exchangeInfo'
+          p www-funding-BTC 'https://www.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=3&startTime=1798070400000'
+          p www-klines-startTime 'https://www.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=3&startTime=1797984000000'
+          p www-klines-eth 'https://www.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=1d&limit=2'
+          p datavia-spot-start 'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2&startTime=1797984000000'
+          p datavia-exchangeinfo 'https://data-api.binance.vision/api/v3/exchangeInfo?symbol=BTCUSDT'
+          echo '--- now'; date -u +%FT%TZ
