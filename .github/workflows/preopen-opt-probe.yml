@@ -62,11 +62,12 @@ jobs:
           python tools/ci/preopen.py
 
       - name: Save coin data state (only after in-window run)
-        if: success() && env.PREOPEN_STATE == '1'
+        if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          if [ "${PREOPEN_STATE:-}" != "1" ]; then echo "[preopen] 창 밖 실행이라 상태를 올리지 않는다"; exit 0; fi
           rm -rf /tmp/state-out && mkdir -p /tmp/state-out
           tar -C /home/rakazo -czf /tmp/state-out/state-coin.tar.gz coin-frontier-data
           ls -la /tmp/state-out
