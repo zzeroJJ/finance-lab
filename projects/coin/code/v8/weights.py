@@ -112,13 +112,7 @@ def main():
     c22_all = pd.read_csv(DATA / 'books' / 'C022.csv', index_col=0, parse_dates=True)
     fr_all = funding_daily()
     # 현물과 펀딩이 겹치는 마지막 날을 결정일로 쓴다. C022 f 는 마지막 값이면 이월한다
-    # 2026-12-24 CI 전환: GitHub Actions 러너(미국)에서 바이낸스 API 가 451 로 막혀
-    # 펀딩 원자료가 월별 파일로만 늘어난다. 펀딩은 비중 계산에 쓰이지 않고 통계에만
-    # 쓰이므로 결정일은 현물 종가 끝으로 잡는다. 정상 운영(수집 후)에서는 펀딩 끝이
-    # 현물 끝과 같거나 뒤라 값이 달라지지 않는다.
-    end = c_all.index[-1]
-    if fr_all.index[-1] < end:
-        print(f'  ! 펀딩 원자료는 {fr_all.index[-1].date()} 까지만 있다(가격은 {end.date()}). 결정일은 가격 끝으로 간다')
+    end = min(c_all.index[-1], fr_all.index[-1])
     c = c_all.loc[:end]
     gate = diff_gate(c.index)
     base = w29(c)

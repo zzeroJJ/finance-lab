@@ -2,17 +2,18 @@ name: daily-board
 
 # Finance-lab 보드 일일 갱신을 에이전트 없이 GitHub Actions 에서 돌린다.
 #   1) 공유 원자료(data/fetch/refresh_daily.py)  2) Deribit 옵션 스냅숏
-#   3) 바이낸스 선물 일봉·펀딩(data.binance.vision)  4) 현물·Coinbase·DTB3
+#   3) 바이낸스 fetch.py (선물 일봉·펀딩 www.binance.com/fapi, 현물 data-api.binance.vision)  4) Coinbase·DTB3
 #   5) 코인 엔진(trim→검사→sleeve→run→export)  6) 보드 저장소 복사·계약 검사·커밋·푸시
 #
-# 시각: UTC 12:30 = KST 21:30. data.binance.vision 일별 klines 파일이 UTC 11:00쯤 나오므로 그 뒤다.
-# 정시성은 필요 없다(2026-12-24 YJK).
+# 시각: UTC 00:05 = KST 09:05. 00:00 UTC 에 전날 봉이 닫힌 직후, 옛 09:05 코인·09:10 보드 루틴과 같은 시각이다.
+# 바이낸스는 api·fapi.binance.com 이 미국 러너에서 451 이라 www.binance.com/fapi 와 data-api.binance.vision 을 쓴다.
+# GitHub cron 은 몇 분 늦게 뜰 수 있지만 정시성은 필요 없다(2026-12-24 YJK).
 #
 # 상태(공유 원자료 781MB + coin-frontier-data 184MB)는 finance-lab Release `data-state` 자산
 # state-raw.tar.gz · state-coin.tar.gz 에서 읽고, 성공한 실행 끝에 다시 올려 덮어쓴다.
 on:
   schedule:
-    - cron: "30 12 * * *"
+    - cron: "5 0 * * *"
   workflow_dispatch:
   push:
     paths:

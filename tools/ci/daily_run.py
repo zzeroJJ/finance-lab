@@ -38,6 +38,7 @@ KST = timezone(timedelta(hours=9))
 
 ENV = dict(os.environ)
 ENV["COIN_SAPI"] = "https://data-api.binance.vision"   # 미국 IP 에서 api.binance.com 은 451
+ENV["COIN_FAPI"] = "https://www.binance.com"           # fapi.binance.com 도 451, www.binance.com/fapi 는 열림
 ENV["PYTHONUNBUFFERED"] = "1"
 ENV["TZ"] = "Asia/Seoul"
 
@@ -104,11 +105,36 @@ def main() -> int:
     # 2. 옵션 스냅숏은 여기서 돌리지 않는다. 그 계열은 매일 23:50 UTC 정시 표본이라
     #    시각이 다른 CI 실행이 끼어들면 표본 규약이 깨진다(2026-12-24 확인).
 
-    # 3. 바이낸스 선물 (vision)
-    run("선물 일봉(vision)", [PY, V8 / "fetch_vision.py"], cwd=V8, timeout=1800)
-
-    # 4. 현물·Coinbase·난이도·DTB3
-    run("현물·기타", [PY, V8 / "fetch.py", "--only", "spot"], cwd=V8, timeout=600, check=False)
+    # 3. 바이낸스 (선물 일봉·펀딩 + 현물·Coinbase·난이도·DTB3) — 봇 09:05 루틴과 같은 fetch.py 한 번.
+    #    00:05 UTC 에 돌면 00:00 UTC 에 닫힌 전날 봉까지 받는다. www.binance.com 이 열려 있어
+    #    data.binance.vision(일별 파일이 11:00 UTC 에 나옴)을 기다리지 않는다.
+    rc = run("fetch", [PY, V8 / "fetch.py"], cwd=V8, timeout=1800, check=False)
+    if rc != 0:
+        print("[daily] fetch 실패 → 한 번 더 시도", flush=True)
+        rc = run("fetch 재시도", [PY, V8 / "fetch.py"], cwd=V8, timeout=1800, check=False)
+    yday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    yday_ms = str(int((datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+                       - timedelta(days=1)).timestamp() * 1000))
+    crit = {
+        "spot BTC": (V8 / "cache/raw/spot_btcusdt_binance_1d.csv", yday),
+        "spot ETH": (V8 / "cache/raw/spot_ethusdt_binance_1d.csv", yday),
+        "funding BTCUSDT": (V8 / "cache/raw/um/fr/BTCUSDT.csv", yday_ms),
+    }
+    missing = []
+    for name, (path, want) in crit.items():
+        last = None
+        if path.is_file():
+            for ln in reversed(path.read_text(errors="ignore").splitlines()[-5:]):
+                c = ln.split(",")[0].strip()
+                if c:
+                    last = c
+                    break
+        ok = last is not None and last >= want
+        print(f"[daily] 결정용 {name}: 끝 {last} (원하는 최소 {want}) {'OK' if ok else 'MISSING'}", flush=True)
+        if not ok:
+            missing.append(name)
+    if missing:
+        raise SystemExit(f"[daily] 결정용 계열이 어제까지 안 옴: {missing} — 보드 갱신 중단")
 
     # 5. 정리·검사·엔진
     run("trim", [PY, COIN_CODE / "trim_open_candle.py", "--raw", "cache/raw"], cwd=V8)
