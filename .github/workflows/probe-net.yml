@@ -1,0 +1,38 @@
+name: probe-net
+
+# 임시: 미국 러너에서 바이낸스 선물 일봉을 00:05 UTC 언저리에 받을 수 있는 경로를 찾는다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: probe endpoints
+        run: |
+          probe() {
+            name="$1"; url="$2"
+            out=$(curl -s -m 15 -o /tmp/body -w '%{http_code}' -A 'Mozilla/5.0' "$url" || echo err)
+            echo "=== $name $out $(date -u +%FT%TZ)"
+            head -c 260 /tmp/body | tr '\n' ' '
+            echo
+          }
+          probe fapi.binance.com 'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe fapi1.binance.com 'https://fapi1.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe fapi2.binance.com 'https://fapi2.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe fapi3.binance.com 'https://fapi3.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe api.binance.com 'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe api1.binance.com 'https://api1.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe www.binance.com-fapi 'https://www.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe data-api.binance.vision 'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe data-api-vision-fapi 'https://data-api.binance.vision/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=2'
+          probe bybit 'https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=2'
+          probe okx 'https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1D&limit=2'
+          probe binance-vision-today 'https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-24.zip'
+          echo '--- spot daily close check'
+          curl -s -m 15 'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2' | head -c 400
+          echo
