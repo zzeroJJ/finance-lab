@@ -165,7 +165,8 @@ def main() -> int:
             timeout=600, check=False)
 
     # 7. finance-lab 커밋
-    paths = ["projects/coin/knowledge/board", "data/manifest.yaml"]
+    paths = ["projects/coin/knowledge/board", "data/manifest.yaml",
+             "projects/coin/code/sleeve/r3_ret.csv"]
     if monthly:
         paths += ["projects/quant/knowledge/board", "projects/coin/experiments/RV002"]
     git(["add", "--", *paths])
@@ -175,12 +176,19 @@ def main() -> int:
         msg = (f"daily-ci: 보드 일일 갱신 (코인 결정일 {cd}, 퀀트 결정일 {qd}, "
                f"원자료 manifest) — GitHub Actions")
         git(["commit", "-q", "-m", msg])
-        for attempt in range(3):
+        pushed = False
+        for attempt in range(4):
             r = git(["push", "-q", "origin", "main"], check=False)
             if r.returncode == 0:
+                pushed = True
                 break
-            print(f"[daily] push 거절 {attempt + 1}회 → pull --rebase", flush=True)
-            git(["pull", "--rebase", "-q", "origin", "main"], check=False)
+            print(f"[daily] push 거절 {attempt + 1}회 → pull --rebase --autostash", flush=True)
+            rb = git(["-c", "rebase.autoStash=true", "pull", "--rebase", "-q",
+                      "origin", "main"], check=False)
+            if rb.returncode != 0:
+                print(f"[daily] pull --rebase 실패: {(rb.stderr or '')[-300:]}", flush=True)
+        if not pushed:
+            raise SystemExit("[daily] finance-lab push 실패 — 커밋을 밀지 못했다")
     else:
         print("[daily] finance-lab: 커밋할 변화 없음")
 
