@@ -1,0 +1,13 @@
+name: cron-probe
+
+# GitHub Actions schedule 지연 측정용 임시 프로브. 5분마다 UTC 시각을 한 줄 찍는다.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "cron-probe now=$(date -u +%FT%TZ)"
