@@ -48,17 +48,17 @@ datasets:
   - id: btcusdt_funding_binance_um
     source: "Binance UM BTCUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/btcusdt_funding.csv
-    sha256: "f6ddfe4a920b60143a56b141af22848e3c8a695be21bc8fb3a729d328261ec97"
+    sha256: "cda2b653050c595d9850bf62787f2f607a44cca52e1f93207eafec505277a1aa"
     period_start: 2019-09-10
-    period_end: 2026-12-25 00:00:00.001
+    period_end: 2026-12-25 08:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: ethusdt_funding_binance_um
     source: "Binance UM ETHUSDT 펀딩 (fapi /fapi/v1/fundingRate)"
     path: data/raw/ethusdt_funding.csv
-    sha256: "6fbcbad591ac8d0c39e8e2171b7fe01869ecbe6dc5d787c0fa245b820cc4a1ac"
+    sha256: "e67903a37ef02cc3ce16a9693c14457f31e251aa3be12d0c166ab18f4ea1da25"
     period_start: 2019-11-27
-    period_end: 2026-12-25 00:00:00.001
+    period_end: 2026-12-25 08:00:00.001
     timezone: UTC
     notes: "8시간 주기, dt·rate. 실현 펀딩."
   - id: aave_usdt_apy_1d
