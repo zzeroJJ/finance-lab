@@ -1,13 +1,13 @@
 name: preopen-opt-probe
 
 # 매일 08:50 KST 옵션 스냅숏, 08:57 KST 봉 도착 프로브를 시각 그대로 GitHub Actions 에서 돈다.
-# 23:35 UTC(08:35 KST)에 시작해서 절대 시각까지 안에서 기다린다(cron 지연 대비).
+# GitHub schedule cron 은 예정 시각에서 수시간까지 밀려(2026-12-25 실측 3시간 43분) 폐기(2026-12-26 YJK).
+# Google Apps Script(GAS)가 23:30~23:47 UTC(08:30~08:47 KST)에 workflow_dispatch 를 보내 깨우고
+# 워크플로는 절대 시각 23:50:00 UTC 까지 안에서 기다린다.
 #   23:50:00 UTC fetch_opt.py (Deribit) → 옵션 체인·DVOL 이 coin-frontier-data 에 쌓인다
 #   23:59:50 ~ 00:03:00 UTC rollover_probe.py 두 구간 + rollover_summary.py → log/coin-bot/<NEXT>-rollover 커밋
 # 상태(coin-frontier-data)는 성공하면 release data-state 의 state-coin.tar.gz 로 되올린다.
 on:
-  schedule:
-    - cron: "35 23 * * *"
   workflow_dispatch:
   push:
     paths:

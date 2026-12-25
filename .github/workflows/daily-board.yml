@@ -7,13 +7,12 @@ name: daily-board
 #
 # 시각: UTC 00:05 = KST 09:05. 00:00 UTC 에 전날 봉이 닫힌 직후, 옛 09:05 코인·09:10 보드 루틴과 같은 시각이다.
 # 바이낸스는 api·fapi.binance.com 이 미국 러너에서 451 이라 www.binance.com/fapi 와 data-api.binance.vision 을 쓴다.
-# GitHub cron 은 몇 분 늦게 뜰 수 있지만 정시성은 필요 없다(2026-12-24 YJK).
+# GitHub schedule cron 은 예정 시각에서 수시간까지 밀린다(2026-12-25 실측 5시간 41분). 2026-12-26 YJK 지시로
+# schedule 트리거를 없애고, Google Apps Script(GAS)가 00:03~00:18 UTC(09:03~09:18 KST)에 workflow_dispatch 를 보내 깨운다.
 #
 # 상태(공유 원자료 781MB + coin-frontier-data 184MB)는 finance-lab Release `data-state` 자산
 # state-raw.tar.gz · state-coin.tar.gz 에서 읽고, 성공한 실행 끝에 다시 올려 덮어쓴다.
 on:
-  schedule:
-    - cron: "5 0 * * *"
   workflow_dispatch:
   push:
     paths:
