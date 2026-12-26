@@ -41,21 +41,15 @@ def sp_tr():
 
 def load():
     t = sp_tr()
-    dt = pd.to_datetime(t["date"]).to_numpy()
-    lc = np.log(t["adjclose"].to_numpy(float))
-    s = signal()
-    dts = pd.to_datetime(pd.Series(list(s.index))).to_numpy()
-    pos = np.searchsorted(dt, dts)
-    dates, xs, ys = [], [], []
-    for k, (di, xv) in zip(pos, s.items()):
-        if k + ENTRY + H >= len(t):
-            continue
-        if not np.isfinite(xv):
-            continue
-        dates.append(t["date"].iloc[k])
-        xs.append(float(xv))
-        ys.append(1e4 * (lc[k + ENTRY + H] - lc[k + ENTRY]) / H)
-    return pd.DataFrame({"date": dates, "x": xs, "y": ys})
+    s = signal().rename("x").reset_index().sort_values("date")
+    d = pd.merge_asof(t.sort_values("date"), s, on="date", direction="backward")
+    d = d.dropna(subset=["x"]).reset_index(drop=True)
+    n = len(d)
+    lc = np.log(d["adjclose"].to_numpy(float))
+    y = np.full(n, np.nan)
+    y[: n - ENTRY - H] = 1e4 * (lc[ENTRY + H:] - lc[ENTRY: n - H]) / H
+    d["y"] = y
+    return d[["date", "x", "y"]].dropna().reset_index(drop=True)
 
 
 def slope(y, x):

@@ -1,0 +1,16 @@
+{
+ "selftest_ok": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "all_ok": true,
+ "rows": 406,
+ "first": "1993-02-26",
+ "last": "2026-11-30",
+ "x_range": [
+  -21.698,
+  41.538
+ ]
+}
