@@ -1,0 +1,14 @@
+{
+  "id": "C328",
+  "prereg": "ce738c96",
+  "verdict": "측정",
+  "data": {
+    "n_ledger_rows": 302,
+    "passed": 28,
+    "undetermined": 84,
+    "failed": 159,
+    "rows_with_p": 244,
+    "p_lt_05": 36,
+    "expected_fp": 35.8
+  }
+}

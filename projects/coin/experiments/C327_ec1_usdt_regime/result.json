@@ -1,0 +1,23 @@
+{
+  "id": "C327",
+  "prereg": "ce738c96",
+  "verdict": "측정",
+  "data": [
+    {
+      "state": "200일선 위",
+      "n_fire": 211,
+      "n_calm": 822,
+      "mean_fire": -0.1349,
+      "mean_calm": 0.594,
+      "diff": -0.7289
+    },
+    {
+      "state": "200일선 아래",
+      "n_fire": 380,
+      "n_calm": 503,
+      "mean_fire": -1.3595,
+      "mean_calm": 0.8181,
+      "diff": -2.1776
+    }
+  ]
+}
