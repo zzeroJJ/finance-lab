@@ -1,0 +1,123 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 13.92,
+   "mdd": -19.28,
+   "calmar": 0.722,
+   "dcagr": -1.6,
+   "dmdd": 1.43,
+   "h1": {
+    "cagr": 15.25,
+    "mdd": -11.73,
+    "dcagr": -1.9,
+    "dmdd": 3.55,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 12.6,
+    "mdd": -18.16,
+    "dcagr": -1.3,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 13.91,
+    "mdd": -19.29
+   },
+   "turn_per_yr": 0.28,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 12.29,
+   "mdd": -18.16,
+   "calmar": 0.677,
+   "dcagr": -3.23,
+   "dmdd": 2.55,
+   "h1": {
+    "cagr": 13.3,
+    "mdd": -10.27,
+    "dcagr": -3.85,
+    "dmdd": 5.02,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 11.28,
+    "mdd": -18.16,
+    "dcagr": -2.61,
+    "dmdd": -0.0,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 12.26,
+    "mdd": -18.16
+   },
+   "turn_per_yr": 0.56,
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "fred_civpart_20261226.csv"
+  ],
+  "sha256": {
+   "fred_civpart_20261226.csv": "7dbe0a48bd86181d4b767cf8e7ecc0574434c934bd49c524ffd883cfce5bd8c5"
+  }
+ },
+ "signal": {
+  "def": "y_m=CIVPART_m−CIVPART_{m−12}(%p), z=확장창 z(y, 최소 60개월, ddof=0), f=clip(−z,0,2)/2, 관측일+45일부터 유효, 보드 거래일 ffill(limit=45), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.346,
+  "f_gt0_share_daily": 0.692,
+  "episodes": 18,
+  "lag": 1
+ }
+}

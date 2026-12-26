@@ -1,0 +1,131 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 15.22,
+   "mdd": -20.02,
+   "calmar": 0.761,
+   "dcagr": -0.3,
+   "dmdd": 0.69,
+   "h1": {
+    "cagr": 16.74,
+    "mdd": -15.28,
+    "dcagr": -0.41,
+    "dmdd": -0.0,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.72,
+    "mdd": -17.9,
+    "dcagr": -0.18,
+    "dmdd": 0.25,
+    "ok": true
+   },
+   "cost5bp": {
+    "cagr": 15.18,
+    "mdd": -20.04
+   },
+   "turn_per_yr": 0.85,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 14.93,
+   "mdd": -19.33,
+   "calmar": 0.772,
+   "dcagr": -0.59,
+   "dmdd": 1.38,
+   "h1": {
+    "cagr": 16.32,
+    "mdd": -15.28,
+    "dcagr": -0.83,
+    "dmdd": 0.0,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 13.54,
+    "mdd": -17.66,
+    "dcagr": -0.36,
+    "dmdd": 0.5,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 14.83,
+    "mdd": -19.37
+   },
+   "turn_per_yr": 1.7,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "sp500_tr_yahoo_1d.csv",
+   "tlt_yahoo_1d.csv",
+   "gld_yahoo_1d.csv",
+   "dbc_yahoo_1d.csv",
+   "dxy_yahoo_1d.csv"
+  ],
+  "sha256": {
+   "sp500_tr_yahoo_1d.csv": "da445a8049518a3a198b110fe1ab527e9c59612e7211753dad39a6592a8c7f96",
+   "tlt_yahoo_1d.csv": "f148fe4e3af9c0c7af267f18445ab3250c46ec81d812aac0716ab9116fe6d097",
+   "gld_yahoo_1d.csv": "c0af380300601b02cbf51b2a05dbb50310fb06c8d5792febca2854420739ab84",
+   "dbc_yahoo_1d.csv": "f9304a4bdfeb1c75e124acd53d6398f9290033e4692b832784c513691f8b9202",
+   "dxy_yahoo_1d.csv": "c82670e5a7b5c6f3d103d034afea82139e3ddac58a51c0cf4bdbecd1cb65a563"
+  }
+ },
+ "signal": {
+  "def": "b_t=5개 자산(SPX·TLT·GLD·DBC·DXY) 중 종가>200일 이동평균인 자산의 비중, z=확장창 z(b, 최소 252관측, ddof=0), f=clip(−z,0,2)/2, 보드 거래일 ffill(limit=5), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.057,
+  "f_gt0_share_daily": 0.223,
+  "episodes": 142,
+  "lag": 1
+ }
+}

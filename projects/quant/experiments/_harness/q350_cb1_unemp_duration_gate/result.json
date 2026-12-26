@@ -1,0 +1,123 @@
+{
+ "window": [
+  "2004-01-02",
+  "2026-11-30"
+ ],
+ "days": 5764,
+ "base_lb1g": {
+  "cagr": 15.52,
+  "mdd": -20.7,
+  "calmar": 0.75,
+  "mdd_span": [
+   "2015-04-10",
+   "2015-08-25"
+  ]
+ },
+ "variants": {
+  "k_0.25": {
+   "cagr": 12.78,
+   "mdd": -16.17,
+   "calmar": 0.79,
+   "dcagr": -2.74,
+   "dmdd": 4.53,
+   "h1": {
+    "cagr": 13.34,
+    "mdd": -11.57,
+    "dcagr": -3.81,
+    "dmdd": 3.71,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 12.22,
+    "mdd": -15.92,
+    "dcagr": -1.68,
+    "dmdd": 2.24,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 12.77,
+    "mdd": -16.17
+   },
+   "turn_per_yr": 0.22,
+   "mdd_span": [
+    "2015-04-10",
+    "2015-08-25"
+   ],
+   "pass": false
+  },
+  "k_0.50": {
+   "cagr": 10.01,
+   "mdd": -13.67,
+   "calmar": 0.732,
+   "dcagr": -5.51,
+   "dmdd": 7.03,
+   "h1": {
+    "cagr": 9.51,
+    "mdd": -8.96,
+    "dcagr": -7.65,
+    "dmdd": 6.32,
+    "ok": false
+   },
+   "h2": {
+    "cagr": 10.51,
+    "mdd": -13.67,
+    "dcagr": -3.39,
+    "dmdd": 4.48,
+    "ok": false
+   },
+   "cost5bp": {
+    "cagr": 9.98,
+    "mdd": -13.71
+   },
+   "turn_per_yr": 0.44,
+   "mdd_span": [
+    "2021-11-24",
+    "2023-10-30"
+   ],
+   "pass": false
+  }
+ },
+ "any_pass": false,
+ "thresholds": {
+  "dmdd": 0.5,
+  "dcagr": -0.2,
+  "cost_bp": 5.0
+ },
+ "board": {
+  "B0": [
+   10.69,
+   -55.25
+  ],
+  "B1": [
+   7.9,
+   -32.61
+  ],
+  "C0": [
+   13.04,
+   -26.39
+  ],
+  "EQ3T": [
+   13.28,
+   -23.65
+  ],
+  "LB1G": [
+   15.52,
+   -20.7
+  ]
+ },
+ "data": {
+  "files": [
+   "fred_uempmean_20261226.csv"
+  ],
+  "sha256": {
+   "fred_uempmean_20261226.csv": "eb8374d54af1cbfc2552e13efc3897c06a95137244004c0f61c6bde4693e8a25"
+  }
+ },
+ "signal": {
+  "def": "x_m=UEMPMEAN(주), z=확장창 z(x, 최소 60개월, ddof=0), f=clip(z,0,2)/2, 관측일+45일부터 유효, 보드 거래일 ffill(limit=45), 하루 지연, r*=r_LB1G(1−κf), 비용 0.",
+  "f_mean_daily": 0.682,
+  "f_gt0_share_daily": 0.962,
+  "episodes": 11,
+  "lag": 1
+ }
+}
